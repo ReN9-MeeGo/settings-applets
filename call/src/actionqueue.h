@@ -1,21 +1,22 @@
 #ifndef ACTIONQUEUE_H
 #define ACTIONQUEUE_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QObject>
 #include <QQueue>
 #include <QString>
 #include "cellularaction.h"
 
+class CellularIf;
 class MWidget;
+class NetworkChecker;
 
+// queues the requests to the modem and shows their errors
 class ActionQueue : public QObject    // sizeof 0x34
 {
     Q_OBJECT
 
 public:
-    explicit ActionQueue(MWidget *);
+    explicit ActionQueue(MWidget *parent = 0);
     virtual ~ActionQueue() {}
 
 signals:
@@ -69,15 +70,14 @@ private slots:
     void playSound();
 
 private:
-    void *unknown_8;                    // 0x8
-    QQueue<CellularAction> member_c;    // 0xc
-    void *unknown_10[3];                // 0x10
-    QString member_1c;                  // 0x1c
-    void *unknown_20[2];                // 0x20
-    QQueue<QString> member_28;          // 0x28
-    QString member_2c;                  // 0x2c
-    void *unknown_30;                   // 0x30
-    // members: see notes
+    CellularIf *m_cellular;             // 0x8
+    QQueue<CellularAction> m_queue;     // 0xc
+    CellularAction m_current;           // 0x10, type None when idle
+    NetworkChecker *m_network;          // 0x24
+    QQueue<QString> m_errors;           // 0x28
+    QString m_currentError;             // 0x2c, in the banner now
+    bool m_initializing;                // 0x30
+    bool m_checkFailed;                 // 0x31, told when the first checks are done
 };
 
 #endif

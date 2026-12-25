@@ -1,24 +1,41 @@
 #ifndef CALLCONTAINER_H
 #define CALLCONTAINER_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <MWidgetController>
+#include <QList>
 #include "cellularaction.h"
 
+class ClirHandler;
+class DrillDownListItem;
+class MGConfItem;
+class MLabel;
+class MLinearLayoutPolicy;
 class MWidget;
+class SettingsItem;
 
+// the settings of the call page that need a working SIM
 class CallContainer : public MWidgetController    // sizeof 0x40
 {
     Q_OBJECT
 
 public:
-    enum WidgetIndex { WidgetIndex_0 };    // values unknown
+    // position in the layout; the names are guesses
+    enum WidgetIndex {
+        CallWaitingIndex = 0,
+        UncIndex = 1,
+        ForwardingIndex = 2,
+        ClirIndex = 3,
+        ClipIndex = 4
+    };
 
-public:
-    explicit CallContainer(MWidget *);
+    explicit CallContainer(MWidget *parent = 0);
     virtual ~CallContainer();
+
     virtual void retranslateUi();
+    void toggleCallWaiting(bool active);
+    void initCallWaiting();
+    void removeCallWaiting();
+    void dismissClirWidget();
 
 signals:
     void callWidgetToggled(bool);
@@ -36,15 +53,18 @@ private slots:
     void uncValueChanged();
     void clirChanged();
 
-public:
-    void toggleCallWaiting(bool);    // ?
-    void initCallWaiting();    // ?
-    void removeCallWaiting();    // ?
-    void dismissClirWidget();    // ?
-    void updateInitPhase(CallContainer::WidgetIndex);    // ?
-
 private:
-    // members: see notes
+    void updateInitPhase(CallContainer::WidgetIndex index);
+
+    ClirHandler *m_clirHandler;         // 0x1c
+    MWidgetController *m_clirWidget;    // 0x20, owned by m_clirHandler
+    MLabel *m_clipItem;                 // 0x24
+    MLinearLayoutPolicy *m_policy;      // 0x28
+    SettingsItem *m_callWaiting;        // 0x2c
+    SettingsItem *m_unc;                // 0x30
+    DrillDownListItem *m_forwarding;    // 0x34
+    MGConfItem *m_uncConf;              // 0x38
+    QList<WidgetIndex> m_initList;      // 0x3c, widgets that wait for the network
 };
 
 #endif

@@ -1,8 +1,6 @@
 #ifndef CELLULARIF_H
 #define CELLULARIF_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <CellularQt/SupplementaryServices>
 #include <QObject>
 #include <QString>
@@ -10,13 +8,16 @@
 
 using namespace Cellular;
 
+// runs one CellularAction at a time on the modem
 class CellularIf : public QObject    // sizeof 0x20
 {
     Q_OBJECT
 
 public:
-    explicit CellularIf(QObject *);
+    explicit CellularIf(QObject *parent = 0);
     virtual ~CellularIf();
+
+    void handleAction(CellularAction action);
 
 signals:
     void callForwardingCheckComplete(CellularAction::DivertType, bool, QString, int, bool);
@@ -43,18 +44,17 @@ private slots:
     void cellularClirCheckComplete(SupplementaryServices::ClirStatus clirStatus, SupplementaryServices::Error error);
     void cellularClipCheckComplete(bool result, SupplementaryServices::Error error);
 
-public:
-    void handleAction(CellularAction);    // ?
-    void handleError(Cellular::SupplementaryServices::Error);    // ?
-    void mapDivertType();    // ?
-    void mapDivertType(CellularAction::DivertType);    // ?
-    void mapClirStatus(Cellular::SupplementaryServices::ClirStatus);    // ?
-    void mapSSError(Cellular::SupplementaryServices::Error);    // ?
-    void tryLater(Cellular::SupplementaryServices::Error);    // ?
-    void simulateError(Cellular::SupplementaryServices::Error);    // ?
-
 private:
-    // members: see notes
+    bool handleError(Cellular::SupplementaryServices::Error error);
+    Cellular::SupplementaryServices::DivertServiceCode mapDivertType();
+    static Cellular::SupplementaryServices::DivertServiceCode mapDivertType(CellularAction::DivertType type);
+    static CellularIfConstants::ClirStatus mapClirStatus(Cellular::SupplementaryServices::ClirStatus status);
+    static CellularIfConstants::SSError mapSSError(Cellular::SupplementaryServices::Error error);
+    bool tryLater(Cellular::SupplementaryServices::Error error);
+    Cellular::SupplementaryServices::Error simulateError(Cellular::SupplementaryServices::Error error);
+
+    SupplementaryServices *m_services;    // 0x8
+    CellularAction m_action;              // 0xc
 };
 
 #endif

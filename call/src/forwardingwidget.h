@@ -14,7 +14,7 @@ class ForwardingWidget : public DcpWidget    // sizeof 0x38
     Q_OBJECT
 
 public:
-    explicit ForwardingWidget(QGraphicsWidget *);
+    explicit ForwardingWidget(QGraphicsWidget *parent = 0);
     virtual ~ForwardingWidget() {}
     virtual void retranslateUi();
     virtual bool back();
