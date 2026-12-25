@@ -1,10 +1,10 @@
 #ifndef SIMCHECKER_H
 #define SIMCHECKER_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <CellularQt/SIM>
 #include <QObject>
+
+class MceIf;
 
 using namespace Cellular;
 using namespace Cellular::SIM;
@@ -14,11 +14,22 @@ class SimChecker : public QObject    // sizeof 0x10
     Q_OBJECT
 
 public:
-    enum Status { Status_0 };    // values unknown
+    // the names are guesses, the values are not
+    enum Status {
+        NoSim = 0,
+        CodeRequired = 1,
+        Ready = 2,
+        SimLocked = 3,
+        Rejected = 4,
+        NotReady = 5,
+        Offline = 6
+    };
 
-public:
-    explicit SimChecker(QObject *);
+    explicit SimChecker(QObject *parent = 0);
     virtual ~SimChecker() {}
+
+    SimChecker::Status simStatus();
+    bool isCalling();
 
 signals:
     void statusChange(SimChecker::Status s);
@@ -29,12 +40,9 @@ private slots:
     void statusChanged(SIMStatus::Status s);
     void offlineChanged(bool offline);
 
-public:
-    void simStatus();    // ?
-    void isCalling();    // ?
-
 private:
-    // members: see notes
+    MceIf *m_mceIf;                // 0x8
+    SIMStatus::Status m_status;    // 0xc, -1 until known
 };
 
 #endif
