@@ -5,6 +5,7 @@ Page "My Nokia": subscribe by SMS. Complete.
 ## Evidence
 
 - Compiler: Madde gcc 4.4.1, `-O2 -fno-omit-frame-pointer -fPIC -fvisibility=hidden -fvisibility-inlines-hidden`.
+- Other flags on the moc units, functions still equal of 15: -Os 3, -O1 0, -O3 1, -fomit-frame-pointer 0, -fno-exceptions 14, without QT_NO_DEBUG 10, not PIC 2, -fno-strict-overflow 15, -fno-strict-aliasing 11, -fstack-protector 15.
 - interfaceVersion returns 9: built with the older libduicontrolpanel headers, the ones of the SDK (DCPINC).
 - NEEDED has no libm, pthread or meegotouchsettings: linked with --as-needed.
 

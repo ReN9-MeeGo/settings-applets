@@ -5,6 +5,7 @@ Page "SIM card" (PIN query, SIM lock). Package cellular-adaptation-ui 0.58.0.
 ## Evidence
 
 - Compiler: Madde gcc 4.4.1, `-O2 -fno-omit-frame-pointer -fPIC`. Every moc unit is equal with these flags.
+- Other flags on the same generated units (`./run sim flagtest`), functions still equal of 82: -Os 26, -O1 15, -O3 9, -fomit-frame-pointer 15, -fno-exceptions 77, without QT_NO_DEBUG 69, not PIC 24, -fvisibility=hidden 42, -fvisibility-inlines-hidden 82, -fno-strict-overflow 82, -fno-strict-aliasing 69, -fstack-protector 82. Flags that change nothing here cannot be told apart by these units.
 - interfaceVersion returns 10, so the 0.14.7.1 headers of libduicontrolpanel are used.
 - RPATH: `/usr/lib`
 

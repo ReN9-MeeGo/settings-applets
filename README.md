@@ -33,6 +33,10 @@ notes/packages.md splits the work that is left.
     common-cellular/       classes shared by the cellular applets
     include/compat/        headers for all targets
 
+The open applets (../controlpanelapplets-pr13) need `-fno-strict-overflow`. The generated units cannot
+show it: they are the same with and without. If a comparison differs in its operands, try it with
+`XFLAGS` or with other includes in front.
+
 ## Writing a unit
 
 Start with `<target>/notes/target.md`, then for one unit:

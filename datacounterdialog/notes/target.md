@@ -5,6 +5,7 @@ Library with the call timers and data counters. Used by call, network and counte
 ## Evidence
 
 - Compiler: Madde gcc 4.4.1, `-O2 -fno-omit-frame-pointer -fPIC`. Every moc unit is equal with these flags.
+- Other flags on the same generated units (`./run datacounterdialog flagtest`), functions still equal of 44: -Os 16, -O1 8, -O3 3, -fomit-frame-pointer 8, -fno-exceptions 38, without QT_NO_DEBUG 35, not PIC 13, -fvisibility=hidden 26, -fvisibility-inlines-hidden 42, -fno-strict-overflow 44, -fno-strict-aliasing 36, -fstack-protector 44. Flags that change nothing here cannot be told apart by these units.
 - No DcpAppletIf in this library.
 - SONAME: `libdatacounterdialog.so.1`
 

@@ -5,6 +5,7 @@ Page "Counters", a frame around libdatacounterdialog. Package cellular-adaptatio
 ## Evidence
 
 - Compiler: Madde gcc 4.4.1, `-O2 -fno-omit-frame-pointer -fPIC`. Every moc unit is equal with these flags.
+- Other flags on the same generated units (`./run counters flagtest`), functions still equal of 14: -Os 4, -O1 3, -O3 2, -fomit-frame-pointer 3, -fno-exceptions 12, without QT_NO_DEBUG 12, not PIC 5, -fvisibility=hidden 8, -fvisibility-inlines-hidden 14, -fno-strict-overflow 14, -fno-strict-aliasing 12, -fstack-protector 14. Flags that change nothing here cannot be told apart by these units.
 - interfaceVersion returns 10, so the 0.14.7.1 headers of libduicontrolpanel are used.
 - RPATH: `/usr/lib`
 

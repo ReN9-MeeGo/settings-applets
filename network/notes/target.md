@@ -5,7 +5,7 @@ Page "Mobile network" (operator, network mode, data). Package cellular-adaptatio
 ## Evidence
 
 - Compiler: Madde gcc 4.4.1, `-O2 -fno-omit-frame-pointer -fPIC`. Every moc unit is equal with these flags.
-- Other flags on the same generated units (`./run network flagtest`), functions still equal of 118: -Os 36. Flags that change nothing here cannot be told apart by these units.
+- Other flags on the same generated units (`./run network flagtest`), functions still equal of 118: -Os 36, -O1 15, -O3 8, -fomit-frame-pointer 15, -fno-exceptions 108, without QT_NO_DEBUG 95, not PIC 29, -fvisibility=hidden 64, -fvisibility-inlines-hidden 116, -fno-strict-overflow 118, -fno-strict-aliasing 95, -fstack-protector 118. Flags that change nothing here cannot be told apart by these units.
 - interfaceVersion returns 10, so the 0.14.7.1 headers of libduicontrolpanel are used.
 
 ## Units

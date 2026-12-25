@@ -5,6 +5,7 @@ Date picker library, prelinked at 0x488e0000, hidden visibility.
 ## Evidence
 
 - Compiler: Madde gcc 4.4.1, `-O2 -fno-omit-frame-pointer -fPIC -fvisibility=hidden -fvisibility-inlines-hidden`. Every moc and mgen unit is equal with these flags.
+- Other flags on the same generated units (`./run datepicker2 flagtest`), functions still equal of 290: -Os 10, -O1 0, -O3 35, -fomit-frame-pointer 0, -fno-exceptions 245, without QT_NO_DEBUG 279, not PIC 146, -fno-strict-overflow 290, -fno-strict-aliasing 121, -fstack-protector 290. Flags that change nothing here cannot be told apart by these units.
 - No DcpAppletIf in this library.
 - SONAME: `libdatepicker2.so.0`
 - XDEFS: `'-DM_LIBRARY_NAME="libdatepicker2"'` (string in the registration of the styles)
