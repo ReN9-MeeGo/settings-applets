@@ -7,3 +7,4 @@ MOC_START := 0x519f8
 SHARED := ../common-cellular
 RPATH := /usr/lib
 XINC := -I$(CURDIR)/../datacounterdialog/src
+XDEFS := '-DM_LIBRARY_NAME="libcallapplet"'
