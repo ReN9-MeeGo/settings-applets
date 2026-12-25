@@ -1,25 +1,22 @@
 #ifndef STORAGEWIDGET_H
 #define STORAGEWIDGET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <MStylableWidget>
-#include <QString>
 
-class QGraphicsItem;
+class StorageData;
 
+//! Storage row with a title, the usage and a progress bar.
 class StorageWidget : public MStylableWidget    // sizeof 0x20
 {
-
 public:
-    StorageWidget(const char *, QString, QGraphicsItem *);
+    StorageWidget(const char *path, QString title, QGraphicsItem *parent = 0);
     virtual ~StorageWidget();
 
-public:
-    void storageData() const;    // ?
+    StorageData *storageData() const;
 
 private:
-    // members: see notes
+    class Private;
+    Private *d;     // 0x1c
 };
 
 #endif
