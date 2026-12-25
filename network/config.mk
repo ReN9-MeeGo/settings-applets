@@ -5,3 +5,4 @@ UNITS_START := 0x18f5c
 UNITS_END := 0x52f90
 MOC_START := 0x502e8
 SHARED := ../common-cellular
+XINC := -I$(CURDIR)/../datacounterdialog/src

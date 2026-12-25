@@ -20,6 +20,8 @@ The originals are not in git. `make originals` copies them from the extracted pa
 Paths of the toolchain, sysroot and libraries are variables at the top of `target.mk`.
 There is no `clean` goal: `build/` holds only generated files.
 
+notes/packages.md splits the work that is left.
+
 ## Layout
 
     <target>/config.mk     library name, package, flags, unit borders, shared directories
@@ -38,7 +40,8 @@ Start with `<target>/notes/target.md`, then for one unit:
 1. Read `decomp/<unit>.txt`. For arguments and constants use `./run T disaddr <address|name>`;
    Ghidra loses float arguments, bool arguments and strings behind PIC offsets.
    `./run T metadump` gives signals, slots and vtable slots, `./run T vt <class>` a vtable.
-2. Complete the draft header: moc order of signals and slots, member offsets as `// 0x18`
+2. Complete the draft header (made by `genheaders`; `--force` rewrites only files with "DRAFT made by",
+   so remove that line when you edit one): moc order of signals and slots, member offsets as `// 0x18`
    comments, `// sizeof 0x1c` after the class line. `./run T layoutcheck` checks both.
 3. Write `src/<unit>.cpp` with the functions in reverse address order (gcc 4.4 emits them so).
 4. `make T=<target> quick U=<unit> V=-v`. "missing" next to "ours" usually means that a function
@@ -52,6 +55,10 @@ A function that cannot be matched is allowed only with proof. Put `// NONMATCHIN
 above it after `./run T bisim <unit> <name>` says `RESULT: equal` (add `-r` if it returns a value,
 `-rfN` for floats) and semcheck and the strings agree. bisim runs both versions side by side over
 every path, exceptions included; `bisimtest` changes one word at a time to show that it notices.
+
+When a whole target is written, link it and run `./run T relcmp target/LIB build/LIB -v` and
+`./run T mocdata target/LIB build/LIB`: they compare every word of the two libraries, data included.
+`libmutate` tests relcmp the way bisimtest tests bisim. `symorder` lists functions in another order.
 
 Rules: names that are not in the binary (moc, RTTI, exports, strings) are guesses and belong in the
 notes. `//%` texts are not in the binary, so leave them out. No originals and no binaries in git.

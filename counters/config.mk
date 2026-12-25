@@ -6,3 +6,4 @@ UNITS_END := 0x3cec
 MOC_START := 0x3984
 SHARED := ../common-cellular
 RPATH := /usr/lib
+XINC := -I$(CURDIR)/../datacounterdialog/src
