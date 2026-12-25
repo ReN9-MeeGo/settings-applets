@@ -1,19 +1,23 @@
 #ifndef SELECTIONWIDGET_H
 #define SELECTIONWIDGET_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <DcpWidget>
 
+class HeaderWidget;
+class MLinearLayoutPolicy;
+class OperatorContainer;
 class QGraphicsWidget;
+class SelectionModeWidget;
 
+// page for the network operator selection
 class SelectionWidget : public DcpWidget    // sizeof 0x30
 {
     Q_OBJECT
 
 public:
-    explicit SelectionWidget(QGraphicsWidget *);
+    explicit SelectionWidget(QGraphicsWidget *parent = 0);
     virtual ~SelectionWidget();
+
     virtual void retranslateUi();
     virtual bool back();
 
@@ -22,12 +26,14 @@ private slots:
     void automaticSelected();
     void setSpinner(bool start);
 
-public:
-    void initWidget();    // ?
-    void showOperatorContainer(bool);    // ?
-
 private:
-    // members: see notes
+    void initWidget();
+    void showOperatorContainer(bool show);
+
+    MLinearLayoutPolicy *m_policy;               // 0x20
+    SelectionModeWidget *m_modeWidget;           // 0x24
+    OperatorContainer *m_operatorContainer;      // 0x28
+    HeaderWidget *m_header;                      // 0x2c
 };
 
 #endif

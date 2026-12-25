@@ -2,17 +2,23 @@
 #define SIMLOGIC_H
 
 #include <CellularQt/SIM>
+#include <QDBusConnection>
+#include <QDBusInterface>
 #include <QObject>
 #include <QString>
 #include <simlock.h>
+#include "debug.h"
 #include "simchecker.h"
 
 using namespace Cellular;
 using namespace Cellular::SIM;
 using namespace simlock;
 
-class QDBusInterface;
 class SimContainer;
+
+#define PIN_SERVICE "com.nokia.cellui.pin"
+#define PIN_PATH "/com/nokia/cellui/pin"
+#define PIN_INTERFACE "com.nokia.cellui.pin.PinCodeQuery"
 
 // The PIN query service of celluid.
 class PinQueryInterface : public QObject    // sizeof 0xc
@@ -20,13 +26,41 @@ class PinQueryInterface : public QObject    // sizeof 0xc
     Q_OBJECT
 
 public:
-    PinQueryInterface(const QString &service, QObject *parent = 0);
-    virtual ~PinQueryInterface() {}
+    PinQueryInterface(const QString &service, QObject *parent) :
+        QObject(parent)
+    {
+        Q_UNUSED(service);
+        TRACE;
+        m_interface = new QDBusInterface(PIN_SERVICE, PIN_PATH, PIN_INTERFACE, QDBusConnection::systemBus(), this);
+        connect(m_interface, SIGNAL(PinQueryEnabled(int)), this, SIGNAL(PinQueryEnabled(int)));
+        connect(m_interface, SIGNAL(SimLockUnlockComplete(bool)), this, SIGNAL(SimLockUnlockComplete(bool)));
+    }
 
-    bool isValid();
-    void EnablePinQuery(bool enable);
-    void SimLockUnlock();
-    void ChangePinCode();
+    bool isValid()
+    {
+        TRACE << m_interface->isValid();
+        return m_interface->isValid();
+    }
+
+    void EnablePinQuery(bool enable)
+    {
+        TRACE << enable;
+        m_interface->call("EnablePinQuery", enable);
+    }
+
+    void SimLockUnlock()
+    {
+        TRACE;
+        m_interface->call("SimLockUnlock");
+    }
+
+    void ChangePinCode()
+    {
+        TRACE;
+        m_interface->call("ChangePinCode");
+    }
+
+    virtual ~PinQueryInterface() {}
 
 signals:
     void PinQueryEnabled(int);

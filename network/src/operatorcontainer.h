@@ -1,26 +1,29 @@
 #ifndef OPERATORCONTAINER_H
 #define OPERATORCONTAINER_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
+#include <CellularQt/NetworkRegistration>
 #include <MWidgetController>
 #include <QList>
+#include "operatorlist.h"
 
-class OperatorEntry;
+using namespace Cellular;
+
 class QGraphicsItem;
 
+// search for operators and manual selection of one
 class OperatorContainer : public MWidgetController    // sizeof 0x2c
 {
     Q_OBJECT
 
 public:
-    explicit OperatorContainer(QGraphicsItem *);
+    explicit OperatorContainer(QGraphicsItem *parent);
     virtual ~OperatorContainer();
+
     virtual void retranslateUi();
 
 signals:
-    void searchingOperators(bool);
-    void selectionError(int);
+    void searchingOperators(bool searching);
+    void selectionError(int code);
 
 public slots:
     void manualSelectionActivated();
@@ -36,23 +39,16 @@ private slots:
     void selectOperatorFailed();
     void selectOperatorCanceled();
 
-public:
-    void populateNetworkList(QList<OperatorEntry>, int);    // ?
-    void setSearching(bool);
-    void manualMode();    // ?
-
 private:
-    // members: see notes
-};
+    void populateNetworkList(QList<OperatorEntry> operators, int selected);
+    void setSearching(bool searching);
+    bool manualMode();
 
-class OperatorEntry
-{
-
-public:
-    ~OperatorEntry();
-
-private:
-    // members: see notes
+    NetworkRegistration *m_registration;    // 0x1c
+    OperatorList *m_operatorList;           // 0x20
+    bool m_searching;                       // 0x24, not set by the constructor
+    bool m_showCurrent;                     // 0x25
+    int m_selected;                         // 0x28
 };
 
 #endif

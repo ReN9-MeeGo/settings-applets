@@ -1,48 +1,14 @@
 #include "simlogic.h"
 
 #include <MBanner>
-#include <QDBusConnection>
-#include <QDBusInterface>
 #include "dcpsim.h"
-#include "debug.h"
 #include "simcontainer.h"
 
-#define PIN_SERVICE "com.nokia.cellui.pin"
-#define PIN_PATH "/com/nokia/cellui/pin"
-#define PIN_INTERFACE "com.nokia.cellui.pin.PinCodeQuery"
-
-bool PinQueryInterface::isValid()
+// The original makes a QString of the method name and does not use it.
+static inline PinQueryInterface *named(PinQueryInterface *pinQuery, const QString &method)
 {
-    TRACE << m_interface->isValid();
-    return m_interface->isValid();
-}
-
-PinQueryInterface::PinQueryInterface(const QString &service, QObject *parent) :
-    QObject(parent)
-{
-    Q_UNUSED(service);
-    TRACE;
-    m_interface = new QDBusInterface(PIN_SERVICE, PIN_PATH, PIN_INTERFACE, QDBusConnection::systemBus(), this);
-    connect(m_interface, SIGNAL(PinQueryEnabled(int)), this, SIGNAL(PinQueryEnabled(int)));
-    connect(m_interface, SIGNAL(SimLockUnlockComplete(bool)), this, SIGNAL(SimLockUnlockComplete(bool)));
-}
-
-void PinQueryInterface::EnablePinQuery(bool enable)
-{
-    TRACE << enable;
-    m_interface->call("EnablePinQuery", enable);
-}
-
-void PinQueryInterface::SimLockUnlock()
-{
-    TRACE;
-    m_interface->call("SimLockUnlock");
-}
-
-void PinQueryInterface::ChangePinCode()
-{
-    TRACE;
-    m_interface->call("ChangePinCode");
+    Q_UNUSED(method);
+    return pinQuery;
 }
 
 SimLogic::SimLogic(SimContainer *container, QObject *parent) :
@@ -110,13 +76,6 @@ void SimLogic::onSimCheckerStatusChanged(SimChecker::Status status)
     m_container->showActivateSimItem(false);
 
     switch (int(status)) {
-    case SimChecker::CodeRequired:
-        m_container->showPinRequestItem(false);
-        break;
-    case SimChecker::SimLocked:
-        m_container->showErrorItem("");
-        m_container->showUnlockSimItem(true);
-        break;
     case -1:
     case SimChecker::NoSim:
     case SimChecker::NotReady:
@@ -127,6 +86,13 @@ void SimLogic::onSimCheckerStatusChanged(SimChecker::Status status)
     case SimChecker::Rejected:
     case SimChecker::Offline:
         m_container->showErrorItem(errorText(status));
+        break;
+    case SimChecker::SimLocked:
+        m_container->showErrorItem("");
+        m_container->showUnlockSimItem(true);
+        break;
+    case SimChecker::CodeRequired:
+        m_container->showPinRequestItem(false);
         break;
     case SimChecker::Ready:
         break;
@@ -191,8 +157,7 @@ void SimLogic::onEnablePinRequested(bool toggleState)
 {
     TRACE << toggleState;
     if (m_pinQuery->isValid()) {
-        QString method("EnablePinQuery");
-        m_pinQuery->EnablePinQuery(toggleState);
+        named(m_pinQuery, "EnablePinQuery")->EnablePinQuery(toggleState);
     } else {
         qWarning() << Q_FUNC_INFO << "No interface to PIN query!";
     }
@@ -202,8 +167,7 @@ void SimLogic::onUnlockRequested()
 {
     TRACE;
     if (m_pinQuery->isValid()) {
-        QString method("SimLockUnlock");
-        m_pinQuery->SimLockUnlock();
+        named(m_pinQuery, "SimLockUnlock")->SimLockUnlock();
     } else {
         qWarning() << Q_FUNC_INFO << "No interface to PIN query!";
     }
@@ -213,8 +177,7 @@ void SimLogic::onChangePinRequested()
 {
     TRACE;
     if (m_pinQuery->isValid()) {
-        QString method("ChangePinCode");
-        m_pinQuery->ChangePinCode();
+        named(m_pinQuery, "ChangePinCode")->ChangePinCode();
     } else {
         qWarning() << Q_FUNC_INFO << "No interface to PIN query!";
     }

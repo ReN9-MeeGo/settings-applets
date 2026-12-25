@@ -16,7 +16,7 @@ class DataCounterWidget : public DcpWidget    // sizeof 0x34
     Q_OBJECT
 
 public:
-    DataCounterWidget(bool, QGraphicsWidget *);
+    DataCounterWidget(bool, QGraphicsWidget * = 0);
     virtual ~DataCounterWidget();
     virtual void retranslateUi();
     virtual bool back();
