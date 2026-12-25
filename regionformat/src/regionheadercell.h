@@ -1,20 +1,27 @@
 #ifndef REGIONHEADERCELL_H
 #define REGIONHEADERCELL_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <MBasicListItem>
 #include <MLabel>
 #include <MSeparator>
 #include <QGraphicsLinearLayout>
 
-class RegionHeaderCell : public MBasicListItem
+//! Header of a group in the list.
+class RegionHeaderCell : public MBasicListItem    // sizeof 0x20
 {
     Q_OBJECT
 
 public:
-    virtual ~RegionHeaderCell() {}
-    virtual QGraphicsLayout *createLayout() 
+    RegionHeaderCell() :
+        MBasicListItem(MBasicListItem::SingleTitle)
+    {
+        titleLabelWidget()->setContentsMargins(0, 0, 0, 0);
+        titleLabelWidget()->setStyleName("CommonGroupHeaderInverted");
+        setStyleName("CommonGroupHeaderPanelInverted");
+    }
+
+protected:
+    virtual QGraphicsLayout *createLayout()
     {
         QGraphicsLinearLayout *layout = new QGraphicsLinearLayout(Qt::Horizontal, this);
         layout->setContentsMargins(0, 0, 0, 0);
@@ -27,9 +34,6 @@ public:
         layout->addItem(titleLabelWidget());
         return layout;
     }
-
-private:
-    // members: see notes
 };
 
 #endif

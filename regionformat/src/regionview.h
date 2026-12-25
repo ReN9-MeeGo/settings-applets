@@ -1,19 +1,41 @@
 #ifndef REGIONVIEW_H
 #define REGIONVIEW_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
-#include <MAbstractCellCreator>
-#include <MSheet>
-#include <MStylableWidget>
-#include <QModelIndex>
 #include "regioncell.h"
 #include "regionheadercell.h"
+#include <MAbstractCellCreator>
+#include <MSheet>
+#include <QModelIndex>
 
 class MDismissEvent;
-class MWidget;
-class MWidgetRecycler;
+class MList;
+class QGraphicsLinearLayout;
 
+//! Creates the headers of the groups.
+class RegionContentHeaderCreator : public MAbstractCellCreator<RegionHeaderCell>    // sizeof 0x14
+{
+public:
+    virtual MWidget *createCell(const QModelIndex &index, MWidgetRecycler &recycler) const;
+    virtual void updateCell(const QModelIndex &index, MWidget *cell) const;
+};
+
+//! Creates the regions, with the text of the live filter highlighted.
+class RegionContentItemCreator : public MAbstractCellCreator<RegionCell>    // sizeof 0x1c
+{
+public:
+    RegionContentItemCreator();
+
+    virtual MWidget *createCell(const QModelIndex &index, MWidgetRecycler &recycler) const;
+    virtual void updateCell(const QModelIndex &index, MWidget *cell) const;
+
+    void setHighlightText(const QString &text) { highlightText = text; }
+
+private:
+    QString highlightText;      // 0x14
+    QString highlightStyle;     // 0x18
+};
+
+//! Sheet to select a region.
 class RegionView : public MSheet    // sizeof 0x28
 {
     Q_OBJECT
@@ -21,8 +43,11 @@ class RegionView : public MSheet    // sizeof 0x28
 public:
     RegionView();
     virtual ~RegionView();
+
     virtual void retranslateUi();
-    virtual void dismissEvent(MDismissEvent *);
+
+protected:
+    virtual void dismissEvent(MDismissEvent *event);
 
 public slots:
     void liveFilteringTextChanged();
@@ -38,54 +63,23 @@ private slots:
     void acceptRegion();
     void hideVKB();
 
-public:
-    void initWidget();    // ?
-    void showTextEdit(bool);    // ?
-    void addHeader();    // ?
-    void scrollToSelected();    // ?
-    void getCurrentRegionIdx();    // ?
-    void translateModelIndex(const QModelIndex &);    // ?
-    void setDoneButtonEnabled(bool);
-    void callSelectCurrentRegion();    // ?
-    void getLayout();    // ?
-
 private:
-    // members: see notes
-};
+    void initWidget();
+    void addHeader();
+    void showTextEdit(bool show);
+    void scrollToSelected();
+    void setDoneButtonEnabled(bool enabled);
+    void callSelectCurrentRegion();
+    QModelIndex getCurrentRegionIdx();
+    //! Maps an index of the region model through the proxy models of the list
+    QModelIndex translateModelIndex(const QModelIndex &index);
+    QGraphicsLinearLayout *getLayout();
 
-class RegionContentHeaderCreator : public MAbstractCellCreator<RegionHeaderCell>
-{
-
-public:
-    virtual ~RegionContentHeaderCreator();
-    virtual MWidget *createCell(const QModelIndex &, MWidgetRecycler &) const;
-    virtual void updateCell(const QModelIndex &, MWidget *) const;    // ?
-
-private:
-    // members: see notes
-};
-
-class RegionContentItemCreator : public MAbstractCellCreator<RegionCell>    // sizeof 0x1c
-{
-
-public:
-    RegionContentItemCreator();
-    virtual ~RegionContentItemCreator();
-    virtual MWidget *createCell(const QModelIndex &, MWidgetRecycler &) const;
-    virtual void updateCell(const QModelIndex &, MWidget *) const;    // ?
-
-private:
-    // members: see notes
-};
-
-class TitleWidget : public MStylableWidget
-{
-
-public:
-    virtual ~TitleWidget();
-
-private:
-    // members: see notes
+    MList *list;                // 0x1c
+    int unused;                 // 0x20
+    bool selectionPending;      // 0x24
+    bool listInitialized;       // 0x25
+    bool regionAccepted;        // 0x26
 };
 
 #endif

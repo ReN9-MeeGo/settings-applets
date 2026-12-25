@@ -1,21 +1,48 @@
 #ifndef BUSINESSLOGIC_H
 #define BUSINESSLOGIC_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
+#include <MGConfItem>
 #include <QObject>
-#include <QString>
+#include <QStringList>
+#include <QTimer>
 
-class BusinessLogic : public QObject
+class MLocale;
+
+//! The settings of the applet and examples for them.
+class BusinessLogic : public QObject    // sizeof 0x78
 {
     Q_OBJECT
 
 public:
-    enum NumberFormat { NumberFormat_0 };    // values unknown
+    enum NumberFormat {
+        Latin = 0,
+        Arabic = 1
+    };
 
-public:
-    BusinessLogic();
+    static BusinessLogic *instance();
+
     virtual ~BusinessLogic();
+
+    void setRegion(const QString &region);
+    QString getRegion() const;
+
+    void setNumberFormat(BusinessLogic::NumberFormat format);
+    //! The same number in each of the formats
+    QStringList getNumberFormatEndonymList() const;
+
+    void setLcTime(const QString &locale);
+    void setLcCollate(const QString &locale);
+    void setLcNumeric(const QString &locale);
+    void setLcMonetary(const QString &locale);
+    QString getLcTime() const;
+    QString getLcCollate() const;
+    QString getLcNumeric() const;
+    QString getLcMonetary() const;
+
+    QString dateExample() const;
+    QString timeExample() const;
+    QString numberExample(double number) const;
+    QString currencyExample(double amount) const;
 
 signals:
     void regionChanged();
@@ -26,27 +53,18 @@ private slots:
     void timeoutSlot();
     void settingsChangedSlot();
 
-public:
-    void timeExample() const;    // ?
-    void currencyExample(double) const;    // ?
-    void instance();    // ?
-    void setRegion(const QString &);
-    void setNumberFormat(BusinessLogic::NumberFormat);
-    void setLcNumeric(const QString &);
-    void getNumberFormatEndonymList() const;    // ?
-    void setLcTime(const QString &);
-    void setLcCollate(const QString &);
-    void setLcMonetary(const QString &);
-    void getRegion() const;    // ?
-    void getLcTime() const;    // ?
-    void getLcCollate() const;    // ?
-    void getLcNumeric() const;    // ?
-    void getLcMonetary() const;    // ?
-    void dateExample() const;    // ?
-    void numberExample(double) const;    // ?
-
 private:
-    // members: see notes
+    BusinessLogic();
+
+    MLocale *locale;                // 0x8
+    QTimer settingsTimer;           // 0xc
+    MGConfItem regionItem;          // 0x24
+    MGConfItem userRegionItem;      // 0x30
+    MGConfItem userNumberItem;      // 0x3c
+    MGConfItem lcTimeItem;          // 0x48
+    MGConfItem lcCollateItem;       // 0x54
+    MGConfItem lcNumericItem;       // 0x60
+    MGConfItem lcMonetaryItem;      // 0x6c
 };
 
 #endif

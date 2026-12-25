@@ -1,39 +1,43 @@
 #ifndef REGIONMODEL_H
 #define REGIONMODEL_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <MAbstractItemModel>
-#include <QModelIndex>
-#include <QObject>
-#include <QString>
-#include <QVariant>
+#include <QStringList>
 
+class MLocaleBuckets;
+
+//! The regions, grouped by their first character.
 class RegionModel : public MAbstractItemModel    // sizeof 0x1c
 {
     Q_OBJECT
 
 public:
-    explicit RegionModel(QObject *);
+    explicit RegionModel(QObject *parent = 0);
     virtual ~RegionModel();
+
+    static RegionModel *instance();
+
     virtual int groupCount() const;
-    virtual int rowCountInGroup(int) const;
-    virtual QString groupTitle(int) const;
-    virtual QVariant itemData(int, int, int) const;
+    virtual int rowCountInGroup(int group) const;
+    virtual QString groupTitle(int group) const;
+    virtual QVariant itemData(int row, int group, int role = Qt::DisplayRole) const;
+
+    QModelIndex getIndex(const QString &region) const;
+    QString getRegionName(const QString &region) const;
+    //! Lets the views draw these rows again
+    void updateData(const QModelIndex &first, const QModelIndex &last);
+    void disableRetranslate(bool disable);
 
 public slots:
     void retranslateList();
 
-public:
-    void instance();    // ?
-    void populateModel();    // ?
-    void getIndex(const QString &) const;    // ?
-    void getRegionName(const QString &) const;    // ?
-    void updateData(const QModelIndex &, const QModelIndex &);    // ?
-    void disableRetranslate(bool);    // ?
-
 private:
-    // members: see notes
+    void populateModel();
+
+    QStringList names;          // 0xc
+    QStringList regions;        // 0x10
+    MLocaleBuckets *buckets;    // 0x14
+    bool retranslateDisabled;   // 0x18
 };
 
 #endif

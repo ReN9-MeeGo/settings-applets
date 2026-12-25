@@ -1,27 +1,27 @@
 #ifndef INFOITEM_H
 #define INFOITEM_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <MStylableWidget>
-#include <QString>
 
-class QGraphicsWidget;
+class MLabel;
 
+//! A title with a text below it.
 class InfoItem : public MStylableWidget    // sizeof 0x2c
 {
     Q_OBJECT
 
 public:
-    InfoItem(const QString &, QGraphicsWidget *);
+    explicit InfoItem(const QString &name, QGraphicsWidget *parent = 0);
     virtual ~InfoItem();
 
-public:
-    void setTitle(const QString &);
-    void setContent(const QString &);
+    void setTitle(const QString &title);
+    void setContent(const QString &content);
 
 private:
-    // members: see notes
+    QString unused1;        // 0x1c
+    QString unused2;        // 0x20
+    MLabel *titleLabel;     // 0x24
+    MLabel *contentLabel;   // 0x28
 };
 
 #endif

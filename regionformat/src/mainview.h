@@ -1,21 +1,24 @@
 #ifndef MAINVIEW_H
 #define MAINVIEW_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
-#include <DcpStylableWidget>
-#include <QString>
 #include "viewid.h"
+#include <DcpStylableWidget>
 
-class QGraphicsWidget;
+class DrillDownItem;
+class InfoItem;
+class MComboBox;
+class RegionModel;
+class WidgetList;
 
+//! Main page of the region format applet.
 class MainView : public DcpStylableWidget    // sizeof 0x44
 {
     Q_OBJECT
 
 public:
-    explicit MainView(QGraphicsWidget *);
+    explicit MainView(QGraphicsWidget *parent = 0);
     virtual ~MainView();
+
     virtual void retranslateUi();
     virtual bool pagePans() const;
     virtual QString title() const;
@@ -37,13 +40,20 @@ private slots:
     void createRegionModel();
     void refreshRegionButton();
 
-public:
-    void initWidget();    // ?
-    void refreshNumberFormatCBox();    // ?
-    void regionName();    // ?
-
 private:
-    // members: see notes
+    void initWidget();
+    void refreshNumberFormatCBox();
+    QString regionName();
+
+    WidgetList *settingList;        // 0x20
+    WidgetList *infoList;           // 0x24
+    DrillDownItem *regionCItem;     // 0x28
+    MComboBox *numberCBox;          // 0x2c
+    InfoItem *dateInfoItem;         // 0x30
+    InfoItem *timeInfoItem;         // 0x34
+    InfoItem *numberInfoItem;       // 0x38
+    InfoItem *currencyInfoItem;     // 0x3c
+    RegionModel *regionModel;       // 0x40
 };
 
 #endif
