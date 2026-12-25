@@ -99,7 +99,7 @@ void NetworkDataContainer::changeRoamingState(int index)
 {
     TRACE;
     m_storage->blockSignals(true);
-    m_storage->setValue(StorageKeys::RoamingPermission, m_roamingIndexes.key(index));
+    m_storage->setValue(StorageKeys::RoamingPermission, m_roamingIndexes.key(index, AlwaysAsk));
     m_storage->blockSignals(false);
 }
 

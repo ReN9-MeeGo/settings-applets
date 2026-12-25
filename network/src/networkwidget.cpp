@@ -258,15 +258,15 @@ QString NetworkWidget::infoText()
 {
     QString text("");
     switch (m_simStatus) {
+    case SimChecker::Rejected:
+    case SimChecker::NotReady:
+        text = qtTrId(DcpNetwork::SimErrorText);
+        break;
     case SimChecker::NoSim:
         text = qtTrId(DcpNetwork::NoSimInfo);
         break;
     case SimChecker::Offline:
         text = qtTrId(DcpNetwork::FlightModeText);
-        break;
-    case SimChecker::Rejected:
-    case SimChecker::NotReady:
-        text = qtTrId(DcpNetwork::SimErrorText);
         break;
     default:
         break;

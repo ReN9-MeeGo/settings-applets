@@ -152,7 +152,8 @@ bool OperatorList::setSpinner(bool on, int row)
     QModelIndex index = m_model->index(row, 0);
     if (!index.isValid())
         return false;
-    QStringList data = index.data().value<QStringList>();
+    QVariant value = index.data();
+    QStringList data = value.value<QStringList>();
     if (on)
         data[2] = "spin now!";
     else
