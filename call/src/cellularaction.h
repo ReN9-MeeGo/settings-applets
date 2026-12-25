@@ -13,7 +13,7 @@ public:
     // 0x14 bytes, copied by QList<CellularAction>; the names are guesses
     int type;           // 0x0
     int divertType;     // 0x4
-    bool activate;      // 0x8
+    int activate;       // 0x8
     QString number;     // 0xc
     int delay;          // 0x10
 };

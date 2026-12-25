@@ -32,7 +32,7 @@ public:
     void createContent();    // ?
 
 private:
-    void *unknown_20[7];    // 0x20
+    void *unknown_1c[8];    // 0x1c
     QDateTime member_3c;    // 0x3c
     // members: see notes
 };

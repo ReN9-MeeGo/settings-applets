@@ -1,7 +1,7 @@
 #ifndef ACTIONQUEUE_H
 #define ACTIONQUEUE_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
+// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
 
 #include <QObject>
 #include <QQueue>
@@ -45,7 +45,7 @@ public slots:
     void checkCallSettings();
     void checkDivert(CellularAction::DivertType);
     void checkConditionalDiverts();
-    void setDivert(CellularAction::DivertType divertType, bool activate = bool(), const QString &number = QString(), int delay = int());
+    void setDivert(CellularAction::DivertType divertType, bool activate = false, const QString &number = "", int delay = 0);
     void setWaiting(bool activate);
 
 private slots:
@@ -69,9 +69,14 @@ private slots:
     void playSound();
 
 private:
+    void *unknown_8;                    // 0x8
     QQueue<CellularAction> member_c;    // 0xc
-    QString member_1c;    // 0x1c
-    QQueue<QString> member_28;    // 0x28
+    void *unknown_10[3];                // 0x10
+    QString member_1c;                  // 0x1c
+    void *unknown_20[2];                // 0x20
+    QQueue<QString> member_28;          // 0x28
+    QString member_2c;                  // 0x2c
+    void *unknown_30;                   // 0x30
     // members: see notes
 };
 

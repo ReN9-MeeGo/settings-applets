@@ -1,7 +1,7 @@
 #ifndef APPDATAPAGE_H
 #define APPDATAPAGE_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
+// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
 
 #include <DcpWidget>
 #include "appdatalist.h"

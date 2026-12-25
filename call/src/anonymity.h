@@ -1,9 +1,11 @@
 #ifndef ANONYMITY_H
 #define ANONYMITY_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
+// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
 
 #include <QObject>
+#include <TelepathyQt4/Account>
+#include <TelepathyQt4/AccountManager>
 #include <TelepathyQt4/PendingOperation>
 
 class Anonymity : public QObject    // sizeof 0x14
@@ -30,7 +32,8 @@ public:
     void requestCallerIdSending();    // ?
 
 private:
-    // members: see notes
+    Tp::AccountManagerPtr member_8;    // 0x8
+    Tp::AccountPtr member_c;           // 0xc, type is a guess
 };
 
 #endif
