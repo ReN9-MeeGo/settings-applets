@@ -24,13 +24,6 @@ QVariantList EventFeedUpdateBrief::possibleValues() const
     return intervalTexts;
 }
 
-void EventFeedUpdateBrief::setValue(const QVariant &value)
-{
-    currentIndex = value.toInt();
-    updateIntervalItem.set(intervals[currentIndex]);
-    emit valuesChanged();
-}
-
 void EventFeedUpdateBrief::setValueFromGConfItem()
 {
     int interval = updateIntervalItem.value().toInt();
@@ -52,6 +45,13 @@ void EventFeedUpdateBrief::setValueFromGConfItem()
 QString EventFeedUpdateBrief::titleText() const
 {
     return qtTrId("qtn_home_events_settings_autoupdates_title");
+}
+
+void EventFeedUpdateBrief::setValue(const QVariant &value)
+{
+    currentIndex = value.toInt();
+    updateIntervalItem.set(intervals[currentIndex]);
+    emit valuesChanged();
 }
 
 QVariant EventFeedUpdateBrief::value() const

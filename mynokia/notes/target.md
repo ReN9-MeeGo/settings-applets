@@ -30,4 +30,4 @@ Page "My Nokia": subscribe by SMS. Complete.
 
 ## Open points
 
-- The order of a few functions inside a unit differs from the original (`./run mynokia symorder`): the destructors of SpinnerWidget and the short functions of MyNokiaApplet. The code is the same; other include orders and other headers did not change it.
+- `relcmp` finds every code word and the data sections equal; the functions are in the original order (`./run mynokia symorder`).

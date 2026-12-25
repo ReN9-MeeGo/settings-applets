@@ -43,7 +43,8 @@ Start with `<target>/notes/target.md`, then for one unit:
 2. Complete the draft header (made by `genheaders`; `--force` rewrites only files with "DRAFT made by",
    so remove that line when you edit one): moc order of signals and slots, member offsets as `// 0x18`
    comments, `// sizeof 0x1c` after the class line. `./run T layoutcheck` checks both.
-3. Write `src/<unit>.cpp` with the functions in reverse address order (gcc 4.4 emits them so).
+3. Write `src/<unit>.cpp` with the functions in reverse address order (gcc 4.4 emits them so,
+   with exceptions for small functions and the clones of destructors).
 4. `make T=<target> quick U=<unit> V=-v`. "missing" next to "ours" usually means that a function
    has no name in the original yet: `./run T pairnames --apply`, `make T=<target> rescan`, repeat.
 5. For a function that differs: `./run T cdiff <unit> <name>` (short), `fdiff` (side by side),
@@ -58,7 +59,9 @@ every path, exceptions included; `bisimtest` changes one word at a time to show 
 
 When a whole target is written, link it and run `./run T relcmp target/LIB build/LIB -v` and
 `./run T mocdata target/LIB build/LIB`: they compare every word of the two libraries, data included.
-`libmutate` tests relcmp the way bisimtest tests bisim. `symorder` lists functions in another order.
+`libmutate` tests relcmp the way bisimtest tests bisim. `symorder` lists units with functions in another
+order than the original; relcmp needs the same order for __tcf_N and destructors, and `permorder UNIT`
+finds a source order that gives it, usually in a few tries.
 
 Rules: names that are not in the binary (moc, RTTI, exports, strings) are guesses and belong in the
 notes. `//%` texts are not in the binary, so leave them out. No originals and no binaries in git.

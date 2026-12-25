@@ -2,6 +2,8 @@
 #include "mynokiawidget.h"
 #include <MAction>
 
+Q_EXPORT_PLUGIN2(mynokiaapplet, MyNokiaApplet)
+
 MyNokiaApplet::MyNokiaApplet()
 {
 }
@@ -23,9 +25,8 @@ QString MyNokiaApplet::title() const
     return qtTrId("qtn_myno_title");
 }
 
-DcpBrief *MyNokiaApplet::constructBrief(int)
+void MyNokiaApplet::init()
 {
-    return 0;
 }
 
 QVector<MAction *> MyNokiaApplet::viewMenuItems()
@@ -33,8 +34,7 @@ QVector<MAction *> MyNokiaApplet::viewMenuItems()
     return QVector<MAction *>();
 }
 
-void MyNokiaApplet::init()
+DcpBrief *MyNokiaApplet::constructBrief(int)
 {
+    return 0;
 }
-
-Q_EXPORT_PLUGIN2(mynokiaapplet, MyNokiaApplet)

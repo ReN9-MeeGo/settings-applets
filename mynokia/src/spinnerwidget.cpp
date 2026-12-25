@@ -15,23 +15,6 @@ void SpinnerWidget::showIt()
     }
 }
 
-void SpinnerWidget::createSpinner()
-{
-    static MWindow *window = MApplication::instance()->activeWindow();
-    if (window) {
-        int width = window->width();
-        int height = window->height();
-
-        spinner = new MProgressIndicator(0, MProgressIndicator::spinnerType);
-        spinner->setUnknownDuration(true);
-        spinner->setStyleName("CommonLargeSpinnerInverted");
-        spinner->setZValue(zValue() + 1);
-        window->scene()->addItem(spinner);
-        spinner->setPos(QPointF((width - spinner->size().width()) / 2, (height - spinner->size().height()) / 2));
-        setVisible(false);
-    }
-}
-
 SpinnerWidget::SpinnerWidget(QGraphicsItem *parent) :
     QGraphicsWidget(parent),
     spinner(0)
@@ -51,6 +34,23 @@ void SpinnerWidget::hideIt()
     if (spinner) {
         setVisible(false);
         spinner->setVisible(false);
+    }
+}
+
+void SpinnerWidget::createSpinner()
+{
+    static MWindow *window = MApplication::instance()->activeWindow();
+    if (window) {
+        int width = window->width();
+        int height = window->height();
+
+        spinner = new MProgressIndicator(0, MProgressIndicator::spinnerType);
+        spinner->setUnknownDuration(true);
+        spinner->setStyleName("CommonLargeSpinnerInverted");
+        spinner->setZValue(zValue() + 1);
+        window->scene()->addItem(spinner);
+        spinner->setPos(QPointF((width - spinner->size().width()) / 2, (height - spinner->size().height()) / 2));
+        setVisible(false);
     }
 }
 

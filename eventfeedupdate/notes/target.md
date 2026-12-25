@@ -26,5 +26,5 @@ Page "Event feed updates": one combo box. Complete.
 
 ## Open points
 
-- The order of a few functions inside a unit differs from the original (`./run eventfeedupdate symorder`): __tcf_0 and __tcf_1 (destructors of the two name tables of dcpwidgettypes.h), constructBrief and viewMenuItems. The code is the same; other include orders and other headers did not change it.
+- `relcmp` finds every code word and the data sections equal; the functions are in the original order (`./run eventfeedupdate symorder`).
 - .text is 28 bytes longer than in the original, all of it in the start-up code of the toolchain or the linker, not in a function of a unit.

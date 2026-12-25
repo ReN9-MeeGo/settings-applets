@@ -13,12 +13,12 @@ DcpWidget *EventFeedUpdateApplet::constructWidget(int)
     return NULL;
 }
 
-DcpBrief *EventFeedUpdateApplet::constructBrief(int)
-{
-    return new EventFeedUpdateBrief();
-}
-
 QVector<MAction *> EventFeedUpdateApplet::viewMenuItems()
 {
     return QVector<MAction *>(0);
+}
+
+DcpBrief *EventFeedUpdateApplet::constructBrief(int)
+{
+    return new EventFeedUpdateBrief();
 }
