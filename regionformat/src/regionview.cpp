@@ -122,26 +122,23 @@ RegionContentItemCreator::RegionContentItemCreator()
 
 void RegionContentItemCreator::updateCell(const QModelIndex &index, MWidget *cell) const
 {
-    if (!cell || !index.isValid()) {
-        return;
-    }
-    RegionCell *regionCell = qobject_cast<RegionCell *>(cell);
-    if (!regionCell) {
-        return;
-    }
-
-    QVariant data = index.data();
-    QStringList row = data.toStringList();
-    if (highlightText == "") {
-        regionCell->setTitle(row[0]);
-    } else {
-        QString title = row[0];
-        int position = title.indexOf(highlightText, 0, Qt::CaseInsensitive);
-        if (position != -1) {
-            title.insert(position + highlightText.length(), QString("</hi>"));
-            title.insert(position, QString("<hi>"));
+    if (cell && index.isValid()) {
+        RegionCell *regionCell = qobject_cast<RegionCell *>(cell);
+        if (regionCell) {
+            QVariant data = index.data();
+            QStringList row = data.toStringList();
+            if (highlightText == "") {
+                regionCell->setTitle(row[0]);
+            } else {
+                QString title = row[0];
+                int position = title.indexOf(highlightText, 0, Qt::CaseInsensitive);
+                if (position != -1) {
+                    title.insert(position + highlightText.length(), QString("</hi>"));
+                    title.insert(position, QString("<hi>"));
+                }
+                regionCell->setTitle(highlightStyle + title);
+            }
         }
-        regionCell->setTitle(highlightStyle + title);
     }
 }
 
@@ -207,13 +204,11 @@ void RegionView::showTextEdit(bool show)
         return;
     }
     MTextEdit *shown = dynamic_cast<MTextEdit *>(layout->itemAt(1));
-    if (show) {
-        if (!shown) {
-            editor->setVisible(true);
-            layout->insertItem(1, editor);
-            list->setLayoutPosition(M::TopCenterPosition);
-        }
-    } else if (shown) {
+    if (show && !shown) {
+        editor->setVisible(true);
+        layout->insertItem(1, editor);
+        list->setLayoutPosition(M::TopCenterPosition);
+    } else if (!show && shown) {
         list->setFocus();
         editor->setVisible(false);
         layout->removeAt(1);
@@ -237,7 +232,7 @@ void RegionView::addHeader()
 
 void RegionView::onItemClicked(const QModelIndex &index)
 {
-    if (getCurrentRegionIdx() != index) {
+    if (!(index == getCurrentRegionIdx())) {
         setDoneButtonEnabled(true);
     }
 }
@@ -276,16 +271,14 @@ QModelIndex RegionView::getCurrentRegionIdx()
 
 void RegionContentHeaderCreator::updateCell(const QModelIndex &index, MWidget *cell) const
 {
-    if (!cell || !index.isValid()) {
-        return;
+    if (cell && index.isValid()) {
+        RegionHeaderCell *headerCell = qobject_cast<RegionHeaderCell *>(cell);
+        if (headerCell) {
+            QVariant data = index.data();
+            QStringList row = data.toStringList();
+            headerCell->setTitle(row[0]);
+        }
     }
-    RegionHeaderCell *headerCell = qobject_cast<RegionHeaderCell *>(cell);
-    if (!headerCell) {
-        return;
-    }
-    QVariant data = index.data();
-    QStringList row = data.toStringList();
-    headerCell->setTitle(row[0]);
 }
 
 void RegionView::acceptRegion()

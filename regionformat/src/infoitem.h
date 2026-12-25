@@ -18,8 +18,8 @@ public:
     void setContent(const QString &content);
 
 private:
-    QString unused1;        // 0x1c
-    QString unused2;        // 0x20
+    void *unused1;          // 0x1c
+    void *unused2;          // 0x20
     MLabel *titleLabel;     // 0x24
     MLabel *contentLabel;   // 0x28
 };

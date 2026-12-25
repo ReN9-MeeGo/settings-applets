@@ -77,12 +77,17 @@ void BusinessLogic::setRegion(const QString &region)
 
 void BusinessLogic::setNumberFormat(BusinessLogic::NumberFormat format)
 {
-    if (format == Latin) {
+    switch (format) {
+    case Latin:
         setLcNumeric(latinLocale);
         userNumberItem.set(true);
-    } else if (format == Arabic) {
+        break;
+    case Arabic:
         setLcNumeric(arabicLocale);
         userNumberItem.unset();
+        break;
+    default:
+        break;
     }
 }
 
@@ -110,7 +115,8 @@ void BusinessLogic::setLcMonetary(const QString &locale)
 
 QString BusinessLogic::getRegion() const
 {
-    return regionItem.value().toString();
+    QString region = regionItem.value().toString();
+    return region;
 }
 
 QString BusinessLogic::getLcTime() const
@@ -138,8 +144,7 @@ QStringList BusinessLogic::getNumberFormatEndonymList() const
     MLocale latin(latinLocale);
     MLocale arabic(arabicLocale);
     QStringList list;
-    list.append(latin.formatNumber(12345));
-    list.append(arabic.formatNumber(12345));
+    list << latin.formatNumber(12345) << arabic.formatNumber(12345);
     return list;
 }
 

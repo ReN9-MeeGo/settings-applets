@@ -7,3 +7,4 @@ MOC_START := 0x1e6a8
 # textid has only data
 EXTRA := textid
 XDEFS := '-DM_LIBRARY_NAME="libregionformat"'
+XFLAGS := -fno-strict-overflow

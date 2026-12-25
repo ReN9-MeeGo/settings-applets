@@ -10,7 +10,7 @@
 class FuncBase    // sizeof 0x4
 {
 public:
-    virtual ~FuncBase();
+    virtual ~FuncBase() {}
     virtual bool operator()(QString &textId, QString &code) = 0;
 };
 

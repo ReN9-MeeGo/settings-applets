@@ -51,16 +51,18 @@ void RegionModel::populateModel()
 // UserRole + 1 and the filter role DecorationRole give the plain name
 QVariant RegionModel::itemData(int row, int group, int role) const
 {
+    int item = row;
     if (group >= 0 && row >= 0) {
-        row = buckets->origItemIndex(group, row);
+        item = buckets->origItemIndex(group, row);
     }
-    if (row < names.count()) {
+    if (item < names.count()) {
         if (role == Qt::UserRole + 1 || role == Qt::DecorationRole) {
-            return names.at(row);
+            QString name = names.at(item);
+            return name;
         } else if (role == Qt::DisplayRole) {
             QStringList data;
-            data.append(names.at(row));
-            data.append(regions.at(row));
+            data.append(names.at(item));
+            data.append(regions.at(item));
             return data;
         }
     }
@@ -75,7 +77,9 @@ QModelIndex RegionModel::getIndex(const QString &region) const
     }
     int bucket = buckets->bucketIndex(buckets->bucketName(names.at(row)));
     QModelIndex group = index(bucket, 0);
-    return index(buckets->bucketContent(bucket).indexOf(names.at(row)), 0, group);
+    QStringList content = buckets->bucketContent(bucket);
+    QModelIndex result = index(content.indexOf(names.at(row)), 0, group);
+    return result;
 }
 
 RegionModel::~RegionModel()

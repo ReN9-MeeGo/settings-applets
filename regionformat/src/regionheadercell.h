@@ -15,6 +15,11 @@ public:
     RegionHeaderCell() :
         MBasicListItem(MBasicListItem::SingleTitle)
     {
+        init();
+    }
+
+    void init()
+    {
         titleLabelWidget()->setContentsMargins(0, 0, 0, 0);
         titleLabelWidget()->setStyleName("CommonGroupHeaderInverted");
         setStyleName("CommonGroupHeaderPanelInverted");

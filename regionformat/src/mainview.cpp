@@ -126,9 +126,11 @@ QString MainView::regionName()
     QString region = BusinessLogic::instance()->getRegion();
     if (regionModel) {
         return regionModel->getRegionName(region);
+    } else {
+        RegionConf conf;
+        QString name = conf.fastRegionName(region);
+        return name;
     }
-    RegionConf conf;
-    return conf.fastRegionName(region);
 }
 
 void MainView::regionChangedSlot()

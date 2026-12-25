@@ -4,8 +4,14 @@
 #include <QStringList>
 #include <QTextStream>
 
-static const char *const configFile = "/usr/share/meegotouch/locationdatabase/meego-supported-regions.conf";
-static const char *const oldConfigFile = "/etc/meego-supported-regions.conf";
+// A struct, so that gcc loads the pointers instead of folding them
+static const struct {
+    const char *path;
+    const char *oldPath;
+} configFile = {
+    "/usr/share/meegotouch/locationdatabase/meego-supported-regions.conf",
+    "/etc/meego-supported-regions.conf"
+};
 
 // The translations hold variants of different length, separated by U+009C
 static QString translate(const QString &textId)
@@ -26,10 +32,6 @@ bool ListFillerFunc::operator()(QString &textId, QString &code)
 {
     m_regions.insert(translate(textId), code);
     return true;
-}
-
-FuncBase::~FuncBase()
-{
 }
 
 QVector<QPair<QString, QString> > RegionConf::getAvailableRegions()
@@ -54,19 +56,19 @@ void RegionConf::fillRegionList()
 
 QString RegionConf::fastRegionName(const QString &code)
 {
-    if (!regions.isEmpty()) {
-        return QString();
+    if (regions.isEmpty()) {
+        FinderFunc finder(code);
+        readRegionConfig(finder);
+        return finder.name();
     }
-    FinderFunc finder(code);
-    readRegionConfig(finder);
-    return finder.name();
+    return QString();
 }
 
 void RegionConf::readRegionConfig(FuncBase &func)
 {
-    QFile file(configFile);
+    QFile file(configFile.path);
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        file.setFileName(oldConfigFile);
+        file.setFileName(configFile.oldPath);
         if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
             return;
         }
@@ -75,7 +77,7 @@ void RegionConf::readRegionConfig(FuncBase &func)
     QTextStream stream(&file);
     while (!stream.atEnd()) {
         QString line = stream.readLine();
-        QStringList fields = line.split(" ");
+        QStringList fields = line.split(" ", QString::SkipEmptyParts);
         if (!func(fields[0], fields[1])) {
             break;
         }

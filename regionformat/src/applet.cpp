@@ -29,25 +29,30 @@ Applet::Applet() :
     currentView(View::None),
     referer(View::None)
 {
-    if (qApp && qApp->applicationName() == "Meego Startup Wizard") {
-        RegionModel::instance();
+    if (qApp) {
+        if (qApp->applicationName() == "Meego Startup Wizard") {
+            RegionModel::instance();
+        }
     }
 }
 
 QString Applet::title() const
 {
     QString text;
-    if (currentView == View::Region) {
+    switch (currentView) {
+    case View::Region:
         text = qtTrId(TextId::RegionViewTitle);
-    } else {
+        break;
+    default:
         text = qtTrId(TextId::AppletTitle);
+        break;
     }
     return text;
 }
 
 DcpStylableWidget *Applet::constructStylableWidget(int widgetId)
 {
-    MainView *view = 0;
+    DcpStylableWidget *view = 0;
     if (widgetId == View::Main) {
         view = new MainView;
         connect(view, SIGNAL(refererToChangeWidget(View::Id)), this, SLOT(refererToChangeWidgetSlot(View::Id)));

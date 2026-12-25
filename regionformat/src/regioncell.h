@@ -13,6 +13,11 @@ public:
     RegionCell() :
         MBasicListItem(MBasicListItem::SingleTitle)
     {
+        init();
+    }
+
+    void init()
+    {
         titleLabelWidget()->setStyleName("CommonSingleTitleInverted");
         setStyleName("CommonPanelInverted");
     }
