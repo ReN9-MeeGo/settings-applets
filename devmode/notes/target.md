@@ -11,6 +11,17 @@ Page "Developer mode".
 ## Units
 
 <!-- UNITS -->
+| unit | start | bytes | functions | unnamed | equal | state |
+|---|---|---|---|---|---|---|
+| globals | 9b8c | 152 | 2 | 1 |  | no draft |
+| devmodemain | 9c24 | 1392 | 11 |  |  | draft header |
+| devmodeapplet | a194 | 1020 | 23 |  |  | draft header |
+| devmodewidget | a590 | 17892 | 50 | 2 |  | draft header |
+| devmodestatus | eb74 | 1004 | 7 |  |  | draft header |
+| lineread | ef60 | 448 | 3 |  |  | no draft |
+| run | f120 | 380 | 3 | 1 |  | no draft |
+
+7 units with 22288 bytes; left: 7 units with 22288 bytes. Generated units: 5, all functions equal in 5.
 <!-- /UNITS -->
 
 ## Guesses and facts to keep in mind

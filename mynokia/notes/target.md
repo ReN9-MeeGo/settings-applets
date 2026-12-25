@@ -30,4 +30,4 @@ Page "My Nokia": subscribe by SMS. Complete.
 
 ## Open points
 
-- `relcmp` finds every code word and the data sections equal; the functions are in the original order (`./run mynokia symorder`).
+- `relcmp` finds every code word, .rodata and the data sections equal; the functions are in the original order (`./run mynokia symorder`).

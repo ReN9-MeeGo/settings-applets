@@ -11,6 +11,20 @@ Page "Date and time".
 ## Units
 
 <!-- UNITS -->
+| unit | start | bytes | functions | unnamed | equal | state |
+|---|---|---|---|---|---|---|
+| timezonemodel | 145fc | 27752 | 56 |  |  | draft header |
+| settings | 1b264 | 11940 | 34 |  |  | draft header |
+| autosyncbutton | 1e108 | 4212 | 17 | 1 |  | draft header |
+| dateview | 1f17c | 5128 | 33 | 1 |  | draft header |
+| timeview | 20584 | 9380 | 29 | 1 |  | draft header |
+| timezoneview | 22a28 | 17276 | 45 |  |  | draft header |
+| mainview | 26da4 | 7636 | 30 |  |  | draft header |
+| brief | 28b78 | 3448 | 11 | 3 |  | draft header |
+| drilllistitem | 298f0 | 1768 | 11 |  |  | draft header |
+| applet | 29fd8 | 3872 | 34 | 3 |  | draft header |
+
+10 units with 92412 bytes; left: 10 units with 92412 bytes. Generated units: 11, all functions equal in 11.
 <!-- /UNITS -->
 
 ## Guesses and facts to keep in mind

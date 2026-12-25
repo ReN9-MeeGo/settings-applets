@@ -12,6 +12,17 @@ Date picker library, prelinked at 0x488e0000, hidden visibility.
 ## Units
 
 <!-- UNITS -->
+| unit | start | bytes | functions | unnamed | equal | state |
+|---|---|---|---|---|---|---|
+| ampmbutton | 488f5508 | 2960 | 31 | 17 |  | draft header |
+| ampmbuttonview | 488f6098 | 868 | 12 | 6 |  | draft header |
+| datepicker | 488f63fc | 46836 | 151 | 52 | 3 | skeleton |
+| datetimepanel | 48901af0 | 3952 | 37 | 5 |  | draft header |
+| datetimepanelview | 48902a60 | 3324 | 16 | 4 |  | draft header |
+| scrollcanvas | 4890375c | 9188 | 52 | 5 |  | draft header |
+| timeformat | 48905b40 | 60 | 2 | 2 |  | no draft |
+
+7 units with 67188 bytes; left: 7 units with 67188 bytes. Generated units: 14, all functions equal in 14.
 <!-- /UNITS -->
 
 ## Guesses and facts to keep in mind

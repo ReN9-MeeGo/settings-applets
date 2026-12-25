@@ -11,6 +11,12 @@ Page "Counters", a frame around libdatacounterdialog. Package cellular-adaptatio
 ## Units
 
 <!-- UNITS -->
+| unit | start | bytes | functions | unnamed | equal | state |
+|---|---|---|---|---|---|---|
+| countersapplet | 2704 | 4560 | 25 | 1 |  | draft header |
+| countersbrief | 38d4 | 176 | 3 |  |  | draft header |
+
+2 units with 4736 bytes; left: 2 units with 4736 bytes. Generated units: 2, all functions equal in 2.
 <!-- /UNITS -->
 
 ## Guesses and facts to keep in mind

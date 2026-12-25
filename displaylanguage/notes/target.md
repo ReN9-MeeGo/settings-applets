@@ -11,6 +11,19 @@ Page "Language".
 ## Units
 
 <!-- UNITS -->
+| unit | start | bytes | functions | unnamed | equal | state |
+|---|---|---|---|---|---|---|
+| systemcontrol | e240 | 3872 | 11 |  |  | draft header |
+| regionconfreader | f160 | 2728 | 7 | 1 |  | draft header |
+| displaylangitem | fc08 | 936 | 11 |  |  | draft header |
+| message | ffb0 | 260 | 3 |  |  | no draft |
+| displaywidget | 100b4 | 22256 | 65 | 1 |  | draft header |
+| displaylangapplet | 157a4 | 1664 | 24 | 1 |  | draft header |
+| displaylangbrief | 15e24 | 540 | 3 |  |  | draft header |
+| dcpdisplaylangconf | 16040 | 22792 | 39 | 1 |  | draft header |
+| languagemodel | 1b948 | 14124 | 30 |  |  | draft header |
+
+9 units with 69172 bytes; left: 9 units with 69172 bytes. Generated units: 7, all functions equal in 7.
 <!-- /UNITS -->
 
 ## Guesses and facts to keep in mind

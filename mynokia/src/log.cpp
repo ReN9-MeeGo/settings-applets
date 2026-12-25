@@ -9,17 +9,17 @@ void logMessage(int type, const char *function, const char *format, ...)
     va_start(args, format);
 
     switch (type) {
+    case LogDebug:
+    default:
+        fprintf(stdout, "%s%s%s: ", "\033[1;32m\033[1m", function, LOG_NORMAL);
+        vfprintf(stdout, format, args);
+        break;
     case LogWarning:
         fprintf(stdout, "%s%s%s: ", "\033[1;31m", function, LOG_NORMAL);
         vfprintf(stdout, format, args);
         break;
     case LogCritical:
         fprintf(stdout, "%s%s%s: ", "\033[1;33m", function, LOG_NORMAL);
-        vfprintf(stdout, format, args);
-        break;
-    case LogDebug:
-    default:
-        fprintf(stdout, "%s%s%s: ", "\033[1;32m\033[1m", function, LOG_NORMAL);
         vfprintf(stdout, format, args);
         break;
     case LogFatal:

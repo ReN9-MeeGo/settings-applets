@@ -26,5 +26,5 @@ Page "Event feed updates": one combo box. Complete.
 
 ## Open points
 
-- `relcmp` finds every code word and the data sections equal; the functions are in the original order (`./run eventfeedupdate symorder`).
+- `relcmp` finds every code word, .rodata and the data sections equal; the functions are in the original order (`./run eventfeedupdate symorder`).
 - .text is 28 bytes longer than in the original, all of it in the start-up code of the toolchain or the linker, not in a function of a unit.

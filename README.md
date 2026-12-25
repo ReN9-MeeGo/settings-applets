@@ -61,7 +61,8 @@ When a whole target is written, link it and run `./run T relcmp target/LIB build
 `./run T mocdata target/LIB build/LIB`: they compare every word of the two libraries, data included.
 `libmutate` tests relcmp the way bisimtest tests bisim. `symorder` lists units with functions in another
 order than the original; relcmp needs the same order for __tcf_N and destructors, and `permorder UNIT`
-finds a source order that gives it, usually in a few tries.
+finds a source order that gives it, usually in a few tries. `.rodata` should be identical too: if only the
+strings are in another order, a switch or an if/else has its branches in another order.
 
 Rules: names that are not in the binary (moc, RTTI, exports, strings) are guesses and belong in the
 notes. `//%` texts are not in the binary, so leave them out. No originals and no binaries in git.
