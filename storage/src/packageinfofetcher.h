@@ -1,21 +1,21 @@
 #ifndef PACKAGEINFOFETCHER_H
 #define PACKAGEINFOFETCHER_H
 
-// Draft by hand from the exported names. "?" marks a return type that is not known yet.
-
 #include "appdatalist.h"
 #include <QObject>
 #include <QStringList>
 
-class AppDataList::PackageInfoFetcher : public QObject
+//! Finds the name, the icon and the data size of a package, one step per event loop run.
+class AppDataList::PackageInfoFetcher : public QObject  // sizeof 0x20
 {
     Q_OBJECT
 
 public:
     explicit PackageInfoFetcher(QObject *parent = 0);
 
-    void fetchInfo(const QString &);        // ?
-    void getPackageEntry() const;           // ?
+    void fetchInfo(const QString &package);
+    //! New entry with the result, 0 if there is no package
+    Entry *getPackageEntry() const;
 
 signals:
     void infoFilled();
@@ -26,13 +26,13 @@ private slots:
     void countStorageUse();
 
 private:
-    void crawlForDiskUsage(const char *);   // ?
+    quint64 crawlForDiskUsage(const char *path);
 
-    QString member_8;           // 0x8, all member names are unknown
-    QString member_c;           // 0xc
-    void *unknown_10[2];        // 0x10
-    QString member_18;          // 0x18
-    QStringList member_1c;      // 0x1c
+    QString package;            // 0x8
+    QString name;               // 0xc
+    quint64 size;               // 0x10
+    QString icon;               // 0x18
+    QStringList desktopFiles;   // 0x1c
 };
 
 #endif

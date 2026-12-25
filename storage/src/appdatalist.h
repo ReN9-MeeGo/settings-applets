@@ -1,25 +1,23 @@
 #ifndef APPDATALIST_H
 #define APPDATALIST_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <MList>
 
-class QGraphicsItem;
-
+//! List of the applications with the size of their data.
 class AppDataList : public MList    // sizeof 0x20
 {
-
 public:
     class Model;
     class Entry;
     class PackageInfoFetcher;
 
-    AppDataList(AppDataList::Model *, QGraphicsItem *);
+    explicit AppDataList(Model *model, QGraphicsItem *parent = 0);
     virtual ~AppDataList();
 
 private:
-    // members: see notes
+    class CellCreator;
+    class Private;
+    Private *d;     // 0x1c
 };
 
 #endif
