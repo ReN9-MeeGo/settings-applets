@@ -1,10 +1,9 @@
 #ifndef CALLTIMERSDIALOG_H
 #define CALLTIMERSDIALOG_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <MDialog>
 
+// The call timers in a dialog of their own.
 class CallTimersDialog : public MDialog
 {
     Q_OBJECT
@@ -12,10 +11,9 @@ class CallTimersDialog : public MDialog
 public:
     CallTimersDialog();
     virtual ~CallTimersDialog() {}
-    virtual void retranslateUi();
 
-private:
-    // members: see notes
+protected:
+    virtual void retranslateUi();
 };
 
 #endif

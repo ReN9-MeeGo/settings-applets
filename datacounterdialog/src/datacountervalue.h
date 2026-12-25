@@ -1,26 +1,28 @@
 #ifndef DATACOUNTERVALUE_H
 #define DATACOUNTERVALUE_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <QString>
 #include <QVariant>
 
-class DataCounterValue
+// Number of bytes. The user sees and writes it in megabytes.
+class DataCounterValue    // sizeof 0x8
 {
-
 public:
-    DataCounterValue(const QString &, bool);
+    DataCounterValue() : m_bytes(0) {}
+    DataCounterValue(const QVariant &value) : m_bytes(value.isNull() ? 0 : value.toULongLong()) {}
+    DataCounterValue(const QString &value, bool isBytes);
 
-public:
-    void fromUiMegas(const QString &);    // ?
-    void toUiMegas() const;    // ?
-    void operator=(const QVariant &);    // ?
-    void operator=(const unsigned long long &);    // ?
-    void operator=(const DataCounterValue &);    // ?
+    void fromUiMegas(const QString &megas);
+    QString toUiMegas() const;
+
+    DataCounterValue &operator=(const QVariant &value);
+    DataCounterValue &operator=(const unsigned long long &bytes);
+    DataCounterValue &operator=(const DataCounterValue &other);
+
+    operator unsigned long long() const { return m_bytes; }
 
 private:
-    // members: see notes
+    unsigned long long m_bytes;    // 0x0
 };
 
 #endif
