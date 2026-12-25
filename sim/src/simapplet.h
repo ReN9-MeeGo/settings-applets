@@ -5,6 +5,7 @@
 
 #include <DcpAppletIf>
 #include <QObject>
+#include <QPointer>
 #include <QString>
 #include <QVector>
 
@@ -23,10 +24,11 @@ public:
     virtual DcpWidget *constructWidget(int);
     virtual void pageMain();    // ?
     virtual QString title() const;
-    virtual QVector <MAction *> viewMenuItems() { return QVector<MAction *>(0); }    // body is a guess
+    virtual QVector <MAction *> viewMenuItems() { return QVector<MAction *>(); }    // body is a guess
     virtual DcpBrief *constructBrief(int);
 
 private:
+    QPointer<QObject> member_c;    // 0xc, real type unknown
     // members: see notes
 };
 

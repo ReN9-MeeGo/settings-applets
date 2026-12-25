@@ -11,8 +11,9 @@ class AppDataList : public MList    // sizeof 0x20
 {
 
 public:
+    class Model;
+    class Entry;
 
-public:
     AppDataList(AppDataList::Model *, QGraphicsItem *);
     virtual ~AppDataList();
 

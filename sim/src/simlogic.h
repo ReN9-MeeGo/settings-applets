@@ -1,7 +1,7 @@
 #ifndef SIMLOGIC_H
 #define SIMLOGIC_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
+// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
 
 #include <CellularQt/SIM>
 #include <QObject>
@@ -12,6 +12,28 @@
 using namespace Cellular;
 using namespace Cellular::SIM;
 using namespace simlock;
+
+class PinQueryInterface : public QObject    // sizeof 0xc
+{
+    Q_OBJECT
+
+public:
+    PinQueryInterface(const QString &, QObject *);
+    virtual ~PinQueryInterface() {}
+
+signals:
+    void PinQueryEnabled(int);
+    void SimLockUnlockComplete(bool);
+
+public:
+    void isValid();    // ?
+    void EnablePinQuery(bool);    // ?
+    void SimLockUnlock();    // ?
+    void ChangePinCode();    // ?
+
+private:
+    // members: see notes
+};
 
 class SimLogic : public QObject    // sizeof 0x24
 {
@@ -33,28 +55,6 @@ private slots:
     void onChangePinRequested();
     void onPinQueryEnabled(int queryState);
     void onSimLockUnlockComplete(bool success);
-
-private:
-    // members: see notes
-};
-
-class PinQueryInterface : public QObject    // sizeof 0xc
-{
-    Q_OBJECT
-
-public:
-    PinQueryInterface(const QString &, QObject *);
-    virtual ~PinQueryInterface() {}
-
-signals:
-    void PinQueryEnabled(int);
-    void SimLockUnlockComplete(bool);
-
-public:
-    void isValid();    // ?
-    void EnablePinQuery(bool);    // ?
-    void SimLockUnlock();    // ?
-    void ChangePinCode();    // ?
 
 private:
     // members: see notes

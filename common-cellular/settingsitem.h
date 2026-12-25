@@ -24,16 +24,18 @@ public:
     virtual void setImageWidget(MImageWidget *);    // ?
     virtual void imageWidget();    // ?
     virtual void infoButton();    // ?
-    virtual void createLayout();    // ?
-    virtual void spinnerPlaceHolder();    // ?
-    virtual void helpPlaceHolder();    // ?
-    virtual void setTitleStretchFactor(int);    // ?
-    virtual void createSpacer();    // ?
 
 public slots:
     virtual void setSpinner(bool on);
     void showButton();
     void startSpinning();
+
+public:
+    virtual void createLayout();    // ?
+    virtual void spinnerPlaceHolder();    // ?
+    virtual void helpPlaceHolder();    // ?
+    virtual void setTitleStretchFactor(int);    // ?
+    virtual void createSpacer();    // ?
 
 public:
     void isSpinning();    // ?

@@ -4,6 +4,8 @@
 // DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
 
 #include <QGraphicsWidget>
+#include <QObject>
+#include <QPointer>
 #include <QString>
 
 class QGraphicsItem;
@@ -23,6 +25,8 @@ public:
     void setText(const QString &);
 
 private:
+    QPointer<QObject> member_18;    // 0x18, real type unknown
+    QPointer<QObject> member_1c;    // 0x1c, real type unknown
     // members: see notes
 };
 

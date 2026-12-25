@@ -40,6 +40,23 @@ def styleof(cls):
     return m.group(1) if m else 'MWidgetStyle'
 
 
+def members(cls):
+    """members with a destructor, from an inline ~cls in the moc unit"""
+    a = next((a for a, f in BY[cls] if f['name'].endswith(('D1Ev', 'D0Ev')) and 'Thn' not in f['name'] and (unit_of(a) or '').startswith('moc_')), None)
+    if a is None: return []
+    t = subprocess.run([sys.executable, os.path.dirname(os.path.abspath(__file__)) + '/disaddr.py', hex(a), hex(a + FI['%08x' % a]['size'])], capture_output=True, text=True).stdout
+    out = {}; off = None
+    for l in t.split('\n'):
+        m = re.search(r'  add r0, r\d+, #(0x[0-9a-f]+|\d+)', l)
+        if m: off = int(m.group(1), 0); continue
+        m = re.search(r'; (.*)', l)
+        if m and off is not None:
+            k = re.match(r'(\w+(?:<.*>)?)::~', m.group(1)); ty = 'QPointer<QObject>' if 'removeGuard' in m.group(1) else k.group(1) if k else None
+            if ty and off not in out: out[off] = ty
+        if re.search(r'  bl ', l): off = None
+    return ['%s member_%x;    // 0x%x%s' % (t, o, o, ', real type unknown' if 'QPointer' in t else '') for o, t in sorted(out.items())]
+
+
 def split(s):
     out, d, c = [], 0, ''
     for ch in s:
@@ -147,24 +164,25 @@ def body(cls):
     if enums: out += ['public:'] + ['    enum %s { %s_0 };    // values unknown' % (e, e) for e in enums if e not in ('Entry', 'Model')] + ['']
     virt = {s for s in sl if s}
     # constructors, destructor, virtual functions in vtable order
-    pub = []; seen = set()
+    pub = []; pub2 = []; seen = set(); late = False      # late: virtual functions declared after a virtual slot of this class
     for a, f in sorted(BY[cls]):
         if re.search(r'C1E', f['name']):
             n, t = decl(cls, f)
             if t and t not in seen: seen.add(t); pub.append(('explicit ' if ', ' not in t and '()' not in t else '') + t + ';')
         done |= {f['name']} if re.search(r'[CD][012]E', f['name']) else set()
-    if any(re.search(r'D[12]Ev$', f['name']) for a, f in BY[cls]):
-        inl = any(re.search(r'D[12]Ev$', f['name']) and (unit_of(a) or '').startswith('moc_') for a, f in BY[cls]) or not any(f.get('exported') and re.search('D[12]Ev$', f['name']) for a, f in BY[cls]) and d['bases'] and len(U) > 0 and False
+    if any(re.search(r'D[012]Ev$', f['name']) for a, f in BY[cls]):
+        inl = any(re.search(r'D[012]Ev$', f['name']) and (unit_of(a) or '').startswith('moc_') for a, f in BY[cls]) or not any(f.get('exported') and re.search('D[012]Ev$', f['name']) for a, f in BY[cls]) and d['bases'] and len(U) > 0 and False
         pub.append(('virtual ' if sl else '') + '~%s()%s' % (cls, ' {}' if inl else ';'))
     slotnames = collections.Counter(m[3] for m in moc)
     for s in sl:
         if not s or s not in own or re.search(r'10metaObjectEv|11qt_metac|D[01]Ev', s): continue
         n, t = decl(cls, own[s])
+        if n and slotnames.get(n) and not inherited(d['bases'], n, 0): late = True
         if not n or slotnames.get(n) or n in macro: continue
         r = inherited(d['bases'], n, 0); done.add(s)
         inl = any(f['name'] == s and (unit_of(a) or '').startswith('moc_') for a, f in BY[cls])
         val = '' if not r or r == 'void' else 'return %s;' % ('QVector<MAction *>()' if n == 'viewMenuItems' else '0' if r.endswith('*') else r + '()')
-        pub.append('virtual %s%s%s%s' % ((r or 'void') + ('' if (r or '')[-1:] in '*&' and r else ' '), t, ' { %s }' % val if inl else ';', '    // body is a guess' if inl else '' if r else '    // ?'))
+        (pub2 if late else pub).append('virtual %s%s%s%s' % ((r or 'void') + ('' if (r or '')[-1:] in '*&' and r else ' '), t, ' { %s }' % val if inl else ';', '    // body is a guess' if inl else '' if r else '    // ?'))
     if pub: out += ['public:'] + ['    ' + p for p in pub] + ['']
     acc = None
     for m in moc:
@@ -178,10 +196,11 @@ def body(cls):
         t = None
         if f:       # the spelling of the types is the one of the moc string, const & comes from the symbol
             aa = split(args); nn = pn.split(',') + [''] * 9
-            nd = next((sum(o[3] == name and split(o[4]) == aa[:len(split(o[4]))] and len(split(o[4])) < len(aa) for o in moc) for _ in [0]))
-            if any(o[3] == name and len(split(o[4])) > len(aa) and split(o[4])[:len(aa)] == aa for o in moc): done.add(f['name']); continue
+            real = [len([p for p in split(re.search(r'\((.*)\)', x['demangled']).group(1)) if p != 'void']) for a, x in BY[cls] if re.match(r'%s::%s\(' % (re.escape(cls), name), x.get('demangled') or '')]
+            nd = next((sum(o[3] == name and len(split(o[4])) not in real and split(o[4]) == aa[:len(split(o[4]))] and len(split(o[4])) < len(aa) for o in moc) for _ in [0]))
+            if len(ps) != len(aa) and any(o[3] == name and len(split(o[4])) > len(aa) and split(o[4])[:len(aa)] == aa for o in moc): done.add(f['name']); continue
             L = [param('const %s &' % x if q.endswith(' const&') and not x.endswith('&') else x, nn[i]) for i, (x, q) in enumerate(zip(aa, ps))]
-            L = [x + (' = %s()' % aa[i] if i >= len(L) - nd else '') for i, x in enumerate(L)]
+            L = [x + (' = %s' % ('0' if aa[i].endswith('*') else aa[i] + '()') if i >= len(L) - nd else '') for i, x in enumerate(L)]
             t = '%s(%s)%s' % (name, ', '.join(L), ' const' if f['demangled'].endswith(' const') else '')
         elif any(o[3] == name and len(split(o[4])) > len(split(args)) and split(o[4])[:len(split(args))] == split(args) for o in moc): continue
         if not t: t = '%s(%s)' % (name, ', '.join(param(p, (pn.split(',') + [''] * 9)[i]) for i, p in enumerate(split(args))))
@@ -197,8 +216,9 @@ def body(cls):
         n, t = decl(cls, f)
         prop = next((x.group(1) for m in MOC.get(cls, []) for x in [re.match(r'property (.*) %s ' % re.escape(n or '?'), m[1])] if x and m[0] == '//'), None)
         if n and n not in macro: rest.append('    %s %s;%s' % (prop or 'void', t, '' if prop or n.startswith('set') else '    // ?'))
+    if pub2: out += ['public:'] + ['    ' + p for p in pub2] + ['']
     if rest: out += ['public:'] + rest + ['']
-    out += ['private:', '    // members: see notes', '};']
+    out += ['private:'] + ['    ' + x for x in members(cls)] + ['    // members: see notes', '};']
     return out
 
 
@@ -210,7 +230,7 @@ def scopes():
     for h in sorted({OWN[s] for s in X}):
         if project.source(h, '.h'): continue
         d = 'src'; g = h.upper() + '_H'
-        o = ['#ifndef ' + g, '#define ' + g, '', '// DRAFT made by tools/genheaders.py. Values are unknown, class or namespace too.', '']
+        o = ['#ifndef ' + g, '#define ' + g, '', '// Draft from tools/genheaders.py with changes by hand. Values are unknown, class or namespace too.', '']
         for s in sorted(X):
             if OWN[s] == h: o += ['class ' + s, '{', 'public:'] + ['    enum %s { %s_0 };' % (e, e) for e in sorted(X[s])] + ['};', '']
         open('%s/%s.h' % (d, h), 'w').write('\n'.join(o + ['#endif']) + '\n'); print('src/%s.h' % h)
@@ -232,7 +252,7 @@ def macros(unit, classes):
                   '    M_MODEL_%sPROPERTY(%s, %s, %s, true, %s)    // default is a guess' % ('PTR_' if p else '', t, n, C, '0' if p else t + '()'))
     g = unit.upper() + '_H'
     ty = sorted({w for l in at for w in re.findall(r'\b[QM][A-Z][a-z]\w+', l)})
-    o = ['#ifndef ' + g, '#define ' + g, '', '// DRAFT made by tools/genheaders.py.', '', '#include <%s>' % (base if any(os.path.exists(x + '/' + base) for x in SYS) else base.lower() + '.h')] + ['#include <%s>' % x for x in ty] + ['']
+    o = ['#ifndef ' + g, '#define ' + g, '', '// Draft from tools/genheaders.py with changes by hand.', '', '#include <%s>' % (base if any(os.path.exists(x + '/' + base) for x in SYS) else base.lower() + '.h')] + ['#include <%s>' % x for x in ty] + ['']
     o += ['class %s%s : public %s' % (export(c), c, base), '{', '    Q_OBJECT', '    M_%s(%s)' % (K, c), ''] + at + ['};', '']
     if kind == 'style': o += ['class %s%sContainer : public %sContainer' % (export(c + 'Container'), c, base), '{', '    M_STYLE_CONTAINER(%s)' % c, '};', '']
     return '\n'.join(o + ['#endif']) + '\n'
@@ -243,7 +263,7 @@ def write(unit, classes):
               for o in glob.glob('../*/data/units.json') if o.split('/')[1] != os.path.basename(os.getcwd()) and os.path.basename(x) in open(o[:-15] + 'config.mk').read())), 'src')
     p = '%s/%s.h' % (d, unit)
     old = project.source(unit, '.h')
-    if old and not (force and 'DRAFT made by' in open(old).read()): return None    # never touch a finished header
+    if old and not (force and 'DRAFT made ' 'by' in open(old).read()): return None    # never touch a finished header
     if re.search('(style|model)$', unit) and 'gen_%sdata' % unit in U:
         open(p, 'w').write(macros(unit, classes)); return p
     order = []; todo = sorted(classes, key=lambda c: min([a for a, f in BY[c]] or [0]))
@@ -266,7 +286,7 @@ def write(unit, classes):
         elif w == 'Tp': inc.add('TelepathyQt4/PendingOperation')
         elif re.search(r'\b%s [*&]' % w, code) and not re.search(r'::%s\b' % w, code): fwd.add(w)
     g = re.sub(r'\W', '_', unit).upper() + '_H'
-    o = ['#ifndef ' + g, '#define ' + g, '', '// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.', '']
+    o = ['#ifndef ' + g, '#define ' + g, '', '// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.', '']
     o += ['#include <%s>' % x for x in sorted(inc)] + ['#include "%s.h"' % x for x in sorted(loc)] + ['']
     if use: o += ['using namespace %s;' % x for x in sorted(use)] + ['']
     fwd |= {c for i, c in enumerate(order) if re.search(r'\b%s\b' % c, '\n'.join(sum([body(x) for x in order[:i]], [])))}

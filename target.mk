@@ -37,7 +37,7 @@ I        := $(SYSROOT)/usr/include
 DIRS     := src include $(SHARED)
 DCPINC   ?= $(SETTINGS)/src/duicontrolpanel_0.14.7.1+0m7/duicontrolpanel-0.14.7.1+0m7/lib/src/include
 INCLUDES := $(foreach d,$(DIRS),-I$(CURDIR)/$(d)) -I$(CURDIR)/build/moc $(XINC) -I$(CURDIR)/../include/compat \
-            -I$(Q) $(foreach m,QtCore QtGui QtDBus QtXml QtNetwork QtDeclarative QtSql QtSystemInfo QtMobility,-I$(Q)/$(m)) \
+            -I$(Q) $(foreach m,QtCore QtGui QtDBus QtXml QtNetwork QtDeclarative QtSql QtSystemInfo QtMobility QtContacts,-I$(Q)/$(m)) \
             -I$(DCPINC) -I$(I)/meegotouch -I$(I)/qmsystem2 -I$(I)/cellular-qt -I$(TELHDRS) -I$(I)/telepathy-1.0 -I$(I)
 
 # unit -> source: <dir>/<unit>.cpp; gen_<x>data comes from mgen on <x>.h

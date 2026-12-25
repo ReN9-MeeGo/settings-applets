@@ -4,6 +4,7 @@
 // DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
 
 #include <QObject>
+#include <QQueue>
 #include <QString>
 #include "cellularaction.h"
 
@@ -68,6 +69,9 @@ private slots:
     void playSound();
 
 private:
+    QQueue<CellularAction> member_c;    // 0xc
+    QString member_1c;    // 0x1c
+    QQueue<QString> member_28;    // 0x28
     // members: see notes
 };
 

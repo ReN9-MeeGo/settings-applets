@@ -1,7 +1,7 @@
 #ifndef FORWARDINGCONTAINER_H
 #define FORWARDINGCONTAINER_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
+// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
 
 #include <MWidgetController>
 #include <QContactDetail>
@@ -10,6 +10,8 @@
 #include <QString>
 #include "cellularaction.h"
 #include "forwardingitem.h"
+
+QTM_USE_NAMESPACE
 
 class MWidget;
 
@@ -36,7 +38,7 @@ public slots:
 
 private slots:
     void widgetToggled(bool toggle);
-    void launchNumberSheet(ForwardingItem *item = ForwardingItem*(), QString number = QString());
+    void launchNumberSheet(ForwardingItem *item = 0, QString number = QString());
     void ppDone(QList<QContactId> a);
     void ppDetailDone(const QList<QContactDetail> &details);
     void ppDetailDisappear(int result);

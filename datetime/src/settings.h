@@ -13,6 +13,9 @@
 using namespace Cellular;
 using namespace Cellular::SIM;
 
+enum TimeFormatId { TimeFormatId_0 };    // values unknown
+enum ClockTypeId { ClockTypeId_0 };
+
 class Settings : public QObject
 {
     Q_OBJECT

@@ -1,10 +1,11 @@
 #ifndef CALLTIMERSCONTAINER_H
 #define CALLTIMERSCONTAINER_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
+// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
 
 #include <CellularQt/CallTimers>
 #include <MContainer>
+#include <QDateTime>
 
 using namespace Cellular;
 
@@ -21,7 +22,8 @@ public:
     virtual void resetWidget();    // ?
 
 private slots:
-    void updateTimers(CallTimers::CallTimersInfo info = CallTimers::CallTimersInfo());
+    void updateTimers();
+    void updateTimers(CallTimers::CallTimersInfo info);
     void clearTimers();
     void clearTimersAccepted();
     void resetDateChanged();
@@ -30,6 +32,8 @@ public:
     void createContent();    // ?
 
 private:
+    void *unknown_20[7];    // 0x20
+    QDateTime member_3c;    // 0x3c
     // members: see notes
 };
 

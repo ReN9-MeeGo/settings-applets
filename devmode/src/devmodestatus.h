@@ -3,6 +3,7 @@
 
 // DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
 
+#include <MGConfItem>
 #include <QObject>
 
 class DevModeStatus : public QObject
@@ -11,7 +12,6 @@ class DevModeStatus : public QObject
 
 public:
     DevModeStatus();
-    virtual ~DevModeStatus();
 
 signals:
     void devmodeChanged();
@@ -26,7 +26,7 @@ public:
     void setStatus(bool);
 
 private:
-    // members: see notes
+    MGConfItem item;    // 0x8, name is a guess
 };
 
 #endif

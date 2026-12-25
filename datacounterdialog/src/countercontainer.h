@@ -1,9 +1,10 @@
 #ifndef COUNTERCONTAINER_H
 #define COUNTERCONTAINER_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
+// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
 
 #include <MContainer>
+#include "datacountersettings.h"
 #include <QString>
 
 class DataCounterValue;
@@ -26,11 +27,6 @@ public:
     virtual void setResetDate(const QString &);    // ?
     virtual void setWarningPeriod(const QString &);    // ?
     virtual void setWarningSwitch(bool);    // ?
-    virtual void createContent();    // ?
-    virtual void initLayout();    // ?
-    virtual void counterWidget();    // ?
-    virtual void resetWidget();    // ?
-    virtual void limitWidget();    // ?
 
 signals:
     void resetAccepted();
@@ -47,6 +43,13 @@ private slots:
     void handleText(bool emitChange);
     void handleTextAndEmitChange();
     void inputMethodAreaChanged(const QRect &rect);
+
+public:
+    virtual void createContent();    // ?
+    virtual void initLayout();    // ?
+    virtual void counterWidget();    // ?
+    virtual void resetWidget();    // ?
+    virtual void limitWidget();    // ?
 
 public:
     void widgetType();    // ?
