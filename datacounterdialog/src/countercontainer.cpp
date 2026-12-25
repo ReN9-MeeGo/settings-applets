@@ -15,12 +15,17 @@
 #include "debug.h"
 #include "settingsitem.h"
 
-static inline MWidgetController *createPanel(QGraphicsItem *parent, const QString &style)
+static inline MWidgetController *createBackground(QGraphicsItem *parent, const QString &style)
 {
     MWidgetController *panel = new MWidgetController(parent);
     panel->setViewType("background");
     panel->setStyleName(style);
     return panel;
+}
+
+static inline MWidgetController *createPanel(QGraphicsItem *parent)
+{
+    return createBackground(parent, "CommonLargePanelInverted");
 }
 
 static inline MLayout *createLayout(QGraphicsLayoutItem *parent)
@@ -46,7 +51,7 @@ CounterContainer::Type CounterContainer::widgetType()
 DataCounterValue CounterContainer::defaultPeriod()
 {
     TRACE << m_type;
-    return DataCounterValue(m_type == Roaming ? "10" : "1000", false);
+    return DataCounterValue(m_type == Roaming ? QString("10") : QString("1000"), false);
 }
 
 bool CounterContainer::hasKey(int key) const
@@ -89,7 +94,7 @@ void CounterContainer::handleText(bool emitChange)
 
 void CounterContainer::inputMethodAreaChanged(const QRect &rect)
 {
-    if (rect.isNull()) {
+    if (rect.size() == QSize(0, 0)) {
         if (checkValidity()) {
             emitWarningPeriodChanged();
             setWarningPeriod(m_periodEdit->text());
@@ -168,7 +173,8 @@ void CounterContainer::createContent()
     m_periodEdit->setStyleName("CommonSingleInputFieldInverted");
     m_periodEdit->setObjectName(QString("warningPeriodIput_%1").arg(m_type));
     m_periodEdit->setContentType(M::NumberContentType);
-    QRegExp megas("\\b(\\d{1,9}\\b([\\.|\\,|\\" + MLocale().decimalPoint() + "])\\b\\d{1}|\\d{1,9})\\b");
+    QString pattern("\\b(\\d{1,9}\\b([\\.|\\,|\\" + MLocale().decimalPoint() + "])\\b\\d{1}|\\d{1,9})\\b");
+    QRegExp megas(pattern, Qt::CaseInsensitive);
     m_periodEdit->setValidator(new QRegExpValidator(megas, this));
     connect(m_periodEdit, SIGNAL(returnPressed()), this, SLOT(closeVKB()));
     connect(m_periodEdit, SIGNAL(textChanged()), this, SLOT(handleTextAndEmitChange()));
@@ -252,11 +258,13 @@ bool CounterContainer::checkValidity()
 
 MWidgetController *CounterContainer::limitWidget()
 {
-    MWidgetController *panel = createPanel(centralWidget(), "CommonLargePanelInverted");
-    MLayout *layout = createLayout(panel);
+    MWidgetController *panel = createPanel(centralWidget());
+    MLayout *layout = new MLayout(panel);
+    layout->setContentsMargins(0, 0, 0, 0);
     MLinearLayoutPolicy *policy = new MLinearLayoutPolicy(layout, Qt::Vertical);
     policy->setSpacing(0);
-    QStringList scripts = MLocale().localeScripts();
+    MLocale locale;
+    QStringList scripts = locale.localeScripts();
     if (scripts[0] == "Arab" || scripts[0] == "Hebr")
         m_periodLabel->setAlignment(Qt::AlignRight);
     policy->addItem(m_periodLabel);
@@ -267,8 +275,9 @@ MWidgetController *CounterContainer::limitWidget()
 
 MWidgetController *CounterContainer::counterWidget()
 {
-    MWidgetController *panel = createPanel(centralWidget(), "CommonLargePanelInverted");
-    MLayout *layout = createLayout(panel);
+    MWidgetController *panel = createPanel(centralWidget());
+    MLayout *layout = new MLayout(panel);
+    layout->setContentsMargins(0, 0, 0, 0);
     MLinearLayoutPolicy *policy = new MLinearLayoutPolicy(layout, Qt::Vertical);
     policy->setSpacing(0);
     policy->addItem(m_sent);
@@ -278,11 +287,12 @@ MWidgetController *CounterContainer::counterWidget()
 
 MWidgetController *CounterContainer::resetWidget()
 {
-    MWidgetController *panel = createPanel(centralWidget(), "CommonLargePanelInverted");
-    MLayout *layout = createLayout(panel);
+    MWidgetController *panel = createPanel(centralWidget());
+    MLayout *layout = new MLayout(panel);
+    layout->setContentsMargins(0, 0, 0, 0);
     MLinearLayoutPolicy *policy = new MLinearLayoutPolicy(layout, Qt::Horizontal);
-    policy->addItem(m_resetItem, Qt::AlignVCenter);
-    policy->addItem(m_resetButton, Qt::AlignVCenter);
+    policy->addItem(m_resetItem, Qt::AlignLeft);
+    policy->addItem(m_resetButton, Qt::AlignRight | Qt::AlignVCenter);
     return panel;
 }
 

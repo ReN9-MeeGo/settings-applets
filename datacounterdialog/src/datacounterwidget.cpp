@@ -212,7 +212,7 @@ QString DataCounterWidget::localDateString(const QString &date)
         dateTime = QDateTime::currentDateTime();
     else
         dateTime.setDate(QDate(parts.at(2).toInt(), parts.at(1).toInt(), parts.at(0).toInt()));
-    return MLocale().formatDateTime(dateTime, MLocale::DateLong, MLocale::TimeNone);
+    return MLocale().formatDateTime(dateTime, MLocale::DateMedium, MLocale::TimeNone);
 }
 
 QString DataCounterWidget::currentGenericDate()

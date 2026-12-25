@@ -12,12 +12,17 @@
 
 const char *FORMAT = "yyyy-MM-dd";
 
-static inline MWidgetController *createPanel(QGraphicsItem *parent, const QString &style)
+static inline MWidgetController *createBackground(QGraphicsItem *parent, const QString &style)
 {
     MWidgetController *panel = new MWidgetController(parent);
     panel->setViewType("background");
     panel->setStyleName(style);
     return panel;
+}
+
+static inline MWidgetController *createPanel(QGraphicsItem *parent)
+{
+    return createBackground(parent, "CommonLargePanelInverted");
 }
 
 static inline MLayout *createLayout(QGraphicsLayoutItem *parent)
@@ -70,7 +75,7 @@ void CallTimersContainer::retranslateUi()
     m_resetItem->setTitle(qtTrId(DataCounters::LastResetText));
     m_resetButton->setText(qtTrId(DataCounters::ResetText));
     if (m_resetDate.isValid())
-        m_resetItem->setSubtitle(MLocale().formatDateTime(m_resetDate, MLocale::DateLong, MLocale::TimeNone));
+        m_resetItem->setSubtitle(MLocale().formatDateTime(m_resetDate, MLocale::DateMedium, MLocale::TimeNone));
     else
         m_resetItem->setSubtitle(qtTrId(DataCounters::DefaultResetDate));
     updateTimers();
@@ -91,17 +96,17 @@ void CallTimersContainer::updateTimers(CallTimers::CallTimersInfo info)
 {
     TRACE << m_timers;
     m_dialled->setSubtitle(MLocale().toLocalizedNumbers(QString("%1:%2:%3")
-            .arg(info.dialled / 3600, 2, 10, QChar('0'))
-            .arg((info.dialled % 3600) / 60, 2, 10, QChar('0'))
-            .arg(info.dialled % 60, 2, 10, QChar('0'))));
+            .arg(info.dialled / 3600, 2, 10, QLatin1Char('0'))
+            .arg((info.dialled % 3600) / 60, 2, 10, QLatin1Char('0'))
+            .arg(info.dialled % 60, 2, 10, QLatin1Char('0'))));
     m_received->setSubtitle(MLocale().toLocalizedNumbers(QString("%1:%2:%3")
-            .arg(info.received / 3600, 2, 10, QChar('0'))
-            .arg((info.received % 3600) / 60, 2, 10, QChar('0'))
-            .arg(info.received % 60, 2, 10, QChar('0'))));
+            .arg(info.received / 3600, 2, 10, QLatin1Char('0'))
+            .arg((info.received % 3600) / 60, 2, 10, QLatin1Char('0'))
+            .arg(info.received % 60, 2, 10, QLatin1Char('0'))));
     m_all->setSubtitle(MLocale().toLocalizedNumbers(QString("%1:%2:%3")
-            .arg(info.total / 3600, 2, 10, QChar('0'))
-            .arg((info.total % 3600) / 60, 2, 10, QChar('0'))
-            .arg(info.total % 60, 2, 10, QChar('0'))));
+            .arg(info.total / 3600, 2, 10, QLatin1Char('0'))
+            .arg((info.total % 3600) / 60, 2, 10, QLatin1Char('0'))
+            .arg(info.total % 60, 2, 10, QLatin1Char('0'))));
 }
 
 void CallTimersContainer::clearTimersAccepted()
@@ -137,10 +142,11 @@ void CallTimersContainer::createContent()
 
 MWidgetController *CallTimersContainer::resetWidget()
 {
-    MWidgetController *panel = createPanel(0, "CommonLargePanelInverted");
-    MLayout *layout = createLayout(panel);
+    MWidgetController *panel = createPanel(0);
+    MLayout *layout = new MLayout(panel);
+    layout->setContentsMargins(0, 0, 0, 0);
     MLinearLayoutPolicy *policy = new MLinearLayoutPolicy(layout, Qt::Horizontal);
-    policy->addItem(m_resetItem, Qt::AlignVCenter);
-    policy->addItem(m_resetButton, Qt::AlignVCenter);
+    policy->addItem(m_resetItem, Qt::AlignLeft);
+    policy->addItem(m_resetButton, Qt::AlignRight | Qt::AlignVCenter);
     return panel;
 }

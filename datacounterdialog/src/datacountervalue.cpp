@@ -14,10 +14,10 @@ DataCounterValue::DataCounterValue(const QString &value, bool isBytes)
 void DataCounterValue::fromUiMegas(const QString &megas)
 {
     QString text = megas.trimmed();
-    QRegExp decimalPoint("[\\.|\\,|\\" + MLocale().decimalPoint() + "]");
+    QRegExp decimalPoint("[\\.|\\,|\\" + MLocale().decimalPoint() + "]", Qt::CaseInsensitive);
     int index = text.indexOf(decimalPoint);
     if (index < 0) {
-        m_bytes = text.toLongLong() < 0 ? 0 : text.toULongLong() * 1000000;
+        m_bytes = text.toULongLong() * 1000000 * (text.toLongLong() >= 0);
     } else {
         double tenths = text.replace(index, 1, '.').toDouble() * 10;
         m_bytes = tenths < 0 ? 0 : (unsigned long long)(tenths + 0.5) * 100000;
@@ -26,15 +26,13 @@ void DataCounterValue::fromUiMegas(const QString &megas)
 
 QString DataCounterValue::toUiMegas() const
 {
-    return QString().sprintf("%.1f", (m_bytes / 1000) * 0.001);
+    unsigned long long bytes = m_bytes;
+    return QString().sprintf("%.1f", (bytes / 1000) * 0.001);
 }
 
 DataCounterValue &DataCounterValue::operator=(const QVariant &value)
 {
-    if (value.isNull() || value.toLongLong() < 0)
-        m_bytes = 0;
-    else
-        m_bytes = value.toULongLong();
+    m_bytes = value.isNull() || value.toLongLong() < 0 ? 0 : value.toULongLong();
     return *this;
 }
 

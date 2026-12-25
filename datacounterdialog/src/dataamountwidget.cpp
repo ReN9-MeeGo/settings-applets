@@ -7,6 +7,10 @@ DataAmountWidget::DataAmountWidget(DataAmountWidget::DataAmountWidgetType type, 
     SettingsItem(TitleWithSubtitle, parent),
     m_type(type)
 {
+    setObjectName(QString("DataAmount_%1").arg(type));
+    MLocale locale;
+    locale.installTrCatalog("libdatacounterdialog");
+    MLocale::setDefault(locale);
     retranslateUi();
 }
 
@@ -20,7 +24,7 @@ void DataAmountWidget::retranslateUi()
         setTitle(qtTrId(DataCounters::SentText));
     else
         setTitle(qtTrId(DataCounters::ReceivedText));
-    setSubtitle(qtTrId(DataCounters::MBText).arg(MLocale().formatNumber(m_amount.toDouble(), 1)));
+    setSubtitle(qtTrId(DataCounters::MBText).arg(MLocale().formatNumber(m_amount.toDouble())));
 }
 
 void DataAmountWidget::setDataAmount(const QString &megas)
