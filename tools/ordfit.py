@@ -36,7 +36,7 @@ def split(s):
     return '\n'.join(L[:first]), out, '\n'.join(x for x in t if x.strip())
 for u in argv:
     sf = project.source(u); pre, B, end = split(open(sf).read())
-    D_ = os.path.dirname(sf); cmd = 'cd %s && %s -o %s/build/base/%s.o %s.cpp' % (D_, project.cxx(), os.getcwd(), u, u).replace(' -g ', ' ')
+    D_ = os.path.dirname(sf); cmd = ('cd %s && %s -o %s/build/base/%s.o %s.cpp' % (D_, project.cxx(), os.getcwd(), u, u)).replace(' -g ', ' ')
     T = Q.funcs('build/target/%s.o' % u); TN = {n: Q.norm(x) for n, x in T.items()}; want = {n: i for i, n in enumerate(text('build/target/%s.o' % u))}
     os.makedirs('build/try', exist_ok=True); seen = {}; t0 = time.time()
     def score(p):

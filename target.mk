@@ -36,9 +36,9 @@ Q        := $(SYSROOT)/usr/include/qt4
 I        := $(SYSROOT)/usr/include
 DIRS     := src include $(SHARED)
 DCPINC   ?= $(SETTINGS)/src/duicontrolpanel_0.14.7.1+0m7/duicontrolpanel-0.14.7.1+0m7/lib/src/include
-INCLUDES := $(foreach d,$(DIRS),-I$(CURDIR)/$(d)) $(XINC) -I$(CURDIR)/../include/compat \
+INCLUDES := $(foreach d,$(DIRS),-I$(CURDIR)/$(d)) -I$(CURDIR)/build/moc $(XINC) -I$(CURDIR)/../include/compat \
             -I$(Q) $(foreach m,QtCore QtGui QtDBus QtXml QtNetwork QtDeclarative QtSql QtSystemInfo QtMobility,-I$(Q)/$(m)) \
-            -I$(DCPINC) -I$(I)/meegotouch -I$(I)/qmsystem2 -I$(I)/cellular-qt -I$(TELHDRS) -I$(I)
+            -I$(DCPINC) -I$(I)/meegotouch -I$(I)/qmsystem2 -I$(I)/cellular-qt -I$(TELHDRS) -I$(I)/telepathy-1.0 -I$(I)
 
 # unit -> source: <dir>/<unit>.cpp; gen_<x>data comes from mgen on <x>.h
 UNITS    := $(shell python3 $(TOOLS)/unitlist.py)
@@ -61,6 +61,17 @@ build/base/$(1).o: $(2) $$(HDRS) ../target.mk config.mk
 	@python3 $$(TOOLS)/rename.py $$(TC)objcopy $$@ $(2)
 endef
 $(foreach u,$(HAVE),$(eval $(call SRC_RULE,$(u),$(call find1,$(u).cpp))))
+
+# a source that ends with #include "<unit>.moc" has classes with Q_OBJECT of its own
+INMOC    := $(foreach u,$(HAVE),$(if $(shell grep -l '^.include "$(u).moc"' $(call find1,$(u).cpp)),$(u)))
+define INMOC_RULE
+build/moc/$(1).moc: $(2) $$(TOOLS)/mocorder.py ../target.mk config.mk
+	@mkdir -p build/moc
+	@cd $(dir $(2)) && $$(MOC) $$(DEFINES) $$(INCLUDES) $(notdir $(2)) -o $$(CURDIR)/$$@
+	@python3 $$(TOOLS)/mocorder.py $$@
+build/base/$(1).o: build/moc/$(1).moc
+endef
+$(foreach u,$(INMOC),$(eval $(call INMOC_RULE,$(u),$(call find1,$(u).cpp))))
 
 define MOC_RULE
 build/moc/moc_$(1).cpp: $(2) $$(TOOLS)/mocorder.py ../target.mk config.mk

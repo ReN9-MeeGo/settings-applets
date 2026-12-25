@@ -1,439 +1,290 @@
 #!/usr/bin/env python3
-"""Write first-draft headers for the moc units from the recovered metadata.
-
-For every moc unit of data/units.json: src/<dir>/<unit minus moc_>.h with each of its
-Q_OBJECT classes: bases (RTTI), the destructor and virtual functions in vtable order
-(new virtuals of unknown name are vslotN(), pure ones = 0), signals and slots with the
-types of the target's (mangled) function names, properties as in the moc data.
-Existing headers are left alone unless --force. Needs build/meta.txt (metadump.py).
-Usage: genheaders.py [--force] [unit...]"""
-import json, os, re, subprocess, sys
-from project import BINARY
-
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.getcwd()
-J = lambda n: json.load(open(os.path.join('data', n)))
-CI, FI, UNITS = J('classinfo.json'), J('funcinfo.json'), J('units.json')
-force = '--force' in sys.argv
-only = [a for a in sys.argv[1:] if not a.startswith('--')]
-
-# directory of a header: from the __FILE__ strings where known, else by role
-KNOWN = {'xvviewfinder': 'viewfinder', 'glviewfinder': 'viewfinder'}
-for s in subprocess.run(['strings', '-n4', BINARY],
-                        capture_output=True, text=True).stdout.split('\n'):
-    m = re.fullmatch(r'(\w+)/(\w+)\.cpp', s)
-    if m:
-        KNOWN[m.group(2)] = m.group(1)
-VF = ('viewfinder', 'renderer', 'sink', 'streaming')
-
-
-def hdir(stem):
-    if stem in KNOWN:
-        return KNOWN[stem]
-    if any(v in stem for v in VF):
-        return 'viewfinder'
-    return None
+"""First-draft headers from what the binary says: bases (RTTI), signals and slots (moc), virtual
+functions (vtables), all other member functions (exported names), sizes (operator new).
+Return types and default arguments are not in the names: functions that are neither moc methods nor
+overrides get "void" and are marked "// ?". Members are missing: only their total size is known.
+Usage: genheaders.py [--force] [unit...]   writes <unit>.h next to the sources (shared units: in the
+first shared directory of config.mk if another target has the unit too); existing files are kept."""
+import collections, glob, json, os, re, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import project
+from newsizes import scan
+J = lambda n: json.load(open('data/%s.json' % n))
+CI, FI, U = J('classinfo'), J('funcinfo'), J('units')
+# library types: name -> (include, namespaces the source must have opened, seen in the moc strings)
+LIB = {'NetworkCell': ('CellularQt/NetworkCell', ['Cellular']), 'SupplementaryServices': ('CellularQt/SupplementaryServices', ['Cellular']),
+       'RadioAccess': ('CellularQt/RadioAccess', ['Cellular']), 'CallTimers': ('CellularQt/CallTimers', ['Cellular']),
+       'SIMStatus': ('CellularQt/SIM', ['Cellular', 'Cellular::SIM']), 'SIMError': ('CellularQt/SIM', ['Cellular', 'Cellular::SIM']),
+       'SIMSecurity': ('CellularQt/SIM', ['Cellular', 'Cellular::SIM']), 'SIMLock': ('simlock.h', ['simlock']),
+       'QmTime': ('qmtime.h', []), 'QmDisplayState': ('qmdisplaystate.h', [])}
+OWN = {'View': 'viewid', 'CellularAction': 'cellularaction', 'CellularIfConstants': 'cellularaction', 'StorageKeys': 'storagekeys'}    # enum scopes without functions
+force = '--force' in sys.argv; only = [a for a in sys.argv[1:] if a[0] != '-']
+SYS = [os.path.expanduser('~/QtSDK/Madde/sysroots/harmattan_sysroot_10.2011.34-1_slim/usr/include/' + d) for d in
+       ('duicontrolpanel', 'meegotouch', 'qt4/QtCore', 'qt4/QtGui', 'qt4/QtDBus', 'qt4/QtXml', 'qt4/QtNetwork', 'qmsystem2', 'qt4/QtContacts')]
+MOC = {}; cur = None
+for l in subprocess.run([sys.executable, os.path.dirname(os.path.abspath(__file__)) + '/metatxt.py', '-p'], capture_output=True, text=True).stdout.split('\n'):
+    m = re.match(r'class (\S+) :', l)
+    if m: cur = MOC.setdefault(m.group(1), []); continue
+    m = re.match(r'\s+(private|protected|public)\s+(method|signal|slot|constructor)\s+(.*?) ?(\w+)\((.*?)\)  \[params "(.*?)"', l)
+    if m: cur.append(m.groups())
+    elif l.strip(): cur.append(('//', l.strip()))
 
 
-def demangle(names):
-    out = subprocess.run(['c++filt'], input='\n'.join(names), capture_output=True,
-                         text=True).stdout.split('\n')
-    return dict(zip(names, out))
+HID = 'visibility=hidden' in open('config.mk').read()
+VT = {f['name'][4:] for f in FI.values()} if 0 else set(re.findall(r' _ZTV\d+(\w+)', subprocess.run(['readelf', '--dyn-syms', '-W', project.BINARY], capture_output=True, text=True).stdout))
+def export(c): return 'Q_DECL_EXPORT ' if HID and c in VT else ''
 
 
-# ---- moc metadata from build/meta.txt
-META = {}
-cur = None
-for line in open(os.path.join(ROOT, 'build/meta.txt')):
-    m = re.match(r'class (\S+) : (\S+)', line)
-    if m:
-        cur = META[m.group(1)] = dict(methods=[], props=[], cinfo=[])
-        continue
-    m = re.match(r'\s+(private|protected|public)\s+(method|signal|slot|constructor)\s+(.*?) (\w+)\((.*?)\)  \[params "(.*?)"', line)
-    if m and cur is not None:
-        cur['methods'].append(dict(access=m.group(1), kind=m.group(2), ret=m.group(3),
-                                   name=m.group(4), args=m.group(5), params=m.group(6)))
-        continue
-    m = re.match(r'\s+Q_PROPERTY\((.*) (\w+)\) flags=(\S+) (.*?) typeid', line)
-    if m and cur is not None:
-        cur['props'].append((m.group(1), m.group(2), m.group(4).split()))
-        continue
-    m = re.match(r'\s+Q_CLASSINFO\((.*)\)', line)
-    if m and cur is not None:
-        cur['cinfo'].append(m.group(1))
-
-# functions of a class by name, with demangled signature
-BYCLS = {}
-for a, f in FI.items():
-    if f.get('class') and f.get('demangled'):
-        BYCLS.setdefault(f['class'], []).append(f)
-
-RET = {'event': 'bool', 'eventFilter': 'bool', 'sceneEvent': 'bool', 'sceneEventFilter': 'bool',
-       'boundingRect': 'QRectF', 'shape': 'QPainterPath', 'sizeHint': 'QSizeF',
-       'itemChange': 'QVariant', 'inputMethodQuery': 'QVariant', 'type': 'int',
-       'createStyleContainer': 'MWidgetStyleContainer *', 'styleType': 'const char *',
-       'validate': 'QValidator::State', 'duration': 'int', 'isRegistered': 'bool',
-       'registeredName': 'QString', 'registerService': 'bool', 'font': 'QFont',
-       'contains': 'bool', 'opaqueArea': 'QPainterPath', 'focusNextPrevChild': 'bool',
-       'extension': 'QVariant', 'supportsExtension': 'bool', 'collidesWithItem': 'bool',
-       'collidesWithPath': 'bool', 'isObscuredBy': 'bool', 'windowFrameEvent': 'bool',
-       'windowFrameSectionAt': 'Qt::WindowFrameSection', 'launch': 'int'}
-PROTECTED = re.compile(r'(Event|Filter|^paint|^draw|^setupModel|^updateData|^applyStyle|'
-                       r'^createContent|^retranslateUi|^notifyItemChange|^itemChange|'
-                       r'^timerEvent|^childEvent|^customEvent|^connectNotify|^disconnectNotify|'
-                       r'^update(CurrentTime|Direction|State)$)')
-
-
-def own_method(cls, mangled):
-    """(name, args, const) of mangled X::name(args) [const], or None."""
-    d = DM.get(mangled, '')
-    m = re.fullmatch(r'%s::(~?\w+)\((.*)\)( const)?' % re.escape(cls), d)
-    return (m.group(1), m.group(2), bool(m.group(3))) if m else None
-
-
-allm = set()
-for d in CI.values():
-    for off, sl in d.get('slots', []):
-        allm.update(s for s in sl if s and s.startswith('_Z'))
-DM = demangle(sorted(allm))
-
-
-def primary(cls):
-    d = CI.get(cls, {})
-    for off, sl in d.get('slots', []):
-        if off == 0:
-            return sl
-    return []
-
-
-def base_count(cls):
-    """number of vtable slots inherited from the primary base"""
-    d = CI[cls]
-    if not d['bases']:
-        return 0
-    b = d['bases'][0][0]
-    if b in CI:
-        return len(primary(b))
-    sl = primary(cls)
-    for i, s in enumerate(sl):
-        if s is None or '__vslot' in (s or ''):
-            return i
-    return len(sl)
-
-
-VNAMES = json.load(open('data/vnames.json')) if os.path.exists('data/vnames.json') else {}
-
-
-def nslots(cls):
-    return len(primary(cls))
-
-
-def introducer(cls, idx):
-    cur = cls
-    while True:
-        b = CI[cur]['bases'][0][0] if CI[cur]['bases'] else None
-        if b in CI and nslots(b) > idx:
-            cur = b
-        else:
-            return cur
-
-
-def vname(cls, i):
-    """(introducing class, method name) of an unnamed vtable slot named by vslots.py"""
-    intro = introducer(cls, i)
-    return intro, VNAMES.get(intro, {}).get(str(i))
-
-
-def meta_method(cls, name):
-    for m in META.get(cls, {}).get('methods', []):
-        if m['name'] == name:
-            return m
-    return None
-
-
-def virtuals(cls):
-    """[(access, decl, slot method or None)] for the destructor and the vtable entries X
-    defines. Virtual slots (data/vnames.json, from vslots.py) come with their moc method."""
-    out = []
-    sl = primary(cls)
-    nb = base_count(cls)
-    for i, s in enumerate(sl):
-        if s and s.endswith(('10metaObjectEv', '11qt_metacastEPKc', '11qt_metacallEN11QMetaObject4CallEiPPv')):
-            continue
-        if s and re.search(r'D0Ev$', s):
-            continue
-        if s and re.search(r'D1Ev$', s):
-            if own_method(cls, s):
-                out.append(('public', 'virtual ~%s();' % cls, None))
-            continue
-        new = i >= nb
-        own_placeholder = s is not None and s.startswith(cls + '__vslot')
-        if s is None or '__vslot' in s:
-            if not (new or own_placeholder):
-                continue
-            intro, name = vname(cls, i)
-            pure = ' = 0' if s is None else ''
-            if name:
-                m = meta_method(cls, name)
-                if m:
-                    out.append(('%s slots' % m['access'], method_decl(cls, m, virtual=True, pure=pure), m))
-                    continue
-                for c2 in [intro] + sorted(META):   # declared as a slot in some subclass
-                    m = meta_method(c2, name)
-                    if m:
-                        out.append(('public', method_decl(c2, m, virtual=True, pure=pure), None))
-                        break
-                if m:
-                    continue
-            out.append(('public', 'virtual void vslot%d()%s;' % (i, pure), None))
-            continue
-        om = own_method(cls, s)
-        if not om:
-            if new:
-                out.append(('public', '// vtable slot %d: %s' % (i, DM.get(s, s)), None))
-            continue
-        name, args, const = om
-        m = meta_method(cls, name)
-        if m and m['kind'] == 'slot':
-            out.append(('%s slots' % m['access'], method_decl(cls, m, virtual=True), m))
-            continue
-        ret = RET.get(name, 'void')
-        acc = 'protected' if PROTECTED.search(name) else 'public'
-        out.append((acc, 'virtual %s%s%s(%s)%s;' % (ret, '' if ret.endswith('*') else ' ', name,
-                                                   args, ' const' if const else ''), None))
-    return out
-
-
-def vtable_names(cls):
-    return {own_method(cls, s)[0] for s in primary(cls) if s and own_method(cls, s)}
-
-
-def method_decl(cls, m, virtual=False, pure=''):
-    """declaration of a signal/slot with the target's parameter types"""
-    want = '%s(%s)' % (m['name'], m['args'])
-    cands = [f for f in BYCLS.get(cls, []) if f.get('signal') == want or f.get('moc_sig') == want]
-    names = [p for p in m['params'].split(',')] if m['params'] else []
-    if cands:
-        args = re.fullmatch(r'.*?\((.*)\)( const)?', cands[0]['demangled']).group(1)
-        const = cands[0]['demangled'].endswith(' const')
-    else:
-        args, const = m['args'], False
-    types = split_args(args)
-    if types == ['void']:
-        types = []
-    parts = []
-    for k, t in enumerate(types):
-        n = names[k] if k < len(names) and names[k] else ''
-        parts.append(fmt_param(t, n))
-    ret = m['ret'] if m['ret'] != 'void' else 'void'
-    virt = 'virtual ' if virtual else ''
-    return '%s%s %s(%s)%s%s;' % (virt, ret, m['name'], ', '.join(parts), ' const' if const else '', pure)
-
-
-def split_args(s):
-    out, depth, cur = [], 0, ''
-    for ch in s:
-        if ch == '<':
-            depth += 1
-        elif ch == '>':
-            depth -= 1
-        if ch == ',' and depth == 0:
-            out.append(cur.strip())
-            cur = ''
-        else:
-            cur += ch
-    if cur.strip():
-        out.append(cur.strip())
-    return out
-
-
-def fmt_param(t, n):
-    m = re.fullmatch(r'(.*) const&', t)
-    if m:
-        return 'const %s &%s' % (m.group(1), n)
-    m = re.fullmatch(r'(.*) const\*', t)
-    if m:
-        return 'const %s *%s' % (m.group(1), n)
-    if t.endswith('*') or t.endswith('&'):
-        return '%s %s%s' % (t[:-1], t[-1], n)
-    return '%s%s%s' % (t, ' ' if n else '', n)
-
-
-def prop_decl(cls, p):
-    t, n, flags = p
-    s = 'Q_PROPERTY(%s %s' % (t, n)
-    if 'READ' in flags:
-        s += ' READ %s' % n
-    if 'WRITE' in flags:
-        s += ' WRITE set%s%s' % (n[0].upper(), n[1:])
-    return s + ')'
-
-
-MOCRANGE = {}   # class -> (start, end) of its moc unit
-
-
-def in_moc(cls):
-    r = MOCRANGE.get(cls)
-    if not r:
-        return {}
-    return {f['name']: int(a, 16) for a, f in FI.items() if r[0] <= int(a, 16) < r[1] and f.get('class') == cls}
-
-
-def style_literal(addr):
-    out = subprocess.run([sys.executable, os.path.join(HERE, 'lits.py'), '%x' % addr], capture_output=True,
-                         text=True, cwd=ROOT).stdout
-    m = re.search(r'"(\w+)"', out)
+def styleof(cls):
+    m = next((m for f in sorted(glob.glob('decomp/*.txt')) for m in [re.search(r'// ===== \w+ %s::styleType\(\) const\n(?:(?!// =====).*\n)*?.*"(\w+Style)"' % cls, open(f).read())] if m), None)
     return m.group(1) if m else 'MWidgetStyle'
 
 
-def class_text(cls):
-    d = CI[cls]
-    bases = ', '.join('public %s' % b for b, off in d['bases'])
-    qobj = 'staticMetaObject' in d
-    lines = ['class %s%s' % (cls, (' : ' + bases) if bases else ''), '{'] + (['    Q_OBJECT'] if qobj else [])
-    meta = META.get(cls, dict(methods=[], props=[], cinfo=[]))
-    for ci in meta['cinfo']:
-        lines.append('    Q_CLASSINFO(%s)' % ci)
-    for p in meta['props']:
-        lines.append('    ' + prop_decl(cls, p))
-    lines.append('')
+def split(s):
+    out, d, c = [], 0, ''
+    for ch in s:
+        d += (ch in '<(') - (ch in '>)')
+        if ch == ',' and not d: out.append(c.strip()); c = ''
+        else: c += ch
+    return out + ([c.strip()] if c.strip() else [])
+
+
+def param(t, n):
+    if t.count(' const') == 1 and '<' not in t: t = re.sub(r'^(.*?) const([&*])', r'const \1\2', t)
+    m = re.match(r'(.*?) ?([&*]+)$', t); t = re.sub(r'\bconst const\b', 'const', t)
+    return m.group(1) + ' ' + m.group(2) + n if m else (t + ' ' + n).strip()
+
+
+def find(cls):
+    s = find0(cls)
+    return s and re.sub(r'//[^\n]*|/\*.*?\*/', '', s, flags=re.S)
+
+
+def find0(cls):
+    """text of the public header that declares cls"""
+    for d in SYS:
+        for h in (d + '/' + cls.lower() + '.h', d + '/' + cls.lower().replace('qgraphics', 'qgraphics') + '.h', d + '/' + cls):
+            if os.path.exists(h):
+                s = open(h, errors='replace').read(); m = re.search(r'#include "(.*?)"', s)
+                if len(s) < 300 and m and os.path.exists(os.path.join(os.path.dirname(h), m.group(1))): s = open(os.path.join(os.path.dirname(h), m.group(1)), errors='replace').read()
+                if re.search(r'class (?:\w+_EXPORT )?%s\b[^;]*?\{' % cls, s): return s
+    for d in SYS[2:4]:
+        for h in glob.glob(d + '/*.h'):
+            s = open(h, errors='replace').read()
+            if re.search(r'^class (?:\w+_EXPORT )?%s\b[^;]*?\{' % cls, s, re.M): return s
+    return None
+
+
+UNIT = {}
+def unit_of(a): return next((u for u, r in U.items() if r['start'] <= a < r['end']), None)
+BY = collections.defaultdict(list)
+for a, f in FI.items():
+    m = re.match(r'(?:non-virtual thunk|virtual thunk|guard|vtable|typeinfo)', f.get('demangled') or '')
+    if f.get('class') and not m and not f['name'].startswith('FUN_'): BY[f['class']].append((int(a, 16), f))
+for c in CI:
+    if '<' in c or '::' in c or c == 'MCellCreator' or 'staticMetaObject' not in CI[c] and find(c): continue
+    L = collections.Counter(unit_of(a) for a, f in BY[c])
+    v = next((u for u in L if u and u.startswith('moc_')), None)
+    UNIT[c] = v[4:] if v else next((u for u, n in L.most_common() if u), None)
+for c in BY:        # classes without a vtable
+    if c not in UNIT and c != "MCellCreator" and '<' not in c and '::' not in c and not re.match(r'Q[A-Z]|M[A-Z][a-z]+(Model|Style|View)?$|DcpAppletIf|std', c):
+        L = collections.Counter(unit_of(a) for a, f in BY[c]); UNIT[c] = L.most_common(1)[0][0]
+SIZE = collections.defaultdict(set)
+for u in U:
+    for k, v in scan('build/target/%s.o' % u).items(): SIZE[k] |= {n for n, f in v if n}
+
+
+CACHE = {}
+def inherited(bases, name, nargs):
+    """return type of the virtual function a base class declares"""
+    todo, seen = [re.sub('<.*', '', b) for b, o in bases], set()
+    while todo:
+        b = todo.pop(0)
+        if b in seen: continue
+        seen.add(b)
+        if b in CI and b in UNIT: todo += [x for x, o in CI[b]['bases']]; continue
+        s = CACHE[b] if b in CACHE else CACHE.setdefault(b, find(b))
+        if not s: continue
+        m = re.search(r'class (?:\w+_EXPORT )?%s\b([^;{]*)\{(.*?)\n\};' % re.escape(b), s, re.S)
+        if not m: continue
+        for x in re.finditer(r'^\s*(?:virtual )?([\w:<>,*& ]+?[ *&]+)(?:Q_DECL_DEPRECATED )?%s\s*\(' % re.escape(name), m.group(2), re.M):
+            r = x.group(1).replace('virtual', '').replace('Q_DECL_DEPRECATED', '').strip()
+            if r not in ('return', ''): return r
+        todo += re.findall(r'public (?:virtual )?(\w+)', m.group(1))
+    return None
+
+
+def decl(cls, f, names=()):
+    """(name, 'name(params) const') of a function"""
+    m = re.fullmatch(r'%s::(~?\w+|operator.*?)\((.*)\)( const)?' % re.escape(cls), f.get('demangled', ''))
+    if not m: return None, None
+    P = [p for p in split(m.group(2)) if p != 'void']
+    return m.group(1), '%s(%s)%s' % (m.group(1), ', '.join(param(p, names[i] if i < len(names) else '') for i, p in enumerate(P)), m.group(3) or '')
+
+
+def body(cls):
+    d = CI.get(cls, {'bases': []}); own = {f['name']: f for a, f in BY[cls]}
+    nb = 0; sl = next((s for o, s in d.get('slots', []) if o == 0), [])
+    moc = [m for m in MOC.get(cls, []) if m[0] != '//']; out = []; done = set()
+    size = SIZE.get(cls)
+    out.append('class %s%s%s%s' % (export(cls), cls, ' : ' + ', '.join('public ' + b for b, o in d['bases']) if d['bases'] else '', '    // sizeof ' + '/'.join('0x%x' % s for s in sorted(size)) if size else ''))
+    out.append('{')
+    if 'staticMetaObject' in d: out.append('    Q_OBJECT')
+    if any(b == 'DcpAppletIf' for b, o in d['bases']): out.append('    Q_INTERFACES(DcpAppletIf)')
+    names = {f.get('demangled', '').split('(')[0] for a, f in BY[cls]}; macro = set()
+    if any('19MWidgetController' in x or cls + '::model()' in x for x in names) or any(re.search(r'%s::(model\(\) const|setModel\()' % cls, f.get('demangled') or '') for a, f in BY[cls]): out.append('    M_CONTROLLER(%s)' % cls); macro |= {'model', 'setModel'}
+    if cls + '::createStyleContainer' in names and cls.endswith('View'): out.append('    M_VIEW(%s, %s)' % (re.sub('View$', 'Model', cls), styleof(cls))); macro |= {'createStyleContainer', 'styleType', 'model', 'setModel', 'style'}
+    for m in MOC.get(cls, []):
+        if m[0] != '//': continue
+        x = re.match(r'property (.*) (\w+) ([0-9a-f]{5,8})( \w+)?$', m[1])
+        if x:
+            f = int(x.group(3), 16); n = x.group(2)
+            out.append('    Q_PROPERTY(%s %s READ %s%s%s%s)' % (x.group(1), n, n, ' WRITE set' + n[0].upper() + n[1:] if f & 2 else '', ' NOTIFY' + x.group(4) if x.group(4) else '', ' USER true' if f & 0x100000 else ''))
+        elif m[1].startswith('enum '): out.append('    // moc: ' + m[1])
+    enums = sorted({e for x in FI.values() for e in re.findall(r'\b%s::(\w+)(?=[,)&* ])' % re.escape(cls), re.sub(r'^[^(]*\(', '', x.get('demangled') or ''))
+                    if e != cls and '%s::%s(' % (cls, e) not in x['demangled'] and e not in CI} | set(re.findall(r'\b%s::(\w+)' % re.escape(cls), ' '.join(m[4] for c in MOC for m in MOC[c] if m[0] != '//'))))
+    out.append('')
+    if enums: out += ['public:'] + ['    enum %s { %s_0 };    // values unknown' % (e, e) for e in enums if e not in ('Entry', 'Model')] + ['']
+    virt = {s for s in sl if s}
+    # constructors, destructor, virtual functions in vtable order
+    pub = []; seen = set()
+    for a, f in sorted(BY[cls]):
+        if re.search(r'C1E', f['name']):
+            n, t = decl(cls, f)
+            if t and t not in seen: seen.add(t); pub.append(('explicit ' if ', ' not in t and '()' not in t else '') + t + ';')
+        done |= {f['name']} if re.search(r'[CD][012]E', f['name']) else set()
+    if any(re.search(r'D[12]Ev$', f['name']) for a, f in BY[cls]):
+        inl = any(re.search(r'D[12]Ev$', f['name']) and (unit_of(a) or '').startswith('moc_') for a, f in BY[cls]) or not any(f.get('exported') and re.search('D[12]Ev$', f['name']) for a, f in BY[cls]) and d['bases'] and len(U) > 0 and False
+        pub.append(('virtual ' if sl else '') + '~%s()%s' % (cls, ' {}' if inl else ';'))
+    slotnames = collections.Counter(m[3] for m in moc)
+    for s in sl:
+        if not s or s not in own or re.search(r'10metaObjectEv|11qt_metac|D[01]Ev', s): continue
+        n, t = decl(cls, own[s])
+        if not n or slotnames.get(n) or n in macro: continue
+        r = inherited(d['bases'], n, 0); done.add(s)
+        inl = any(f['name'] == s and (unit_of(a) or '').startswith('moc_') for a, f in BY[cls])
+        val = '' if not r or r == 'void' else 'return %s;' % ('QVector<MAction *>()' if n == 'viewMenuItems' else '0' if r.endswith('*') else r + '()')
+        pub.append('virtual %s%s%s%s' % ((r or 'void') + ('' if (r or '')[-1:] in '*&' and r else ' '), t, ' { %s }' % val if inl else ';', '    // body is a guess' if inl else '' if r else '    // ?'))
+    if pub: out += ['public:'] + ['    ' + p for p in pub] + ['']
     acc = None
-    if meta['props']:
-        lines.append('public:')
-        acc = 'public'
-        mnames = {m['name'] for m in meta['methods']}
-        for t, n, flags in meta['props']:
-            byval = t in ('int', 'bool', 'qreal', 'float', 'double') or t.endswith('*')
-            if 'READ' in flags:
-                lines.append('    %s %s() const;' % (t, n))
-            if 'WRITE' in flags and 'set%s%s' % (n[0].upper(), n[1:]) not in mnames:
-                lines.append('    void set%s%s(%s);' % (n[0].upper(), n[1:], fmt_param(t if byval else t + ' const&', n)))
-    im = in_moc(cls)
-    st = [a for n, a in im.items() if n.endswith('9styleTypeEv')]
-    if st:
-        style = style_literal(st[0])
-        if cls.endswith('View'):
-            lines.append('    M_VIEW(MButtonModel, %s)' % style)
-        else:
-            lines.append('    M_STYLABLE_WIDGET(%s)' % style)
-        lines.append('')
-    # signals first; then the virtual functions (vtable order) merged with the slots and
-    # invokables (moc order): a virtual slot sits where both orders put it
-    sig = [m for m in meta['methods'] if m['kind'] == 'signal']
-    if sig:
-        lines += ['signals:'] + ['    ' + method_decl(cls, m) for m in sig] + ['']
-    A = []
-    for a_, decl, sm in virtuals(cls):
-        if st and ('styleType()' in decl or 'createStyleContainer()' in decl):
-            continue
-        if decl.startswith('virtual ~') and any(n.endswith('D1Ev') for n in im):
-            decl = decl[:-1] + ' {}'
-        A.append((a_, decl, sm['name'] if sm else None))
-    vslotnames = {n for x, y, n in A if n}
-    B = []
-    for m in meta['methods']:
-        if m['kind'] == 'signal':
-            continue
-        acc_ = '%s slots' % m['access'] if m['kind'] == 'slot' else m['access']
-        pre = 'Q_INVOKABLE ' if m['kind'] == 'method' else ''
-        B.append((acc_, pre + method_decl(cls, m), m['name'] if m['name'] in vslotnames else None))
-    seq = []
-    while A or B:
-        if A and (A[0][2] is None or not B):
-            seq.append(A.pop(0))
-        elif B and B[0][2] is None:
-            seq.append(B.pop(0))
-        else:
-            if A[0][2] != B[0][2]:
-                seq.append(('public', '// FIXME: virtual and slot order disagree here', None))
-            seq.append(A.pop(0))
-            B = [x for x in B if x[2] != seq[-1][2]]
-    acc = None
-    for a_, decl, n in seq:
-        if a_ != acc:
-            lines.append('%s:' % a_)
-            acc = a_
-        lines.append('    ' + decl)
-    lines.append('};')
-    return '\n'.join(lines)
+    for m in moc:
+        ac, kind, ret, name, args, pn = m
+        f = next((f for a, f in BY[cls] if (f.get('moc_sig') or f.get('signal')) == '%s(%s)' % (name, args)), None)
+        if not f:
+            c = [f for a, f in BY[cls] if f.get('demangled', '') and re.match(r'%s::%s\(' % (re.escape(cls), name), f.get('demangled', ''))]
+            c = [x for x in c if len([p for p in split(re.search(r'\((.*)\)', x['demangled']).group(1)) if p != 'void']) == len(split(args))] or c
+            f = c[0] if len(c) == 1 else None
+        ps = [p for p in split(re.search(r'\((.*)\)( const)?$', f['demangled']).group(1)) if p != 'void'] if f else []
+        t = None
+        if f:       # the spelling of the types is the one of the moc string, const & comes from the symbol
+            aa = split(args); nn = pn.split(',') + [''] * 9
+            nd = next((sum(o[3] == name and split(o[4]) == aa[:len(split(o[4]))] and len(split(o[4])) < len(aa) for o in moc) for _ in [0]))
+            if any(o[3] == name and len(split(o[4])) > len(aa) and split(o[4])[:len(aa)] == aa for o in moc): done.add(f['name']); continue
+            L = [param('const %s &' % x if q.endswith(' const&') and not x.endswith('&') else x, nn[i]) for i, (x, q) in enumerate(zip(aa, ps))]
+            L = [x + (' = %s()' % aa[i] if i >= len(L) - nd else '') for i, x in enumerate(L)]
+            t = '%s(%s)%s' % (name, ', '.join(L), ' const' if f['demangled'].endswith(' const') else '')
+        elif any(o[3] == name and len(split(o[4])) > len(split(args)) and split(o[4])[:len(split(args))] == split(args) for o in moc): continue
+        if not t: t = '%s(%s)' % (name, ', '.join(param(p, (pn.split(',') + [''] * 9)[i]) for i, p in enumerate(split(args))))
+        if f: done.add(f['name'])
+        h = 'signals:' if kind == 'signal' else ac + (' slots:' if kind == 'slot' else ':')
+        if h != acc: out += ([''] if acc else []) + [h]; acc = h
+        v = 'virtual ' if f and f['name'] in virt or not f and any(s and re.search(r'\d%s(E|$)' % name, s) for s in virt) else ''
+        out.append('    %s%s%s%s;' % ('Q_INVOKABLE ' if kind == 'method' else '', v, (ret or 'void') + ('' if ret.endswith('*') else ' '), t))
+    if moc: out.append('')
+    rest = []
+    for a, f in sorted(BY[cls], reverse=True):
+        if f['name'] in done or re.search(r'10metaObjectEv|11qt_metac|14ZThn|_ZTh', f['name']) or not f.get('demangled'): continue
+        n, t = decl(cls, f)
+        prop = next((x.group(1) for m in MOC.get(cls, []) for x in [re.match(r'property (.*) %s ' % re.escape(n or '?'), m[1])] if x and m[0] == '//'), None)
+        if n and n not in macro: rest.append('    %s %s;%s' % (prop or 'void', t, '' if prop or n.startswith('set') else '    // ?'))
+    if rest: out += ['public:'] + rest + ['']
+    out += ['private:', '    // members: see notes', '};']
+    return out
 
 
-# unit -> classes (by the address of the class's metaObject)
-units = [(n, r['start'], r['end']) for n, r in UNITS.items() if n.startswith('moc_')]
-members = {}
-for cls, d in CI.items():
-    if 'staticMetaObject' not in d:
-        continue
-    mo = [int(a, 16) for a, f in FI.items() if f['name'] == '_ZNK%s10metaObjectEv' % d['mangled']]
-    if not mo:
-        continue
-    for n, s, e in units:
-        if s <= mo[0] < e:
-            members.setdefault(n, []).append((mo[0], cls))
-            MOCRANGE[cls] = (s, e)
-local_hdr = {}
-for n, cl in members.items():
-    for a, c in cl:
-        local_hdr[c] = n[4:]
+def scopes():
+    """headers for the scopes that only hold enums"""
+    X = collections.defaultdict(set)
+    for f in FI.values():
+        for s, e in re.findall(r'(?<!:)\b(%s)::(\w+)' % '|'.join(OWN), f.get('demangled') or ''): X[s].add(e)
+    for h in sorted({OWN[s] for s in X}):
+        if project.source(h, '.h'): continue
+        d = 'src'; g = h.upper() + '_H'
+        o = ['#ifndef ' + g, '#define ' + g, '', '// DRAFT made by tools/genheaders.py. Values are unknown, class or namespace too.', '']
+        for s in sorted(X):
+            if OWN[s] == h: o += ['class ' + s, '{', 'public:'] + ['    enum %s { %s_0 };' % (e, e) for e in sorted(X[s])] + ['};', '']
+        open('%s/%s.h' % (d, h), 'w').write('\n'.join(o + ['#endif']) + '\n'); print('src/%s.h' % h)
 
-written = 0
-for n, s, e in units:
-    if only and n not in only:
-        continue
-    stem = n[4:]
-    sub = hdir(stem) or ('common' if all(CI[c]['bases'] and CI[c]['bases'][0][0] == 'QObject'
-                                         for a, c in members.get(n, [])) else 'ui')
-    path = os.path.join(ROOT, 'src', sub, stem + '.h')
-    others = [p for p in (os.path.join(ROOT, 'src', x, stem + '.h') for x in os.listdir(os.path.join(ROOT, 'src'))
-              if os.path.isdir(os.path.join(ROOT, 'src', x))) if os.path.exists(p)]
-    if others and not force:
-        continue
-    if others:
-        path = others[0]
-    cls = []
-    pending = [c for a, c in sorted(members.get(n, []))]
-    while pending:   # bases first
-        c = next(c for c in pending if not any(b in pending for b, o in CI[c]['bases']))
-        pending.remove(c)
-        cls.append(c)
-    incs = []
-    for c in cls:
-        for b, off in CI[c]['bases']:
-            h = '"%s.h"' % local_hdr[b] if b in local_hdr else '"%s.h"' % b.lower() if b in CI else \
-                '<%s.h>' % b.lower() if b.startswith(('QCam', 'Gallery')) else '<%s>' % b.split('<')[0]
-            if b in local_hdr and local_hdr[b] == stem:
-                continue
-            if h not in incs:
-                incs.append(h)
-    guard = stem.upper() + '_H'
-    texts = [class_text(c) + '\n' for c in cls]
-    for t in texts:
-        for st in re.findall(r'M_STYLABLE_WIDGET\((\w+)\)', t):
-            if st in META and '"%s.h"' % st.lower() not in incs:
-                incs.insert(0, '"%s.h"' % st.lower())
-    body = ['#ifndef ' + guard, '#define ' + guard, '', '#include "camerauicommon.h"'] + \
-        ['#include %s' % h for h in incs] + [''] + texts + ['#endif']
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    open(path, 'w').write('\n'.join(body) + '\n')
-    written += 1
-# polymorphic classes without Q_OBJECT get a header of their own
-SKIP = ('Style', 'MStyleCreator', 'QMeeGoSwitchEvent', '::')
-for cls, d in sorted(CI.items()):
-    if 'staticMetaObject' in d or any(k in cls for k in SKIP) or (only and cls not in only):
-        continue
-    stem = cls.lower()
-    if any(os.path.exists(os.path.join(ROOT, 'src', x, stem + '.h')) for x in os.listdir(os.path.join(ROOT, 'src'))) and not force:
-        continue
-    sub = hdir(stem) or 'common'
-    incs = []
-    for b, off in d['bases']:
-        incs.append('"%s.h"' % (local_hdr.get(b) or b.lower()) if b in CI else
-                    '<%s.h>' % b.lower() if b.startswith(('QCam', 'Gallery')) else '<%s>' % b)
-    guard = stem.upper() + '_H'
-    body = ['#ifndef ' + guard, '#define ' + guard, '', '#include "camerauicommon.h"'] + \
-        ['#include %s' % h for h in incs] + ['', class_text(cls), '', '#endif']
-    path = os.path.join(ROOT, 'src', sub, stem + '.h')
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    open(path, 'w').write('\n'.join(body) + '\n')
-    written += 1
-print('wrote %d headers' % written)
+
+def macros(unit, classes):
+    """style and model headers: only the attribute macros, the rest comes from mgen and mmoc"""
+    kind = 'style' if unit.endswith('style') else 'model'; K = kind.upper()
+    c = next(c for c in classes if c.lower() == unit); base = CI[c]['bases'][0][0]
+    at = []     # the property list of moc has the order of the source
+    for m in MOC[c]:
+        m = re.match(r'property (.*) (\w+) (\w+)( \w+)?$', m[1]) if m[0] == '//' else None
+        if not m: continue
+        t, n, fl = m.groups()[:3]; C = n[0].upper() + n[1:]; p = t.endswith('*'); t = re.sub(r'^const ', '', t) if kind == 'style' else t
+        if not int(fl, 16) & 0x100:     # the setter is not set + Name: find the odd name among the exports
+            S = [x.group(1) for a, f in BY[c] for x in [re.match(r'%s::set(\w+)\(' % c, f.get('demangled') or '')] if x]
+            C = next((x for x in sorted(S) if x.lower().startswith(n.lower())), C)
+        at.append('    M_STYLE_%sATTRIBUTE(%s, %s, %s)' % ('PTR_' if p else '', t, n, C) if kind == 'style' else
+                  '    M_MODEL_%sPROPERTY(%s, %s, %s, true, %s)    // default is a guess' % ('PTR_' if p else '', t, n, C, '0' if p else t + '()'))
+    g = unit.upper() + '_H'
+    ty = sorted({w for l in at for w in re.findall(r'\b[QM][A-Z][a-z]\w+', l)})
+    o = ['#ifndef ' + g, '#define ' + g, '', '// DRAFT made by tools/genheaders.py.', '', '#include <%s>' % (base if any(os.path.exists(x + '/' + base) for x in SYS) else base.lower() + '.h')] + ['#include <%s>' % x for x in ty] + ['']
+    o += ['class %s%s : public %s' % (export(c), c, base), '{', '    Q_OBJECT', '    M_%s(%s)' % (K, c), ''] + at + ['};', '']
+    if kind == 'style': o += ['class %s%sContainer : public %sContainer' % (export(c + 'Container'), c, base), '{', '    M_STYLE_CONTAINER(%s)' % c, '};', '']
+    return '\n'.join(o + ['#endif']) + '\n'
+
+
+def write(unit, classes):
+    d = next((x for x in project.SRCDIRS[2:] if any(unit in json.load(open(o)) or 'moc_' + unit in json.load(open(o))
+              for o in glob.glob('../*/data/units.json') if o.split('/')[1] != os.path.basename(os.getcwd()) and os.path.basename(x) in open(o[:-15] + 'config.mk').read())), 'src')
+    p = '%s/%s.h' % (d, unit)
+    old = project.source(unit, '.h')
+    if old and not (force and 'DRAFT made by' in open(old).read()): return None    # never touch a finished header
+    if re.search('(style|model)$', unit) and 'gen_%sdata' % unit in U:
+        open(p, 'w').write(macros(unit, classes)); return p
+    order = []; todo = sorted(classes, key=lambda c: min([a for a, f in BY[c]] or [0]))
+    while todo:
+        c = next(c for c in todo if not any(b in todo for b, o in CI.get(c, {'bases': []})['bases'])); todo.remove(c); order.append(c)
+    text = sum([body(c) + [''] for c in order], []); T = '\n'.join(text)
+    inc, fwd, loc, use = set(), set(), set(), set()
+    bases = {b for c in order for b, o in CI.get(c, {'bases': []})['bases']}
+    code = re.sub(r'//.*', '', T)
+    for w in sorted(set(re.findall(r'\b(?:Q|M|Dcp|Tp|Cellular|MeeGo)?[A-Z]\w+\b', code))):
+        if w in order or re.match(r'Q_|[A-Z_0-9]+$', w) and w != 'SIM': continue
+        val = w in bases or re.search(r'M_VIEW.*\b%s\b' % w, code) or re.search(r'(?<!::)\b%s\b(?! [*&]|::\w+\()' % w, code) and not re.search(r'const %s &' % w, code) or re.search(r'\b%s::' % w, code) or re.search(r'<[^<>]*\b%s\b[^<>*]*>' % w, code)
+        if w in UNIT and w in CI or w in UNIT:
+            if val and UNIT[w] != unit: loc.add(UNIT[w])
+            elif UNIT[w] != unit: fwd.add(w)
+        elif any(os.path.exists(x + '/' + w) for x in SYS):
+            (inc if val or w.startswith('Q') and w in ('QString', 'QVariant', 'QModelIndex', 'QStringList', 'QDateTime', 'QDate', 'QTime', 'QObject') else fwd).add(w)
+        elif w in OWN: loc.add(OWN[w])
+        elif w in LIB: inc.add(LIB[w][0]); use |= set(LIB[w][1])
+        elif w == 'Tp': inc.add('TelepathyQt4/PendingOperation')
+        elif re.search(r'\b%s [*&]' % w, code) and not re.search(r'::%s\b' % w, code): fwd.add(w)
+    g = re.sub(r'\W', '_', unit).upper() + '_H'
+    o = ['#ifndef ' + g, '#define ' + g, '', '// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.', '']
+    o += ['#include <%s>' % x for x in sorted(inc)] + ['#include "%s.h"' % x for x in sorted(loc)] + ['']
+    if use: o += ['using namespace %s;' % x for x in sorted(use)] + ['']
+    fwd |= {c for i, c in enumerate(order) if re.search(r'\b%s\b' % c, '\n'.join(sum([body(x) for x in order[:i]], [])))}
+    o += ['class %s;' % x for x in sorted(fwd)] + ([''] if fwd else [])
+    os.makedirs(d, exist_ok=True)
+    open(p, 'w').write('\n'.join(o + text + ['#endif']) + '\n')
+    return p
+
+
+os.makedirs('src', exist_ok=True); scopes()
+H = collections.defaultdict(list)
+for c, u in UNIT.items():
+    if u: H[re.sub(r'^gen_(\w+)data$', r'\1', u)].append(c)
+n = 0
+for u, cs in sorted(H.items()):
+    if only and u not in only: continue
+    if cs == ['DcpAppletIf']: continue
+    cs = [c for c in cs if c != 'DcpAppletIf']
+    p = write(u, cs)
+    if p: n += 1; print(p, ' '.join(cs))
+print(n, 'headers')

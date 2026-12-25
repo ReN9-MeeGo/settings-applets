@@ -6,3 +6,6 @@ UNITS_END := 0x4890b978
 GEN_START := 0x48905b7c
 MOC_START := 0x489099f4
 IMAGEBASE := 0x488e0000
+SONAME := libdatepicker2.so.0
+XDEFS := '-DM_LIBRARY_NAME="libdatepicker2"'
+XFLAGS := -fvisibility=hidden -fvisibility-inlines-hidden

@@ -12,7 +12,7 @@ them is kept, until nothing changes. So a clean run covers every path, landing p
                then compared at every call that gets its address
   -qBASE,N     N QVariants of 4 words, the last one at BASE
   -mN          self-test: change word N of our function first, the result should be DIFFERENT
-  -xNAME=N     NAME (part of the demangled name) uses N argument words
+  -xNAME=N     NAME (part of the demangled name) uses N argument words, a hidden return pointer included
 Needs capstone. Not modelled: exceptions from anything but calls, other threads."""
 import collections, os, re, struct, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -129,7 +129,7 @@ STATIC = r'QString::from(Ascii|Latin1|Utf8)(_helper)?\('
 def nargs(n):
     d = DN.get(n, n)
     for p, k in NARG:
-        if p in d: return k, True
+        if p in d: return k, 'x'
     m = re.search(r'\(((?:[^()]|\([^()]*\))*)\)( const)?$', d)
     if not m: return 1, False
     w = 0 if re.search(STATIC, d) else 1 if '::' in re.sub(r'<.*?>|\(.*', '', d) or '::' in d[:m.start()] else 0
@@ -700,6 +700,9 @@ def walk():
         if t is not None and not eq(t, f[2]): problem('virtual call', here, show(t), show(f[2])); continue
         cname = DN.get(n, n) if n else 'virtual ' + show(t)
         k, sure = nargs(n) if n else (4, False)
+        # a returned object is a hidden first argument and the names do not tell: with an object in r0
+        # one more register counts. -xNAME=N says how many there really are
+        if sure != 'x' and TAB[a.get('r0')][0] == TAB[b.get('r0')][0] == 'S': k += 1
         ospT, ospO = base(a.get('sp'))[1], base(b.get('sp'))[1]
         for j in range(max(k, 4)):
             x, y = (a.get('r%d' % j), b.get('r%d' % j)) if j < 4 else (a.get(ospT + 4 * j - 16), b.get(ospO + 4 * j - 16))

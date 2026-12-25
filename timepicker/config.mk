@@ -6,3 +6,5 @@ UNITS_END := 0x4ab05588
 GEN_START := 0x4ab03a30
 MOC_START := 0x4ab04b74
 IMAGEBASE := 0x4aaf8000
+SONAME := libtimepicker.so.1
+XDEFS := '-DM_LIBRARY_NAME="libtimepicker"'
