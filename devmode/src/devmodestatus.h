@@ -1,17 +1,20 @@
 #ifndef DEVMODESTATUS_H
 #define DEVMODESTATUS_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <MGConfItem>
 #include <QObject>
 
-class DevModeStatus : public QObject
+//! State of the developer mode, stored in GConf.
+class DevModeStatus : public QObject    // sizeof 0x14
 {
     Q_OBJECT
 
 public:
     DevModeStatus();
+
+    static DevModeStatus &instance();
+    bool getStatus();
+    void setStatus(bool enabled);
 
 signals:
     void devmodeChanged();
@@ -20,13 +23,8 @@ signals:
 private slots:
     void devmodeChangedSlot();
 
-public:
-    void instance();    // ?
-    void getStatus();    // ?
-    void setStatus(bool);
-
 private:
-    MGConfItem item;    // 0x8, name is a guess
+    MGConfItem item;    // 0x8
 };
 
 #endif
