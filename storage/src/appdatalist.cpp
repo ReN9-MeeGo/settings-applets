@@ -23,8 +23,6 @@ private:
 class AppDataList::Private  // sizeof 0x4
 {
 public:
-    explicit Private(Model *model) : model(model) {}
-
     Model *model;
 };
 
@@ -52,8 +50,9 @@ void AppDataList::CellCreator::updateCell(const QModelIndex &index, MWidget *cel
 
 AppDataList::AppDataList(Model *model, QGraphicsItem *parent) :
     MList(parent),
-    d(new Private(model))
+    d(new Private)
 {
+    d->model = model;
     setItemModel(model);
     setCellCreator(new CellCreator(this));
 }

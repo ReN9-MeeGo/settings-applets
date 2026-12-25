@@ -115,10 +115,8 @@ quint64 AppDataList::PackageInfoFetcher::crawlForDiskUsage(const char *path)
         *name++ = '/';
 
         for (struct dirent *entry = readdir(handle); entry; entry = readdir(handle)) {
-            if (entry->d_type == DT_DIR) {
-                if (entry->d_name[0] == '.' && (entry->d_name[1] == '.' || entry->d_name[1] == 0)) {
-                    continue;
-                }
+            if (entry->d_type == DT_DIR
+                    && !(entry->d_name[0] == '.' && (entry->d_name[1] == 0 || entry->d_name[1] == '.'))) {
                 char *child = charbufutils::appendPath(dir, entry->d_name);
                 dirs.push_back(child);
                 if (stat(child, &st) == 0) {

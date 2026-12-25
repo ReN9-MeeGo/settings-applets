@@ -22,6 +22,19 @@ ActiveStorageWidget::ActiveStorageWidget(const char *path, QString title, QGraph
     setStyleName("CommonLargePanelInverted");
 }
 
+ActiveStorageWidget::~ActiveStorageWidget()
+{
+    if (d) {
+        delete d;
+        d = 0;
+    }
+}
+
+StorageData *ActiveStorageWidget::storageData() const
+{
+    return d->data;
+}
+
 QGraphicsLayout *ActiveStorageWidget::createLayout()
 {
     d->label = new MLabel(d->title);
@@ -35,17 +48,4 @@ QGraphicsLayout *ActiveStorageWidget::createLayout()
     layout->addItem(arrow, 0, 1, 2, 1);
     layout->setAlignment(arrow, Qt::AlignCenter);
     return layout;
-}
-
-ActiveStorageWidget::~ActiveStorageWidget()
-{
-    if (d) {
-        delete d;
-        d = 0;
-    }
-}
-
-StorageData *ActiveStorageWidget::storageData() const
-{
-    return d->data;
 }

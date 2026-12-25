@@ -47,6 +47,17 @@ StorageData::StorageData(const char *path, QObject *parent) :
     updateUsageInfo();
 }
 
+StorageData::~StorageData()
+{
+    if (d) {
+        if (d->layout) {
+            delete d->layout;
+        }
+        delete d;
+        d = 0;
+    }
+}
+
 void StorageData::updateUsage()
 {
     updateUsageInfo();
@@ -66,7 +77,40 @@ void StorageData::updateUsageInfo()
     }
 }
 
-// Size in kilobytes: the device comes from fstab, its size from /proc/partitions
+QGraphicsGridLayout *StorageData::storageLayout() const
+{
+    QGraphicsGridLayout *layout = d->layout;
+    d->layout = 0;
+    return layout;
+}
+
+MLabel *StorageData::sizeLabel() const
+{
+    return d->sizeLabel;
+}
+
+bool StorageData::Private::isMounted()
+{
+    QFile mounts("/proc/mounts");
+    if (!mounts.exists() || !mounts.open(QIODevice::ReadOnly)) {
+        return false;
+    }
+
+    QByteArray line;
+    while ((line = mounts.readLine()).size() > 0) {
+        QList<QByteArray> fields = line.split(' ');
+        QList<QByteArray>::iterator it = fields.begin();
+        if (it == fields.end() || ++it == fields.end()) {
+            continue;
+        }
+        if (path == *it) {
+            return true;
+        }
+    }
+    mounts.close();
+    return false;
+}
+
 quint64 StorageData::Private::getTotalSpaceForUnmountedFs()
 {
     QString device;
@@ -124,57 +168,12 @@ quint64 StorageData::Private::getTotalSpaceForUnmountedFs()
     return 0;
 }
 
-bool StorageData::Private::isMounted()
-{
-    QFile mounts("/proc/mounts");
-    if (!mounts.exists() || !mounts.open(QIODevice::ReadOnly)) {
-        return false;
-    }
-
-    QByteArray line;
-    while ((line = mounts.readLine()).size() > 0) {
-        QList<QByteArray> fields = line.split(' ');
-        QList<QByteArray>::iterator it = fields.begin();
-        if (it == fields.end() || ++it == fields.end()) {
-            continue;
-        }
-        if (path == *it) {
-            return true;
-        }
-    }
-    mounts.close();
-    return false;
-}
-
-StorageData::~StorageData()
-{
-    if (d) {
-        if (d->layout) {
-            delete d->layout;
-        }
-        delete d;
-        d = 0;
-    }
-}
-
-quint64 StorageData::totalAvailableSpace()
-{
-    return d->total;
-}
-
 MProgressIndicator *StorageData::progressIndicator() const
 {
     return d->progress;
 }
 
-MLabel *StorageData::sizeLabel() const
+quint64 StorageData::totalAvailableSpace()
 {
-    return d->sizeLabel;
-}
-
-QGraphicsGridLayout *StorageData::storageLayout() const
-{
-    QGraphicsGridLayout *layout = d->layout;
-    d->layout = 0;
-    return layout;
+    return d->total;
 }

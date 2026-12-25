@@ -116,15 +116,15 @@ QString AppDataList::Model::groupTitle(int) const
     return "ho ho ho";
 }
 
+int AppDataList::Model::groupCount() const
+{
+    return 1;
+}
+
 int AppDataList::Model::rowCountInGroup(int group) const
 {
     if (group == -1 || group == 0) {
         return d->entries.count();
     }
     return 0;
-}
-
-int AppDataList::Model::groupCount() const
-{
-    return 1;
 }
