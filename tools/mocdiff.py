@@ -19,13 +19,14 @@ for l in open(sys.argv[1]):
                     p.group(1) if p else '', t.group(1) if t else ''))
 
 ours = {}
-for f in glob.glob((sys.argv[2] if len(sys.argv) > 2 else 'build/moc') + '/*.cpp'):
+D = sys.argv[2] if len(sys.argv) > 2 else 'build/moc'
+for f in glob.glob(D + '/*.cpp') + glob.glob(D + '/*.moc'):
     s = open(f).read()
     for m in re.finditer(r'qt_meta_data_(\w+)\[\] = \{(.*?)\n\};\s*static const char \w+\[\] = \{\n(.*?)\n\};', s, re.S):
         d = b''.join(ast.literal_eval('b' + x) for x in re.findall(r'"(?:[^"\\]|\\.)*"', m.group(3))) + b'\0'
         st = lambda o: d[o:d.index(b'\0', o)].decode()
         v = [int(x, 0) for x in re.findall(r'0x[0-9a-f]+|\d+', re.sub(r'//.*', '', m.group(2)))]
-        rows = ours.setdefault(m.group(1), [])
+        rows = ours.setdefault(m.group(1).replace('__', '::'), [])
         for i in range(v[4]):
             sig, par, ty, tag, fl = v[v[5] + 5 * i:v[5] + 5 * i + 5]
             rows.append((('private', 'protected', 'public')[fl & 3],
