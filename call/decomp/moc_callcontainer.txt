@@ -1,0 +1,136 @@
+// ===== 00051d40 CallContainer::metaObject() const
+
+/* CallContainer::metaObject() const */
+
+int __thiscall CallContainer::CallContainer__metaObject(CallContainer *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x1dbc8 + 0x51d58 + @CallContainer::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00051d80 CallContainer::forwardingReleased()
+
+/* CallContainer::forwardingReleased() */
+
+void __thiscall CallContainer::CallContainer__forwardingReleased(CallContainer *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1db88 + 0x51d98 + @CallContainer::staticMetaObject),2,(void **)0x0
+            );
+  return;
+}
+
+// ===== 00051db4 CallContainer::initDone()
+
+/* CallContainer::initDone() */
+
+void __thiscall CallContainer::CallContainer__initDone(CallContainer *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1db54 + 0x51dcc + @CallContainer::staticMetaObject),1,(void **)0x0
+            );
+  return;
+}
+
+// ===== 00051de8 CallContainer::callWidgetToggled(bool)
+
+/* CallContainer::callWidgetToggled(bool) */
+
+void __thiscall CallContainer::CallContainer__callWidgetToggled(CallContainer *this,bool param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_11;
+  local_11 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1db18 + 0x51e08 + @CallContainer::staticMetaObject),0,&local_10);
+  return;
+}
+
+// ===== 00051e34 CallContainer::qt_metacall(QMetaObject::Call, int, void**)
+
+/* CallContainer::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+CallContainer::CallContainer__qt_metacall
+          (CallContainer *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = MWidgetController::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -10;
+      CallContainer__callWidgetToggled(this,*(bool *)*(param_4 + 4));
+      break;
+    case 1:
+      iVar1 = iVar1 + -10;
+      CallContainer__initDone(this);
+      break;
+    case 2:
+      iVar1 = iVar1 + -10;
+      CallContainer__forwardingReleased(this);
+      break;
+    case 3:
+      iVar1 = iVar1 + -10;
+      CallContainer__checkStarted(this);
+      break;
+    case 4:
+      iVar1 = iVar1 + -10;
+      CallContainer__initClirWidget
+                (this,**(undefined4 **)(param_4 + 4),**(undefined4 **)(param_4 + 8));
+      break;
+    case 5:
+      iVar1 = iVar1 + -10;
+      CallContainer__initClipWidget
+                (this,**(undefined1 **)(param_4 + 4),**(undefined4 **)(param_4 + 8));
+      break;
+    case 6:
+      iVar1 = iVar1 + -10;
+      CallContainer__callWaitingToggled(this,*(bool *)*(param_4 + 4));
+      break;
+    case 7:
+      iVar1 = iVar1 + -10;
+      CallContainer__uncToggled(this,*(bool *)*(param_4 + 4));
+      break;
+    case 8:
+      iVar1 = iVar1 + -10;
+      CallContainer__uncValueChanged(this);
+      break;
+    case 9:
+      CallContainer__clirChanged(this);
+    default:
+      iVar1 = iVar1 + -10;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 00051f6c CallContainer::qt_metacast(char const*)
+
+/* CallContainer::qt_metacast(char const*) */
+
+void __thiscall CallContainer::CallContainer__qt_metacast(CallContainer *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x1d99c + 0x51f84 + "CallContainer"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_0006fb18)(this,param_1);
+  return;
+}
+

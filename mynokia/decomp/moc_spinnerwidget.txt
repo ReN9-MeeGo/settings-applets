@@ -1,0 +1,48 @@
+// ===== 000086ac SpinnerWidget::metaObject() const
+
+int SpinnerWidget__metaObject(int param_1)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(param_1 + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = 40756 + 0x86c4 + &SpinnerWidget::staticMetaObject;
+  }
+}
+
+// ===== 000086ec SpinnerWidget::qt_metacall(QMetaObject::Call, int, void**)
+
+int SpinnerWidget__qt_metacall(int *param_1,int param_2)
+
+{
+  
+  iVar1 = QGraphicsWidget::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      (**(code **)(*param_1 + 0xac))(param_1);
+    }
+    else if (iVar1 == 1) {
+      (**(code **)(*param_1 + 0xb0))(param_1);
+      return -1;
+    }
+    iVar1 = iVar1 + -2;
+  }
+}
+
+// ===== 00008754 SpinnerWidget::qt_metacast(char const*)
+
+void SpinnerWidget__qt_metacast(char *param_1,char *param_2)
+
+{
+  
+  if (param_2 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,(40588 + 0x876c + "SpinnerWidget"));
+  if (iVar1 == 0) {
+    return;
+  }
+  QGraphicsWidget::qt_metacast(param_1);
+  return;
+}
+

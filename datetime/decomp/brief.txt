@@ -1,0 +1,280 @@
+// ===== 00028b78 Brief::widgetTypeID() const
+
+/* Brief::widgetTypeID() const */
+
+undefined4 Brief::Brief__widgetTypeID(void)
+
+{
+  return 0x65;
+}
+
+// ===== 00028b90 Brief::~Brief()
+
+/* Brief::~Brief() */
+
+Brief * __thiscall Brief::Brief__D_Brief(Brief *this)
+
+{
+  *(int *)this = *(int *)(0x122e4 + 0x28ba4 + @vtable for Brief) + 8;
+  DcpBrief::~DcpBrief((DcpBrief *)this);
+  return this;
+}
+
+// ===== 00028bc8 Brief::~Brief()
+
+/* Brief::~Brief() */
+
+Brief * __thiscall Brief::Brief__D_Brief(Brief *this)
+
+{
+  *(int *)this = *(int *)(0x122ac + 0x28bdc + @vtable for Brief) + 8;
+  DcpBrief::~DcpBrief((DcpBrief *)this);
+  return this;
+}
+
+// ===== 00028c00 Brief::~Brief()
+
+/* Brief::~Brief() */
+
+Brief * __thiscall Brief::Brief__D_Brief(Brief *this)
+
+{
+  *(int *)this = *(int *)(0x12274 + 0x28c14 + @vtable for Brief) + 8;
+  DcpBrief::~DcpBrief((DcpBrief *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00028c40 Brief::Brief(int)
+
+/* Brief::Brief(int) */
+
+Brief * __thiscall Brief::Brief__Brief(Brief *this,int param_1)
+
+{
+  
+  iVar3 = 0x1221c;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar1 = @vtable for Brief;
+  iVar3 = iVar3 + 0x28c6c;
+  *(int *)(this + 8) = param_1;
+  *(int *)this = *(int *)(iVar3 + iVar1) + 8;
+  uVar2 = Settings::Settings__instance();
+  iVar1 = "2valuesChanged()";
+  if (param_1 == 3 || param_1 == 1) {
+    connect(uVar2,"2timeChanged()",this,"2valuesChanged()",0);
+  }
+  if (param_1 == 2) {
+    connect(uVar2,"2dateChanged()",this,iVar3 + iVar1,0);
+  }
+  else if (param_1 == 4) {
+    connect(uVar2,"2datetimeSettingsChanged()",this,iVar3 + iVar1,0);
+  }
+  connect(uVar2,"2datetimeChanged()",this,iVar3 + iVar1,0);
+  connect(uVar2,"2localeChanged()",this,iVar3 + iVar1,0);
+  return this;
+}
+
+// ===== 00028d90 Brief::Brief(int)
+
+/* Brief::Brief(int) */
+
+Brief * __thiscall Brief::Brief__Brief(Brief *this,int param_1)
+
+{
+  
+  iVar3 = 0x120cc;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar1 = @vtable for Brief;
+  iVar3 = iVar3 + 0x28dbc;
+  *(int *)(this + 8) = param_1;
+  *(int *)this = *(int *)(iVar3 + iVar1) + 8;
+  uVar2 = Settings::Settings__instance();
+  iVar1 = "2valuesChanged()";
+  if (param_1 == 3 || param_1 == 1) {
+    connect(uVar2,"2timeChanged()",this,"2valuesChanged()",0);
+  }
+  if (param_1 == 2) {
+    connect(uVar2,"2dateChanged()",this,iVar3 + iVar1,0);
+  }
+  else if (param_1 == 4) {
+    connect(uVar2,"2datetimeSettingsChanged()",this,iVar3 + iVar1,0);
+  }
+  connect(uVar2,"2datetimeChanged()",this,iVar3 + iVar1,0);
+  connect(uVar2,"2localeChanged()",this,iVar3 + iVar1,0);
+  return this;
+}
+
+// ===== 00028ee0 FUN_00028ee0
+
+void FUN_00028ee0(void)
+
+{
+  
+  iVar2 = &bss_3bb88;
+  iVar1 = "DcpBriefWidgetInvalid";
+  iVar7 = 0x11f90 + 0x28ef8;
+  uVar5 = QString::fromAscii_helper("DcpBriefWidgetInvalid",-1);
+  *(iVar7 + iVar2) = uVar5;
+  uVar5 = QString::fromAscii_helper("Label",-1);
+  iVar3 = "Toggle";
+  *(iVar7 + iVar2 + 4) = uVar5;
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar3),-1);
+  iVar3 = "Image";
+  *(iVar7 + iVar2 + 8) = uVar5;
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar3),-1);
+  iVar3 = "Button";
+  *(iVar7 + iVar2 + 0xc) = uVar5;
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar3),-1);
+  *(iVar7 + iVar2 + 0x10) = uVar5;
+  uVar5 = QString::fromAscii_helper("Special",-1);
+  iVar3 = "Slider";
+  *(iVar7 + iVar2 + 0x14) = uVar5;
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar3),-1);
+  iVar3 = "ComboBox";
+  *(iVar7 + iVar2 + 0x18) = uVar5;
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar3),-1);
+  iVar4 = 0xfffee2ec;
+  iVar3 = @data_3ba50;
+  *(iVar7 + iVar2 + 0x1c) = uVar5;
+  __aeabi_atexit(0,iVar7 + iVar4,*(iVar7 + iVar3));
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar1),-1);
+  *(iVar7 + iVar2 + 0x20) = uVar5;
+  uVar5 = QString::fromAscii_helper("DcpLabel",-1);
+  iVar1 = "DcpLabel2";
+  *(iVar7 + iVar2 + 0x24) = uVar5;
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar1),-1);
+  iVar1 = "DcpLabelButton";
+  *(iVar7 + iVar2 + 0x28) = uVar5;
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar1),-1);
+  *(iVar7 + iVar2 + 0x2c) = uVar5;
+  uVar5 = QString::fromAscii_helper("DcpLabel2Button",-1);
+  iVar1 = "DcpLabel2Image";
+  *(iVar7 + iVar2 + 0x30) = uVar5;
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar1),-1);
+  iVar1 = "DcpLabel2Toggle";
+  *(iVar7 + iVar2 + 0x34) = uVar5;
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar1),-1);
+  iVar1 = 0xfffee468;
+  uVar6 = *(iVar7 + iVar3);
+  *(iVar7 + iVar2 + 0x38) = uVar5;
+  __aeabi_atexit(0,iVar7 + iVar1,uVar6);
+  return;
+}
+
+// ===== 00029174 FUN_00029174
+
+void FUN_00029174(void)
+
+{
+  
+  iVar2 = &bss_3bb88;
+  iVar6 = 0x11cfc + 0x2918c;
+  iVar4 = &bss_3bb88;
+  piVar5 = *(int **)(iVar4 + 0x1c);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0x18);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0x14);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0x10);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0xc);
+  piVar5 = *(int **)(iVar6 + iVar2 + 8);
+  piVar5 = *(int **)(iVar6 + iVar2 + 4);
+  piVar5 = *(int **)(iVar6 + iVar2);
+  if (iVar4 + -1 == 0) {
+    QString::free(*(Data **)(iVar6 + iVar2));
+    return;
+  }
+  return;
+}
+
+// ===== 000292f0 FUN_000292f0
+
+void FUN_000292f0(void)
+
+{
+  
+  iVar2 = &bss_3bb88;
+  iVar6 = 0x11b80 + 0x29308;
+  iVar4 = &bss_3bb88;
+  piVar5 = *(int **)(iVar4 + 0x38);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0x34);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0x30);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0x2c);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0x28);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0x24);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0x20);
+  if (iVar4 + -1 == 0) {
+    QString::free(*(Data **)(iVar6 + iVar2 + 0x20));
+    return;
+  }
+  return;
+}
+
+// ===== 00029444 Brief::valueText() const
+
+/* Brief::valueText() const */
+
+void Brief::Brief__valueText(void)
+
+{
+  
+  iVar3 = 0x11a10;
+  MLocale::MLocale(aMStack_40,(QObject *)0x0);
+  piVar2 = *(int **)(iVar3 + 0x29478 + @QString::shared_null);
+  *(int **)in_r0 = piVar2;
+  QDateTime::currentDateTime();
+  iVar3 = *(int *)(in_r1 + 8);
+  if (iVar3 == 3) {
+    MLocale::formatDateTime((QString *)&local_30,aMStack_40,aQStack_24,0,1,0);
+    QString::operator=(in_r0,(QString *)&local_30);
+  }
+  else if (iVar3 == 4) {
+    Settings::Settings__instance();
+    Settings::Settings__getTimezone();
+    QString::operator=(in_r0,(QString *)&local_28);
+  }
+  else if (iVar3 == 2) {
+    MLocale::formatDateTime((QString *)&local_2c,aMStack_40,aQStack_24,4,0,0);
+    QString::operator=(in_r0,(QString *)&local_2c);
+  }
+  else {
+    MLocale::formatDateTime((QString *)&local_34,aMStack_40,aQStack_24,1,1,0);
+    QString::operator=(in_r0,(QString *)&local_34);
+  }
+  QDateTime::~QDateTime(aQStack_24);
+  MLocale::~MLocale(aMStack_40);
+  return;
+}
+
+// ===== 000296ac Brief::titleText() const
+
+/* Brief::titleText() const */
+
+void Brief::Brief__titleText(void)
+
+{
+  
+  iVar4 = 0x117bc + 0x296cc;
+  piVar2 = *(int **)@QString::shared_null;
+  *(int **)in_r0 = piVar2;
+  QDateTime::currentDateTime();
+  iVar3 = *(int *)(in_r1 + 8);
+  if (iVar3 == 3) {
+    qtTrId(&local_28,**(int **)@QtnCommSettingsTime);
+    QString::operator=(in_r0,(QString *)&local_28);
+  }
+  else if (iVar3 == 4) {
+    qtTrId(&local_20,**(int **)@QtnCommSettingsTimeZone);
+    QString::operator=(in_r0,(QString *)&local_20);
+  }
+  else if (iVar3 == 2) {
+    qtTrId(&local_24,**(int **)@QtnCommSettingsDate);
+    QString::operator=(in_r0,(QString *)&local_24);
+  }
+  else {
+    qtTrId(&local_2c,**(int **)@QtnDateTimeTitle);
+    QString::operator=(in_r0,(QString *)&local_2c);
+  }
+  QDateTime::~QDateTime(aQStack_1c);
+  return;
+}
+

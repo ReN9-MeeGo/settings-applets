@@ -1,0 +1,66 @@
+// ===== 0002aef8 TimeZoneModel::metaObject() const
+
+/* TimeZoneModel::metaObject() const */
+
+int __thiscall TimeZoneModel::TimeZoneModel__metaObject(TimeZoneModel *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(65400 + 0x2af10 + @TimeZoneModel::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0002af38 TimeZoneModel::qt_metacall(QMetaObject::Call, int, void**)
+
+/* TimeZoneModel::qt_metacall(QMetaObject::Call, int, void**) */
+
+int TimeZoneModel::TimeZoneModel__qt_metacall(TimeZoneModel *param_1,int param_2)
+
+{
+  
+  iVar1 = MAbstractItemModel::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -4;
+      TimeZoneModel__populateModel(param_1);
+      break;
+    case 1:
+      iVar1 = iVar1 + -4;
+      TimeZoneModel__fillBuckets(param_1);
+      break;
+    case 2:
+      iVar1 = iVar1 + -4;
+      TimeZoneModel__retranslateList(param_1);
+      break;
+    case 3:
+      TimeZoneModel__doRetranslateList(param_1);
+    default:
+      iVar1 = iVar1 + -4;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 0002afbc TimeZoneModel::qt_metacast(char const*)
+
+/* TimeZoneModel::qt_metacast(char const*) */
+
+void __thiscall TimeZoneModel::TimeZoneModel__qt_metacast(TimeZoneModel *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(65204 + 0x2afd4 + "TimeZoneModel"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_0003b13c)(this,param_1);
+  return;
+}
+

@@ -1,0 +1,133 @@
+// ===== 00021bdc SimApplet::metaObject() const
+
+/* SimApplet::metaObject() const */
+
+int __thiscall SimApplet::SimApplet__metaObject(SimApplet *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(64172 + 0x21bf4 + @SimApplet::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00021c1c SimApplet::qt_metacall(QMetaObject::Call, int, void**)
+
+/* SimApplet::qt_metacall(QMetaObject::Call, int, void**) */
+
+void SimApplet::SimApplet__qt_metacall(void)
+
+{
+  QObject::qt_metacall();
+  return;
+}
+
+// ===== 00021c30 SimApplet::qt_metacast(char const*)
+
+/* SimApplet::qt_metacast(char const*) */
+
+SimApplet * __thiscall SimApplet::SimApplet__qt_metacast(SimApplet *this,char *param_1)
+
+{
+  
+  iVar3 = 64080 + 0x21c50;
+  if (param_1 == 0x0) {
+    return (SimApplet *)0x0;
+  }
+  iVar2 = strcmp(param_1,"SimApplet");
+  if (iVar2 == 0) {
+    return this;
+  }
+  iVar2 = strcmp(param_1,"DcpAppletIf");
+  if ((iVar2 == 0) || (iVar3 = strcmp(param_1,"com.nokia.m.core.DcpAppletIf/1.0"), iVar3 == 0)) {
+    return this + 8;
+  }
+  pSVar1 = (SimApplet *)(*(code *)PTR_qt_metacast_00031b0c)(this,param_1);
+  return pSVar1;
+}
+
+// ===== 00021cc0 non-virtual thunk to SimApplet::viewMenuItems()
+
+/* non-virtual thunk to SimApplet::viewMenuItems() */
+
+void __thiscall SimApplet::non_virtual_thunk_to_SimApplet__viewMenuItems(SimApplet *this)
+
+{
+  SimApplet__viewMenuItems(this);
+  return;
+}
+
+// ===== 00021cc8 SimApplet::viewMenuItems()
+
+/* SimApplet::viewMenuItems() */
+
+void __thiscall SimApplet::SimApplet__viewMenuItems(SimApplet *this)
+
+{
+  
+  piVar2 = *(int **)(63944 + 0x21cd8 + @QVectorData::shared_null);
+  *(int **)this = piVar2;
+  return;
+}
+
+// ===== 00021d0c non-virtual thunk to SimApplet::~SimApplet()
+
+/* non-virtual thunk to SimApplet::~SimApplet() */
+
+void __thiscall SimApplet::non_virtual_thunk_to_SimApplet__D_SimApplet(SimApplet *this)
+
+{
+  SimApplet__D_SimApplet(this + -8);
+  return;
+}
+
+// ===== 00021d14 SimApplet::~SimApplet()
+
+/* SimApplet::~SimApplet() */
+
+SimApplet * __thiscall SimApplet::SimApplet__D_SimApplet(SimApplet *this)
+
+{
+  
+  iVar2 = 63860 + 0x21d2c;
+  iVar1 = *(int *)@vtable for SimApplet;
+  *(int *)(this + 8) = iVar1 + 0x58;
+  *(int *)this = iVar1 + 8;
+  QMetaObject::removeGuard((QObject **)(this + 0xc));
+  *(int *)(this + 8) = *(int *)@vtable for DcpAppletIf + 8;
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00021da0 non-virtual thunk to SimApplet::~SimApplet()
+
+/* non-virtual thunk to SimApplet::~SimApplet() */
+
+void __thiscall SimApplet::non_virtual_thunk_to_SimApplet__D_SimApplet(SimApplet *this)
+
+{
+  SimApplet__D_SimApplet(this + -8);
+  return;
+}
+
+// ===== 00021da8 SimApplet::~SimApplet()
+
+/* SimApplet::~SimApplet() */
+
+SimApplet * __thiscall SimApplet::SimApplet__D_SimApplet(SimApplet *this)
+
+{
+  
+  iVar2 = 63712 + 0x21dc0;
+  iVar1 = *(int *)@vtable for SimApplet;
+  *(int *)(this + 8) = iVar1 + 0x58;
+  *(int *)this = iVar1 + 8;
+  QMetaObject::removeGuard((QObject **)(this + 0xc));
+  *(int *)(this + 8) = *(int *)@vtable for DcpAppletIf + 8;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+

@@ -1,0 +1,113 @@
+// ===== 0001bebc StorageApplet::metaObject() const
+
+/* StorageApplet::metaObject() const */
+
+int __thiscall StorageApplet::StorageApplet__metaObject(StorageApplet *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(50492 + 0x1bed4 + @StorageApplet::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0001befc StorageApplet::qt_metacall(QMetaObject::Call, int, void**)
+
+/* StorageApplet::qt_metacall(QMetaObject::Call, int, void**) */
+
+int StorageApplet::StorageApplet__qt_metacall(StorageApplet *param_1,int param_2)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      StorageApplet__createModel(param_1);
+    }
+    iVar1 = iVar1 + -1;
+  }
+  return iVar1;
+}
+
+// ===== 0001bf3c StorageApplet::qt_metacast(char const*)
+
+/* StorageApplet::qt_metacast(char const*) */
+
+StorageApplet * __thiscall
+StorageApplet::StorageApplet__qt_metacast(StorageApplet *this,char *param_1)
+
+{
+  
+  iVar3 = 50356 + 0x1bf5c;
+  if (param_1 == 0x0) {
+    return (StorageApplet *)0x0;
+  }
+  iVar2 = strcmp(param_1,"StorageApplet");
+  if (iVar2 == 0) {
+    return this;
+  }
+  iVar2 = strcmp(param_1,"DcpAppletIf");
+  if ((iVar2 == 0) || (iVar3 = strcmp(param_1,"com.nokia.m.core.DcpAppletIf/1.0"), iVar3 == 0)) {
+    return this + 8;
+  }
+  pSVar1 = (StorageApplet *)(*(code *)PTR_qt_metacast_00028898)(this,param_1);
+  return pSVar1;
+}
+
+// ===== 0001bfcc non-virtual thunk to StorageApplet::~StorageApplet()
+
+/* non-virtual thunk to StorageApplet::~StorageApplet() */
+
+void __thiscall
+StorageApplet::non_virtual_thunk_to_StorageApplet__D_StorageApplet(StorageApplet *this)
+
+{
+  StorageApplet__D_StorageApplet(this + -8);
+  return;
+}
+
+// ===== 0001bfd4 StorageApplet::~StorageApplet()
+
+/* StorageApplet::~StorageApplet() */
+
+StorageApplet * __thiscall StorageApplet::StorageApplet__D_StorageApplet(StorageApplet *this)
+
+{
+  
+  iVar1 = *(int *)(50208 + 0x1bff0 + @vtable for DcpAppletIf);
+  *(int *)this = *(int *)(50208 + 0x1bff0 + @vtable for StorageApplet) + 8;
+  *(int *)(this + 8) = iVar1 + 8;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 0001c020 non-virtual thunk to StorageApplet::~StorageApplet()
+
+/* non-virtual thunk to StorageApplet::~StorageApplet() */
+
+void __thiscall
+StorageApplet::non_virtual_thunk_to_StorageApplet__D_StorageApplet(StorageApplet *this)
+
+{
+  StorageApplet__D_StorageApplet(this + -8);
+  return;
+}
+
+// ===== 0001c028 StorageApplet::~StorageApplet()
+
+/* StorageApplet::~StorageApplet() */
+
+StorageApplet * __thiscall StorageApplet::StorageApplet__D_StorageApplet(StorageApplet *this)
+
+{
+  
+  iVar1 = *(int *)(50124 + 0x1c044 + @vtable for DcpAppletIf);
+  *(int *)this = *(int *)(50124 + 0x1c044 + @vtable for StorageApplet) + 8;
+  *(int *)(this + 8) = iVar1 + 8;
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+

@@ -1,0 +1,1660 @@
+// ===== 0000a590 DevModeWidget::insertText(char const*, QString)
+
+/* DevModeWidget::insertText(char const*, QString) */
+
+void DevModeWidget::DevModeWidget__insertText(void)
+
+{
+  return;
+}
+
+// ===== 0000a5a4 DevModeWidget::dbusOperationComplete(QString, QString, QString, QString, bool)
+
+/* DevModeWidget::dbusOperationComplete(QString, QString, QString, QString, bool) */
+
+void DevModeWidget::DevModeWidget__dbusOperationComplete(void)
+
+{
+  return;
+}
+
+// ===== 0000a5b8 splitLine(char*, char**, char**, char**, char**)
+
+/* splitLine(char*, char**, char**, char**, char**) */
+
+undefined4 splitLine(char *param_1,char **param_2,char **param_3,char **param_4,char **param_5)
+
+{
+  
+  cVar1 = *param_1;
+  while (cVar1 == ' ') {
+    param_1 = param_1 + 1;
+    cVar1 = *param_1;
+  }
+  *param_2 = param_1;
+  cVar1 = *param_1;
+  if (cVar1 != '\0' && cVar1 != ' ') {
+    do {
+      param_1 = param_1 + 1;
+      cVar1 = *param_1;
+    } while (cVar1 != '\0' && cVar1 != ' ');
+  }
+  if (cVar1 != '\0') {
+    pcVar2 = param_1 + 1;
+    *param_1 = '\0';
+    cVar1 = param_1[1];
+    while (cVar1 == ' ') {
+      pcVar2 = pcVar2 + 1;
+      cVar1 = *pcVar2;
+    }
+    *param_3 = pcVar2;
+    cVar1 = *pcVar2;
+    if (cVar1 != '\0' && cVar1 != ' ') {
+      do {
+        pcVar2 = pcVar2 + 1;
+        cVar1 = *pcVar2;
+      } while (cVar1 != '\0' && cVar1 != ' ');
+    }
+    if (cVar1 != '\0') {
+      pcVar3 = pcVar2 + 1;
+      *pcVar2 = '\0';
+      cVar1 = pcVar2[1];
+      while (cVar1 == ' ') {
+        pcVar3 = pcVar3 + 1;
+        cVar1 = *pcVar3;
+      }
+      if (cVar1 != '\0') {
+        *param_4 = pcVar3;
+        cVar1 = *pcVar3;
+        if (cVar1 != ' ' && cVar1 != '\0') {
+          do {
+            pcVar3 = pcVar3 + 1;
+            cVar1 = *pcVar3;
+          } while (cVar1 != '\0' && cVar1 != ' ');
+        }
+        if (cVar1 != '\0') {
+          pcVar2 = pcVar3 + 1;
+          *pcVar3 = '\0';
+          cVar1 = pcVar3[1];
+          while (cVar1 == ' ') {
+            pcVar2 = pcVar2 + 1;
+            cVar1 = *pcVar2;
+          }
+          if (cVar1 != '\0') {
+            *param_5 = pcVar2;
+            cVar1 = *pcVar2;
+            if (cVar1 != '\0' && cVar1 != '\n') {
+              do {
+                pcVar2 = pcVar2 + 1;
+                cVar1 = *pcVar2;
+              } while (cVar1 != '\0' && cVar1 != '\n');
+            }
+            if (cVar1 == '\n') {
+              *pcVar2 = '\0';
+              return 1;
+            }
+            return 1;
+          }
+        }
+      }
+    }
+  }
+  return 0;
+}
+
+// ===== 0000a724 DevModeWidget::activateSwitches(bool)
+
+/* DevModeWidget::activateSwitches(bool) */
+
+void DevModeWidget::DevModeWidget__activateSwitches(bool param_1)
+
+{
+  
+  uVar3 = (uint)param_1;
+  DcpWidget::setProgressIndicatorVisible(SUB41(*(uVar3 + 0x20),0));
+  iVar7 = 0x1019c + 0xa754;
+  if (*(int *)(uVar3 + 0x40) == 0) {
+    return;
+  }
+  iVar4 = (**(code **)(**(int **)(uVar3 + 0x2c) + 0x20))();
+  iVar2 = @typeinfo for MButton;
+  iVar1 = @typeinfo for QGraphicsLayoutItem;
+  uVar8 = iVar4 - 1;
+  if ((int)uVar8 < 0) {
+    return;
+  }
+  iVar5 = (**(code **)(**(int **)(uVar3 + 0x2c) + 0x24))(*(int **)(uVar3 + 0x2c),uVar8);
+  iVar6 = *(int *)(uVar3 + 0x40);
+  if (iVar6 != 0) {
+    iVar6 = iVar6 + 0x10;
+  }
+  if (iVar6 == iVar5) {
+    return;
+  }
+  if ((iVar5 != 0) &&
+     (iVar5 = __dynamic_cast(iVar5,*(iVar7 + iVar1),*(iVar7 + iVar2),
+                             0x10), iVar5 != 0)) {
+    QGraphicsItem::setEnabled((bool)((char)iVar5 + '\b'));
+  }
+  iVar5 = iVar4 + -2;
+  if (iVar5 < 0) {
+    return;
+  }
+  if ((uVar8 & 1) != 0) {
+    iVar5 = (**(code **)(**(int **)(uVar3 + 0x2c) + 0x24))(*(int **)(uVar3 + 0x2c),iVar5);
+    iVar6 = *(int *)(uVar3 + 0x40);
+    if (iVar6 != 0) {
+      iVar6 = iVar6 + 0x10;
+    }
+    if (iVar6 == iVar5) {
+      return;
+    }
+    if ((iVar5 != 0) &&
+       (iVar5 = __dynamic_cast(iVar5,*(iVar7 + iVar1),*(iVar7 + iVar2),
+                               0x10), iVar5 != 0)) {
+      QGraphicsItem::setEnabled((bool)((char)iVar5 + '\b'));
+    }
+    iVar5 = iVar4 + -3;
+    if (iVar5 < 0) {
+      return;
+    }
+  }
+  while( true ) {
+    iVar4 = (**(code **)(**(int **)(uVar3 + 0x2c) + 0x24))(*(int **)(uVar3 + 0x2c),iVar5);
+    iVar6 = *(int *)(uVar3 + 0x40);
+    if (iVar6 != 0) {
+      iVar6 = iVar6 + 0x10;
+    }
+    if (iVar6 == iVar4) {
+      return;
+    }
+    if ((iVar4 != 0) &&
+       (iVar4 = __dynamic_cast(iVar4,*(iVar7 + iVar1),*(iVar7 + iVar2),
+                               0x10), iVar4 != 0)) {
+      QGraphicsItem::setEnabled((bool)((char)iVar4 + '\b'));
+    }
+    iVar4 = (**(code **)(**(int **)(uVar3 + 0x2c) + 0x24))(*(int **)(uVar3 + 0x2c),iVar5 + -1);
+    iVar6 = *(int *)(uVar3 + 0x40);
+    if (iVar6 != 0) {
+      iVar6 = iVar6 + 0x10;
+    }
+    if (iVar6 == iVar4) break;
+    if ((iVar4 != 0) &&
+       (iVar4 = __dynamic_cast(iVar4,*(iVar7 + iVar1),*(iVar7 + iVar2),
+                               0x10), iVar4 != 0)) {
+      QGraphicsItem::setEnabled((bool)((char)iVar4 + '\b'));
+    }
+    iVar5 = iVar5 + -2;
+    if (iVar5 < 0) {
+      return;
+    }
+  }
+  return;
+}
+
+// ===== 0000a8fc DevModeWidget::haxMinimumHeight()
+
+/* DevModeWidget::haxMinimumHeight() */
+
+void __thiscall DevModeWidget::DevModeWidget__haxMinimumHeight(DevModeWidget *this)
+
+{
+  
+  (**(code **)(**(int **)(this + 0x2c) + 0x10))();
+  (**(code **)(*(int *)this + 0x50))(this,1);
+  (**(code **)(**(int **)(this + 0x2c) + 0x14))(*(int **)(this + 0x2c),1);
+  QGraphicsLayoutItem::setMinimumHeight(extraout_s1 + extraout_s1_00);
+  return;
+}
+
+// ===== 0000a9bc DevModeWidget::enableAborted()
+
+/* DevModeWidget::enableAborted() */
+
+void __thiscall DevModeWidget::DevModeWidget__enableAborted(DevModeWidget *this)
+
+{
+  QObject::blockSignals(SUB41(*(this + 0x28),0));
+  MButton::setChecked(SUB41(*(this + 0x28),0));
+  QObject::blockSignals(SUB41(*(this + 0x28),0));
+  return;
+}
+
+// ===== 0000a9f0 DevModeWidget::disableAborted()
+
+/* DevModeWidget::disableAborted() */
+
+void __thiscall DevModeWidget::DevModeWidget__disableAborted(DevModeWidget *this)
+
+{
+  QObject::blockSignals(SUB41(*(this + 0x28),0));
+  MButton::setChecked(SUB41(*(this + 0x28),0));
+  QObject::blockSignals(SUB41(*(this + 0x28),0));
+  return;
+}
+
+// ===== 0000aa24 MousePressLabel::installAborted()
+
+/* MousePressLabel::installAborted() */
+
+void __thiscall MousePressLabel::MousePressLabel__installAborted(MousePressLabel *this)
+
+{
+  
+  if (*(int *)(this + 0x30) == 0) {
+    return;
+  }
+  iVar2 = __dynamic_cast(*(int *)(this + 0x30),*(65204 + 0xaa3c + @typeinfo for MWidget)
+                         ,*(65204 + 0xaa3c + @typeinfo for MButton),0);
+  if (iVar2 == 0) {
+    return;
+  }
+  bVar1 = SUB41(iVar2,0);
+  QObject::blockSignals(bVar1);
+  MButton::setChecked(bVar1);
+  QObject::blockSignals(bVar1);
+  return;
+}
+
+// ===== 0000aa90 DevModeWidget::runDetached(QObject*, char const*, ...)
+
+/* DevModeWidget::runDetached(QObject*, char const*, ...) */
+
+void __thiscall
+DevModeWidget::DevModeWidget__runDetached(DevModeWidget *this,QObject *param_1,char *param_2,...)
+
+{
+  
+  iVar2 = 65076 + 0xaabc;
+  pcVar1 = "2operationAborted()";
+  QGraphicsItem::setEnabled((bool)((char)*(this + 0x28) + '\b'));
+  DevModeWidget__activateSwitches(SUB41(this,0));
+  QObject::disconnect((QObject *)this,pcVar1,(QObject *)0x0,0x0);
+  connect(this,pcVar1,param_1,param_2,0);
+  *(QObject **)(this + 0x38) = param_1;
+  MProgressIndicator::setValue(*(int *)(this + 0x34));
+  vrunBg(**(undefined4 **)@DevMode::command);
+  return;
+}
+
+// ===== 0000ab48 read_first_line(int)
+
+/* read_first_line(int) */
+
+void read_first_line(int param_1)
+
+{
+  
+  iVar1 = @G_lr;
+  iVar5 = 64908 + 0xab64;
+  pLVar4 = *(LineRead **)@G_lr;
+  lineread_init(pLVar4,param_1);
+  do {
+    iVar2 = lineread(pLVar4,&local_24);
+    if (iVar2 < 0) break;
+  } while (iVar2 == 0);
+  do {
+    sVar3 = read(param_1,auStack_224,0x200);
+  } while (0 < sVar3);
+  if (iVar2 < 1) {
+    *(undefined1 *)(*(int *)(iVar5 + iVar1) + 0x17) = 0;
+  }
+  return;
+}
+
+// ===== 0000abd0 DevModeWidget::checkNotInProgress()
+
+/* DevModeWidget::checkNotInProgress() */
+
+undefined4 DevModeWidget::DevModeWidget__checkNotInProgress(void)
+
+{
+  
+  iVar4 = 64772 + 0xabec;
+  sVar1 = readlink(**(undefined4 **)@DevMode::pidfile,acStack_24,0x14);
+  if (sVar1 < 1) {
+    uVar2 = 1;
+  }
+  else {
+    iVar4 = runFg(**(undefined4 **)@DevMode::command,"chkpid",0);
+    pcVar3 = read_first_line(iVar4);
+    close(iVar4);
+    wait((void *)0x0);
+    if (*pcVar3 == '0') {
+      uVar2 = 1;
+    }
+    else {
+      uVar2 = 0;
+    }
+  }
+  return uVar2;
+}
+
+// ===== 0000ac68 non-virtual thunk to MousePressLabel::~MousePressLabel()
+
+/* non-virtual thunk to MousePressLabel::~MousePressLabel() */
+
+void __thiscall
+MousePressLabel::non_virtual_thunk_to_MousePressLabel__D_MousePressLabel(MousePressLabel *this)
+
+{
+  MousePressLabel__D_MousePressLabel(this + -0x10);
+  return;
+}
+
+// ===== 0000ac70 non-virtual thunk to MousePressLabel::~MousePressLabel()
+
+/* non-virtual thunk to MousePressLabel::~MousePressLabel() */
+
+void __thiscall
+MousePressLabel::non_virtual_thunk_to_MousePressLabel__D_MousePressLabel(MousePressLabel *this)
+
+{
+  MousePressLabel__D_MousePressLabel(this + -8);
+  return;
+}
+
+// ===== 0000ac78 MousePressLabel::~MousePressLabel()
+
+/* MousePressLabel::~MousePressLabel() */
+
+MousePressLabel * __thiscall
+MousePressLabel::MousePressLabel__D_MousePressLabel(MousePressLabel *this)
+
+{
+  
+  iVar1 = *(int *)(64604 + 0xac94 + @vtable for MousePressLabel);
+  *(int *)(this + 0x10) = iVar1 + 0x1bc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x120;
+  free(*(void **)(this + 0x24));
+  free(*(void **)(this + 0x20));
+  free(*(void **)(this + 0x1c));
+  MLabel::~MLabel((MLabel *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0000ace4 non-virtual thunk to MousePressLabel::~MousePressLabel()
+
+/* non-virtual thunk to MousePressLabel::~MousePressLabel() */
+
+void __thiscall
+MousePressLabel::non_virtual_thunk_to_MousePressLabel__D_MousePressLabel(MousePressLabel *this)
+
+{
+  MousePressLabel__D_MousePressLabel(this + -0x10);
+  return;
+}
+
+// ===== 0000acec non-virtual thunk to MousePressLabel::~MousePressLabel()
+
+/* non-virtual thunk to MousePressLabel::~MousePressLabel() */
+
+void __thiscall
+MousePressLabel::non_virtual_thunk_to_MousePressLabel__D_MousePressLabel(MousePressLabel *this)
+
+{
+  MousePressLabel__D_MousePressLabel(this + -8);
+  return;
+}
+
+// ===== 0000acf4 MousePressLabel::~MousePressLabel()
+
+/* MousePressLabel::~MousePressLabel() */
+
+MousePressLabel * __thiscall
+MousePressLabel::MousePressLabel__D_MousePressLabel(MousePressLabel *this)
+
+{
+  
+  iVar1 = *(int *)(64480 + 0xad10 + @vtable for MousePressLabel);
+  *(int *)(this + 0x10) = iVar1 + 0x1bc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x120;
+  free(*(void **)(this + 0x24));
+  free(*(void **)(this + 0x20));
+  free(*(void **)(this + 0x1c));
+  MLabel::~MLabel((MLabel *)this);
+  return this;
+}
+
+// ===== 0000ad58 MousePressLabel::~MousePressLabel()
+
+/* MousePressLabel::~MousePressLabel() */
+
+MousePressLabel * __thiscall
+MousePressLabel::MousePressLabel__D_MousePressLabel(MousePressLabel *this)
+
+{
+  
+  iVar1 = *(int *)(64380 + 0xad74 + @vtable for MousePressLabel);
+  *(int *)(this + 0x10) = iVar1 + 0x1bc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x120;
+  free(*(void **)(this + 0x24));
+  free(*(void **)(this + 0x20));
+  free(*(void **)(this + 0x1c));
+  MLabel::~MLabel((MLabel *)this);
+  return this;
+}
+
+// ===== 0000adbc FUN_0000adbc
+
+void FUN_0000adbc(char *param_1)
+
+{
+  
+  pcVar1 = strdup(param_1);
+  if (pcVar1 == 0x0) {
+                    /* WARNING: Subroutine does not return */
+    exit(1);
+  }
+  return;
+}
+
+// ===== 0000add8 getConfirmDialogState(QObject*)
+
+/* getConfirmDialogState(QObject*) */
+
+int getConfirmDialogState(QObject *param_1)
+
+{
+  
+  if (((param_1 == (QObject *)0x0) ||
+      (iVar1 = QMetaObject::cast(*(QObject **)(64260 + 0xadec + @MDialog::staticMetaObject)), iVar1 == 0))
+     || (iVar1 = MDialog::clickedButton(), iVar1 == 0)) {
+    return 0;
+  }
+  puVar2 = (uint *)MButtonModel::role();
+  iVar1 = 1 - *puVar2;
+  if (1 < *puVar2) {
+    iVar1 = 0;
+  }
+  return iVar1;
+}
+
+// ===== 0000ae34 DevModeWidget::masterSwitchNotificationClosed()
+
+/* DevModeWidget::masterSwitchNotificationClosed() */
+
+void __thiscall DevModeWidget::DevModeWidget__masterSwitchNotificationClosed(DevModeWidget *this)
+
+{
+  
+  iVar1 = 64152;
+  pQVar2 = (QObject *)QObject::sender();
+  iVar3 = getConfirmDialogState(pQVar2);
+  if (iVar3 == 0) {
+    DevModeWidget__enableAborted(this);
+    return;
+  }
+  DevModeWidget__runDetached
+            (this,(QObject *)this,(iVar1 + 0xae58 + "1enableAborted()"),
+             iVar1 + 0xae58 + "enable",0);
+  return;
+}
+
+// ===== 0000aea0 MousePressLabel::itemButtonNotificationClosed()
+
+/* MousePressLabel::itemButtonNotificationClosed() */
+
+void __thiscall
+MousePressLabel::MousePressLabel__itemButtonNotificationClosed(MousePressLabel *this)
+
+{
+  
+  iVar4 = 64044;
+  pQVar2 = (QObject *)QObject::sender();
+  iVar3 = getConfirmDialogState(pQVar2);
+  iVar4 = iVar4 + 0xaec4;
+  if (iVar3 == 0) {
+    if ((*(int *)(this + 0x30) != 0) &&
+       (iVar4 = __dynamic_cast(*(int *)(this + 0x30),*@typeinfo for MWidget,
+                               *@typeinfo for MButton,0), iVar4 != 0)) {
+      bVar1 = SUB41(iVar4,0);
+      QObject::blockSignals(bVar1);
+      MButton::setChecked(bVar1);
+      QObject::blockSignals(bVar1);
+      return;
+    }
+  }
+  else {
+    DevModeWidget::DevModeWidget__runDetached
+              (*(DevModeWidget **)(this + 0x34),(QObject *)this,"1installAborted()",
+               "install",*(this + 0x1c),0);
+  }
+  return;
+}
+
+// ===== 0000af60 non-virtual thunk to DevModeWidget::~DevModeWidget()
+
+/* non-virtual thunk to DevModeWidget::~DevModeWidget() */
+
+void __thiscall
+DevModeWidget::non_virtual_thunk_to_DevModeWidget__D_DevModeWidget(DevModeWidget *this)
+
+{
+  DevModeWidget__D_DevModeWidget(this + -0x10);
+  return;
+}
+
+// ===== 0000af68 non-virtual thunk to DevModeWidget::~DevModeWidget()
+
+/* non-virtual thunk to DevModeWidget::~DevModeWidget() */
+
+void __thiscall
+DevModeWidget::non_virtual_thunk_to_DevModeWidget__D_DevModeWidget(DevModeWidget *this)
+
+{
+  DevModeWidget__D_DevModeWidget(this + -8);
+  return;
+}
+
+// ===== 0000af70 DevModeWidget::~DevModeWidget()
+
+/* DevModeWidget::~DevModeWidget() */
+
+DevModeWidget * __thiscall DevModeWidget::DevModeWidget__D_DevModeWidget(DevModeWidget *this)
+
+{
+  
+  piVar2 = *(int **)(this + 0x3c);
+  iVar3 = *(int *)(63844 + 0xaf8c + @vtable for DevModeWidget);
+  *(int *)(this + 0x10) = iVar3 + 0x1bc;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x120;
+  MWidgetController::~MWidgetController((MWidgetController *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0000b000 non-virtual thunk to DevModeWidget::~DevModeWidget()
+
+/* non-virtual thunk to DevModeWidget::~DevModeWidget() */
+
+void __thiscall
+DevModeWidget::non_virtual_thunk_to_DevModeWidget__D_DevModeWidget(DevModeWidget *this)
+
+{
+  DevModeWidget__D_DevModeWidget(this + -0x10);
+  return;
+}
+
+// ===== 0000b008 non-virtual thunk to DevModeWidget::~DevModeWidget()
+
+/* non-virtual thunk to DevModeWidget::~DevModeWidget() */
+
+void __thiscall
+DevModeWidget::non_virtual_thunk_to_DevModeWidget__D_DevModeWidget(DevModeWidget *this)
+
+{
+  DevModeWidget__D_DevModeWidget(this + -8);
+  return;
+}
+
+// ===== 0000b010 DevModeWidget::~DevModeWidget()
+
+/* DevModeWidget::~DevModeWidget() */
+
+DevModeWidget * __thiscall DevModeWidget::DevModeWidget__D_DevModeWidget(DevModeWidget *this)
+
+{
+  
+  piVar2 = *(int **)(this + 0x3c);
+  iVar3 = *(int *)(63684 + 0xb02c + @vtable for DevModeWidget);
+  *(int *)(this + 0x10) = iVar3 + 0x1bc;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x120;
+  MWidgetController::~MWidgetController((MWidgetController *)this);
+  return this;
+}
+
+// ===== 0000b098 DevModeWidget::~DevModeWidget()
+
+/* DevModeWidget::~DevModeWidget() */
+
+DevModeWidget * __thiscall DevModeWidget::DevModeWidget__D_DevModeWidget(DevModeWidget *this)
+
+{
+  
+  piVar2 = *(int **)(this + 0x3c);
+  iVar3 = *(int *)(63548 + 0xb0b4 + @vtable for DevModeWidget);
+  *(int *)(this + 0x10) = iVar3 + 0x1bc;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x120;
+  MWidgetController::~MWidgetController((MWidgetController *)this);
+  return this;
+}
+
+// ===== 0000b120 DevModeWidget::retranslateSwitches()
+
+/* DevModeWidget::retranslateSwitches() */
+
+void __thiscall DevModeWidget::DevModeWidget__retranslateSwitches(DevModeWidget *this)
+
+{
+  
+  iVar9 = 63412 + 0xb13c;
+  if (*(int *)(this + 0x40) != 0) {
+    iVar4 = (**(code **)(**(int **)(this + 0x2c) + 0x20))();
+    iVar3 = @typeinfo for MousePressLabel;
+    iVar2 = @typeinfo for QGraphicsLayoutItem;
+    uVar10 = iVar4 - 1;
+    if (-1 < (int)uVar10) {
+      iVar5 = (**(code **)(**(int **)(this + 0x2c) + 0x24))(*(int **)(this + 0x2c),uVar10);
+      iVar8 = *(int *)(this + 0x40);
+      if (iVar8 != 0) {
+        iVar8 = iVar8 + 0x10;
+      }
+      if (iVar8 != iVar5) {
+        if ((iVar5 != 0) &&
+           (pQVar6 = (QString *)
+                     __dynamic_cast(iVar5,*(iVar9 + iVar2),
+                                    *(iVar9 + iVar3),0x10), pQVar6 != (QString *)0x0))
+        {
+          qtTrId(local_2c,*(int *)(pQVar6 + 0x24));
+          MLabel::setText(pQVar6);
+        }
+        iVar4 = iVar4 + -2;
+        if (-1 < iVar4) {
+          if ((uVar10 & 1) == 0) goto LAB_0000b27c;
+          piVar7 = *(int **)(this + 0x2c);
+          while( true ) {
+            iVar5 = (**(code **)(*piVar7 + 0x24))(piVar7,iVar4);
+            iVar8 = *(int *)(this + 0x40);
+            if (iVar8 != 0) {
+              iVar8 = iVar8 + 0x10;
+            }
+            if (iVar8 == iVar5) break;
+            if ((iVar5 != 0) &&
+               (pQVar6 = (QString *)
+                         __dynamic_cast(iVar5,*(iVar9 + iVar2),
+                                        *(iVar9 + iVar3),0x10),
+               pQVar6 != (QString *)0x0)) {
+              qtTrId(local_2c,*(int *)(pQVar6 + 0x24));
+              MLabel::setText(pQVar6);
+            }
+            iVar4 = iVar4 + -1;
+            if (iVar4 < 0) {
+              return;
+            }
+LAB_0000b27c:
+            iVar5 = (**(code **)(**(int **)(this + 0x2c) + 0x24))(*(int **)(this + 0x2c),iVar4);
+            iVar8 = *(int *)(this + 0x40);
+            if (iVar8 != 0) {
+              iVar8 = iVar8 + 0x10;
+            }
+            if (iVar8 == iVar5) {
+              return;
+            }
+            if ((iVar5 != 0) &&
+               (pQVar6 = (QString *)
+                         __dynamic_cast(iVar5,*(iVar9 + iVar2),
+                                        *(iVar9 + iVar3),0x10),
+               pQVar6 != (QString *)0x0)) {
+              qtTrId(local_2c,*(int *)(pQVar6 + 0x24));
+              MLabel::setText(pQVar6);
+            }
+            piVar7 = *(int **)(this + 0x2c);
+            iVar4 = iVar4 + -1;
+          }
+        }
+      }
+    }
+  }
+  return;
+}
+
+// ===== 0000b368 DevModeWidget::addTainted()
+
+/* DevModeWidget::addTainted() */
+
+void __thiscall DevModeWidget::DevModeWidget__addTainted(DevModeWidget *this)
+
+{
+  
+  this_00 = operator_new(0x1c);
+  iVar3 = 62816 + 0xb390;
+  MImageWidget::MImageWidget(this_00,(QGraphicsItem *)0x0);
+  iVar2 = "icon-m-transfer-error";
+  *(MImageWidget **)(this + 0x44) = this_00;
+  local_1c = (Data *)QString::fromAscii_helper((iVar3 + iVar2),-1);
+  MImageWidget::setImage((QString *)this_00,(QSize *)&local_1c);
+  QGraphicsLayoutItem::setPreferredWidth(0x42500000/*52f*/);
+  QGraphicsLayoutItem::setSizePolicy(*(int *)(this + 0x44) + 0x10,1,0,1);
+  iVar2 = *(int *)(this + 0x44);
+  if (iVar2 != 0) {
+    iVar2 = iVar2 + 0x10;
+  }
+  local_20 = 0x82;
+  QGraphicsGridLayout::addItem(*(this + 0x2c),iVar2,0,1,1,1,&local_20);
+  return;
+}
+
+// ===== 0000b48c DevModeWidget::removeSwitches()
+
+/* DevModeWidget::removeSwitches() */
+
+void __thiscall DevModeWidget::DevModeWidget__removeSwitches(DevModeWidget *this)
+
+{
+  
+  if (*(int *)(this + 0x40) == 0) {
+    return;
+  }
+  iVar1 = (**(code **)(**(int **)(this + 0x2c) + 0x20))();
+  uVar5 = iVar1 - 1;
+  if (-1 < (int)uVar5) {
+    pQVar2 = (QGraphicsLayoutItem *)
+             (**(code **)(**(int **)(this + 0x2c) + 0x24))(*(int **)(this + 0x2c),uVar5);
+    (**(code **)(**(int **)(this + 0x2c) + 0x28))(*(int **)(this + 0x2c),uVar5);
+    if (pQVar2 != (QGraphicsLayoutItem *)0x0) {
+      QGraphicsLayoutItem::setParentLayoutItem(pQVar2);
+      (**(code **)(*(int *)pQVar2 + 4))(pQVar2);
+    }
+    pQVar4 = *(QGraphicsLayoutItem **)(this + 0x40);
+    if (pQVar4 != (QGraphicsLayoutItem *)0x0) {
+      pQVar4 = pQVar4 + 0x10;
+    }
+    if (pQVar4 != pQVar2) {
+      iVar1 = iVar1 + -2;
+      if (iVar1 < 0) goto LAB_0000b618;
+      if ((uVar5 & 1) == 0) goto LAB_0000b544;
+      piVar3 = *(int **)(this + 0x2c);
+      while( true ) {
+        pQVar2 = (QGraphicsLayoutItem *)(**(code **)(*piVar3 + 0x24))(piVar3,iVar1);
+        (**(code **)(**(int **)(this + 0x2c) + 0x28))(*(int **)(this + 0x2c),iVar1);
+        if (pQVar2 != (QGraphicsLayoutItem *)0x0) {
+          QGraphicsLayoutItem::setParentLayoutItem(pQVar2);
+          (**(code **)(*(int *)pQVar2 + 4))(pQVar2);
+        }
+        pQVar4 = *(QGraphicsLayoutItem **)(this + 0x40);
+        if (pQVar4 != (QGraphicsLayoutItem *)0x0) {
+          pQVar4 = pQVar4 + 0x10;
+        }
+        if (pQVar4 == pQVar2) break;
+        iVar1 = iVar1 + -1;
+        if (iVar1 < 0) goto LAB_0000b618;
+LAB_0000b544:
+        pQVar2 = (QGraphicsLayoutItem *)
+                 (**(code **)(**(int **)(this + 0x2c) + 0x24))(*(int **)(this + 0x2c),iVar1);
+        (**(code **)(**(int **)(this + 0x2c) + 0x28))(*(int **)(this + 0x2c),iVar1);
+        if (pQVar2 != (QGraphicsLayoutItem *)0x0) {
+          QGraphicsLayoutItem::setParentLayoutItem(pQVar2);
+          (**(code **)(*(int *)pQVar2 + 4))(pQVar2);
+        }
+        pQVar4 = *(QGraphicsLayoutItem **)(this + 0x40);
+        if (pQVar4 != (QGraphicsLayoutItem *)0x0) {
+          pQVar4 = pQVar4 + 0x10;
+        }
+        if (pQVar4 == pQVar2) break;
+        piVar3 = *(int **)(this + 0x2c);
+        iVar1 = iVar1 + -1;
+      }
+    }
+    *(this + 0x40) = 0;
+  }
+LAB_0000b618:
+  DevModeWidget__addTainted(this);
+  DevModeWidget__haxMinimumHeight(this);
+  return;
+}
+
+// ===== 0000b62c DevModeWidget::checkTainted()
+
+/* DevModeWidget::checkTainted() */
+
+void __thiscall DevModeWidget::DevModeWidget__checkTainted(DevModeWidget *this)
+
+{
+  
+  iVar1 = __xstat(3,(62128 + 0xb640 + "/var/lib/developer-mode/activation.log"),&sStack_68);
+  if (-1 < iVar1) {
+    DevModeWidget__addTainted(this);
+  }
+  return;
+}
+
+// ===== 0000b678 DevModeWidget::dbusOperationProgress(QString, QString, QString, int)
+
+/* DevModeWidget::dbusOperationProgress(QString, QString, QString, int) */
+
+void DevModeWidget::DevModeWidget__dbusOperationProgress(int param_1)
+
+{
+  
+  iVar2 = 62004;
+  MProgressIndicator::setValue(*(int *)(param_1 + 0x34));
+  QString::number((int)&local_1c,in_stack_00000000);
+  DevModeWidget__insertText(param_1,iVar2 + 0xb6bc + "progress: ",&local_1c);
+  return;
+}
+
+// ===== 0000b714 DevModeWidget::retranslateUi()
+
+/* DevModeWidget::retranslateUi() */
+
+void __thiscall DevModeWidget::DevModeWidget__retranslateUi(DevModeWidget *this)
+
+{
+  
+  pQVar3 = *(QString **)(this + 0x24);
+  qtTrId(local_1c,61884 + 0xb734 + "qtn_devmode_devmodeswitch");
+  MLabel::setText(pQVar3);
+  DevModeWidget__retranslateSwitches(this);
+  return;
+}
+
+// ===== 0000b7a8 showConfirmDialog(QObject*, char const*, QString, QString)
+
+/* showConfirmDialog(QObject*, char const*, QString, QString) */
+
+void showConfirmDialog(undefined4 param_1,int param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  
+  local_2c[0] = 0;
+  pQVar2 = operator_new(0x1c);
+  iVar4 = 61696 + 0xb7f0;
+  MMessageBox::MMessageBox((MMessageBox *)pQVar2,param_3,param_4,local_2c);
+  qtTrId(&local_30,"qtn_comm_ok");
+  MDialog::addButton(pQVar2,&local_30,0);
+  if (param_2 != 0) {
+    qtTrId(&local_34,"qtn_comm_cancel");
+    MDialog::addButton(pQVar2);
+    connect(pQVar2,"2finished(int)",param_1,param_2,0);
+  }
+  (**(code **)(*(int *)pQVar2 + 0x114))(pQVar2,1);
+  return;
+}
+
+// ===== 0000b920 DevModeWidget::devmodeSwitchToggled(bool)
+
+/* DevModeWidget::devmodeSwitchToggled(bool) */
+
+void __thiscall DevModeWidget::DevModeWidget__devmodeSwitchToggled(DevModeWidget *this,bool param_1)
+
+{
+  
+  iVar5 = 61360 + 0xb940;
+  if (param_1) {
+    iVar2 = runFg(**(undefined4 **)@DevMode::command,"needreboot",0);
+    pcVar3 = read_first_line(iVar2);
+    close(iVar2);
+    wait((void *)0x0);
+    qtTrId(local_24,"qtn_devmode_enabledialog_text");
+    if (*pcVar3 == '1' || *pcVar3 == 'y') {
+      QString::fromAscii(&local_34,"\n\n");
+      pQVar4 = (QString *)QString::append((QString *)local_24);
+      qtTrId(&local_28,"qtn_devmode_reboot_required");
+      QString::append(pQVar4);
+    }
+    qtTrId(&local_2c,"qtn_devmode_enabledialog_title");
+    local_30 = local_24[0];
+    showConfirmDialog(this,"1masterSwitchNotificationClosed()",&local_2c,&local_30);
+  }
+  else {
+    DevModeWidget__runDetached
+              (this,(QObject *)this,"1disableAborted()","disable",0);
+  }
+  return;
+}
+
+// ===== 0000bbbc FUN_0000bbbc
+
+MLabel * FUN_0000bbbc(void)
+
+{
+  
+  iVar5 = &bss_1aed4;
+  iVar4 = 60696 + 0xbbd8;
+  if (((*(uint *)&bss_1aed4 & 1) == 0) &&
+     (iVar2 = __cxa_guard_acquire(&bss_1aed4), iVar2 != 0)) {
+    local_2c = (Data *)QString::fromLatin1_helper("#444",-1);
+    QColor::setNamedColor((QString *)(iVar4 + iVar5 + 4));
+    __cxa_guard_release(iVar4 + iVar5);
+  }
+  iVar5 = "  ";
+  qtTrId(local_24,"qtn_devmode_installedpackage");
+  QString::fromAscii(&local_30,iVar4 + iVar5);
+  pQVar3 = (QString *)QString::append((QString *)local_24);
+  this = operator_new(0x1c);
+  MLabel::MLabel(this,pQVar3,(QGraphicsItem *)0x0);
+  MLabel::setColor((QColor *)this);
+  local_28 = 2;
+  MLabel::setAlignment(this);
+  QGraphicsWidget::setWindowFrameMargins(20.0,20.0,20.0,20.0);
+  return this;
+}
+
+// ===== 0000bdb0 MousePressLabel::installComplete()
+
+/* MousePressLabel::installComplete() */
+
+void __thiscall MousePressLabel::MousePressLabel__installComplete(MousePressLabel *this)
+
+{
+  
+  piVar5 = *(int **)(*(int *)(this + 0x34) + 0x2c);
+  iVar1 = (**(code **)(*piVar5 + 0x20))(piVar5);
+  uVar3 = iVar1 - 1;
+  if ((int)uVar3 < 0) {
+    return;
+  }
+  pQVar2 = (QGraphicsLayoutItem *)(**(code **)(*piVar5 + 0x24))(piVar5,uVar3);
+  pQVar6 = *(QGraphicsLayoutItem **)(this + 0x30);
+  if (pQVar6 != (QGraphicsLayoutItem *)0x0) {
+    pQVar6 = pQVar6 + 0x10;
+  }
+  if (pQVar6 == pQVar2) {
+LAB_0000bec4:
+    (**(code **)(*piVar5 + 0x28))(piVar5,uVar3);
+    QGraphicsLayoutItem::setParentLayoutItem(pQVar6);
+    if (*(int **)(this + 0x30) != (int *)0x0) {
+      (**(code **)(**(int **)(this + 0x30) + 0x10))();
+    }
+    iVar1 = FUN_0000bbbc();
+    local_24[0] = 2;
+    *(int *)(this + 0x30) = iVar1;
+    if (iVar1 == 0) {
+      iVar1 = 0;
+    }
+    else {
+      iVar1 = iVar1 + 0x10;
+    }
+    QGraphicsGridLayout::addItem(piVar5,iVar1,*(this + 0x2c),2,1,1,local_24);
+    this[0x28] = (MousePressLabel)0x1;
+  }
+  else {
+    uVar4 = iVar1 - 2;
+    if ((int)uVar4 < 0) {
+      return;
+    }
+    if ((uVar3 & 1) != 0) {
+      pQVar2 = (QGraphicsLayoutItem *)(**(code **)(*piVar5 + 0x24))(piVar5,uVar4);
+      pQVar6 = *(QGraphicsLayoutItem **)(this + 0x30);
+      if (pQVar6 != (QGraphicsLayoutItem *)0x0) {
+        pQVar6 = pQVar6 + 0x10;
+      }
+      uVar3 = uVar4;
+      if (pQVar6 == pQVar2) goto LAB_0000bec4;
+      uVar4 = iVar1 - 3;
+      if ((int)uVar4 < 0) {
+        return;
+      }
+    }
+    do {
+      pQVar2 = (QGraphicsLayoutItem *)(**(code **)(*piVar5 + 0x24))(piVar5,uVar4);
+      pQVar6 = (QGraphicsLayoutItem *)(*(int *)(this + 0x30) + 0x10);
+      if (*(int *)(this + 0x30) == 0) {
+        pQVar6 = (QGraphicsLayoutItem *)0x0;
+      }
+      uVar3 = uVar4;
+      if (pQVar6 == pQVar2) goto LAB_0000bec4;
+      uVar3 = uVar4 - 1;
+      pQVar2 = (QGraphicsLayoutItem *)(**(code **)(*piVar5 + 0x24))(piVar5,uVar3);
+      pQVar6 = (QGraphicsLayoutItem *)(*(int *)(this + 0x30) + 0x10);
+      if (*(int *)(this + 0x30) == 0) {
+        pQVar6 = (QGraphicsLayoutItem *)0x0;
+        if (pQVar2 == (QGraphicsLayoutItem *)0x0) goto LAB_0000bec4;
+      }
+      else if (pQVar6 == pQVar2) goto LAB_0000bec4;
+      uVar4 = uVar4 - 2;
+    } while (-1 < (int)uVar4);
+  }
+  return;
+}
+
+// ===== 0000bf48 MousePressLabel::MousePressLabel(char const*, char const*, char const*, bool, int, DevModeWidget*)
+
+/* MousePressLabel::MousePressLabel(char const*, char const*, char const*, bool, int,
+   DevModeWidget*) */
+
+MousePressLabel * __thiscall
+MousePressLabel::MousePressLabel__MousePressLabel
+          (MousePressLabel *this,char *param_1,char *param_2,char *param_3,bool param_4,int param_5,
+          DevModeWidget *param_6)
+
+{
+  
+  iVar4 = 59756;
+  MLabel::MLabel((MLabel *)this,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  iVar4 = iVar4 + 0xbf84;
+  iVar5 = *(int *)@vtable for MousePressLabel;
+  *(int *)(this + 0x10) = iVar5 + 0x1bc;
+  *(int *)this = iVar5 + 8;
+  *(int *)(this + 8) = iVar5 + 0x120;
+  uVar2 = FUN_0000adbc(param_1);
+  *(this + 0x1c) = uVar2;
+  uVar2 = FUN_0000adbc(param_2);
+  *(this + 0x20) = uVar2;
+  uVar2 = FUN_0000adbc(param_3);
+  this[0x28] = (MousePressLabel)param_4;
+  *(int *)(this + 0x2c) = param_5;
+  *(DevModeWidget **)(this + 0x34) = param_6;
+  *(this + 0x24) = uVar2;
+  if (param_4) {
+    uVar2 = FUN_0000bbbc();
+    *(this + 0x30) = uVar2;
+  }
+  else {
+    qtTrId(&local_24,"qtn_devmode_installbutton");
+    this_00 = operator_new(0x1c);
+    MButton::MButton(this_00,(QString *)&local_24,(QGraphicsItem *)0x0,(MButtonModel *)0x0);
+    pDVar3 = QString("CommonListButtonInverted");
+    MWidgetController::setStyleName((QString *)this_00);
+    MWidgetController::setViewType((QString *)this_00);
+    MButton::setCheckable(SUB41(this_00,0));
+    MButton::setChecked(SUB41(this_00,0));
+    connect(this_00,"2toggled(bool)",this,"1itemButtonPressed(bool)",0);
+    *(MButton **)(this + 0x30) = this_00;
+  }
+  pDVar3 = QString("CommonSingleTitleInverted");
+  MWidgetController::setStyleName((QString *)this);
+  QGraphicsLayoutItem::setMinimumSize((QSizeF *)(this + 0x10));
+  return this;
+}
+
+// ===== 0000c1d8 DevModeWidget::addSwitches()
+
+/* DevModeWidget::addSwitches() */
+
+void __thiscall DevModeWidget::DevModeWidget__addSwitches(DevModeWidget *this)
+
+{
+  
+  iVar8 = 59124 + 0xc1fc;
+  if (*(int *)(this + 0x40) != 0) {
+    return;
+  }
+  if (*(int *)(this + 0x44) == 0) goto LAB_0000c330;
+  iVar3 = (**(code **)(**(int **)(this + 0x2c) + 0x20))();
+  uVar10 = iVar3 - 1;
+  if ((int)uVar10 < 0) {
+    piVar9 = *(int **)(this + 0x44);
+LAB_0000c310:
+    if (piVar9 == (int *)0x0) goto LAB_0000c330;
+    (**(code **)(*piVar9 + 0x10))(piVar9);
+  }
+  else {
+    pQVar4 = (QGraphicsLayoutItem *)
+             (**(code **)(**(int **)(this + 0x2c) + 0x24))(*(int **)(this + 0x2c),uVar10);
+    piVar9 = *(int **)(this + 0x44);
+    if (piVar9 == (int *)0x0) {
+      pQVar12 = (QGraphicsLayoutItem *)0x0;
+    }
+    else {
+      pQVar12 = (QGraphicsLayoutItem *)(piVar9 + 4);
+    }
+    if (pQVar12 != pQVar4) {
+      uVar11 = iVar3 - 2;
+      if (-1 < (int)uVar11) {
+        if ((uVar10 & 1) != 0) {
+          pQVar4 = (QGraphicsLayoutItem *)
+                   (**(code **)(**(int **)(this + 0x2c) + 0x24))(*(int **)(this + 0x2c),uVar11);
+          piVar9 = *(int **)(this + 0x44);
+          if (piVar9 == (int *)0x0) {
+            pQVar12 = (QGraphicsLayoutItem *)0x0;
+          }
+          else {
+            pQVar12 = (QGraphicsLayoutItem *)(piVar9 + 4);
+          }
+          uVar10 = uVar11;
+          if (pQVar12 == pQVar4) goto LAB_0000c5a8;
+          uVar11 = iVar3 - 3;
+          if ((int)uVar11 < 0) goto LAB_0000c310;
+        }
+        do {
+          pQVar4 = (QGraphicsLayoutItem *)
+                   (**(code **)(**(int **)(this + 0x2c) + 0x24))(*(int **)(this + 0x2c),uVar11);
+          pQVar12 = *(QGraphicsLayoutItem **)(this + 0x44);
+          if (pQVar12 != (QGraphicsLayoutItem *)0x0) {
+            pQVar12 = pQVar12 + 0x10;
+          }
+          uVar10 = uVar11;
+          if (pQVar12 == pQVar4) goto LAB_0000c5a8;
+          uVar10 = uVar11 - 1;
+          pQVar4 = (QGraphicsLayoutItem *)
+                   (**(code **)(**(int **)(this + 0x2c) + 0x24))(*(int **)(this + 0x2c),uVar10);
+          piVar9 = *(int **)(this + 0x44);
+          if (piVar9 == (int *)0x0) {
+            pQVar12 = (QGraphicsLayoutItem *)0x0;
+          }
+          else {
+            pQVar12 = (QGraphicsLayoutItem *)(piVar9 + 4);
+          }
+          if (pQVar12 == pQVar4) goto LAB_0000c5a8;
+          uVar11 = uVar11 - 2;
+        } while (-1 < (int)uVar11);
+      }
+      goto LAB_0000c310;
+    }
+LAB_0000c5a8:
+    QGraphicsLayoutItem::setParentLayoutItem(pQVar12);
+    (**(code **)(**(int **)(this + 0x2c) + 0x28))(*(int **)(this + 0x2c),uVar10);
+    if (pQVar12 != (QGraphicsLayoutItem *)0x0) {
+      (**(code **)(*(int *)pQVar12 + 4))(pQVar12);
+    }
+  }
+  *(this + 0x44) = 0;
+LAB_0000c330:
+  iVar3 = @G_lr;
+  iVar5 = runFg(**(undefined4 **)@DevMode::command,"toolpkgs",0);
+  pLVar13 = *(LineRead **)(iVar8 + iVar3);
+  lineread_init(pLVar13,iVar5);
+  do {
+    iVar5 = lineread(pLVar13,local_2c);
+    if (iVar5 < 0) {
+LAB_0000c59c:
+      wait((void *)0x0);
+      return;
+    }
+  } while ((iVar5 == 0) ||
+          (iVar5 = splitLine(local_2c[0],&local_30,&local_34,&local_38,&local_3c), iVar5 == 0));
+  pMVar6 = operator_new(0x1c);
+  MSeparator::MSeparator(pMVar6,0,1);
+  iVar5 = "CommonItemDividerInverted";
+  *(MSeparator **)(this + 0x40) = pMVar6;
+  local_40 = (Data *)QString::fromAscii_helper((iVar8 + iVar5),-1);
+  MWidgetController::setStyleName((QString *)pMVar6);
+  iVar5 = *(int *)(this + 0x40);
+  local_44 = 0;
+  if (iVar5 != 0) {
+    iVar5 = iVar5 + 0x10;
+  }
+  QGraphicsGridLayout::addItem(*(this + 0x2c),iVar5,2,0,1,3,&local_44);
+  local_54 = 3;
+  do {
+    cVar1 = *local_34;
+    this_00 = operator_new(0x38);
+    MousePressLabel::MousePressLabel__MousePressLabel
+              (this_00,local_30,local_38,local_3c,cVar1 == '1',local_54,this);
+    if (this_00 == (MousePressLabel *)0x0) {
+      pMVar7 = (MousePressLabel *)0x0;
+    }
+    else {
+      pMVar7 = this_00 + 0x10;
+    }
+    local_48 = 0;
+    QGraphicsGridLayout::addItem(*(this + 0x2c),pMVar7,local_54,0,1,1,&local_48);
+    iVar5 = *(int *)(this_00 + 0x30);
+    if (iVar5 != 0) {
+      iVar5 = iVar5 + 0x10;
+    }
+    local_4c = 2;
+    QGraphicsGridLayout::addItem(*(this + 0x2c),iVar5,local_54,2,1,1,&local_4c);
+    pLVar13 = *(LineRead **)(iVar8 + iVar3);
+    do {
+      iVar5 = lineread(pLVar13,local_2c);
+      if (iVar5 < 0) {
+        DevModeWidget__retranslateSwitches(this);
+        DevModeWidget__haxMinimumHeight(this);
+        goto LAB_0000c59c;
+      }
+    } while ((iVar5 == 0) ||
+            (iVar5 = splitLine(local_2c[0],&local_30,&local_34,&local_38,&local_3c), iVar5 == 0));
+    local_54 = local_54 + 1;
+  } while( true );
+}
+
+// ===== 0000c63c DevModeWidget::initWidget()
+
+/* DevModeWidget::initWidget() */
+
+void __thiscall DevModeWidget::DevModeWidget__initWidget(DevModeWidget *this)
+
+{
+  
+  iVar5 = 58004;
+  DevModeWidget__checkNotInProgress();
+  iVar5 = iVar5 + 0xc65c;
+  this_00 = operator_new(0x1c);
+  MLabel::MLabel(this_00,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  iVar4 = "CommonSingleTitleInverted";
+  *(MLabel **)(this + 0x24) = this_00;
+  local_24 = (Data *)QString::fromAscii_helper((iVar5 + iVar4),-1);
+  MWidgetController::setStyleName((QString *)this_00);
+  QGraphicsLayoutItem::setSizePolicy(*(int *)(this + 0x24) + 0x10,3,0,1);
+  this_01 = (DevModeStatus *)DevModeStatus::DevModeStatus__instance();
+  iVar4 = DevModeStatus::DevModeStatus__getStatus(this_01);
+  this_02 = operator_new(0x1c);
+  MButton::MButton(this_02,(QGraphicsItem *)0x0,(MButtonModel *)0x0);
+  *(MButton **)(this + 0x28) = this_02;
+  MWidgetController::setViewType((QString *)this_02);
+  MButton::setCheckable(SUB41(*(this + 0x28),0));
+  MButton::setChecked(SUB41(*(this + 0x28),0));
+  QGraphicsItem::setEnabled((bool)((char)*(this + 0x28) + '\b'));
+  pQVar6 = *(QString **)(this + 0x28);
+  local_28 = QString("CommonRightSwitchInverted");
+  MWidgetController::setStyleName(pQVar6);
+  connect(*(this + 0x28),"2toggled(bool)",this,"1devmodeSwitchToggled(bool)",0);
+  this_03 = operator_new(8);
+  QGraphicsGridLayout::QGraphicsGridLayout(this_03,(QGraphicsLayoutItem *)(this + 0x10));
+  fVar2 = @dynamic_1a7b8;
+  *(QGraphicsGridLayout **)(this + 0x2c) = this_03;
+  QGraphicsLayout::setContentsMargins(fVar2,fVar2,fVar2,fVar2);
+  QGraphicsGridLayout::setVerticalSpacing(16.0);
+  iVar3 = *(int *)(this + 0x24);
+  if (iVar3 != 0) {
+    iVar3 = iVar3 + 0x10;
+  }
+  local_30 = 0x81;
+  QGraphicsGridLayout::addItem(*(this + 0x2c),iVar3,0,0,1,1,&local_30);
+  iVar3 = *(int *)(this + 0x28);
+  if (iVar3 != 0) {
+    iVar3 = iVar3 + 0x10;
+  }
+  local_34 = 0x82;
+  QGraphicsGridLayout::addItem(*(this + 0x2c),iVar3,0,2,1,1,&local_34);
+  this_04 = operator_new(0x1c);
+  MProgressIndicator::MProgressIndicator
+            (this_04,(QGraphicsItem *)0x0,*(QString **)@MProgressIndicator::barType);
+  iVar3 = "CommonProgressBarInverted";
+  *(MProgressIndicator **)(this + 0x34) = this_04;
+  local_2c = (Data *)QString::fromAscii_helper((iVar5 + iVar3),-1);
+  MWidgetController::setStyleName((QString *)this_04);
+  MProgressIndicator::setRange(*(int *)(this + 0x34),-5);
+  MProgressIndicator::setValue(*(int *)(this + 0x34));
+  if (iVar4 == 0) {
+    DevModeWidget__checkTainted(this);
+  }
+  else {
+    DevModeWidget__addSwitches(this);
+    DevModeWidget__activateSwitches(SUB41(this,0));
+  }
+  return;
+}
+
+// ===== 0000c9a8 DevModeWidget::DevModeWidget(DevModeMain*, QGraphicsWidget*)
+
+/* DevModeWidget::DevModeWidget(DevModeMain*, QGraphicsWidget*) */
+
+DevModeWidget * __thiscall
+DevModeWidget::DevModeWidget__DevModeWidget
+          (DevModeWidget *this,DevModeMain *param_1,QGraphicsWidget *param_2)
+
+{
+  
+  iVar2 = @vtable for DevModeWidget;
+  iVar7 = @QByteArray::shared_null;
+  iVar6 = 57132 + 0xc9c4;
+  if (param_2 == (QGraphicsWidget *)0x0) {
+    pQVar3 = (QGraphicsItem *)0x0;
+  }
+  else {
+    pQVar3 = (QGraphicsItem *)(param_2 + 8);
+  }
+  MWidgetController::MWidgetController((MWidgetController *)this,pQVar3);
+  piVar4 = *(int **)(iVar6 + iVar7);
+  *(DevModeMain **)(this + 0x20) = param_1;
+  iVar7 = *(int *)(iVar6 + iVar2);
+  *(this + 0x28) = 0;
+  *(int *)(this + 0x10) = iVar7 + 0x1bc;
+  *(int **)(this + 0x3c) = piVar4;
+  *(int *)this = iVar7 + 8;
+  *(int *)(this + 8) = iVar7 + 0x120;
+  iVar7 = "CommonPanelInverted";
+  *(this + 0x44) = 0;
+  *(this + 0x40) = 0;
+  local_2c = (Data *)QString::fromAscii_helper((iVar6 + iVar7),-1);
+  MWidgetController::setStyleName((QString *)this);
+  QDBusConnection::sessionBus();
+  iVar7 = "com.nokia.devmodeapplet";
+  local_34 = QString("com.nokia.devmodeapplet");
+  QDBusConnection::registerService(aQStack_30);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_30);
+  QDBusConnection::sessionBus();
+  iVar2 = "";
+  local_3c = QString("");
+  local_40 = (Data *)QString::fromAscii_helper((iVar6 + iVar2),-1);
+  local_44 = (Data *)QString::fromAscii_helper((iVar6 + iVar7),-1);
+  local_48 = QString("devmode_signal");
+  QDBusConnection::connect
+            (aQStack_38,(QString *)&local_3c,(QString *)&local_40,(QString *)&local_44,
+             (QObject *)&local_48,this);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_38);
+  QDBusConnection::systemBus();
+  local_50 = (Data *)QString::fromAscii_helper((iVar6 + iVar2),-1);
+  local_54 = (Data *)QString::fromAscii_helper((iVar6 + iVar2),-1);
+  iVar7 = "com.nokia.package_manager";
+  local_58 = QString("com.nokia.package_manager");
+  local_5c = QString("operation_progress");
+  QDBusConnection::connect
+            (aQStack_4c,(QString *)&local_50,(QString *)&local_54,(QString *)&local_58,
+             (QObject *)&local_5c,this);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_4c);
+  QDBusConnection::systemBus();
+  local_64 = (Data *)QString::fromAscii_helper((iVar6 + iVar2),-1);
+  local_68 = (Data *)QString::fromAscii_helper((iVar6 + iVar2),-1);
+  local_6c = (Data *)QString::fromAscii_helper((iVar6 + iVar7),-1);
+  local_70 = QString("operation_complete");
+  QDBusConnection::connect
+            (aQStack_60,(QString *)&local_64,(QString *)&local_68,(QString *)&local_6c,
+             (QObject *)&local_70,this);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_60);
+  DevModeWidget__initWidget(this);
+  DevModeWidget__retranslateUi(this);
+  return this;
+}
+
+// ===== 0000d06c DevModeWidget::DevModeWidget(DevModeMain*, QGraphicsWidget*)
+
+/* DevModeWidget::DevModeWidget(DevModeMain*, QGraphicsWidget*) */
+
+DevModeWidget * __thiscall
+DevModeWidget::DevModeWidget__DevModeWidget
+          (DevModeWidget *this,DevModeMain *param_1,QGraphicsWidget *param_2)
+
+{
+  
+  iVar2 = @vtable for DevModeWidget;
+  iVar7 = @QByteArray::shared_null;
+  iVar6 = 55400 + 0xd088;
+  if (param_2 == (QGraphicsWidget *)0x0) {
+    pQVar3 = (QGraphicsItem *)0x0;
+  }
+  else {
+    pQVar3 = (QGraphicsItem *)(param_2 + 8);
+  }
+  MWidgetController::MWidgetController((MWidgetController *)this,pQVar3);
+  piVar4 = *(int **)(iVar6 + iVar7);
+  *(DevModeMain **)(this + 0x20) = param_1;
+  iVar7 = *(int *)(iVar6 + iVar2);
+  *(this + 0x28) = 0;
+  *(int *)(this + 0x10) = iVar7 + 0x1bc;
+  *(int **)(this + 0x3c) = piVar4;
+  *(int *)this = iVar7 + 8;
+  *(int *)(this + 8) = iVar7 + 0x120;
+  iVar7 = "CommonPanelInverted";
+  *(this + 0x44) = 0;
+  *(this + 0x40) = 0;
+  local_2c = (Data *)QString::fromAscii_helper((iVar6 + iVar7),-1);
+  MWidgetController::setStyleName((QString *)this);
+  QDBusConnection::sessionBus();
+  iVar7 = "com.nokia.devmodeapplet";
+  local_34 = QString("com.nokia.devmodeapplet");
+  QDBusConnection::registerService(aQStack_30);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_30);
+  QDBusConnection::sessionBus();
+  iVar2 = "";
+  local_3c = QString("");
+  local_40 = (Data *)QString::fromAscii_helper((iVar6 + iVar2),-1);
+  local_44 = (Data *)QString::fromAscii_helper((iVar6 + iVar7),-1);
+  local_48 = QString("devmode_signal");
+  QDBusConnection::connect
+            (aQStack_38,(QString *)&local_3c,(QString *)&local_40,(QString *)&local_44,
+             (QObject *)&local_48,this);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_38);
+  QDBusConnection::systemBus();
+  local_50 = (Data *)QString::fromAscii_helper((iVar6 + iVar2),-1);
+  local_54 = (Data *)QString::fromAscii_helper((iVar6 + iVar2),-1);
+  iVar7 = "com.nokia.package_manager";
+  local_58 = QString("com.nokia.package_manager");
+  local_5c = QString("operation_progress");
+  QDBusConnection::connect
+            (aQStack_4c,(QString *)&local_50,(QString *)&local_54,(QString *)&local_58,
+             (QObject *)&local_5c,this);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_4c);
+  QDBusConnection::systemBus();
+  local_64 = (Data *)QString::fromAscii_helper((iVar6 + iVar2),-1);
+  local_68 = (Data *)QString::fromAscii_helper((iVar6 + iVar2),-1);
+  local_6c = (Data *)QString::fromAscii_helper((iVar6 + iVar7),-1);
+  local_70 = QString("operation_complete");
+  QDBusConnection::connect
+            (aQStack_60,(QString *)&local_64,(QString *)&local_68,(QString *)&local_6c,
+             (QObject *)&local_70,this);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_60);
+  DevModeWidget__initWidget(this);
+  DevModeWidget__retranslateUi(this);
+  return this;
+}
+
+// ===== 0000d730 MousePressLabel::MousePressLabel(char const*, char const*, char const*, bool, int, DevModeWidget*)
+
+/* MousePressLabel::MousePressLabel(char const*, char const*, char const*, bool, int,
+   DevModeWidget*) */
+
+MousePressLabel * __thiscall
+MousePressLabel::MousePressLabel__MousePressLabel
+          (MousePressLabel *this,char *param_1,char *param_2,char *param_3,bool param_4,int param_5,
+          DevModeWidget *param_6)
+
+{
+  
+  iVar4 = 53636;
+  MLabel::MLabel((MLabel *)this,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  iVar4 = iVar4 + 0xd76c;
+  iVar5 = *(int *)@vtable for MousePressLabel;
+  *(int *)(this + 0x10) = iVar5 + 0x1bc;
+  *(int *)this = iVar5 + 8;
+  *(int *)(this + 8) = iVar5 + 0x120;
+  uVar2 = FUN_0000adbc(param_1);
+  *(this + 0x1c) = uVar2;
+  uVar2 = FUN_0000adbc(param_2);
+  *(this + 0x20) = uVar2;
+  uVar2 = FUN_0000adbc(param_3);
+  this[0x28] = (MousePressLabel)param_4;
+  *(int *)(this + 0x2c) = param_5;
+  *(DevModeWidget **)(this + 0x34) = param_6;
+  *(this + 0x24) = uVar2;
+  if (param_4) {
+    uVar2 = FUN_0000bbbc();
+    *(this + 0x30) = uVar2;
+  }
+  else {
+    qtTrId(&local_24,"qtn_devmode_installbutton");
+    this_00 = operator_new(0x1c);
+    MButton::MButton(this_00,(QString *)&local_24,(QGraphicsItem *)0x0,(MButtonModel *)0x0);
+    pDVar3 = QString("CommonListButtonInverted");
+    MWidgetController::setStyleName((QString *)this_00);
+    MWidgetController::setViewType((QString *)this_00);
+    MButton::setCheckable(SUB41(this_00,0));
+    MButton::setChecked(SUB41(this_00,0));
+    connect(this_00,"2toggled(bool)",this,"1itemButtonPressed(bool)",0);
+    *(MButton **)(this + 0x30) = this_00;
+  }
+  pDVar3 = QString("CommonSingleTitleInverted");
+  MWidgetController::setStyleName((QString *)this);
+  QGraphicsLayoutItem::setMinimumSize((QSizeF *)(this + 0x10));
+  return this;
+}
+
+// ===== 0000d9c0 MousePressLabel::itemButtonPressed(bool)
+
+/* MousePressLabel::itemButtonPressed(bool) */
+
+void MousePressLabel::MousePressLabel__itemButtonPressed(bool param_1)
+
+{
+  
+  iVar7 = "<br/><center>";
+  uVar2 = (uint)param_1;
+  iVar5 = 53016 + 0xd9d8;
+  local_34 = QString("<br/><center>");
+  local_38 = (Data *)QString::fromAscii_helper(*(char **)(uVar2 + 0x20),-1);
+  local_3c = QString(",");
+  local_40 = QString("<br/>");
+  QString::replace(&local_38,&local_3c,&local_40,1);
+  pQVar3 = (QString *)QString::append((QString *)&local_34);
+  QString::fromAscii(&local_5c,"</center>");
+  puVar4 = QString::append(pQVar3);
+  local_30 = (Data *)*puVar4;
+  *(int *)local_40 = iVar6 + -1;
+  qtTrId(&local_48,"qtn_devmode_installdialog_text");
+  QString::fromAscii(&local_60,iVar5 + iVar7);
+  pQVar3 = (QString *)QString::append((QString *)&local_48);
+  QString::fromAscii(&local_64,*(int *)(uVar2 + 0x1c));
+  pQVar3 = (QString *)QString::append(pQVar3);
+  QString::fromAscii(&local_68,"</center><br/>");
+  pQVar3 = (QString *)QString::append(pQVar3);
+  qtTrId(&local_4c,"qtn_devmode_packages_coinstalled");
+  local_2c = 0x20;
+  QString::arg((QString *)&local_50,(int)&local_4c,(QChar *)&local_30);
+  puVar4 = QString::append(pQVar3);
+  local_44 = (Data *)*puVar4;
+  *(int *)local_50 = iVar7 + -1;
+  qtTrId(&local_54,"qtn_devmode_installdialog_title");
+  local_58 = local_44;
+  showConfirmDialog(uVar2,"1itemButtonNotificationClosed()",&local_54,&local_58);
+  return;
+}
+
+// ===== 0000e024 non-virtual thunk to MousePressLabel::mousePressEvent(QGraphicsSceneMouseEvent*)
+
+/* non-virtual thunk to MousePressLabel::mousePressEvent(QGraphicsSceneMouseEvent*) */
+
+void __thiscall
+MousePressLabel::non_virtual_thunk_to_MousePressLabel__mousePressEvent
+          (MousePressLabel *this,QGraphicsSceneMouseEvent *param_1)
+
+{
+  MousePressLabel__mousePressEvent((QGraphicsSceneMouseEvent *)(this + -8));
+  return;
+}
+
+// ===== 0000e02c MousePressLabel::mousePressEvent(QGraphicsSceneMouseEvent*)
+
+/* MousePressLabel::mousePressEvent(QGraphicsSceneMouseEvent*) */
+
+void MousePressLabel::MousePressLabel__mousePressEvent(QGraphicsSceneMouseEvent *param_1)
+
+{
+  
+  iVar5 = "<br/><center>";
+  iVar6 = 51368 + 0xe048;
+  if (param_1[0x28] != (QGraphicsSceneMouseEvent)0x0) {
+    local_38 = QString("<br/><center>");
+    QString::fromAscii(&local_64,*(int *)(param_1 + 0x1c));
+    pQVar2 = (QString *)QString::append((QString *)&local_38);
+    QString::fromAscii(&local_68,"</center><br/>");
+    puVar3 = QString::append(pQVar2);
+    local_34 = (Data *)*puVar3;
+    *(int *)local_38 = iVar4 + -1;
+    local_40 = (Data *)QString::fromAscii_helper((iVar6 + iVar5),-1);
+    local_44 = (Data *)QString::fromAscii_helper(*(char **)(param_1 + 0x20),-1);
+    local_48 = QString(",");
+    local_4c = QString("<br/>");
+    QString::replace(&local_44,&local_48,&local_4c,1);
+    pQVar2 = (QString *)QString::append((QString *)&local_40);
+    QString::fromAscii(&local_6c,"</center>");
+    puVar3 = QString::append(pQVar2);
+    local_3c = (Data *)*puVar3;
+    *(int *)local_4c = iVar5 + -1;
+    qtTrId(&local_54,"qtn_devmode_metapackage_info");
+    local_2c = 0x20;
+    QString::arg((QString *)&local_58,(int)&local_54,(QChar *)&local_34);
+    puVar7 = local_30;
+    local_30[0] = 0x20;
+    QString::arg((QString *)&local_50,(int)&local_58,(QChar *)&local_3c);
+    local_5c = QString("");
+    local_60 = local_50;
+    showConfirmDialog(0,0,&local_5c,&local_60,puVar7);
+  }
+  return;
+}
+
+// ===== 0000e670 DevModeWidget::dbusDevmodeSignal(QString, QString)
+
+/* DevModeWidget::dbusDevmodeSignal(QString, QString) */
+
+void __thiscall
+DevModeWidget::DevModeWidget__dbusDevmodeSignal
+          (DevModeWidget *this,QString *param_2,QString *param_3)
+
+{
+  
+  iVar4 = @QString::codecForCStrings;
+  iVar5 = 49764 + 0xe68c;
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_34 = "message";
+    iVar2 = QString::operator==(param_2,(QLatin1String *)&local_34);
+  }
+  else {
+    QString::fromAscii(&local_38,"message");
+    iVar2 = QString::operator==(param_2,(QString *)&local_38);
+  }
+  if (iVar2 == 0) {
+    if (**(int **)(iVar5 + iVar4) == 0) {
+      local_3c = "abort";
+      iVar4 = QString::operator==(param_2,(QLatin1String *)&local_3c);
+    }
+    else {
+      QString::fromAscii(&local_40,"abort");
+      iVar4 = QString::operator==(param_2,(QString *)&local_40);
+    }
+    if (iVar4 == 0) {
+      iVar4 = QString::QString__operator___char_const___const
+                        (param_2,"master");
+      if (iVar4 == 0) {
+        iVar4 = QString::QString__operator___char_const___const
+                          (param_2,"installed");
+        if (iVar4 != 0) {
+          local_30 = *(int **)param_3;
+          DevModeWidget__insertText(this,"installed: ",(QString *)&local_30);
+          QString::QString__D_QString((QString *)&local_30);
+          this_00 = (MousePressLabel *)0x0;
+          if (*(int *)(this + 0x38) != 0) {
+            this_00 = (MousePressLabel *)
+                      __dynamic_cast(*(int *)(this + 0x38),*@typeinfo for QObject,
+                                     *@typeinfo for MousePressLabel,0);
+          }
+          MousePressLabel::MousePressLabel__installComplete(this_00);
+        }
+      }
+      else {
+        local_2c = *(int **)param_3;
+        DevModeWidget__insertText(this,"master: ",(QString *)&local_2c);
+        iVar4 = "enabled";
+        QString::QString__D_QString((QString *)&local_2c);
+        iVar4 = QString::QString__operator___char_const___const(param_3,(iVar5 + iVar4));
+        if (iVar4 == 0) {
+          DevModeWidget__removeSwitches(this);
+          QObject::blockSignals(SUB41(*(this + 0x28),0));
+          MButton::setChecked(SUB41(*(this + 0x28),0));
+          QObject::blockSignals(SUB41(*(this + 0x28),0));
+        }
+        else {
+          DevModeWidget__addSwitches(this);
+          QObject::blockSignals(SUB41(*(this + 0x28),0));
+          MButton::setChecked(SUB41(*(this + 0x28),0));
+          QObject::blockSignals(SUB41(*(this + 0x28),0));
+        }
+      }
+    }
+    else {
+      local_28 = *(Data **)param_3;
+      DevModeWidget__insertText(this,"operation aborted!: ",&local_28);
+      DevModeWidget__operationAborted(this);
+    }
+    QObject::disconnect((QObject *)this,"2operationAborted()",(QObject *)0x0,0x0);
+    QGraphicsItem::setEnabled((bool)((char)*(this + 0x28) + '\b'));
+    DevModeWidget__activateSwitches(SUB41(this,0));
+    MProgressIndicator::setValue(*(int *)(this + 0x34));
+  }
+  else {
+    local_24 = *(Data **)param_3;
+    DevModeWidget__insertText(this,"msg: ",&local_24);
+  }
+  return;
+}
+
+// ===== 0000eabc QString::operator==(char const*) const
+
+/* QString::TEMPNAMEPLACEHOLDERVALUE(char const*) const */
+
+undefined4 __thiscall QString::QString__operator___char_const___const(QString *this,char *param_1)
+
+{
+  
+  if (**(int **)(48664 + 0xead8 + @QString::codecForCStrings) == 0) {
+    local_14 = param_1;
+    uVar2 = QString::operator==(this,(QLatin1String *)&local_14);
+  }
+  else {
+    QString::fromAscii(&local_18,(int)param_1);
+    uVar2 = QString::operator==(this,(QString *)&local_18);
+  }
+  return uVar2;
+}
+

@@ -1,0 +1,228 @@
+// ===== 00014e10 DataAmountWidget::setDataAmount(QString const&)
+
+/* DataAmountWidget::setDataAmount(QString const&) */
+
+void __thiscall
+DataAmountWidget::DataAmountWidget__setDataAmount(DataAmountWidget *this,QString *param_1)
+
+{
+  QString::operator=((QString *)(this + 0x44),param_1);
+  (**(code **)(*(int *)this + 0xd0))(this);
+  return;
+}
+
+// ===== 00014e38 non-virtual thunk to DataAmountWidget::~DataAmountWidget()
+
+/* non-virtual thunk to DataAmountWidget::~DataAmountWidget() */
+
+void __thiscall
+DataAmountWidget::non_virtual_thunk_to_DataAmountWidget__D_DataAmountWidget(DataAmountWidget *this)
+
+{
+  DataAmountWidget__D_DataAmountWidget(this + -0x10);
+  return;
+}
+
+// ===== 00014e40 non-virtual thunk to DataAmountWidget::~DataAmountWidget()
+
+/* non-virtual thunk to DataAmountWidget::~DataAmountWidget() */
+
+void __thiscall
+DataAmountWidget::non_virtual_thunk_to_DataAmountWidget__D_DataAmountWidget(DataAmountWidget *this)
+
+{
+  DataAmountWidget__D_DataAmountWidget(this + -8);
+  return;
+}
+
+// ===== 00014e48 DataAmountWidget::~DataAmountWidget()
+
+/* DataAmountWidget::~DataAmountWidget() */
+
+DataAmountWidget * __thiscall
+DataAmountWidget::DataAmountWidget__D_DataAmountWidget(DataAmountWidget *this)
+
+{
+  
+  piVar2 = *(int **)(this + 0x44);
+  iVar3 = *(int *)(0x211a4 + 0x14e64 + @vtable for DataAmountWidget);
+  *(int *)(this + 0x10) = iVar3 + 0x1e0;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x144;
+  if (iVar3 + -1 == 0) {
+    QString::free(*(Data **)(this + 0x44));
+    SettingsItem::SettingsItem__D_SettingsItem((SettingsItem *)this);
+    operator_delete(this);
+    return this;
+  }
+  SettingsItem::SettingsItem__D_SettingsItem((SettingsItem *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00014ef0 non-virtual thunk to DataAmountWidget::~DataAmountWidget()
+
+/* non-virtual thunk to DataAmountWidget::~DataAmountWidget() */
+
+void __thiscall
+DataAmountWidget::non_virtual_thunk_to_DataAmountWidget__D_DataAmountWidget(DataAmountWidget *this)
+
+{
+  DataAmountWidget__D_DataAmountWidget(this + -0x10);
+  return;
+}
+
+// ===== 00014ef8 non-virtual thunk to DataAmountWidget::~DataAmountWidget()
+
+/* non-virtual thunk to DataAmountWidget::~DataAmountWidget() */
+
+void __thiscall
+DataAmountWidget::non_virtual_thunk_to_DataAmountWidget__D_DataAmountWidget(DataAmountWidget *this)
+
+{
+  DataAmountWidget__D_DataAmountWidget(this + -8);
+  return;
+}
+
+// ===== 00014f00 DataAmountWidget::~DataAmountWidget()
+
+/* DataAmountWidget::~DataAmountWidget() */
+
+DataAmountWidget * __thiscall
+DataAmountWidget::DataAmountWidget__D_DataAmountWidget(DataAmountWidget *this)
+
+{
+  
+  piVar2 = *(int **)(this + 0x44);
+  iVar3 = *(int *)(0x210ec + 0x14f1c + @vtable for DataAmountWidget);
+  *(int *)(this + 0x10) = iVar3 + 0x1e0;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x144;
+  if (iVar3 + -1 == 0) {
+    QString::free(*(Data **)(this + 0x44));
+    SettingsItem::SettingsItem__D_SettingsItem((SettingsItem *)this);
+    return this;
+  }
+  SettingsItem::SettingsItem__D_SettingsItem((SettingsItem *)this);
+  return this;
+}
+
+// ===== 00014f98 DataAmountWidget::~DataAmountWidget()
+
+/* DataAmountWidget::~DataAmountWidget() */
+
+DataAmountWidget * __thiscall
+DataAmountWidget::DataAmountWidget__D_DataAmountWidget(DataAmountWidget *this)
+
+{
+  
+  piVar2 = *(int **)(this + 0x44);
+  iVar3 = *(int *)(0x21054 + 0x14fb4 + @vtable for DataAmountWidget);
+  *(int *)(this + 0x10) = iVar3 + 0x1e0;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x144;
+  if (iVar3 + -1 == 0) {
+    QString::free(*(Data **)(this + 0x44));
+    SettingsItem::SettingsItem__D_SettingsItem((SettingsItem *)this);
+    return this;
+  }
+  SettingsItem::SettingsItem__D_SettingsItem((SettingsItem *)this);
+  return this;
+}
+
+// ===== 00015030 DataAmountWidget::retranslateUi()
+
+/* DataAmountWidget::retranslateUi() */
+
+void __thiscall DataAmountWidget::DataAmountWidget__retranslateUi(DataAmountWidget *this)
+
+{
+  
+  iVar3 = 0x20fbc + 0x1504c;
+  if (*(int *)(this + 0x40) == 0) {
+    qtTrId(&local_28,**(int **)@DataCounters::SentText);
+    SettingsItem::SettingsItem__setTitle((QString *)this);
+  }
+  else {
+    qtTrId(&local_2c,**(int **)@DataCounters::ReceivedText);
+    SettingsItem::SettingsItem__setTitle((QString *)this);
+  }
+  qtTrId(&local_30,**(int **)@DataCounters::MBText);
+  MLocale::MLocale(aMStack_44,(QObject *)0x0);
+  uVar4 = QString::toDouble((bool *)(this + 0x44));
+  MLocale::formatNumber((double)CONCAT44(extraout_s1,uVar4),(int)&local_34);
+  local_24 = 0x20;
+  QString::arg((QString *)&local_38,(int)&local_30,(QChar *)&local_34);
+  SettingsItem::SettingsItem__setSubtitle((QString *)this);
+  MLocale::~MLocale(aMStack_44);
+  return;
+}
+
+// ===== 00015288 DataAmountWidget::DataAmountWidget(DataAmountWidget::DataAmountWidgetType, QGraphicsItem*)
+
+/* DataAmountWidget::DataAmountWidget(DataAmountWidget::DataAmountWidgetType, QGraphicsItem*) */
+
+DataAmountWidget * __thiscall
+DataAmountWidget::DataAmountWidget__DataAmountWidget(DataAmountWidget *this,int param_2)
+
+{
+  
+  iVar5 = 0x20d54;
+  SettingsItem::SettingsItem__SettingsItem((SettingsItem *)this,1);
+  iVar2 = @vtable for DataAmountWidget;
+  iVar4 = @QString::shared_null;
+  iVar5 = iVar5 + 0x152b4;
+  *(int *)(this + 0x40) = param_2;
+  piVar3 = *(int **)(iVar5 + iVar4);
+  iVar4 = *(int *)(iVar5 + iVar2);
+  *(int **)(this + 0x44) = piVar3;
+  *(int *)(this + 0x10) = iVar4 + 0x1e0;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 8) = iVar4 + 0x144;
+  local_28 = QString("DataAmount_%1");
+  local_24 = 0x20;
+  QString::arg(CONCAT44(&local_28,&local_2c),param_2,param_2 >> 0x1f,(QChar *)0x0);
+  MWidgetController::setObjectName((QString *)this);
+  MLocale::MLocale(aMStack_3c,(QObject *)0x0);
+  local_30 = QString("libdatacounterdialog");
+  MLocale::installTrCatalog((QString *)aMStack_3c);
+  MLocale::setDefault(aMStack_3c);
+  DataAmountWidget__retranslateUi(this);
+  MLocale::~MLocale(aMStack_3c);
+  return this;
+}
+
+// ===== 00015494 DataAmountWidget::DataAmountWidget(DataAmountWidget::DataAmountWidgetType, QGraphicsItem*)
+
+/* DataAmountWidget::DataAmountWidget(DataAmountWidget::DataAmountWidgetType, QGraphicsItem*) */
+
+DataAmountWidget * __thiscall
+DataAmountWidget::DataAmountWidget__DataAmountWidget(DataAmountWidget *this,int param_2)
+
+{
+  
+  iVar5 = 0x20b48;
+  SettingsItem::SettingsItem__SettingsItem((SettingsItem *)this,1);
+  iVar2 = @vtable for DataAmountWidget;
+  iVar4 = @QString::shared_null;
+  iVar5 = iVar5 + 0x154c0;
+  *(int *)(this + 0x40) = param_2;
+  piVar3 = *(int **)(iVar5 + iVar4);
+  iVar4 = *(int *)(iVar5 + iVar2);
+  *(int **)(this + 0x44) = piVar3;
+  *(int *)(this + 0x10) = iVar4 + 0x1e0;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 8) = iVar4 + 0x144;
+  local_28 = QString("DataAmount_%1");
+  local_24 = 0x20;
+  QString::arg(CONCAT44(&local_28,&local_2c),param_2,param_2 >> 0x1f,(QChar *)0x0);
+  MWidgetController::setObjectName((QString *)this);
+  MLocale::MLocale(aMStack_3c,(QObject *)0x0);
+  local_30 = QString("libdatacounterdialog");
+  MLocale::installTrCatalog((QString *)aMStack_3c);
+  MLocale::setDefault(aMStack_3c);
+  DataAmountWidget__retranslateUi(this);
+  MLocale::~MLocale(aMStack_3c);
+  return this;
+}
+

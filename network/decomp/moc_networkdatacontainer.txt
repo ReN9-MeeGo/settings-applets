@@ -1,0 +1,141 @@
+// ===== 00050968 NetworkDataContainer::metaObject() const
+
+/* NetworkDataContainer::metaObject() const */
+
+int __thiscall NetworkDataContainer::NetworkDataContainer__metaObject(NetworkDataContainer *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x18c40 + 0x50980 + @NetworkDataContainer::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 000509a8 NetworkDataContainer::countersButtonReleased()
+
+/* NetworkDataContainer::countersButtonReleased() */
+
+void __thiscall
+NetworkDataContainer::NetworkDataContainer__countersButtonReleased(NetworkDataContainer *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x18c00 + 0x509c0 + @NetworkDataContainer::staticMetaObject),0,(void **)0x0
+            );
+  return;
+}
+
+// ===== 000509dc NetworkDataContainer::qt_metacall(QMetaObject::Call, int, void**)
+
+/* NetworkDataContainer::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+NetworkDataContainer::NetworkDataContainer__qt_metacall
+          (NetworkDataContainer *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = MContainer::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -5;
+      NetworkDataContainer__countersButtonReleased(this);
+      break;
+    case 1:
+      iVar1 = iVar1 + -5;
+      NetworkDataContainer__changeRoamingState(this,**(int **)(param_4 + 4));
+      break;
+    case 2:
+      iVar1 = iVar1 + -5;
+      NetworkDataContainer__changeBGNormalState(this,*(bool *)*(param_4 + 4));
+      break;
+    case 3:
+      iVar1 = iVar1 + -5;
+      NetworkDataContainer__changeBGRoamingState(this,*(bool *)*(param_4 + 4));
+      break;
+    case 4:
+      uVar2 = **(undefined4 **)(param_4 + 4);
+      QVariant::QVariant(aQStack_28,*(QVariant **)(param_4 + 8));
+      NetworkDataContainer__gconfValueChanged(this,uVar2,aQStack_28);
+      QVariant::~QVariant(aQStack_28);
+    default:
+      iVar1 = iVar1 + -5;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 00050ad4 NetworkDataContainer::qt_metacast(char const*)
+
+/* NetworkDataContainer::qt_metacast(char const*) */
+
+void __thiscall
+NetworkDataContainer::NetworkDataContainer__qt_metacast(NetworkDataContainer *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x18ad4 + 0x50aec + "NetworkDataContainer"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00069e64)(this,param_1);
+  return;
+}
+
+// ===== 00050b20 FUN_00050b20
+
+void FUN_00050b20(void)
+
+{
+  
+  iVar5 = @QString::~QString();
+  iVar2 = 0x18a88 + 0x50b38;
+  uVar1 = QString::fromAscii_helper("/system/osso/connectivity/network_type/GPRS/gprs_roaming_permission",-1);
+  uVar4 = *(iVar2 + iVar5);
+  uVar3 = *@data_6a1dc;
+  iVar5 = &bss_6a3c0;
+  *&bss_6a3c0 = uVar1;
+  __aeabi_atexit(iVar5,uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("/system/osso/connectivity/network_type/restricted_mode",-1);
+  *(iVar5 + 4) = uVar1;
+  __aeabi_atexit((iVar5 + 4),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("/system/osso/connectivity/network_type/restricted_mode_roaming",-1);
+  *(iVar5 + 8) = uVar1;
+  __aeabi_atexit((iVar5 + 8),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("/cellui/settings/datacounter/transfer/",-1);
+  pcVar7 = (iVar5 + 0xc);
+  *pcVar7 = uVar1;
+  __aeabi_atexit(pcVar7,uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("/cellui/settings/datacounter/general/",-1);
+  pcVar6 = (iVar5 + 0x10);
+  *pcVar6 = uVar1;
+  __aeabi_atexit(pcVar6,uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x14),pcVar7);
+  __aeabi_atexit((QString *)(iVar5 + 0x14),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x18),pcVar7);
+  __aeabi_atexit((QString *)(iVar5 + 0x18),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x1c),pcVar7);
+  __aeabi_atexit((QString *)(iVar5 + 0x1c),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x20),pcVar7);
+  __aeabi_atexit((QString *)(iVar5 + 0x20),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x24),pcVar6);
+  __aeabi_atexit((QString *)(iVar5 + 0x24),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x28),pcVar6);
+  __aeabi_atexit((QString *)(iVar5 + 0x28),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x2c),pcVar6);
+  __aeabi_atexit((QString *)(iVar5 + 0x2c),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x30),pcVar6);
+  __aeabi_atexit((QString *)(iVar5 + 0x30),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x34),pcVar6);
+  __aeabi_atexit((QString *)(iVar5 + 0x34),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x38),pcVar6);
+  __aeabi_atexit((QString *)(iVar5 + 0x38),uVar4,uVar3);
+  return;
+}
+

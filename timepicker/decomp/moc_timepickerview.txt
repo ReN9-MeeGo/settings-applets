@@ -1,0 +1,130 @@
+// ===== 4ab04e40 TimePickerView::metaObject() const
+
+/* TimePickerView::metaObject() const */
+
+int __thiscall TimePickerView::TimePickerView__metaObject(TimePickerView *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(40816 + 0x4ab04e58 + @TimePickerView::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4ab04e80 TimePickerView::discPressed(bool const&, bool const&)
+
+/* TimePickerView::discPressed(bool const&, bool const&) */
+
+void __thiscall
+TimePickerView::TimePickerView__discPressed(TimePickerView *this,bool *param_1,bool *param_2)
+
+{
+  
+  local_14 = (void *)0x0;
+  local_10 = param_1;
+  local_c = param_2;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(40744 + 0x4ab04ea0 + @TimePickerView::staticMetaObject),1,&local_14
+            );
+  return;
+}
+
+// ===== 4ab04ec8 TimePickerView::discReleased()
+
+/* TimePickerView::discReleased() */
+
+void __thiscall TimePickerView::TimePickerView__discReleased(TimePickerView *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(40680 + 0x4ab04ee0 + @TimePickerView::staticMetaObject),0,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4ab04efc TimePickerView::qt_metacall(QMetaObject::Call, int, void**)
+
+/* TimePickerView::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+TimePickerView::TimePickerView__qt_metacall
+          (TimePickerView *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = MWidgetView::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -6;
+      TimePickerView__discReleased(this);
+      break;
+    case 1:
+      iVar1 = iVar1 + -6;
+      TimePickerView__discPressed(this,*(bool **)(param_4 + 4),*(bool **)(param_4 + 8));
+      break;
+    case 2:
+      iVar1 = iVar1 + -6;
+      (**(code **)(*(int *)this + 0x9c))(this,*(param_4 + 4));
+      break;
+    case 3:
+      iVar1 = iVar1 + -6;
+      (**(code **)(*(int *)this + 0xac))(this);
+      break;
+    case 4:
+      iVar1 = iVar1 + -6;
+      TimePickerView__animateHours(this);
+      break;
+    case 5:
+      TimePickerView__animateMinutes(this);
+    default:
+      iVar1 = iVar1 + -6;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 4ab04fc4 TimePickerView::qt_metacast(char const*)
+
+/* TimePickerView::qt_metacast(char const*) */
+
+void __thiscall TimePickerView::TimePickerView__qt_metacast(TimePickerView *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(40428 + 0x4ab04fdc + "TimePickerView"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4ab0f190)(this,param_1);
+  return;
+}
+
+// ===== 4ab05010 TimePickerView::styleType() const
+
+/* TimePickerView::styleType() const */
+
+int TimePickerView::TimePickerView__styleType(void)
+
+{
+  return 40360 + 0x4ab05020 + "TimePickerStyle";
+}
+
+// ===== 4ab0503c TimePickerView::createStyleContainer() const
+
+/* TimePickerView::createStyleContainer() const */
+
+TimePickerStyleContainer * TimePickerView::TimePickerView__createStyleContainer(void)
+
+{
+  
+  this = operator_new(0xc);
+  TimePickerStyleContainer::TimePickerStyleContainer__TimePickerStyleContainer(this);
+  return this;
+}
+

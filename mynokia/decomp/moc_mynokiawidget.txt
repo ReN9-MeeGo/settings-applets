@@ -1,0 +1,66 @@
+// ===== 000087a0 MyNokiaWidget::metaObject() const
+
+int MyNokiaWidget__metaObject(int param_1)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(param_1 + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = 40512 + 0x87b8 + &MyNokiaWidget::staticMetaObject;
+  }
+}
+
+// ===== 000087e0 MyNokiaWidget::qt_metacall(QMetaObject::Call, int, void**)
+
+int MyNokiaWidget__qt_metacall(undefined4 param_1,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = DcpWidget::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -6;
+      MyNokiaWidget__conditionsActivated(param_1);
+      break;
+    case 1:
+      iVar1 = iVar1 + -6;
+      MyNokiaWidget__subscribeButtonToggled(param_1,**(undefined1 **)(param_4 + 4));
+      break;
+    case 2:
+      iVar1 = iVar1 + -6;
+      MyNokiaWidget__smsSent(param_1,**(undefined1 **)(param_4 + 4));
+      break;
+    case 3:
+      iVar1 = iVar1 + -6;
+      MyNokiaWidget__enableToggleButton(param_1,**(undefined1 **)(param_4 + 4));
+      break;
+    case 4:
+      iVar1 = iVar1 + -6;
+      MyNokiaWidget__smsSendingYes(param_1);
+      break;
+    case 5:
+      MyNokiaWidget__smsSendingNo(param_1);
+    default:
+      iVar1 = iVar1 + -6;
+    }
+  }
+}
+
+// ===== 000088a8 MyNokiaWidget::qt_metacast(char const*)
+
+void MyNokiaWidget__qt_metacast(char *param_1,char *param_2)
+
+{
+  
+  if (param_2 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,(40248 + 0x88c0 + "MyNokiaWidget"));
+  if (iVar1 == 0) {
+    return;
+  }
+  DcpWidget::qt_metacast(param_1);
+  return;
+}
+

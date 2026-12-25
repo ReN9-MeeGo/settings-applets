@@ -1,0 +1,28 @@
+// ===== 00009b8c FUN_00009b8c
+
+void FUN_00009b8c(void)
+
+{
+  
+  iVar5 = 0x10d4c + 0x9ba4;
+  uVar1 = QString::fromAscii_helper("/Meego/System/DeveloperMode",-1);
+  puVar4 = *(undefined4 **)@DevMode::gconfkey;
+  uVar2 = *(@QString::~QString());
+  uVar3 = *@data_1aeb4;
+  *puVar4 = uVar1;
+  __aeabi_atexit(puVar4,uVar2,uVar3);
+  return;
+}
+
+// ===== 00009be8 QString::~QString()
+
+/* QString::~QString() */
+
+QString * __thiscall QString::QString__D_QString(QString *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  return this;
+}
+

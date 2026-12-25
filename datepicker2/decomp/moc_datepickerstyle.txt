@@ -1,0 +1,371 @@
+// ===== 4890a2e8 DatePickerStyle::metaObject() const
+
+/* DatePickerStyle::metaObject() const */
+
+int __thiscall DatePickerStyle::DatePickerStyle__metaObject(DatePickerStyle *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(64576 + 0x4890a300 + @DatePickerStyle::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4890a328 DatePickerStyle::qt_metacall(QMetaObject::Call, int, void**)
+
+/* DatePickerStyle::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+DatePickerStyle::DatePickerStyle__qt_metacall
+          (DatePickerStyle *this,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar1 = MWidgetStyle::qt_metacall();
+  if (iVar1 < 0) {
+    return iVar1;
+  }
+  if (param_2 == 1) {
+    pQVar7 = (QString *)*param_4;
+    switch(iVar1) {
+    case 0:
+      puVar6 = DatePickerStyle__cellWidth(this);
+      *pQVar7 = *puVar6;
+      break;
+    case 1:
+      puVar6 = DatePickerStyle__cellHeight(this);
+      *pQVar7 = *puVar6;
+      break;
+    case 2:
+      puVar6 = DatePickerStyle__dayNameCellHeight(this);
+      *pQVar7 = *puVar6;
+      break;
+    case 3:
+      puVar6 = DatePickerStyle__weekNumberCellWidth(this);
+      *pQVar7 = *puVar6;
+      break;
+    case 4:
+      puVar6 = DatePickerStyle__leftOffset(this);
+      *pQVar7 = *puVar6;
+      break;
+    case 5:
+      pQVar3 = (QFont *)DatePickerStyle__currentDayFont(this);
+      QFont::operator=((QFont *)pQVar7,pQVar3);
+      break;
+    case 6:
+      pQVar3 = (QFont *)DatePickerStyle__selectedCurrentDayFont(this);
+      QFont::operator=((QFont *)pQVar7,pQVar3);
+      break;
+    case 7:
+      pQVar3 = (QFont *)DatePickerStyle__selectedDayFont(this);
+      QFont::operator=((QFont *)pQVar7,pQVar3);
+      break;
+    case 8:
+      pQVar3 = (QFont *)DatePickerStyle__currentMonthFont(this);
+      QFont::operator=((QFont *)pQVar7,pQVar3);
+      break;
+    case 9:
+      pQVar3 = (QFont *)DatePickerStyle__otherMonthFont(this);
+      QFont::operator=((QFont *)pQVar7,pQVar3);
+      break;
+    case 10:
+      pQVar3 = (QFont *)DatePickerStyle__currentMonthSundayFont(this);
+      QFont::operator=((QFont *)pQVar7,pQVar3);
+      break;
+    case 0xb:
+      pQVar3 = (QFont *)DatePickerStyle__otherMonthSundayFont(this);
+      QFont::operator=((QFont *)pQVar7,pQVar3);
+      break;
+    case 0xc:
+      pQVar3 = (QFont *)DatePickerStyle__weekDayNameFont(this);
+      QFont::operator=((QFont *)pQVar7,pQVar3);
+      break;
+    case 0xd:
+      pQVar3 = (QFont *)DatePickerStyle__weekNumberFont(this);
+      QFont::operator=((QFont *)pQVar7,pQVar3);
+      break;
+    case 0xe:
+      pQVar4 = (QColor *)DatePickerStyle__currentDayColor(this);
+      QColor::operator=((QColor *)pQVar7,pQVar4);
+      break;
+    case 0xf:
+      pQVar4 = (QColor *)DatePickerStyle__selectedCurrentDayColor(this);
+      QColor::operator=((QColor *)pQVar7,pQVar4);
+      break;
+    case 0x10:
+      pQVar4 = (QColor *)DatePickerStyle__selectedDayColor(this);
+      QColor::operator=((QColor *)pQVar7,pQVar4);
+      break;
+    case 0x11:
+      pQVar4 = (QColor *)DatePickerStyle__currentMonthColor(this);
+      QColor::operator=((QColor *)pQVar7,pQVar4);
+      break;
+    case 0x12:
+      pQVar4 = (QColor *)DatePickerStyle__otherMonthColor(this);
+      QColor::operator=((QColor *)pQVar7,pQVar4);
+      break;
+    case 0x13:
+      pQVar4 = (QColor *)DatePickerStyle__currentMonthSundayColor(this);
+      QColor::operator=((QColor *)pQVar7,pQVar4);
+      break;
+    case 0x14:
+      pQVar4 = (QColor *)DatePickerStyle__otherMonthSundayColor(this);
+      QColor::operator=((QColor *)pQVar7,pQVar4);
+      break;
+    case 0x15:
+      pQVar4 = (QColor *)DatePickerStyle__weekDayNameColor(this);
+      QColor::operator=((QColor *)pQVar7,pQVar4);
+      break;
+    case 0x16:
+      pQVar4 = (QColor *)DatePickerStyle__weekDayNameWeekendColor(this);
+      QColor::operator=((QColor *)pQVar7,pQVar4);
+      break;
+    case 0x17:
+      pQVar4 = (QColor *)DatePickerStyle__weekNumberColor(this);
+      QColor::operator=((QColor *)pQVar7,pQVar4);
+      break;
+    case 0x18:
+      uVar5 = DatePickerStyle__currentDayImage(this);
+      *pQVar7 = uVar5;
+      break;
+    case 0x19:
+      uVar5 = DatePickerStyle__selectedCurrentDayImage(this);
+      *pQVar7 = uVar5;
+      break;
+    case 0x1a:
+      uVar5 = DatePickerStyle__selectedDayImage(this);
+      *pQVar7 = uVar5;
+      break;
+    case 0x1b:
+      uVar5 = DatePickerStyle__currentMonthImage(this);
+      *pQVar7 = uVar5;
+      break;
+    case 0x1c:
+      uVar5 = DatePickerStyle__otherMonthImage(this);
+      *pQVar7 = uVar5;
+      break;
+    case 0x1d:
+      uVar5 = DatePickerStyle__currentDayHighlightImage(this);
+      *pQVar7 = uVar5;
+      break;
+    case 0x1e:
+      uVar5 = DatePickerStyle__weekendDayHighlightImage(this);
+      *pQVar7 = uVar5;
+      break;
+    case 0x1f:
+      uVar5 = DatePickerStyle__selectedDayHighlightImage(this);
+      *pQVar7 = uVar5;
+      break;
+    case 0x20:
+      uVar5 = DatePickerStyle__currentMonthHighlightImage(this);
+      *pQVar7 = uVar5;
+      break;
+    case 0x21:
+      uVar5 = DatePickerStyle__otherMonthHighlightImage(this);
+      *pQVar7 = uVar5;
+      break;
+    case 0x22:
+      puVar6 = DatePickerStyle__highlightImageYOffset(this);
+      *pQVar7 = *puVar6;
+      break;
+    case 0x23:
+      pQVar2 = (QString *)DatePickerStyle__nextButtonStyle(this);
+      QString::operator=(pQVar7,pQVar2);
+      break;
+    case 0x24:
+      pQVar2 = (QString *)DatePickerStyle__prevButtonStyle(this);
+      QString::operator=(pQVar7,pQVar2);
+      break;
+    case 0x25:
+      pQVar2 = (QString *)DatePickerStyle__monthButtonStyle(this);
+      QString::operator=(pQVar7,pQVar2);
+      break;
+    case 0x26:
+      pQVar2 = (QString *)DatePickerStyle__magnifierStyle(this);
+      QString::operator=(pQVar7,pQVar2);
+      break;
+    case 0x27:
+      pQVar2 = (QString *)DatePickerStyle__monthDialogSheetStyle(this);
+      QString::operator=(pQVar7,pQVar2);
+      break;
+    case 0x28:
+      pQVar2 = (QString *)DatePickerStyle__monthDialogSheetHeaderStyle(this);
+      QString::operator=(pQVar7,pQVar2);
+      break;
+    case 0x29:
+      pQVar2 = (QString *)DatePickerStyle__monthDialogListStyle(this);
+      QString::operator=(pQVar7,pQVar2);
+      break;
+    case 0x2a:
+      pQVar2 = (QString *)DatePickerStyle__monthDialogListItemStyle(this);
+      QString::operator=(pQVar7,pQVar2);
+      break;
+    case 0x2b:
+      pQVar2 = (QString *)DatePickerStyle__monthDialogListItemTitleStyle(this);
+      QString::operator=(pQVar7,pQVar2);
+    }
+  }
+  else if (param_2 == 2) {
+    pQVar7 = (QString *)*param_4;
+    switch(iVar1) {
+    case 0:
+      DatePickerStyle__setCellWidth(this,(int *)pQVar7);
+      break;
+    case 1:
+      DatePickerStyle__setCellHeight(this,(int *)pQVar7);
+      break;
+    case 2:
+      DatePickerStyle__setDayNameCellHeight(this,(int *)pQVar7);
+      break;
+    case 3:
+      DatePickerStyle__setWeekNumberCellWidth(this,(int *)pQVar7);
+      break;
+    case 4:
+      DatePickerStyle__setLeftOffset(this,(int *)pQVar7);
+      break;
+    case 5:
+      DatePickerStyle__setCurrentDayFont(this,(QFont *)pQVar7);
+      break;
+    case 6:
+      DatePickerStyle__setSelectedCurrentDayFont(this,(QFont *)pQVar7);
+      break;
+    case 7:
+      DatePickerStyle__setSelectedDayFont(this,(QFont *)pQVar7);
+      break;
+    case 8:
+      DatePickerStyle__setCurrentMonthFont(this,(QFont *)pQVar7);
+      break;
+    case 9:
+      DatePickerStyle__setOtherMonthFont(this,(QFont *)pQVar7);
+      break;
+    case 10:
+      DatePickerStyle__setCurrentMonthSundayFont(this,(QFont *)pQVar7);
+      break;
+    case 0xb:
+      DatePickerStyle__setOtherMonthSundayFont(this,(QFont *)pQVar7);
+      break;
+    case 0xc:
+      DatePickerStyle__setWeekDayNameFont(this,(QFont *)pQVar7);
+      break;
+    case 0xd:
+      DatePickerStyle__setWeekNumberFont(this,(QFont *)pQVar7);
+      break;
+    case 0xe:
+      DatePickerStyle__setCurrentDayColor(this,(QColor *)pQVar7);
+      break;
+    case 0xf:
+      DatePickerStyle__setSelectedCurrentDayColor(this,(QColor *)pQVar7);
+      break;
+    case 0x10:
+      DatePickerStyle__setSelectedDayColor(this,(QColor *)pQVar7);
+      break;
+    case 0x11:
+      DatePickerStyle__setCurrentMonthColor(this,(QColor *)pQVar7);
+      break;
+    case 0x12:
+      DatePickerStyle__setOtherMonthColor(this,(QColor *)pQVar7);
+      break;
+    case 0x13:
+      DatePickerStyle__setCurrentMonthSundayColor(this,(QColor *)pQVar7);
+      break;
+    case 0x14:
+      DatePickerStyle__setOtherMonthSundayColor(this,(QColor *)pQVar7);
+      break;
+    case 0x15:
+      DatePickerStyle__setWeekDayNameColor(this,(QColor *)pQVar7);
+      break;
+    case 0x16:
+      DatePickerStyle__setWeekDayNameWeekendColor(this,(QColor *)pQVar7);
+      break;
+    case 0x17:
+      DatePickerStyle__setWeekNumberColor(this,(QColor *)pQVar7);
+      break;
+    case 0x18:
+      DatePickerStyle__setCurrentDayImage(this,*(MScalableImage **)pQVar7);
+      break;
+    case 0x19:
+      DatePickerStyle__setSelectedCurrentDayImage(this,*(MScalableImage **)pQVar7);
+      break;
+    case 0x1a:
+      DatePickerStyle__setSelectedDayImage(this,*(MScalableImage **)pQVar7);
+      break;
+    case 0x1b:
+      DatePickerStyle__setCurrentMonthImage(this,*(MScalableImage **)pQVar7);
+      break;
+    case 0x1c:
+      DatePickerStyle__setOtherMonthImageImage(this,*(MScalableImage **)pQVar7);
+      break;
+    case 0x1d:
+      DatePickerStyle__setCurrentDayHighlightImage(this,*(MScalableImage **)pQVar7);
+      break;
+    case 0x1e:
+      DatePickerStyle__setweekendDayHighlightImage(this,*(MScalableImage **)pQVar7);
+      break;
+    case 0x1f:
+      DatePickerStyle__setSelectedDayHighlightImage(this,*(MScalableImage **)pQVar7);
+      break;
+    case 0x20:
+      DatePickerStyle__setCurrentMonthHighlightImage(this,*(MScalableImage **)pQVar7);
+      break;
+    case 0x21:
+      DatePickerStyle__setOtherMonthHighlightImageHighlightImage(this,*(MScalableImage **)pQVar7);
+      break;
+    case 0x22:
+      DatePickerStyle__setHighlightImageYOffset(this,(int *)pQVar7);
+      break;
+    case 0x23:
+      DatePickerStyle__setNextButtonStyle(this,pQVar7);
+      break;
+    case 0x24:
+      DatePickerStyle__setPrevButtonStyle(this,pQVar7);
+      break;
+    case 0x25:
+      DatePickerStyle__setMonthButtonStyle(this,pQVar7);
+      break;
+    case 0x26:
+      DatePickerStyle__setMagnifierStyle(this,pQVar7);
+      break;
+    case 0x27:
+      DatePickerStyle__setMonthDialogSheetStyle(this,pQVar7);
+      break;
+    case 0x28:
+      DatePickerStyle__setMonthDialogSheetHeaderStyle(this,pQVar7);
+      break;
+    case 0x29:
+      DatePickerStyle__setMonthDialogListStyle(this,pQVar7);
+      break;
+    case 0x2a:
+      DatePickerStyle__setMonthDialogListItemStyle(this,pQVar7);
+      break;
+    case 0x2b:
+      DatePickerStyle__setMonthDialogListItemTitleStyle(this,pQVar7);
+    }
+  }
+  else if ((((param_2 != 3) && (param_2 != 4)) && (param_2 != 5)) &&
+          (((param_2 != 6 && (param_2 != 7)) && (param_2 != 8)))) {
+    return iVar1;
+  }
+  return iVar1 + -0x2c;
+}
+
+// ===== 4890ac64 DatePickerStyle::qt_metacast(char const*)
+
+/* DatePickerStyle::qt_metacast(char const*) */
+
+void __thiscall DatePickerStyle::DatePickerStyle__qt_metacast(DatePickerStyle *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(62148 + 0x4890ac7c + "DatePickerStyle"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4891a37c)(this,param_1);
+  return;
+}
+

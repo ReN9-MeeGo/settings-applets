@@ -1,0 +1,74 @@
+// ===== 4ab05418 TimePickerModel::metaObject() const
+
+/* TimePickerModel::metaObject() const */
+
+int __thiscall TimePickerModel::TimePickerModel__metaObject(TimePickerModel *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(39320 + 0x4ab05430 + @TimePickerModel::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4ab05458 TimePickerModel::qt_metacall(QMetaObject::Call, int, void**)
+
+/* TimePickerModel::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+TimePickerModel::TimePickerModel__qt_metacall
+          (TimePickerModel *this,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar1 = MWidgetModel::qt_metacall();
+  if (iVar1 < 0) {
+    return iVar1;
+  }
+  if (param_2 == 1) {
+    param_4 = *param_4;
+    if (iVar1 == 0) {
+      puVar2 = TimePickerModel__hours(this);
+      *param_4 = *puVar2;
+    }
+    else if (iVar1 == 1) {
+      puVar2 = TimePickerModel__minutes(this);
+      *param_4 = *puVar2;
+    }
+  }
+  else if (param_2 == 2) {
+    if (iVar1 == 0) {
+      TimePickerModel__setHours(this,(int *)*param_4);
+    }
+    else if (iVar1 == 1) {
+      TimePickerModel__setMinutes(this,(int *)*param_4);
+    }
+  }
+  else if ((((param_2 != 3) && (param_2 != 4)) && (param_2 != 5)) &&
+          (((param_2 != 6 && (param_2 != 7)) && (param_2 != 8)))) {
+    return iVar1;
+  }
+  return iVar1 + -2;
+}
+
+// ===== 4ab0553c TimePickerModel::qt_metacast(char const*)
+
+/* TimePickerModel::qt_metacast(char const*) */
+
+void __thiscall TimePickerModel::TimePickerModel__qt_metacast(TimePickerModel *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(39028 + 0x4ab05554 + "TimePickerModel"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4ab0ee8c)(this,param_1);
+  return;
+}
+

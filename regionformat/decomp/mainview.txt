@@ -1,0 +1,559 @@
+// ===== 0001bca8 MainView::pagePans() const
+
+/* MainView::pagePans() const */
+
+undefined4 MainView::MainView__pagePans(void)
+
+{
+  return 0;
+}
+
+// ===== 0001bcc0 MainView::lcCollateChangedSlot()
+
+/* MainView::lcCollateChangedSlot() */
+
+void MainView::MainView__lcCollateChangedSlot(void)
+
+{
+  return;
+}
+
+// ===== 0001bcd4 MainView::title() const
+
+/* MainView::title() const */
+
+MainView * __thiscall MainView::MainView__title(MainView *this)
+
+{
+  qtTrId(this,**(int **)(0x108bc + 0x1bcec + @TextId::AppletTitle));
+  return this;
+}
+
+// ===== 0001bd0c MainView::numberCBoxActivatedSlot(int)
+
+/* MainView::numberCBoxActivatedSlot(int) */
+
+MainView * __thiscall MainView::MainView__numberCBoxActivatedSlot(MainView *this,int param_1)
+
+{
+  
+  if (param_1 < 0) {
+    return this;
+  }
+  uVar2 = BusinessLogic::BusinessLogic__instance();
+                    /* WARNING: Could not recover jumptable at 0x0000fd4c. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  pMVar1 = (MainView *)(*(code *)PTR_BusinessLogic__setNumberFormat_0002c6e4)(uVar2,param_1 != 0);
+  return pMVar1;
+}
+
+// ===== 0001bd30 MainView::regionCItemClickedSlot()
+
+/* MainView::regionCItemClickedSlot() */
+
+void __thiscall MainView::MainView__regionCItemClickedSlot(MainView *this)
+
+{
+  MainView__refererToChangeWidget(this,1);
+  (*(code *)PTR_changeWidget_0002cbdc)(this,2);
+  return;
+}
+
+// ===== 0001bd54 MainView::createRegionModel()
+
+/* MainView::createRegionModel() */
+
+void __thiscall MainView::MainView__createRegionModel(MainView *this)
+
+{
+  
+  uVar1 = RegionModel::RegionModel__instance();
+  *(this + 0x40) = uVar1;
+  return;
+}
+
+// ===== 0001bd6c non-virtual thunk to MainView::~MainView()
+
+/* non-virtual thunk to MainView::~MainView() */
+
+void __thiscall MainView::non_virtual_thunk_to_MainView__D_MainView(MainView *this)
+
+{
+  MainView__D_MainView(this + -0x10);
+  return;
+}
+
+// ===== 0001bd74 non-virtual thunk to MainView::~MainView()
+
+/* non-virtual thunk to MainView::~MainView() */
+
+void __thiscall MainView::non_virtual_thunk_to_MainView__D_MainView(MainView *this)
+
+{
+  MainView__D_MainView(this + -8);
+  return;
+}
+
+// ===== 0001bd7c MainView::~MainView()
+
+/* MainView::~MainView() */
+
+MainView * __thiscall MainView::MainView__D_MainView(MainView *this)
+
+{
+  
+  iVar1 = *(int *)(0x10814 + 0x1bd94 + @vtable for MainView);
+  *(int *)(this + 0x10) = iVar1 + 0x1e4;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x148;
+  DcpStylableWidget::~DcpStylableWidget((DcpStylableWidget *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0001bdcc non-virtual thunk to MainView::~MainView()
+
+/* non-virtual thunk to MainView::~MainView() */
+
+void __thiscall MainView::non_virtual_thunk_to_MainView__D_MainView(MainView *this)
+
+{
+  MainView__D_MainView(this + -0x10);
+  return;
+}
+
+// ===== 0001bdd4 non-virtual thunk to MainView::~MainView()
+
+/* non-virtual thunk to MainView::~MainView() */
+
+void __thiscall MainView::non_virtual_thunk_to_MainView__D_MainView(MainView *this)
+
+{
+  MainView__D_MainView(this + -8);
+  return;
+}
+
+// ===== 0001bddc MainView::~MainView()
+
+/* MainView::~MainView() */
+
+MainView * __thiscall MainView::MainView__D_MainView(MainView *this)
+
+{
+  
+  iVar1 = *(int *)(0x107b4 + 0x1bdf4 + @vtable for MainView);
+  *(int *)(this + 0x10) = iVar1 + 0x1e4;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x148;
+  DcpStylableWidget::~DcpStylableWidget((DcpStylableWidget *)this);
+  return this;
+}
+
+// ===== 0001be24 MainView::~MainView()
+
+/* MainView::~MainView() */
+
+MainView * __thiscall MainView::MainView__D_MainView(MainView *this)
+
+{
+  
+  iVar1 = *(int *)(0x1076c + 0x1be3c + @vtable for MainView);
+  *(int *)(this + 0x10) = iVar1 + 0x1e4;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x148;
+  DcpStylableWidget::~DcpStylableWidget((DcpStylableWidget *)this);
+  return this;
+}
+
+// ===== 0001be6c MainView::lcMonetaryChangedSlot()
+
+/* MainView::lcMonetaryChangedSlot() */
+
+void __thiscall MainView::MainView__lcMonetaryChangedSlot(MainView *this)
+
+{
+  
+  BusinessLogic::BusinessLogic__instance();
+  pQVar3 = *(QString **)(this + 0x3c);
+  BusinessLogic::BusinessLogic__currencyExample(0x70a3d70a);
+  InfoItem::InfoItem__setContent(pQVar3);
+  return;
+}
+
+// ===== 0001bef0 MainView::lcNumericChangedSlot()
+
+/* MainView::lcNumericChangedSlot() */
+
+void __thiscall MainView::MainView__lcNumericChangedSlot(MainView *this)
+
+{
+  
+  BusinessLogic::BusinessLogic__instance();
+  pQVar3 = *(QString **)(this + 0x38);
+  BusinessLogic::BusinessLogic__numberExample(0x70a3d70a);
+  InfoItem::InfoItem__setContent(pQVar3);
+  return;
+}
+
+// ===== 0001bf78 MainView::lcTimeChangedSlot()
+
+/* MainView::lcTimeChangedSlot() */
+
+void __thiscall MainView::MainView__lcTimeChangedSlot(MainView *this)
+
+{
+  
+  BusinessLogic::BusinessLogic__instance();
+  pQVar3 = *(QString **)(this + 0x30);
+  BusinessLogic::BusinessLogic__dateExample();
+  InfoItem::InfoItem__setContent(pQVar3);
+  pQVar3 = *(QString **)(this + 0x34);
+  BusinessLogic::BusinessLogic__timeExample();
+  InfoItem::InfoItem__setContent(pQVar3);
+  return;
+}
+
+// ===== 0001c050 MainView::regionChangedSlot()
+
+/* MainView::regionChangedSlot() */
+
+void __thiscall MainView::MainView__regionChangedSlot(MainView *this)
+
+{
+  
+  iVar2 = 0x10530;
+  BusinessLogic::BusinessLogic__instance();
+  iVar2 = iVar2 + 0x1c078;
+  QTimer::singleShot(0,(QObject *)this,"1refreshRegionButton()");
+  BusinessLogic::BusinessLogic__getRegion((BusinessLogic *)local_24);
+  QString::left((int)&local_28);
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_2c = "ar";
+    iVar2 = QString::operator==((QString *)&local_28,(QLatin1String *)&local_2c);
+  }
+  else {
+    QString::fromAscii(&local_30,"ar");
+    iVar2 = QString::operator==((QString *)&local_28,(QString *)&local_30);
+  }
+  if (iVar2 == 0) {
+    WidgetList::WidgetList__removeWidget((MWidget *)*(WidgetList **)(this + 0x20));
+  }
+  else {
+    WidgetList::WidgetList__addWidget(*(WidgetList **)(this + 0x20),*(MWidget **)(this + 0x2c));
+  }
+  return;
+}
+
+// ===== 0001c1ec MainView::regionName()
+
+/* MainView::regionName() */
+
+void MainView::MainView__regionName(void)
+
+{
+  
+  BusinessLogic::BusinessLogic__instance();
+  BusinessLogic::BusinessLogic__getRegion((BusinessLogic *)local_1c);
+  if (*(int *)(in_r1 + 0x40) == 0) {
+    RegionConf::RegionConf__RegionConf(aRStack_28);
+    RegionConf::RegionConf__fastRegionName((QString *)&local_20);
+    *(Data **)in_r0 = local_20;
+    *(int *)local_20 = iVar2 + -1;
+    RegionConf::RegionConf__D_RegionConf(aRStack_28);
+  }
+  else {
+    RegionModel::RegionModel__getRegionName(in_r0);
+  }
+  return;
+}
+
+// ===== 0001c2f4 MainView::refreshRegionButton()
+
+/* MainView::refreshRegionButton() */
+
+void __thiscall MainView::MainView__refreshRegionButton(MainView *this)
+
+{
+  
+  pQVar3 = *(QString **)(this + 0x28);
+  MainView__regionName();
+  MBasicListItem::setSubtitle(pQVar3);
+  return;
+}
+
+// ===== 0001c364 MainView::refreshNumberFormatCBox()
+
+/* MainView::refreshNumberFormatCBox() */
+
+void __thiscall MainView::MainView__refreshNumberFormatCBox(MainView *this)
+
+{
+  
+  BusinessLogic::BusinessLogic__instance();
+  iVar4 = 0x10220 + 0x1c388;
+  MComboBox::clear();
+  pQVar6 = *(QStringList **)(this + 0x2c);
+  BusinessLogic::BusinessLogic__getNumberFormatEndonymList((BusinessLogic *)local_2c);
+  MComboBox::addItems(pQVar6);
+  if (local_2c[0] != (int *)0x0) {
+    if (iVar8 + -1 == 0) {
+      piVar7 = local_2c[0] + local_2c[0][2] + 5;
+      piVar3 = local_2c[0] + local_2c[0][3] + 5;
+      if (piVar7 != piVar3) {
+        piVar2 = (int *)piVar3[-1];
+        piVar2 = piVar3 + -1;
+        if (piVar7 != piVar2) {
+          piVar5 = piVar2;
+          if (-1 < ((int)piVar3 + (-4 - (int)piVar7)) * 0x20000000) goto LAB_0001c468;
+          piVar3 = (int *)piVar3[-2];
+          if (iVar8 + -1 == 0) goto LAB_0001c4b4;
+          while (piVar5 = piVar2 + -1, piVar7 != piVar5) {
+LAB_0001c468:
+            while( true ) {
+              piVar3 = (int *)piVar5[-1];
+              piVar2 = piVar5 + -1;
+              piVar3 = (int *)piVar5[-2];
+              if (iVar8 + -1 != 0) break;
+LAB_0001c4b4:
+              piVar5 = piVar2 + -1;
+              QString::free((Data *)piVar2[-1]);
+              if (piVar7 == piVar5) goto LAB_0001c4c8;
+            }
+          }
+        }
+      }
+LAB_0001c4c8:
+      if (*local_2c[0] == 0) {
+        qFree(local_2c[0]);
+      }
+    }
+  }
+  BusinessLogic::BusinessLogic__getLcNumeric((BusinessLogic *)&local_30);
+  QString::left((int)&local_34);
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_38 = "ar";
+    QString::operator==((QString *)&local_34,(QLatin1String *)&local_38);
+  }
+  else {
+    QString::fromAscii(&local_3c,"ar");
+    QString::operator==((QString *)&local_34,(QString *)&local_3c);
+  }
+  MComboBox::setCurrentIndex(*(int *)(this + 0x2c));
+  return;
+}
+
+// ===== 0001c6d0 MainView::retranslateUi()
+
+/* MainView::retranslateUi() */
+
+void __thiscall MainView::MainView__retranslateUi(MainView *this)
+
+{
+  
+  iVar3 = 65204;
+  BusinessLogic::BusinessLogic__instance();
+  iVar3 = iVar3 + 0x1c6f4;
+  pQVar4 = *(QString **)(this + 0x28);
+  qtTrId(local_24,**(int **)@TextId::SelectRegion);
+  MBasicListItem::setTitle(pQVar4);
+  QTimer::singleShot(0,(QObject *)this,"1refreshRegionButton()");
+  pQVar4 = *(QString **)(this + 0x2c);
+  qtTrId(&local_28,**(int **)@TextId::SelectNumber);
+  MComboBox::setTitle(pQVar4);
+  MainView__refreshNumberFormatCBox(this);
+  pQVar4 = *(QString **)(this + 0x30);
+  qtTrId(&local_2c,**(int **)@TextId::DateTitle);
+  InfoItem::InfoItem__setTitle(pQVar4);
+  pQVar4 = *(QString **)(this + 0x30);
+  BusinessLogic::BusinessLogic__dateExample();
+  InfoItem::InfoItem__setContent(pQVar4);
+  pQVar4 = *(QString **)(this + 0x34);
+  qtTrId(&local_34,**(int **)@TextId::TimeTitle);
+  InfoItem::InfoItem__setTitle(pQVar4);
+  pQVar4 = *(QString **)(this + 0x34);
+  BusinessLogic::BusinessLogic__timeExample();
+  InfoItem::InfoItem__setContent(pQVar4);
+  pQVar4 = *(QString **)(this + 0x38);
+  qtTrId(&local_3c,**(int **)@TextId::NumberTitle);
+  InfoItem::InfoItem__setTitle(pQVar4);
+  pQVar4 = *(QString **)(this + 0x38);
+  BusinessLogic::BusinessLogic__numberExample(0x70a3d70a);
+  InfoItem::InfoItem__setContent(pQVar4);
+  pQVar4 = *(QString **)(this + 0x3c);
+  qtTrId(&local_44,**(int **)@TextId::CurrencyTitle);
+  InfoItem::InfoItem__setTitle(pQVar4);
+  pQVar4 = *(QString **)(this + 0x3c);
+  BusinessLogic::BusinessLogic__currencyExample(0x70a3d70a);
+  InfoItem::InfoItem__setContent(pQVar4);
+  return;
+}
+
+// ===== 0001cb28 MainView::settingsChangedSlot()
+
+/* MainView::settingsChangedSlot() */
+
+void __thiscall MainView::MainView__settingsChangedSlot(MainView *this)
+
+{
+  MainView__lcTimeChangedSlot(this);
+  MainView__lcNumericChangedSlot(this);
+  MainView__lcMonetaryChangedSlot(this);
+  MainView__lcCollateChangedSlot();
+  MainView__refreshNumberFormatCBox(this);
+  return;
+}
+
+// ===== 0001cb5c MainView::initWidget()
+
+/* MainView::initWidget() */
+
+void __thiscall MainView::MainView__initWidget(MainView *this)
+
+{
+  
+  pQVar3 = operator_new(8);
+  iVar10 = 64032 + 0x1cb88;
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar3,2,0);
+  QGraphicsLinearLayout::setSpacing(@dynamic_2c470);
+  QGraphicsLayout::setContentsMargins(@dynamic_2c470,@dynamic_2c470,@dynamic_2c470,@dynamic_2c470);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  qtTrId(local_2c,**(int **)@TextId::AppletTitle);
+  this_00 = operator_new(0x20);
+  MStylableWidget::MStylableWidget(this_00,(QGraphicsItem *)0x0);
+  iVar12 = *(int *)@vtable for TitleWidget;
+  *(int *)(this_00 + 0x10) = iVar12 + 0x1d4;
+  *(int *)this_00 = iVar12 + 8;
+  *(int *)(this_00 + 8) = iVar12 + 0x138;
+  pQVar4 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar4,2,0);
+  QGraphicsLayout::setContentsMargins(@dynamic_2c470,@dynamic_2c470,@dynamic_2c470,@dynamic_2c470);
+  QGraphicsLinearLayout::setSpacing(@dynamic_2c470);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this_00);
+  this_01 = operator_new(0x1c);
+  MLabel::MLabel(this_01,(QString *)local_2c,(QGraphicsItem *)0x0);
+  iVar12 = "CommonHeaderInverted";
+  *(MLabel **)(this_00 + 0x1c) = this_01;
+  pDVar5 = (Data *)QString::fromAscii_helper((iVar10 + iVar12),-1);
+  MWidgetController::setStyleName((QString *)this_01);
+  QGraphicsLinearLayout::insertItem((int)pQVar4,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLayoutItem::setSizePolicy(this_00 + 0x10,7,0,1);
+  QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
+  pQVar6 = operator_new(0x1c);
+  MSeparator::MSeparator((MSeparator *)pQVar6,0,1);
+  iVar12 = "CommonHeaderDividerInverted";
+  QGraphicsWidget::setContentsMargins(@dynamic_2c470,@dynamic_2c470,@dynamic_2c470,@dynamic_2c470);
+  QGraphicsLayoutItem::setSizePolicy(pQVar6 + 0x10,7,0,1);
+  local_30 = (Data *)QString::fromAscii_helper((iVar10 + iVar12),-1);
+  MWidgetController::setStyleName(pQVar6);
+  QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
+  pWVar7 = operator_new(0x28);
+  WidgetList::WidgetList__WidgetList(pWVar7,(QGraphicsWidget *)0x0);
+  fVar2 = @dynamic_2c470;
+  *(WidgetList **)(this + 0x20) = pWVar7;
+  WidgetList::WidgetList__setLayoutMargins(fVar2,fVar2,fVar2,fVar2);
+  QGraphicsLayoutItem::setSizePolicy(*(int *)(this + 0x20) + 0x10,7,0,1);
+  QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
+  pWVar7 = operator_new(0x28);
+  WidgetList::WidgetList__WidgetList(pWVar7,(QGraphicsWidget *)0x0);
+  iVar12 = "CommonTextFrameInverted";
+  *(WidgetList **)(this + 0x24) = pWVar7;
+  local_34 = (Data *)QString::fromAscii_helper((iVar10 + iVar12),-1);
+  MWidgetController::setStyleName((QString *)pWVar7);
+  QGraphicsLayoutItem::setSizePolicy(*(int *)(this + 0x24) + 0x10,7,0,1);
+  WidgetList::WidgetList__setLayoutMargins(@dynamic_2c470,@dynamic_2c470,@dynamic_2c470,@dynamic_2c470);
+  QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
+  this_02 = operator_new(0x20);
+  DrillDownItem::DrillDownItem__DrillDownItem(this_02,(QGraphicsItem *)0x0);
+  iVar12 = "RegionCItem";
+  iVar11 = *(int *)this_02;
+  *(DrillDownItem **)(this + 0x28) = this_02;
+  pcVar13 = *(code **)(iVar11 + 0xac);
+  local_38 = (Data *)QString::fromAscii_helper((iVar10 + iVar12),-1);
+  (*pcVar13)(this_02,&local_38);
+  WidgetList::WidgetList__addWidget(*(WidgetList **)(this + 0x20),*(MWidget **)(this + 0x28));
+  connect(*(this + 0x28),"2clicked()",this,"1regionCItemClickedSlot()",0);
+  this_03 = operator_new(0x1c);
+  MComboBox::MComboBox(this_03,(QGraphicsItem *)0x0);
+  iVar12 = "NumberCBox";
+  iVar11 = *(int *)this_03;
+  *(MComboBox **)(this + 0x2c) = this_03;
+  pcVar13 = *(code **)(iVar11 + 0xac);
+  local_3c = (Data *)QString::fromAscii_helper((iVar10 + iVar12),-1);
+  (*pcVar13)(this_03,&local_3c);
+  pQVar6 = *(QString **)(this + 0x2c);
+  local_40 = QString("CommonComboBoxInverted");
+  MWidgetController::setStyleName(pQVar6);
+  local_44 = QString("DateInfoItem");
+  pIVar8 = operator_new(0x2c);
+  InfoItem::InfoItem__InfoItem(pIVar8,(QString *)&local_44,(QGraphicsWidget *)0x0);
+  *(InfoItem **)(this + 0x30) = pIVar8;
+  iVar12 = "TimeInfoItem";
+  WidgetList::WidgetList__addWidget(*(WidgetList **)(this + 0x24),*(MWidget **)(this + 0x30));
+  local_48 = (Data *)QString::fromAscii_helper((iVar10 + iVar12),-1);
+  pIVar8 = operator_new(0x2c);
+  InfoItem::InfoItem__InfoItem(pIVar8,(QString *)&local_48,(QGraphicsWidget *)0x0);
+  *(InfoItem **)(this + 0x34) = pIVar8;
+  WidgetList::WidgetList__addWidget(*(WidgetList **)(this + 0x24),*(MWidget **)(this + 0x34));
+  local_4c = QString("NumberInfoItem");
+  pIVar8 = operator_new(0x2c);
+  InfoItem::InfoItem__InfoItem(pIVar8,(QString *)&local_4c,(QGraphicsWidget *)0x0);
+  *(InfoItem **)(this + 0x38) = pIVar8;
+  WidgetList::WidgetList__addWidget(*(WidgetList **)(this + 0x24),*(MWidget **)(this + 0x38));
+  local_50 = QString("CurrencyInfoItem");
+  pIVar8 = operator_new(0x2c);
+  InfoItem::InfoItem__InfoItem(pIVar8,(QString *)&local_50,(QGraphicsWidget *)0x0);
+  *(InfoItem **)(this + 0x3c) = pIVar8;
+  WidgetList::WidgetList__addWidget(*(WidgetList **)(this + 0x24),*(MWidget **)(this + 0x3c));
+  QGraphicsLinearLayout::insertStretch((int)pQVar3,-1);
+  MainView__refreshNumberFormatCBox(this);
+  connect(*(this + 0x2c),"2activated(int)",this,"1numberCBoxActivatedSlot(int)",0);
+  uVar9 = BusinessLogic::BusinessLogic__instance();
+  connect(uVar9,"2regionChanged()",this,"1regionChangedSlot()",0);
+  connect(uVar9,"2settingsChanged()",this,"1settingsChangedSlot()",0);
+  (**(code **)(*(int *)this + 0xd0))(this);
+  MainView__regionChangedSlot(this);
+  return;
+}
+
+// ===== 0001d488 MainView::MainView(QGraphicsWidget*)
+
+/* MainView::MainView(QGraphicsWidget*) */
+
+MainView * __thiscall MainView::MainView__MainView(MainView *this,QGraphicsWidget *param_1)
+
+{
+  
+  iVar1 = 61696;
+  DcpStylableWidget::DcpStylableWidget((DcpStylableWidget *)this,param_1);
+  iVar2 = @vtable for MainView;
+  *(this + 0x40) = 0;
+  iVar2 = *(int *)(iVar1 + 0x1d4a8 + iVar2);
+  *(int *)(this + 0x10) = iVar2 + 0x1e4;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x148;
+  MainView__initWidget(this);
+  QTimer::singleShot(400,(QObject *)this,(iVar1 + 0x1d4a8 + "1createRegionModel()"));
+  return this;
+}
+
+// ===== 0001d50c MainView::MainView(QGraphicsWidget*)
+
+/* MainView::MainView(QGraphicsWidget*) */
+
+MainView * __thiscall MainView::MainView__MainView(MainView *this,QGraphicsWidget *param_1)
+
+{
+  
+  iVar1 = 61564;
+  DcpStylableWidget::DcpStylableWidget((DcpStylableWidget *)this,param_1);
+  iVar2 = @vtable for MainView;
+  *(this + 0x40) = 0;
+  iVar2 = *(int *)(iVar1 + 0x1d52c + iVar2);
+  *(int *)(this + 0x10) = iVar2 + 0x1e4;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x148;
+  MainView__initWidget(this);
+  QTimer::singleShot(400,(QObject *)this,(iVar1 + 0x1d52c + "1createRegionModel()"));
+  return this;
+}
+

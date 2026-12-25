@@ -1,0 +1,251 @@
+// ===== 00015f50 InfoItem::setContent(QString const&)
+
+/* InfoItem::setContent(QString const&) */
+
+void InfoItem::InfoItem__setContent(QString *param_1)
+
+{
+  MLabel::setText(*(QString **)(param_1 + 0x28));
+  return;
+}
+
+// ===== 00015f68 InfoItem::setTitle(QString const&)
+
+/* InfoItem::setTitle(QString const&) */
+
+void InfoItem::InfoItem__setTitle(QString *param_1)
+
+{
+  MLabel::setText(*(QString **)(param_1 + 0x24));
+  return;
+}
+
+// ===== 00015f80 non-virtual thunk to InfoItem::~InfoItem()
+
+/* non-virtual thunk to InfoItem::~InfoItem() */
+
+void __thiscall InfoItem::non_virtual_thunk_to_InfoItem__D_InfoItem(InfoItem *this)
+
+{
+  InfoItem__D_InfoItem(this + -0x10);
+  return;
+}
+
+// ===== 00015f88 non-virtual thunk to InfoItem::~InfoItem()
+
+/* non-virtual thunk to InfoItem::~InfoItem() */
+
+void __thiscall InfoItem::non_virtual_thunk_to_InfoItem__D_InfoItem(InfoItem *this)
+
+{
+  InfoItem__D_InfoItem(this + -8);
+  return;
+}
+
+// ===== 00015f90 InfoItem::~InfoItem()
+
+/* InfoItem::~InfoItem() */
+
+InfoItem * __thiscall InfoItem::InfoItem__D_InfoItem(InfoItem *this)
+
+{
+  
+  iVar1 = *(int *)(0x16600 + 0x15fa8 + @vtable for InfoItem);
+  *(int *)(this + 0x10) = iVar1 + 0x1d4;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x138;
+  MStylableWidget::~MStylableWidget((MStylableWidget *)this);
+  return this;
+}
+
+// ===== 00015fd8 InfoItem::~InfoItem()
+
+/* InfoItem::~InfoItem() */
+
+InfoItem * __thiscall InfoItem::InfoItem__D_InfoItem(InfoItem *this)
+
+{
+  
+  iVar1 = *(int *)(0x165b8 + 0x15ff0 + @vtable for InfoItem);
+  *(int *)(this + 0x10) = iVar1 + 0x1d4;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x138;
+  MStylableWidget::~MStylableWidget((MStylableWidget *)this);
+  return this;
+}
+
+// ===== 00016020 non-virtual thunk to InfoItem::~InfoItem()
+
+/* non-virtual thunk to InfoItem::~InfoItem() */
+
+void __thiscall InfoItem::non_virtual_thunk_to_InfoItem__D_InfoItem(InfoItem *this)
+
+{
+  InfoItem__D_InfoItem(this + -0x10);
+  return;
+}
+
+// ===== 00016028 non-virtual thunk to InfoItem::~InfoItem()
+
+/* non-virtual thunk to InfoItem::~InfoItem() */
+
+void __thiscall InfoItem::non_virtual_thunk_to_InfoItem__D_InfoItem(InfoItem *this)
+
+{
+  InfoItem__D_InfoItem(this + -8);
+  return;
+}
+
+// ===== 00016030 InfoItem::~InfoItem()
+
+/* InfoItem::~InfoItem() */
+
+InfoItem * __thiscall InfoItem::InfoItem__D_InfoItem(InfoItem *this)
+
+{
+  
+  iVar1 = *(int *)(0x16560 + 0x16048 + @vtable for InfoItem);
+  *(int *)(this + 0x10) = iVar1 + 0x1d4;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x138;
+  MStylableWidget::~MStylableWidget((MStylableWidget *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00016080 InfoItem::InfoItem(QString const&, QGraphicsWidget*)
+
+/* InfoItem::InfoItem(QString const&, QGraphicsWidget*) */
+
+InfoItem * __thiscall
+InfoItem::InfoItem__InfoItem(InfoItem *this,QString *param_1,QGraphicsWidget *param_2)
+
+{
+  
+  iVar7 = @vtable for InfoItem;
+  iVar6 = 0x1650c + 0x1609c;
+  if (param_2 == (QGraphicsWidget *)0x0) {
+    pQVar5 = (QGraphicsItem *)0x0;
+  }
+  else {
+    pQVar5 = (QGraphicsItem *)(param_2 + 8);
+  }
+  MStylableWidget::MStylableWidget((MStylableWidget *)this,pQVar5);
+  iVar7 = *(int *)(iVar6 + iVar7);
+  *(int *)(this + 0x10) = iVar7 + 0x1d4;
+  *(int *)this = iVar7 + 8;
+  *(int *)(this + 8) = iVar7 + 0x138;
+  MWidgetController::setObjectName((QString *)this);
+  local_2c = QString("CommonPanelInverted");
+  MWidgetController::setStyleName((QString *)this);
+  pQVar2 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar2,2,0);
+  QGraphicsLinearLayout::setSpacing(@dynamic_2c470);
+  QGraphicsLayout::setContentsMargins(@dynamic_2c470,@dynamic_2c470,@dynamic_2c470,@dynamic_2c470);
+  pMVar3 = operator_new(0x1c);
+  MLabel::MLabel(pMVar3,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  iVar7 = *(int *)pMVar3;
+  *(MLabel **)(this + 0x24) = pMVar3;
+  pcVar9 = *(code **)(iVar7 + 0xac);
+  QObject::objectName();
+  local_34 = local_30;
+  QString::fromAscii(&local_4c,"Title");
+  QString::append((QString *)&local_34);
+  (*pcVar9)(pMVar3,(QString *)&local_34);
+  QGraphicsWidget::setContentsMargins(@dynamic_2c470,@dynamic_2c470,@dynamic_2c470,@dynamic_2c470);
+  pQVar8 = *(QString **)(this + 0x24);
+  local_38 = QString("CommonTitleInverted");
+  MWidgetController::setStyleName(pQVar8);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  pMVar3 = operator_new(0x1c);
+  MLabel::MLabel(pMVar3,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  iVar7 = *(int *)pMVar3;
+  *(MLabel **)(this + 0x28) = pMVar3;
+  pcVar9 = *(code **)(iVar7 + 0xac);
+  QObject::objectName();
+  local_40 = local_3c;
+  QString::fromAscii(&local_50,"Content");
+  QString::append((QString *)&local_40);
+  (*pcVar9)(pMVar3,(QString *)&local_40);
+  QGraphicsWidget::setContentsMargins(@dynamic_2c470,@dynamic_2c470,@dynamic_2c470,@dynamic_2c470);
+  pQVar8 = *(QString **)(this + 0x28);
+  local_44 = QString("CommonSubTitleInverted");
+  MWidgetController::setStyleName(pQVar8);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  local_48 = 0;
+  pQVar4 = operator_new(0x18);
+  QGraphicsWidget::QGraphicsWidget(pQVar4,0,&local_48);
+  QGraphicsLayoutItem::setSizePolicy(pQVar4 + 0x10,7,7,1);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  return this;
+}
+
+// ===== 00016600 InfoItem::InfoItem(QString const&, QGraphicsWidget*)
+
+/* InfoItem::InfoItem(QString const&, QGraphicsWidget*) */
+
+InfoItem * __thiscall
+InfoItem::InfoItem__InfoItem(InfoItem *this,QString *param_1,QGraphicsWidget *param_2)
+
+{
+  
+  iVar7 = @vtable for InfoItem;
+  iVar6 = 0x15f8c + 0x1661c;
+  if (param_2 == (QGraphicsWidget *)0x0) {
+    pQVar5 = (QGraphicsItem *)0x0;
+  }
+  else {
+    pQVar5 = (QGraphicsItem *)(param_2 + 8);
+  }
+  MStylableWidget::MStylableWidget((MStylableWidget *)this,pQVar5);
+  iVar7 = *(int *)(iVar6 + iVar7);
+  *(int *)(this + 0x10) = iVar7 + 0x1d4;
+  *(int *)this = iVar7 + 8;
+  *(int *)(this + 8) = iVar7 + 0x138;
+  MWidgetController::setObjectName((QString *)this);
+  local_2c = QString("CommonPanelInverted");
+  MWidgetController::setStyleName((QString *)this);
+  pQVar2 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar2,2,0);
+  QGraphicsLinearLayout::setSpacing(@dynamic_2c470);
+  QGraphicsLayout::setContentsMargins(@dynamic_2c470,@dynamic_2c470,@dynamic_2c470,@dynamic_2c470);
+  pMVar3 = operator_new(0x1c);
+  MLabel::MLabel(pMVar3,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  iVar7 = *(int *)pMVar3;
+  *(MLabel **)(this + 0x24) = pMVar3;
+  pcVar9 = *(code **)(iVar7 + 0xac);
+  QObject::objectName();
+  local_34 = local_30;
+  QString::fromAscii(&local_4c,"Title");
+  QString::append((QString *)&local_34);
+  (*pcVar9)(pMVar3,(QString *)&local_34);
+  QGraphicsWidget::setContentsMargins(@dynamic_2c470,@dynamic_2c470,@dynamic_2c470,@dynamic_2c470);
+  pQVar8 = *(QString **)(this + 0x24);
+  local_38 = QString("CommonTitleInverted");
+  MWidgetController::setStyleName(pQVar8);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  pMVar3 = operator_new(0x1c);
+  MLabel::MLabel(pMVar3,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  iVar7 = *(int *)pMVar3;
+  *(MLabel **)(this + 0x28) = pMVar3;
+  pcVar9 = *(code **)(iVar7 + 0xac);
+  QObject::objectName();
+  local_40 = local_3c;
+  QString::fromAscii(&local_50,"Content");
+  QString::append((QString *)&local_40);
+  (*pcVar9)(pMVar3,(QString *)&local_40);
+  QGraphicsWidget::setContentsMargins(@dynamic_2c470,@dynamic_2c470,@dynamic_2c470,@dynamic_2c470);
+  pQVar8 = *(QString **)(this + 0x28);
+  local_44 = QString("CommonSubTitleInverted");
+  MWidgetController::setStyleName(pQVar8);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  local_48 = 0;
+  pQVar4 = operator_new(0x18);
+  QGraphicsWidget::QGraphicsWidget(pQVar4,0,&local_48);
+  QGraphicsLayoutItem::setSizePolicy(pQVar4 + 0x10,7,7,1);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  return this;
+}
+

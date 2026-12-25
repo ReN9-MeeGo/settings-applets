@@ -1,0 +1,121 @@
+// ===== 0001f22c DisplayWidget::metaObject() const
+
+/* DisplayWidget::metaObject() const */
+
+int __thiscall DisplayWidget::DisplayWidget__metaObject(DisplayWidget *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(51740 + 0x1f244 + @DisplayWidget::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0001f26c DisplayWidget::qt_metacall(QMetaObject::Call, int, void**)
+
+/* DisplayWidget::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+DisplayWidget::DisplayWidget__qt_metacall
+          (DisplayWidget *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = MSheet::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -0x11;
+      (**(code **)(*(int *)this + 0x120))(this);
+      break;
+    case 1:
+      DisplayWidget__onItemClicked((QModelIndex *)this);
+      iVar1 = iVar1 + -0x11;
+      break;
+    case 2:
+      iVar1 = iVar1 + -0x11;
+      DisplayWidget__onChangeLanguageDialogAccepted(this);
+      break;
+    case 3:
+      iVar1 = iVar1 + -0x11;
+      DisplayWidget__onChangeLanguageDialogRejected(this);
+      break;
+    case 4:
+      iVar1 = iVar1 + -0x11;
+      DisplayWidget__startSpinner(this);
+      break;
+    case 5:
+      iVar1 = iVar1 + -0x11;
+      DisplayWidget__changeLanguageAndClose(this);
+      break;
+    case 6:
+      iVar1 = iVar1 + -0x11;
+      DisplayWidget__changeOrientation(this,**(undefined4 **)(param_4 + 4));
+      break;
+    case 7:
+      iVar1 = iVar1 + -0x11;
+      DisplayWidget__scrollToSelected(this);
+      break;
+    case 8:
+      iVar1 = iVar1 + -0x11;
+      DisplayWidget__liveFilteringTextChangedSlot(this);
+      break;
+    case 9:
+      iVar1 = iVar1 + -0x11;
+      DisplayWidget__hideEmptyTextEdit(this);
+      break;
+    case 10:
+      iVar1 = iVar1 + -0x11;
+      DisplayWidget__filteringVKBSlot(this);
+      break;
+    case 0xb:
+      iVar1 = iVar1 + -0x11;
+      DisplayWidget__showTextEdit(this,*(bool *)*(param_4 + 4));
+      break;
+    case 0xc:
+      iVar1 = iVar1 + -0x11;
+      DisplayWidget__displayEnteredSlot(this);
+      break;
+    case 0xd:
+      iVar1 = iVar1 + -0x11;
+      DisplayWidget__showFullScreenMessage
+                (this,*(QString **)(param_4 + 4),*(QString **)(param_4 + 8));
+      break;
+    case 0xe:
+      iVar1 = iVar1 + -0x11;
+      DisplayWidget__acceptLanguage(this);
+      break;
+    case 0xf:
+      iVar1 = iVar1 + -0x11;
+      DisplayWidget__cancelSheet(this);
+      break;
+    case 0x10:
+      DisplayWidget__hideVKB(this);
+    default:
+      iVar1 = iVar1 + -0x11;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 0001f418 DisplayWidget::qt_metacast(char const*)
+
+/* DisplayWidget::qt_metacast(char const*) */
+
+void __thiscall DisplayWidget::DisplayWidget__qt_metacast(DisplayWidget *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(51248 + 0x1f430 + "DisplayWidget"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_0002c1a8)(this,param_1);
+  return;
+}
+

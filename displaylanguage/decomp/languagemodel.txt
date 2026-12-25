@@ -1,0 +1,1542 @@
+// ===== 0001b948 LanguageModel::groupCount() const
+
+/* LanguageModel::groupCount() const */
+
+int __thiscall LanguageModel::LanguageModel__groupCount(LanguageModel *this)
+
+{
+  return *(int *)(*(int *)(this + 0x10) + 0xc) - *(int *)(*(int *)(this + 0x10) + 8);
+}
+
+// ===== 0001b96c LanguageModel::groupTitle(int) const
+
+/* LanguageModel::groupTitle(int) const */
+
+void LanguageModel::LanguageModel__groupTitle(int param_1)
+
+{
+  
+  if (-1 < in_r2) {
+    iVar2 = *(int *)(in_r1 + 0x10);
+    if (in_r2 < *(int *)(iVar2 + 0xc) - *(int *)(iVar2 + 8)) {
+      piVar3 = *(int **)(iVar2 + (in_r2 + *(int *)(iVar2 + 8)) * 4 + 0x14);
+      *(int **)param_1 = piVar3;
+      return;
+    }
+  }
+  piVar3 = *(int **)(0x102e0 + 0x1b980 + @QString::shared_null);
+  *(int **)param_1 = piVar3;
+  return;
+}
+
+// ===== 0001b9f8 LanguageModel::updateData(QModelIndex const&, QModelIndex const&)
+
+/* LanguageModel::updateData(QModelIndex const&, QModelIndex const&) */
+
+void LanguageModel::LanguageModel__updateData(QModelIndex *param_1,QModelIndex *param_2)
+
+{
+  (*(code *)PTR_dataChanged_0002bf84)(param_1);
+  return;
+}
+
+// ===== 0001ba0c LangData::LangData(QString const&)
+
+/* LangData::LangData(QString const&) */
+
+LangData * __thiscall LangData::LangData__LangData(LangData *this,QString *param_1)
+
+{
+  
+  piVar3 = *(int **)(0x10238 + 0x1ba28 + @QString::shared_null);
+  *(int **)this = piVar3;
+  *(int **)(this + 4) = piVar3;
+  QString::operator=((QString *)this,param_1);
+  DcpDisplayLangConf::DcpDisplayLangConf__instance();
+  DcpDisplayLangConf::DcpDisplayLangConf__fullName((DcpDisplayLangConf *)&local_1c,param_1);
+  QString::operator=((QString *)(this + 4),(QString *)&local_1c);
+  return this;
+}
+
+// ===== 0001baf8 LangData::LangData(QString const&)
+
+/* LangData::LangData(QString const&) */
+
+LangData * __thiscall LangData::LangData__LangData(LangData *this,QString *param_1)
+
+{
+  
+  piVar3 = *(int **)(0x1014c + 0x1bb14 + @QString::shared_null);
+  *(int **)this = piVar3;
+  *(int **)(this + 4) = piVar3;
+  QString::operator=((QString *)this,param_1);
+  DcpDisplayLangConf::DcpDisplayLangConf__instance();
+  DcpDisplayLangConf::DcpDisplayLangConf__fullName((DcpDisplayLangConf *)&local_1c,param_1);
+  QString::operator=((QString *)(this + 4),(QString *)&local_1c);
+  return this;
+}
+
+// ===== 0001bbe4 LanguageModel::getIndex(QString const&) const
+
+/* LanguageModel::getIndex(QString const&) const */
+
+QString * LanguageModel::LanguageModel__getIndex(QString *param_1)
+
+{
+  
+  piVar6 = in_r1 + 6;
+  iVar5 = in_r1[6];
+  iVar10 = *(int *)(iVar5 + 0x38);
+  iVar4 = 0x1004c + 0x1bc14;
+  if (iVar10 < 0) {
+LAB_0001bc1c:
+    pQVar2 = operator_new(0x18);
+    local_34 = 2;
+    QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+    piVar6 = *(int **)@QString::shared_null;
+    *(int **)(pQVar2 + 8) = piVar6;
+    iVar4 = "language not in model:";
+    pQVar2[0x15] = (QTextStream)0x1;
+    *(pQVar2 + 0xc) = 1;
+    *(pQVar2 + 0x10) = 1;
+    pQVar2[0x14] = (QTextStream)0x1;
+    local_2c[0] = pQVar2;
+    QString::fromAscii(&local_38,iVar4);
+    QTextStream::operator<<(pQVar2,(QString *)&local_38);
+    if (local_2c[0][0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(local_2c[0],' ');
+    }
+    pQVar2 = (QTextStream *)QTextStream::operator<<(local_2c[0],'\"');
+    pQVar2 = (QTextStream *)QTextStream::operator<<(pQVar2,in_r2);
+    QTextStream::operator<<(pQVar2,'\"');
+    if (local_2c[0][0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(local_2c[0],' ');
+    }
+    QDebug::QDebug__D_QDebug((QDebug *)local_2c);
+    *(param_1 + 4) = 0xffffffff;
+    *(param_1 + 0xc) = 0;
+    *param_1 = 0xffffffff;
+    *(param_1 + 8) = 0;
+    return param_1;
+  }
+  do {
+    iVar7 = *(int *)(iVar10 * 4 + iVar5 + 4);
+    iVar8 = iVar7;
+    if (iVar7 != *piVar6) {
+      do {
+        iVar3 = QString::operator<((QString *)(iVar7 + -8),in_r2);
+        iVar8 = iVar7;
+        if (iVar3 == 0) break;
+        iVar8 = *(int *)(iVar10 * 4 + iVar7 + 4);
+        iVar5 = iVar7;
+        iVar7 = iVar8;
+      } while (iVar8 != *piVar6);
+    }
+    iVar10 = iVar10 + -1;
+  } while (-1 < iVar10);
+  if (((in_r1[6] == iVar8) ||
+      (iVar5 = QString::operator<(in_r2,(QString *)(iVar8 + -8)), iVar5 != 0)) ||
+     (iVar5 = in_r1[6], iVar5 == iVar8)) goto LAB_0001bc1c;
+  if ((*(int *)(iVar5 + 0x3c) != 0) && (iVar10 = *(int *)(iVar5 + 0x38), -1 < iVar10)) {
+    do {
+      iVar7 = *(int *)(iVar10 * 4 + iVar5 + 4);
+      if (iVar7 != *piVar6) {
+        do {
+          iVar3 = iVar7;
+          iVar8 = QString::operator<((QString *)(iVar3 + -8),in_r2);
+          iVar7 = iVar3;
+          if (iVar8 == 0) break;
+          iVar7 = *(int *)(iVar10 * 4 + iVar3 + 4);
+          iVar5 = iVar3;
+        } while (iVar7 != *piVar6);
+      }
+      iVar10 = iVar10 + -1;
+    } while (-1 < iVar10);
+    if (((in_r1[6] != iVar7) &&
+        (iVar5 = QString::operator<(in_r2,(QString *)(iVar7 + -8)), iVar5 == 0)) &&
+       (in_r1[6] != iVar7)) {
+      local_30 = *(QVectorData **)(iVar7 + -4);
+      if (((byte)local_30[0xc] & 1) == 0) {
+        QVector<int>::QVector_int___realloc
+                  ((QVector<int> *)&local_30,*(int *)(local_30 + 8),*(int *)(local_30 + 4));
+      }
+      goto LAB_0001bdd0;
+    }
+  }
+  local_30 = *(QVectorData **)@QVectorData::shared_null;
+LAB_0001bdd0:
+  pcVar9 = *(code **)(*in_r1 + 0x30);
+  if (*(int *)local_30 != 1) {
+    QVector<int>::QVector_int___realloc
+              ((QVector<int> *)&local_30,*(int *)(local_30 + 8),*(int *)(local_30 + 4));
+  }
+  local_50 = 0;
+  local_4c = 0;
+  local_54 = 0xffffffff;
+  local_58 = 0xffffffff;
+  (*pcVar9)(auStack_48);
+  local_4c = 0;
+  local_50 = 0;
+  pcVar9 = *(code **)(*in_r1 + 0x30);
+  if (*(int *)local_30 != 1) {
+    QVector<int>::QVector_int___realloc
+              ((QVector<int> *)&local_30,*(int *)(local_30 + 8),*(int *)(local_30 + 4));
+  }
+  (*pcVar9)&local_68;
+  *(param_1 + 8) = local_60;
+  *param_1 = local_68;
+  *(param_1 + 0xc) = local_5c;
+  *(param_1 + 4) = local_64;
+  local_3c = 0;
+  local_60 = 0;
+  local_5c = 0;
+  local_40 = 0;
+  if (local_30 == (QVectorData *)0x0) {
+    return param_1;
+  }
+  if (iVar5 + -1 == 0) {
+    QVectorData::free(local_30,4);
+    return param_1;
+  }
+  return param_1;
+}
+
+// ===== 0001c070 LanguageModel::~LanguageModel()
+
+/* LanguageModel::~LanguageModel() */
+
+LanguageModel * __thiscall LanguageModel::LanguageModel__D_LanguageModel(LanguageModel *this)
+
+{
+  
+  *(int *)this = *(int *)(64480 + 0x1c080 + @vtable for LanguageModel) + 8;
+  if (*(int *)(this + 0x18) != 0) {
+    piVar3 = (int *)(*(int *)(this + 0x18) + 0x34);
+    if (iVar2 + -1 == 0) {
+      QMap<QString,QVector<int>>::QMap_QString__QVector_int_____freeData
+                ((QMap<QString,QVector<int>> *)(this + 0x18),*(QMapData **)(this + 0x18));
+    }
+  }
+  if (*(int *)(this + 0x14) != 0) {
+    piVar3 = (int *)(*(int *)(this + 0x14) + 0x34);
+    if (iVar2 + -1 == 0) {
+      QMap<int,QList<LangData>>::QMap_int__QList_LangData_____freeData
+                ((QMap<int,QList<LangData>> *)(this + 0x14),*(QMapData **)(this + 0x14));
+    }
+  }
+  piVar3 = *(int **)(this + 0x10);
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)(this + 0x10),*(Data **)(this + 0x10));
+    }
+  }
+  QList<LangData>::QList_LangData___D_QList((QList<LangData> *)(this + 0xc));
+  MAbstractItemModel::~MAbstractItemModel((MAbstractItemModel *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0001c1b0 LanguageModel::~LanguageModel()
+
+/* LanguageModel::~LanguageModel() */
+
+LanguageModel * __thiscall LanguageModel::LanguageModel__D_LanguageModel(LanguageModel *this)
+
+{
+  
+  *(int *)this = *(int *)(64160 + 0x1c1c0 + @vtable for LanguageModel) + 8;
+  if (*(int *)(this + 0x18) != 0) {
+    piVar3 = (int *)(*(int *)(this + 0x18) + 0x34);
+    if (iVar2 + -1 == 0) {
+      QMap<QString,QVector<int>>::QMap_QString__QVector_int_____freeData
+                ((QMap<QString,QVector<int>> *)(this + 0x18),*(QMapData **)(this + 0x18));
+    }
+  }
+  if (*(int *)(this + 0x14) != 0) {
+    piVar3 = (int *)(*(int *)(this + 0x14) + 0x34);
+    if (iVar2 + -1 == 0) {
+      QMap<int,QList<LangData>>::QMap_int__QList_LangData_____freeData
+                ((QMap<int,QList<LangData>> *)(this + 0x14),*(QMapData **)(this + 0x14));
+    }
+  }
+  piVar3 = *(int **)(this + 0x10);
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)(this + 0x10),*(Data **)(this + 0x10));
+    }
+  }
+  QList<LangData>::QList_LangData___D_QList((QList<LangData> *)(this + 0xc));
+  MAbstractItemModel::~MAbstractItemModel((MAbstractItemModel *)this);
+  return this;
+}
+
+// ===== 0001c2e8 LanguageModel::~LanguageModel()
+
+/* LanguageModel::~LanguageModel() */
+
+LanguageModel * __thiscall LanguageModel::LanguageModel__D_LanguageModel(LanguageModel *this)
+
+{
+  
+  *(int *)this = *(int *)(63848 + 0x1c2f8 + @vtable for LanguageModel) + 8;
+  if (*(int *)(this + 0x18) != 0) {
+    piVar3 = (int *)(*(int *)(this + 0x18) + 0x34);
+    if (iVar2 + -1 == 0) {
+      QMap<QString,QVector<int>>::QMap_QString__QVector_int_____freeData
+                ((QMap<QString,QVector<int>> *)(this + 0x18),*(QMapData **)(this + 0x18));
+    }
+  }
+  if (*(int *)(this + 0x14) != 0) {
+    piVar3 = (int *)(*(int *)(this + 0x14) + 0x34);
+    if (iVar2 + -1 == 0) {
+      QMap<int,QList<LangData>>::QMap_int__QList_LangData_____freeData
+                ((QMap<int,QList<LangData>> *)(this + 0x14),*(QMapData **)(this + 0x14));
+    }
+  }
+  piVar3 = *(int **)(this + 0x10);
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)(this + 0x10),*(Data **)(this + 0x10));
+    }
+  }
+  QList<LangData>::QList_LangData___D_QList((QList<LangData> *)(this + 0xc));
+  MAbstractItemModel::~MAbstractItemModel((MAbstractItemModel *)this);
+  return this;
+}
+
+// ===== 0001c420 LanguageModel::rowCountInGroup(int) const
+
+/* LanguageModel::rowCountInGroup(int) const */
+
+int __thiscall LanguageModel::LanguageModel__rowCountInGroup(LanguageModel *this,int param_1)
+
+{
+  
+  if (param_1 == -1) {
+    iVar1 = *(int *)(*(int *)(this + 0xc) + 0xc) - *(int *)(*(int *)(this + 0xc) + 8);
+  }
+  else {
+    iVar1 = *(int *)(this + 0x14);
+    if ((*(int *)(iVar1 + 0x3c) != 0) && (iVar4 = *(int *)(iVar1 + 0x38), -1 < iVar4)) {
+      iVar3 = iVar4 << 2;
+      iVar5 = iVar1;
+      do {
+        iVar2 = *(int *)(iVar3 + iVar5 + 4);
+        if (iVar2 == iVar1) goto LAB_0001c4c8;
+LAB_0001c4b8:
+        if (param_1 <= *(int *)(iVar2 + -8)) {
+LAB_0001c4c8:
+          bVar6 = iVar4 != 0;
+          iVar4 = iVar4 + -1;
+          if (bVar6) goto code_r0x0001c4d0;
+          if ((iVar1 != iVar2) && (*(int *)(iVar2 + -8) <= param_1)) {
+            local_14 = *(int **)(iVar2 + -4);
+            if ((*(byte *)(local_14 + 4) & 1) == 0) {
+              QList<LangData>::QList_LangData___detach_helper((int)&local_14);
+            }
+            goto LAB_0001c470;
+          }
+          break;
+        }
+        iVar5 = iVar2;
+      } while( true );
+    }
+    local_14 = *(int **)(63524 + 0x1c43c + @QListData::shared_null);
+LAB_0001c470:
+    iVar1 = local_14[3] - local_14[2];
+    QList<LangData>::QList_LangData___D_QList((QList<LangData> *)&local_14);
+  }
+  return iVar1;
+code_r0x0001c4d0:
+  iVar3 = iVar4 * 4;
+  iVar2 = *(int *)(iVar3 + iVar5 + 4);
+  if (iVar2 != iVar1) goto LAB_0001c4b8;
+  goto LAB_0001c4c8;
+}
+
+// ===== 0001c55c LanguageModel::itemData(int, int, int) const
+
+/* LanguageModel::itemData(int, int, int) const */
+
+int LanguageModel::LanguageModel__itemData(int param_1,int param_2,int param_3)
+
+{
+  
+  iVar5 = 63208 + 0x1c578;
+  local_2c[0] = QString("");
+  LangData::LangData__LangData((LangData *)&local_3c,(QString *)local_2c);
+  if (in_r3 < 0 || param_3 < 0) {
+    pQVar4 = *(QString **)
+              (*(int *)(param_2 + 0xc) + (param_3 + *(int *)(*(int *)(param_2 + 0xc) + 8)) * 4 +
+              0x14);
+    QString::operator=((QString *)&local_3c,pQVar4);
+    QString::operator=((QString *)&local_38,pQVar4 + 4);
+  }
+  else {
+    iVar2 = *(int *)(param_2 + 0x14);
+    if ((*(int *)(iVar2 + 0x3c) != 0) && (iVar7 = *(int *)(iVar2 + 0x38), -1 < iVar7)) {
+      iVar6 = iVar7 << 2;
+      iVar1 = iVar2;
+      do {
+        iVar3 = *(int *)(iVar6 + iVar1 + 4);
+        if (iVar3 == iVar2) goto LAB_0001c794;
+LAB_0001c784:
+        if (in_r3 <= *(int *)(iVar3 + -8)) {
+LAB_0001c794:
+          bVar8 = iVar7 != 0;
+          iVar7 = iVar7 + -1;
+          if (bVar8) goto code_r0x0001c79c;
+          if ((iVar2 != iVar3) && (*(int *)(iVar3 + -8) <= in_r3)) {
+            local_30 = *(int **)(iVar3 + -4);
+            if ((*(byte *)(local_30 + 4) & 1) == 0) {
+              QList<LangData>::QList_LangData___detach_helper((int)&local_30);
+            }
+            goto LAB_0001c608;
+          }
+          break;
+        }
+        iVar1 = iVar3;
+      } while( true );
+    }
+    local_30 = *(int **)@QListData::shared_null;
+LAB_0001c608:
+    pQVar4 = (QString *)local_30[param_3 + local_30[2] + 5];
+    QString::operator=((QString *)&local_3c,pQVar4);
+    QString::operator=((QString *)&local_38,pQVar4 + 4);
+    QList<LangData>::QList_LangData___D_QList((QList<LangData> *)&local_30);
+  }
+  local_34 = *(Data **)@QListData::shared_null;
+  if (in_stack_00000000 == 0x22) {
+    QList<QString>::QList_QString___append((QList<QString> *)&local_34,(QString *)&local_3c);
+    QList<QString>::QList_QString___append((QList<QString> *)&local_34,(QString *)&local_38);
+    QVariant::QVariant((QVariant *)param_1,(QStringList *)&local_34);
+  }
+  else {
+    QVariant::QVariant((QVariant *)param_1,(QString *)&local_38);
+  }
+  if (local_34 != (Data *)0x0) {
+    if (iVar5 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_34,local_34);
+    }
+  }
+  return param_1;
+code_r0x0001c79c:
+  iVar6 = iVar7 * 4;
+  iVar3 = *(int *)(iVar6 + iVar1 + 4);
+  if (iVar3 != iVar2) goto LAB_0001c784;
+  goto LAB_0001c794;
+}
+
+// ===== 0001c88c LanguageModel::populateModel()
+
+/* WARNING: Type propagation algorithm not settling */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* LanguageModel::populateModel() */
+
+void __thiscall LanguageModel::LanguageModel__populateModel(LanguageModel *this)
+
+{
+  QMap<int,QList<LangData>> *this_00;
+  QList<LangData> *this_02;
+  
+  iVar6 = 62396 + 0x1c8a4;
+  DcpDisplayLangConf::DcpDisplayLangConf__instance();
+  DcpDisplayLangConf::DcpDisplayLangConf__availableDisplayLanguages((DcpDisplayLangConf *)local_2c);
+  local_5c = local_2c[0];
+  if (((byte)local_2c[0][0x10] & 1) == 0) {
+    QList<QString>::QList_QString___detach_helper((QList<QString> *)&local_5c);
+  }
+  iVar3 = @QVectorData::shared_null;
+  iVar2 = @QListData::shared_null;
+  local_58 = 0;
+  local_54 = local_5c + *(int *)(local_5c + 8) * 4 + 0x14;
+  local_50 = local_5c + *(int *)(local_5c + 0xc) * 4 + 0x14;
+  if (local_54 == local_50) {
+LAB_0001cdbc:
+    if (local_5c != (Data *)0x0) {
+      if (iVar6 + -1 == 0) {
+        QList<QString>::QList_QString___free((QList<QString> *)&local_5c,local_5c);
+      }
+    }
+    if (local_2c[0] != (Data *)0x0) {
+      if (iVar6 + -1 == 0) {
+        QList<QString>::QList_QString___free((QList<QString> *)local_2c,local_2c[0]);
+      }
+    }
+    return;
+  }
+  this_00 = (QMap<int,QList<LangData>> *)(this + 0x14);
+LAB_0001c994:
+  local_58 = 0;
+  local_30 = *(Data **)local_54;
+  LangData::LangData__LangData((LangData *)&local_4c,(QString *)&local_30);
+  QList<LangData>::QList_LangData___append((QList<LangData> *)(this + 0xc),(LangData *)&local_4c);
+  QString::left((int)&local_34);
+  if ((*(int *)local_34 != 1) || (pDVar7 = *(Data **)(local_34 + 0xc), pDVar7 != local_34 + 0x12)) {
+    QString::realloc();
+    pDVar7 = *(Data **)(local_34 + 0xc);
+  }
+  sVar10 = *(short *)pDVar7;
+  if (sVar10 == 0x4e2d) {
+LAB_0001d17c:
+    QString::operator=((QString *)&local_34,*_DAT_0001d26c);
+    if (*(int *)local_34 == 1) {
+      iVar11 = *(int *)(local_34 + 8);
+      iVar8 = iVar11 + 1;
+      if (*(int *)(local_34 + 4) < iVar8) goto LAB_0001d1a0;
+    }
+    else {
+      iVar8 = *(int *)(local_34 + 8) + 1;
+LAB_0001d1a0:
+      QString::grow(iVar8);
+      QString::realloc((int)&local_34);
+      iVar11 = *(int *)(local_34 + 8);
+      iVar8 = iVar11 + 1;
+    }
+    iVar12 = *(int *)(local_34 + 0xc);
+    *(int *)(local_34 + 8) = iVar8;
+    *(undefined2 *)(iVar11 * 2 + iVar12) = 0x6587;
+    *(undefined2 *)(iVar8 * 2 + iVar12) = 0;
+    iVar12 = *(int *)(this + 0x10);
+    iVar8 = *(int *)(iVar12 + 0xc);
+    iVar11 = *(int *)(iVar12 + 8);
+    if (iVar8 - iVar11 < 1) goto LAB_0001d1f4;
+LAB_0001ca4c:
+    iVar11 = iVar12 + iVar11 * 4;
+    pQVar17 = (QString *)(iVar11 + 0x10);
+    pQVar20 = (QString *)(iVar12 + iVar8 * 4 + 0x14);
+    if (((int)pQVar20 - (int)pQVar17 & 4U) != 0) goto LAB_0001ca80;
+    pQVar17 = (QString *)(iVar11 + 0x14);
+    iVar8 = QString::operator==(pQVar17,(QString *)&local_34);
+    while (this_01 = pQVar17, iVar8 == 0) {
+LAB_0001ca80:
+      this_01 = pQVar17 + 4;
+      if (pQVar20 == this_01) goto LAB_0001d1f4;
+      iVar8 = QString::operator==(this_01,(QString *)&local_34);
+      if (iVar8 != 0) break;
+      pQVar17 = pQVar17 + 8;
+      iVar8 = QString::operator==(pQVar17,(QString *)&local_34);
+    }
+    iVar8 = (int)this_01 - (*(int *)(this + 0x10) + *(int *)(*(int *)(this + 0x10) + 8) * 4 + 0x14)
+            >> 2;
+    if (iVar8 == -1) goto LAB_0001d1f4;
+  }
+  else {
+    if ((*(int *)local_34 != 1) || (local_34 + 0x12 != pDVar7)) {
+      QString::realloc();
+      sVar10 = **(short **)(local_34 + 0xc);
+    }
+    if (sVar10 == 0x7e41) goto LAB_0001d17c;
+    iVar12 = *(int *)(this + 0x10);
+    iVar8 = *(int *)(iVar12 + 0xc);
+    iVar11 = *(int *)(iVar12 + 8);
+    if (0 < iVar8 - iVar11) goto LAB_0001ca4c;
+LAB_0001d1f4:
+    QList<QString>::QList_QString___append((QList<QString> *)(this + 0x10),(QString *)&local_34);
+    iVar8 = (*(int *)(*(int *)(this + 0x10) + 0xc) + -1) - *(int *)(*(int *)(this + 0x10) + 8);
+  }
+  if (*(int *)(*(int *)(this + 0x14) + 0x34) != 1) {
+    QMap<int,QList<LangData>>::QMap_int__QList_LangData_____detach_helper(this_00);
+  }
+  pNVar22 = *(Node **)(this + 0x14);
+  iVar11 = *(int *)(pNVar22 + 0x38);
+  pNVar14 = pNVar22;
+  if (-1 < iVar11) {
+    iVar12 = iVar11 << 2;
+    pNVar9 = *(Node **)this_00;
+    iVar21 = iVar12;
+    do {
+      pNVar15 = pNVar14;
+      pNVar14 = *(Node **)(pNVar15 + iVar12 + 4);
+      while ((pNVar9 == pNVar14 || (iVar8 <= *(int *)(pNVar14 + 0xfffffff8)))) {
+        *(Node **)((int)aiStack_8c + iVar21) = pNVar15;
+        iVar21 = iVar21 + -4;
+        if (iVar11 == 0) {
+          if (pNVar22 == pNVar14) goto LAB_0001ce48;
+          if (*(int *)(pNVar14 + 0xfffffff8) <= iVar8) {
+            this_02 = (QList<LangData> *)(pNVar14 + 0xfffffffc);
+            goto LAB_0001cec8;
+          }
+          pNVar14 = pNVar22;
+          goto LAB_0001ce48;
+        }
+        iVar12 = (iVar11 + -1) * 4;
+        pNVar14 = *(Node **)(pNVar15 + iVar11 * 4);
+        iVar11 = iVar11 + -1;
+      }
+    } while( true );
+  }
+LAB_0001ce48:
+  local_40 = *(int **)(iVar6 + iVar2);
+  iVar11 = QMapData::node_create((Node **)pNVar14,(int)aiStack_8c,8);
+  if (iVar11 != 8) {
+    *(int *)(iVar11 + -8) = iVar8;
+  }
+  this_02 = (QList<LangData> *)(iVar11 + -4);
+  if (this_02 != (QList<LangData> *)0x0) {
+    *(int **)(iVar11 + -4) = local_40;
+    if ((*(byte *)(*(int *)(iVar11 + -4) + 0x10) & 1) == 0) {
+      QList<LangData>::QList_LangData___detach_helper((int)this_02);
+    }
+  }
+  QList<LangData>::QList_LangData___D_QList((QList<LangData> *)&local_40);
+LAB_0001cec8:
+  QList<LangData>::QList_LangData___append(this_02,(LangData *)&local_4c);
+  pQVar5 = (QVectorData *)QVectorData::allocate(0x18,4);
+  if (pQVar5 == (QVectorData *)0x0) {
+    qBadAlloc();
+  }
+  *(int *)pQVar5 = 1;
+  *(int *)(pQVar5 + 4) = 2;
+  *(int *)(pQVar5 + 8) = 2;
+  pQVar5[0xc] = (QVectorData)((byte)pQVar5[0xc] | 1);
+  pQVar5[0xc] = (QVectorData)((byte)pQVar5[0xc] & 0xfd);
+  local_38 = pQVar5;
+  qMemSet(pQVar5 + 0x10,0,8);
+  if (*(int *)local_38 != 1) {
+    QVector<int>::QVector_int___realloc
+              ((QVector<int> *)&local_38,*(int *)(local_38 + 8),*(int *)(local_38 + 4));
+  }
+  *(int *)(local_38 + 0x10) = iVar8;
+  if (*(int *)local_38 != 1) {
+    QVector<int>::QVector_int___realloc
+              ((QVector<int> *)&local_38,*(int *)(local_38 + 8),*(int *)(local_38 + 4));
+  }
+  pQVar5 = local_38;
+  if (*(int *)(*(int *)(this + 0x14) + 0x34) != 1) {
+    QMap<int,QList<LangData>>::QMap_int__QList_LangData_____detach_helper(this_00);
+  }
+  pNVar22 = *(Node **)(this + 0x14);
+  iVar11 = *(int *)(pNVar22 + 0x38);
+  pNVar14 = pNVar22;
+  if (-1 < iVar11) {
+    iVar12 = iVar11 << 2;
+    pNVar9 = *(Node **)this_00;
+    iVar21 = iVar12;
+    do {
+      pNVar15 = pNVar14;
+      pNVar14 = *(Node **)(pNVar15 + iVar12 + 4);
+      while ((pNVar9 == pNVar14 || (iVar8 <= *(int *)(pNVar14 + 0xfffffff8)))) {
+        *(Node **)((int)aiStack_8c + iVar21) = pNVar15;
+        iVar21 = iVar21 + -4;
+        if (iVar11 == 0) {
+          if (pNVar22 == pNVar14) goto LAB_0001d040;
+          pNVar9 = pNVar14 + 0xfffffff8;
+          if (*(int *)(pNVar14 + 0xfffffff8) <= iVar8) goto LAB_0001d0c4;
+          pNVar14 = pNVar22;
+          goto LAB_0001d040;
+        }
+        iVar12 = (iVar11 + -1) * 4;
+        pNVar14 = *(Node **)(pNVar15 + iVar11 * 4);
+        iVar11 = iVar11 + -1;
+      }
+    } while( true );
+  }
+LAB_0001d040:
+  local_44 = *(int **)(iVar6 + iVar2);
+  iVar11 = QMapData::node_create((Node **)pNVar14,(int)aiStack_8c,8);
+  pNVar9 = (Node *)(iVar11 + -8);
+  if (pNVar9 != (Node *)0x0) {
+    *(int *)(iVar11 + -8) = iVar8;
+  }
+  if (iVar11 + -4 != 0) {
+    *(int **)(iVar11 + -4) = local_44;
+    if ((*(byte *)(*(int *)(iVar11 + -4) + 0x10) & 1) == 0) {
+      QList<LangData>::QList_LangData___detach_helper(iVar11 + -4);
+    }
+  }
+  QList<LangData>::QList_LangData___D_QList((QList<LangData> *)&local_44);
+LAB_0001d0c4:
+  *(int *)(pQVar5 + 0x14) =
+       (*(int *)(*(int *)(pNVar9 + 4) + 0xc) + -1) - *(int *)(*(int *)(pNVar9 + 4) + 8);
+  if (*(int *)(*(int *)(this + 0x18) + 0x34) != 1) {
+    QMap<QString,QVector<int>>::QMap_QString__QVector_int_____detach_helper
+              ((QMap<QString,QVector<int>> *)(this + 0x18));
+  }
+  ppNVar13 = *(Node ***)(this + 0x18);
+  pNVar14 = ppNVar13[0xe];
+  ppNVar16 = ppNVar13;
+  if (-1 < (int)pNVar14) {
+    iVar8 = (int)pNVar14 << 2;
+    ppNVar19 = ppNVar13;
+    iVar11 = iVar8;
+    do {
+      ppNVar16 = *(Node ***)((int)ppNVar19 + iVar11 + 4);
+      ppNVar18 = ppNVar19;
+      if (ppNVar16 != ppNVar13) {
+        do {
+          ppNVar19 = ppNVar16;
+          iVar12 = QString::operator<((QString *)(ppNVar19 + -2),(QString *)&local_48);
+          if (iVar12 == 0) {
+            ppNVar13 = *(Node ***)(this + 0x18);
+            ppNVar16 = ppNVar19;
+            ppNVar19 = ppNVar18;
+            break;
+          }
+          ppNVar13 = *(Node ***)(this + 0x18);
+          ppNVar16 = *(Node ***)((int)ppNVar19 + iVar11 + 4);
+          ppNVar18 = ppNVar19;
+        } while (ppNVar16 != ppNVar13);
+      }
+      pNVar14 = pNVar14 + -1;
+      *(Node ***)((int)aiStack_8c + iVar8) = ppNVar19;
+      iVar8 = iVar8 + -4;
+      if ((int)pNVar14 < 0) goto LAB_0001cb70;
+      iVar11 = (int)pNVar14 * 4;
+    } while( true );
+  }
+  goto LAB_0001cb98;
+LAB_0001cb70:
+  if (ppNVar13 != ppNVar16) {
+    pQVar17 = (QString *)(ppNVar16 + -2);
+    iVar8 = QString::operator<((QString *)&local_48,pQVar17);
+    if (iVar8 == 0) {
+      if (*(Node ***)(this + 0x18) != ppNVar16) goto LAB_0001cc68;
+    }
+    else {
+      ppNVar16 = *(Node ***)(this + 0x18);
+    }
+  }
+LAB_0001cb98:
+  local_3c = *(QVectorData **)(iVar6 + iVar3);
+  iVar8 = QMapData::node_create(ppNVar16,(int)aiStack_8c,8);
+  pQVar17 = (QString *)(iVar8 + -8);
+  if (pQVar17 != (QString *)0x0) {
+    *(Data **)(iVar8 + -8) = local_48;
+  }
+  if ((QVector<int> *)(iVar8 + -4) != (QVector<int> *)0x0) {
+    *(QVectorData **)(iVar8 + -4) = local_3c;
+    iVar11 = *(int *)(iVar8 + -4);
+    if ((*(byte *)(iVar11 + 0xc) & 1) == 0) {
+      QVector<int>::QVector_int___realloc
+                ((QVector<int> *)(iVar8 + -4),*(int *)(iVar11 + 8),*(int *)(iVar11 + 4));
+    }
+  }
+  if (local_3c != (QVectorData *)0x0) {
+    if (iVar8 + -1 == 0) {
+      QVectorData::free(local_3c,4);
+    }
+  }
+LAB_0001cc68:
+  do {
+    pQVar5 = local_38;
+    bVar1 = (bool)hasExclusiveAccess(local_38);
+  } while (!bVar1);
+  piVar4 = *(int **)(pQVar17 + 4);
+  if (iVar8 + -1 == 0) {
+    QVectorData::free(*(QVectorData **)(pQVar17 + 4),4);
+  }
+  *(QVectorData **)(pQVar17 + 4) = pQVar5;
+  if (((byte)pQVar5[0xc] & 1) == 0) {
+    QVector<int>::QVector_int___realloc
+              ((QVector<int> *)(pQVar17 + 4),*(int *)(pQVar5 + 8),*(int *)(pQVar5 + 4));
+  }
+  if (local_38 != (QVectorData *)0x0) {
+    if (iVar8 + -1 == 0) {
+      QVectorData::free(local_38,4);
+    }
+  }
+  local_58 = local_58 + -1;
+  local_58 = local_58 + 1;
+  local_54 = local_54 + 4;
+  if ((local_58 != 0) || (local_54 == local_50)) goto LAB_0001cdbc;
+  goto LAB_0001c994;
+}
+
+// ===== 0001d44c LanguageModel::LanguageModel(QObject*)
+
+/* LanguageModel::LanguageModel(QObject*) */
+
+LanguageModel * __thiscall
+LanguageModel::LanguageModel__LanguageModel(LanguageModel *this,QObject *param_1)
+
+{
+  
+  iVar5 = 59380;
+  MAbstractItemModel::MAbstractItemModel((MAbstractItemModel *)this,param_1);
+  iVar5 = iVar5 + 0x1d46c;
+  piVar4 = *(int **)@QListData::shared_null;
+  iVar3 = *(int *)@vtable for LanguageModel;
+  *(int **)(this + 0xc) = piVar4;
+  *(int *)this = iVar3 + 8;
+  *(int **)(this + 0x10) = piVar4;
+  iVar5 = *(int *)@QMapData::shared_null;
+  piVar4 = (int *)(iVar5 + 0x34);
+  *(int *)(this + 0x14) = iVar5;
+  *(int *)(this + 0x18) = iVar5;
+  *(this + 0x1c) = 0xffffffff;
+  DcpDisplayLangConf::DcpDisplayLangConf__instance();
+  uVar2 = DcpDisplayLangConf::DcpDisplayLangConf__scriptClass();
+  *(this + 0x1c) = uVar2;
+  LanguageModel__populateModel(this);
+  return this;
+}
+
+// ===== 0001d580 LanguageModel::doRetranslateModel()
+
+/* LanguageModel::doRetranslateModel() */
+
+void __thiscall LanguageModel::LanguageModel__doRetranslateModel(LanguageModel *this)
+
+{
+  
+  iVar3 = @QMapData::shared_null;
+  iVar7 = 59080 + 0x1d598;
+  QAbstractItemModel::beginResetModel();
+  pQVar6 = *(QMapData **)(iVar7 + iVar3);
+  pQVar4 = pQVar6 + 0x34;
+  pQVar4 = *(QMapData **)(this + 0x18);
+  local_24[0] = pQVar6;
+  if (*(QMapData **)(this + 0x18) != pQVar6) {
+    pQVar4 = pQVar6 + 0x34;
+    piVar8 = (int *)(*(int *)(this + 0x18) + 0x34);
+    if (iVar2 + -1 == 0) {
+      QMap<QString,QVector<int>>::QMap_QString__QVector_int_____freeData
+                ((QMap<QString,QVector<int>> *)(this + 0x18),*(QMapData **)(this + 0x18));
+    }
+    *(QMapData **)(this + 0x18) = pQVar6;
+    if (((byte)pQVar6[0x44] & 2) == 0) {
+      QMap<QString,QVector<int>>::QMap_QString__QVector_int_____detach_helper
+                ((QMap<QString,QVector<int>> *)(this + 0x18));
+    }
+    pQVar4 = local_24[0];
+  }
+  if (pQVar4 != (QMapData *)0x0) {
+    pQVar4 = pQVar4 + 0x34;
+    if (iVar2 + -1 == 0) {
+      QMap<QString,QVector<int>>::QMap_QString__QVector_int_____freeData
+                ((QMap<QString,QVector<int>> *)local_24,local_24[0]);
+    }
+  }
+  piVar8 = *(int **)@QListData::shared_null;
+  local_28 = piVar8;
+  if (*(int **)(this + 0xc) != piVar8) {
+    piVar5 = *(int **)(this + 0xc);
+    if (iVar2 + -1 == 0) {
+      QList<LangData>::QList_LangData___free((QList<LangData> *)(this + 0xc),*(Data **)(this + 0xc))
+      ;
+    }
+    *(int **)(this + 0xc) = piVar8;
+    if ((*(byte *)(piVar8 + 4) & 1) == 0) {
+      QList<LangData>::QList_LangData___detach_helper((int)(this + 0xc));
+    }
+  }
+  QList<LangData>::QList_LangData___D_QList((QList<LangData> *)&local_28);
+  QList<QString>::QList_QString___clear((QList<QString> *)(this + 0x10));
+  pQVar4 = *(QMapData **)(iVar7 + iVar3);
+  pQVar6 = pQVar4 + 0x34;
+  pQVar6 = *(QMapData **)(this + 0x14);
+  local_2c = pQVar4;
+  if (*(QMapData **)(this + 0x14) != pQVar4) {
+    pQVar6 = pQVar4 + 0x34;
+    piVar8 = (int *)(*(int *)(this + 0x14) + 0x34);
+    if (iVar3 + -1 == 0) {
+      QMap<int,QList<LangData>>::QMap_int__QList_LangData_____freeData
+                ((QMap<int,QList<LangData>> *)(this + 0x14),*(QMapData **)(this + 0x14));
+    }
+    *(QMapData **)(this + 0x14) = pQVar4;
+    if (((byte)pQVar4[0x44] & 2) == 0) {
+      QMap<int,QList<LangData>>::QMap_int__QList_LangData_____detach_helper
+                ((QMap<int,QList<LangData>> *)(this + 0x14));
+    }
+    pQVar6 = local_2c;
+  }
+  if (pQVar6 != (QMapData *)0x0) {
+    pQVar6 = pQVar6 + 0x34;
+    if (iVar3 + -1 == 0) {
+      QMap<int,QList<LangData>>::QMap_int__QList_LangData_____freeData
+                ((QMap<int,QList<LangData>> *)&local_2c,local_2c);
+    }
+  }
+  LanguageModel__populateModel(this);
+  QAbstractItemModel::reset();
+  QAbstractItemModel::endResetModel();
+  return;
+}
+
+// ===== 0001d884 LanguageModel::retranslateModel()
+
+/* LanguageModel::retranslateModel() */
+
+void __thiscall LanguageModel::LanguageModel__retranslateModel(LanguageModel *this)
+
+{
+  
+  iVar7 = 58292;
+  DcpDisplayLangConf::DcpDisplayLangConf__instance();
+  iVar3 = DcpDisplayLangConf::DcpDisplayLangConf__scriptClass();
+  iVar7 = iVar7 + 0x1d8ac;
+  if (*(int *)(this + 0x1c) != iVar3) {
+    pQVar4 = operator_new(0x18);
+    local_28 = 2;
+    QTextStream::QTextStream(pQVar4,pQVar4 + 8);
+    piVar8 = *(int **)@QString::shared_null;
+    *(int **)(pQVar4 + 8) = piVar8;
+    iVar5 = "script changed from";
+    pQVar4[0x15] = (QTextStream)0x1;
+    *(pQVar4 + 0xc) = 1;
+    pQVar4[0x14] = (QTextStream)0x1;
+    *(pQVar4 + 0x10) = 0;
+    local_24 = pQVar4;
+    QString::fromAscii(&local_2c,iVar7 + iVar5);
+    QTextStream::operator<<(pQVar4,(QString *)&local_2c);
+    if (iVar5 + -1 == 0) {
+      QString::free(local_2c);
+      QVar1 = local_24[0x14];
+    }
+    else {
+      QVar1 = local_24[0x14];
+    }
+    if (QVar1 != (QTextStream)0x0) {
+      QTextStream::operator<<(local_24,' ');
+    }
+    QTextStream::operator<<(local_24,*(int *)(this + 0x1c));
+    if (local_24[0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(local_24,' ');
+    }
+    pQVar4 = local_24;
+    QString::fromAscii(&local_30,"to");
+    QTextStream::operator<<(pQVar4,(QString *)&local_30);
+    if (iVar7 + -1 == 0) {
+      QString::free(local_30);
+      QVar1 = local_24[0x14];
+    }
+    else {
+      QVar1 = local_24[0x14];
+    }
+    if (QVar1 != (QTextStream)0x0) {
+      QTextStream::operator<<(local_24,' ');
+    }
+    QTextStream::operator<<(local_24,iVar3);
+    if (local_24[0x14] == (QTextStream)0x0) {
+      iVar7 = *(int *)(local_24 + 0xc) + -1;
+      *(int *)(local_24 + 0xc) = iVar7;
+    }
+    else {
+      QTextStream::operator<<(local_24,' ');
+      iVar7 = *(int *)(local_24 + 0xc) + -1;
+      *(int *)(local_24 + 0xc) = iVar7;
+    }
+    if (iVar7 == 0) {
+      if (local_24[0x15] != (QTextStream)0x0) {
+        uVar6 = *(local_24 + 0x10);
+        QString::toLocal8Bit();
+        if ((*local_34 != 1) || (piVar8 = (int *)local_34[3], piVar8 != local_34 + 4)) {
+          QByteArray::realloc((int)&local_34);
+          piVar8 = (int *)local_34[3];
+        }
+        qt_message_output(uVar6,piVar8);
+      }
+      pQVar4 = local_24;
+      if (local_24 != (QTextStream *)0x0) {
+        piVar8 = *(int **)(local_24 + 8);
+        if (iVar7 + -1 == 0) {
+          QString::free(*(Data **)(local_24 + 8));
+          QTextStream::~QTextStream(pQVar4);
+          operator_delete(pQVar4);
+        }
+        else {
+          QTextStream::~QTextStream(local_24);
+          operator_delete(pQVar4);
+        }
+      }
+    }
+    *(int *)(this + 0x1c) = iVar3;
+    LanguageModel__doRetranslateModel(this);
+  }
+  return;
+}
+
+// ===== 0001dc58 LanguageModel::LanguageModel(QObject*)
+
+/* LanguageModel::LanguageModel(QObject*) */
+
+LanguageModel * __thiscall
+LanguageModel::LanguageModel__LanguageModel(LanguageModel *this,QObject *param_1)
+
+{
+  
+  iVar5 = 57320;
+  MAbstractItemModel::MAbstractItemModel((MAbstractItemModel *)this,param_1);
+  iVar5 = iVar5 + 0x1dc78;
+  piVar4 = *(int **)@QListData::shared_null;
+  iVar3 = *(int *)@vtable for LanguageModel;
+  *(int **)(this + 0xc) = piVar4;
+  *(int *)this = iVar3 + 8;
+  *(int **)(this + 0x10) = piVar4;
+  iVar5 = *(int *)@QMapData::shared_null;
+  piVar4 = (int *)(iVar5 + 0x34);
+  *(int *)(this + 0x14) = iVar5;
+  *(int *)(this + 0x18) = iVar5;
+  *(this + 0x1c) = 0xffffffff;
+  DcpDisplayLangConf::DcpDisplayLangConf__instance();
+  uVar2 = DcpDisplayLangConf::DcpDisplayLangConf__scriptClass();
+  *(this + 0x1c) = uVar2;
+  LanguageModel__populateModel(this);
+  return this;
+}
+
+// ===== 0001dd8c LanguageModel::instance()
+
+/* LanguageModel::instance() */
+
+int LanguageModel::LanguageModel__instance(void)
+
+{
+  
+  iVar2 = &bss_2c598;
+  iVar5 = 57016 + 0x1dda8;
+  iVar6 = &bss_2c598;
+  if (((*(uint *)&bss_2c598 & 1) == 0) &&
+     (iVar3 = __cxa_guard_acquire(iVar6), iVar3 != 0)) {
+    LanguageModel__LanguageModel((LanguageModel *)(iVar6 + 4),(QObject *)0x0);
+    __cxa_guard_release(iVar6);
+    __aeabi_atexit(iVar6 + 4,*(@LanguageModel::~LanguageModel()),
+                   *@data_2c518);
+  }
+  pDVar4 = QString("LanguageModel");
+  QObject::setObjectName((QString *)(iVar5 + iVar2 + 4));
+  return iVar5 + iVar2 + 4;
+}
+
+// ===== 0001de90 QVector<int>::~QVector()
+
+/* QVector<int>::~QVector() */
+
+QVector<int> * __thiscall QVector<int>::QVector_int___D_QVector(QVector<int> *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QVectorData::free(*(QVectorData **)this,4);
+    }
+  }
+  return this;
+}
+
+// ===== 0001ded8 QVector<int>::realloc(int, int)
+
+/* QVector<int>::realloc(int, int) */
+
+void __thiscall QVector<int>::QVector_int___realloc(QVector<int> *this,int param_1,int param_2)
+
+{
+  
+  __dest = *(QVectorData **)this;
+  if ((*(int *)(__dest + 4) != param_2) || (*(int *)__dest != 1)) {
+    if (*(int *)__dest == 1) {
+      __dest = (QVectorData *)
+               QVectorData::reallocate(__dest,param_2 * 4 + 0x10,*(int *)(__dest + 4) * 4 + 0x10,4);
+      if (__dest == (QVectorData *)0x0) {
+        qBadAlloc();
+      }
+      *(QVectorData **)this = __dest;
+      pQVar3 = __dest;
+    }
+    else {
+      __dest = (QVectorData *)QVectorData::allocate(param_2 * 4 + 0x10,4);
+      if (__dest == (QVectorData *)0x0) {
+        qBadAlloc();
+        qBadAlloc();
+      }
+      iVar4 = *(int *)((int)*(void **)this + 4);
+      if (param_2 < iVar4) {
+        iVar4 = param_2;
+      }
+      memcpy(__dest,*(void **)this,iVar4 * 4 + 0x10);
+      pQVar3 = *(QVectorData **)this;
+      *(int *)(__dest + 8) = *(int *)(pQVar3 + 8);
+    }
+    QVar1 = __dest[0xc];
+    *(int *)(__dest + 4) = param_2;
+    *(int *)__dest = 1;
+    __dest[0xc] = (QVectorData)((byte)QVar1 | 1);
+    __dest[0xc] = (QVectorData)((byte)QVar1 & 0xfd | 1 | (byte)pQVar3[0xc] & 2);
+    *(uint *)(__dest + 0xc) = *(uint *)(__dest + 0xc) & 3;
+  }
+  iVar4 = *(int *)(__dest + 8);
+  if (iVar4 < param_1) {
+    qMemSet(__dest + (iVar4 + 4) * 4,0,(param_1 - iVar4) * 4);
+    *(int *)(__dest + 8) = param_1;
+    pQVar3 = *(QVectorData **)this;
+    if (pQVar3 == __dest) {
+      return;
+    }
+  }
+  else {
+    *(int *)(__dest + 8) = param_1;
+    pQVar3 = *(QVectorData **)this;
+    if (pQVar3 == __dest) {
+      return;
+    }
+  }
+  if (iVar4 + -1 == 0) {
+    QVectorData::free(*(QVectorData **)this,4);
+  }
+  *(QVectorData **)this = __dest;
+  return;
+}
+
+// ===== 0001e098 QList<QString>::clear()
+
+/* QList<QString>::clear() */
+
+void __thiscall QList<QString>::QList_QString___clear(QList<QString> *this)
+
+{
+  
+  pDVar2 = *(Data **)(56236 + 0x1e0b4 + @QListData::shared_null);
+  pDVar4 = *(Data **)this;
+  local_14 = pDVar2;
+  if (*(Data **)this != pDVar2) {
+    piVar3 = *(int **)this;
+    if (iVar5 + -1 == 0) {
+      QList_QString___free(this,*(Data **)this);
+    }
+    *(Data **)this = pDVar2;
+    if (((byte)pDVar2[0x10] & 1) == 0) {
+      QList_QString___detach_helper(this);
+    }
+    pDVar4 = local_14;
+  }
+  if (pDVar4 != (Data *)0x0) {
+    if (iVar5 + -1 == 0) {
+      QList_QString___free((QList<QString> *)&local_14,local_14);
+    }
+  }
+  return;
+}
+
+// ===== 0001e1c0 QMap<QString, QVector<int> >::freeData(QMapData*)
+
+/* QMap<QString, QVector<int> >::freeData(QMapData*) */
+
+void __thiscall
+QMap<QString,QVector<int>>::QMap_QString__QVector_int_____freeData
+          (QMap<QString,QVector<int>> *this,QMapData *param_1)
+
+{
+  
+  pQVar2 = *(QMapData **)(param_1 + 4);
+  if (param_1 != pQVar2) {
+    do {
+      pQVar5 = *(QMapData **)(pQVar2 + 4);
+      piVar4 = *(int **)(pQVar2 + -8);
+      piVar4 = *(int **)(pQVar2 + -4);
+      if (piVar4 != (int *)0x0) {
+        if (iVar3 + -1 == 0) {
+          QVectorData::free(*(QVectorData **)(pQVar2 + -4),4);
+        }
+      }
+      pQVar2 = pQVar5;
+    } while (param_1 != pQVar5);
+    pQVar2 = param_1;
+  }
+  (*(code *)PTR_continueFreeData_0002c358)(pQVar2,8);
+  return;
+}
+
+// ===== 0001e258 LangData::~LangData()
+
+/* LangData::~LangData() */
+
+LangData * __thiscall LangData::LangData__D_LangData(LangData *this)
+
+{
+  
+  piVar3 = *(int **)(this + 4);
+  piVar3 = *(int **)this;
+  return this;
+}
+
+// ===== 0001e2d4 QList<LangData>::free(QListData::Data*)
+
+/* QList<LangData>::free(QListData::Data*) */
+
+void __thiscall QList<LangData>::QList_LangData___free(QList<LangData> *this,Data *param_1)
+
+{
+  
+  pDVar7 = param_1 + *(int *)(param_1 + 8) * 4 + 0x14;
+  pDVar5 = param_1 + *(int *)(param_1 + 0xc) * 4 + 0x14;
+  if (pDVar7 != pDVar5) {
+    puVar4 = *(undefined4 **)(pDVar5 + -4);
+    if (puVar4 != 0x0) {
+      piVar3 = (int *)puVar4[1];
+      piVar3 = (int *)*puVar4;
+      operator_delete(puVar4);
+    }
+    pDVar6 = pDVar5 + -4;
+    if (pDVar7 != pDVar6) {
+      if (-1 < (int)(pDVar5 + (-4 - (int)pDVar7)) * 0x20000000) goto LAB_0001e3bc;
+      puVar4 = *(undefined4 **)(pDVar5 + -8);
+      pDVar5 = pDVar6;
+      while( true ) {
+        if (puVar4 != 0x0) {
+          piVar3 = (int *)puVar4[1];
+          piVar3 = (int *)*puVar4;
+          operator_delete(puVar4);
+        }
+        pDVar6 = pDVar5 + -4;
+        if (pDVar7 == pDVar6) break;
+LAB_0001e3bc:
+        puVar4 = *(undefined4 **)(pDVar6 + -4);
+        if (puVar4 != 0x0) {
+          piVar3 = (int *)puVar4[1];
+          piVar3 = (int *)*puVar4;
+          operator_delete(puVar4);
+        }
+        pDVar5 = pDVar6 + -4;
+        puVar4 = *(undefined4 **)(pDVar6 + -8);
+      }
+    }
+  }
+  if (*(int *)param_1 == 0) {
+    qFree(param_1);
+    return;
+  }
+  return;
+}
+
+// ===== 0001e4a4 QList<LangData>::~QList()
+
+/* QList<LangData>::~QList() */
+
+QList<LangData> * __thiscall QList<LangData>::QList_LangData___D_QList(QList<LangData> *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList_LangData___free(this,*(Data **)this);
+    }
+  }
+  return this;
+}
+
+// ===== 0001e4e8 QMap<int, QList<LangData> >::freeData(QMapData*)
+
+/* QMap<int, QList<LangData> >::freeData(QMapData*) */
+
+void __thiscall
+QMap<int,QList<LangData>>::QMap_int__QList_LangData_____freeData
+          (QMap<int,QList<LangData>> *this,QMapData *param_1)
+
+{
+  
+  pQVar1 = *(QMapData **)(param_1 + 4);
+  if (param_1 != pQVar1) {
+    do {
+      pQVar2 = *(QMapData **)(pQVar1 + 4);
+      QList<LangData>::QList_LangData___D_QList((QList<LangData> *)(pQVar1 + -4));
+      pQVar1 = pQVar2;
+    } while (param_1 != pQVar2);
+    pQVar1 = param_1;
+  }
+  (*(code *)PTR_continueFreeData_0002c358)(pQVar1,8);
+  return;
+}
+
+// ===== 0001e528 QMap<int, QList<LangData> >::~QMap()
+
+/* QMap<int, QList<LangData> >::~QMap() */
+
+QMap<int,QList<LangData>> * __thiscall
+QMap<int,QList<LangData>>::QMap_int__QList_LangData_____D_QMap(QMap<int,QList<LangData>> *this)
+
+{
+  
+  if (*(int *)this != 0) {
+    piVar2 = (int *)(*(int *)this + 0x34);
+    if (iVar3 + -1 == 0) {
+      QMap_int__QList_LangData_____freeData(this,*(QMapData **)this);
+    }
+  }
+  return this;
+}
+
+// ===== 0001e570 QList<LangData>::detach_helper(int)
+
+/* QList<LangData>::detach_helper(int) */
+
+void QList<LangData>::QList_LangData___detach_helper(int param_1)
+
+{
+  
+  iVar7 = *(int *)param_1;
+  iVar8 = *(int *)(iVar7 + 8);
+  pDVar2 = (Data *)QListData::detach(param_1);
+  iVar4 = *(int *)param_1;
+  iVar10 = iVar4 + *(int *)(iVar4 + 8) * 4;
+  puVar12 = (iVar4 + *(int *)(iVar4 + 0xc) * 4 + 0x14);
+  puVar11 = (iVar10 + 0x14);
+  if (puVar11 != puVar12) {
+    puVar6 = (iVar10 + 0x18);
+    puVar9 = (iVar7 + iVar8 * 4 + 0x14);
+    iVar4 = 0;
+    puVar3 = puVar6;
+    if (((int)puVar12 - (int)puVar6 & 4U) != 0) {
+      puVar3 = operator_new(8);
+      puVar5 = *puVar9;
+      piVar13 = (int *)*puVar5;
+      *puVar3 = piVar13;
+      piVar13 = (int *)puVar5[1];
+      puVar3[1] = piVar13;
+      iVar4 = 4;
+      *puVar11 = puVar3;
+      puVar3 = (iVar10 + 0x1c);
+      puVar11 = puVar6;
+    }
+    while( true ) {
+      puVar6 = operator_new(8);
+      puVar5 = *(undefined4 **)((int)puVar9 + iVar4);
+      piVar13 = (int *)*puVar5;
+      *puVar6 = piVar13;
+      piVar13 = (int *)puVar5[1];
+      puVar6[1] = piVar13;
+      *puVar11 = puVar6;
+      if (puVar12 == puVar3) break;
+      puVar11 = puVar3 + 1;
+      puVar6 = operator_new(8);
+      puVar5 = *(undefined4 **)((int)puVar9 + iVar4 + 4);
+      piVar13 = (int *)*puVar5;
+      *puVar6 = piVar13;
+      piVar13 = (int *)puVar5[1];
+      puVar6[1] = piVar13;
+      *puVar3 = puVar6;
+      iVar4 = iVar4 + 8;
+      puVar3 = puVar3 + 2;
+    }
+  }
+  if (iVar4 + -1 == 0) {
+    QList_LangData___free((QList<LangData> *)param_1,pDVar2);
+    return;
+  }
+  return;
+}
+
+// ===== 0001e788 QMap<int, QList<LangData> >::detach_helper()
+
+/* QMap<int, QList<LangData> >::detach_helper() */
+
+void __thiscall
+QMap<int,QList<LangData>>::QMap_int__QList_LangData_____detach_helper
+          (QMap<int,QList<LangData>> *this)
+
+{
+  
+  ppNVar2 = (Node **)QMapData::createData(4);
+  iVar4 = *(int *)this;
+  if (*(int *)(iVar4 + 0x3c) != 0) {
+    *(byte *)(ppNVar2 + 0x11) = *(byte *)(ppNVar2 + 0x11) | 1;
+    iVar4 = *(int *)(*(int *)this + 4);
+    local_50[0] = ppNVar2;
+    if (*(int *)this != iVar4) {
+      do {
+        while( true ) {
+          iVar3 = QMapData::node_create(ppNVar2,(int)local_50,8);
+          if (iVar3 != 8) {
+            *(iVar3 + -8) = *(iVar4 + -8);
+          }
+          if (iVar3 + -4 != 0) break;
+LAB_0001e7dc:
+          iVar4 = *(int *)(iVar4 + 4);
+          if (*(int *)this == iVar4) goto LAB_0001e860;
+        }
+        piVar5 = *(int **)(iVar4 + -4);
+        *(int **)(iVar3 + -4) = piVar5;
+        if ((*(byte *)(*(int *)(iVar3 + -4) + 0x10) & 1) != 0) goto LAB_0001e7dc;
+        QList<LangData>::QList_LangData___detach_helper(iVar3 + -4);
+        iVar4 = *(int *)(iVar4 + 4);
+      } while (*(int *)this != iVar4);
+    }
+LAB_0001e860:
+    *(byte *)(ppNVar2 + 0x11) = *(byte *)(ppNVar2 + 0x11) & 0xfe;
+    iVar4 = *(int *)this;
+  }
+  piVar5 = (int *)(iVar4 + 0x34);
+  if (iVar4 + -1 == 0) {
+    QMap_int__QList_LangData_____freeData(this,*(QMapData **)this);
+  }
+  *(Node ***)this = ppNVar2;
+  return;
+}
+
+// ===== 0001e910 QMap<QString, QVector<int> >::detach_helper()
+
+/* QMap<QString, QVector<int> >::detach_helper() */
+
+void __thiscall
+QMap<QString,QVector<int>>::QMap_QString__QVector_int_____detach_helper
+          (QMap<QString,QVector<int>> *this)
+
+{
+  
+  ppNVar2 = (Node **)QMapData::createData(4);
+  iVar4 = *(int *)this;
+  if (*(int *)(iVar4 + 0x3c) != 0) {
+    *(byte *)(ppNVar2 + 0x11) = *(byte *)(ppNVar2 + 0x11) | 1;
+    iVar4 = *(int *)(*(int *)this + 4);
+    local_58[0] = ppNVar2;
+    if (*(int *)this != iVar4) {
+      do {
+        while( true ) {
+          iVar3 = QMapData::node_create(ppNVar2,(int)local_58,8);
+          if (iVar3 != 8) {
+            piVar6 = *(int **)(iVar4 + -8);
+            *(int **)(iVar3 + -8) = piVar6;
+          }
+          if ((QVector<int> *)(iVar3 + -4) != (QVector<int> *)0x0) break;
+LAB_0001e964:
+          iVar4 = *(int *)(iVar4 + 4);
+          if (*(int *)this == iVar4) goto LAB_0001ea04;
+        }
+        piVar6 = *(int **)(iVar4 + -4);
+        *(int **)(iVar3 + -4) = piVar6;
+        iVar5 = *(int *)(iVar3 + -4);
+        if ((*(byte *)(iVar5 + 0xc) & 1) != 0) goto LAB_0001e964;
+        QVector<int>::QVector_int___realloc
+                  ((QVector<int> *)(iVar3 + -4),*(int *)(iVar5 + 8),*(int *)(iVar5 + 4));
+        iVar4 = *(int *)(iVar4 + 4);
+      } while (*(int *)this != iVar4);
+    }
+LAB_0001ea04:
+    *(byte *)(ppNVar2 + 0x11) = *(byte *)(ppNVar2 + 0x11) & 0xfe;
+    iVar4 = *(int *)this;
+  }
+  piVar6 = (int *)(iVar4 + 0x34);
+  if (iVar4 + -1 == 0) {
+    QMap_QString__QVector_int_____freeData(this,*(QMapData **)this);
+  }
+  *(Node ***)this = ppNVar2;
+  return;
+}
+
+// ===== 0001eabc QList<LangData>::append(LangData const&)
+
+/* QList<LangData>::append(LangData const&) */
+
+void __thiscall QList<LangData>::QList_LangData___append(QList<LangData> *this,LangData *param_1)
+
+{
+  
+  piVar5 = *(int **)this;
+  if (*piVar5 == 1) {
+    puVar11 = QListData::append();
+    puVar12 = operator_new(8);
+    piVar5 = *(int **)param_1;
+    *puVar12 = piVar5;
+    piVar5 = *(int **)(param_1 + 4);
+    puVar12[1] = piVar5;
+    *puVar11 = puVar12;
+  }
+  else {
+    local_2c[0] = 0x7fffffff;
+    piVar5 = piVar5 + piVar5[2] + 5;
+    pDVar2 = (Data *)QListData::detach_grow((int *)this,(int)local_2c);
+    iVar8 = local_2c[0] * 4;
+    iVar6 = *(int *)this;
+    iVar4 = *(int *)(iVar6 + 8) + 4;
+    iVar10 = iVar6 + iVar4 * 4;
+    puVar11 = (iVar10 + 4);
+    puVar12 = puVar11 + local_2c[0];
+    if (puVar11 != puVar12) {
+      puVar7 = (iVar10 + 8);
+      iVar8 = 0;
+      puVar3 = puVar7;
+      if (((int)puVar12 - (int)puVar7 & 4U) != 0) {
+        puVar3 = operator_new(8);
+        puVar9 = *piVar5;
+        piVar13 = (int *)*puVar9;
+        *puVar3 = piVar13;
+        piVar13 = (int *)puVar9[1];
+        puVar3[1] = piVar13;
+        iVar8 = 4;
+        *puVar11 = puVar3;
+        puVar3 = (iVar10 + 0xc);
+        puVar11 = puVar7;
+      }
+      while( true ) {
+        puVar7 = operator_new(8);
+        puVar9 = *(undefined4 **)((int)piVar5 + iVar8);
+        piVar13 = (int *)*puVar9;
+        *puVar7 = piVar13;
+        piVar13 = (int *)puVar9[1];
+        puVar7[1] = piVar13;
+        *puVar11 = puVar7;
+        if (puVar12 == puVar3) break;
+        puVar11 = puVar3 + 1;
+        puVar7 = operator_new(8);
+        puVar9 = *(undefined4 **)((int)piVar5 + iVar8 + 4);
+        piVar13 = (int *)*puVar9;
+        *puVar7 = piVar13;
+        piVar13 = (int *)puVar9[1];
+        puVar7[1] = piVar13;
+        *puVar3 = puVar7;
+        iVar8 = iVar8 + 8;
+        puVar3 = puVar3 + 2;
+      }
+      iVar6 = *(int *)this;
+      iVar8 = local_2c[0] << 2;
+      iVar4 = *(int *)(iVar6 + 8) + 4;
+    }
+    iVar4 = iVar6 + iVar4 * 4 + local_2c[0] * 4;
+    puVar11 = (iVar4 + 8);
+    puVar12 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14);
+    if (puVar11 != puVar12) {
+      puVar7 = (iVar4 + 0xc);
+      puVar9 = ((int)piVar5 + iVar8);
+      iVar8 = 0;
+      puVar3 = puVar7;
+      if (((int)puVar12 - (int)puVar7 & 4U) != 0) {
+        puVar3 = operator_new(8);
+        puVar14 = *puVar9;
+        piVar5 = (int *)*puVar14;
+        *puVar3 = piVar5;
+        piVar5 = (int *)puVar14[1];
+        puVar3[1] = piVar5;
+        iVar8 = 4;
+        *puVar11 = puVar3;
+        puVar3 = (iVar4 + 0x10);
+        puVar11 = puVar7;
+      }
+      while( true ) {
+        puVar7 = operator_new(8);
+        puVar14 = *(undefined4 **)((int)puVar9 + iVar8);
+        piVar5 = (int *)*puVar14;
+        *puVar7 = piVar5;
+        piVar5 = (int *)puVar14[1];
+        puVar7[1] = piVar5;
+        *puVar11 = puVar7;
+        if (puVar3 == puVar12) break;
+        puVar11 = puVar3 + 1;
+        puVar7 = operator_new(8);
+        puVar14 = *(undefined4 **)((int)puVar9 + iVar8 + 4);
+        piVar5 = (int *)*puVar14;
+        *puVar7 = piVar5;
+        piVar5 = (int *)puVar14[1];
+        puVar7[1] = piVar5;
+        *puVar3 = puVar7;
+        iVar8 = iVar8 + 8;
+        puVar3 = puVar3 + 2;
+      }
+    }
+    if (iVar8 + -1 == 0) {
+      QList_LangData___free(this,pDVar2);
+    }
+    iVar8 = local_2c[0];
+    iVar6 = *(int *)this;
+    iVar4 = *(int *)(iVar6 + 8);
+    puVar11 = operator_new(8);
+    piVar5 = *(int **)param_1;
+    *puVar11 = piVar5;
+    piVar5 = *(int **)(param_1 + 4);
+    puVar11[1] = piVar5;
+    *(undefined4 **)(iVar6 + iVar4 * 4 + 0x14 + iVar8 * 4) = puVar11;
+  }
+  return;
+}
+

@@ -1,0 +1,64 @@
+// ===== 00050f0c SelectionWidget::metaObject() const
+
+/* SelectionWidget::metaObject() const */
+
+int __thiscall SelectionWidget::SelectionWidget__metaObject(SelectionWidget *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x1869c + 0x50f24 + @SelectionWidget::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00050f4c SelectionWidget::qt_metacall(QMetaObject::Call, int, void**)
+
+/* SelectionWidget::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+SelectionWidget::SelectionWidget__qt_metacall
+          (SelectionWidget *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = DcpWidget::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 1) {
+      iVar1 = -2;
+      SelectionWidget__automaticSelected(this);
+    }
+    else if (iVar1 == 2) {
+      iVar1 = -1;
+      SelectionWidget__setSpinner(this,*(bool *)*(param_4 + 4));
+    }
+    else {
+      if (iVar1 == 0) {
+        SelectionWidget__manualSelected(this);
+      }
+      iVar1 = iVar1 + -3;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 00050fc8 SelectionWidget::qt_metacast(char const*)
+
+/* SelectionWidget::qt_metacast(char const*) */
+
+void __thiscall SelectionWidget::SelectionWidget__qt_metacast(SelectionWidget *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x185e0 + 0x50fe0 + "SelectionWidget"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00069830)(this,param_1);
+  return;
+}
+

@@ -1,0 +1,74 @@
+// ===== 000522f4 NetworkChecker::metaObject() const
+
+/* NetworkChecker::metaObject() const */
+
+int __thiscall NetworkChecker::NetworkChecker__metaObject(NetworkChecker *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x172b4 + 0x5230c + @NetworkChecker::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00052334 NetworkChecker::networkStatus(bool)
+
+/* NetworkChecker::networkStatus(bool) */
+
+void __thiscall NetworkChecker::NetworkChecker__networkStatus(NetworkChecker *this,bool param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_11;
+  local_11 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1726c + 0x52354 + @NetworkChecker::staticMetaObject),0,&local_10);
+  return;
+}
+
+// ===== 00052380 NetworkChecker::qt_metacall(QMetaObject::Call, int, void**)
+
+/* NetworkChecker::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+NetworkChecker::NetworkChecker__qt_metacall
+          (NetworkChecker *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      NetworkChecker__networkStatus(this,*(bool *)*(param_4 + 4));
+    }
+    else if (iVar1 == 1) {
+      NetworkChecker__servicesChanged(this);
+      return -1;
+    }
+    iVar1 = iVar1 + -2;
+  }
+  return iVar1;
+}
+
+// ===== 000523fc NetworkChecker::qt_metacast(char const*)
+
+/* NetworkChecker::qt_metacast(char const*) */
+
+void __thiscall NetworkChecker::NetworkChecker__qt_metacast(NetworkChecker *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x171ac + 0x52414 + "NetworkChecker"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00069d88)(this,param_1);
+  return;
+}
+

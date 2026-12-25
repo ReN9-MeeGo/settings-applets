@@ -1,0 +1,713 @@
+// ===== 00002d58 EventFeedUpdateBrief::widgetTypeID() const
+
+/* EventFeedUpdateBrief::widgetTypeID() const */
+
+undefined4 EventFeedUpdateBrief::EventFeedUpdateBrief__widgetTypeID(void)
+
+{
+}
+
+// ===== 00002d70 EventFeedUpdateBrief::value() const
+
+/* EventFeedUpdateBrief::value() const */
+
+void EventFeedUpdateBrief::EventFeedUpdateBrief__value(void)
+
+{
+  
+  QVariant::QVariant(in_r0,*(int *)(in_r1 + 0x14));
+  return;
+}
+
+// ===== 00002d8c EventFeedUpdateBrief::titleText() const
+
+/* EventFeedUpdateBrief::titleText() const */
+
+EventFeedUpdateBrief * __thiscall
+EventFeedUpdateBrief::EventFeedUpdateBrief__titleText(EventFeedUpdateBrief *this)
+
+{
+  qtTrId(this,46380 + 0x2da4 + "qtn_home_events_settings_autoupdates_title");
+}
+
+// ===== 00002dc0 FUN_00002dc0
+
+void FUN_00002dc0(void)
+
+{
+  
+  iVar2 = &bss_e444;
+  iVar1 = "DcpBriefWidgetInvalid";
+  iVar7 = 46328 + 0x2dd8;
+  uVar5 = QString::fromAscii_helper("DcpBriefWidgetInvalid",-1);
+  *(iVar7 + iVar2) = uVar5;
+  uVar5 = QString::fromAscii_helper("Label",-1);
+  iVar3 = "Toggle";
+  *(iVar7 + iVar2 + 4) = uVar5;
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar3),-1);
+  iVar3 = "Image";
+  *(iVar7 + iVar2 + 8) = uVar5;
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar3),-1);
+  iVar3 = "Button";
+  *(iVar7 + iVar2 + 0xc) = uVar5;
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar3),-1);
+  *(iVar7 + iVar2 + 0x10) = uVar5;
+  uVar5 = QString::fromAscii_helper("Special",-1);
+  iVar3 = "Slider";
+  *(iVar7 + iVar2 + 0x14) = uVar5;
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar3),-1);
+  iVar3 = "ComboBox";
+  *(iVar7 + iVar2 + 0x18) = uVar5;
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar3),-1);
+  iVar4 = 0xffff4fb4;
+  iVar3 = @data_e434;
+  *(iVar7 + iVar2 + 0x1c) = uVar5;
+  __aeabi_atexit(0,iVar7 + iVar4,*(iVar7 + iVar3));
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar1),-1);
+  *(iVar7 + iVar2 + 0x20) = uVar5;
+  uVar5 = QString::fromAscii_helper("DcpLabel",-1);
+  iVar1 = "DcpLabel2";
+  *(iVar7 + iVar2 + 0x24) = uVar5;
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar1),-1);
+  iVar1 = "DcpLabelButton";
+  *(iVar7 + iVar2 + 0x28) = uVar5;
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar1),-1);
+  *(iVar7 + iVar2 + 0x2c) = uVar5;
+  uVar5 = QString::fromAscii_helper("DcpLabel2Button",-1);
+  iVar1 = "DcpLabel2Image";
+  *(iVar7 + iVar2 + 0x30) = uVar5;
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar1),-1);
+  iVar1 = "DcpLabel2Toggle";
+  *(iVar7 + iVar2 + 0x34) = uVar5;
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar1),-1);
+  iVar1 = 0xffff5130;
+  uVar6 = *(iVar7 + iVar3);
+  *(iVar7 + iVar2 + 0x38) = uVar5;
+  __aeabi_atexit(0,iVar7 + iVar1,uVar6);
+  return;
+}
+
+// ===== 00003054 EventFeedUpdateBrief::setValueFromGConfItem()
+
+/* EventFeedUpdateBrief::setValueFromGConfItem() */
+
+void __thiscall
+EventFeedUpdateBrief::EventFeedUpdateBrief__setValueFromGConfItem(EventFeedUpdateBrief *this)
+
+{
+  
+  MGConfItem::value();
+  iVar1 = QVariant::toInt((bool *)aQStack_30);
+  QVariant::~QVariant(aQStack_30);
+  piVar3 = *(int **)(this + 0x18);
+  piVar4 = piVar3;
+  if ((piVar3[3] + -1) - piVar3[2] < 1) {
+    iVar5 = 0;
+  }
+  else {
+    iVar5 = 0;
+    do {
+      if (*piVar3 != 1) {
+        QList<int>::QList_int___detach_helper((int)(this + 0x18));
+        piVar3 = *(int **)(this + 0x18);
+        piVar4 = piVar3;
+      }
+    } while ((piVar4[iVar5 + piVar4[2] + 5] < iVar1) &&
+            (iVar5 = iVar5 + 1, iVar5 < (piVar4[3] + -1) - piVar4[2]));
+  }
+  if (*piVar3 != 1) {
+    QList<int>::QList_int___detach_helper((int)(this + 0x18));
+    piVar4 = *(int **)(this + 0x18);
+  }
+  iVar2 = piVar4[iVar5 + piVar4[2] + 5];
+  if (iVar1 != iVar2) {
+    if (*piVar4 != 1) {
+      QList<int>::QList_int___detach_helper((int)(this + 0x18));
+      iVar2 = *(int *)(*(int *)(this + 0x18) + (*(int *)(*(int *)(this + 0x18) + 8) + iVar5) * 4 +
+                      0x14);
+    }
+    QVariant::QVariant(aQStack_40,iVar2);
+    MGConfItem::set((QVariant *)(this + 8));
+    QVariant::~QVariant(aQStack_40);
+  }
+  if (iVar5 != *(int *)(this + 0x14)) {
+    *(int *)(this + 0x14) = iVar5;
+    DcpBrief::valuesChanged();
+  }
+  return;
+}
+
+// ===== 000031ec EventFeedUpdateBrief::setValue(QVariant const&)
+
+/* EventFeedUpdateBrief::setValue(QVariant const&) */
+
+void __thiscall
+EventFeedUpdateBrief::EventFeedUpdateBrief__setValue(EventFeedUpdateBrief *this,QVariant *param_1)
+
+{
+  
+  iVar1 = QVariant::toInt((bool *)param_1);
+  *(int *)(this + 0x14) = iVar1;
+  if (**(int **)(this + 0x18) != 1) {
+    QList<int>::QList_int___detach_helper((int)(this + 0x18));
+  }
+  QVariant::QVariant(aQStack_28,
+                     *(int *)(*(int *)(this + 0x18) +
+                              (iVar1 + *(int *)(*(int *)(this + 0x18) + 8)) * 4 + 0x14));
+  MGConfItem::set((QVariant *)(this + 8));
+  QVariant::~QVariant(aQStack_28);
+  DcpBrief::valuesChanged();
+  return;
+}
+
+// ===== 00003284 FUN_00003284
+
+void FUN_00003284(void)
+
+{
+  
+  iVar2 = &bss_e444;
+  iVar6 = 45108 + 0x329c;
+  iVar4 = &bss_e444;
+  piVar5 = *(int **)(iVar4 + 0x1c);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0x18);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0x14);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0x10);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0xc);
+  piVar5 = *(int **)(iVar6 + iVar2 + 8);
+  piVar5 = *(int **)(iVar6 + iVar2 + 4);
+  piVar5 = *(int **)(iVar6 + iVar2);
+  if (iVar4 + -1 == 0) {
+    QString::free(*(Data **)(iVar6 + iVar2));
+    return;
+  }
+  return;
+}
+
+// ===== 00003400 FUN_00003400
+
+void FUN_00003400(void)
+
+{
+  
+  iVar2 = &bss_e444;
+  iVar6 = 44728 + 0x3418;
+  iVar4 = &bss_e444;
+  piVar5 = *(int **)(iVar4 + 0x38);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0x34);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0x30);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0x2c);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0x28);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0x24);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0x20);
+  if (iVar4 + -1 == 0) {
+    QString::free(*(Data **)(iVar6 + iVar2 + 0x20));
+    return;
+  }
+  return;
+}
+
+// ===== 00003554 EventFeedUpdateBrief::possibleValues() const
+
+/* EventFeedUpdateBrief::possibleValues() const */
+
+void EventFeedUpdateBrief::EventFeedUpdateBrief__possibleValues(void)
+
+{
+  
+  piVar2 = *(int **)(in_r1 + 0x1c);
+  *in_r0 = (int)piVar2;
+  if ((*(byte *)(*in_r0 + 0x10) & 1) == 0) {
+    QList<QVariant>::QList_QVariant___detach_helper((int)in_r0);
+  }
+  return;
+}
+
+// ===== 0000359c EventFeedUpdateBrief::EventFeedUpdateBrief()
+
+/* EventFeedUpdateBrief::EventFeedUpdateBrief() */
+
+EventFeedUpdateBrief * __thiscall
+EventFeedUpdateBrief::EventFeedUpdateBrief__EventFeedUpdateBrief(EventFeedUpdateBrief *this)
+
+{
+  QList<int> *this_00;
+  QList<QVariant> *this_01;
+  
+  iVar4 = @vtable for EventFeedUpdateBrief;
+  iVar3 = 44316 + 0x35b4;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar2 = "/desktop/meego/event_feed/update_interval";
+  *(int *)this = *(int *)(iVar3 + iVar4) + 8;
+  local_34 = (Data *)QString::fromAscii_helper((iVar3 + iVar2),-1);
+  MGConfItem::MGConfItem((MGConfItem *)(this + 8),(QString *)&local_34,(QObject *)0x0);
+  iVar4 = @QListData::shared_null;
+  *(this + 0x14) = 0;
+  piVar5 = *(int **)(iVar3 + iVar4);
+  *(int **)(this + 0x18) = piVar5;
+  *(int **)(this + 0x1c) = piVar5;
+  this_00 = (QList<int> *)(this + 0x18);
+  local_50[6] = 0;
+  QList<int>::QList_int___append(this_00,local_50 + 6);
+  local_50[5] = 10;
+  QList<int>::QList_int___append(this_00,local_50 + 5);
+  local_50[4] = 0x1e;
+  QList<int>::QList_int___append(this_00,local_50 + 4);
+  local_50[3] = 0x3c;
+  QList<int>::QList_int___append(this_00,local_50 + 3);
+  local_50[2] = 0xb4;
+  QList<int>::QList_int___append(this_00,local_50 + 2);
+  local_50[1] = 0x2d0;
+  QList<int>::QList_int___append(this_00,local_50 + 1);
+  local_50[0] = 0x5a0;
+  QList<int>::QList_int___append(this_00,local_50);
+  this_01 = (QList<QVariant> *)(this + 0x1c);
+  qtTrId&local_54,"qtn_home_events_settings_autoupdates_value_off";
+  QVariant::QVariant(aQStack_88,(QString *)&local_54);
+  QList<QVariant>::QList_QVariant___append(this_01,aQStack_88);
+  iVar4 = "qtn_home_events_settings_autoupdates_value_minutes";
+  qtTrId&local_58,"qtn_home_events_settings_autoupdates_value_minutes";
+  if (**(int **)(this + 0x18) != 1) {
+    QList<int>::QList_int___detach_helper((int)this_00);
+  }
+  local_2c = 0x20;
+  iVar2 = *(int *)(*(int *)(this + 0x18) + *(int *)(*(int *)(this + 0x18) + 8) * 4 + 0x18);
+  QString::arg(CONCAT44(&local_58,(QString *)&local_5c),iVar2,iVar2 >> 0x1f,(QChar *)0x0);
+  QVariant::QVariant(aQStack_98,(QString *)&local_5c);
+  QList<QVariant>::QList_QVariant___append(this_01,aQStack_98);
+  qtTrId&local_60,iVar3 + iVar4;
+  if (**(int **)(this + 0x18) != 1) {
+    QList<int>::QList_int___detach_helper((int)this_00);
+  }
+  local_30 = 0x20;
+  iVar4 = *(int *)(*(int *)(this + 0x18) + *(int *)(*(int *)(this + 0x18) + 8) * 4 + 0x1c);
+  QString::arg(CONCAT44(&local_60,(QString *)&local_64),iVar4,iVar4 >> 0x1f,(QChar *)0x0);
+  QVariant::QVariant(aQStack_a8,(QString *)&local_64);
+  QList<QVariant>::QList_QVariant___append(this_01,aQStack_a8);
+  if (**(int **)(this + 0x18) != 1) {
+    QList<int>::QList_int___detach_helper((int)this_00);
+  }
+  iVar4 = "qtn_home_events_settings_autoupdates_value_hours";
+  qtTrId&local_68,"qtn_home_events_settings_autoupdates_value_hours";
+  QVariant::QVariant(aQStack_b8,(QString *)&local_68);
+  QList<QVariant>::QList_QVariant___append(this_01,aQStack_b8);
+  if (**(int **)(this + 0x18) != 1) {
+    QList<int>::QList_int___detach_helper((int)this_00);
+  }
+  qtTrId&local_6c,iVar3 + iVar4;
+  QVariant::QVariant(aQStack_c8,(QString *)&local_6c);
+  QList<QVariant>::QList_QVariant___append(this_01,aQStack_c8);
+  if (**(int **)(this + 0x18) != 1) {
+    QList<int>::QList_int___detach_helper((int)this_00);
+  }
+  qtTrId&local_70,iVar3 + iVar4;
+  QVariant::QVariant(aQStack_d8,(QString *)&local_70);
+  QList<QVariant>::QList_QVariant___append(this_01,aQStack_d8);
+  if (**(int **)(this + 0x18) != 1) {
+    QList<int>::QList_int___detach_helper((int)this_00);
+  }
+  qtTrId&local_74,iVar3 + iVar4;
+  QVariant::QVariant(aQStack_e8,(QString *)&local_74);
+  QList<QVariant>::QList_QVariant___append(this_01,aQStack_e8);
+  QVariant::~QVariant(aQStack_e8);
+  QVariant::~QVariant(aQStack_d8);
+  QVariant::~QVariant(aQStack_c8);
+  QVariant::~QVariant(aQStack_b8);
+  QVariant::~QVariant(aQStack_a8);
+  QVariant::~QVariant(aQStack_98);
+  QVariant::~QVariant(aQStack_88);
+  EventFeedUpdateBrief__setValueFromGConfItem(this);
+  connect((MGConfItem *)(this + 8),"2valueChanged()",this,"1setValueFromGConfItem()",0);
+}
+
+// ===== 00003e0c EventFeedUpdateBrief::EventFeedUpdateBrief()
+
+/* EventFeedUpdateBrief::EventFeedUpdateBrief() */
+
+EventFeedUpdateBrief * __thiscall
+EventFeedUpdateBrief::EventFeedUpdateBrief__EventFeedUpdateBrief(EventFeedUpdateBrief *this)
+
+{
+  QList<int> *this_00;
+  QList<QVariant> *this_01;
+  
+  iVar4 = @vtable for EventFeedUpdateBrief;
+  iVar3 = 42156 + 0x3e24;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar2 = "/desktop/meego/event_feed/update_interval";
+  *(int *)this = *(int *)(iVar3 + iVar4) + 8;
+  local_34 = (Data *)QString::fromAscii_helper((iVar3 + iVar2),-1);
+  MGConfItem::MGConfItem((MGConfItem *)(this + 8),(QString *)&local_34,(QObject *)0x0);
+  iVar4 = @QListData::shared_null;
+  *(this + 0x14) = 0;
+  piVar5 = *(int **)(iVar3 + iVar4);
+  *(int **)(this + 0x18) = piVar5;
+  *(int **)(this + 0x1c) = piVar5;
+  this_00 = (QList<int> *)(this + 0x18);
+  local_50[6] = 0;
+  QList<int>::QList_int___append(this_00,local_50 + 6);
+  local_50[5] = 10;
+  QList<int>::QList_int___append(this_00,local_50 + 5);
+  local_50[4] = 0x1e;
+  QList<int>::QList_int___append(this_00,local_50 + 4);
+  local_50[3] = 0x3c;
+  QList<int>::QList_int___append(this_00,local_50 + 3);
+  local_50[2] = 0xb4;
+  QList<int>::QList_int___append(this_00,local_50 + 2);
+  local_50[1] = 0x2d0;
+  QList<int>::QList_int___append(this_00,local_50 + 1);
+  local_50[0] = 0x5a0;
+  QList<int>::QList_int___append(this_00,local_50);
+  this_01 = (QList<QVariant> *)(this + 0x1c);
+  qtTrId&local_54,"qtn_home_events_settings_autoupdates_value_off";
+  QVariant::QVariant(aQStack_88,(QString *)&local_54);
+  QList<QVariant>::QList_QVariant___append(this_01,aQStack_88);
+  iVar4 = "qtn_home_events_settings_autoupdates_value_minutes";
+  qtTrId&local_58,"qtn_home_events_settings_autoupdates_value_minutes";
+  if (**(int **)(this + 0x18) != 1) {
+    QList<int>::QList_int___detach_helper((int)this_00);
+  }
+  local_2c = 0x20;
+  iVar2 = *(int *)(*(int *)(this + 0x18) + *(int *)(*(int *)(this + 0x18) + 8) * 4 + 0x18);
+  QString::arg(CONCAT44(&local_58,(QString *)&local_5c),iVar2,iVar2 >> 0x1f,(QChar *)0x0);
+  QVariant::QVariant(aQStack_98,(QString *)&local_5c);
+  QList<QVariant>::QList_QVariant___append(this_01,aQStack_98);
+  qtTrId&local_60,iVar3 + iVar4;
+  if (**(int **)(this + 0x18) != 1) {
+    QList<int>::QList_int___detach_helper((int)this_00);
+  }
+  local_30 = 0x20;
+  iVar4 = *(int *)(*(int *)(this + 0x18) + *(int *)(*(int *)(this + 0x18) + 8) * 4 + 0x1c);
+  QString::arg(CONCAT44(&local_60,(QString *)&local_64),iVar4,iVar4 >> 0x1f,(QChar *)0x0);
+  QVariant::QVariant(aQStack_a8,(QString *)&local_64);
+  QList<QVariant>::QList_QVariant___append(this_01,aQStack_a8);
+  if (**(int **)(this + 0x18) != 1) {
+    QList<int>::QList_int___detach_helper((int)this_00);
+  }
+  iVar4 = "qtn_home_events_settings_autoupdates_value_hours";
+  qtTrId&local_68,"qtn_home_events_settings_autoupdates_value_hours";
+  QVariant::QVariant(aQStack_b8,(QString *)&local_68);
+  QList<QVariant>::QList_QVariant___append(this_01,aQStack_b8);
+  if (**(int **)(this + 0x18) != 1) {
+    QList<int>::QList_int___detach_helper((int)this_00);
+  }
+  qtTrId&local_6c,iVar3 + iVar4;
+  QVariant::QVariant(aQStack_c8,(QString *)&local_6c);
+  QList<QVariant>::QList_QVariant___append(this_01,aQStack_c8);
+  if (**(int **)(this + 0x18) != 1) {
+    QList<int>::QList_int___detach_helper((int)this_00);
+  }
+  qtTrId&local_70,iVar3 + iVar4;
+  QVariant::QVariant(aQStack_d8,(QString *)&local_70);
+  QList<QVariant>::QList_QVariant___append(this_01,aQStack_d8);
+  if (**(int **)(this + 0x18) != 1) {
+    QList<int>::QList_int___detach_helper((int)this_00);
+  }
+  qtTrId&local_74,iVar3 + iVar4;
+  QVariant::QVariant(aQStack_e8,(QString *)&local_74);
+  QList<QVariant>::QList_QVariant___append(this_01,aQStack_e8);
+  QVariant::~QVariant(aQStack_e8);
+  QVariant::~QVariant(aQStack_d8);
+  QVariant::~QVariant(aQStack_c8);
+  QVariant::~QVariant(aQStack_b8);
+  QVariant::~QVariant(aQStack_a8);
+  QVariant::~QVariant(aQStack_98);
+  QVariant::~QVariant(aQStack_88);
+  EventFeedUpdateBrief__setValueFromGConfItem(this);
+  connect((MGConfItem *)(this + 8),"2valueChanged()",this,"1setValueFromGConfItem()",0);
+}
+
+// ===== 0000467c QString::~QString()
+
+/* QString::~QString() */
+
+QString * __thiscall QString::QString__D_QString(QString *this)
+
+{
+  
+  piVar3 = *(int **)this;
+}
+
+// ===== 000046b8 QList<QVariant>::free(QListData::Data*)
+
+/* QList<QVariant>::free(QListData::Data*) */
+
+void __thiscall QList<QVariant>::QList_QVariant___free(QList<QVariant> *this,Data *param_1)
+
+{
+  
+  pDVar4 = param_1 + *(int *)(param_1 + 8) * 4 + 0x14;
+  pDVar1 = param_1 + *(int *)(param_1 + 0xc) * 4 + 0x14;
+  if (pDVar4 != pDVar1) {
+    pQVar3 = *(QVariant **)(pDVar1 + -4);
+    if (pQVar3 != (QVariant *)0x0) {
+      QVariant::~QVariant(pQVar3);
+      operator_delete(pQVar3);
+    }
+    pDVar2 = pDVar1 + -4;
+    if (pDVar4 != pDVar2) {
+      if ((int)(pDVar1 + (-4 - (int)pDVar4)) * 0x20000000 < 0) {
+        pQVar3 = *(QVariant **)(pDVar1 + -8);
+        if (pQVar3 != (QVariant *)0x0) {
+          QVariant::~QVariant(pQVar3);
+          operator_delete(pQVar3);
+        }
+        pDVar2 = pDVar1 + -8;
+        if (pDVar4 == pDVar2) goto LAB_0000478c;
+      }
+      do {
+        pQVar3 = *(QVariant **)(pDVar2 + -4);
+        if (pQVar3 != (QVariant *)0x0) {
+          QVariant::~QVariant(pQVar3);
+          operator_delete(pQVar3);
+        }
+        pQVar3 = *(QVariant **)(pDVar2 + -8);
+        if (pQVar3 != (QVariant *)0x0) {
+          QVariant::~QVariant(pQVar3);
+          operator_delete(pQVar3);
+        }
+        pDVar2 = pDVar2 + -8;
+      } while (pDVar4 != pDVar2);
+    }
+  }
+LAB_0000478c:
+  if (*(int *)param_1 == 0) {
+    qFree(param_1);
+    return;
+  }
+  return;
+}
+
+// ===== 000047a4 QList<int>::detach_helper(int)
+
+/* QList<int>::detach_helper(int) */
+
+void QList<int>::QList_int___detach_helper(int param_1)
+
+{
+  
+  iVar5 = *(int *)param_1;
+  iVar3 = *(int *)(iVar5 + 8);
+  piVar2 = (int *)QListData::detach(param_1);
+  iVar6 = *(int *)param_1;
+  __src = (void *)(iVar5 + iVar3 * 4 + 0x14);
+  __dest = (void *)(iVar6 + *(int *)(iVar6 + 8) * 4 + 0x14);
+  if ((__src != __dest) &&
+     (uVar4 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14) - (int)__dest, 3 < (int)uVar4)) {
+    memcpy(__dest,__src,uVar4 & 0xfffffffc);
+  }
+  if (iVar3 + -1 != 0) {
+    return;
+  }
+  if (*piVar2 == 0) {
+    qFree(piVar2);
+    return;
+  }
+  return;
+}
+
+// ===== 00004838 QList<int>::append(int const&)
+
+/* QList<int>::append(int const&) */
+
+void __thiscall QList<int>::QList_int___append(QList<int> *this,int *param_1)
+
+{
+  
+  piVar4 = *(int **)this;
+  if (*piVar4 == 1) {
+    iVar5 = *param_1;
+    piVar4 = (int *)QListData::append();
+    *piVar4 = iVar5;
+  }
+  else {
+    local_24[0] = 0x7fffffff;
+    iVar6 = piVar4[2];
+    piVar2 = (int *)QListData::detach_grow((int *)this,(int)local_24);
+    iVar5 = *(int *)this;
+    piVar4 = piVar4 + iVar6 + 5;
+    __n = local_24[0] * 4;
+    iVar6 = *(int *)(iVar5 + 8) + 4;
+    __dest = (int *)(iVar5 + iVar6 * 4 + 4);
+    if ((piVar4 != __dest) && (3 < (int)__n)) {
+      memcpy(__dest,piVar4,__n);
+      iVar5 = *(int *)this;
+      __n = local_24[0] << 2;
+      iVar6 = *(int *)(iVar5 + 8) + 4;
+    }
+    __dest_00 = (void *)(iVar5 + iVar6 * 4 + local_24[0] * 4 + 8);
+    if ((__dest_00 != (void *)((int)piVar4 + __n)) &&
+       (uVar3 = (iVar5 + *(int *)(iVar5 + 0xc) * 4 + 0x14) - (int)__dest_00, 3 < (int)uVar3)) {
+      memcpy(__dest_00,(void *)((int)piVar4 + __n),uVar3 & 0xfffffffc);
+    }
+    if ((iVar5 + -1 == 0) && (*piVar2 == 0)) {
+      qFree(piVar2);
+    }
+    *(int *)(*(int *)this + *(int *)(*(int *)this + 8) * 4 + 0x14 + local_24[0] * 4) = *param_1;
+  }
+  return;
+}
+
+// ===== 0000498c QList<QVariant>::detach_helper(int)
+
+/* QList<QVariant>::detach_helper(int) */
+
+void QList<QVariant>::QList_QVariant___detach_helper(int param_1)
+
+{
+  
+  iVar6 = *(int *)param_1;
+  iVar11 = *(int *)(iVar6 + 8);
+  pDVar2 = (Data *)QListData::detach(param_1);
+  iVar4 = *(int *)param_1;
+  iVar5 = iVar4 + *(int *)(iVar4 + 8) * 4;
+  puVar10 = (iVar4 + *(int *)(iVar4 + 0xc) * 4 + 0x14);
+  if ((iVar5 + 0x14) != puVar10) {
+    puVar9 = (iVar5 + 0x18);
+    iVar6 = iVar6 + iVar11 * 4;
+    puVar12 = (iVar6 + 0x14);
+    pQVar3 = operator_new(0x10);
+    QVariant::QVariant(pQVar3,(QVariant *)*puVar12);
+    iVar4 = 4;
+    puVar7 = (iVar5 + 0x1c);
+    *(iVar5 + 0x14) = pQVar3;
+    if (puVar10 != puVar9) {
+      puVar8 = puVar7;
+      if (((int)puVar10 - (int)puVar9 & 7U) >> 2 != 0) {
+        pQVar3 = operator_new(0x10);
+        QVariant::QVariant(pQVar3,*(QVariant **)(iVar6 + 0x18));
+        *puVar9 = pQVar3;
+        iVar4 = 8;
+        puVar8 = (iVar5 + 0x20);
+        puVar9 = puVar7;
+        if (puVar10 == puVar7) goto LAB_00004ab0;
+      }
+      do {
+        pQVar3 = operator_new(0x10);
+        QVariant::QVariant(pQVar3,*(QVariant **)((int)puVar12 + iVar4));
+        *puVar9 = pQVar3;
+        puVar9 = puVar8 + 1;
+        pQVar3 = operator_new(0x10);
+        QVariant::QVariant(pQVar3,*(QVariant **)((int)puVar12 + iVar4 + 4));
+        *puVar8 = pQVar3;
+        iVar4 = iVar4 + 8;
+        puVar8 = puVar8 + 2;
+      } while (puVar10 != puVar9);
+    }
+  }
+LAB_00004ab0:
+  if (iVar4 + -1 == 0) {
+    QList_QVariant___free((QList<QVariant> *)param_1,pDVar2);
+    return;
+  }
+  return;
+}
+
+// ===== 00004b70 QList<QVariant>::append(QVariant const&)
+
+/* QList<QVariant>::append(QVariant const&) */
+
+void __thiscall QList<QVariant>::QList_QVariant___append(QList<QVariant> *this,QVariant *param_1)
+
+{
+  
+  piVar7 = *(int **)this;
+  if (*piVar7 == 1) {
+    puVar4 = QListData::append();
+    pQVar5 = operator_new(0x10);
+    QVariant::QVariant(pQVar5,param_1);
+    *puVar4 = pQVar5;
+    return;
+  }
+  local_2c[0] = 0x7fffffff;
+  iVar13 = piVar7[2];
+  piVar14 = piVar7 + iVar13 + 5;
+  pDVar2 = (Data *)QListData::detach_grow((int *)this,(int)local_2c);
+  iVar11 = local_2c[0] * 4;
+  iVar8 = *(int *)this;
+  iVar6 = *(int *)(iVar8 + 8) + 4;
+  iVar3 = iVar8 + iVar6 * 4;
+  puVar4 = (iVar3 + 4);
+  puVar12 = puVar4 + local_2c[0];
+  if (puVar4 != puVar12) {
+    puVar15 = (iVar3 + 8);
+    pQVar5 = operator_new(0x10);
+    QVariant::QVariant(pQVar5,(QVariant *)*piVar14);
+    *puVar4 = pQVar5;
+    iVar11 = 4;
+    puVar4 = (iVar3 + 0xc);
+    if (puVar12 != puVar15) {
+      puVar9 = puVar4;
+      if (((int)puVar12 - (int)puVar15 & 7U) >> 2 != 0) {
+        pQVar5 = operator_new(0x10);
+        QVariant::QVariant(pQVar5,(QVariant *)piVar7[iVar13 + 6]);
+        *puVar15 = pQVar5;
+        iVar11 = 8;
+        puVar9 = (iVar3 + 0x10);
+        puVar15 = puVar4;
+        if (puVar12 == puVar4) goto LAB_00004cb4;
+      }
+      do {
+        pQVar5 = operator_new(0x10);
+        QVariant::QVariant(pQVar5,*(QVariant **)((int)piVar14 + iVar11));
+        *puVar15 = pQVar5;
+        puVar15 = puVar9 + 1;
+        pQVar5 = operator_new(0x10);
+        QVariant::QVariant(pQVar5,*(QVariant **)((int)piVar14 + iVar11 + 4));
+        *puVar9 = pQVar5;
+        iVar11 = iVar11 + 8;
+        puVar9 = puVar9 + 2;
+      } while (puVar12 != puVar15);
+    }
+LAB_00004cb4:
+    iVar8 = *(int *)this;
+    iVar11 = local_2c[0] << 2;
+    iVar6 = *(int *)(iVar8 + 8) + 4;
+  }
+  iVar3 = iVar8 + iVar6 * 4 + local_2c[0] * 4;
+  puVar4 = (iVar8 + *(int *)(iVar8 + 0xc) * 4 + 0x14);
+  if ((iVar3 + 8) != puVar4) {
+    puVar12 = (iVar3 + 0xc);
+    puVar9 = ((int)piVar14 + iVar11);
+    pQVar5 = operator_new(0x10);
+    QVariant::QVariant(pQVar5,(QVariant *)*puVar9);
+    iVar11 = 4;
+    puVar15 = (iVar3 + 0x10);
+    *(iVar3 + 8) = pQVar5;
+    if (puVar4 != puVar12) {
+      puVar10 = puVar15;
+      if (((int)puVar4 - (int)puVar12) * 0x20000000 < 0) {
+        pQVar5 = operator_new(0x10);
+        QVariant::QVariant(pQVar5,(QVariant *)puVar9[1]);
+        iVar11 = 8;
+        puVar10 = (iVar3 + 0x14);
+        *puVar12 = pQVar5;
+        puVar12 = puVar15;
+        if (puVar4 == puVar15) goto LAB_00004dc8;
+      }
+      do {
+        pQVar5 = operator_new(0x10);
+        QVariant::QVariant(pQVar5,*(QVariant **)((int)puVar9 + iVar11));
+        *puVar12 = pQVar5;
+        puVar12 = puVar10 + 1;
+        pQVar5 = operator_new(0x10);
+        QVariant::QVariant(pQVar5,*(QVariant **)((int)puVar9 + iVar11 + 4));
+        *puVar10 = pQVar5;
+        iVar11 = iVar11 + 8;
+        puVar10 = puVar10 + 2;
+      } while (puVar4 != puVar12);
+    }
+  }
+LAB_00004dc8:
+  if (iVar11 + -1 == 0) {
+    QList_QVariant___free(this,pDVar2);
+  }
+  iVar11 = local_2c[0];
+  iVar6 = *(int *)this;
+  iVar3 = *(int *)(iVar6 + 8);
+  pQVar5 = operator_new(0x10);
+  QVariant::QVariant(pQVar5,param_1);
+  *(QVariant **)(iVar6 + iVar3 * 4 + 0x14 + iVar11 * 4) = pQVar5;
+  return;
+}
+

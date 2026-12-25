@@ -1,0 +1,2017 @@
+// ===== 00016fe4 FUN_00016fe4
+
+void FUN_00016fe4(void)
+
+{
+  
+  iVar1 = &bss_2cf50;
+  iVar4 = 0x155ac + 0x16ffc;
+  pMVar5 = (MWidgetCreatorBase *)&bss_2cf50;
+  MWidgetCreatorBase::MWidgetCreatorBase(pMVar5,"RegionView","libregionformat",0);
+  iVar2 = @data_2ce7c;
+  uVar3 = *(@MWidgetNullCreator<RegionView>::~MWidgetNullCreator());
+  *(int *)(iVar4 + iVar1) = *(int *)@vtable for MWidgetNullCreator<RegionView> + 8;
+  __aeabi_atexit(pMVar5,uVar3,*(iVar4 + iVar2));
+  return;
+}
+
+// ===== 00017060 RegionView::getLayout()
+
+/* RegionView::getLayout() */
+
+undefined4 RegionView::RegionView__getLayout(void)
+
+{
+  
+  iVar1 = MSheet::centralWidget();
+  iVar3 = 0x15530 + 0x17078;
+  if ((iVar1 != 0) &&
+     (iVar1 = __dynamic_cast(iVar1,*@typeinfo for QGraphicsWidget,
+                             *@typeinfo for MPannableViewport,0), iVar1 != 0)) {
+    MPannableViewport::widget();
+    iVar1 = QGraphicsWidget::layout();
+    if (iVar1 != 0) {
+      uVar2 = __dynamic_cast(iVar1,*@typeinfo for QGraphicsLayout,
+                             *@typeinfo for QGraphicsLinearLayout,0);
+      return uVar2;
+    }
+  }
+  return 0;
+}
+
+// ===== 000170e4 RegionView::displayEnteredSlot()
+
+/* RegionView::displayEnteredSlot() */
+
+void __thiscall RegionView::RegionView__displayEnteredSlot(RegionView *this)
+
+{
+  if (this[0x25] == (RegionView)0x0) {
+    QTimer::singleShot(0,(QObject *)this,(0x154a4 + 0x17104 + "1initListView()"));
+    this[0x25] = (RegionView)0x1;
+    return;
+  }
+  return;
+}
+
+// ===== 00017128 RegionView::callSelectCurrentRegion()
+
+/* RegionView::callSelectCurrentRegion() */
+
+void __thiscall RegionView::RegionView__callSelectCurrentRegion(RegionView *this)
+
+{
+  if (this[0x24] == (RegionView)0x0) {
+    QTimer::singleShot(0,(QObject *)this,(0x15460 + 0x17148 + "1selectCurrentRegion()"));
+    this[0x24] = (RegionView)0x1;
+    return;
+  }
+  return;
+}
+
+// ===== 0001716c RegionView::setDoneButtonEnabled(bool)
+
+/* RegionView::setDoneButtonEnabled(bool) */
+
+void RegionView::RegionView__setDoneButtonEnabled(bool param_1)
+
+{
+  
+  MSheet::headerWidget();
+  iVar1 = QMetaObject::cast(*(QObject **)(0x1541c + 0x1718c + @MBasicSheetHeader::staticMetaObject));
+  if (iVar1 == 0) {
+    return;
+  }
+  iVar1 = MBasicSheetHeader::positiveAction();
+  if (iVar1 == 0) {
+    return;
+  }
+  QAction::setEnabled(SUB41(iVar1,0));
+  return;
+}
+
+// ===== 000171bc non-virtual thunk to RegionView::~RegionView()
+
+/* non-virtual thunk to RegionView::~RegionView() */
+
+void __thiscall RegionView::non_virtual_thunk_to_RegionView__D_RegionView(RegionView *this)
+
+{
+  RegionView__D_RegionView(this + -0x10);
+  return;
+}
+
+// ===== 000171c4 non-virtual thunk to RegionView::~RegionView()
+
+/* non-virtual thunk to RegionView::~RegionView() */
+
+void __thiscall RegionView::non_virtual_thunk_to_RegionView__D_RegionView(RegionView *this)
+
+{
+  RegionView__D_RegionView(this + -8);
+  return;
+}
+
+// ===== 000171cc RegionView::~RegionView()
+
+/* RegionView::~RegionView() */
+
+RegionView * __thiscall RegionView::RegionView__D_RegionView(RegionView *this)
+
+{
+  
+  iVar1 = *(int *)(0x153c4 + 0x171e4 + @vtable for RegionView);
+  *(int *)(this + 0x10) = iVar1 + 0x1cc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x130;
+  MSheet::~MSheet((MSheet *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0001721c non-virtual thunk to RegionView::~RegionView()
+
+/* non-virtual thunk to RegionView::~RegionView() */
+
+void __thiscall RegionView::non_virtual_thunk_to_RegionView__D_RegionView(RegionView *this)
+
+{
+  RegionView__D_RegionView(this + -0x10);
+  return;
+}
+
+// ===== 00017224 non-virtual thunk to RegionView::~RegionView()
+
+/* non-virtual thunk to RegionView::~RegionView() */
+
+void __thiscall RegionView::non_virtual_thunk_to_RegionView__D_RegionView(RegionView *this)
+
+{
+  RegionView__D_RegionView(this + -8);
+  return;
+}
+
+// ===== 0001722c RegionView::~RegionView()
+
+/* RegionView::~RegionView() */
+
+RegionView * __thiscall RegionView::RegionView__D_RegionView(RegionView *this)
+
+{
+  
+  iVar1 = *(int *)(0x15364 + 0x17244 + @vtable for RegionView);
+  *(int *)(this + 0x10) = iVar1 + 0x1cc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x130;
+  MSheet::~MSheet((MSheet *)this);
+  return this;
+}
+
+// ===== 00017274 RegionView::~RegionView()
+
+/* RegionView::~RegionView() */
+
+RegionView * __thiscall RegionView::RegionView__D_RegionView(RegionView *this)
+
+{
+  
+  iVar1 = *(int *)(0x1531c + 0x1728c + @vtable for RegionView);
+  *(int *)(this + 0x10) = iVar1 + 0x1cc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x130;
+  MSheet::~MSheet((MSheet *)this);
+  return this;
+}
+
+// ===== 000172bc RegionView::translateModelIndex(QModelIndex const&)
+
+/* RegionView::translateModelIndex(QModelIndex const&) */
+
+QModelIndex * RegionView::RegionView__translateModelIndex(QModelIndex *param_1)
+
+{
+  
+  iVar5 = 0x152cc + 0x172dc;
+  local_2c[0] = *(int **)@QListData::shared_null;
+  iVar6 = in_r2[3];
+  iVar3 = MList::itemModel();
+  iVar2 = @MSortFilterProxyModel::staticMetaObject;
+  if (iVar3 != iVar6) {
+    local_30 = (MSortFilterProxyModel *)QMetaObject::cast(*(QObject **)@MSortFilterProxyModel::staticMetaObject);
+    if (local_30 != (MSortFilterProxyModel *)0x0) {
+      QList<MSortFilterProxyModel_const*>::QList_MSortFilterProxyModel_const____append
+                ((QList<MSortFilterProxyModel_const*> *)local_2c,&local_30);
+      iVar3 = QAbstractProxyModel::sourceModel();
+      if (iVar3 == iVar6) goto LAB_00017428;
+      local_30 = (MSortFilterProxyModel *)QMetaObject::cast(*(QObject **)(iVar5 + iVar2));
+      if (local_30 != (MSortFilterProxyModel *)0x0) {
+        QList<MSortFilterProxyModel_const*>::QList_MSortFilterProxyModel_const____append
+                  ((QList<MSortFilterProxyModel_const*> *)local_2c,&local_30);
+        iVar3 = QAbstractProxyModel::sourceModel();
+        if (iVar3 == iVar6) goto LAB_00017428;
+        local_30 = (MSortFilterProxyModel *)QMetaObject::cast(*(QObject **)(iVar5 + iVar2));
+        if (local_30 != (MSortFilterProxyModel *)0x0) {
+          QList<MSortFilterProxyModel_const*>::QList_MSortFilterProxyModel_const____append
+                    ((QList<MSortFilterProxyModel_const*> *)local_2c,&local_30);
+          iVar3 = QAbstractProxyModel::sourceModel();
+        }
+      }
+    }
+    if (iVar3 != iVar6) {
+      *(param_1 + 4) = 0xffffffff;
+      *param_1 = 0xffffffff;
+      *(param_1 + 0xc) = 0;
+      *(param_1 + 8) = 0;
+      goto LAB_000173dc;
+    }
+  }
+LAB_00017428:
+  if (local_2c[0][3] == local_2c[0][2]) {
+    uVar8 = in_r2[3];
+    uVar4 = in_r2[1];
+    uVar9 = in_r2[2];
+    *param_1 = *in_r2;
+    *(param_1 + 4) = uVar4;
+    *(param_1 + 8) = uVar9;
+    *(param_1 + 0xc) = uVar8;
+  }
+  else {
+    uVar7 = (local_2c[0][3] + -1) - local_2c[0][2];
+    local_34 = in_r2[3];
+    local_40 = *in_r2;
+    local_3c = in_r2[1];
+    local_38 = in_r2[2];
+    if (-1 < (int)uVar7) {
+      if (*local_2c[0] != 1) {
+        QList<MSortFilterProxyModel_const*>::QList_MSortFilterProxyModel_const____detach_helper
+                  ((int)local_2c);
+      }
+      (**(code **)(*(int *)local_2c[0][uVar7 + local_2c[0][2] + 5] + 0xa8))
+                (&local_50,(int *)local_2c[0][uVar7 + local_2c[0][2] + 5],&local_40);
+      local_34 = local_44;
+      local_38 = local_48;
+      iVar5 = uVar7 - 1;
+      local_48 = 0;
+      local_44 = 0;
+      local_40 = local_50;
+      local_3c = uStack_4c;
+      if (-1 < iVar5) {
+        if ((uVar7 & 1) == 0) goto LAB_00017538;
+        if (*local_2c[0] != 1) {
+          QList<MSortFilterProxyModel_const*>::QList_MSortFilterProxyModel_const____detach_helper
+                    ((int)local_2c);
+        }
+        while( true ) {
+          (**(code **)(*(int *)local_2c[0][iVar5 + local_2c[0][2] + 5] + 0xa8))
+                    (&local_50,(int *)local_2c[0][iVar5 + local_2c[0][2] + 5],&local_40);
+          iVar5 = iVar5 + -1;
+          local_40 = local_50;
+          local_3c = uStack_4c;
+          local_38 = local_48;
+          local_34 = local_44;
+          if (iVar5 < 0) break;
+LAB_00017538:
+          local_44 = 0;
+          local_48 = 0;
+          if (*local_2c[0] != 1) {
+            QList<MSortFilterProxyModel_const*>::QList_MSortFilterProxyModel_const____detach_helper
+                      ((int)local_2c);
+          }
+          (**(code **)(*(int *)local_2c[0][iVar5 + local_2c[0][2] + 5] + 0xa8))
+                    (&local_50,(int *)local_2c[0][iVar5 + local_2c[0][2] + 5],&local_40);
+          local_34 = local_44;
+          local_38 = local_48;
+          local_48 = 0;
+          iVar5 = iVar5 + -1;
+          local_44 = 0;
+          local_40 = local_50;
+          local_3c = uStack_4c;
+          if (*local_2c[0] != 1) {
+            QList<MSortFilterProxyModel_const*>::QList_MSortFilterProxyModel_const____detach_helper
+                      ((int)local_2c);
+          }
+        }
+      }
+      local_44 = 0;
+      local_48 = 0;
+    }
+    *param_1 = local_40;
+    *(param_1 + 0xc) = local_34;
+    *(param_1 + 4) = local_3c;
+    *(param_1 + 8) = local_38;
+    local_34 = 0;
+    local_38 = 0;
+  }
+LAB_000173dc:
+  if (local_2c[0] != (int *)0x0) {
+    if ((iVar5 + -1 == 0) && (*local_2c[0] == 0)) {
+      qFree(local_2c[0]);
+    }
+  }
+  return param_1;
+}
+
+// ===== 00017668 RegionView::itemAcceptedSlot(QModelIndex const&)
+
+/* RegionView::itemAcceptedSlot(QModelIndex const&) */
+
+void __thiscall RegionView::RegionView__itemAcceptedSlot(RegionView *this,QModelIndex *param_1)
+
+{
+  
+  piVar4 = *(int **)(param_1 + 0xc);
+  if (piVar4 == (int *)0x0) {
+    local_30 = 0x80000000;
+    local_38[0] = 0;
+  }
+  else {
+    (**(code **)(*piVar4 + 0x44))(local_38,piVar4,param_1,0);
+  }
+  QVariant::toStringList();
+  QVariant::~QVariant((QVariant *)local_38);
+  if (*(int *)(local_24[0] + 0xc) - *(int *)(local_24[0] + 8) == 2) {
+    this[0x26] = (RegionView)0x1;
+    this_00 = (RegionModel *)RegionModel::RegionModel__instance();
+    RegionModel::RegionModel__disableRetranslate(this_00,true);
+    this_01 = (BusinessLogic *)BusinessLogic::BusinessLogic__instance();
+    if (*(int *)local_24[0] != 1) {
+      pDVar6 = local_24[0] + *(int *)(local_24[0] + 8) * 4 + 0x14;
+      pDVar3 = (Data *)QListData::detach((int)local_24);
+      iVar2 = *(int *)(local_24[0] + 8);
+      pDVar8 = local_24[0] + iVar2 * 4 + 0x14;
+      pDVar7 = local_24[0] + *(int *)(local_24[0] + 0xc) * 4 + 0x14;
+      if (pDVar8 != pDVar7) {
+        if (pDVar8 != (Data *)0x0) {
+          piVar4 = *(int **)pDVar6;
+          *(int **)pDVar8 = piVar4;
+        }
+        pDVar5 = local_24[0] + iVar2 * 4 + 0x18;
+        iVar2 = 4;
+        if (pDVar7 != pDVar5) {
+          if (-1 < (int)(pDVar7 + (-4 - (int)pDVar8)) * 0x20000000) goto LAB_000177f4;
+          while( true ) {
+            if (pDVar5 != (Data *)0x0) {
+              piVar4 = *(int **)(pDVar6 + iVar2);
+              *(int **)(pDVar8 + iVar2) = piVar4;
+            }
+            pDVar5 = pDVar5 + 4;
+            iVar2 = iVar2 + 4;
+            if (pDVar7 == pDVar5) break;
+LAB_000177f4:
+            if (pDVar5 != (Data *)0x0) {
+              piVar4 = *(int **)(pDVar6 + iVar2);
+              *(int **)(pDVar8 + iVar2) = piVar4;
+            }
+            pDVar5 = pDVar5 + 4;
+            iVar2 = iVar2 + 4;
+          }
+        }
+      }
+      if (iVar2 + -1 == 0) {
+        QList<QString>::QList_QString___free((QList<QString> *)local_24,pDVar3);
+      }
+    }
+    BusinessLogic::BusinessLogic__setRegion
+              (this_01,(QString *)(local_24[0] + *(int *)(local_24[0] + 8) * 4 + 0x18));
+  }
+  if (local_24[0] != (Data *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)local_24,local_24[0]);
+    }
+  }
+  return;
+}
+
+// ===== 000178c0 RegionView::acceptRegion()
+
+/* RegionView::acceptRegion() */
+
+void __thiscall RegionView::RegionView__acceptRegion(RegionView *this)
+
+{
+  
+  MList::selectionModel();
+  QItemSelectionModel::selectedIndexes();
+  iVar2 = *(int *)(local_14 + 8);
+  if (0 < *(int *)(local_14 + 0xc) - iVar2) {
+    if (*(int *)local_14 != 1) {
+      QList<QModelIndex>::QList_QModelIndex___detach_helper((int)&local_14);
+      iVar2 = *(int *)(local_14 + 8);
+    }
+    puVar3 = *(undefined4 **)(local_14 + iVar2 * 4 + 0x14);
+    local_18 = puVar3[3];
+    local_24 = *puVar3;
+    local_20 = puVar3[1];
+    local_1c = puVar3[2];
+    RegionView__itemAcceptedSlot(this,(QModelIndex *)&local_24);
+    local_18 = 0;
+    local_1c = 0;
+  }
+  MSceneWindow::dismiss();
+  if (local_14 != (Data *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList<QModelIndex>::QList_QModelIndex___free((QList<QModelIndex> *)&local_14,local_14);
+    }
+  }
+  return;
+}
+
+// ===== 000179f8 RegionContentHeaderCreator::updateCell(QModelIndex const&, MWidget*) const
+
+/* RegionContentHeaderCreator::updateCell(QModelIndex const&, MWidget*) const */
+
+RegionContentHeaderCreator * __thiscall
+RegionContentHeaderCreator::RegionContentHeaderCreator__updateCell
+          (RegionContentHeaderCreator *this,QModelIndex *param_1,MWidget *param_2)
+
+{
+  
+  if ((((param_2 != (MWidget *)0x0) && (-1 < *(int *)param_1)) &&
+      (this = *(RegionContentHeaderCreator **)(param_1 + 4), -1 < (int)this)) &&
+     (*(int *)(param_1 + 0xc) != 0)) {
+    pQVar2 = (QString *)QMetaObject::cast(*(QObject **)(0x14b90 + 0x17a18 + @RegionHeaderCell::staticMetaObject));
+    this = (RegionContentHeaderCreator *)0x0;
+    if (pQVar2 != (QString *)0x0) {
+      piVar4 = *(int **)(param_1 + 0xc);
+      if (piVar4 == (int *)0x0) {
+        local_30 = 0x80000000;
+        local_38[0] = 0;
+      }
+      else {
+        (**(code **)(*piVar4 + 0x44))(local_38,piVar4,param_1,0);
+      }
+      QVariant::toStringList();
+      if (*(int *)local_24 != 1) {
+        pDVar7 = local_24 + *(int *)(local_24 + 8) * 4 + 0x14;
+        pDVar3 = (Data *)QListData::detach((int)&local_24);
+        iVar5 = *(int *)(local_24 + 8);
+        pDVar9 = local_24 + iVar5 * 4 + 0x14;
+        pDVar8 = local_24 + *(int *)(local_24 + 0xc) * 4 + 0x14;
+        if (pDVar9 != pDVar8) {
+          if (pDVar9 != (Data *)0x0) {
+            piVar4 = *(int **)pDVar7;
+            *(int **)pDVar9 = piVar4;
+          }
+          pDVar6 = local_24 + iVar5 * 4 + 0x18;
+          iVar5 = 4;
+          if (pDVar8 != pDVar6) {
+            if (-1 < (int)(pDVar8 + (-4 - (int)pDVar9)) * 0x20000000) goto LAB_00017b2c;
+            while( true ) {
+              if (pDVar6 != (Data *)0x0) {
+                piVar4 = *(int **)(pDVar7 + iVar5);
+                *(int **)(pDVar9 + iVar5) = piVar4;
+              }
+              pDVar6 = pDVar6 + 4;
+              iVar5 = iVar5 + 4;
+              if (pDVar8 == pDVar6) break;
+LAB_00017b2c:
+              if (pDVar6 != (Data *)0x0) {
+                piVar4 = *(int **)(pDVar7 + iVar5);
+                *(int **)(pDVar9 + iVar5) = piVar4;
+              }
+              pDVar6 = pDVar6 + 4;
+              iVar5 = iVar5 + 4;
+            }
+          }
+        }
+        if (iVar5 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)&local_24,pDVar3);
+        }
+      }
+      MBasicListItem::setTitle(pQVar2);
+      if (local_24 != (Data *)0x0) {
+        if (iVar5 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)&local_24,local_24);
+        }
+      }
+      this = (RegionContentHeaderCreator *)QVariant::~QVariant((QVariant *)local_38);
+    }
+  }
+  return this;
+}
+
+// ===== 00017c68 RegionView::getCurrentRegionIdx()
+
+/* RegionView::getCurrentRegionIdx() */
+
+RegionView * __thiscall RegionView::RegionView__getCurrentRegionIdx(RegionView *this)
+
+{
+  
+  BusinessLogic::BusinessLogic__instance();
+  BusinessLogic::BusinessLogic__getRegion((BusinessLogic *)&local_1c);
+  RegionModel::RegionModel__instance();
+  RegionModel::RegionModel__getIndex(aQStack_2c);
+  RegionView__translateModelIndex((QModelIndex *)this);
+  local_20 = 0;
+  local_24 = 0;
+  return this;
+}
+
+// ===== 00017d20 RegionView::scrollToSelected()
+
+/* RegionView::scrollToSelected() */
+
+void __thiscall RegionView::RegionView__scrollToSelected(RegionView *this)
+
+{
+  
+  RegionView__getCurrentRegionIdx((RegionView *)&local_20);
+  if (((-1 < local_20) && (-1 < local_1c)) && (local_14 != 0)) {
+    MList::scrollTo(*(this + 0x1c),(RegionView *)&local_20,3);
+  }
+  return;
+}
+
+// ===== 00017d80 RegionView::selectCurrentRegion()
+
+/* RegionView::selectCurrentRegion() */
+
+void __thiscall RegionView::RegionView__selectCurrentRegion(RegionView *this)
+
+{
+  
+  this[0x24] = (RegionView)0x0;
+  RegionView__getCurrentRegionIdx((RegionView *)&local_20);
+  if (((-1 < local_20) && (-1 < local_1c)) && (local_14 != 0)) {
+    MList::selectItem(*(QModelIndex **)(this + 0x1c));
+  }
+  return;
+}
+
+// ===== 00017de4 RegionView::initListView()
+
+/* RegionView::initListView() */
+
+void __thiscall RegionView::RegionView__initListView(RegionView *this)
+
+{
+  RegionView__scrollToSelected(this);
+  RegionView__selectCurrentRegion(this);
+  QGraphicsItem::setFocus(*(int *)(this + 0x1c) + 8,7);
+  RegionView__setDoneButtonEnabled(SUB41(this,0));
+  return;
+}
+
+// ===== 00017e1c RegionView::onItemClicked(QModelIndex const&)
+
+/* RegionView::onItemClicked(QModelIndex const&) */
+
+void __thiscall RegionView::RegionView__onItemClicked(RegionView *this,QModelIndex *param_1)
+
+{
+  
+  RegionView__getCurrentRegionIdx((RegionView *)&local_20);
+  if (((local_20 == *(int *)param_1) && (local_18 == *(int *)(param_1 + 8))) &&
+     (local_1c == *(int *)(param_1 + 4))) {
+    bVar1 = local_14 == *(int *)(param_1 + 0xc);
+  }
+  else {
+    bVar1 = false;
+  }
+  local_14 = 0;
+  local_18 = 0;
+  if (!bVar1) {
+    RegionView__setDoneButtonEnabled(SUB41(this,0));
+  }
+  return;
+}
+
+// ===== 00017eb0 RegionView::addHeader()
+
+/* RegionView::addHeader() */
+
+void __thiscall RegionView::RegionView__addHeader(RegionView *this)
+
+{
+  
+  this_00 = operator_new(0x20);
+  iVar5 = 0x146d0 + 0x17ed8;
+  MBasicSheetHeader::MBasicSheetHeader(this_00,(QGraphicsItem *)0x0);
+  local_24 = QString("Inverted");
+  MWidgetController::setStyleName((QString *)this_00);
+  qtTrId(&local_28,"qtn_comm_cancel");
+  pQVar2 = operator_new(8);
+  QAction::QAction(pQVar2,(QString *)&local_28,(QObject *)this_00);
+  MBasicSheetHeader::setNegativeAction((QAction *)this_00);
+  qtTrId(&local_2c,"qtn_comm_command_done");
+  pQVar2 = operator_new(8);
+  QAction::QAction(pQVar2,(QString *)&local_2c,(QObject *)this_00);
+  QAction::setEnabled(SUB41(pQVar2,0));
+  iVar4 = "2triggered()";
+  MBasicSheetHeader::setPositiveAction((QAction *)this_00);
+  uVar3 = MBasicSheetHeader::negativeAction();
+  connect(uVar3,iVar5 + iVar4,this,"1dismiss()",0);
+  uVar3 = MBasicSheetHeader::positiveAction();
+  connect(uVar3,iVar5 + iVar4,this,"1acceptRegion()",0);
+  MSheet::setHeaderWidget((QGraphicsWidget *)this);
+  return;
+}
+
+// ===== 000180e8 RegionView::showTextEdit(bool)
+
+/* RegionView::showTextEdit(bool) */
+
+void __thiscall RegionView::RegionView__showTextEdit(RegionView *this,bool param_1)
+
+{
+  
+  iVar6 = 0x14498;
+  MList::filtering();
+  iVar6 = iVar6 + 0x18110;
+  pQVar2 = (QString *)MListFilter::editor();
+  piVar3 = (int *)RegionView__getLayout();
+  if (piVar3 != (int *)0x0) {
+    iVar4 = (**(code **)(*piVar3 + 0x24))(piVar3,1);
+    if (iVar4 == 0) {
+      iVar4 = 0;
+    }
+    else {
+      iVar4 = __dynamic_cast(iVar4,*@typeinfo for QGraphicsLayoutItem,
+                             *@typeinfo for MTextEdit,0x10);
+    }
+    if (param_1) {
+      if (iVar4 == 0) {
+        MWidget::setVisible(SUB41(pQVar2,0));
+        QGraphicsLinearLayout::insertItem
+                  ((int)piVar3,(QGraphicsLayoutItem *)Elf32_Ehdr_00000000.e_ident_magic_str);
+        MWidgetController::setLayoutPosition(*(this + 0x1c),2);
+      }
+    }
+    else if (iVar4 != 0) {
+      QGraphicsItem::setFocus(*(int *)(this + 0x1c) + 8,7);
+      MWidget::setVisible(SUB41(pQVar2,0));
+      (**(code **)(*piVar3 + 0x28))(piVar3,1);
+      pDVar5 = QString("");
+      MTextEdit::setText(pQVar2);
+      RegionView__callSelectCurrentRegion(this);
+    }
+  }
+  return;
+}
+
+// ===== 00018254 RegionView::dismissEvent(MDismissEvent*)
+
+/* RegionView::dismissEvent(MDismissEvent*) */
+
+void RegionView::RegionView__dismissEvent(MDismissEvent *param_1)
+
+{
+  
+  if (param_1[0x26] != (MDismissEvent)0x0) {
+    pRVar1 = (RegionModel *)RegionModel::RegionModel__instance();
+    RegionModel::RegionModel__disableRetranslate(pRVar1,false);
+    pRVar1 = (RegionModel *)RegionModel::RegionModel__instance();
+    RegionModel::RegionModel__retranslateList(pRVar1);
+    param_1[0x26] = (MDismissEvent)0x0;
+  }
+  RegionView__showTextEdit((RegionView *)param_1,false);
+  param_1[0x25] = (MDismissEvent)0x0;
+  return;
+}
+
+// ===== 000182a0 RegionView::filteringVKB()
+
+/* RegionView::filteringVKB() */
+
+void __thiscall RegionView::RegionView__filteringVKB(RegionView *this)
+
+{
+  
+  MList::filtering();
+  MListFilter::editor();
+  iVar1 = MWidget::isOnDisplay();
+  if (iVar1 == 0) {
+    RegionView__showTextEdit(this,true);
+    MList::filtering();
+    iVar1 = MListFilter::editor();
+    QGraphicsItem::setFocus(iVar1 + 8,7);
+    return;
+  }
+  return;
+}
+
+// ===== 000182ec RegionView::retranslateUi()
+
+/* RegionView::retranslateUi() */
+
+void __thiscall RegionView::RegionView__retranslateUi(RegionView *this)
+
+{
+  
+  RegionView__showTextEdit(this,false);
+  RegionView__initListView(this);
+  piVar2 = (int *)RegionView__getLayout();
+  iVar5 = 0x14284 + 0x18324;
+  iVar3 = (**(code **)(*piVar2 + 0x24))(piVar2,0);
+  if ((iVar3 != 0) &&
+     (iVar3 = __dynamic_cast(iVar3,*@typeinfo for QGraphicsLayoutItem,
+                             *@typeinfo for TitleWidget,0x10), iVar3 != 0)) {
+    qtTrId(&local_1c,**(int **)@TextId::RegionViewTitle);
+    MLabel::setText(*(QString **)(iVar3 + 0x1c));
+  }
+  MSheet::headerWidget();
+  iVar3 = QMetaObject::cast(*(QObject **)@MBasicSheetHeader::staticMetaObject);
+  if (iVar3 != 0) {
+    pQVar4 = (QString *)MBasicSheetHeader::positiveAction();
+    qtTrId(&local_20,"qtn_comm_command_done");
+    QAction::setText(pQVar4);
+    pQVar4 = (QString *)MBasicSheetHeader::negativeAction();
+    qtTrId(&local_24,"qtn_comm_cancel");
+    QAction::setText(pQVar4);
+  }
+  return;
+}
+
+// ===== 000184d8 RegionView::liveFilteringTextChanged()
+
+/* RegionView::liveFilteringTextChanged() */
+
+void __thiscall RegionView::RegionView__liveFilteringTextChanged(RegionView *this)
+
+{
+  
+  iVar8 = 0x140b0 + 0x184f8;
+  MList::filtering();
+  MListFilter::editor();
+  MTextEdit::text();
+  iVar7 = "";
+  iVar4 = @QString::codecForCStrings;
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_3c = "";
+    iVar3 = QString::operator==((QString *)local_2c,(QLatin1String *)&local_3c);
+joined_r0x000187b4:
+    if (iVar3 == 0) goto LAB_00018578;
+LAB_00018760:
+    MList::filtering();
+    MListFilter::editor();
+    iVar3 = MWidget::isOnDisplay();
+    if (iVar3 == 0) goto LAB_00018578;
+    bVar1 = true;
+  }
+  else {
+    QString::fromAscii(&local_38,"");
+    iVar3 = QString::operator==((QString *)local_2c,(QString *)&local_38);
+    if (iVar6 + -1 == 0) {
+      QString::free(local_38);
+      goto joined_r0x000187b4;
+    }
+    if (iVar3 != 0) goto LAB_00018760;
+LAB_00018578:
+    bVar1 = false;
+  }
+  if (bVar1) {
+    QTimer::singleShot(0x5dc,(QObject *)this,"1hideEmptyTextEdit()");
+    goto LAB_000185c0;
+  }
+  MList::filtering();
+  MListFilter::editor();
+  MTextEdit::text();
+  if (**(int **)(iVar8 + iVar4) == 0) {
+    local_44 = iVar8 + iVar7;
+    iVar4 = QString::operator==((QString *)&local_30,(QLatin1String *)&local_44);
+    if (iVar4 == 0) goto LAB_000187dc;
+LAB_0001871c:
+    bVar1 = false;
+  }
+  else {
+    QString::fromAscii(&local_40,iVar8 + iVar7);
+    iVar4 = QString::operator==((QString *)&local_30,(QString *)&local_40);
+    if (iVar4 != 0) goto LAB_0001871c;
+LAB_000187dc:
+    MList::filtering();
+    MListFilter::editor();
+    iVar4 = MWidget::isOnDisplay();
+    if (iVar4 != 0) goto LAB_0001871c;
+    bVar1 = true;
+  }
+  if (bVar1) {
+    RegionView__showTextEdit(this,true);
+  }
+LAB_000185c0:
+  iVar4 = MList::cellCreator();
+  MList::filtering();
+  MListFilter::editor();
+  MTextEdit::text();
+  QString::operator=((QString *)(iVar4 + 0x14),(QString *)&local_34);
+  MList::filtering();
+  MListFilter::proxy();
+  QSortFilterProxyModel::invalidate();
+  MList::itemModel();
+  pQVar5 = (QModelIndex *)QMetaObject::cast(*(QObject **)@RegionModel::staticMetaObject);
+  if (pQVar5 != (QModelIndex *)0x0) {
+    MList::firstVisibleItem();
+    MList::lastVisibleItem();
+    RegionModel::RegionModel__updateData(pQVar5,aQStack_54);
+    local_48 = 0;
+    local_4c = 0;
+  }
+  RegionView__callSelectCurrentRegion(this);
+  return;
+}
+
+// ===== 00018888 RegionContentItemCreator::updateCell(QModelIndex const&, MWidget*) const
+
+/* RegionContentItemCreator::updateCell(QModelIndex const&, MWidget*) const */
+
+void __thiscall
+RegionContentItemCreator::RegionContentItemCreator__updateCell
+          (RegionContentItemCreator *this,QModelIndex *param_1,MWidget *param_2)
+
+{
+  
+  iVar8 = 0x13cfc + 0x188ac;
+  if ((((param_2 != (MWidget *)0x0) && (-1 < *(int *)param_1)) && (-1 < *(int *)(param_1 + 4))) &&
+     ((*(int *)(param_1 + 0xc) != 0 &&
+      (pQVar2 = (QString *)QMetaObject::cast(*(QObject **)@RegionCell::staticMetaObject),
+      pQVar2 != (QString *)0x0)))) {
+    piVar6 = *(int **)(param_1 + 0xc);
+    if (piVar6 == (int *)0x0) {
+      local_50 = 0x80000000;
+      local_58[0] = 0;
+    }
+    else {
+      (**(code **)(*piVar6 + 0x44))(local_58,piVar6,param_1,0);
+    }
+    QVariant::toStringList();
+    this_00 = (QString *)(this + 0x14);
+    if (**(int **)@QString::codecForCStrings == 0) {
+      local_44 = "";
+      iVar3 = QString::operator==(this_00,(QLatin1String *)&local_44);
+    }
+    else {
+      QString::fromAscii(&local_40,"");
+      iVar3 = QString::operator==(this_00,(QString *)&local_40);
+    }
+    if (iVar3 == 0) {
+      if (*(int *)local_2c[0] != 1) {
+        pDVar10 = local_2c[0] + *(int *)(local_2c[0] + 8) * 4 + 0x14;
+        pDVar4 = (Data *)QListData::detach((int)local_2c);
+        iVar3 = *(int *)(local_2c[0] + 8);
+        pDVar9 = local_2c[0] + iVar3 * 4 + 0x14;
+        pDVar12 = local_2c[0] + *(int *)(local_2c[0] + 0xc) * 4 + 0x14;
+        if (pDVar9 != pDVar12) {
+          if (pDVar9 != (Data *)0x0) {
+            piVar6 = *(int **)pDVar10;
+            *(int **)pDVar9 = piVar6;
+          }
+          pDVar7 = local_2c[0] + iVar3 * 4 + 0x18;
+          iVar3 = 4;
+          if (pDVar12 != pDVar7) {
+            if (-1 < (int)(pDVar12 + (-4 - (int)pDVar9)) * 0x20000000) goto LAB_00018bc8;
+            while( true ) {
+              if (pDVar7 != (Data *)0x0) {
+                piVar6 = *(int **)(pDVar10 + iVar3);
+                *(int **)(pDVar9 + iVar3) = piVar6;
+              }
+              pDVar7 = pDVar7 + 4;
+              iVar3 = iVar3 + 4;
+              if (pDVar12 == pDVar7) break;
+LAB_00018bc8:
+              if (pDVar7 != (Data *)0x0) {
+                piVar6 = *(int **)(pDVar10 + iVar3);
+                *(int **)(pDVar9 + iVar3) = piVar6;
+              }
+              pDVar7 = pDVar7 + 4;
+              iVar3 = iVar3 + 4;
+            }
+          }
+        }
+        if (iVar3 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)local_2c,pDVar4);
+        }
+      }
+      local_30 = *(Data **)(local_2c[0] + *(int *)(local_2c[0] + 8) * 4 + 0x14);
+      pQVar5 = (QChar *)QString::indexOf(&local_30,this_00,0,0);
+      if (pQVar5 != (QChar *)0xffffffff) {
+        iVar3 = *(int *)(*(int *)(this + 0x14) + 8);
+        local_34 = QString::fromAscii_helper("</hi>",-1);
+        QString::insert((int)&local_30,pQVar5 + iVar3,*(int *)(local_34 + 0xc));
+        QString::QString__D_QString((QString *)&local_34);
+        local_38 = QString::fromAscii_helper("<hi>",-1);
+        QString::insert((int)&local_30,pQVar5,*(int *)(local_38 + 0xc));
+        QString::QString__D_QString((QString *)&local_38);
+      }
+      local_3c = *(Data **)(this + 0x18);
+      QString::append((QString *)&local_3c);
+      MBasicListItem::setTitle(pQVar2);
+    }
+    else {
+      if (*(int *)local_2c[0] != 1) {
+        pDVar9 = local_2c[0] + *(int *)(local_2c[0] + 8) * 4 + 0x14;
+        pDVar4 = (Data *)QListData::detach((int)local_2c);
+        iVar8 = *(int *)(local_2c[0] + 8);
+        pDVar12 = local_2c[0] + iVar8 * 4 + 0x14;
+        pDVar10 = local_2c[0] + *(int *)(local_2c[0] + 0xc) * 4 + 0x14;
+        if (pDVar12 != pDVar10) {
+          if (pDVar12 != (Data *)0x0) {
+            piVar6 = *(int **)pDVar9;
+            *(int **)pDVar12 = piVar6;
+          }
+          pDVar7 = local_2c[0] + iVar8 * 4 + 0x18;
+          iVar8 = 4;
+          if (pDVar10 != pDVar7) {
+            if (-1 < (int)(pDVar10 + (-4 - (int)pDVar12)) * 0x20000000) goto LAB_00018a2c;
+            while( true ) {
+              if (pDVar7 != (Data *)0x0) {
+                piVar6 = *(int **)(pDVar9 + iVar8);
+                *(int **)(pDVar12 + iVar8) = piVar6;
+              }
+              pDVar7 = pDVar7 + 4;
+              iVar8 = iVar8 + 4;
+              if (pDVar10 == pDVar7) break;
+LAB_00018a2c:
+              if (pDVar7 != (Data *)0x0) {
+                piVar6 = *(int **)(pDVar9 + iVar8);
+                *(int **)(pDVar12 + iVar8) = piVar6;
+              }
+              pDVar7 = pDVar7 + 4;
+              iVar8 = iVar8 + 4;
+            }
+          }
+        }
+        if (iVar8 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)local_2c,pDVar4);
+        }
+      }
+      MBasicListItem::setTitle(pQVar2);
+    }
+    if (local_2c[0] != (Data *)0x0) {
+      if (iVar8 + -1 == 0) {
+        QList<QString>::QList_QString___free((QList<QString> *)local_2c,local_2c[0]);
+      }
+    }
+    QVariant::~QVariant((QVariant *)local_58);
+  }
+  return;
+}
+
+// ===== 00018e7c RegionContentItemCreator::RegionContentItemCreator()
+
+/* RegionContentItemCreator::RegionContentItemCreator() */
+
+RegionContentItemCreator * __thiscall
+RegionContentItemCreator::RegionContentItemCreator__RegionContentItemCreator
+          (RegionContentItemCreator *this)
+
+{
+  
+  iVar7 = @QString::shared_null;
+  iVar6 = 0x13708 + 0x18ea0;
+  piVar5 = *(int **)@QString::shared_null;
+  iVar2 = *(int *)@vtable for MAbstractCellCreator<RegionCell>;
+  *(int **)(this + 0xc) = piVar5;
+  *(this + 8) = 0xbf800000;
+  *(int *)this = iVar2 + 8;
+  *(this + 4) = 0xbf800000;
+  *(int **)(this + 0x10) = piVar5;
+  pQVar3 = operator_new(0x20);
+  MBasicListItem::MBasicListItem((MBasicListItem *)pQVar3,0,0);
+  iVar2 = *(int *)@vtable for RegionCell;
+  *(int *)(pQVar3 + 0x10) = iVar2 + 0x1c4;
+  *(int *)pQVar3 = iVar2 + 8;
+  *(int *)(pQVar3 + 8) = iVar2 + 0x128;
+  pQVar4 = (QString *)MBasicListItem::titleLabelWidget();
+  local_3c = QString("CommonSingleTitleInverted");
+  MWidgetController::setStyleName(pQVar4);
+  local_40 = QString("CommonPanelInverted");
+  MWidgetController::setStyleName(pQVar3);
+  uVar8 = QGraphicsLayoutItem::effectiveSizeHint(pQVar3 + 0x10,1);
+  iVar2 = *(int *)pQVar3;
+  *(undefined8 *)(this + 4) = uVar8;
+  (**(code **)(iVar2 + 0x10))(pQVar3);
+  piVar5 = *(int **)(iVar6 + iVar7);
+  iVar7 = *(int *)@vtable for RegionContentItemCreator;
+  *(int **)(this + 0x14) = piVar5;
+  *(int *)this = iVar7 + 8;
+  *(int **)(this + 0x18) = piVar5;
+  local_2c[0] = QString("CommonSingleTitleAccented");
+  MTheme::style("MLabelStyle",(QString *)local_2c);
+  iVar7 = QMetaObject::cast(*(QObject **)@MLabelStyle::staticMetaObject);
+  if (iVar7 != 0) {
+    MLabelStyle::color();
+    QColor::name();
+    QString::fromAscii(&local_34,"<style> hi { color: ");
+    QString::append((QString *)&local_34);
+    local_38 = local_34;
+    QString::fromAscii(&local_44,"; font-weight: bold; text-decoration: underline; } </style>");
+    QString::append((QString *)&local_38);
+    QString::operator=((QString *)(this + 0x18),(QString *)&local_38);
+  }
+  return this;
+}
+
+// ===== 00019344 RegionView::hideEmptyTextEdit()
+
+/* RegionView::hideEmptyTextEdit() */
+
+void __thiscall RegionView::RegionView__hideEmptyTextEdit(RegionView *this)
+
+{
+  
+  iVar3 = 0x13244 + 0x19364;
+  MList::filtering();
+  iVar2 = MListFilter::enabled();
+  if (iVar2 != 0) {
+    MList::filtering();
+    MListFilter::editor();
+    MTextEdit::text();
+    if (**(int **)@QString::codecForCStrings == 0) {
+      local_2c = "";
+      iVar2 = QString::operator==((QString *)local_24,(QLatin1String *)&local_2c);
+    }
+    else {
+      QString::fromAscii(&local_28,"");
+      iVar2 = QString::operator==((QString *)local_24,(QString *)&local_28);
+    }
+    if (iVar2 != 0) {
+      RegionView__showTextEdit(this,false);
+    }
+  }
+  return;
+}
+
+// ===== 000194a0 RegionView::hideVKB()
+
+/* RegionView::hideVKB() */
+
+void __thiscall RegionView::RegionView__hideVKB(RegionView *this)
+
+{
+  MInputMethodState::closeSoftwareInputPanel();
+  QGraphicsItem::setFocus(*(int *)(this + 0x1c) + 8,7);
+  RegionView__hideEmptyTextEdit(this);
+  return;
+}
+
+// ===== 000194cc RegionView::initWidget()
+
+/* RegionView::initWidget() */
+
+void __thiscall RegionView::RegionView__initWidget(RegionView *this)
+
+{
+  
+  pQVar3 = operator_new(8);
+  iVar12 = 0x130b0 + 0x194f8;
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar3,2,0);
+  local_2c[0] = 0;
+  pQVar4 = operator_new(0x18);
+  QGraphicsWidget::QGraphicsWidget(pQVar4,0,local_2c);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)pQVar4);
+  this_00 = operator_new(0x1c);
+  MPannableViewport::MPannableViewport(this_00,(QGraphicsItem *)0x0);
+  pcVar13 = *(code **)(*(int *)this_00 + 0xac);
+  local_30 = QString("pannableViewport");
+  (*pcVar13)(this_00,&local_30);
+  local_34 = QString("Inverted");
+  MWidgetController::setStyleName((QString *)this);
+  QGraphicsLayout::setContentsMargins(@dynamic_2c470,@dynamic_2c470,@dynamic_2c470,@dynamic_2c470);
+  QGraphicsLinearLayout::setSpacing(@dynamic_2c470);
+  QGraphicsWidget::setContentsMargins(@dynamic_2c470,@dynamic_2c470,@dynamic_2c470,@dynamic_2c470);
+  QGraphicsWidget::setContentsMargins(@dynamic_2c470,@dynamic_2c470,@dynamic_2c470,@dynamic_2c470);
+  qtTrId(&local_38,**(int **)@TextId::RegionViewTitle);
+  this_01 = operator_new(0x20);
+  MStylableWidget::MStylableWidget(this_01,(QGraphicsItem *)0x0);
+  iVar10 = *(int *)@vtable for TitleWidget;
+  *(int *)(this_01 + 0x10) = iVar10 + 0x1d4;
+  *(int *)this_01 = iVar10 + 8;
+  *(int *)(this_01 + 8) = iVar10 + 0x138;
+  pQVar5 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar5,2,0);
+  QGraphicsLayout::setContentsMargins(@dynamic_2c470,@dynamic_2c470,@dynamic_2c470,@dynamic_2c470);
+  QGraphicsLinearLayout::setSpacing(@dynamic_2c470);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this_01);
+  this_02 = operator_new(0x1c);
+  MLabel::MLabel(this_02,(QString *)&local_38,(QGraphicsItem *)0x0);
+  iVar10 = "CommonHeaderInverted";
+  *(MLabel **)(this_01 + 0x1c) = this_02;
+  pDVar6 = (Data *)QString::fromAscii_helper((iVar12 + iVar10),-1);
+  MWidgetController::setStyleName((QString *)this_02);
+  QGraphicsLinearLayout::insertItem((int)pQVar5,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLayoutItem::setSizePolicy(this_01 + 0x10,7,0,1);
+  QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
+  this_03 = operator_new(0x1c);
+  MList::MList(this_03,(QGraphicsItem *)0x0);
+  fVar1 = @dynamic_2c470;
+  *(MList **)(this + 0x1c) = this_03;
+  QGraphicsWidget::setContentsMargins(fVar1,fVar1,fVar1,fVar1);
+  piVar14 = *(int **)(this + 0x1c);
+  pcVar13 = *(code **)(*piVar14 + 0xac);
+  local_3c = QString("RegionViewMList");
+  (*pcVar13)(piVar14,&local_3c);
+  pQVar15 = *(QString **)(this + 0x1c);
+  pDVar6 = QString("CommonListInverted");
+  MWidgetController::setStyleName(pQVar15);
+  this_04 = operator_new(0x1c);
+  RegionContentItemCreator::RegionContentItemCreator__RegionContentItemCreator(this_04);
+  MList::setCellCreator(*(MCellCreator **)(this + 0x1c));
+  piVar14 = operator_new(0x14);
+  iVar10 = @vtable for MAbstractCellCreator<RegionHeaderCell>;
+  piVar11 = *(int **)@QString::shared_null;
+  piVar14[4] = 0;
+  iVar10 = *(int *)(iVar12 + iVar10);
+  piVar14[2] = -0x40800000;
+  piVar14[3] = (int)piVar11;
+  piVar14[1] = -0x40800000;
+  *piVar14 = iVar10 + 8;
+  piVar14[4] = (int)piVar11;
+  pQVar15 = operator_new(0x20);
+  MBasicListItem::MBasicListItem((MBasicListItem *)pQVar15,0,0);
+  iVar10 = *(int *)@vtable for RegionHeaderCell;
+  *(int *)(pQVar15 + 0x10) = iVar10 + 0x1c4;
+  *(int *)pQVar15 = iVar10 + 8;
+  *(int *)(pQVar15 + 8) = iVar10 + 0x128;
+  MBasicListItem::titleLabelWidget();
+  QGraphicsWidget::setContentsMargins(@dynamic_2c470,@dynamic_2c470,@dynamic_2c470,@dynamic_2c470);
+  pQVar7 = (QString *)MBasicListItem::titleLabelWidget();
+  pDVar6 = QString("CommonGroupHeaderInverted");
+  MWidgetController::setStyleName(pQVar7);
+  pDVar6 = QString("CommonGroupHeaderPanelInverted");
+  MWidgetController::setStyleName(pQVar15);
+  uVar16 = QGraphicsLayoutItem::effectiveSizeHint(pQVar15 + 0x10,1);
+  iVar10 = *(int *)pQVar15;
+  *(undefined8 *)(piVar14 + 1) = uVar16;
+  (**(code **)(iVar10 + 0x10))(pQVar15);
+  pMVar8 = *(MCellCreator **)(this + 0x1c);
+  *piVar14 = *(int *)@vtable for RegionContentHeaderCreator + 8;
+  MList::setHeaderCreator(pMVar8);
+  MList::setSelectionMode(*(this + 0x1c),1);
+  bVar2 = (bool)RegionModel::RegionModel__instance();
+  MAbstractItemModel::setGrouped(bVar2);
+  MList::setItemModel(*(QAbstractItemModel **)(this + 0x1c));
+  bVar2 = (bool)MList::filtering();
+  MListFilter::setEnabled(bVar2);
+  iVar10 = MList::filtering();
+  MListFilter::setFilterRole(iVar10);
+  uVar9 = MList::filtering();
+  MListFilter::setFilterMode(uVar9,0);
+  MList::setShowGroups(SUB41(*(this + 0x1c),0));
+  MList::filtering();
+  iVar10 = "1filteringVKB()";
+  bVar2 = (bool)MListFilter::editor();
+  MWidget::setVisible(bVar2);
+  connect(*(this + 0x1c),"2panningStarted()",this,"1hideEmptyTextEdit()",0);
+  uVar9 = MList::filtering();
+  connect(uVar9,"2listPannedUpFromTop()",this,iVar12 + iVar10,0);
+  MList::filtering();
+  iVar10 = "1hideVKB()";
+  uVar9 = MListFilter::editor();
+  connect(uVar9,"2textChanged()",this,"1liveFilteringTextChanged()",0);
+  MList::filtering();
+  uVar9 = MListFilter::editor();
+  connect(uVar9,"2returnPressed()",this,iVar12 + iVar10,0);
+  QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
+  MPannableViewport::setWidget((QGraphicsWidget *)this_00);
+  MSheet::setCentralWidget((QGraphicsWidget *)this);
+  connect(this,"2displayEntered()",this,"1displayEnteredSlot()",0);
+  RegionView__addHeader(this);
+  connect(*(this + 0x1c),"2itemClicked (QModelIndex)",this,"1onItemClicked (QModelIndex)",0);
+  MList::setIndexDisplayMode(*(this + 0x1c),3);
+  return;
+}
+
+// ===== 00019de8 RegionView::RegionView()
+
+/* RegionView::RegionView() */
+
+RegionView * __thiscall RegionView::RegionView__RegionView(RegionView *this)
+
+{
+  
+  iVar2 = 0x127a0;
+  MSheet::MSheet((MSheet *)this);
+  iVar1 = @vtable for RegionView;
+  this[0x26] = (RegionView)0x0;
+  iVar2 = *(int *)(iVar2 + 0x19e08 + iVar1);
+  *(this + 0x20) = 0xffffffff;
+  this[0x24] = (RegionView)0x0;
+  this[0x25] = (RegionView)0x0;
+  *(int *)(this + 0x10) = iVar2 + 0x1cc;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x130;
+  RegionView__initWidget(this);
+  return this;
+}
+
+// ===== 00019e64 RegionView::RegionView()
+
+/* RegionView::RegionView() */
+
+RegionView * __thiscall RegionView::RegionView__RegionView(RegionView *this)
+
+{
+  
+  iVar2 = 0x12724;
+  MSheet::MSheet((MSheet *)this);
+  iVar1 = @vtable for RegionView;
+  this[0x26] = (RegionView)0x0;
+  iVar2 = *(int *)(iVar2 + 0x19e84 + iVar1);
+  *(this + 0x20) = 0xffffffff;
+  this[0x24] = (RegionView)0x0;
+  this[0x25] = (RegionView)0x0;
+  *(int *)(this + 0x10) = iVar2 + 0x1cc;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x130;
+  RegionView__initWidget(this);
+  return this;
+}
+
+// ===== 00019ee0 RegionContentItemCreator::RegionContentItemCreator()
+
+/* RegionContentItemCreator::RegionContentItemCreator() */
+
+RegionContentItemCreator * __thiscall
+RegionContentItemCreator::RegionContentItemCreator__RegionContentItemCreator
+          (RegionContentItemCreator *this)
+
+{
+  
+  iVar7 = @QString::shared_null;
+  iVar6 = 0x126a4 + 0x19f04;
+  piVar5 = *(int **)@QString::shared_null;
+  iVar2 = *(int *)@vtable for MAbstractCellCreator<RegionCell>;
+  *(int **)(this + 0xc) = piVar5;
+  *(this + 8) = 0xbf800000;
+  *(int *)this = iVar2 + 8;
+  *(this + 4) = 0xbf800000;
+  *(int **)(this + 0x10) = piVar5;
+  pQVar3 = operator_new(0x20);
+  MBasicListItem::MBasicListItem((MBasicListItem *)pQVar3,0,0);
+  iVar2 = *(int *)@vtable for RegionCell;
+  *(int *)(pQVar3 + 0x10) = iVar2 + 0x1c4;
+  *(int *)pQVar3 = iVar2 + 8;
+  *(int *)(pQVar3 + 8) = iVar2 + 0x128;
+  pQVar4 = (QString *)MBasicListItem::titleLabelWidget();
+  local_3c = QString("CommonSingleTitleInverted");
+  MWidgetController::setStyleName(pQVar4);
+  local_40 = QString("CommonPanelInverted");
+  MWidgetController::setStyleName(pQVar3);
+  uVar8 = QGraphicsLayoutItem::effectiveSizeHint(pQVar3 + 0x10,1);
+  iVar2 = *(int *)pQVar3;
+  *(undefined8 *)(this + 4) = uVar8;
+  (**(code **)(iVar2 + 0x10))(pQVar3);
+  piVar5 = *(int **)(iVar6 + iVar7);
+  iVar7 = *(int *)@vtable for RegionContentItemCreator;
+  *(int **)(this + 0x14) = piVar5;
+  *(int *)this = iVar7 + 8;
+  *(int **)(this + 0x18) = piVar5;
+  local_2c[0] = QString("CommonSingleTitleAccented");
+  MTheme::style("MLabelStyle",(QString *)local_2c);
+  iVar7 = QMetaObject::cast(*(QObject **)@MLabelStyle::staticMetaObject);
+  if (iVar7 != 0) {
+    MLabelStyle::color();
+    QColor::name();
+    QString::fromAscii(&local_34,"<style> hi { color: ");
+    QString::append((QString *)&local_34);
+    local_38 = local_34;
+    QString::fromAscii(&local_44,"; font-weight: bold; text-decoration: underline; } </style>");
+    QString::append((QString *)&local_38);
+    QString::operator=((QString *)(this + 0x18),(QString *)&local_38);
+  }
+  return this;
+}
+
+// ===== 0001a3a8 RegionContentItemCreator::createCell(QModelIndex const&, MWidgetRecycler&) const
+
+/* RegionContentItemCreator::createCell(QModelIndex const&, MWidgetRecycler&) const */
+
+QString * __thiscall
+RegionContentItemCreator::RegionContentItemCreator__createCell
+          (RegionContentItemCreator *this,QModelIndex *param_1,MWidgetRecycler *param_2)
+
+{
+  
+  iVar6 = 0x121e0 + 0x1a3c8;
+  pDVar2 = (Data *)QString::fromAscii_helper(*(char **)(*(int *)@RegionCell::staticMetaObject + 4),-1);
+  iVar3 = MWidgetRecycler::take((QString *)param_2);
+  pQVar4 = (QString *)0x0;
+  if (iVar3 != 0) {
+    pQVar4 = (QString *)
+             __dynamic_cast(iVar3,*@typeinfo for MWidget,
+                            *@typeinfo for RegionCell,0);
+  }
+  if (pQVar4 == (QString *)0x0) {
+    pQVar4 = operator_new(0x20);
+    MBasicListItem::MBasicListItem((MBasicListItem *)pQVar4,0,0);
+    iVar3 = *(int *)@vtable for RegionCell;
+    *(int *)(pQVar4 + 0x10) = iVar3 + 0x1c4;
+    *(int *)pQVar4 = iVar3 + 8;
+    *(int *)(pQVar4 + 8) = iVar3 + 0x128;
+    pQVar5 = (QString *)MBasicListItem::titleLabelWidget();
+    pDVar2 = QString("CommonSingleTitleInverted");
+    MWidgetController::setStyleName(pQVar5);
+    pDVar2 = QString("CommonPanelInverted");
+    MWidgetController::setStyleName(pQVar4);
+    MWidgetController::setLayoutPosition(pQVar4,5);
+  }
+  (**(code **)(*(int *)this + 0xc))(this,param_1,pQVar4);
+  return pQVar4;
+}
+
+// ===== 0001a5d0 RegionContentHeaderCreator::createCell(QModelIndex const&, MWidgetRecycler&) const
+
+/* RegionContentHeaderCreator::createCell(QModelIndex const&, MWidgetRecycler&) const */
+
+QString * __thiscall
+RegionContentHeaderCreator::RegionContentHeaderCreator__createCell
+          (RegionContentHeaderCreator *this,QModelIndex *param_1,MWidgetRecycler *param_2)
+
+{
+  
+  iVar6 = 0x11fb8 + 0x1a5f0;
+  pDVar2 = (Data *)QString::fromAscii_helper(*(char **)(*(int *)@RegionHeaderCell::staticMetaObject + 4),-1);
+  iVar3 = MWidgetRecycler::take((QString *)param_2);
+  pQVar4 = (QString *)0x0;
+  if (iVar3 != 0) {
+    pQVar4 = (QString *)
+             __dynamic_cast(iVar3,*@typeinfo for MWidget,
+                            *@typeinfo for RegionHeaderCell,0);
+  }
+  if (pQVar4 == (QString *)0x0) {
+    pQVar4 = operator_new(0x20);
+    MBasicListItem::MBasicListItem((MBasicListItem *)pQVar4,0,0);
+    iVar3 = *(int *)@vtable for RegionHeaderCell;
+    *(int *)(pQVar4 + 0x10) = iVar3 + 0x1c4;
+    *(int *)pQVar4 = iVar3 + 8;
+    *(int *)(pQVar4 + 8) = iVar3 + 0x128;
+    MBasicListItem::titleLabelWidget();
+    QGraphicsWidget::setContentsMargins(@dynamic_2c470,@dynamic_2c470,@dynamic_2c470,@dynamic_2c470);
+    pQVar5 = (QString *)MBasicListItem::titleLabelWidget();
+    pDVar2 = QString("CommonGroupHeaderInverted");
+    MWidgetController::setStyleName(pQVar5);
+    pDVar2 = QString("CommonGroupHeaderPanelInverted");
+    MWidgetController::setStyleName(pQVar4);
+    MWidgetController::setLayoutPosition(pQVar4,5);
+  }
+  (**(code **)(*(int *)this + 0xc))(this,param_1,pQVar4);
+  return pQVar4;
+}
+
+// ===== 0001a818 MCellCreator::~MCellCreator()
+
+/* MCellCreator::~MCellCreator() */
+
+void __thiscall MCellCreator::MCellCreator__D_MCellCreator(MCellCreator *this)
+
+{
+  *(int *)this = *(int *)(0x11d80 + 0x1a828 + @vtable for MCellCreator) + 8;
+  return;
+}
+
+// ===== 0001a84c MStylableWidget::styleType() const
+
+/* MStylableWidget::styleType() const */
+
+int MStylableWidget::MStylableWidget__styleType(void)
+
+{
+  return 0x11d4c + 0x1a85c + "MWidgetStyle";
+}
+
+// ===== 0001a878 MAbstractCellCreator<RegionCell>::cellSize() const
+
+/* MAbstractCellCreator<RegionCell>::cellSize() const */
+
+undefined8 __thiscall
+MAbstractCellCreator<RegionCell>::MAbstractCellCreator_RegionCell___cellSize
+          (MAbstractCellCreator<RegionCell> *this)
+
+{
+  return *(undefined8 *)(this + 4);
+}
+
+// ===== 0001a8a8 MAbstractCellCreator<RegionHeaderCell>::cellSize() const
+
+/* MAbstractCellCreator<RegionHeaderCell>::cellSize() const */
+
+undefined8 __thiscall
+MAbstractCellCreator<RegionHeaderCell>::MAbstractCellCreator_RegionHeaderCell___cellSize
+          (MAbstractCellCreator<RegionHeaderCell> *this)
+
+{
+  return *(undefined8 *)(this + 4);
+}
+
+// ===== 0001a8d8 MWidgetNullCreator<RegionView>::create() const
+
+/* MWidgetNullCreator<RegionView>::create() const */
+
+undefined4 MWidgetNullCreator<RegionView>::MWidgetNullCreator_RegionView___create(void)
+
+{
+  return 0;
+}
+
+// ===== 0001a8f0 MWidgetNullCreator<RegionView>::metaObject() const
+
+/* MWidgetNullCreator<RegionView>::metaObject() const */
+
+undefined4 MWidgetNullCreator<RegionView>::MWidgetNullCreator_RegionView___metaObject(void)
+
+{
+  return *(0x11ca8 + 0x1a900 + @RegionView::staticMetaObject);
+}
+
+// ===== 0001a91c MCellCreator::~MCellCreator()
+
+/* MCellCreator::~MCellCreator() */
+
+MCellCreator * __thiscall MCellCreator::MCellCreator__D_MCellCreator(MCellCreator *this)
+
+{
+  *(int *)this = *(int *)(0x11c78 + 0x1a930 + @vtable for MCellCreator) + 8;
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0001a954 MWidgetNullCreator<RegionView>::~MWidgetNullCreator()
+
+/* MWidgetNullCreator<RegionView>::~MWidgetNullCreator() */
+
+MWidgetNullCreator<RegionView> * __thiscall
+MWidgetNullCreator<RegionView>::MWidgetNullCreator_RegionView___D_MWidgetNullCreator
+          (MWidgetNullCreator<RegionView> *this)
+
+{
+  *(int *)this = *(int *)(0x11c40 + 0x1a968 + @vtable for MWidgetNullCreator<RegionView>) + 8;
+  MWidgetCreatorBase::~MWidgetCreatorBase((MWidgetCreatorBase *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0001a994 MWidgetNullCreator<RegionView>::~MWidgetNullCreator()
+
+/* MWidgetNullCreator<RegionView>::~MWidgetNullCreator() */
+
+MWidgetNullCreator<RegionView> * __thiscall
+MWidgetNullCreator<RegionView>::MWidgetNullCreator_RegionView___D_MWidgetNullCreator
+          (MWidgetNullCreator<RegionView> *this)
+
+{
+  *(int *)this = *(int *)(0x11c00 + 0x1a9a8 + @vtable for MWidgetNullCreator<RegionView>) + 8;
+  MWidgetCreatorBase::~MWidgetCreatorBase((MWidgetCreatorBase *)this);
+  return this;
+}
+
+// ===== 0001a9cc QList<QModelIndex>::free(QListData::Data*)
+
+/* QList<QModelIndex>::free(QListData::Data*) */
+
+void __thiscall QList<QModelIndex>::QList_QModelIndex___free(QList<QModelIndex> *this,Data *param_1)
+
+{
+  
+  pDVar4 = param_1 + *(int *)(param_1 + 8) * 4 + 0x14;
+  pDVar2 = param_1 + *(int *)(param_1 + 0xc) * 4 + 0x14;
+  if (pDVar4 != pDVar2) {
+    pvVar1 = *(void **)(pDVar2 + -4);
+    if (pvVar1 != (void *)0x0) {
+      *((int)pvVar1 + 8) = 0;
+      *((int)pvVar1 + 0xc) = 0;
+      operator_delete(pvVar1);
+    }
+    pDVar3 = pDVar2 + -4;
+    if (pDVar4 != pDVar3) {
+      if ((int)(pDVar2 + (-4 - (int)pDVar4)) * 0x20000000 < 0) {
+        pvVar1 = *(void **)(pDVar2 + -8);
+        if (pvVar1 != (void *)0x0) {
+          *((int)pvVar1 + 8) = 0;
+          *((int)pvVar1 + 0xc) = 0;
+          operator_delete(pvVar1);
+        }
+        pDVar3 = pDVar2 + -8;
+        if (pDVar4 == pDVar3) goto LAB_0001aaa4;
+      }
+      do {
+        pvVar1 = *(void **)(pDVar3 + -4);
+        if (pvVar1 != (void *)0x0) {
+          *((int)pvVar1 + 8) = 0;
+          *((int)pvVar1 + 0xc) = 0;
+          operator_delete(pvVar1);
+        }
+        pvVar1 = *(void **)(pDVar3 + -8);
+        if (pvVar1 != (void *)0x0) {
+          *((int)pvVar1 + 8) = 0;
+          *((int)pvVar1 + 0xc) = 0;
+          operator_delete(pvVar1);
+        }
+        pDVar3 = pDVar3 + -8;
+      } while (pDVar4 != pDVar3);
+    }
+  }
+LAB_0001aaa4:
+  if (*(int *)param_1 == 0) {
+    qFree(param_1);
+    return;
+  }
+  return;
+}
+
+// ===== 0001aabc QList<QModelIndex>::detach_helper(int)
+
+/* QList<QModelIndex>::detach_helper(int) */
+
+void QList<QModelIndex>::QList_QModelIndex___detach_helper(int param_1)
+
+{
+  
+  iVar9 = *(int *)param_1;
+  iVar10 = *(int *)(iVar9 + 8);
+  pDVar2 = (Data *)QListData::detach(param_1);
+  iVar4 = *(int *)param_1;
+  iVar12 = iVar4 + *(int *)(iVar4 + 8) * 4;
+  puVar14 = (iVar4 + *(int *)(iVar4 + 0xc) * 4 + 0x14);
+  puVar13 = (iVar12 + 0x14);
+  if (puVar13 != puVar14) {
+    puVar7 = (iVar12 + 0x18);
+    puVar11 = (iVar9 + iVar10 * 4 + 0x14);
+    iVar4 = 0;
+    puVar8 = puVar7;
+    if (((int)puVar14 - (int)puVar7 & 4U) != 0) {
+      puVar3 = operator_new(0x10);
+      puVar16 = *puVar11;
+      iVar4 = 4;
+      puVar8 = (iVar12 + 0x1c);
+      uVar15 = puVar16[2];
+      uVar5 = puVar16[3];
+      uVar6 = puVar16[1];
+      *puVar3 = *puVar16;
+      puVar3[1] = uVar6;
+      puVar3[2] = uVar15;
+      puVar3[3] = uVar5;
+      *puVar13 = puVar3;
+      puVar13 = puVar7;
+    }
+    while( true ) {
+      puVar7 = operator_new(0x10);
+      puVar3 = *(undefined4 **)((int)puVar11 + iVar4);
+      uVar5 = *puVar3;
+      uVar6 = puVar3[1];
+      uVar15 = puVar3[3];
+      puVar7[2] = puVar3[2];
+      *puVar7 = uVar5;
+      *puVar13 = puVar7;
+      puVar7[1] = uVar6;
+      puVar7[3] = uVar15;
+      if (puVar14 == puVar8) break;
+      puVar13 = puVar8 + 1;
+      puVar7 = operator_new(0x10);
+      puVar3 = *(undefined4 **)((int)puVar11 + iVar4 + 4);
+      iVar4 = iVar4 + 8;
+      uVar6 = puVar3[3];
+      uVar5 = *puVar3;
+      uVar15 = puVar3[1];
+      puVar7[2] = puVar3[2];
+      *puVar8 = puVar7;
+      puVar8 = puVar8 + 2;
+      *puVar7 = uVar5;
+      puVar7[1] = uVar15;
+      puVar7[3] = uVar6;
+    }
+  }
+  if (iVar4 + -1 == 0) {
+    QList_QModelIndex___free((QList<QModelIndex> *)param_1,pDVar2);
+    return;
+  }
+  return;
+}
+
+// ===== 0001ac70 non-virtual thunk to TitleWidget::~TitleWidget()
+
+/* non-virtual thunk to TitleWidget::~TitleWidget() */
+
+void __thiscall TitleWidget::non_virtual_thunk_to_TitleWidget__D_TitleWidget(TitleWidget *this)
+
+{
+  TitleWidget__D_TitleWidget(this + -0x10);
+  return;
+}
+
+// ===== 0001ac78 non-virtual thunk to TitleWidget::~TitleWidget()
+
+/* non-virtual thunk to TitleWidget::~TitleWidget() */
+
+void __thiscall TitleWidget::non_virtual_thunk_to_TitleWidget__D_TitleWidget(TitleWidget *this)
+
+{
+  TitleWidget__D_TitleWidget(this + -8);
+  return;
+}
+
+// ===== 0001ac80 TitleWidget::~TitleWidget()
+
+/* TitleWidget::~TitleWidget() */
+
+TitleWidget * __thiscall TitleWidget::TitleWidget__D_TitleWidget(TitleWidget *this)
+
+{
+  
+  iVar1 = *(int *)(0x11910 + 0x1ac98 + @vtable for TitleWidget);
+  *(int *)(this + 0x10) = iVar1 + 0x1d4;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x138;
+  MStylableWidget::~MStylableWidget((MStylableWidget *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0001acd0 non-virtual thunk to TitleWidget::~TitleWidget()
+
+/* non-virtual thunk to TitleWidget::~TitleWidget() */
+
+void __thiscall TitleWidget::non_virtual_thunk_to_TitleWidget__D_TitleWidget(TitleWidget *this)
+
+{
+  TitleWidget__D_TitleWidget(this + -0x10);
+  return;
+}
+
+// ===== 0001acd8 non-virtual thunk to TitleWidget::~TitleWidget()
+
+/* non-virtual thunk to TitleWidget::~TitleWidget() */
+
+void __thiscall TitleWidget::non_virtual_thunk_to_TitleWidget__D_TitleWidget(TitleWidget *this)
+
+{
+  TitleWidget__D_TitleWidget(this + -8);
+  return;
+}
+
+// ===== 0001ace0 TitleWidget::~TitleWidget()
+
+/* TitleWidget::~TitleWidget() */
+
+TitleWidget * __thiscall TitleWidget::TitleWidget__D_TitleWidget(TitleWidget *this)
+
+{
+  
+  iVar1 = *(int *)(0x118b0 + 0x1acf8 + @vtable for TitleWidget);
+  *(int *)(this + 0x10) = iVar1 + 0x1d4;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x138;
+  MStylableWidget::~MStylableWidget((MStylableWidget *)this);
+  return this;
+}
+
+// ===== 0001ad28 MStylableWidget::createStyleContainer() const
+
+/* MStylableWidget::createStyleContainer() const */
+
+MWidgetStyleContainer * MStylableWidget::MStylableWidget__createStyleContainer(void)
+
+{
+  
+  this = operator_new(8);
+  MWidgetStyleContainer::MWidgetStyleContainer(this);
+  return this;
+}
+
+// ===== 0001ad5c QList<MSortFilterProxyModel const*>::detach_helper(int)
+
+/* QList<MSortFilterProxyModel const*>::detach_helper(int) */
+
+void QList<MSortFilterProxyModel_const*>::QList_MSortFilterProxyModel_const____detach_helper
+               (int param_1)
+
+{
+  
+  iVar5 = *(int *)param_1;
+  iVar3 = *(int *)(iVar5 + 8);
+  piVar2 = (int *)QListData::detach(param_1);
+  iVar6 = *(int *)param_1;
+  __src = (void *)(iVar5 + iVar3 * 4 + 0x14);
+  __dest = (void *)(iVar6 + *(int *)(iVar6 + 8) * 4 + 0x14);
+  if ((__src != __dest) &&
+     (uVar4 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14) - (int)__dest, 3 < (int)uVar4)) {
+    memcpy(__dest,__src,uVar4 & 0xfffffffc);
+  }
+  if (iVar3 + -1 != 0) {
+    return;
+  }
+  if (*piVar2 == 0) {
+    qFree(piVar2);
+    return;
+  }
+  return;
+}
+
+// ===== 0001adf0 QList<MSortFilterProxyModel const*>::append(MSortFilterProxyModel const* const&)
+
+/* QList<MSortFilterProxyModel const*>::append(MSortFilterProxyModel const* const&) */
+
+void __thiscall
+QList<MSortFilterProxyModel_const*>::QList_MSortFilterProxyModel_const____append
+          (QList<MSortFilterProxyModel_const*> *this,MSortFilterProxyModel **param_1)
+
+{
+  
+  piVar5 = *(int **)this;
+  if (*piVar5 == 1) {
+    pMVar8 = *param_1;
+    puVar3 = QListData::append();
+    *puVar3 = pMVar8;
+  }
+  else {
+    local_24[0] = 0x7fffffff;
+    iVar7 = piVar5[2];
+    piVar2 = (int *)QListData::detach_grow((int *)this,(int)local_24);
+    iVar6 = *(int *)this;
+    piVar5 = piVar5 + iVar7 + 5;
+    __n = local_24[0] * 4;
+    iVar7 = *(int *)(iVar6 + 8) + 4;
+    __dest = (int *)(iVar6 + iVar7 * 4 + 4);
+    if ((piVar5 != __dest) && (3 < (int)__n)) {
+      memcpy(__dest,piVar5,__n);
+      iVar6 = *(int *)this;
+      __n = local_24[0] << 2;
+      iVar7 = *(int *)(iVar6 + 8) + 4;
+    }
+    __dest_00 = (void *)(iVar6 + iVar7 * 4 + local_24[0] * 4 + 8);
+    if ((__dest_00 != (void *)((int)piVar5 + __n)) &&
+       (uVar4 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14) - (int)__dest_00, 3 < (int)uVar4)) {
+      memcpy(__dest_00,(void *)((int)piVar5 + __n),uVar4 & 0xfffffffc);
+    }
+    if ((iVar6 + -1 == 0) && (*piVar2 == 0)) {
+      qFree(piVar2);
+    }
+    *(MSortFilterProxyModel **)
+     (*(int *)this + *(int *)(*(int *)this + 8) * 4 + 0x14 + local_24[0] * 4) = *param_1;
+  }
+  return;
+}
+
+// ===== 0001af44 MAbstractCellCreator<RegionCell>::~MAbstractCellCreator()
+
+/* MAbstractCellCreator<RegionCell>::~MAbstractCellCreator() */
+
+MAbstractCellCreator<RegionCell> * __thiscall
+MAbstractCellCreator<RegionCell>::MAbstractCellCreator_RegionCell___D_MAbstractCellCreator
+          (MAbstractCellCreator<RegionCell> *this)
+
+{
+  
+  iVar4 = 0x1164c + 0x1af5c;
+  piVar3 = *(int **)(this + 0x10);
+  *(int *)this = *(int *)@vtable for MAbstractCellCreator<RegionCell> + 8;
+  piVar3 = *(int **)(this + 0xc);
+  *(int *)this = *(int *)@vtable for MCellCreator + 8;
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0001b018 MAbstractCellCreator<RegionCell>::~MAbstractCellCreator()
+
+/* MAbstractCellCreator<RegionCell>::~MAbstractCellCreator() */
+
+MAbstractCellCreator<RegionCell> * __thiscall
+MAbstractCellCreator<RegionCell>::MAbstractCellCreator_RegionCell___D_MAbstractCellCreator
+          (MAbstractCellCreator<RegionCell> *this)
+
+{
+  
+  iVar4 = 0x11578 + 0x1b030;
+  piVar3 = *(int **)(this + 0x10);
+  *(int *)this = *(int *)@vtable for MAbstractCellCreator<RegionCell> + 8;
+  piVar3 = *(int **)(this + 0xc);
+  if (iVar2 + -1 == 0) {
+    QString::free(*(Data **)(this + 0xc));
+    *(int *)this = *(int *)@vtable for MCellCreator + 8;
+    return this;
+  }
+  *(int *)this = *(int *)@vtable for MCellCreator + 8;
+  return this;
+}
+
+// ===== 0001b0f8 RegionContentHeaderCreator::~RegionContentHeaderCreator()
+
+/* RegionContentHeaderCreator::~RegionContentHeaderCreator() */
+
+RegionContentHeaderCreator * __thiscall
+RegionContentHeaderCreator::RegionContentHeaderCreator__D_RegionContentHeaderCreator
+          (RegionContentHeaderCreator *this)
+
+{
+  
+  iVar4 = 0x11498 + 0x1b110;
+  piVar3 = *(int **)(this + 0x10);
+  *(int *)this = *(int *)@vtable for MAbstractCellCreator<RegionHeaderCell> + 8;
+  piVar3 = *(int **)(this + 0xc);
+  *(int *)this = *(int *)@vtable for MCellCreator + 8;
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0001b1cc MAbstractCellCreator<RegionHeaderCell>::~MAbstractCellCreator()
+
+/* MAbstractCellCreator<RegionHeaderCell>::~MAbstractCellCreator() */
+
+MAbstractCellCreator<RegionHeaderCell> * __thiscall
+MAbstractCellCreator<RegionHeaderCell>::
+MAbstractCellCreator_RegionHeaderCell___D_MAbstractCellCreator
+          (MAbstractCellCreator<RegionHeaderCell> *this)
+
+{
+  
+  iVar4 = 0x113c4 + 0x1b1e4;
+  piVar3 = *(int **)(this + 0x10);
+  *(int *)this = *(int *)@vtable for MAbstractCellCreator<RegionHeaderCell> + 8;
+  piVar3 = *(int **)(this + 0xc);
+  *(int *)this = *(int *)@vtable for MCellCreator + 8;
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0001b2a0 MAbstractCellCreator<RegionHeaderCell>::~MAbstractCellCreator()
+
+/* MAbstractCellCreator<RegionHeaderCell>::~MAbstractCellCreator() */
+
+MAbstractCellCreator<RegionHeaderCell> * __thiscall
+MAbstractCellCreator<RegionHeaderCell>::
+MAbstractCellCreator_RegionHeaderCell___D_MAbstractCellCreator
+          (MAbstractCellCreator<RegionHeaderCell> *this)
+
+{
+  
+  iVar4 = 0x112f0 + 0x1b2b8;
+  piVar3 = *(int **)(this + 0x10);
+  *(int *)this = *(int *)@vtable for MAbstractCellCreator<RegionHeaderCell> + 8;
+  piVar3 = *(int **)(this + 0xc);
+  if (iVar2 + -1 == 0) {
+    QString::free(*(Data **)(this + 0xc));
+    *(int *)this = *(int *)@vtable for MCellCreator + 8;
+    return this;
+  }
+  *(int *)this = *(int *)@vtable for MCellCreator + 8;
+  return this;
+}
+
+// ===== 0001b380 MAbstractCellCreator<RegionCell>::~MAbstractCellCreator()
+
+/* MAbstractCellCreator<RegionCell>::~MAbstractCellCreator() */
+
+MAbstractCellCreator<RegionCell> * __thiscall
+MAbstractCellCreator<RegionCell>::MAbstractCellCreator_RegionCell___D_MAbstractCellCreator
+          (MAbstractCellCreator<RegionCell> *this)
+
+{
+  
+  iVar4 = 0x11210 + 0x1b398;
+  piVar3 = *(int **)(this + 0x10);
+  *(int *)this = *(int *)@vtable for MAbstractCellCreator<RegionCell> + 8;
+  piVar3 = *(int **)(this + 0xc);
+  if (iVar2 + -1 == 0) {
+    QString::free(*(Data **)(this + 0xc));
+    *(int *)this = *(int *)@vtable for MCellCreator + 8;
+    return this;
+  }
+  *(int *)this = *(int *)@vtable for MCellCreator + 8;
+  return this;
+}
+
+// ===== 0001b460 MAbstractCellCreator<RegionCell>::createCell(QModelIndex const&, MWidgetRecycler&) const
+
+/* MAbstractCellCreator<RegionCell>::createCell(QModelIndex const&, MWidgetRecycler&) const */
+
+QString * __thiscall
+MAbstractCellCreator<RegionCell>::MAbstractCellCreator_RegionCell___createCell
+          (MAbstractCellCreator<RegionCell> *this,QModelIndex *param_1,MWidgetRecycler *param_2)
+
+{
+  
+  iVar6 = 0x11128 + 0x1b480;
+  pDVar2 = (Data *)QString::fromAscii_helper(*(char **)(*(int *)@RegionCell::staticMetaObject + 4),-1);
+  pQVar3 = (QString *)MWidgetRecycler::take((QString *)param_2);
+  if (pQVar3 == (QString *)0x0) {
+    pQVar3 = operator_new(0x20);
+    MBasicListItem::MBasicListItem((MBasicListItem *)pQVar3,0,0);
+    iVar5 = *(int *)@vtable for RegionCell;
+    *(int *)(pQVar3 + 0x10) = iVar5 + 0x1c4;
+    *(int *)pQVar3 = iVar5 + 8;
+    *(int *)(pQVar3 + 8) = iVar5 + 0x128;
+    pQVar4 = (QString *)MBasicListItem::titleLabelWidget();
+    pDVar2 = QString("CommonSingleTitleInverted");
+    MWidgetController::setStyleName(pQVar4);
+    pDVar2 = QString("CommonPanelInverted");
+    MWidgetController::setStyleName(pQVar3);
+    if (*(int *)(*(int *)(this + 0xc) + 8) != 0) {
+      MWidgetController::setViewType(pQVar3);
+    }
+    if (*(int *)(*(int *)(this + 0x10) + 8) != 0) {
+      (**(code **)(*(int *)pQVar3 + 0xac))(pQVar3,this + 0x10);
+    }
+  }
+  (**(code **)(*(int *)this + 0xc))(this,param_1,pQVar3);
+  return pQVar3;
+}
+
+// ===== 0001b698 MAbstractCellCreator<RegionHeaderCell>::createCell(QModelIndex const&, MWidgetRecycler&) const
+
+/* MAbstractCellCreator<RegionHeaderCell>::createCell(QModelIndex const&, MWidgetRecycler&) const */
+
+QString * __thiscall
+MAbstractCellCreator<RegionHeaderCell>::MAbstractCellCreator_RegionHeaderCell___createCell
+          (MAbstractCellCreator<RegionHeaderCell> *this,QModelIndex *param_1,
+          MWidgetRecycler *param_2)
+
+{
+  
+  iVar6 = 0x10ef0 + 0x1b6b8;
+  pDVar2 = (Data *)QString::fromAscii_helper(*(char **)(*(int *)@RegionHeaderCell::staticMetaObject + 4),-1);
+  pQVar3 = (QString *)MWidgetRecycler::take((QString *)param_2);
+  if (pQVar3 == (QString *)0x0) {
+    pQVar3 = operator_new(0x20);
+    MBasicListItem::MBasicListItem((MBasicListItem *)pQVar3,0,0);
+    iVar5 = *(int *)@vtable for RegionHeaderCell;
+    *(int *)(pQVar3 + 0x10) = iVar5 + 0x1c4;
+    *(int *)pQVar3 = iVar5 + 8;
+    *(int *)(pQVar3 + 8) = iVar5 + 0x128;
+    MBasicListItem::titleLabelWidget();
+    QGraphicsWidget::setContentsMargins(@dynamic_2c470,@dynamic_2c470,@dynamic_2c470,@dynamic_2c470);
+    pQVar4 = (QString *)MBasicListItem::titleLabelWidget();
+    pDVar2 = QString("CommonGroupHeaderInverted");
+    MWidgetController::setStyleName(pQVar4);
+    pDVar2 = QString("CommonGroupHeaderPanelInverted");
+    MWidgetController::setStyleName(pQVar3);
+    if (*(int *)(*(int *)(this + 0xc) + 8) != 0) {
+      MWidgetController::setViewType(pQVar3);
+    }
+    if (*(int *)(*(int *)(this + 0x10) + 8) != 0) {
+      (**(code **)(*(int *)pQVar3 + 0xac))(pQVar3,this + 0x10);
+    }
+  }
+  (**(code **)(*(int *)this + 0xc))(this,param_1,pQVar3);
+  return pQVar3;
+}
+
+// ===== 0001b8f0 RegionContentHeaderCreator::~RegionContentHeaderCreator()
+
+/* RegionContentHeaderCreator::~RegionContentHeaderCreator() */
+
+RegionContentHeaderCreator * __thiscall
+RegionContentHeaderCreator::RegionContentHeaderCreator__D_RegionContentHeaderCreator
+          (RegionContentHeaderCreator *this)
+
+{
+  
+  iVar4 = 0x10ca0 + 0x1b908;
+  piVar3 = *(int **)(this + 0x10);
+  *(int *)this = *(int *)@vtable for MAbstractCellCreator<RegionHeaderCell> + 8;
+  piVar3 = *(int **)(this + 0xc);
+  if (iVar2 + -1 == 0) {
+    QString::free(*(Data **)(this + 0xc));
+    *(int *)this = *(int *)@vtable for MCellCreator + 8;
+    return this;
+  }
+  *(int *)this = *(int *)@vtable for MCellCreator + 8;
+  return this;
+}
+
+// ===== 0001b9d0 RegionContentItemCreator::~RegionContentItemCreator()
+
+/* RegionContentItemCreator::~RegionContentItemCreator() */
+
+RegionContentItemCreator * __thiscall
+RegionContentItemCreator::RegionContentItemCreator__D_RegionContentItemCreator
+          (RegionContentItemCreator *this)
+
+{
+  
+  iVar4 = 0x10bc0 + 0x1b9e8;
+  piVar3 = *(int **)(this + 0x18);
+  *(int *)this = *(int *)@vtable for RegionContentItemCreator + 8;
+  piVar3 = *(int **)(this + 0x14);
+  piVar3 = *(int **)(this + 0x10);
+  *(int *)this = *(int *)@vtable for MAbstractCellCreator<RegionCell> + 8;
+  piVar3 = *(int **)(this + 0xc);
+  *(int *)this = *(int *)@vtable for MCellCreator + 8;
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0001bb34 RegionContentItemCreator::~RegionContentItemCreator()
+
+/* RegionContentItemCreator::~RegionContentItemCreator() */
+
+RegionContentItemCreator * __thiscall
+RegionContentItemCreator::RegionContentItemCreator__D_RegionContentItemCreator
+          (RegionContentItemCreator *this)
+
+{
+  
+  iVar4 = 0x10a5c + 0x1bb4c;
+  piVar3 = *(int **)(this + 0x18);
+  *(int *)this = *(int *)@vtable for RegionContentItemCreator + 8;
+  piVar3 = *(int **)(this + 0x14);
+  piVar3 = *(int **)(this + 0x10);
+  *(int *)this = *(int *)@vtable for MAbstractCellCreator<RegionCell> + 8;
+  piVar3 = *(int **)(this + 0xc);
+  if (iVar2 + -1 == 0) {
+    QString::free(*(Data **)(this + 0xc));
+    *(int *)this = *(int *)@vtable for MCellCreator + 8;
+    return this;
+  }
+  *(int *)this = *(int *)@vtable for MCellCreator + 8;
+  return this;
+}
+

@@ -1,0 +1,6 @@
+#!/bin/sh
+# ./run TARGET TOOL ARGS...: run tools/TOOL(.py) in the directory of a target
+T=$1; S=${2%.py}; shift 2
+cd "$(dirname "$0")/$T" || exit 1
+if [ -f "../tools/$S.sh" ]; then exec sh "../tools/$S.sh" "$@"; fi
+exec python3 "../tools/$S.py" "$@"

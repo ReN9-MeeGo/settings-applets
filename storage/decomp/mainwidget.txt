@@ -1,0 +1,307 @@
+// ===== 0000e8b4 MainWidget::displayLuserDataPage()
+
+/* MainWidget::displayLuserDataPage() */
+
+void __thiscall MainWidget::MainWidget__displayLuserDataPage(MainWidget *this)
+
+{
+  (*(code *)PTR_changeWidget_00028530)(this,2);
+  return;
+}
+
+// ===== 0000e8cc MainWidget::displayAppDataPage()
+
+/* MainWidget::displayAppDataPage() */
+
+void __thiscall MainWidget::MainWidget__displayAppDataPage(MainWidget *this)
+
+{
+  (*(code *)PTR_changeWidget_00028530)(this,1);
+  return;
+}
+
+// ===== 0000e8e4 MainWidget::usbModeChanged()
+
+/* MainWidget::usbModeChanged() */
+
+void __thiscall MainWidget::MainWidget__usbModeChanged(MainWidget *this)
+
+{
+  StorageData::StorageData__updateUsage(*(StorageData **)(this + 0x24));
+  return;
+}
+
+// ===== 0000e8fc non-virtual thunk to MainWidget::~MainWidget()
+
+/* non-virtual thunk to MainWidget::~MainWidget() */
+
+void __thiscall MainWidget::non_virtual_thunk_to_MainWidget__D_MainWidget(MainWidget *this)
+
+{
+  MainWidget__D_MainWidget(this + -0x10);
+  return;
+}
+
+// ===== 0000e904 non-virtual thunk to MainWidget::~MainWidget()
+
+/* non-virtual thunk to MainWidget::~MainWidget() */
+
+void __thiscall MainWidget::non_virtual_thunk_to_MainWidget__D_MainWidget(MainWidget *this)
+
+{
+  MainWidget__D_MainWidget(this + -8);
+  return;
+}
+
+// ===== 0000e90c MainWidget::~MainWidget()
+
+/* MainWidget::~MainWidget() */
+
+MainWidget * __thiscall MainWidget::MainWidget__D_MainWidget(MainWidget *this)
+
+{
+  
+  iVar1 = *(int *)(0x19aec + 0xe924 + @vtable for MainWidget);
+  *(int *)(this + 0x10) = iVar1 + 0x1a8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x10c;
+  DcpWidget::~DcpWidget((DcpWidget *)this);
+  return this;
+}
+
+// ===== 0000e954 MainWidget::~MainWidget()
+
+/* MainWidget::~MainWidget() */
+
+MainWidget * __thiscall MainWidget::MainWidget__D_MainWidget(MainWidget *this)
+
+{
+  
+  iVar1 = *(int *)(0x19aa4 + 0xe96c + @vtable for MainWidget);
+  *(int *)(this + 0x10) = iVar1 + 0x1a8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x10c;
+  DcpWidget::~DcpWidget((DcpWidget *)this);
+  return this;
+}
+
+// ===== 0000e99c non-virtual thunk to MainWidget::~MainWidget()
+
+/* non-virtual thunk to MainWidget::~MainWidget() */
+
+void __thiscall MainWidget::non_virtual_thunk_to_MainWidget__D_MainWidget(MainWidget *this)
+
+{
+  MainWidget__D_MainWidget(this + -0x10);
+  return;
+}
+
+// ===== 0000e9a4 non-virtual thunk to MainWidget::~MainWidget()
+
+/* non-virtual thunk to MainWidget::~MainWidget() */
+
+void __thiscall MainWidget::non_virtual_thunk_to_MainWidget__D_MainWidget(MainWidget *this)
+
+{
+  MainWidget__D_MainWidget(this + -8);
+  return;
+}
+
+// ===== 0000e9ac MainWidget::~MainWidget()
+
+/* MainWidget::~MainWidget() */
+
+MainWidget * __thiscall MainWidget::MainWidget__D_MainWidget(MainWidget *this)
+
+{
+  
+  iVar1 = *(int *)(0x19a4c + 0xe9c4 + @vtable for MainWidget);
+  *(int *)(this + 0x10) = iVar1 + 0x1a8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x10c;
+  DcpWidget::~DcpWidget((DcpWidget *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0000e9fc MainWidget::invokePkgDamager()
+
+/* MainWidget::invokePkgDamager() */
+
+void __thiscall MainWidget::MainWidget__invokePkgDamager(MainWidget *this)
+
+{
+  
+  pDVar2 = (Data *)QString::fromAscii_helper((0x199f4 + 0xea1c + "Manage applications"),-1);
+  DcpWidget::activatePluginByName((QString *)this);
+  return;
+}
+
+// ===== 0000ea84 MainWidget::MainWidget(QGraphicsWidget*)
+
+/* MainWidget::MainWidget(QGraphicsWidget*) */
+
+MainWidget * __thiscall
+MainWidget::MainWidget__MainWidget(MainWidget *this,QGraphicsWidget *param_1)
+
+{
+  
+  iVar7 = @vtable for MainWidget;
+  iVar9 = 0x19974 + 0xea9c;
+  DcpWidget::DcpWidget((DcpWidget *)this,param_1);
+  iVar7 = *(int *)(iVar9 + iVar7);
+  *(int *)(this + 0x10) = iVar7 + 0x1a8;
+  *(int *)this = iVar7 + 8;
+  *(int *)(this + 8) = iVar7 + 0x10c;
+  pQVar2 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar2,2,0);
+  QGraphicsLayout::setContentsMargins(@dynamic_282f8,@dynamic_282f8,@dynamic_282f8,@dynamic_282f8);
+  qtTrId(local_2c,"qtn_memu_appname");
+  this_00 = operator_new(0x1c);
+  MLabel::MLabel(this_00,(QString *)local_2c,(QGraphicsItem *)0x0);
+  local_30 = QString("CommonHeaderInverted");
+  MWidgetController::setStyleName((QString *)this_00);
+  pSVar3 = operator_new(0x20);
+  SumWidget::SumWidget__SumWidget(pSVar3,(QGraphicsItem *)0x0);
+  iVar7 = "CommonTextFrameInverted";
+  *(SumWidget **)(this + 0x20) = pSVar3;
+  local_34 = (Data *)QString::fromAscii_helper((iVar9 + iVar7),-1);
+  MWidgetController::setStyleName((QString *)pSVar3);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  qtTrId(&local_38,"qtn_memu_apps");
+  pAVar4 = operator_new(0x24);
+  ActiveStorageWidget::ActiveStorageWidget__ActiveStorageWidget
+            (pAVar4,"/",&local_38,0);
+  pcVar10 = *(code **)(*(int *)pAVar4 + 0xac);
+  local_3c = QString("InstalledApps");
+  (*pcVar10)(pAVar4,&local_3c);
+  iVar7 = "2clicked()";
+  connect(pAVar4,"2clicked()",this,"1invokePkgDamager()",0);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  pSVar3 = *(SumWidget **)(this + 0x20);
+  pSVar5 = (StorageData *)ActiveStorageWidget::ActiveStorageWidget__storageData(pAVar4);
+  SumWidget::SumWidget__addStorageWidget(pSVar3,pSVar5);
+  qtTrId(&local_40,"qtn_memu_appdata");
+  pAVar4 = operator_new(0x24);
+  ActiveStorageWidget::ActiveStorageWidget__ActiveStorageWidget
+            (pAVar4,"/home",&local_40,0);
+  pcVar10 = *(code **)(*(int *)pAVar4 + 0xac);
+  local_44 = QString("AppsData");
+  (*pcVar10)(pAVar4,&local_44);
+  connect(pAVar4,iVar9 + iVar7,this,"1displayAppDataPage()",0);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  pSVar3 = *(SumWidget **)(this + 0x20);
+  pSVar5 = (StorageData *)ActiveStorageWidget::ActiveStorageWidget__storageData(pAVar4);
+  SumWidget::SumWidget__addStorageWidget(pSVar3,pSVar5);
+  qtTrId(&local_48,"qtn_memu_userdata");
+  this_01 = operator_new(0x20);
+  StorageWidget::StorageWidget__StorageWidget(this_01,"/home/user/MyDocs",&local_48,0);
+  pcVar10 = *(code **)(*(int *)this_01 + 0xac);
+  local_4c = QString("UserData");
+  (*pcVar10)(this_01,&local_4c);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  pSVar3 = *(SumWidget **)(this + 0x20);
+  pSVar5 = (StorageData *)StorageWidget::StorageWidget__storageData(this_01);
+  SumWidget::SumWidget__addStorageWidget(pSVar3,pSVar5);
+  uVar6 = StorageWidget::StorageWidget__storageData(this_01);
+  *(this + 0x24) = uVar6;
+  QGraphicsLinearLayout::insertStretch((int)pQVar2,-1);
+  SumWidget::SumWidget__updateContent(*(SumWidget **)(this + 0x20));
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  this_02 = operator_new(0xc);
+  MeeGo::QmUSBMode::QmUSBMode(this_02,(QObject *)this);
+  connect(this_02,"2modeChanged(MeeGo::QmUSBMode::Mode)",this,"1usbModeChanged()",0);
+  return this;
+}
+
+// ===== 0000f0f4 MainWidget::MainWidget(QGraphicsWidget*)
+
+/* MainWidget::MainWidget(QGraphicsWidget*) */
+
+MainWidget * __thiscall
+MainWidget::MainWidget__MainWidget(MainWidget *this,QGraphicsWidget *param_1)
+
+{
+  
+  iVar7 = @vtable for MainWidget;
+  iVar9 = 0x19304 + 0xf10c;
+  DcpWidget::DcpWidget((DcpWidget *)this,param_1);
+  iVar7 = *(int *)(iVar9 + iVar7);
+  *(int *)(this + 0x10) = iVar7 + 0x1a8;
+  *(int *)this = iVar7 + 8;
+  *(int *)(this + 8) = iVar7 + 0x10c;
+  pQVar2 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar2,2,0);
+  QGraphicsLayout::setContentsMargins(@dynamic_282f8,@dynamic_282f8,@dynamic_282f8,@dynamic_282f8);
+  qtTrId(local_2c,"qtn_memu_appname");
+  this_00 = operator_new(0x1c);
+  MLabel::MLabel(this_00,(QString *)local_2c,(QGraphicsItem *)0x0);
+  local_30 = QString("CommonHeaderInverted");
+  MWidgetController::setStyleName((QString *)this_00);
+  pSVar3 = operator_new(0x20);
+  SumWidget::SumWidget__SumWidget(pSVar3,(QGraphicsItem *)0x0);
+  iVar7 = "CommonTextFrameInverted";
+  *(SumWidget **)(this + 0x20) = pSVar3;
+  local_34 = (Data *)QString::fromAscii_helper((iVar9 + iVar7),-1);
+  MWidgetController::setStyleName((QString *)pSVar3);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  qtTrId(&local_38,"qtn_memu_apps");
+  pAVar4 = operator_new(0x24);
+  ActiveStorageWidget::ActiveStorageWidget__ActiveStorageWidget
+            (pAVar4,"/",&local_38,0);
+  pcVar10 = *(code **)(*(int *)pAVar4 + 0xac);
+  local_3c = QString("InstalledApps");
+  (*pcVar10)(pAVar4,&local_3c);
+  iVar7 = "2clicked()";
+  connect(pAVar4,"2clicked()",this,"1invokePkgDamager()",0);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  pSVar3 = *(SumWidget **)(this + 0x20);
+  pSVar5 = (StorageData *)ActiveStorageWidget::ActiveStorageWidget__storageData(pAVar4);
+  SumWidget::SumWidget__addStorageWidget(pSVar3,pSVar5);
+  qtTrId(&local_40,"qtn_memu_appdata");
+  pAVar4 = operator_new(0x24);
+  ActiveStorageWidget::ActiveStorageWidget__ActiveStorageWidget
+            (pAVar4,"/home",&local_40,0);
+  pcVar10 = *(code **)(*(int *)pAVar4 + 0xac);
+  local_44 = QString("AppsData");
+  (*pcVar10)(pAVar4,&local_44);
+  connect(pAVar4,iVar9 + iVar7,this,"1displayAppDataPage()",0);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  pSVar3 = *(SumWidget **)(this + 0x20);
+  pSVar5 = (StorageData *)ActiveStorageWidget::ActiveStorageWidget__storageData(pAVar4);
+  SumWidget::SumWidget__addStorageWidget(pSVar3,pSVar5);
+  qtTrId(&local_48,"qtn_memu_userdata");
+  this_01 = operator_new(0x20);
+  StorageWidget::StorageWidget__StorageWidget(this_01,"/home/user/MyDocs",&local_48,0);
+  pcVar10 = *(code **)(*(int *)this_01 + 0xac);
+  local_4c = QString("UserData");
+  (*pcVar10)(this_01,&local_4c);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  pSVar3 = *(SumWidget **)(this + 0x20);
+  pSVar5 = (StorageData *)StorageWidget::StorageWidget__storageData(this_01);
+  SumWidget::SumWidget__addStorageWidget(pSVar3,pSVar5);
+  uVar6 = StorageWidget::StorageWidget__storageData(this_01);
+  *(this + 0x24) = uVar6;
+  QGraphicsLinearLayout::insertStretch((int)pQVar2,-1);
+  SumWidget::SumWidget__updateContent(*(SumWidget **)(this + 0x20));
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  this_02 = operator_new(0xc);
+  MeeGo::QmUSBMode::QmUSBMode(this_02,(QObject *)this);
+  connect(this_02,"2modeChanged(MeeGo::QmUSBMode::Mode)",this,"1usbModeChanged()",0);
+  return this;
+}
+
+// ===== 0000f764 QString::~QString()
+
+/* QString::~QString() */
+
+QString * __thiscall QString::QString__D_QString(QString *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  return this;
+}
+

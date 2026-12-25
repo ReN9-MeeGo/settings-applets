@@ -1,0 +1,303 @@
+// ===== 48905b7c FUN_48905b7c
+
+int FUN_48905b7c(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 4;
+}
+
+// ===== 48905b98 FUN_48905b98
+
+int FUN_48905b98(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 4;
+}
+
+// ===== 48905bb4 FUN_48905bb4
+
+int FUN_48905bb4(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 4;
+}
+
+// ===== 48905bd0 FUN_48905bd0
+
+int FUN_48905bd0(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 8;
+}
+
+// ===== 48905bec FUN_48905bec
+
+int FUN_48905bec(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 8;
+}
+
+// ===== 48905c08 FUN_48905c08
+
+int FUN_48905c08(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 8;
+}
+
+// ===== 48905c24 FUN_48905c24
+
+int FUN_48905c24(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 0xc;
+}
+
+// ===== 48905c40 FUN_48905c40
+
+int FUN_48905c40(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 0xc;
+}
+
+// ===== 48905c5c FUN_48905c5c
+
+int FUN_48905c5c(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 0xc;
+}
+
+// ===== 48905c78 FUN_48905c78
+
+int FUN_48905c78(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 0x10;
+}
+
+// ===== 48905c94 FUN_48905c94
+
+int FUN_48905c94(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 0x10;
+}
+
+// ===== 48905cb0 FUN_48905cb0
+
+int FUN_48905cb0(int param_1)
+
+{
+  return *(int *)(param_1 + 0x10) + 0x10;
+}
+
+// ===== 48905ccc FUN_48905ccc
+
+void FUN_48905ccc(int param_1,char *param_2)
+
+{
+  
+  iVar1 = 0x14254 + 0x48905cec;
+  if (*(*(int *)(param_1 + 0x10) + 0x10) == *param_2) {
+    return;
+  }
+  *(*(int *)(param_1 + 0x10) + 0x10) = *param_2;
+  (*(code *)PTR_memberModified_4891a15c)(param_1,"toggleEnabled");
+  return;
+}
+
+// ===== 48905d1c FUN_48905d1c
+
+void FUN_48905d1c(int param_1,char *param_2)
+
+{
+  
+  iVar1 = 0x14204 + 0x48905d3c;
+  if (*(*(int *)(param_1 + 0x10) + 4) == *param_2) {
+    return;
+  }
+  *(*(int *)(param_1 + 0x10) + 4) = *param_2;
+  (*(code *)PTR_memberModified_4891a15c)(param_1,"am");
+  return;
+}
+
+// ===== 48905d6c FUN_48905d6c
+
+void FUN_48905d6c(int param_1,QString *param_2)
+
+{
+  
+  iVar1 = 0x141ac;
+  iVar2 = QString::operator==((QString *)(*(int *)(param_1 + 0x10) + 0xc),param_2);
+  if (iVar2 == 0) {
+    QString::operator=((QString *)(*(int *)(param_1 + 0x10) + 0xc),param_2);
+    (*(code *)PTR_memberModified_4891a15c)(param_1,iVar1 + 0x48905d94 + "pmStyle");
+    return;
+  }
+  return;
+}
+
+// ===== 48905dc4 FUN_48905dc4
+
+void FUN_48905dc4(int param_1,QString *param_2)
+
+{
+  
+  iVar1 = 0x14154;
+  iVar2 = QString::operator==((QString *)(*(int *)(param_1 + 0x10) + 8),param_2);
+  if (iVar2 == 0) {
+    QString::operator=((QString *)(*(int *)(param_1 + 0x10) + 8),param_2);
+    (*(code *)PTR_memberModified_4891a15c)(param_1,iVar1 + 0x48905dec + "amStyle");
+    return;
+  }
+  return;
+}
+
+// ===== 48905e1c FUN_48905e1c
+
+MButtonModel * FUN_48905e1c(MButtonModel *param_1,int param_2)
+
+{
+  
+  iVar2 = 0x14100;
+  MButtonModel::MButtonModel(param_1);
+  iVar1 = @data_rel_ro_489194b8;
+  *(undefined1 *)(param_2 + 4) = 1;
+  iVar2 = *(int *)(iVar2 + 0x48905e40 + iVar1);
+  *(int *)(param_1 + 0x10) = param_2;
+  *(undefined1 *)(param_2 + 0x10) = 0;
+  *(int *)param_1 = iVar2 + 8;
+  return param_1;
+}
+
+// ===== 48905e6c FUN_48905e6c
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MButtonModel * FUN_48905e6c(MButtonModel *param_1,int param_2)
+
+{
+  
+  iVar2 = _UNK_48905eb4;
+  MButtonModel::MButtonModel(param_1);
+  iVar1 = _UNK_48905eb8;
+  *(undefined1 *)(param_2 + 4) = 1;
+  iVar2 = *(int *)&0xe3a02000 + iVar1 + iVar2;
+  *(int *)(param_1 + 0x10) = param_2;
+  *(undefined1 *)(param_2 + 0x10) = 0;
+  *(int *)param_1 = iVar2 + 8;
+  return param_1;
+}
+
+// ===== 48905ebc AMPMButtonModel::~AMPMButtonModel()
+
+MButtonModel * AMPMButtonModel__D_AMPMButtonModel(MButtonModel *param_1)
+
+{
+  *(int *)param_1 = *(int *)(0x14068 + 0x48905ed8 + @data_rel_ro_489194b8) + 8;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  MButtonModel::~MButtonModel(param_1);
+  return param_1;
+}
+
+// ===== 48905f24 FUN_48905f24
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MButtonModel * FUN_48905f24(MButtonModel *param_1)
+
+{
+  *(int *)param_1 = *(int *)&0xe7931002 + _UNK_48905f88 + _UNK_48905f84 + 8;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  MButtonModel::~MButtonModel(param_1);
+  return param_1;
+}
+
+// ===== 48905f8c AMPMButtonModel::~AMPMButtonModel()
+
+MButtonModel * AMPMButtonModel__D_AMPMButtonModel(MButtonModel *param_1)
+
+{
+  *(int *)param_1 = *(int *)(0x13f98 + 0x48905fa8 + @data_rel_ro_489194b8) + 8;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 4))();
+  }
+  MButtonModel::~MButtonModel(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 48905ffc FUN_48905ffc
+
+MButtonModel * FUN_48905ffc(MButtonModel *param_1)
+
+{
+  
+  iVar4 = 0x13f24;
+  MButtonModel::MButtonModel(param_1);
+  iVar4 = iVar4 + 0x4890601c;
+  *(int *)param_1 = *(int *)@data_rel_ro_489194b8 + 8;
+  piVar2 = operator_new(0x14);
+  piVar3 = *(int **)@QString::shared_null;
+  *piVar2 = &ScrollCanvasPrivate::typeinfo+8 + 8;
+  piVar2[2] = (int)piVar3;
+  piVar2[3] = (int)piVar3;
+  *(int **)(param_1 + 0x10) = piVar2;
+  *(undefined1 *)(piVar2 + 1) = 1;
+  *(undefined1 *)(piVar2 + 4) = 0;
+  return param_1;
+}
+
+// ===== 489060b8 FUN_489060b8
+
+MButtonModel * FUN_489060b8(MButtonModel *param_1)
+
+{
+  
+  iVar4 = 0x13e68;
+  MButtonModel::MButtonModel(param_1);
+  iVar4 = iVar4 + 0x489060d8;
+  *(int *)param_1 = *(int *)@data_rel_ro_489194b8 + 8;
+  piVar2 = operator_new(0x14);
+  piVar3 = *(int **)@QString::shared_null;
+  *piVar2 = &ScrollCanvasPrivate::typeinfo+8 + 8;
+  piVar2[2] = (int)piVar3;
+  piVar2[3] = (int)piVar3;
+  *(int **)(param_1 + 0x10) = piVar2;
+  *(undefined1 *)(piVar2 + 1) = 1;
+  *(undefined1 *)(piVar2 + 4) = 0;
+  return param_1;
+}
+
+// ===== 48906174 AMPMButtonModelData::~AMPMButtonModelData()
+
+int * AMPMButtonModelData__D_AMPMButtonModelData(int *param_1)
+
+{
+  
+  piVar3 = (int *)param_1[3];
+  *param_1 = 0x13dbc + &ScrollCanvasPrivate::typeinfo+8 + 0x4890618c;
+  piVar3 = (int *)param_1[2];
+  return param_1;
+}
+
+// ===== 48906230 AMPMButtonModelData::~AMPMButtonModelData()
+
+int * AMPMButtonModelData__D_AMPMButtonModelData(int *param_1)
+
+{
+  
+  piVar3 = (int *)param_1[3];
+  *param_1 = 0x13cf8 + &ScrollCanvasPrivate::typeinfo+8 + 0x48906250;
+  piVar3 = (int *)param_1[2];
+  operator_delete(param_1);
+  return param_1;
+}
+

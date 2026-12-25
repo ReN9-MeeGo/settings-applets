@@ -1,0 +1,336 @@
+// ===== 4ab0120c TimePicker::hours()
+
+/* TimePicker::hours() */
+
+undefined4 TimePicker::TimePicker__hours(void)
+
+{
+  
+  this = (TimePickerModel *)MWidgetController::model();
+  puVar1 = TimePickerModel::TimePickerModel__hours(this);
+  return *puVar1;
+}
+
+// ===== 4ab01224 TimePicker::setHours(int)
+
+/* TimePicker::setHours(int) */
+
+void __thiscall TimePicker::TimePicker__setHours(TimePicker *this,int param_1)
+
+{
+  
+  local_14[0] = param_1;
+  this_00 = (TimePickerModel *)MWidgetController::model();
+  TimePickerModel::TimePickerModel__setHours(this_00,local_14);
+  return;
+}
+
+// ===== 4ab0124c TimePicker::minutes()
+
+/* TimePicker::minutes() */
+
+undefined4 TimePicker::TimePicker__minutes(void)
+
+{
+  
+  this = (TimePickerModel *)MWidgetController::model();
+  puVar1 = TimePickerModel::TimePickerModel__minutes(this);
+  return *puVar1;
+}
+
+// ===== 4ab01264 TimePicker::updateData(QList<char const*> const&)
+
+/* TimePicker::updateData(QList<char const*> const&) */
+
+void __thiscall TimePicker::TimePicker__updateData(TimePicker *this,QList *param_1)
+
+{
+  
+  MWidgetController::updateData((QList *)this);
+  piVar6 = *(int **)param_1;
+  iVar7 = 56120 + 0x4ab01290;
+  local_28 = piVar6;
+  if ((*(byte *)(piVar6 + 4) & 1) == 0) {
+    iVar4 = piVar6[2];
+    piVar3 = (int *)QListData::detach((int)&local_28);
+    __dest = local_28 + local_28[2] + 5;
+    if ((piVar6 + iVar4 + 5 != __dest) &&
+       (uVar5 = (int)local_28 + ((local_28[3] * 4 + 0x14) - (int)__dest), 3 < (int)uVar5)) {
+      memcpy(__dest,piVar6 + iVar4 + 5,uVar5 & 0xfffffffc);
+    }
+    if ((iVar4 + -1 == 0) && (*piVar3 == 0)) {
+      qFree(piVar3);
+    }
+  }
+  local_24 = 0;
+  local_20 = local_28 + local_28[2] + 5;
+  local_1c = local_28 + local_28[3] + 5;
+  if (local_20 != local_1c) {
+    iVar4 = *local_20;
+    iVar8 = **(int **)@TimePickerModel::Hours;
+    iVar7 = **(int **)@TimePickerModel::Minutes;
+    if (iVar4 != iVar8) goto LAB_4ab0135c;
+LAB_4ab01308:
+    iVar4 = TimePicker__hours();
+    iVar2 = TimePicker__minutes();
+    TimePicker__timeChanged(this,iVar4,iVar2);
+    local_20 = local_20 + 1;
+    if (local_24 == 0) {
+      while( true ) {
+        if (local_20 == local_1c) goto LAB_4ab01378;
+        iVar4 = *local_20;
+        if (iVar4 == iVar8) break;
+LAB_4ab0135c:
+        if (iVar4 == iVar7) break;
+        local_20 = local_20 + 1;
+        if (local_24 != 0) goto LAB_4ab01378;
+      }
+      goto LAB_4ab01308;
+    }
+  }
+LAB_4ab01378:
+  if (local_28 != (int *)0x0) {
+    if ((iVar7 + -1 == 0) && (*local_28 == 0)) {
+      qFree(local_28);
+    }
+  }
+  return;
+}
+
+// ===== 4ab014a4 TimePicker::setMinutes(int)
+
+/* TimePicker::setMinutes(int) */
+
+void __thiscall TimePicker::TimePicker__setMinutes(TimePicker *this,int param_1)
+
+{
+  
+  local_14[0] = param_1;
+  this_00 = (TimePickerModel *)MWidgetController::model();
+  TimePickerModel::TimePickerModel__setMinutes(this_00,local_14);
+  return;
+}
+
+// ===== 4ab014cc non-virtual thunk to TimePicker::~TimePicker()
+
+/* non-virtual thunk to TimePicker::~TimePicker() */
+
+void __thiscall TimePicker::non_virtual_thunk_to_TimePicker__D_TimePicker(TimePicker *this)
+
+{
+  TimePicker__D_TimePicker(this + -0x10);
+  return;
+}
+
+// ===== 4ab014d4 non-virtual thunk to TimePicker::~TimePicker()
+
+/* non-virtual thunk to TimePicker::~TimePicker() */
+
+void __thiscall TimePicker::non_virtual_thunk_to_TimePicker__D_TimePicker(TimePicker *this)
+
+{
+  TimePicker__D_TimePicker(this + -8);
+  return;
+}
+
+// ===== 4ab014dc TimePicker::~TimePicker()
+
+/* TimePicker::~TimePicker() */
+
+TimePicker * __thiscall TimePicker::TimePicker__D_TimePicker(TimePicker *this)
+
+{
+  
+  iVar1 = *(int *)(55508 + 0x4ab014f4 + @vtable for TimePicker);
+  *(int *)(this + 0x10) = iVar1 + 0x1bc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x120;
+  MWidgetController::~MWidgetController((MWidgetController *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4ab0152c non-virtual thunk to TimePicker::~TimePicker()
+
+/* non-virtual thunk to TimePicker::~TimePicker() */
+
+void __thiscall TimePicker::non_virtual_thunk_to_TimePicker__D_TimePicker(TimePicker *this)
+
+{
+  TimePicker__D_TimePicker(this + -0x10);
+  return;
+}
+
+// ===== 4ab01534 non-virtual thunk to TimePicker::~TimePicker()
+
+/* non-virtual thunk to TimePicker::~TimePicker() */
+
+void __thiscall TimePicker::non_virtual_thunk_to_TimePicker__D_TimePicker(TimePicker *this)
+
+{
+  TimePicker__D_TimePicker(this + -8);
+  return;
+}
+
+// ===== 4ab0153c TimePicker::~TimePicker()
+
+/* TimePicker::~TimePicker() */
+
+TimePicker * __thiscall TimePicker::TimePicker__D_TimePicker(TimePicker *this)
+
+{
+  
+  iVar1 = *(int *)(55412 + 0x4ab01554 + @vtable for TimePicker);
+  *(int *)(this + 0x10) = iVar1 + 0x1bc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x120;
+  MWidgetController::~MWidgetController((MWidgetController *)this);
+  return this;
+}
+
+// ===== 4ab01584 TimePicker::~TimePicker()
+
+/* TimePicker::~TimePicker() */
+
+TimePicker * __thiscall TimePicker::TimePicker__D_TimePicker(TimePicker *this)
+
+{
+  
+  iVar1 = *(int *)(55340 + 0x4ab0159c + @vtable for TimePicker);
+  *(int *)(this + 0x10) = iVar1 + 0x1bc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x120;
+  MWidgetController::~MWidgetController((MWidgetController *)this);
+  return this;
+}
+
+// ===== 4ab015cc TimePicker::TimePicker(int, int, MWidget*)
+
+/* TimePicker::TimePicker(int, int, MWidget*) */
+
+TimePicker * __thiscall
+TimePicker::TimePicker__TimePicker(TimePicker *this,int param_1,int param_2,MWidget *param_3)
+
+{
+  
+  this_00 = operator_new(0x14);
+  iVar2 = 55248 + 0x4ab015f8;
+  TimePickerModel::TimePickerModel__TimePickerModel(this_00);
+  if (param_3 == (MWidget *)0x0) {
+    pQVar1 = (QGraphicsItem *)0x0;
+  }
+  else {
+    pQVar1 = (QGraphicsItem *)(param_3 + 8);
+  }
+  MWidgetController::MWidgetController((MWidgetController *)this,(MWidgetModel *)this_00,pQVar1);
+  iVar2 = *(int *)@vtable for TimePicker;
+  *(int *)(this + 0x10) = iVar2 + 0x1bc;
+  *(int *)(this + 8) = iVar2 + 0x120;
+  *(int *)this = iVar2 + 8;
+  TimePicker__setHours(this,param_1);
+  TimePicker__setMinutes(this,param_2);
+  return this;
+}
+
+// ===== 4ab01684 TimePicker::TimePicker(int, int, MWidget*)
+
+/* TimePicker::TimePicker(int, int, MWidget*) */
+
+TimePicker * __thiscall
+TimePicker::TimePicker__TimePicker(TimePicker *this,int param_1,int param_2,MWidget *param_3)
+
+{
+  
+  this_00 = operator_new(0x14);
+  iVar2 = 55064 + 0x4ab016b0;
+  TimePickerModel::TimePickerModel__TimePickerModel(this_00);
+  if (param_3 == (MWidget *)0x0) {
+    pQVar1 = (QGraphicsItem *)0x0;
+  }
+  else {
+    pQVar1 = (QGraphicsItem *)(param_3 + 8);
+  }
+  MWidgetController::MWidgetController((MWidgetController *)this,(MWidgetModel *)this_00,pQVar1);
+  iVar2 = *(int *)@vtable for TimePicker;
+  *(int *)(this + 0x10) = iVar2 + 0x1bc;
+  *(int *)(this + 8) = iVar2 + 0x120;
+  *(int *)this = iVar2 + 8;
+  TimePicker__setHours(this,param_1);
+  TimePicker__setMinutes(this,param_2);
+  return this;
+}
+
+// ===== 4ab0173c FUN_4ab0173c
+
+void FUN_4ab0173c(void)
+
+{
+  
+  iVar6 = &bss_4ab0f2a4;
+  iVar2 = "libtimepicker";
+  iVar5 = 54900 + 0x4ab01754;
+  local_24[0] = QString("libtimepicker");
+  MLibrary::MLibrary((MLibrary *)(iVar5 + iVar6),(QString *)local_24);
+  iVar6 = iVar5 + iVar6;
+  uVar7 = *@data_4ab0f29c;
+  __aeabi_atexit(iVar6,*(@MLibrary::~MLibrary()),uVar7);
+  MWidgetCreatorBase::MWidgetCreatorBase
+            ((MWidgetCreatorBase *)(iVar6 + 8),"TimePicker",iVar5 + iVar2,0);
+  uVar4 = *(@MWidgetCreator<TimePicker>::~MWidgetCreator());
+  *(int *)(iVar6 + 8) = *(int *)@vtable for MWidgetCreator<TimePicker> + 8;
+  __aeabi_atexit((MWidgetCreatorBase *)(iVar6 + 8),uVar4,uVar7);
+  return;
+}
+
+// ===== 4ab0185c MWidgetCreator<TimePicker>::metaObject() const
+
+/* MWidgetCreator<TimePicker>::metaObject() const */
+
+undefined4 MWidgetCreator<TimePicker>::MWidgetCreator_TimePicker___metaObject(void)
+
+{
+  return *(54620 + 0x4ab0186c + @TimePicker::staticMetaObject);
+}
+
+// ===== 4ab01888 MWidgetCreator<TimePicker>::~MWidgetCreator()
+
+/* MWidgetCreator<TimePicker>::~MWidgetCreator() */
+
+MWidgetCreator<TimePicker> * __thiscall
+MWidgetCreator<TimePicker>::MWidgetCreator_TimePicker___D_MWidgetCreator
+          (MWidgetCreator<TimePicker> *this)
+
+{
+  *(int *)this = *(int *)(54572 + 0x4ab0189c + @vtable for MWidgetCreator<TimePicker>) + 8;
+  MWidgetCreatorBase::~MWidgetCreatorBase((MWidgetCreatorBase *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4ab018c8 MWidgetCreator<TimePicker>::~MWidgetCreator()
+
+/* MWidgetCreator<TimePicker>::~MWidgetCreator() */
+
+MWidgetCreator<TimePicker> * __thiscall
+MWidgetCreator<TimePicker>::MWidgetCreator_TimePicker___D_MWidgetCreator
+          (MWidgetCreator<TimePicker> *this)
+
+{
+  *(int *)this = *(int *)(54508 + 0x4ab018dc + @vtable for MWidgetCreator<TimePicker>) + 8;
+  MWidgetCreatorBase::~MWidgetCreatorBase((MWidgetCreatorBase *)this);
+  return this;
+}
+
+// ===== 4ab01900 MWidgetCreator<TimePicker>::create() const
+
+/* MWidgetCreator<TimePicker>::create() const */
+
+TimePicker * MWidgetCreator<TimePicker>::MWidgetCreator_TimePicker___create(void)
+
+{
+  
+  this = operator_new(0x1c);
+  TimePicker::TimePicker__TimePicker(this,7,0,(MWidget *)0x0);
+  return this;
+}
+

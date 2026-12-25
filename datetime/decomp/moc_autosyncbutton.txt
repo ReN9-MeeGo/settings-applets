@@ -1,0 +1,107 @@
+// ===== 0002b470 AutoSyncButton::metaObject() const
+
+/* AutoSyncButton::metaObject() const */
+
+int __thiscall AutoSyncButton::AutoSyncButton__metaObject(AutoSyncButton *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(64000 + 0x2b488 + @AutoSyncButton::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0002b4b0 AutoSyncButton::toggled(bool)
+
+/* AutoSyncButton::toggled(bool) */
+
+void __thiscall AutoSyncButton::AutoSyncButton__toggled(AutoSyncButton *this,bool param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_11;
+  local_11 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(63928 + 0x2b4d0 + @AutoSyncButton::staticMetaObject),0,&local_10);
+  return;
+}
+
+// ===== 0002b4fc AutoSyncButton::qt_metacall(QMetaObject::Call, int, void**)
+
+/* AutoSyncButton::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+AutoSyncButton::AutoSyncButton__qt_metacall
+          (AutoSyncButton *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = MStylableWidget::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -4;
+      AutoSyncButton__toggled(this,*(bool *)*(param_4 + 4));
+      break;
+    case 1:
+      iVar1 = iVar1 + -4;
+      AutoSyncButton__toggledSlot(this,*(bool *)*(param_4 + 4));
+      break;
+    case 2:
+      iVar1 = iVar1 + -4;
+      AutoSyncButton__datetimeSettingsChangedSlot(this);
+      break;
+    case 3:
+      AutoSyncButton__finishWidget(this);
+    default:
+      iVar1 = iVar1 + -4;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 0002b594 AutoSyncButton::qt_metacast(char const*)
+
+/* AutoSyncButton::qt_metacast(char const*) */
+
+void __thiscall AutoSyncButton::AutoSyncButton__qt_metacast(AutoSyncButton *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(63708 + 0x2b5ac + "AutoSyncButton"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_0003b5d4)(this,param_1);
+  return;
+}
+
+// ===== 0002b5e0 MStylableWidget::styleType() const
+
+/* MStylableWidget::styleType() const */
+
+int MStylableWidget::MStylableWidget__styleType(void)
+
+{
+  return 63640 + 0x2b5f0 + "MWidgetStyle";
+}
+
+// ===== 0002b60c MStylableWidget::createStyleContainer() const
+
+/* MStylableWidget::createStyleContainer() const */
+
+MWidgetStyleContainer * MStylableWidget::MStylableWidget__createStyleContainer(void)
+
+{
+  
+  this = operator_new(8);
+  MWidgetStyleContainer::MWidgetStyleContainer(this);
+  return this;
+}
+

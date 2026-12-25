@@ -1,0 +1,135 @@
+// ===== 00055e6c CallApplet::metaObject() const
+
+/* CallApplet::metaObject() const */
+
+int __thiscall CallApplet::CallApplet__metaObject(CallApplet *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x19a9c + 0x55e84 + @CallApplet::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00055eac CallApplet::qt_metacall(QMetaObject::Call, int, void**)
+
+/* CallApplet::qt_metacall(QMetaObject::Call, int, void**) */
+
+void CallApplet::CallApplet__qt_metacall(void)
+
+{
+  QObject::qt_metacall();
+  return;
+}
+
+// ===== 00055ec0 CallApplet::qt_metacast(char const*)
+
+/* CallApplet::qt_metacast(char const*) */
+
+CallApplet * __thiscall CallApplet::CallApplet__qt_metacast(CallApplet *this,char *param_1)
+
+{
+  
+  iVar3 = 0x19a40 + 0x55ee0;
+  if (param_1 == 0x0) {
+    return (CallApplet *)0x0;
+  }
+  iVar2 = strcmp(param_1,"CallApplet");
+  if (iVar2 == 0) {
+    return this;
+  }
+  iVar2 = strcmp(param_1,"DcpAppletIf");
+  if ((iVar2 == 0) || (iVar3 = strcmp(param_1,"com.nokia.m.core.DcpAppletIf/1.0"), iVar3 == 0)) {
+    return this + 8;
+  }
+  pCVar1 = (CallApplet *)(*(code *)PTR_qt_metacast_00070058)(this,param_1);
+  return pCVar1;
+}
+
+// ===== 00055f50 non-virtual thunk to CallApplet::viewMenuItems()
+
+/* non-virtual thunk to CallApplet::viewMenuItems() */
+
+void __thiscall CallApplet::non_virtual_thunk_to_CallApplet__viewMenuItems(CallApplet *this)
+
+{
+  CallApplet__viewMenuItems(this);
+  return;
+}
+
+// ===== 00055f58 CallApplet::viewMenuItems()
+
+/* CallApplet::viewMenuItems() */
+
+void __thiscall CallApplet::CallApplet__viewMenuItems(CallApplet *this)
+
+{
+  
+  piVar2 = *(int **)(0x199b8 + 0x55f68 + @QVectorData::shared_null);
+  *(int **)this = piVar2;
+  return;
+}
+
+// ===== 00055f9c non-virtual thunk to CallApplet::~CallApplet()
+
+/* non-virtual thunk to CallApplet::~CallApplet() */
+
+void __thiscall CallApplet::non_virtual_thunk_to_CallApplet__D_CallApplet(CallApplet *this)
+
+{
+  CallApplet__D_CallApplet(this + -8);
+  return;
+}
+
+// ===== 00055fa4 CallApplet::~CallApplet()
+
+/* CallApplet::~CallApplet() */
+
+CallApplet * __thiscall CallApplet::CallApplet__D_CallApplet(CallApplet *this)
+
+{
+  
+  iVar2 = 0x19964 + 0x55fbc;
+  iVar1 = *(int *)@vtable for CallApplet;
+  *(int *)(this + 8) = iVar1 + 0x54;
+  *(int *)this = iVar1 + 8;
+  QMetaObject::removeGuard((QObject **)(this + 0x10));
+  QMetaObject::removeGuard((QObject **)(this + 0xc));
+  *(int *)(this + 8) = *(int *)@vtable for DcpAppletIf + 8;
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00056048 non-virtual thunk to CallApplet::~CallApplet()
+
+/* non-virtual thunk to CallApplet::~CallApplet() */
+
+void __thiscall CallApplet::non_virtual_thunk_to_CallApplet__D_CallApplet(CallApplet *this)
+
+{
+  CallApplet__D_CallApplet(this + -8);
+  return;
+}
+
+// ===== 00056050 CallApplet::~CallApplet()
+
+/* CallApplet::~CallApplet() */
+
+CallApplet * __thiscall CallApplet::CallApplet__D_CallApplet(CallApplet *this)
+
+{
+  
+  iVar2 = 0x198b8 + 0x56068;
+  iVar1 = *(int *)@vtable for CallApplet;
+  *(int *)(this + 8) = iVar1 + 0x54;
+  *(int *)this = iVar1 + 8;
+  QMetaObject::removeGuard((QObject **)(this + 0x10));
+  QMetaObject::removeGuard((QObject **)(this + 0xc));
+  *(int *)(this + 8) = *(int *)@vtable for DcpAppletIf + 8;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+

@@ -1,0 +1,1398 @@
+// ===== 000498b8 Anonymity::Anonymity(QObject*)
+
+/* Anonymity::Anonymity(QObject*) */
+
+Anonymity * __thiscall Anonymity::Anonymity__Anonymity(Anonymity *this,QObject *param_1)
+
+{
+  
+  iVar2 = 0x26048;
+  QObject::QObject((QObject *)this,param_1);
+  iVar1 = @vtable for Anonymity;
+  *(this + 0x10) = 0;
+  iVar2 = *(int *)(iVar2 + 0x498d8 + iVar1);
+  *(this + 8) = 0;
+  *(this + 0xc) = 0;
+  *(int *)this = iVar2 + 8;
+  return this;
+}
+
+// ===== 00049900 Anonymity::Anonymity(QObject*)
+
+/* Anonymity::Anonymity(QObject*) */
+
+Anonymity * __thiscall Anonymity::Anonymity__Anonymity(Anonymity *this,QObject *param_1)
+
+{
+  
+  iVar2 = 0x26000;
+  QObject::QObject((QObject *)this,param_1);
+  iVar1 = @vtable for Anonymity;
+  *(this + 0x10) = 0;
+  iVar2 = *(int *)(iVar2 + 0x49920 + iVar1);
+  *(this + 8) = 0;
+  *(this + 0xc) = 0;
+  *(int *)this = iVar2 + 8;
+  return this;
+}
+
+// ===== 00049948 FUN_00049948
+
+int * FUN_00049948(int *param_1,uint *param_2)
+
+{
+  
+  iVar1 = @Tp::Account::FeatureCore;
+  iVar5 = 0x25fbc + 0x49964;
+  pQVar3 = *(QString **)@Tp::Account::FeatureCore;
+  uVar2 = qHash(pQVar3);
+  iVar6 = *param_1;
+  bVar7 = *(int *)(iVar6 + 0x18) == 0;
+  if (bVar7) {
+    unaff_r5 = param_1;
+  }
+  uVar2 = *(uint *)(pQVar3 + 4) ^ (uVar2 >> 0x10 | uVar2 << 0x10);
+  if (!bVar7) {
+    __aeabi_uidivmod(uVar2);
+    iVar4 = *(int *)(*(int *)(iVar6 + 4) + extraout_r1 * 4);
+    unaff_r5 = (int *)(*(int *)(iVar6 + 4) + extraout_r1 * 4);
+    if (iVar4 != iVar6) {
+      do {
+        if (uVar2 == *(uint *)(iVar4 + 4)) {
+          pQVar3 = *(QString **)(iVar5 + iVar1);
+          iVar6 = QString::operator==(pQVar3,(QString *)(iVar4 + 8));
+          if ((iVar6 != 0) && (*(int *)(pQVar3 + 4) == *(int *)(iVar4 + 0xc))) break;
+        }
+        unaff_r5 = (int *)*unaff_r5;
+        iVar4 = *unaff_r5;
+      } while (iVar4 != *param_1);
+    }
+  }
+  if (param_2 != (uint *)0x0) {
+    *param_2 = uVar2;
+  }
+  return unaff_r5;
+}
+
+// ===== 00049a1c Anonymity::requestCallerIdSending()
+
+/* Anonymity::requestCallerIdSending() */
+
+void __thiscall Anonymity::Anonymity__requestCallerIdSending(Anonymity *this)
+
+{
+  
+  iVar5 = @QHashData::shared_null;
+  iVar9 = 0x25ee4 + 0x49a3c;
+  QDBusConnection::sessionBus();
+  local_30 = *(_func_void_Node_ptr_void_ptr **)(iVar9 + iVar5);
+  pcVar7 = local_30 + 8;
+  if (*(int *)(local_30 + 8) != 1) {
+    p_Var2 = (_func_void_Node_ptr_void_ptr *)
+             QHashData::detach_helper2
+                       (local_30,*(_func_void_Node_ptr **)(@QHash<Tp::Feature, QHashDummyValue>::duplicateNode(QHashData::Node*, void*)),
+                        *(int *)(@QHash<Tp::Feature, QHashDummyValue>::deleteNode2(QHashData::Node*)),0x14);
+    pcVar7 = local_30 + 8;
+    local_30 = p_Var2;
+  }
+  piVar3 = (int *)FUN_00049948(&local_30,&local_6c);
+  p_Var2 = (_func_void_Node_ptr_void_ptr *)*piVar3;
+  if (p_Var2 == local_30) {
+    if (*(int *)(p_Var2 + 0x18) <= *(int *)(p_Var2 + 0xc)) {
+      QHashData::rehash((int)p_Var2);
+      piVar3 = (int *)FUN_00049948(&local_30,&local_6c);
+    }
+    piVar6 = (int *)QHashData::allocateNode((int)local_30);
+    if (piVar6 != (int *)0x0) {
+      Tp::Feature::Feature((Feature *)(piVar6 + 2),*(Feature **)@Tp::Account::FeatureCore);
+    }
+    piVar6[1] = local_6c;
+    *piVar6 = *piVar3;
+    *piVar3 = (int)piVar6;
+  }
+  Tp::AccountFactory::create((QDBusConnection *)&local_34,aFStack_2c);
+  local_38 = local_34;
+  if (local_34 != (int *)0x0) {
+    piVar3 = local_34 + 3;
+  }
+  QDBusConnection::sessionBus();
+  local_44 = *(_func_void_Node_ptr **)(iVar9 + iVar5);
+  pcVar7 = local_44 + 8;
+  Tp::ConnectionFactory::create((QDBusConnection *)&local_3c,aFStack_40);
+  local_48 = local_3c;
+  if (local_3c != (int *)0x0) {
+    piVar3 = local_3c + 3;
+  }
+  QDBusConnection::sessionBus();
+  Tp::ChannelFactory::create((QDBusConnection *)&local_4c);
+  local_54 = local_4c;
+  if (local_4c != (int *)0x0) {
+    piVar3 = local_4c + 3;
+  }
+  local_5c = *(_func_void_Node_ptr **)(iVar9 + iVar5);
+  pcVar7 = local_5c + 8;
+  Tp::ContactFactory::create((Features *)&local_58);
+  local_60 = local_58;
+  if (local_58 != (int *)0x0) {
+    piVar3 = local_58 + 1;
+  }
+  Tp::AccountManager::create
+            ((SharedPtr *)&local_64,(SharedPtr *)&local_38,(SharedPtr *)&local_48,
+             (SharedPtr *)&local_54);
+  if (local_64 != (int *)0x0) {
+    piVar3 = local_64 + 3;
+  }
+  piVar3 = *(int **)(this + 8);
+  *(int **)(this + 8) = local_64;
+  if (piVar3 != (int *)0x0) {
+    piVar6 = piVar3 + 3;
+    if (iVar10 + -1 == 0) {
+      (**(code **)(*piVar3 + 0x10))();
+    }
+  }
+  piVar3 = local_64;
+  if (local_64 != (int *)0x0) {
+    piVar6 = local_64 + 3;
+    do {
+      piVar11 = (int *)(*piVar6 + -1);
+      bVar1 = (bool)hasExclusiveAccess(piVar6);
+    } while (!bVar1);
+    *piVar6 = (int)piVar11;
+    if ((piVar11 == (int *)0x0) && (piVar3 = piVar11, local_64 != (int *)0x0)) {
+      iVar10 = *local_64;
+      local_64 = piVar11;
+      (**(code **)(iVar10 + 0x10))();
+      piVar3 = local_64;
+    }
+  }
+  local_64 = piVar3;
+  piVar3 = local_60;
+  if (local_60 != (int *)0x0) {
+    piVar6 = local_60 + 1;
+    do {
+      piVar11 = (int *)(*piVar6 + -1);
+      bVar1 = (bool)hasExclusiveAccess(piVar6);
+    } while (!bVar1);
+    *piVar6 = (int)piVar11;
+    if ((piVar11 == (int *)0x0) && (piVar3 = piVar11, local_60 != (int *)0x0)) {
+      iVar10 = *local_60;
+      local_60 = piVar11;
+      (**(code **)(iVar10 + 4))();
+      piVar3 = local_60;
+    }
+  }
+  local_60 = piVar3;
+  piVar3 = local_58;
+  if (local_58 != (int *)0x0) {
+    piVar6 = local_58 + 1;
+    do {
+      piVar11 = (int *)(*piVar6 + -1);
+      bVar1 = (bool)hasExclusiveAccess(piVar6);
+    } while (!bVar1);
+    *piVar6 = (int)piVar11;
+    if ((piVar11 == (int *)0x0) && (piVar3 = piVar11, local_58 != (int *)0x0)) {
+      iVar10 = *local_58;
+      local_58 = piVar11;
+      (**(code **)(iVar10 + 4))();
+      piVar3 = local_58;
+    }
+  }
+  local_58 = piVar3;
+  pcVar7 = local_5c + 8;
+  piVar3 = local_54;
+  if (local_54 != (int *)0x0) {
+    piVar6 = local_54 + 3;
+    do {
+      piVar11 = (int *)(*piVar6 + -1);
+      bVar1 = (bool)hasExclusiveAccess(piVar6);
+    } while (!bVar1);
+    *piVar6 = (int)piVar11;
+    if ((piVar11 == (int *)0x0) && (piVar3 = piVar11, local_54 != (int *)0x0)) {
+      iVar10 = *local_54;
+      local_54 = piVar11;
+      (**(code **)(iVar10 + 0x10))();
+      piVar3 = local_54;
+    }
+  }
+  local_54 = piVar3;
+  piVar3 = local_4c;
+  if (local_4c != (int *)0x0) {
+    piVar6 = local_4c + 3;
+    do {
+      piVar11 = (int *)(*piVar6 + -1);
+      bVar1 = (bool)hasExclusiveAccess(piVar6);
+    } while (!bVar1);
+    *piVar6 = (int)piVar11;
+    if ((piVar11 == (int *)0x0) && (piVar3 = piVar11, local_4c != (int *)0x0)) {
+      iVar10 = *local_4c;
+      local_4c = piVar11;
+      (**(code **)(iVar10 + 0x10))();
+      piVar3 = local_4c;
+    }
+  }
+  local_4c = piVar3;
+  QDBusConnection::~QDBusConnection(aQStack_50);
+  piVar3 = local_48;
+  if (local_48 != (int *)0x0) {
+    piVar6 = local_48 + 3;
+    do {
+      piVar11 = (int *)(*piVar6 + -1);
+      bVar1 = (bool)hasExclusiveAccess(piVar6);
+    } while (!bVar1);
+    *piVar6 = (int)piVar11;
+    if ((piVar11 == (int *)0x0) && (piVar3 = piVar11, local_48 != (int *)0x0)) {
+      iVar10 = *local_48;
+      local_48 = piVar11;
+      (**(code **)(iVar10 + 0x10))();
+      piVar3 = local_48;
+    }
+  }
+  local_48 = piVar3;
+  piVar3 = local_3c;
+  if (local_3c != (int *)0x0) {
+    piVar6 = local_3c + 3;
+    do {
+      piVar11 = (int *)(*piVar6 + -1);
+      bVar1 = (bool)hasExclusiveAccess(piVar6);
+    } while (!bVar1);
+    *piVar6 = (int)piVar11;
+    if ((piVar11 == (int *)0x0) && (piVar3 = piVar11, local_3c != (int *)0x0)) {
+      iVar10 = *local_3c;
+      local_3c = piVar11;
+      (**(code **)(iVar10 + 0x10))();
+      piVar3 = local_3c;
+    }
+  }
+  local_3c = piVar3;
+  pcVar7 = local_44 + 8;
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aFStack_40);
+  piVar3 = local_38;
+  if (local_38 != (int *)0x0) {
+    piVar6 = local_38 + 3;
+    do {
+      piVar11 = (int *)(*piVar6 + -1);
+      bVar1 = (bool)hasExclusiveAccess(piVar6);
+    } while (!bVar1);
+    *piVar6 = (int)piVar11;
+    if ((piVar11 == (int *)0x0) && (piVar3 = piVar11, local_38 != (int *)0x0)) {
+      iVar10 = *local_38;
+      local_38 = piVar11;
+      (**(code **)(iVar10 + 0x10))();
+      piVar3 = local_38;
+    }
+  }
+  local_38 = piVar3;
+  piVar3 = local_34;
+  if (local_34 != (int *)0x0) {
+    piVar6 = local_34 + 3;
+    do {
+      piVar11 = (int *)(*piVar6 + -1);
+      bVar1 = (bool)hasExclusiveAccess(piVar6);
+    } while (!bVar1);
+    *piVar6 = (int)piVar11;
+    if ((piVar11 == (int *)0x0) && (piVar3 = piVar11, local_34 != (int *)0x0)) {
+      iVar10 = *local_34;
+      local_34 = piVar11;
+      (**(code **)(iVar10 + 0x10))();
+      piVar3 = local_34;
+    }
+  }
+  local_34 = piVar3;
+  pcVar7 = local_30 + 8;
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aFStack_2c);
+  iVar10 = *(int *)(this + 8);
+  local_68 = *(_func_void_Node_ptr **)(iVar9 + iVar5);
+  pcVar7 = local_68 + 8;
+  pcVar8 = *(code **)(*(int *)(iVar10 + 0x14) + 0xc);
+  uVar4 = (*pcVar8)((int *)(iVar10 + 0x14),&local_68);
+  connect(uVar4,"2finished(Tp::PendingOperation *)",this,"1onAMReady(Tp::PendingOperation *)",0);
+  pcVar7 = local_68 + 8;
+  return;
+}
+
+// ===== 0004a4f0 Anonymity::onUpdateParametersFinished(Tp::PendingOperation*)
+
+/* Anonymity::onUpdateParametersFinished(Tp::PendingOperation*) */
+
+void Anonymity::Anonymity__onUpdateParametersFinished(PendingOperation *param_1)
+
+{
+  
+  iVar5 = 0x25410 + 0x4a510;
+  local_30 = QString("void Anonymity::onUpdateParametersFinished(Tp::PendingOperation*)");
+  pQVar2 = operator_new(0x18);
+  local_48 = 2;
+  QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+  piVar6 = *(int **)@QString::shared_null;
+  *(int **)(pQVar2 + 8) = piVar6;
+  iVar3 = "%1:";
+  pQVar2[0x15] = (QTextStream)0x1;
+  *(pQVar2 + 0xc) = 1;
+  pQVar2[0x14] = (QTextStream)0x1;
+  *(pQVar2 + 0x10) = 0;
+  local_38 = pQVar2;
+  local_44 = (Data *)QString::fromAscii_helper((iVar5 + iVar3),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_40,(int)&local_44,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar2 = local_38;
+  QString::fromAscii(&local_4c,local_3c[3]);
+  QTextStream::operator<<(pQVar2,(QString *)&local_4c);
+  if (local_38[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_38,' ');
+  }
+  *local_3c = iVar3 + -1;
+  local_34 = local_38;
+  iVar3 = *(int *)(local_38 + 0xc);
+  if (iVar3 + -1 == 0) {
+    pQVar2 = local_38;
+    if (local_38[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_38 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_50 != 1) || (piVar6 = (int *)local_50[3], piVar6 != local_50 + 4)) {
+        QByteArray::realloc((int)&local_50);
+        piVar6 = (int *)local_50[3];
+      }
+      qt_message_output(uVar4,piVar6);
+      pQVar2 = local_38;
+      if (iVar3 + -1 == 0) {
+        qFree(local_50);
+        pQVar2 = local_38;
+      }
+    }
+    local_38 = pQVar2;
+    if (pQVar2 != (QTextStream *)0x0) {
+      piVar6 = *(int **)(pQVar2 + 8);
+      QTextStream::~QTextStream(pQVar2);
+      operator_delete(pQVar2);
+    }
+  }
+  pQVar2 = local_34;
+  QString::fromAscii(&local_54,"mode:");
+  QTextStream::operator<<(pQVar2,(QString *)&local_54);
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QTextStream::operator<<(local_34,*(int *)(param_1 + 0x10));
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  iVar5 = *(int *)(local_34 + 0xc);
+  if (iVar5 + -1 == 0) {
+    pQVar2 = local_34;
+    if (local_34[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_34 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_58 != 1) || (piVar6 = (int *)local_58[3], piVar6 != local_58 + 4)) {
+        QByteArray::realloc((int)&local_58);
+        piVar6 = (int *)local_58[3];
+      }
+      qt_message_output(uVar4,piVar6);
+      pQVar2 = local_34;
+      if (iVar5 + -1 == 0) {
+        qFree(local_58);
+        pQVar2 = local_34;
+      }
+    }
+    local_34 = pQVar2;
+    if (pQVar2 != (QTextStream *)0x0) {
+      piVar6 = *(int **)(pQVar2 + 8);
+      QTextStream::~QTextStream(pQVar2);
+      operator_delete(pQVar2);
+    }
+  }
+  iVar5 = Tp::PendingOperation::isError();
+  if (iVar5 == 0) {
+    uVar4 = *(param_1 + 0x10);
+  }
+  else {
+    uVar4 = 0xffffffff;
+  }
+  Anonymity__callerIdSendingResult((Anonymity *)param_1,uVar4);
+  return;
+}
+
+// ===== 0004ab58 Anonymity::setCallerIdSending(Anonymity::AnonymityMode)
+
+/* Anonymity::setCallerIdSending(Anonymity::AnonymityMode) */
+
+void __thiscall Anonymity::Anonymity__setCallerIdSending(Anonymity *this,int param_2)
+
+{
+  
+  iVar7 = 0x24db0 + 0x4ab70;
+  local_30 = (Data *)QString::fromAscii_helper(("void Anonymity::onUpdateParametersFinished(Tp::PendingOperation*)" + 0x44),-1);
+  pQVar2 = operator_new(0x18);
+  local_54 = 2;
+  QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+  piVar10 = *(int **)@QString::shared_null;
+  *(int **)(pQVar2 + 8) = piVar10;
+  iVar3 = "%1:";
+  pQVar2[0x15] = (QTextStream)0x1;
+  *(pQVar2 + 0xc) = 1;
+  pQVar2[0x14] = (QTextStream)0x1;
+  *(pQVar2 + 0x10) = 0;
+  local_44 = pQVar2;
+  local_50 = (Data *)QString::fromAscii_helper((iVar7 + iVar3),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_4c,(int)&local_50,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar2 = local_44;
+  QString::fromAscii(&local_58,local_48[3]);
+  QTextStream::operator<<(pQVar2,(QString *)&local_58);
+  if (local_44[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_44,' ');
+  }
+  *local_48 = iVar3 + -1;
+  local_34 = local_44;
+  iVar3 = *(int *)(local_44 + 0xc);
+  if (iVar3 + -1 == 0) {
+    pQVar2 = local_44;
+    if (local_44[0x15] != (QTextStream)0x0) {
+      uVar5 = *(local_44 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_5c != 1) || (piVar10 = (int *)local_5c[3], piVar10 != local_5c + 4)) {
+        QByteArray::realloc((int)&local_5c);
+        piVar10 = (int *)local_5c[3];
+      }
+      qt_message_output(uVar5,piVar10);
+      pQVar2 = local_44;
+      if (iVar3 + -1 == 0) {
+        qFree(local_5c);
+        pQVar2 = local_44;
+      }
+    }
+    local_44 = pQVar2;
+    if (pQVar2 != (QTextStream *)0x0) {
+      piVar10 = *(int **)(pQVar2 + 8);
+      QTextStream::~QTextStream(pQVar2);
+      operator_delete(pQVar2);
+    }
+  }
+  QTextStream::operator<<(local_34,param_2);
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  iVar3 = *(int *)(local_34 + 0xc);
+  if (iVar3 + -1 == 0) {
+    pQVar2 = local_34;
+    if (local_34[0x15] != (QTextStream)0x0) {
+      uVar5 = *(local_34 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_60 != 1) || (piVar10 = (int *)local_60[3], piVar10 != local_60 + 4)) {
+        QByteArray::realloc((int)&local_60);
+        piVar10 = (int *)local_60[3];
+      }
+      qt_message_output(uVar5,piVar10);
+      pQVar2 = local_34;
+      if (iVar3 + -1 == 0) {
+        qFree(local_60);
+        pQVar2 = local_34;
+      }
+    }
+    local_34 = pQVar2;
+    if (pQVar2 != (QTextStream *)0x0) {
+      piVar10 = *(int **)(pQVar2 + 8);
+      QTextStream::~QTextStream(pQVar2);
+      operator_delete(pQVar2);
+    }
+  }
+  *(int *)(this + 0x10) = param_2;
+  if (*(int *)(this + 0xc) == 0) {
+    *(this + 0x10) = 0;
+  }
+  else {
+    local_38 = *(QMapData **)@QMapData::shared_null;
+    pQVar11 = local_38 + 0x34;
+    local_3c = (Data *)QString::fromAscii_helper(**(undefined4 **)@ANONYMITYIF,-1)
+    ;
+    if (*(Node **)(local_38 + 0x34) != (Node *)Elf32_Ehdr_00000000.e_ident_magic_str) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+                ((QMap<QString,QVariant> *)&local_38);
+    }
+    pQVar11 = (QMapData *)
+              QMap<QString,QVariant>::QMap_QString__QVariant___mutableFindNode
+                        ((QMap<QString,QVariant> *)&local_38,apNStack_b0,(QString *)&local_3c);
+    if (pQVar11 == local_38) {
+      local_80[0] = 0;
+      local_78 = 0x80000000;
+      iVar3 = QMapData::node_create((Node **)pQVar11,(int)apNStack_b0,0x1c);
+      if (iVar3 != 0x1c) {
+        *(Data **)(iVar3 + -0x1c) = local_3c;
+      }
+      this_00 = (QVariant *)(iVar3 + -0x14);
+      if (this_00 != (QVariant *)0x0) {
+        QVariant::QVariant(this_00,(QVariant *)local_80);
+      }
+      local_bc = (QVariant *)local_80;
+      QVariant::~QVariant(local_bc);
+    }
+    else {
+      this_00 = (QVariant *)(pQVar11 + -0x14);
+    }
+    QVariant::QVariant(aQStack_70,*(uint *)(this + 0x10));
+    QVariant::operator=(this_00,aQStack_70);
+    QVariant::~QVariant(aQStack_70);
+    pQVar4 = *(QMap **)(this + 0xc);
+    local_40 = *(int **)@QListData::shared_null;
+    uVar5 = Tp::Account::updateParameters(pQVar4,(QStringList *)&local_38);
+    connect(uVar5,"2finished(Tp::PendingOperation*)",this,"1onUpdateParametersFinished(Tp::PendingOperation*)",0);
+    piVar10 = local_40;
+    if (local_40 != (int *)0x0) {
+      if (iVar7 + -1 == 0) {
+        piVar9 = local_40 + local_40[2] + 5;
+        piVar6 = local_40 + local_40[3] + 5;
+        if (piVar9 != piVar6) {
+          piVar12 = (int *)piVar6[-1];
+          piVar12 = piVar6 + -1;
+          if (piVar9 != piVar12) {
+            piVar8 = piVar12;
+            if (-1 < ((int)piVar6 + (-4 - (int)piVar9)) * 0x20000000) goto LAB_0004aff0;
+            piVar6 = (int *)piVar6[-2];
+            if (iVar7 + -1 == 0) goto LAB_0004b034;
+            while (piVar8 = piVar12 + -1, piVar9 != piVar8) {
+LAB_0004aff0:
+              while( true ) {
+                piVar6 = (int *)piVar8[-1];
+                piVar12 = piVar8 + -1;
+                piVar6 = (int *)piVar8[-2];
+                if (iVar7 + -1 != 0) break;
+LAB_0004b034:
+                QString::free((Data *)piVar12[-1]);
+                piVar8 = piVar12 + -1;
+                if (piVar9 == piVar8) goto LAB_0004b048;
+              }
+            }
+          }
+        }
+LAB_0004b048:
+        if (*piVar10 == 0) {
+          qFree(piVar10);
+        }
+      }
+    }
+    if (local_38 != (QMapData *)0x0) {
+      pQVar11 = local_38 + 0x34;
+      if (iVar7 + -1 == 0) {
+        QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                  ((QMap<QString,QVariant> *)&local_38,local_38);
+      }
+    }
+  }
+  return;
+}
+
+// ===== 0004b5d8 Anonymity::onAMReady(Tp::PendingOperation*)
+
+/* Anonymity::onAMReady(Tp::PendingOperation*) */
+
+void Anonymity::Anonymity__onAMReady(PendingOperation *param_1)
+
+{
+  
+  iVar9 = 0x24330 + 0x4b5f0;
+  local_30 = (Data *)QString::fromAscii_helper(("void Anonymity::onUpdateParametersFinished(Tp::PendingOperation*)" + 0x84),-1);
+  pQVar2 = operator_new(0x18);
+  local_68 = 2;
+  QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+  piVar10 = *(int **)@QString::shared_null;
+  *(int **)(pQVar2 + 8) = piVar10;
+  iVar3 = "%1:";
+  pQVar2[0x15] = (QTextStream)0x1;
+  *(pQVar2 + 0xc) = 1;
+  pQVar2[0x14] = (QTextStream)0x1;
+  *(pQVar2 + 0x10) = 0;
+  local_58 = pQVar2;
+  local_64 = (Data *)QString::fromAscii_helper((iVar9 + iVar3),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_60,(int)&local_64,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar2 = local_58;
+  QString::fromAscii(&local_6c,local_5c[3]);
+  QTextStream::operator<<(pQVar2,(QString *)&local_6c);
+  if (local_58[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_58,' ');
+  }
+  pQVar2 = local_58;
+  *local_5c = iVar3 + -1;
+  iVar3 = *(int *)(local_58 + 0xc);
+  if (iVar3 + -1 == 0) {
+    this = local_58;
+    if (local_58[0x15] != (QTextStream)0x0) {
+      uVar6 = *(local_58 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_70 != 1) || (piVar10 = (int *)local_70[3], piVar10 != local_70 + 4)) {
+        QByteArray::realloc((int)&local_70);
+        piVar10 = (int *)local_70[3];
+      }
+      qt_message_output(uVar6,piVar10);
+      this = local_58;
+      if (iVar3 + -1 == 0) {
+        qFree(local_70);
+        this = local_58;
+      }
+    }
+    local_58 = this;
+    if (this != (QTextStream *)0x0) {
+      piVar10 = *(int **)(this + 8);
+      QTextStream::~QTextStream(this);
+      operator_delete(this);
+    }
+  }
+  iVar3 = *(int *)(pQVar2 + 0xc);
+  if (iVar3 + -1 == 0) {
+    if (pQVar2[0x15] != (QTextStream)0x0) {
+      uVar6 = *(pQVar2 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_74 != 1) || (piVar10 = (int *)local_74[3], piVar10 != local_74 + 4)) {
+        QByteArray::realloc((int)&local_74);
+        piVar10 = (int *)local_74[3];
+      }
+      qt_message_output(uVar6,piVar10);
+    }
+    piVar10 = *(int **)(pQVar2 + 8);
+    QTextStream::~QTextStream(pQVar2);
+    operator_delete(pQVar2);
+  }
+  iVar3 = Tp::PendingOperation::isError();
+  if ((iVar3 == 0) && (iVar3 = Tp::DBusProxy::isValid(), iVar3 != 0)) {
+    pAVar4 = operator_new(0x14);
+    Tp::AccountPropertyFilter::AccountPropertyFilter(pAVar4);
+    if (pAVar4 != (AccountPropertyFilter *)0x0) {
+      pAVar11 = pAVar4 + 4;
+    }
+    local_34 = pAVar4;
+    local_3c = (Data *)QString::fromLatin1_helper("cmName",-1);
+    local_38 = "ring";
+    QVariant::QVariant(aQStack_88,(QLatin1String *)&local_38);
+    if (*(int *)(*(int *)(pAVar4 + 0xc) + 0x34) != 1) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+                ((QMap<QString,QVariant> *)(pAVar4 + 0xc));
+    }
+    ppNVar5 = (Node **)QMap<QString,QVariant>::QMap_QString__QVariant___mutableFindNode
+                                 ((QMap<QString,QVariant> *)(pAVar4 + 0xc),apNStack_c8,
+                                  (QString *)&local_3c);
+    if (ppNVar5 == *(Node ***)(pAVar4 + 0xc)) {
+      iVar3 = QMapData::node_create(ppNVar5,(int)apNStack_c8,0x1c);
+      if (iVar3 != 0x1c) {
+        *(Data **)(iVar3 + -0x1c) = local_3c;
+      }
+      if ((QVariant *)(iVar3 + -0x14) != (QVariant *)0x0) {
+        QVariant::QVariant((QVariant *)(iVar3 + -0x14),aQStack_88);
+      }
+    }
+    else {
+      QVariant::operator=((QVariant *)(ppNVar5 + -5),aQStack_88);
+    }
+    QVariant::~QVariant(aQStack_88);
+    pAVar4 = local_34;
+    local_44 = (Data *)QString::fromLatin1_helper("protocolName",-1);
+    local_40 = "tel";
+    QVariant::QVariant(aQStack_98,(QLatin1String *)&local_40);
+    if (*(int *)(*(int *)(pAVar4 + 0xc) + 0x34) != 1) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+                ((QMap<QString,QVariant> *)(pAVar4 + 0xc));
+    }
+    ppNVar5 = (Node **)QMap<QString,QVariant>::QMap_QString__QVariant___mutableFindNode
+                                 ((QMap<QString,QVariant> *)(pAVar4 + 0xc),apNStack_c8,
+                                  (QString *)&local_44);
+    if (ppNVar5 == *(Node ***)(pAVar4 + 0xc)) {
+      iVar3 = QMapData::node_create(ppNVar5,(int)apNStack_c8,0x1c);
+      if (iVar3 != 0x1c) {
+        *(Data **)(iVar3 + -0x1c) = local_44;
+      }
+      if ((QVariant *)(iVar3 + -0x14) != (QVariant *)0x0) {
+        QVariant::QVariant((QVariant *)(iVar3 + -0x14),aQStack_98);
+      }
+    }
+    else {
+      QVariant::operator=((QVariant *)(ppNVar5 + -5),aQStack_98);
+    }
+    QVariant::~QVariant(aQStack_98);
+    local_4c = local_34;
+    if (local_34 != (AccountPropertyFilter *)0x0) {
+      pAVar4 = local_34 + 4;
+    }
+    Tp::AccountManager::filterAccounts((SharedPtr *)&local_48);
+    pAVar4 = local_4c;
+    if (local_4c != (AccountPropertyFilter *)0x0) {
+      pAVar11 = local_4c + 4;
+      do {
+        pAVar12 = (AccountPropertyFilter *)(*(int *)pAVar11 + -1);
+        bVar1 = (bool)hasExclusiveAccess(pAVar11);
+      } while (!bVar1);
+      *(AccountPropertyFilter **)pAVar11 = pAVar12;
+      if ((pAVar12 == (AccountPropertyFilter *)0x0) &&
+         (pAVar4 = pAVar12, local_4c != (AccountPropertyFilter *)0x0)) {
+        iVar3 = *(int *)local_4c;
+        local_4c = pAVar12;
+        (**(code **)(iVar3 + 4))();
+        pAVar4 = local_4c;
+      }
+    }
+    local_4c = pAVar4;
+    Tp::AccountSet::accounts();
+    iVar3 = local_50[2];
+    if (local_50[3] == iVar3) {
+      Anonymity__callerIdSendingResult((Anonymity *)param_1,0xffffffff);
+      QList<Tp::SharedPtr<Tp::Account>>::QList_Tp__SharedPtr_Tp__Account_____D_QList
+                ((QList<Tp::SharedPtr<Tp::Account>> *)&local_50);
+      Tp::SharedPtr<Tp::AccountSet>::Tp__SharedPtr_Tp__AccountSet___D_SharedPtr
+                ((SharedPtr<Tp::AccountSet> *)&local_48);
+      Tp::SharedPtr<Tp::AccountPropertyFilter>::
+      Tp__SharedPtr_Tp__AccountPropertyFilter___D_SharedPtr
+                ((SharedPtr<Tp::AccountPropertyFilter> *)&local_34);
+    }
+    else {
+      if (*local_50 != 1) {
+        QList<Tp::SharedPtr<Tp::Account>>::QList_Tp__SharedPtr_Tp__Account_____detach_helper
+                  ((int)&local_50);
+        iVar3 = local_50[2];
+      }
+      iVar3 = *(int *)local_50[iVar3 + 5];
+      if (iVar3 != 0) {
+        piVar10 = (int *)(iVar3 + 0xc);
+      }
+      piVar10 = *(int **)(param_1 + 0xc);
+      *(int *)(param_1 + 0xc) = iVar3;
+      if (piVar10 != (int *)0x0) {
+        piVar14 = piVar10 + 3;
+        if (iVar3 + -1 == 0) {
+          (**(code **)(*piVar10 + 0x10))();
+        }
+        iVar3 = *(int *)(param_1 + 0xc);
+      }
+      local_54 = *(_func_void_Node_ptr **)@QHashData::shared_null;
+      pcVar8 = *(code **)(*(int *)(iVar3 + 0x14) + 0xc);
+      pcVar7 = local_54 + 8;
+      uVar6 = (*pcVar8)((int *)(iVar3 + 0x14),&local_54);
+      connect(uVar6,"2finished(Tp::PendingOperation*)",param_1,"1checkCallerIdSending(Tp::PendingOperation*)",0);
+      pcVar7 = local_54 + 8;
+      QList<Tp::SharedPtr<Tp::Account>>::QList_Tp__SharedPtr_Tp__Account_____D_QList
+                ((QList<Tp::SharedPtr<Tp::Account>> *)&local_50);
+      piVar10 = local_48;
+      if (local_48 != (int *)0x0) {
+        piVar14 = local_48 + 3;
+        do {
+          piVar13 = (int *)(*piVar14 + -1);
+          bVar1 = (bool)hasExclusiveAccess(piVar14);
+        } while (!bVar1);
+        *piVar14 = (int)piVar13;
+        if ((piVar13 == (int *)0x0) && (piVar10 = piVar13, local_48 != (int *)0x0)) {
+          iVar9 = *local_48;
+          local_48 = piVar13;
+          (**(code **)(iVar9 + 0x10))();
+          piVar10 = local_48;
+        }
+      }
+      local_48 = piVar10;
+      if (local_34 != (AccountPropertyFilter *)0x0) {
+        pAVar4 = local_34 + 4;
+        *(int *)pAVar4 = iVar9;
+        if ((iVar9 == 0) && (local_34 != (AccountPropertyFilter *)0x0)) {
+          iVar3 = *(int *)local_34;
+          local_34 = (AccountPropertyFilter *)iVar9;
+          (**(code **)(iVar3 + 4))();
+        }
+      }
+    }
+  }
+  else {
+    Anonymity__callerIdSendingResult((Anonymity *)param_1,0xffffffff);
+  }
+  return;
+}
+
+// ===== 0004c1e4 Anonymity::checkCallerIdSending(Tp::PendingOperation*)
+
+/* Anonymity::checkCallerIdSending(Tp::PendingOperation*) */
+
+void Anonymity::Anonymity__checkCallerIdSending(PendingOperation *param_1)
+
+{
+  
+  iVar11 = "void Anonymity::onUpdateParametersFinished(Tp::PendingOperation*)";
+  iVar17 = 0x23720 + 0x4c200;
+  local_30 = (Data *)QString::fromAscii_helper(("void Anonymity::onUpdateParametersFinished(Tp::PendingOperation*)" + 0xb8),-1);
+  pQVar4 = operator_new(0x18);
+  local_5c = 2;
+  QTextStream::QTextStream(pQVar4,pQVar4 + 8);
+  piVar16 = *(int **)@QString::shared_null;
+  *(int **)(pQVar4 + 8) = piVar16;
+  iVar5 = "%1:";
+  pQVar4[0x15] = (QTextStream)0x1;
+  *(pQVar4 + 0xc) = 1;
+  pQVar4[0x14] = (QTextStream)0x1;
+  *(pQVar4 + 0x10) = 0;
+  local_4c = pQVar4;
+  local_58 = (Data *)QString::fromAscii_helper((iVar17 + iVar5),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_54,(int)&local_58,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar4 = local_4c;
+  QString::fromAscii(&local_60,local_50[3]);
+  QTextStream::operator<<(pQVar4,(QString *)&local_60);
+  if (local_4c[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_4c,' ');
+  }
+  *local_50 = iVar5 + -1;
+  local_34 = local_4c;
+  iVar5 = *(int *)(local_4c + 0xc);
+  if (iVar5 + -1 == 0) {
+    pQVar4 = local_4c;
+    if (local_4c[0x15] != (QTextStream)0x0) {
+      uVar15 = *(local_4c + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_64 != 1) || (piVar16 = (int *)local_64[3], piVar16 != local_64 + 4)) {
+        QByteArray::realloc((int)&local_64);
+        piVar16 = (int *)local_64[3];
+      }
+      qt_message_output(uVar15,piVar16);
+      pQVar4 = local_4c;
+      if (iVar5 + -1 == 0) {
+        qFree(local_64);
+        pQVar4 = local_4c;
+      }
+    }
+    local_4c = pQVar4;
+    if (pQVar4 != (QTextStream *)0x0) {
+      piVar16 = *(int **)(pQVar4 + 8);
+      QTextStream::~QTextStream(pQVar4);
+      operator_delete(pQVar4);
+    }
+  }
+  pQVar4 = local_34;
+  QString::fromAscii(&local_68,"Tp::PendingOperation::isError:");
+  QTextStream::operator<<(pQVar4,(QString *)&local_68);
+  if (iVar5 + -1 == 0) {
+    QString::free(local_68);
+    QVar1 = local_34[0x14];
+  }
+  else {
+    QVar1 = local_34[0x14];
+  }
+  if (QVar1 != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  iVar5 = Tp::PendingOperation::isError();
+  if (iVar5 == 0) {
+    iVar5 = "false";
+  }
+  else {
+    iVar5 = "true";
+  }
+  QTextStream::operator<<(local_34,(iVar17 + iVar5));
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  iVar5 = *(int *)(local_34 + 0xc);
+  if (iVar5 + -1 == 0) {
+    pQVar4 = local_34;
+    if (local_34[0x15] != (QTextStream)0x0) {
+      uVar15 = *(local_34 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_6c != 1) || (piVar16 = (int *)local_6c[3], piVar16 != local_6c + 4)) {
+        QByteArray::realloc((int)&local_6c);
+        piVar16 = (int *)local_6c[3];
+      }
+      qt_message_output(uVar15,piVar16);
+      pQVar4 = local_34;
+      if (iVar5 + -1 == 0) {
+        qFree(local_6c);
+        pQVar4 = local_34;
+      }
+    }
+    local_34 = pQVar4;
+    if (pQVar4 != (QTextStream *)0x0) {
+      piVar16 = *(int **)(pQVar4 + 8);
+      QTextStream::~QTextStream(pQVar4);
+      operator_delete(pQVar4);
+    }
+  }
+  if (*(int *)(param_1 + 0xc) == 0) {
+LAB_0004c734:
+    Anonymity__callerIdSendingResult((Anonymity *)param_1,0xffffffff);
+    return;
+  }
+  iVar6 = Tp::PendingOperation::isError();
+  iVar5 = @ANONYMITYIF;
+  if (iVar6 != 0) goto LAB_0004c734;
+  Tp::Account::parameters();
+  local_3c = (Data *)QString::fromAscii_helper(**(undefined4 **)(iVar17 + iVar5),-1);
+  pNVar14 = *(Node **)(local_38 + 0x38);
+  pQVar9 = local_38;
+  if (-1 < (int)pNVar14) {
+    iVar6 = (int)pNVar14 << 2;
+    pQVar13 = local_38;
+    do {
+      pQVar12 = *(QMapData **)(pQVar13 + iVar6 + 4);
+      pQVar9 = local_38;
+      pQVar3 = local_38;
+      if (pQVar12 == local_38) goto joined_r0x0004c5c4;
+      while( true ) {
+        iVar7 = QString::operator<((QString *)(pQVar12 + -0x1c),(QString *)&local_3c);
+        pQVar9 = pQVar12;
+        pQVar3 = local_38;
+        if (iVar7 != 0) break;
+joined_r0x0004c5c4:
+        do {
+          pNVar14 = pNVar14 + -1;
+          if ((int)pNVar14 < 0) {
+            if (pQVar9 == pQVar3) goto LAB_0004c61c;
+            iVar6 = QString::operator<((QString *)&local_3c,(QString *)(pQVar9 + -0x1c));
+            if (iVar6 != 0) {
+              pQVar9 = local_38;
+              goto LAB_0004c61c;
+            }
+            pDVar8 = local_3c;
+            pQVar13 = local_38;
+            goto LAB_0004c620;
+          }
+          iVar6 = (int)pNVar14 * 4;
+          pQVar12 = *(QMapData **)(pQVar13 + iVar6 + 4);
+          pQVar9 = pQVar3;
+        } while (pQVar12 == pQVar3);
+      }
+      pQVar13 = pQVar12;
+    } while( true );
+  }
+LAB_0004c61c:
+  pDVar8 = local_3c;
+  pQVar13 = pQVar9;
+LAB_0004c620:
+  if (pQVar9 != pQVar13) {
+    local_40 = (Data *)QString::fromAscii_helper(**(undefined4 **)(iVar17 + iVar5),-1);
+    if (*(Node **)(local_38 + 0x34) != (Node *)Elf32_Ehdr_00000000.e_ident_magic_str) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+                ((QMap<QString,QVariant> *)&local_38);
+    }
+    pQVar9 = (QMapData *)
+             QMap<QString,QVariant>::QMap_QString__QVariant___mutableFindNode
+                       ((QMap<QString,QVariant> *)&local_38,apNStack_b8,(QString *)&local_40);
+    if (pQVar9 == local_38) {
+      local_88[0] = 0;
+      local_80 = 0x80000000;
+      iVar5 = QMapData::node_create((Node **)pQVar9,(int)apNStack_b8,0x1c);
+      if (iVar5 != 0x1c) {
+        *(Data **)(iVar5 + -0x1c) = local_40;
+      }
+      this = (QVariant *)(iVar5 + -0x14);
+      if (this != (QVariant *)0x0) {
+        QVariant::QVariant(this,(QVariant *)local_88);
+      }
+      QVariant::~QVariant((QVariant *)local_88);
+    }
+    else {
+      this = (QVariant *)(pQVar9 + -0x14);
+    }
+    uVar10 = QVariant::toUInt((bool *)this);
+    if (local_29 != '\0') {
+      local_44 = (Data *)QString::fromAscii_helper((iVar17 + iVar11 + 0xb8),-1);
+      mDebugStream((QString *)&local_48);
+      pQVar4 = local_48;
+      QString::fromAscii(&local_70,"flags:");
+      QTextStream::operator<<(pQVar4,(QString *)&local_70);
+      if (local_48[0x14] != (QTextStream)0x0) {
+        QTextStream::operator<<(local_48,' ');
+      }
+      QTextStream::operator<<(local_48,uVar10);
+      if (local_48[0x14] != (QTextStream)0x0) {
+        QTextStream::operator<<(local_48,' ');
+      }
+      iVar11 = *(int *)(local_48 + 0xc);
+      if (iVar11 + -1 == 0) {
+        pQVar4 = local_48;
+        if (local_48[0x15] != (QTextStream)0x0) {
+          uVar15 = *(local_48 + 0x10);
+          QString::toLocal8Bit();
+          if ((*local_74 != 1) || (piVar16 = (int *)local_74[3], piVar16 != local_74 + 4)) {
+            QByteArray::realloc((int)&local_74);
+            piVar16 = (int *)local_74[3];
+          }
+          qt_message_output(uVar15,piVar16);
+          if (iVar11 + -1 == 0) {
+            qFree(local_74);
+            pQVar4 = local_48;
+          }
+          else {
+            pQVar4 = local_48;
+          }
+        }
+        if (pQVar4 != (QTextStream *)0x0) {
+          piVar16 = *(int **)(pQVar4 + 8);
+          QTextStream::~QTextStream(pQVar4);
+          operator_delete(pQVar4);
+        }
+      }
+      if ((uVar10 & 1) == 0) {
+        uVar10 = uVar10 & 2;
+      }
+      else {
+        uVar10 = 1;
+      }
+      goto LAB_0004c6e4;
+    }
+  }
+  uVar10 = 0;
+LAB_0004c6e4:
+  Anonymity__callerIdSendingResult((Anonymity *)param_1,uVar10);
+  if (local_38 != (QMapData *)0x0) {
+    pQVar9 = local_38 + 0x34;
+    if (iVar11 + -1 == 0) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                ((QMap<QString,QVariant> *)&local_38,local_38);
+    }
+  }
+  return;
+}
+
+// ===== 0004ce94 Tp::SharedPtr<Tp::AccountPropertyFilter>::~SharedPtr()
+
+/* Tp::SharedPtr<Tp::AccountPropertyFilter>::~SharedPtr() */
+
+SharedPtr<Tp::AccountPropertyFilter> * __thiscall
+Tp::SharedPtr<Tp::AccountPropertyFilter>::Tp__SharedPtr_Tp__AccountPropertyFilter___D_SharedPtr
+          (SharedPtr<Tp::AccountPropertyFilter> *this)
+
+{
+  
+  if (*(int *)this != 0) {
+    piVar3 = (int *)(*(int *)this + 4);
+    if (iVar2 + -1 == 0) {
+      piVar3 = *(int **)this;
+      *this = 0;
+      if (piVar3 != (int *)0x0) {
+        (**(code **)(*piVar3 + 4))();
+      }
+    }
+  }
+  return this;
+}
+
+// ===== 0004cef4 Tp::SharedPtr<Tp::AccountSet>::~SharedPtr()
+
+/* Tp::SharedPtr<Tp::AccountSet>::~SharedPtr() */
+
+SharedPtr<Tp::AccountSet> * __thiscall
+Tp::SharedPtr<Tp::AccountSet>::Tp__SharedPtr_Tp__AccountSet___D_SharedPtr
+          (SharedPtr<Tp::AccountSet> *this)
+
+{
+  
+  if (*(int *)this != 0) {
+    piVar3 = (int *)(*(int *)this + 0xc);
+    if (iVar2 + -1 == 0) {
+      piVar3 = *(int **)this;
+      *this = 0;
+      if (piVar3 != (int *)0x0) {
+        (**(code **)(*piVar3 + 0x10))();
+      }
+    }
+  }
+  return this;
+}
+
+// ===== 0004cf54 QMap<QString, QVariant>::mutableFindNode(QMapData::Node**, QString const&) const
+
+/* QMap<QString, QVariant>::mutableFindNode(QMapData::Node**, QString const&) const */
+
+Node * __thiscall
+QMap<QString,QVariant>::QMap_QString__QVariant___mutableFindNode
+          (QMap<QString,QVariant> *this,Node **param_1,QString *param_2)
+
+{
+  
+  pNVar2 = *(Node **)this;
+  iVar6 = *(int *)(pNVar2 + 0x38);
+  if (iVar6 < 0) {
+    return pNVar2;
+  }
+  pNVar3 = pNVar2;
+  ppNVar7 = param_1 + iVar6;
+  do {
+    pNVar4 = *(Node **)(pNVar3 + iVar6 * 4 + 4);
+    pNVar5 = pNVar4;
+    if (pNVar4 != pNVar2) {
+      do {
+        iVar1 = QString::operator<((QString *)(pNVar4 + -0x1c),param_2);
+        pNVar5 = pNVar4;
+        if (iVar1 == 0) break;
+        pNVar5 = *(Node **)(pNVar4 + iVar6 * 4 + 4);
+        pNVar3 = pNVar4;
+        pNVar4 = pNVar5;
+      } while (pNVar5 != *(Node **)this);
+    }
+    iVar6 = iVar6 + -1;
+    *ppNVar7 = pNVar3;
+    if (iVar6 < 0) {
+      if (*(Node **)this == pNVar5) {
+        return pNVar5;
+      }
+      iVar6 = QString::operator<(param_2,(QString *)(pNVar5 + -0x1c));
+      if (iVar6 == 0) {
+        return pNVar5;
+      }
+      return *(Node **)this;
+    }
+    pNVar2 = *(Node **)this;
+    ppNVar7 = ppNVar7 + -1;
+  } while( true );
+}
+
+// ===== 0004d004 Tp::Features::~Features()
+
+/* Tp::Features::~Features() */
+
+Features * __thiscall Tp::Features::Tp__Features__D_Features(Features *this)
+
+{
+  
+  piVar2 = (int *)(*(int *)this + 8);
+  return this;
+}
+
+// ===== 0004d05c QHash<Tp::Feature, QHashDummyValue>::deleteNode2(QHashData::Node*)
+
+/* QHash<Tp::Feature, QHashDummyValue>::deleteNode2(QHashData::Node*) */
+
+void QHash<Tp::Feature,QHashDummyValue>::QHash_Tp__Feature__QHashDummyValue___deleteNode2
+               (Node *param_1)
+
+{
+  (*(code *)PTR__Feature_00070328)(param_1 + 8);
+  return;
+}
+
+// ===== 0004d074 QHash<Tp::Feature, QHashDummyValue>::duplicateNode(QHashData::Node*, void*)
+
+/* QHash<Tp::Feature, QHashDummyValue>::duplicateNode(QHashData::Node*, void*) */
+
+void QHash<Tp::Feature,QHashDummyValue>::QHash_Tp__Feature__QHashDummyValue___duplicateNode
+               (Node *param_1,void *param_2)
+
+{
+  if (param_2 == (void *)0x0) {
+    return;
+  }
+  Tp::Feature::Feature((Feature *)((int)param_2 + 8),(Feature *)(param_1 + 8));
+  return;
+}
+
+// ===== 0004d09c QList<Tp::SharedPtr<Tp::Account> >::free(QListData::Data*)
+
+/* QList<Tp::SharedPtr<Tp::Account> >::free(QListData::Data*) */
+
+void __thiscall
+QList<Tp::SharedPtr<Tp::Account>>::QList_Tp__SharedPtr_Tp__Account_____free
+          (QList<Tp::SharedPtr<Tp::Account>> *this,Data *param_1)
+
+{
+  
+  pDVar6 = param_1 + *(int *)(param_1 + 8) * 4 + 0x14;
+  pDVar3 = param_1 + *(int *)(param_1 + 0xc) * 4 + 0x14;
+  if (pDVar6 != pDVar3) {
+    piVar5 = *(int **)(pDVar3 + -4);
+    if (piVar5 != (int *)0x0) {
+      if (*piVar5 != 0) {
+        piVar7 = (int *)(*piVar5 + 0xc);
+        if (iVar2 + -1 == 0) {
+          piVar7 = (int *)*piVar5;
+          *piVar5 = 0;
+          if (piVar7 != (int *)0x0) {
+            (**(code **)(*piVar7 + 0x10))();
+          }
+        }
+      }
+      operator_delete(piVar5);
+    }
+    pDVar4 = pDVar3 + -4;
+    if (pDVar6 != pDVar4) {
+      if (-1 < (int)(pDVar3 + (-4 - (int)pDVar6)) * 0x20000000) goto LAB_0004d138;
+      piVar5 = *(int **)(pDVar3 + -8);
+      pDVar3 = pDVar4;
+      while( true ) {
+        if (piVar5 != (int *)0x0) {
+          if (*piVar5 != 0) {
+            piVar7 = (int *)(*piVar5 + 0xc);
+            if (iVar2 + -1 == 0) {
+              piVar7 = (int *)*piVar5;
+              *piVar5 = 0;
+              if (piVar7 != (int *)0x0) {
+                (**(code **)(*piVar7 + 0x10))();
+              }
+            }
+          }
+          operator_delete(piVar5);
+        }
+        pDVar4 = pDVar3 + -4;
+        if (pDVar6 == pDVar4) break;
+LAB_0004d138:
+        piVar5 = *(int **)(pDVar4 + -4);
+        if (piVar5 != (int *)0x0) {
+          if (*piVar5 != 0) {
+            piVar7 = (int *)(*piVar5 + 0xc);
+            if (iVar2 + -1 == 0) {
+              piVar7 = (int *)*piVar5;
+              *piVar5 = 0;
+              if (piVar7 != (int *)0x0) {
+                (**(code **)(*piVar7 + 0x10))();
+              }
+            }
+          }
+          operator_delete(piVar5);
+        }
+        pDVar3 = pDVar4 + -4;
+        piVar5 = *(int **)(pDVar4 + -8);
+      }
+    }
+  }
+  if (*(int *)param_1 == 0) {
+    qFree(param_1);
+    return;
+  }
+  return;
+}
+
+// ===== 0004d240 QList<Tp::SharedPtr<Tp::Account> >::~QList()
+
+/* QList<Tp::SharedPtr<Tp::Account> >::~QList() */
+
+QList<Tp::SharedPtr<Tp::Account>> * __thiscall
+QList<Tp::SharedPtr<Tp::Account>>::QList_Tp__SharedPtr_Tp__Account_____D_QList
+          (QList<Tp::SharedPtr<Tp::Account>> *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList_Tp__SharedPtr_Tp__Account_____free(this,*(Data **)this);
+    }
+  }
+  return this;
+}
+
+// ===== 0004d284 QList<Tp::SharedPtr<Tp::Account> >::detach_helper(int)
+
+/* QList<Tp::SharedPtr<Tp::Account> >::detach_helper(int) */
+
+void QList<Tp::SharedPtr<Tp::Account>>::QList_Tp__SharedPtr_Tp__Account_____detach_helper
+               (int param_1)
+
+{
+  
+  iVar7 = *(int *)param_1;
+  iVar8 = *(int *)(iVar7 + 8);
+  pDVar2 = (Data *)QListData::detach(param_1);
+  iVar4 = *(int *)param_1;
+  iVar10 = iVar4 + *(int *)(iVar4 + 8) * 4;
+  puVar12 = (iVar4 + *(int *)(iVar4 + 0xc) * 4 + 0x14);
+  puVar11 = (iVar10 + 0x14);
+  if (puVar11 != puVar12) {
+    puVar5 = (iVar10 + 0x18);
+    puVar9 = (iVar7 + iVar8 * 4 + 0x14);
+    iVar4 = 0;
+    puVar6 = puVar5;
+    if (((int)puVar12 - (int)puVar5 & 4U) != 0) {
+      piVar3 = operator_new(4);
+      iVar4 = *(int *)*puVar9;
+      *piVar3 = iVar4;
+      if (iVar4 != 0) {
+        piVar13 = (int *)(iVar4 + 0xc);
+      }
+      *puVar11 = piVar3;
+      puVar6 = (iVar10 + 0x1c);
+      iVar4 = 4;
+      puVar11 = puVar5;
+    }
+    while( true ) {
+      piVar3 = operator_new(4);
+      iVar7 = **(int **)((int)puVar9 + iVar4);
+      *piVar3 = iVar7;
+      if (iVar7 != 0) {
+        piVar13 = (int *)(iVar7 + 0xc);
+      }
+      *puVar11 = piVar3;
+      if (puVar12 == puVar6) break;
+      puVar11 = puVar6 + 1;
+      piVar3 = operator_new(4);
+      iVar7 = **(int **)((int)puVar9 + iVar4 + 4);
+      *piVar3 = iVar7;
+      if (iVar7 != 0) {
+        piVar13 = (int *)(iVar7 + 0xc);
+      }
+      *puVar6 = piVar3;
+      iVar4 = iVar4 + 8;
+      puVar6 = puVar6 + 2;
+    }
+  }
+  if (iVar4 + -1 == 0) {
+    QList_Tp__SharedPtr_Tp__Account_____free((QList<Tp::SharedPtr<Tp::Account>> *)param_1,pDVar2);
+    return;
+  }
+  return;
+}
+
+// ===== 0004d4b0 QMap<QString, QVariant>::freeData(QMapData*)
+
+/* QMap<QString, QVariant>::freeData(QMapData*) */
+
+void __thiscall
+QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+          (QMap<QString,QVariant> *this,QMapData *param_1)
+
+{
+  
+  pQVar2 = *(QMapData **)(param_1 + 4);
+  if (param_1 != pQVar2) {
+    do {
+      pQVar5 = *(QMapData **)(pQVar2 + 4);
+      piVar4 = *(int **)(pQVar2 + -0x1c);
+      QVariant::~QVariant((QVariant *)(pQVar2 + -0x14));
+      pQVar2 = pQVar5;
+    } while (param_1 != pQVar5);
+    pQVar2 = param_1;
+  }
+  QMapData::continueFreeData((int)pQVar2);
+  return;
+}
+
+// ===== 0004d51c QMap<QString, QVariant>::detach_helper()
+
+/* QMap<QString, QVariant>::detach_helper() */
+
+void __thiscall
+QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper(QMap<QString,QVariant> *this)
+
+{
+  
+  ppNVar2 = (Node **)QMapData::createData(8);
+  iVar4 = *(int *)this;
+  if (*(int *)(iVar4 + 0x3c) != 0) {
+    *(byte *)(ppNVar2 + 0x11) = *(byte *)(ppNVar2 + 0x11) | 1;
+    iVar4 = *(int *)(*(int *)this + 4);
+    local_58[0] = ppNVar2;
+    if (*(int *)this != iVar4) {
+      do {
+        iVar3 = QMapData::node_create(ppNVar2,(int)local_58,0x1c);
+        if (iVar3 != 0x1c) {
+          piVar5 = *(int **)(iVar4 + -0x1c);
+          *(int **)(iVar3 + -0x1c) = piVar5;
+        }
+        if ((QVariant *)(iVar3 + -0x14) != (QVariant *)0x0) {
+          QVariant::QVariant((QVariant *)(iVar3 + -0x14),(QVariant *)(iVar4 + -0x14));
+        }
+        iVar4 = *(int *)(iVar4 + 4);
+      } while (*(int *)this != iVar4);
+    }
+    *(byte *)(ppNVar2 + 0x11) = *(byte *)(ppNVar2 + 0x11) & 0xfe;
+    iVar4 = *(int *)this;
+  }
+  piVar5 = (int *)(iVar4 + 0x34);
+  if (iVar4 + -1 == 0) {
+    QMap_QString__QVariant___freeData(this,*(QMapData **)this);
+  }
+  *(Node ***)this = ppNVar2;
+  return;
+}
+

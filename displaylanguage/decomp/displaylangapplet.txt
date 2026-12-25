@@ -1,0 +1,327 @@
+// ===== 000157a4 qt_plugin_query_verification_data
+
+int qt_plugin_query_verification_data(void)
+
+{
+  return 0x164ac + 0x157b4 + "pattern=QT_PLUGIN_VERIFICATION_DATA\nversion=4.7.4\ndebug=false\nbuildkey=armv6 linux g++-4 full-config";
+}
+
+// ===== 000157d0 non-virtual thunk to DisplayLangApplet::constructBrief(int)
+
+/* non-virtual thunk to DisplayLangApplet::constructBrief(int) */
+
+void __thiscall
+DisplayLangApplet::non_virtual_thunk_to_DisplayLangApplet__constructBrief
+          (DisplayLangApplet *this,int param_1)
+
+{
+  DisplayLangApplet__constructBrief((int)(this + -8));
+  return;
+}
+
+// ===== 000157d8 DisplayLangApplet::constructBrief(int)
+
+/* DisplayLangApplet::constructBrief(int) */
+
+DisplayLangBrief * DisplayLangApplet::DisplayLangApplet__constructBrief(int param_1)
+
+{
+  
+  _nothing();
+  this = operator_new(8);
+  DisplayLangBrief::DisplayLangBrief__DisplayLangBrief(this);
+  _nothing();
+  return this;
+}
+
+// ===== 00015814 non-virtual thunk to DisplayLangApplet::viewMenuItems()
+
+/* non-virtual thunk to DisplayLangApplet::viewMenuItems() */
+
+void __thiscall
+DisplayLangApplet::non_virtual_thunk_to_DisplayLangApplet__viewMenuItems(DisplayLangApplet *this)
+
+{
+  DisplayLangApplet__viewMenuItems(this);
+  return;
+}
+
+// ===== 0001581c DisplayLangApplet::viewMenuItems()
+
+/* DisplayLangApplet::viewMenuItems() */
+
+DisplayLangApplet * __thiscall
+DisplayLangApplet::DisplayLangApplet__viewMenuItems(DisplayLangApplet *this)
+
+{
+  
+  iVar2 = 0x16424;
+  _nothing();
+  piVar3 = *(int **)(iVar2 + 0x1583c + @QVectorData::shared_null);
+  *(int **)this = piVar3;
+  _nothing();
+  return this;
+}
+
+// ===== 000158a8 non-virtual thunk to DisplayLangApplet::constructSheet(int)
+
+/* non-virtual thunk to DisplayLangApplet::constructSheet(int) */
+
+void __thiscall
+DisplayLangApplet::non_virtual_thunk_to_DisplayLangApplet__constructSheet
+          (DisplayLangApplet *this,int param_1)
+
+{
+  DisplayLangApplet__constructSheet((int)(this + -8));
+  return;
+}
+
+// ===== 000158b0 DisplayLangApplet::constructSheet(int)
+
+/* DisplayLangApplet::constructSheet(int) */
+
+DisplayWidget * DisplayLangApplet::DisplayLangApplet__constructSheet(int param_1)
+
+{
+  
+  _nothing();
+  this = operator_new(0x40);
+  DisplayWidget::DisplayWidget__DisplayWidget(this);
+  _nothing();
+  return this;
+}
+
+// ===== 000158ec qt_plugin_instance
+
+QObject * qt_plugin_instance(void)
+
+{
+  
+  iVar4 = &bss_2c56c;
+  iVar3 = 0x1635c + 0x15904;
+  iVar5 = &bss_2c56c;
+  if (((*(uint *)&bss_2c56c & 1) == 0) &&
+     (iVar1 = __cxa_guard_acquire(iVar5), iVar1 != 0)) {
+    *(iVar5 + 4) = 0;
+    __cxa_guard_release(iVar5);
+    __aeabi_atexit(iVar5 + 4,*(@QPointer<QObject>::~QPointer()),
+                   *@data_2c518);
+    this = *(QObject **)(iVar3 + iVar4 + 4);
+  }
+  else {
+    this = *(QObject **)(iVar3 + iVar4 + 4);
+  }
+  if (this == (QObject *)0x0) {
+    this = operator_new(0xc);
+    QObject::QObject(this,(QObject *)0x0);
+    iVar4 = iVar3 + iVar4;
+    pQVar2 = *(QObject **)(iVar4 + 4);
+    iVar3 = *(int *)@vtable for DisplayLangApplet;
+    *(int *)(this + 8) = iVar3 + 0x54;
+    *(int *)this = iVar3 + 8;
+    if (this != pQVar2) {
+      QMetaObject::changeGuard((QObject **)(iVar4 + 4),this);
+      this = *(QObject **)(iVar4 + 4);
+    }
+  }
+  return this;
+}
+
+// ===== 000159e8 FUN_000159e8
+
+void FUN_000159e8(void)
+
+{
+  
+  iVar2 = &bss_2c56c;
+  iVar3 = 0x16260 + 0x15a00;
+  local_14 = QString("libdisplaylanguage");
+  MLibrary::MLibrary((MLibrary *)(iVar3 + iVar2 + 8),(QString *)&local_14);
+  __aeabi_atexit(iVar3 + iVar2 + 8,*(@MLibrary::~MLibrary()),
+                 *@data_2c518);
+  return;
+}
+
+// ===== 00015ab8 non-virtual thunk to DisplayLangApplet::title() const
+
+/* non-virtual thunk to DisplayLangApplet::title() const */
+
+void __thiscall
+DisplayLangApplet::non_virtual_thunk_to_DisplayLangApplet__title(DisplayLangApplet *this)
+
+{
+  DisplayLangApplet__title(this);
+  return;
+}
+
+// ===== 00015ac0 DisplayLangApplet::title() const
+
+/* DisplayLangApplet::title() const */
+
+DisplayLangApplet * __thiscall DisplayLangApplet::DisplayLangApplet__title(DisplayLangApplet *this)
+
+{
+  
+  iVar1 = 0x16180;
+  _nothing();
+  qtTrId(this,iVar1 + 0x15ae0 + "qtn_comm_settings_language");
+  _nothing();
+  return this;
+}
+
+// ===== 00015b34 non-virtual thunk to DisplayLangApplet::init()
+
+/* non-virtual thunk to DisplayLangApplet::init() */
+
+void __thiscall
+DisplayLangApplet::non_virtual_thunk_to_DisplayLangApplet__init(DisplayLangApplet *this)
+
+{
+  DisplayLangApplet__init();
+  return;
+}
+
+// ===== 00015b3c DisplayLangApplet::init()
+
+/* DisplayLangApplet::init() */
+
+void DisplayLangApplet::DisplayLangApplet__init(void)
+
+{
+  
+  iVar3 = 0x16108 + 0x15b58;
+  if (**(int **)@QCoreApplication::self != 0) {
+    QCoreApplication::applicationName();
+    if (**(int **)@QString::codecForCStrings == 0) {
+      local_24 = "Meego Startup Wizard";
+      iVar3 = QString::operator==((QString *)local_1c,(QLatin1String *)&local_24);
+    }
+    else {
+      QString::fromAscii(&local_20,"Meego Startup Wizard");
+      iVar3 = QString::operator==((QString *)local_1c,(QString *)&local_20);
+    }
+    if (iVar3 != 0) {
+      LanguageModel::LanguageModel__instance();
+    }
+  }
+  return;
+}
+
+// ===== 00015cb8 DcpAppletIf::~DcpAppletIf()
+
+/* DcpAppletIf::~DcpAppletIf() */
+
+void __thiscall DcpAppletIf::DcpAppletIf__D_DcpAppletIf(DcpAppletIf *this)
+
+{
+  *(int *)this = *(int *)(0x15f98 + 0x15cc8 + @vtable for DcpAppletIf) + 8;
+  return;
+}
+
+// ===== 00015cec DcpAppletIf::init()
+
+/* DcpAppletIf::init() */
+
+void DcpAppletIf::DcpAppletIf__init(void)
+
+{
+  return;
+}
+
+// ===== 00015d00 DcpAppletIf::constructWidget(int)
+
+/* DcpAppletIf::constructWidget(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructWidget(int param_1)
+
+{
+  return 0;
+}
+
+// ===== 00015d18 DcpAppletIf::title() const
+
+/* DcpAppletIf::title() const */
+
+void __thiscall DcpAppletIf::DcpAppletIf__title(DcpAppletIf *this)
+
+{
+  
+  piVar2 = *(int **)(0x15f38 + 0x15d28 + @QString::shared_null);
+  *(int **)this = piVar2;
+  return;
+}
+
+// ===== 00015d5c DcpAppletIf::constructBrief(int)
+
+/* DcpAppletIf::constructBrief(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructBrief(int param_1)
+
+{
+  return 0;
+}
+
+// ===== 00015d74 DcpAppletIf::partID(QString const&)
+
+/* DcpAppletIf::partID(QString const&) */
+
+undefined4 DcpAppletIf::DcpAppletIf__partID(QString *param_1)
+
+{
+  return 0;
+}
+
+// ===== 00015d8c DcpAppletIf::interfaceVersion()
+
+/* DcpAppletIf::interfaceVersion() */
+
+undefined4 DcpAppletIf::DcpAppletIf__interfaceVersion(void)
+
+{
+  return 10;
+}
+
+// ===== 00015da4 DcpAppletIf::constructStylableWidget(int)
+
+/* DcpAppletIf::constructStylableWidget(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructStylableWidget(int param_1)
+
+{
+  return 0;
+}
+
+// ===== 00015dbc DcpAppletIf::constructSheet(int)
+
+/* DcpAppletIf::constructSheet(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructSheet(int param_1)
+
+{
+  return 0;
+}
+
+// ===== 00015dd4 DcpAppletIf::~DcpAppletIf()
+
+/* DcpAppletIf::~DcpAppletIf() */
+
+DcpAppletIf * __thiscall DcpAppletIf::DcpAppletIf__D_DcpAppletIf(DcpAppletIf *this)
+
+{
+  *(int *)this = *(int *)(0x15e78 + 0x15de8 + @vtable for DcpAppletIf) + 8;
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00015e0c QPointer<QObject>::~QPointer()
+
+/* QPointer<QObject>::~QPointer() */
+
+QPointer<QObject> * __thiscall
+QPointer<QObject>::QPointer_QObject___D_QPointer(QPointer<QObject> *this)
+
+{
+  QMetaObject::removeGuard((QObject **)this);
+  return this;
+}
+

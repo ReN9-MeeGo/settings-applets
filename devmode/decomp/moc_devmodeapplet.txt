@@ -1,0 +1,106 @@
+// ===== 0000f33c DevModeApplet::metaObject() const
+
+/* DevModeApplet::metaObject() const */
+
+int __thiscall DevModeApplet::DevModeApplet__metaObject(DevModeApplet *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(46492 + 0xf354 + @DevModeApplet::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0000f37c DevModeApplet::qt_metacall(QMetaObject::Call, int, void**)
+
+/* DevModeApplet::qt_metacall(QMetaObject::Call, int, void**) */
+
+void DevModeApplet::DevModeApplet__qt_metacall(void)
+
+{
+  QObject::qt_metacall();
+  return;
+}
+
+// ===== 0000f390 DevModeApplet::qt_metacast(char const*)
+
+/* DevModeApplet::qt_metacast(char const*) */
+
+DevModeApplet * __thiscall
+DevModeApplet::DevModeApplet__qt_metacast(DevModeApplet *this,char *param_1)
+
+{
+  
+  iVar3 = 46400 + 0xf3b0;
+  if (param_1 == 0x0) {
+    return (DevModeApplet *)0x0;
+  }
+  iVar2 = strcmp(param_1,"DevModeApplet");
+  if (iVar2 == 0) {
+    return this;
+  }
+  iVar2 = strcmp(param_1,"DcpAppletIf");
+  if ((iVar2 == 0) || (iVar3 = strcmp(param_1,"com.nokia.m.core.DcpAppletIf/1.0"), iVar3 == 0)) {
+    return this + 8;
+  }
+  pDVar1 = (DevModeApplet *)(*(code *)PTR_qt_metacast_0001ac98)(this,param_1);
+  return pDVar1;
+}
+
+// ===== 0000f420 non-virtual thunk to DevModeApplet::~DevModeApplet()
+
+/* non-virtual thunk to DevModeApplet::~DevModeApplet() */
+
+void __thiscall
+DevModeApplet::non_virtual_thunk_to_DevModeApplet__D_DevModeApplet(DevModeApplet *this)
+
+{
+  DevModeApplet__D_DevModeApplet(this + -8);
+  return;
+}
+
+// ===== 0000f428 DevModeApplet::~DevModeApplet()
+
+/* DevModeApplet::~DevModeApplet() */
+
+DevModeApplet * __thiscall DevModeApplet::DevModeApplet__D_DevModeApplet(DevModeApplet *this)
+
+{
+  
+  iVar1 = *(int *)(46252 + 0xf444 + @vtable for DcpAppletIf);
+  *(int *)this = *(int *)(46252 + 0xf444 + @vtable for DevModeApplet) + 8;
+  *(int *)(this + 8) = iVar1 + 8;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 0000f474 non-virtual thunk to DevModeApplet::~DevModeApplet()
+
+/* non-virtual thunk to DevModeApplet::~DevModeApplet() */
+
+void __thiscall
+DevModeApplet::non_virtual_thunk_to_DevModeApplet__D_DevModeApplet(DevModeApplet *this)
+
+{
+  DevModeApplet__D_DevModeApplet(this + -8);
+  return;
+}
+
+// ===== 0000f47c DevModeApplet::~DevModeApplet()
+
+/* DevModeApplet::~DevModeApplet() */
+
+DevModeApplet * __thiscall DevModeApplet::DevModeApplet__D_DevModeApplet(DevModeApplet *this)
+
+{
+  
+  iVar1 = *(int *)(46168 + 0xf498 + @vtable for DcpAppletIf);
+  *(int *)this = *(int *)(46168 + 0xf498 + @vtable for DevModeApplet) + 8;
+  *(int *)(this + 8) = iVar1 + 8;
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+

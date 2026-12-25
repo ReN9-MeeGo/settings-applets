@@ -1,0 +1,56 @@
+// ===== 0001f7c4 SystemControl::metaObject() const
+
+/* SystemControl::metaObject() const */
+
+int __thiscall SystemControl::SystemControl__metaObject(SystemControl *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(50308 + 0x1f7dc + @SystemControl::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0001f804 SystemControl::qt_metacall(QMetaObject::Call, int, void**)
+
+/* SystemControl::qt_metacall(QMetaObject::Call, int, void**) */
+
+int SystemControl::SystemControl__qt_metacall(undefined4 param_1,int param_2)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      SystemControl__reboot();
+    }
+    else if (iVar1 == 1) {
+      SystemControl__turnOffScreen();
+      return -1;
+    }
+    iVar1 = iVar1 + -2;
+  }
+  return iVar1;
+}
+
+// ===== 0001f85c SystemControl::qt_metacast(char const*)
+
+/* SystemControl::qt_metacast(char const*) */
+
+void __thiscall SystemControl::SystemControl__qt_metacast(SystemControl *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(50156 + 0x1f874 + "SystemControl"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_0002c1e8)(this,param_1);
+  return;
+}
+

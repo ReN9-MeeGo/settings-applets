@@ -1,0 +1,651 @@
+// ===== 0001f17c DateView::retranslateUi()
+
+/* DateView::retranslateUi() */
+
+void DateView::DateView__retranslateUi(void)
+
+{
+  return;
+}
+
+// ===== 0001f190 DateView::isViewCreated()
+
+/* DateView::isViewCreated() */
+
+DateView __thiscall DateView::DateView__isViewCreated(DateView *this)
+
+{
+  return this[0x34];
+}
+
+// ===== 0001f1a8 FUN_0001f1a8
+
+void FUN_0001f1a8(void)
+
+{
+  
+  iVar1 = &bss_3bb78;
+  iVar4 = 0x1bcc8 + 0x1f1c0;
+  pMVar5 = (MWidgetCreatorBase *)&bss_3bb78;
+  MWidgetCreatorBase::MWidgetCreatorBase(pMVar5,"DateView","libdatetimeapplet",0);
+  iVar2 = @data_3ba50;
+  uVar3 = *(@MWidgetNullCreator<DateView>::~MWidgetNullCreator());
+  *(int *)(iVar4 + iVar1) = *(int *)@vtable for MWidgetNullCreator<DateView> + 8;
+  __aeabi_atexit(pMVar5,uVar3,*(iVar4 + iVar2));
+  return;
+}
+
+// ===== 0001f224 DateView::title() const
+
+/* DateView::title() const */
+
+DateView * __thiscall DateView::DateView__title(DateView *this)
+
+{
+  qtTrId(this,**(int **)(0x1bc4c + 0x1f23c + @QtnCommTimeDatepickerTitle));
+  return this;
+}
+
+// ===== 0001f25c DateView::setDoneButtonEnabled(bool)
+
+/* DateView::setDoneButtonEnabled(bool) */
+
+void DateView::DateView__setDoneButtonEnabled(bool param_1)
+
+{
+  
+  MSheet::headerWidget();
+  iVar1 = QMetaObject::cast(*(QObject **)(0x1bc0c + 0x1f27c + @MBasicSheetHeader::staticMetaObject));
+  if (iVar1 == 0) {
+    return;
+  }
+  iVar1 = MBasicSheetHeader::positiveAction();
+  if (iVar1 == 0) {
+    return;
+  }
+  QAction::setEnabled(SUB41(iVar1,0));
+  return;
+}
+
+// ===== 0001f2ac DateView::enterDisplayEvent()
+
+/* DateView::enterDisplayEvent() */
+
+void __thiscall DateView::DateView__enterDisplayEvent(DateView *this)
+
+{
+  DateView__setDoneButtonEnabled(SUB41(this,0));
+  return;
+}
+
+// ===== 0001f2c4 DateView::acceptDate()
+
+/* DateView::acceptDate() */
+
+void __thiscall DateView::DateView__acceptDate(DateView *this)
+
+{
+  
+  iVar1 = 0x1bba0;
+  this_00 = (Settings *)Settings::Settings__instance();
+  iVar2 = Settings::Settings__setDate
+                    (this_00,*(int *)(this + 0x1c),*(int *)(this + 0x20),*(int *)(this + 0x24));
+  if (iVar2 == 0) {
+    qDebug((iVar1 + 0x1f2e8 + "Could not set date."));
+  }
+  MSceneWindow::dismiss();
+  return;
+}
+
+// ===== 0001f314 non-virtual thunk to DateView::~DateView()
+
+/* non-virtual thunk to DateView::~DateView() */
+
+void __thiscall DateView::non_virtual_thunk_to_DateView__D_DateView(DateView *this)
+
+{
+  DateView__D_DateView(this + -0x10);
+  return;
+}
+
+// ===== 0001f31c non-virtual thunk to DateView::~DateView()
+
+/* non-virtual thunk to DateView::~DateView() */
+
+void __thiscall DateView::non_virtual_thunk_to_DateView__D_DateView(DateView *this)
+
+{
+  DateView__D_DateView(this + -8);
+  return;
+}
+
+// ===== 0001f324 DateView::~DateView()
+
+/* DateView::~DateView() */
+
+DateView * __thiscall DateView::DateView__D_DateView(DateView *this)
+
+{
+  
+  iVar1 = *(int *)(0x1bb48 + 0x1f340 + @vtable for DateView);
+  *(int *)(this + 0x10) = iVar1 + 0x1d0;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x134;
+  if (*(int **)(this + 0x2c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x2c) + 0x10))();
+  }
+  MSheet::~MSheet((MSheet *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0001f3a4 non-virtual thunk to DateView::~DateView()
+
+/* non-virtual thunk to DateView::~DateView() */
+
+void __thiscall DateView::non_virtual_thunk_to_DateView__D_DateView(DateView *this)
+
+{
+  DateView__D_DateView(this + -0x10);
+  return;
+}
+
+// ===== 0001f3ac non-virtual thunk to DateView::~DateView()
+
+/* non-virtual thunk to DateView::~DateView() */
+
+void __thiscall DateView::non_virtual_thunk_to_DateView__D_DateView(DateView *this)
+
+{
+  DateView__D_DateView(this + -8);
+  return;
+}
+
+// ===== 0001f3b4 DateView::~DateView()
+
+/* DateView::~DateView() */
+
+DateView * __thiscall DateView::DateView__D_DateView(DateView *this)
+
+{
+  
+  iVar1 = *(int *)(0x1bab8 + 0x1f3d0 + @vtable for DateView);
+  *(int *)(this + 0x10) = iVar1 + 0x1d0;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x134;
+  if (*(int **)(this + 0x2c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x2c) + 0x10))();
+  }
+  MSheet::~MSheet((MSheet *)this);
+  return this;
+}
+
+// ===== 0001f42c DateView::~DateView()
+
+/* DateView::~DateView() */
+
+DateView * __thiscall DateView::DateView__D_DateView(DateView *this)
+
+{
+  
+  iVar1 = *(int *)(0x1ba40 + 0x1f448 + @vtable for DateView);
+  *(int *)(this + 0x10) = iVar1 + 0x1d0;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x134;
+  if (*(int **)(this + 0x2c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x2c) + 0x10))();
+  }
+  MSheet::~MSheet((MSheet *)this);
+  return this;
+}
+
+// ===== 0001f4a4 DateView::displayDate()
+
+/* DateView::displayDate() */
+
+void __thiscall DateView::DateView__displayDate(DateView *this)
+
+{
+  
+  local_1c = DatePicker::selectedDay();
+  QDateTime::currentDateTime();
+  QDateTime::setDate(aQStack_20);
+  MLocale::formatDateTime((QString *)&local_24,*(this + 0x2c),aQStack_20,1,0,0);
+  MLabel::text();
+  iVar2 = QString::operator==((QString *)&local_28,(QString *)&local_24);
+  if (iVar2 == 0) {
+    MLabel::setText(*(QString **)(this + 0x30));
+    DateView__setDoneButtonEnabled(SUB41(this,0));
+  }
+  QDateTime::~QDateTime((QDateTime *)aQStack_20);
+  return;
+}
+
+// ===== 0001f5d8 DateView::timeOrDateChangedSlot()
+
+/* DateView::timeOrDateChangedSlot() */
+
+void __thiscall DateView::DateView__timeOrDateChangedSlot(DateView *this)
+
+{
+  
+  QObject::blockSignals(SUB41(*(this + 0x28),0));
+  this_00 = (Settings *)Settings::Settings__instance();
+  Settings::Settings__getDate(this_00,&local_1c,&local_20,&local_24);
+  *(int *)(this + 0x1c) = local_1c;
+  *(int *)(this + 0x20) = local_20;
+  *(int *)(this + 0x24) = local_24;
+  DatePicker::setSelectedDay(*(int *)(this + 0x28),local_1c,local_20);
+  DatePicker::updateContent();
+  QDateTime::currentDateTime();
+  QDate::QDate(aQStack_2c,local_1c,local_20,local_24);
+  QDateTime::setDate(aQStack_28);
+  DateView__displayDate(this);
+  QObject::blockSignals(SUB41(*(this + 0x28),0));
+  DateView__setDoneButtonEnabled(SUB41(this,0));
+  QDateTime::~QDateTime((QDateTime *)aQStack_28);
+  return;
+}
+
+// ===== 0001f6b4 DateView::cancelSlot()
+
+/* DateView::cancelSlot() */
+
+void __thiscall DateView::DateView__cancelSlot(DateView *this)
+
+{
+  
+  MSceneWindow::dismiss();
+  DateView__timeOrDateChangedSlot(this);
+  QDate::currentDate();
+  iVar3 = *(int *)(this + 0x28);
+  iVar1 = QDate::year();
+  iVar2 = QDate::month();
+  QDate::day();
+  DatePicker::scrollToDate(iVar3,iVar1,iVar2);
+  return;
+}
+
+// ===== 0001f71c DateView::finishView()
+
+/* DateView::finishView() */
+
+void __thiscall DateView::DateView__finishView(DateView *this)
+
+{
+  
+  iVar3 = 0x1b74c;
+  iVar1 = DateView__isViewCreated(this);
+  iVar3 = iVar3 + 0x1f73c;
+  if (iVar1 == 0) {
+    connect(*(this + 0x28),"2daySelected(int,int,int)",this,"1daySelected(int,int,int)",0);
+    DatePicker::updateContent();
+    iVar1 = "1timeOrDateChangedSlot()";
+    DatePicker::setEarliestAllowedDay(*(int *)(this + 0x28),0x7db,1);
+    DatePicker::setLatestAllowedDay(*(int *)(this + 0x28),0x7f5,0xc);
+    this_00 = (Settings *)Settings::Settings__instance();
+    Settings::Settings__getDate
+              (this_00,(int *)(this + 0x1c),(int *)(this + 0x20),(int *)(this + 0x24));
+    DateView__timeOrDateChangedSlot(this);
+    uVar2 = Settings::Settings__instance();
+    connect(uVar2,"2datetimeChanged()",this,iVar3 + iVar1,0);
+    uVar2 = Settings::Settings__instance();
+    connect(uVar2,"2dateChanged()",this,iVar3 + iVar1,0);
+    (**(code **)(*(int *)this + 0xd0))(this);
+    this[0x34] = (DateView)0x1;
+    DateView__setDoneButtonEnabled(SUB41(this,0));
+    return;
+  }
+  return;
+}
+
+// ===== 0001f838 DateView::daySelected(int, int, int)
+
+/* DateView::daySelected(int, int, int) */
+
+void __thiscall DateView::DateView__daySelected(DateView *this,int param_1,int param_2,int param_3)
+
+{
+  
+  *(int *)(this + 0x1c) = param_1;
+  *(int *)(this + 0x20) = param_2;
+  *(int *)(this + 0x24) = param_3;
+  iVar3 = 0x1b5fc;
+  QDateTime::currentDateTime();
+  iVar3 = iVar3 + 0x1f88c;
+  QDate::QDate(aQStack_30,param_1,param_2,param_3);
+  QDateTime::setDate(aQStack_2c);
+  DateView__displayDate(this);
+  pQVar2 = (QObject *)Settings::Settings__instance();
+  iVar1 = "1timeOrDateChangedSlot()";
+  QObject::disconnect(pQVar2,"2datetimeChanged()",(QObject *)this,
+                      "1timeOrDateChangedSlot()");
+  pQVar2 = (QObject *)Settings::Settings__instance();
+  QObject::disconnect(pQVar2,"2dateChanged()",(QObject *)this,(iVar3 + iVar1))
+  ;
+  QDateTime::~QDateTime((QDateTime *)aQStack_2c);
+  return;
+}
+
+// ===== 0001f908 DateView::addHeader()
+
+/* DateView::addHeader() */
+
+void __thiscall DateView::DateView__addHeader(DateView *this)
+
+{
+  
+  this_00 = operator_new(0x20);
+  iVar5 = 0x1b558 + 0x1f930;
+  MBasicSheetHeader::MBasicSheetHeader(this_00,(QGraphicsItem *)0x0);
+  local_24 = QString("Inverted");
+  MWidgetController::setStyleName((QString *)this_00);
+  qtTrId(&local_28,"qtn_comm_cancel");
+  pQVar2 = operator_new(8);
+  QAction::QAction(pQVar2,(QString *)&local_28,(QObject *)this_00);
+  MBasicSheetHeader::setNegativeAction((QAction *)this_00);
+  qtTrId(&local_2c,"qtn_comm_command_done");
+  pQVar2 = operator_new(8);
+  QAction::QAction(pQVar2,(QString *)&local_2c,(QObject *)this_00);
+  QAction::setEnabled(SUB41(pQVar2,0));
+  iVar4 = "2triggered()";
+  MBasicSheetHeader::setPositiveAction((QAction *)this_00);
+  uVar3 = MBasicSheetHeader::negativeAction();
+  connect(uVar3,iVar5 + iVar4,this,"1cancelSlot()",0);
+  uVar3 = MBasicSheetHeader::positiveAction();
+  connect(uVar3,iVar5 + iVar4,this,"1acceptDate()",0);
+  MSheet::setHeaderWidget((QGraphicsWidget *)this);
+  return;
+}
+
+// ===== 0001fb40 DateView::initWidget()
+
+/* DateView::initWidget() */
+
+void __thiscall DateView::DateView__initWidget(DateView *this)
+
+{
+  
+  pMVar2 = operator_new(0x1c);
+  iVar11 = 0x1b320 + 0x1fb68;
+  MStylableWidget::MStylableWidget(pMVar2,(QGraphicsItem *)0x0);
+  pcVar9 = *(code **)(*(int *)this + 0xac);
+  local_2c[0] = QString("dateView");
+  (*pcVar9)(this,local_2c);
+  local_30 = QString("Inverted");
+  MWidgetController::setStyleName((QString *)this);
+  this_00 = operator_new(0xc);
+  MLayout::MLayout(this_00,(QGraphicsLayoutItem *)0x0);
+  (**(code **)(*(int *)this_00 + 0x38))@dynamic_3ad28,@dynamic_3ad28,@dynamic_3ad28,@dynamic_3ad28,this_00
+  ;
+  this_01 = operator_new(8);
+  MGridLayoutPolicy::MGridLayoutPolicy(this_01,this_00);
+  pMVar3 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar3,this_00,2);
+  iVar7 = @QtnCommTimeDatepickerTitle;
+  MAbstractLayoutPolicy::setContentsMargins(@dynamic_3ad28,@dynamic_3ad28,@dynamic_3ad28,5.0);
+  MAbstractLayoutPolicy::setContentsMargins(@dynamic_3ad28,@dynamic_3ad28,@dynamic_3ad28,@dynamic_3ad28);
+  (**(code **)(*(int *)this_01 + 0x1c))@dynamic_3ad28,this_01;
+  (**(code **)(*(int *)pMVar3 + 0x1c))@dynamic_3ad28,pMVar3;
+  MLayout::setLandscapePolicy((MAbstractLayoutPolicy *)this_00);
+  MLayout::setPortraitPolicy((MAbstractLayoutPolicy *)this_00);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)pMVar2);
+  qtTrId(&local_34,**(int **)(iVar11 + iVar7));
+  local_38 = QString("CommonHeaderInverted");
+  pMVar4 = operator_new(0x1c);
+  MLabel::MLabel(pMVar4,(QString *)&local_34,(QGraphicsItem *)0x0);
+  iVar7 = *(int *)@vtable for TitleWidget;
+  *(int *)(pMVar4 + 0x10) = iVar7 + 0x1bc;
+  *(int *)pMVar4 = iVar7 + 8;
+  *(int *)(pMVar4 + 8) = iVar7 + 0x120;
+  MLabel::setWordWrap(SUB41(pMVar4,0));
+  MWidgetController::setStyleName((QString *)pMVar4);
+  MLabel::setAlignment(pMVar4);
+  (**(code **)(*(int *)pMVar3 + 0x34))(pMVar3,pMVar4 + 0x10);
+  local_3c = 0;
+  MGridLayoutPolicy::addItem(this_01,pMVar4 + 0x10,0,0,1,1,&local_3c);
+  this_02 = operator_new(0x1c);
+  MStylableWidget::MStylableWidget(this_02,(QGraphicsItem *)0x0);
+  pMVar2 = this_02 + 0x10;
+  QGraphicsWidget::setContentsMargins(@dynamic_3ad28,@dynamic_3ad28,@dynamic_3ad28,@dynamic_3ad28);
+  QGraphicsLayoutItem::setSizePolicy(pMVar2,0,7,1);
+  local_40 = QString("BigSpacer");
+  MWidgetController::setStyleName((QString *)this_02);
+  if (this_02 == (MStylableWidget *)0x0) {
+    (**(code **)(*(int *)pMVar3 + 0x34))(pMVar3,0);
+    pMVar2 = (MStylableWidget *)0x0;
+  }
+  else {
+    (**(code **)(*(int *)pMVar3 + 0x34))(pMVar3,pMVar2);
+  }
+  local_44 = 0;
+  MGridLayoutPolicy::addItem(this_01,pMVar2,1,0,1,1,&local_44);
+  pMVar4 = operator_new(0x1c);
+  MLabel::MLabel(pMVar4,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  *(MLabel **)(this + 0x30) = pMVar4;
+  QGraphicsLayoutItem::setSizePolicy(pMVar4 + 0x10,7,7,1);
+  local_48 = 0x84;
+  MLabel::setAlignment(*(this + 0x30));
+  piVar12 = *(int **)(this + 0x30);
+  pcVar9 = *(code **)(*piVar12 + 0xac);
+  local_4c = QString("DateLabel");
+  (*pcVar9)(piVar12,&local_4c);
+  iVar7 = *(int *)(this + 0x30);
+  if (iVar7 != 0) {
+    iVar7 = iVar7 + 0x10;
+  }
+  local_50 = 0x84;
+  MGridLayoutPolicy::addItem(this_01,iVar7,2,0,1,1,&local_50);
+  iVar7 = *(int *)(this + 0x30);
+  if (iVar7 != 0) {
+    iVar7 = iVar7 + 0x10;
+  }
+  local_54 = 0x84;
+  MLinearLayoutPolicy::addItem(pMVar3,iVar7);
+  local_58 = 0;
+  pQVar5 = operator_new(0x18);
+  QGraphicsWidget::QGraphicsWidget(pQVar5,0,&local_58);
+  pQVar10 = pQVar5 + 0x10;
+  QGraphicsLayoutItem::setSizePolicy(pQVar10,7,7,1);
+  local_5c = 0;
+  if (pQVar5 == (QGraphicsWidget *)0x0) {
+    pQVar10 = (QGraphicsWidget *)0x0;
+  }
+  MGridLayoutPolicy::addItem(this_01,pQVar10,3,0,1,1,&local_5c);
+  MLinearLayoutPolicy::insertStretch((int)pMVar3,-1);
+  this_03 = operator_new(0x24);
+  DatePicker::DatePicker(this_03,(QGraphicsItem *)0x0,true);
+  iVar7 = "m_MonthWidget";
+  iVar8 = *(int *)this_03;
+  *(DatePicker **)(this + 0x28) = this_03;
+  pcVar9 = *(code **)(iVar8 + 0xac);
+  local_60 = (Data *)QString::fromAscii_helper((iVar11 + iVar7),-1);
+  (*pcVar9)(this_03,&local_60);
+  QGraphicsWidget::setContentsMargins(@dynamic_3ad28,@dynamic_3ad28,@dynamic_3ad28,@dynamic_3ad28);
+  iVar11 = *(int *)(this + 0x28);
+  if (iVar11 != 0) {
+    iVar11 = iVar11 + 0x10;
+  }
+  local_64 = 0;
+  MGridLayoutPolicy::addItem(this_01,iVar11,0,1,4,1,&local_64);
+  iVar11 = *(int *)(this + 0x28);
+  if (iVar11 != 0) {
+    iVar11 = iVar11 + 0x10;
+  }
+  MLinearLayoutPolicy::addItem(pMVar3,iVar11);
+  uVar6 = MLocale::createSystemMLocale();
+  *(this + 0x2c) = uVar6;
+  DateView__displayDate(this);
+  MSheet::setCentralWidget((QGraphicsWidget *)this);
+  DateView__addHeader(this);
+  return;
+}
+
+// ===== 000202f0 DateView::DateView()
+
+/* DateView::DateView() */
+
+DateView * __thiscall DateView::DateView__DateView(DateView *this)
+
+{
+  
+  iVar1 = 0x1ab78;
+  MSheet::MSheet((MSheet *)this);
+  iVar2 = *(int *)(iVar1 + 0x20310 + @vtable for DateView);
+  *(int *)(this + 0x10) = iVar2 + 0x1d0;
+  *(int *)(this + 8) = iVar2 + 0x134;
+  *(int *)this = iVar2 + 8;
+  MSheet::setSystemwideModeOrientation(this,1);
+  this[0x34] = (DateView)0x0;
+  DateView__initWidget(this);
+  QTimer::singleShot(0,(QObject *)this,(iVar1 + 0x20310 + "1finishView()"));
+  return this;
+}
+
+// ===== 00020380 DateView::DateView()
+
+/* DateView::DateView() */
+
+DateView * __thiscall DateView::DateView__DateView(DateView *this)
+
+{
+  
+  iVar1 = 0x1aae8;
+  MSheet::MSheet((MSheet *)this);
+  iVar2 = *(int *)(iVar1 + 0x203a0 + @vtable for DateView);
+  *(int *)(this + 0x10) = iVar2 + 0x1d0;
+  *(int *)(this + 8) = iVar2 + 0x134;
+  *(int *)this = iVar2 + 8;
+  MSheet::setSystemwideModeOrientation(this,1);
+  this[0x34] = (DateView)0x0;
+  DateView__initWidget(this);
+  QTimer::singleShot(0,(QObject *)this,(iVar1 + 0x203a0 + "1finishView()"));
+  return this;
+}
+
+// ===== 00020410 MWidgetNullCreator<DateView>::create() const
+
+/* MWidgetNullCreator<DateView>::create() const */
+
+undefined4 MWidgetNullCreator<DateView>::MWidgetNullCreator_DateView___create(void)
+
+{
+  return 0;
+}
+
+// ===== 00020428 MWidgetNullCreator<DateView>::metaObject() const
+
+/* MWidgetNullCreator<DateView>::metaObject() const */
+
+undefined4 MWidgetNullCreator<DateView>::MWidgetNullCreator_DateView___metaObject(void)
+
+{
+  return *(0x1aa50 + 0x20438 + @DateView::staticMetaObject);
+}
+
+// ===== 00020454 MWidgetNullCreator<DateView>::~MWidgetNullCreator()
+
+/* MWidgetNullCreator<DateView>::~MWidgetNullCreator() */
+
+MWidgetNullCreator<DateView> * __thiscall
+MWidgetNullCreator<DateView>::MWidgetNullCreator_DateView___D_MWidgetNullCreator
+          (MWidgetNullCreator<DateView> *this)
+
+{
+  *(int *)this = *(int *)(0x1aa20 + 0x20468 + @vtable for MWidgetNullCreator<DateView>) + 8;
+  MWidgetCreatorBase::~MWidgetCreatorBase((MWidgetCreatorBase *)this);
+  return this;
+}
+
+// ===== 0002048c MWidgetNullCreator<DateView>::~MWidgetNullCreator()
+
+/* MWidgetNullCreator<DateView>::~MWidgetNullCreator() */
+
+MWidgetNullCreator<DateView> * __thiscall
+MWidgetNullCreator<DateView>::MWidgetNullCreator_DateView___D_MWidgetNullCreator
+          (MWidgetNullCreator<DateView> *this)
+
+{
+  *(int *)this = *(int *)(0x1a9e8 + 0x204a0 + @vtable for MWidgetNullCreator<DateView>) + 8;
+  MWidgetCreatorBase::~MWidgetCreatorBase((MWidgetCreatorBase *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 000204cc non-virtual thunk to TitleWidget::~TitleWidget()
+
+/* non-virtual thunk to TitleWidget::~TitleWidget() */
+
+void __thiscall TitleWidget::non_virtual_thunk_to_TitleWidget__D_TitleWidget(TitleWidget *this)
+
+{
+  TitleWidget__D_TitleWidget(this + -0x10);
+  return;
+}
+
+// ===== 000204d4 non-virtual thunk to TitleWidget::~TitleWidget()
+
+/* non-virtual thunk to TitleWidget::~TitleWidget() */
+
+void __thiscall TitleWidget::non_virtual_thunk_to_TitleWidget__D_TitleWidget(TitleWidget *this)
+
+{
+  TitleWidget__D_TitleWidget(this + -8);
+  return;
+}
+
+// ===== 000204dc TitleWidget::~TitleWidget()
+
+/* TitleWidget::~TitleWidget() */
+
+TitleWidget * __thiscall TitleWidget::TitleWidget__D_TitleWidget(TitleWidget *this)
+
+{
+  
+  iVar1 = *(int *)(0x1a994 + 0x204f4 + @vtable for TitleWidget);
+  *(int *)(this + 0x10) = iVar1 + 0x1bc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x120;
+  MLabel::~MLabel((MLabel *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0002052c non-virtual thunk to TitleWidget::~TitleWidget()
+
+/* non-virtual thunk to TitleWidget::~TitleWidget() */
+
+void __thiscall TitleWidget::non_virtual_thunk_to_TitleWidget__D_TitleWidget(TitleWidget *this)
+
+{
+  TitleWidget__D_TitleWidget(this + -0x10);
+  return;
+}
+
+// ===== 00020534 non-virtual thunk to TitleWidget::~TitleWidget()
+
+/* non-virtual thunk to TitleWidget::~TitleWidget() */
+
+void __thiscall TitleWidget::non_virtual_thunk_to_TitleWidget__D_TitleWidget(TitleWidget *this)
+
+{
+  TitleWidget__D_TitleWidget(this + -8);
+  return;
+}
+
+// ===== 0002053c TitleWidget::~TitleWidget()
+
+/* TitleWidget::~TitleWidget() */
+
+TitleWidget * __thiscall TitleWidget::TitleWidget__D_TitleWidget(TitleWidget *this)
+
+{
+  
+  iVar1 = *(int *)(0x1a934 + 0x20554 + @vtable for TitleWidget);
+  *(int *)(this + 0x10) = iVar1 + 0x1bc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x120;
+  MLabel::~MLabel((MLabel *)this);
+  return this;
+}
+

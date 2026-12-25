@@ -1,0 +1,403 @@
+// ===== 48902a60 FUN_48902a60
+
+void FUN_48902a60(void)
+
+{
+  
+  iVar1 = &bss_4891aa98;
+  iVar4 = 0x174c8 + 0x48902a78;
+  this = (MViewCreatorBase *)&bss_4891aa98;
+  MViewCreatorBase::MViewCreatorBase(this,"DateTimePanelView");
+  iVar3 = 0xfffe97a8;
+  iVar2 = @data_4891aa6c;
+  *(int *)(iVar4 + iVar1) = &data_rel_ro_48919148 + 8;
+  __aeabi_atexit(this,iVar4 + iVar3,*(iVar4 + iVar2));
+  return;
+}
+
+// ===== 48902acc DateTimePanelView::~DateTimePanelView()
+
+/* DateTimePanelView::~DateTimePanelView() */
+
+DateTimePanelView * __thiscall
+DateTimePanelView::DateTimePanelView__D_DateTimePanelView(DateTimePanelView *this)
+
+{
+  *(int *)this = *(int *)(0x17458 + 0x48902ae8 + @vtable for DateTimePanelView) + 8;
+  if (*(void **)(this + 0xc) != (void *)0x0) {
+    operator_delete(*(void **)(this + 0xc));
+  }
+  *(this + 0xc) = 0;
+  MWidgetView::~MWidgetView((MWidgetView *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 48902b28 DateTimePanelView::~DateTimePanelView()
+
+/* DateTimePanelView::~DateTimePanelView() */
+
+DateTimePanelView * __thiscall
+DateTimePanelView::DateTimePanelView__D_DateTimePanelView(DateTimePanelView *this)
+
+{
+  *(int *)this = *(int *)(0x173fc + 0x48902b44 + @vtable for DateTimePanelView) + 8;
+  if (*(void **)(this + 0xc) != (void *)0x0) {
+    operator_delete(*(void **)(this + 0xc));
+  }
+  *(this + 0xc) = 0;
+  MWidgetView::~MWidgetView((MWidgetView *)this);
+  return this;
+}
+
+// ===== 48902b7c DateTimePanelView::~DateTimePanelView()
+
+/* DateTimePanelView::~DateTimePanelView() */
+
+DateTimePanelView * __thiscall
+DateTimePanelView::DateTimePanelView__D_DateTimePanelView(DateTimePanelView *this)
+
+{
+  *(int *)this = *(int *)(0x173a8 + 0x48902b98 + @vtable for DateTimePanelView) + 8;
+  if (*(void **)(this + 0xc) != (void *)0x0) {
+    operator_delete(*(void **)(this + 0xc));
+  }
+  *(this + 0xc) = 0;
+  MWidgetView::~MWidgetView((MWidgetView *)this);
+  return this;
+}
+
+// ===== 48902bd0 FUN_48902bd0
+
+undefined4 * FUN_48902bd0(undefined4 *param_1,undefined4 param_2,QGraphicsLayout *param_3)
+
+{
+  
+  *param_1 = param_3;
+  this = operator_new(0xc);
+  if (param_3 == (QGraphicsLayout *)0x0) {
+    pQVar2 = (QGraphicsLayoutItem *)0x0;
+  }
+  else {
+    pQVar2 = (QGraphicsLayoutItem *)(param_3 + 0x10);
+  }
+  iVar5 = 0x17334 + 0x48902c0c;
+  MLayout::MLayout(this,pQVar2);
+  param_1[1] = this;
+  this_00 = operator_new(8);
+  MGridLayoutPolicy::MGridLayoutPolicy(this_00,(MLayout *)param_1[1]);
+  param_1[2] = this_00;
+  this_01 = operator_new(0x1c);
+  if (param_3 == (QGraphicsLayout *)0x0) {
+    pQVar3 = (QGraphicsItem *)0x0;
+  }
+  else {
+    pQVar3 = (QGraphicsItem *)(param_3 + 8);
+  }
+  MButton::MButton(this_01,pQVar3,(MButtonModel *)0x0);
+  iVar4 = "DateTimeButton";
+  param_1[4] = param_2;
+  param_1[3] = this_01;
+  local_24 = (Data *)QString::fromAscii_helper((iVar5 + iVar4),-1);
+  MWidgetController::setStyleName((QString *)this_01);
+  MAbstractLayoutPolicy::setContentsMargins(@dynamic_48919e18,@dynamic_48919e18,@dynamic_48919e18,@dynamic_48919e18);
+  (**(code **)(*(int *)param_1[2] + 0x1c))@dynamic_48919e18;
+  iVar4 = param_1[3];
+  if (iVar4 != 0) {
+    iVar4 = iVar4 + 0x10;
+  }
+  local_28 = 0x84;
+  MGridLayoutPolicy::addItem(param_1[2],iVar4,0,0,1,1,&local_28);
+  MLayout::setPolicy((MAbstractLayoutPolicy *)param_1[1]);
+  QGraphicsWidget::setLayout(param_3);
+  iVar5 = "2clicked()";
+  connect(param_1[3],iVar5,param_3,iVar5,0);
+  return param_1;
+}
+
+// ===== 48902d84 FUN_48902d84
+
+undefined4 * FUN_48902d84(undefined4 *param_1,undefined4 param_2,QGraphicsLayout *param_3)
+
+{
+  
+  *param_1 = param_3;
+  this = operator_new(0xc);
+  if (param_3 == (QGraphicsLayout *)0x0) {
+    pQVar2 = (QGraphicsLayoutItem *)0x0;
+  }
+  else {
+    pQVar2 = (QGraphicsLayoutItem *)(param_3 + 0x10);
+  }
+  iVar5 = 0x17180 + 0x48902dc0;
+  MLayout::MLayout(this,pQVar2);
+  param_1[1] = this;
+  this_00 = operator_new(8);
+  MGridLayoutPolicy::MGridLayoutPolicy(this_00,(MLayout *)param_1[1]);
+  param_1[2] = this_00;
+  this_01 = operator_new(0x1c);
+  if (param_3 == (QGraphicsLayout *)0x0) {
+    pQVar3 = (QGraphicsItem *)0x0;
+  }
+  else {
+    pQVar3 = (QGraphicsItem *)(param_3 + 8);
+  }
+  MButton::MButton(this_01,pQVar3,(MButtonModel *)0x0);
+  iVar4 = "DateTimeButton";
+  param_1[4] = param_2;
+  param_1[3] = this_01;
+  local_24 = (Data *)QString::fromAscii_helper((iVar5 + iVar4),-1);
+  MWidgetController::setStyleName((QString *)this_01);
+  MAbstractLayoutPolicy::setContentsMargins(@dynamic_48919e18,@dynamic_48919e18,@dynamic_48919e18,@dynamic_48919e18);
+  (**(code **)(*(int *)param_1[2] + 0x1c))@dynamic_48919e18;
+  iVar4 = param_1[3];
+  if (iVar4 != 0) {
+    iVar4 = iVar4 + 0x10;
+  }
+  local_28 = 0x84;
+  MGridLayoutPolicy::addItem(param_1[2],iVar4,0,0,1,1,&local_28);
+  MLayout::setPolicy((MAbstractLayoutPolicy *)param_1[1]);
+  QGraphicsWidget::setLayout(param_3);
+  iVar5 = "2clicked()";
+  connect(param_1[3],iVar5,param_3,iVar5,0);
+  return param_1;
+}
+
+// ===== 48902f38 DateTimePanelView::DateTimePanelView(DateTimePanel*)
+
+/* DateTimePanelView::DateTimePanelView(DateTimePanel*) */
+
+DateTimePanelView * __thiscall
+DateTimePanelView::DateTimePanelView__DateTimePanelView
+          (DateTimePanelView *this,DateTimePanel *param_1)
+
+{
+  
+  iVar5 = 0x16fe0;
+  MWidgetView::MWidgetView((MWidgetView *)this);
+  iVar5 = iVar5 + 0x48902f60;
+  *(int *)this = *(int *)@vtable for DateTimePanelView + 8;
+  puVar2 = operator_new(0x14);
+  FUN_48902d84(puVar2,this,param_1);
+  iVar1 = "2localeUpdated()";
+  uVar3 = *puVar2;
+  iVar4 = "1updateDateTime()";
+  *(undefined4 **)(this + 0xc) = puVar2;
+  connect(uVar3,iVar5 + iVar1,this,iVar4,0);
+  return this;
+}
+
+// ===== 48902fe8 DateTimePanelView::DateTimePanelView(DateTimePanel*)
+
+/* DateTimePanelView::DateTimePanelView(DateTimePanel*) */
+
+DateTimePanelView * __thiscall
+DateTimePanelView::DateTimePanelView__DateTimePanelView
+          (DateTimePanelView *this,DateTimePanel *param_1)
+
+{
+  
+  iVar5 = 0x16f30;
+  MWidgetView::MWidgetView((MWidgetView *)this);
+  iVar5 = iVar5 + 0x48903010;
+  *(int *)this = *(int *)@vtable for DateTimePanelView + 8;
+  puVar2 = operator_new(0x14);
+  FUN_48902d84(puVar2,this,param_1);
+  iVar1 = "2localeUpdated()";
+  uVar3 = *puVar2;
+  iVar4 = "1updateDateTime()";
+  *(undefined4 **)(this + 0xc) = puVar2;
+  connect(uVar3,iVar5 + iVar1,this,iVar4,0);
+  return this;
+}
+
+// ===== 48903098 FUN_48903098
+
+void FUN_48903098(int param_1)
+
+{
+  
+  iVar7 = 0x16e84 + 0x489030bc;
+  MWidgetView::model();
+  pQVar2 = (QString *)FUN_48906690();
+  MWidgetView::model();
+  puVar3 = FUN_489063d4();
+  local_2c[0] = (Data *)*puVar3;
+  MWidgetView::model();
+  pcVar4 = FUN_48906428();
+  cVar5 = *pcVar4;
+  if (*(int *)(local_2c[0] + 8) == 0) {
+    MWidgetView::model();
+    puVar3 = FUN_48906380();
+    uVar8 = *puVar3;
+    MWidgetView::model();
+    puVar3 = FUN_4890647c();
+    MLocale::icuFormatString((QString *)&local_30,pQVar2,uVar8,*puVar3,0);
+    QString::operator=((QString *)local_2c,(QString *)&local_30);
+    if (iVar6 + -1 == 0) {
+      QString::free(local_30);
+      cVar5 = '\x01';
+    }
+    else {
+      cVar5 = '\x01';
+    }
+  }
+  local_34 = *(Data **)@QString::shared_null;
+  if (cVar5 == '\0') {
+    MWidgetView::model();
+    FUN_4890632c();
+    MLocale::formatDateTime((QDateTime *)&local_3c,pQVar2);
+    QString::operator=((QString *)&local_34,(QString *)&local_3c);
+  }
+  else {
+    MWidgetView::model();
+    FUN_4890632c();
+    MLocale::formatDateTimeICU((QDateTime *)&local_38,pQVar2);
+    QString::operator=((QString *)&local_34,(QString *)&local_38);
+  }
+  MButton::setText(*(QString **)(param_1 + 0xc));
+  return;
+}
+
+// ===== 4890333c DateTimePanelView::updateDateTime()
+
+/* DateTimePanelView::updateDateTime() */
+
+void __thiscall DateTimePanelView::DateTimePanelView__updateDateTime(DateTimePanelView *this)
+
+{
+  FUN_48903098(*(this + 0xc));
+  return;
+}
+
+// ===== 48903354 DateTimePanelView::updateData(QList<char const*> const&)
+
+/* DateTimePanelView::updateData(QList<char const*> const&) */
+
+void __thiscall
+DateTimePanelView::DateTimePanelView__updateData(DateTimePanelView *this,QList *param_1)
+
+{
+  
+  MWidgetView::updateData((QList *)this);
+  piVar5 = *(int **)param_1;
+  iVar10 = *(int *)(this + 0xc);
+  iVar6 = 0x16bbc + 0x48903384;
+  local_38 = piVar5;
+  if ((*(byte *)(piVar5 + 4) & 1) == 0) {
+    iVar3 = piVar5[2];
+    piVar2 = (int *)QListData::detach((int)&local_38);
+    __dest = local_38 + local_38[2] + 5;
+    if ((piVar5 + iVar3 + 5 != __dest) &&
+       (uVar4 = (int)local_38 + ((local_38[3] * 4 + 0x14) - (int)__dest), 3 < (int)uVar4)) {
+      memcpy(__dest,piVar5 + iVar3 + 5,uVar4 & 0xfffffffc);
+    }
+    if ((iVar3 + -1 == 0) && (*piVar2 == 0)) {
+      qFree(piVar2);
+    }
+  }
+  local_34 = 0;
+  local_30 = local_38 + local_38[2] + 5;
+  local_2c = local_38 + local_38[3] + 5;
+  if (local_30 != local_2c) {
+    iVar9 = **(int **)@data_rel_ro_489189b0;
+    iVar3 = *local_30;
+    iVar7 = **(int **)@data_rel_ro_489189bc;
+    iVar8 = **(int **)@data_rel_ro_489189b8;
+    iVar6 = **(int **)@data_rel_ro_489189d4;
+    if (iVar3 != iVar9) goto LAB_4890344c;
+LAB_48903414:
+    FUN_48903098(iVar10);
+    while (local_30 = local_30 + 1, local_34 == 0) {
+      while( true ) {
+        if (local_30 == local_2c) goto LAB_48903478;
+        iVar3 = *local_30;
+        if (iVar3 == iVar9) goto LAB_48903414;
+LAB_4890344c:
+        if ((iVar3 == iVar7) || (iVar3 == iVar8)) goto LAB_48903414;
+        if (iVar3 == iVar6) break;
+        local_30 = local_30 + 1;
+        if (local_34 != 0) goto LAB_48903478;
+      }
+      pQVar11 = *(QString **)(iVar10 + 0xc);
+      MWidgetView::model();
+      FUN_48906620();
+      MWidgetController::setStyleName(pQVar11);
+    }
+  }
+LAB_48903478:
+  if (local_38 != (int *)0x0) {
+    if ((iVar6 + -1 == 0) && (*local_38 == 0)) {
+      qFree(local_38);
+    }
+  }
+  MWidgetView::update((QRectF *)this);
+  return;
+}
+
+// ===== 489035f4 DateTimePanelView::setupModel()
+
+/* DateTimePanelView::setupModel() */
+
+void __thiscall DateTimePanelView::DateTimePanelView__setupModel(DateTimePanelView *this)
+
+{
+  
+  MWidgetView::setupModel();
+  iVar2 = *(int *)(this + 0xc);
+  MWidgetView::model();
+  piVar1 = (int *)FUN_48906620();
+  if (*(int *)(*piVar1 + 8) != 0) {
+    pQVar3 = *(QString **)(iVar2 + 0xc);
+    MWidgetView::model();
+    FUN_48906620();
+    MWidgetController::setStyleName(pQVar3);
+  }
+  FUN_48903098(iVar2);
+  MWidgetView::update((QRectF *)this);
+  return;
+}
+
+// ===== 4890367c MViewCreator_DateTimePanelView_DateTimePanel___vslot3
+
+int MViewCreator_DateTimePanelView_DateTimePanel___vslot3(void)
+
+{
+  return 0x168b4 + 0x4890368c + "MWidgetStyle";
+}
+
+// ===== 489036a8 MViewCreator<DateTimePanelView, DateTimePanel>::~MViewCreator()
+
+MViewCreatorBase *
+MViewCreator_DateTimePanelView__DateTimePanel___D_MViewCreator(MViewCreatorBase *param_1)
+
+{
+  *(int *)param_1 = 0x16884 + &data_rel_ro_48919148 + 0x489036c4;
+  MViewCreatorBase::~MViewCreatorBase(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 489036e8 MViewCreator<DateTimePanelView, DateTimePanel>::~MViewCreator()
+
+MViewCreatorBase *
+MViewCreator_DateTimePanelView__DateTimePanel___D_MViewCreator(MViewCreatorBase *param_1)
+
+{
+  *(int *)param_1 = 0x16844 + &data_rel_ro_48919148 + 0x48903704;
+  MViewCreatorBase::~MViewCreatorBase(param_1);
+  return param_1;
+}
+
+// ===== 48903720 MViewCreator_DateTimePanelView_DateTimePanel___vslot2
+
+DateTimePanelView *
+MViewCreator_DateTimePanelView_DateTimePanel___vslot2(undefined4 param_1,DateTimePanel *param_2)
+
+{
+  
+  this = operator_new(0x10);
+  DateTimePanelView::DateTimePanelView__DateTimePanelView(this,param_2);
+  return this;
+}
+

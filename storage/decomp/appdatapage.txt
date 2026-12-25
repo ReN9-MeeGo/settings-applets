@@ -1,0 +1,215 @@
+// ===== 000151c8 non-virtual thunk to AppDataPage::~AppDataPage()
+
+/* non-virtual thunk to AppDataPage::~AppDataPage() */
+
+void __thiscall AppDataPage::non_virtual_thunk_to_AppDataPage__D_AppDataPage(AppDataPage *this)
+
+{
+  AppDataPage__D_AppDataPage(this + -0x10);
+  return;
+}
+
+// ===== 000151d0 non-virtual thunk to AppDataPage::~AppDataPage()
+
+/* non-virtual thunk to AppDataPage::~AppDataPage() */
+
+void __thiscall AppDataPage::non_virtual_thunk_to_AppDataPage__D_AppDataPage(AppDataPage *this)
+
+{
+  AppDataPage__D_AppDataPage(this + -8);
+  return;
+}
+
+// ===== 000151d8 AppDataPage::~AppDataPage()
+
+/* AppDataPage::~AppDataPage() */
+
+AppDataPage * __thiscall AppDataPage::AppDataPage__D_AppDataPage(AppDataPage *this)
+
+{
+  
+  iVar1 = *(int *)(0x1321c + 0x151f4 + @vtable for AppDataPage);
+  *(int *)(this + 0x10) = iVar1 + 0x1a8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x10c;
+  if (*(void **)(this + 0x20) != (void *)0x0) {
+    operator_delete(*(void **)(this + 0x20));
+    *(this + 0x20) = 0;
+  }
+  DcpWidget::~DcpWidget((DcpWidget *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00015244 non-virtual thunk to AppDataPage::~AppDataPage()
+
+/* non-virtual thunk to AppDataPage::~AppDataPage() */
+
+void __thiscall AppDataPage::non_virtual_thunk_to_AppDataPage__D_AppDataPage(AppDataPage *this)
+
+{
+  AppDataPage__D_AppDataPage(this + -0x10);
+  return;
+}
+
+// ===== 0001524c non-virtual thunk to AppDataPage::~AppDataPage()
+
+/* non-virtual thunk to AppDataPage::~AppDataPage() */
+
+void __thiscall AppDataPage::non_virtual_thunk_to_AppDataPage__D_AppDataPage(AppDataPage *this)
+
+{
+  AppDataPage__D_AppDataPage(this + -8);
+  return;
+}
+
+// ===== 00015254 AppDataPage::~AppDataPage()
+
+/* AppDataPage::~AppDataPage() */
+
+AppDataPage * __thiscall AppDataPage::AppDataPage__D_AppDataPage(AppDataPage *this)
+
+{
+  
+  iVar1 = *(int *)(0x131a0 + 0x15270 + @vtable for AppDataPage);
+  *(int *)(this + 0x10) = iVar1 + 0x1a8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x10c;
+  if (*(void **)(this + 0x20) != (void *)0x0) {
+    operator_delete(*(void **)(this + 0x20));
+    *(this + 0x20) = 0;
+  }
+  DcpWidget::~DcpWidget((DcpWidget *)this);
+  return this;
+}
+
+// ===== 000152b8 AppDataPage::~AppDataPage()
+
+/* AppDataPage::~AppDataPage() */
+
+AppDataPage * __thiscall AppDataPage::AppDataPage__D_AppDataPage(AppDataPage *this)
+
+{
+  
+  iVar1 = *(int *)(0x1313c + 0x152d4 + @vtable for AppDataPage);
+  *(int *)(this + 0x10) = iVar1 + 0x1a8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x10c;
+  if (*(void **)(this + 0x20) != (void *)0x0) {
+    operator_delete(*(void **)(this + 0x20));
+    *(this + 0x20) = 0;
+  }
+  DcpWidget::~DcpWidget((DcpWidget *)this);
+  return this;
+}
+
+// ===== 0001531c AppDataPage::AppDataPage(AppDataList::Model*, QGraphicsWidget*)
+
+/* AppDataPage::AppDataPage(AppDataList::Model*, QGraphicsWidget*) */
+
+AppDataPage * __thiscall
+AppDataPage::AppDataPage__AppDataPage(AppDataPage *this,Model *param_1,QGraphicsWidget *param_2)
+
+{
+  
+  iVar6 = @vtable for AppDataPage;
+  iVar7 = 0x130dc + 0x15334;
+  DcpWidget::DcpWidget((DcpWidget *)this,param_2);
+  iVar6 = *(int *)(iVar7 + iVar6);
+  *(int *)(this + 0x10) = iVar6 + 0x1a8;
+  *(int *)this = iVar6 + 8;
+  *(int *)(this + 8) = iVar6 + 0x10c;
+  pvVar2 = operator_new(0xc);
+  *(void **)(this + 0x20) = pvVar2;
+  pQVar3 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar3,2,0);
+  **(undefined4 **)(this + 0x20) = pQVar3;
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  QGraphicsLayout::setContentsMargins(@dynamic_282f8,@dynamic_282f8,@dynamic_282f8,@dynamic_282f8);
+  qtTrId(&local_24,"qtn_memu_appdata");
+  this_00 = operator_new(0x1c);
+  MLabel::MLabel(this_00,(QString *)&local_24,(QGraphicsItem *)0x0);
+  pDVar4 = QString("CommonHeaderInverted");
+  MWidgetController::setStyleName((QString *)this_00);
+  this_01 = operator_new(0xc);
+  StorageData::StorageData__StorageData(this_01,"/home",(QObject *)this);
+  iVar6 = "AppDataPageStorageWidget";
+  *(StorageData **)(*(int *)(this + 0x20) + 8) = this_01;
+  pDVar4 = (Data *)QString::fromAscii_helper((iVar7 + iVar6),-1);
+  QObject::setObjectName((QString *)this_01);
+  pQVar5 = (QString *)
+           StorageData::StorageData__sizeLabel(*(StorageData **)(*(int *)(this + 0x20) + 8));
+  pDVar4 = QString("CommonTitleInverted");
+  MWidgetController::setStyleName(pQVar5);
+  this_02 = operator_new(0x1c);
+  MStylableWidget::MStylableWidget(this_02,(QGraphicsItem *)0x0);
+  pDVar4 = QString("CommonLargePanelInverted");
+  MWidgetController::setStyleName((QString *)this_02);
+  StorageData::StorageData__storageLayout(*(StorageData **)(*(int *)(this + 0x20) + 8));
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this_02);
+  this_03 = operator_new(0x20);
+  AppDataList::AppDataList__AppDataList(this_03,param_1,(QGraphicsItem *)0x0);
+  piVar8 = *(int **)(this + 0x20);
+  piVar8[1] = (int)this_03;
+  QGraphicsLinearLayout::insertItem(*piVar8,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem(**(int **)(this + 0x20),(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem(**(int **)(this + 0x20),(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertStretch(**(int **)(this + 0x20),-1);
+  return this;
+}
+
+// ===== 00015708 AppDataPage::AppDataPage(AppDataList::Model*, QGraphicsWidget*)
+
+/* AppDataPage::AppDataPage(AppDataList::Model*, QGraphicsWidget*) */
+
+AppDataPage * __thiscall
+AppDataPage::AppDataPage__AppDataPage(AppDataPage *this,Model *param_1,QGraphicsWidget *param_2)
+
+{
+  
+  iVar6 = @vtable for AppDataPage;
+  iVar7 = 0x12cf0 + 0x15720;
+  DcpWidget::DcpWidget((DcpWidget *)this,param_2);
+  iVar6 = *(int *)(iVar7 + iVar6);
+  *(int *)(this + 0x10) = iVar6 + 0x1a8;
+  *(int *)this = iVar6 + 8;
+  *(int *)(this + 8) = iVar6 + 0x10c;
+  pvVar2 = operator_new(0xc);
+  *(void **)(this + 0x20) = pvVar2;
+  pQVar3 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar3,2,0);
+  **(undefined4 **)(this + 0x20) = pQVar3;
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  QGraphicsLayout::setContentsMargins(@dynamic_282f8,@dynamic_282f8,@dynamic_282f8,@dynamic_282f8);
+  qtTrId(&local_24,"qtn_memu_appdata");
+  this_00 = operator_new(0x1c);
+  MLabel::MLabel(this_00,(QString *)&local_24,(QGraphicsItem *)0x0);
+  pDVar4 = QString("CommonHeaderInverted");
+  MWidgetController::setStyleName((QString *)this_00);
+  this_01 = operator_new(0xc);
+  StorageData::StorageData__StorageData(this_01,"/home",(QObject *)this);
+  iVar6 = "AppDataPageStorageWidget";
+  *(StorageData **)(*(int *)(this + 0x20) + 8) = this_01;
+  pDVar4 = (Data *)QString::fromAscii_helper((iVar7 + iVar6),-1);
+  QObject::setObjectName((QString *)this_01);
+  pQVar5 = (QString *)
+           StorageData::StorageData__sizeLabel(*(StorageData **)(*(int *)(this + 0x20) + 8));
+  pDVar4 = QString("CommonTitleInverted");
+  MWidgetController::setStyleName(pQVar5);
+  this_02 = operator_new(0x1c);
+  MStylableWidget::MStylableWidget(this_02,(QGraphicsItem *)0x0);
+  pDVar4 = QString("CommonLargePanelInverted");
+  MWidgetController::setStyleName((QString *)this_02);
+  StorageData::StorageData__storageLayout(*(StorageData **)(*(int *)(this + 0x20) + 8));
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this_02);
+  this_03 = operator_new(0x20);
+  AppDataList::AppDataList__AppDataList(this_03,param_1,(QGraphicsItem *)0x0);
+  piVar8 = *(int **)(this + 0x20);
+  piVar8[1] = (int)this_03;
+  QGraphicsLinearLayout::insertItem(*piVar8,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem(**(int **)(this + 0x20),(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem(**(int **)(this + 0x20),(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertStretch(**(int **)(this + 0x20),-1);
+  return this;
+}
+

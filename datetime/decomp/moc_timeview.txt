@@ -1,0 +1,86 @@
+// ===== 0002b798 TimeView::metaObject() const
+
+/* TimeView::metaObject() const */
+
+int __thiscall TimeView::TimeView__metaObject(TimeView *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(63192 + 0x2b7b0 + @TimeView::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0002b7d8 TimeView::qt_metacall(QMetaObject::Call, int, void**)
+
+/* TimeView::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+TimeView::TimeView__qt_metacall(TimeView *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = MSheet::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -6;
+      TimeView__acceptTime(this);
+      break;
+    case 1:
+      iVar1 = iVar1 + -6;
+      TimeView__timeOrDateChangedSlot(this);
+      break;
+    case 2:
+      iVar1 = iVar1 + -6;
+      TimeView__pickerTimeChangedSlot(this,**(int **)(param_4 + 4),**(int **)(param_4 + 8));
+      break;
+    case 3:
+      iVar1 = iVar1 + -6;
+      TimeView__pickerReleasedSlot(this);
+      break;
+    case 4:
+      iVar1 = iVar1 + -6;
+      TimeView__pickerPressedSlot
+                (this,*(bool *)*(param_4 + 4),*(bool *)*(param_4 + 8));
+      break;
+    case 5:
+      TimeView__finishView(this);
+    default:
+      iVar1 = iVar1 + -6;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 0002b8a8 TimeView::qt_metacast(char const*)
+
+/* TimeView::qt_metacast(char const*) */
+
+void __thiscall TimeView::TimeView__qt_metacast(TimeView *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(62920 + 0x2b8c0 + "TimeView"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_0003b5b4)(this,param_1);
+  return;
+}
+
+// ===== 0002b8f4 TimeView::pagePans() const
+
+/* TimeView::pagePans() const */
+
+undefined4 TimeView::TimeView__pagePans(void)
+
+{
+  return 0;
+}
+

@@ -1,0 +1,61 @@
+// ===== 0001d590 Brief::valueText() const
+
+/* Brief::valueText() const */
+
+Brief * __thiscall Brief::Brief__valueText(Brief *this)
+
+{
+  
+  BusinessLogic::BusinessLogic__instance();
+  BusinessLogic::BusinessLogic__getRegion((BusinessLogic *)local_1c);
+  RegionConf::RegionConf__RegionConf(aRStack_24);
+  RegionConf::RegionConf__fastRegionName((QString *)this);
+  RegionConf::RegionConf__D_RegionConf(aRStack_24);
+  return this;
+}
+
+// ===== 0001d650 Brief::titleText() const
+
+/* Brief::titleText() const */
+
+Brief * __thiscall Brief::Brief__titleText(Brief *this)
+
+{
+  qtTrId(this,**(int **)(61248 + 0x1d668 + @TextId::BriefTitle));
+  return this;
+}
+
+// ===== 0001d688 Brief::Brief()
+
+/* Brief::Brief() */
+
+Brief * __thiscall Brief::Brief__Brief(Brief *this)
+
+{
+  
+  iVar2 = 61176;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar2 = iVar2 + 0x1d6b0;
+  *(int *)this = *(int *)@vtable for Brief + 8;
+  uVar1 = BusinessLogic::BusinessLogic__instance();
+  connect(uVar1,"2regionChanged()",this,"2valuesChanged()",0);
+  return this;
+}
+
+// ===== 0001d70c Brief::Brief()
+
+/* Brief::Brief() */
+
+Brief * __thiscall Brief::Brief__Brief(Brief *this)
+
+{
+  
+  iVar2 = 61044;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar2 = iVar2 + 0x1d734;
+  *(int *)this = *(int *)@vtable for Brief + 8;
+  uVar1 = BusinessLogic::BusinessLogic__instance();
+  connect(uVar1,"2regionChanged()",this,"2valuesChanged()",0);
+  return this;
+}
+

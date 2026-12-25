@@ -1,0 +1,60 @@
+// ===== 489099f4 AMPMButton::metaObject() const
+
+int AMPMButton__metaObject(int param_1)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(param_1 + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = 0x10534 + 0x48909a0c + &AMPMButton::staticMetaObject;
+  }
+  return iVar1;
+}
+
+// ===== 48909a34 AMPMButton::stateChanged()
+
+void AMPMButton__stateChanged(QObject *param_1)
+
+{
+  QMetaObject::activate
+            (param_1,(QMetaObject *)(0x104f4 + 0x48909a4c + &AMPMButton::staticMetaObject),0,(void **)0x0);
+  return;
+}
+
+// ===== 48909a68 AMPMButton::qt_metacall(QMetaObject::Call, int, void**)
+
+int AMPMButton__qt_metacall(undefined4 param_1,int param_2)
+
+{
+  
+  iVar1 = MButton::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      AMPMButton__stateChanged(param_1);
+    }
+    else if (iVar1 == 1) {
+      FUN_488f5ef4(param_1);
+      return -1;
+    }
+    iVar1 = iVar1 + -2;
+  }
+  return iVar1;
+}
+
+// ===== 48909ac0 AMPMButton::qt_metacast(char const*)
+
+void AMPMButton__qt_metacast(char *param_1,char *param_2)
+
+{
+  
+  if (param_2 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,(0x10468 + 0x48909ad8 + "AMPMButton"));
+  if (iVar1 == 0) {
+    return;
+  }
+  MButton::qt_metacast(param_1);
+  return;
+}
+

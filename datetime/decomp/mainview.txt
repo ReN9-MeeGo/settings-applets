@@ -1,0 +1,661 @@
+// ===== 00026da4 MainView::isViewCreated()
+
+/* MainView::isViewCreated() */
+
+MainView __thiscall MainView::MainView__isViewCreated(MainView *this)
+
+{
+  return this[0x4c];
+}
+
+// ===== 00026dbc MainView::clockTypeCBoxActivatedSlot(int)
+
+/* MainView::clockTypeCBoxActivatedSlot(int) */
+
+void __thiscall MainView::MainView__clockTypeCBoxActivatedSlot(MainView *this,int param_1)
+
+{
+  
+  uVar1 = Settings::Settings__instance();
+                    /* WARNING: Could not recover jumptable at 0x00013198. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*(code *)PTR_Settings__setClockType_0003b26c)(uVar1,param_1 != 0);
+  return;
+}
+
+// ===== 00026ddc MainView::showTimeZoneView()
+
+/* MainView::showTimeZoneView() */
+
+void __thiscall MainView::MainView__showTimeZoneView(MainView *this)
+
+{
+  MainView__refererToChangeWidget(this,1);
+  (*(code *)PTR_changeWidget_0003b6fc)(this,4);
+  return;
+}
+
+// ===== 00026e00 MainView::showTimeView()
+
+/* MainView::showTimeView() */
+
+void __thiscall MainView::MainView__showTimeView(MainView *this)
+
+{
+  MainView__refererToChangeWidget(this,1);
+  (*(code *)PTR_changeWidget_0003b6fc)(this,3);
+  return;
+}
+
+// ===== 00026e24 MainView::showDateView()
+
+/* MainView::showDateView() */
+
+void __thiscall MainView::MainView__showDateView(MainView *this)
+
+{
+  
+  this_00 = *(DateView **)(this + 0x50);
+  if (this_00 == (DateView *)0x0) {
+    this_00 = operator_new(0x38);
+    DateView::DateView__DateView(this_00);
+    if (*(DateView **)(this + 0x50) != this_00) {
+      QMetaObject::changeGuard((QObject **)(this + 0x50),(QObject *)this_00);
+      this_00 = *(DateView **)(this + 0x50);
+    }
+  }
+  (*(code *)PTR_appearSystemwide_0003b7bc)(this_00,0);
+  return;
+}
+
+// ===== 00026e90 MainView::title() const
+
+/* MainView::title() const */
+
+MainView * __thiscall MainView::MainView__title(MainView *this)
+
+{
+  qtTrId(this,**(int **)(0x13fe0 + 0x26ea8 + @QtnDateTimeTitle));
+  return this;
+}
+
+// ===== 00026ec8 MainView::updateAutoUpdateSwitch()
+
+/* MainView::updateAutoUpdateSwitch() */
+
+void __thiscall MainView::MainView__updateAutoUpdateSwitch(MainView *this)
+
+{
+  
+  Settings::Settings__instance();
+  bVar1 = (bool)Settings::Settings__getAutoSync();
+  DrillListItem::DrillListItem__setDisabled(*(DrillListItem **)(this + 0x30),bVar1);
+  DrillListItem::DrillListItem__setDisabled(*(DrillListItem **)(this + 0x2c),bVar1);
+  DrillListItem::DrillListItem__setDisabled(*(DrillListItem **)(this + 0x40),bVar1);
+  return;
+}
+
+// ===== 00026f08 MainView::setupItem(DrillListItem*, QString, QString)
+
+/* MainView::setupItem(DrillListItem*, QString, QString) */
+
+void MainView::MainView__setupItem(undefined4 param_1,QString *param_2)
+
+{
+  MBasicListItem::setTitle(param_2);
+  MBasicListItem::setSubtitle(param_2);
+  return;
+}
+
+// ===== 00026f34 MainView::back()
+
+/* MainView::back() */
+
+undefined4 __thiscall MainView::MainView__back(MainView *this)
+
+{
+  
+  uVar1 = DcpStylableWidget::back();
+  MainView__refererToChangeWidget(this,0xffffffff);
+  return uVar1;
+}
+
+// ===== 00026f5c non-virtual thunk to MainView::~MainView()
+
+/* non-virtual thunk to MainView::~MainView() */
+
+void __thiscall MainView::non_virtual_thunk_to_MainView__D_MainView(MainView *this)
+
+{
+  MainView__D_MainView(this + -0x10);
+  return;
+}
+
+// ===== 00026f64 non-virtual thunk to MainView::~MainView()
+
+/* non-virtual thunk to MainView::~MainView() */
+
+void __thiscall MainView::non_virtual_thunk_to_MainView__D_MainView(MainView *this)
+
+{
+  MainView__D_MainView(this + -8);
+  return;
+}
+
+// ===== 00026f6c MainView::~MainView()
+
+/* MainView::~MainView() */
+
+MainView * __thiscall MainView::MainView__D_MainView(MainView *this)
+
+{
+  
+  iVar1 = *(int *)(0x13f08 + 0x26f80 + @vtable for MainView);
+  *(int *)(this + 0x10) = iVar1 + 0x1e4;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x148;
+  QMetaObject::removeGuard((QObject **)(this + 0x50));
+  DcpStylableWidget::~DcpStylableWidget((DcpStylableWidget *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00026fdc non-virtual thunk to MainView::~MainView()
+
+/* non-virtual thunk to MainView::~MainView() */
+
+void __thiscall MainView::non_virtual_thunk_to_MainView__D_MainView(MainView *this)
+
+{
+  MainView__D_MainView(this + -0x10);
+  return;
+}
+
+// ===== 00026fe4 non-virtual thunk to MainView::~MainView()
+
+/* non-virtual thunk to MainView::~MainView() */
+
+void __thiscall MainView::non_virtual_thunk_to_MainView__D_MainView(MainView *this)
+
+{
+  MainView__D_MainView(this + -8);
+  return;
+}
+
+// ===== 00026fec MainView::~MainView()
+
+/* MainView::~MainView() */
+
+MainView * __thiscall MainView::MainView__D_MainView(MainView *this)
+
+{
+  
+  iVar1 = *(int *)(0x13e88 + 0x27000 + @vtable for MainView);
+  *(int *)(this + 0x10) = iVar1 + 0x1e4;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x148;
+  QMetaObject::removeGuard((QObject **)(this + 0x50));
+  DcpStylableWidget::~DcpStylableWidget((DcpStylableWidget *)this);
+  return this;
+}
+
+// ===== 00027054 MainView::~MainView()
+
+/* MainView::~MainView() */
+
+MainView * __thiscall MainView::MainView__D_MainView(MainView *this)
+
+{
+  
+  iVar1 = *(int *)(0x13e20 + 0x27068 + @vtable for MainView);
+  *(int *)(this + 0x10) = iVar1 + 0x1e4;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x148;
+  QMetaObject::removeGuard((QObject **)(this + 0x50));
+  DcpStylableWidget::~DcpStylableWidget((DcpStylableWidget *)this);
+  return this;
+}
+
+// ===== 000270bc MainView::updateClockTypeText()
+
+/* MainView::updateClockTypeText() */
+
+void __thiscall MainView::MainView__updateClockTypeText(MainView *this)
+
+{
+  
+  iVar3 = 0x13db0 + 0x270d8;
+  pQVar4 = *(QString **)(this + 0x3c);
+  qtTrId(&local_1c,**(int **)@QtnDateClockType);
+  MComboBox::setTitle(pQVar4);
+  iVar2 = *(int *)(this + 0x3c);
+  qtTrId(&local_20,**(int **)@QtnDateClockTypeAnalog);
+  MComboBox::setItemText(iVar2,(QString *)0x0);
+  iVar2 = *(int *)(this + 0x3c);
+  qtTrId(&local_24,**(int **)@QtnDateClockTypeDigital);
+  MComboBox::setItemText(iVar2,(QString *)Elf32_Ehdr_00000000.e_ident_magic_str);
+  Settings::Settings__instance();
+  iVar3 = Settings::Settings__getClockType();
+  if ((iVar3 == 0) || (iVar3 == 1)) {
+    MComboBox::setCurrentIndex(*(int *)(this + 0x3c));
+  }
+  else {
+    MComboBox::setCurrentIndex(*(int *)(this + 0x3c));
+  }
+  return;
+}
+
+// ===== 0002725c MainView::updateTimeFormatText()
+
+/* MainView::updateTimeFormatText() */
+
+void __thiscall MainView::MainView__updateTimeFormatText(MainView *this)
+
+{
+  
+  iVar4 = 0x13c10 + 0x27278;
+  local_24 = *(Data **)@QString::shared_null;
+  pQVar5 = *(QString **)(this + 0x38);
+  qtTrId(&local_28,**(int **)@QtnDateTimeFormat);
+  MComboBox::setTitle(pQVar5);
+  qtTrId(&local_2c,**(int **)@QtnCommTimeFormat12);
+  QString::operator=((QString *)&local_24,(QString *)&local_2c);
+  iVar3 = "%L1";
+  local_34 = QString("%L1");
+  MLocale::formatNumber((int)&local_30);
+  QString::replace((QString *)&local_24,&local_34,&local_30,1);
+  MComboBox::setItemText(*(int *)(this + 0x38),(QString *)0x0);
+  qtTrId(&local_38,**(int **)@QtnCommTimeFormat24);
+  QString::operator=((QString *)&local_24,(QString *)&local_38);
+  local_40 = (Data *)QString::fromAscii_helper((iVar4 + iVar3),-1);
+  MLocale::formatNumber((int)&local_3c);
+  QString::replace((QString *)&local_24,&local_40,&local_3c,1);
+  MComboBox::setItemText(*(int *)(this + 0x38),(QString *)Elf32_Ehdr_00000000.e_ident_magic_str);
+  Settings::Settings__instance();
+  iVar4 = Settings::Settings__getEffectiveTimeFormat();
+  if (iVar4 == 1) {
+    MComboBox::setCurrentIndex(*(int *)(this + 0x38));
+  }
+  else if (iVar4 == 2) {
+    MComboBox::setCurrentIndex(*(int *)(this + 0x38));
+  }
+  else {
+    MComboBox::setCurrentIndex(*(int *)(this + 0x38));
+  }
+  return;
+}
+
+// ===== 00027600 MainView::updateDateText()
+
+/* MainView::updateDateText() */
+
+void __thiscall MainView::MainView__updateDateText(MainView *this)
+
+{
+  
+  iVar3 = 0x13848;
+  QDateTime::currentDateTime();
+  MLocale::formatDateTime(&local_2c,*(this + 0x48),aQStack_28,4,0,0);
+  if (*(int *)(local_2c + 8) != 0) {
+    if (*(int *)(local_2c + 8) < 1) {
+      local_24 = 0;
+    }
+    else {
+      local_24 = **(undefined2 **)(local_2c + 0xc);
+    }
+    uVar2 = QChar::toUpper();
+    QString::replace(&local_2c,0,1,uVar2);
+  }
+  uVar2 = *(this + 0x2c);
+  qtTrId(&local_30,**(int **)(iVar3 + 0x27640 + @QtnCommSettingsDate));
+  local_34 = local_2c;
+  MainView__setupItem(this,uVar2,&local_30,&local_34);
+  QDateTime::~QDateTime(aQStack_28);
+  return;
+}
+
+// ===== 000277b8 MainView::updateTimeText()
+
+/* MainView::updateTimeText() */
+
+void __thiscall MainView::MainView__updateTimeText(MainView *this)
+
+{
+  
+  iVar2 = 0x13690;
+  QDateTime::currentDateTime();
+  MLocale::formatDateTime(&local_28,*(this + 0x48),aQStack_24,0,1,0);
+  uVar3 = *(this + 0x30);
+  qtTrId(&local_2c,**(int **)(iVar2 + 0x277f8 + @QtnCommSettingsTime));
+  local_30 = local_28;
+  MainView__setupItem(this,uVar3,&local_2c,&local_30);
+  QDateTime::~QDateTime(aQStack_24);
+  return;
+}
+
+// ===== 00027938 MainView::timeFormatCBoxActivatedSlot(int)
+
+/* MainView::timeFormatCBoxActivatedSlot(int) */
+
+void __thiscall MainView::MainView__timeFormatCBoxActivatedSlot(MainView *this,int param_1)
+
+{
+  
+  pSVar1 = (Settings *)Settings::Settings__instance();
+  if (param_1 == 0) {
+    uVar2 = 1;
+  }
+  else {
+    uVar2 = 2;
+  }
+  Settings::Settings__setTimeFormat(pSVar1,uVar2);
+  MainView__updateTimeText(this);
+  return;
+}
+
+// ===== 00027968 MainView::datetimeChangedSlot()
+
+/* MainView::datetimeChangedSlot() */
+
+void __thiscall MainView::MainView__datetimeChangedSlot(MainView *this)
+
+{
+  MainView__updateTimeText(this);
+  MainView__updateDateText(this);
+  return;
+}
+
+// ===== 00027984 MainView::initWidget()
+
+/* MainView::initWidget() */
+
+void __thiscall MainView::MainView__initWidget(MainView *this)
+
+{
+  
+  iVar11 = 0x134e8 + 0x279a0;
+  pcVar12 = *(code **)(*(int *)this + 0xac);
+  local_2c[0] = QString("DcpDateTimeAppletMainView");
+  (*pcVar12)(this,local_2c);
+  pQVar2 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar2,2,0);
+  QGraphicsLinearLayout::setSpacing(@dynamic_3ad28);
+  iVar8 = "CommonHeaderInverted";
+  QGraphicsLayout::setContentsMargins(@dynamic_3ad28,@dynamic_3ad28,@dynamic_3ad28,@dynamic_3ad28);
+  qtTrId(&local_30,**(int **)@QtnDateTimeTitle);
+  local_34 = (Data *)QString::fromAscii_helper((iVar11 + iVar8),-1);
+  this_00 = operator_new(0x1c);
+  MLabel::MLabel(this_00,(QString *)&local_30,(QGraphicsItem *)0x0);
+  iVar8 = *(int *)@vtable for TitleWidget;
+  *(int *)(this_00 + 0x10) = iVar8 + 0x1bc;
+  *(int *)this_00 = iVar8 + 8;
+  *(int *)(this_00 + 8) = iVar8 + 0x120;
+  MLabel::setWordWrap(SUB41(this_00,0));
+  MWidgetController::setStyleName((QString *)this_00);
+  MLabel::setAlignment(this_00);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  pQVar3 = operator_new(0x1c);
+  MSeparator::MSeparator((MSeparator *)pQVar3,0,1);
+  iVar8 = "CommonHeaderDividerInverted";
+  QGraphicsLayoutItem::setSizePolicy(pQVar3 + 0x10,7,0,1);
+  local_38 = (Data *)QString::fromAscii_helper((iVar11 + iVar8),-1);
+  MWidgetController::setStyleName(pQVar3);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  this_01 = operator_new(0x2c);
+  AutoSyncButton::AutoSyncButton__AutoSyncButton(this_01,(MWidget *)0x0);
+  iVar8 = "m_AutoSyncButton";
+  iVar9 = *(int *)this_01;
+  *(AutoSyncButton **)(this + 0x44) = this_01;
+  pcVar12 = *(code **)(iVar9 + 0xac);
+  local_3c = (Data *)QString::fromAscii_helper((iVar11 + iVar8),-1);
+  (*pcVar12)(this_01,&local_3c);
+  QGraphicsLayoutItem::setSizePolicy(*(int *)(this + 0x44) + 0x10,7,1,1);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  pQVar3 = operator_new(0x1c);
+  MSeparator::MSeparator((MSeparator *)pQVar3,0,1);
+  QGraphicsLayoutItem::setSizePolicy(pQVar3 + 0x10,7,7,1);
+  local_40 = QString("CommonItemDividerInverted");
+  MWidgetController::setStyleName(pQVar3);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  pDVar4 = operator_new(0x24);
+  DrillListItem::DrillListItem__DrillListItem(pDVar4,(QGraphicsWidget *)0x0);
+  iVar8 = "m_TimeButton";
+  iVar9 = *(int *)pDVar4;
+  *(DrillListItem **)(this + 0x30) = pDVar4;
+  pcVar12 = *(code **)(iVar9 + 0xac);
+  local_44 = (Data *)QString::fromAscii_helper((iVar11 + iVar8),-1);
+  (*pcVar12)(pDVar4,&local_44);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  pMVar5 = operator_new(0x1c);
+  MComboBox::MComboBox(pMVar5,(QGraphicsItem *)0x0);
+  iVar8 = "m_TimeFormatCBox";
+  iVar9 = *(int *)pMVar5;
+  *(MComboBox **)(this + 0x38) = pMVar5;
+  pcVar12 = *(code **)(iVar9 + 0xac);
+  local_48 = (Data *)QString::fromAscii_helper((iVar11 + iVar8),-1);
+  (*pcVar12)(pMVar5,&local_48);
+  iVar8 = "CommonComboBoxInverted";
+  pQVar3 = *(QString **)(this + 0x38);
+  local_4c = QString("CommonComboBoxInverted");
+  MWidgetController::setStyleName(pQVar3);
+  iVar9 = "first placeholder";
+  pQVar3 = *(QString **)(this + 0x38);
+  local_50 = QString("first placeholder");
+  MComboBox::addItem(pQVar3);
+  iVar6 = "second placeholder";
+  pQVar3 = *(QString **)(this + 0x38);
+  local_54 = QString("second placeholder");
+  MComboBox::addItem(pQVar3);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  pMVar5 = operator_new(0x1c);
+  MComboBox::MComboBox(pMVar5,(QGraphicsItem *)0x0);
+  iVar10 = "m_ClockTypeCBox";
+  iVar13 = *(int *)pMVar5;
+  *(MComboBox **)(this + 0x3c) = pMVar5;
+  pcVar12 = *(code **)(iVar13 + 0xac);
+  local_58 = (Data *)QString::fromAscii_helper((iVar11 + iVar10),-1);
+  (*pcVar12)(pMVar5,&local_58);
+  pQVar3 = *(QString **)(this + 0x3c);
+  local_5c = (Data *)QString::fromAscii_helper((iVar11 + iVar8),-1);
+  MWidgetController::setStyleName(pQVar3);
+  pQVar3 = *(QString **)(this + 0x3c);
+  local_60 = (Data *)QString::fromAscii_helper((iVar11 + iVar9),-1);
+  MComboBox::addItem(pQVar3);
+  pQVar3 = *(QString **)(this + 0x3c);
+  local_64 = (Data *)QString::fromAscii_helper((iVar11 + iVar6),-1);
+  MComboBox::addItem(pQVar3);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  pDVar4 = operator_new(0x24);
+  DrillListItem::DrillListItem__DrillListItem(pDVar4,(QGraphicsWidget *)0x0);
+  iVar8 = "m_DateButton";
+  iVar9 = *(int *)pDVar4;
+  *(DrillListItem **)(this + 0x2c) = pDVar4;
+  pcVar12 = *(code **)(iVar9 + 0xac);
+  local_68 = (Data *)QString::fromAscii_helper((iVar11 + iVar8),-1);
+  (*pcVar12)(pDVar4,&local_68);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  pDVar4 = operator_new(0x24);
+  DrillListItem::DrillListItem__DrillListItem(pDVar4,(QGraphicsWidget *)0x0);
+  iVar8 = "m_TimeZoneButton";
+  iVar9 = *(int *)pDVar4;
+  *(DrillListItem **)(this + 0x40) = pDVar4;
+  pcVar12 = *(code **)(iVar9 + 0xac);
+  local_6c = (Data *)QString::fromAscii_helper((iVar11 + iVar8),-1);
+  (*pcVar12)(pDVar4,&local_6c);
+  iVar8 = "1mlocaleSettingsChanged()";
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertStretch((int)pQVar2,-1);
+  iVar9 = "2clicked()";
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  uVar7 = MLocale::createSystemMLocale();
+  iVar9 = iVar11 + iVar9;
+  *(this + 0x48) = uVar7;
+  MLocale::connectSettings();
+  connect(*(this + 0x48),"2settingsChanged()",this,iVar11 + iVar8,0);
+  connect(*(this + 0x30),iVar9,this,"1showTimeView()",0);
+  iVar8 = "2activated(int)";
+  connect(*(this + 0x2c),iVar9,this,"1showDateView()",0);
+  connect(*(this + 0x38),iVar8,this,"1timeFormatCBoxActivatedSlot(int)",0);
+  connect(*(this + 0x3c),iVar8,this,"1clockTypeCBoxActivatedSlot(int)",0);
+  connect(*(this + 0x40),iVar9,this,"1showTimeZoneView()",0);
+  uVar7 = Settings::Settings__instance();
+  connect(uVar7,"2timeChanged()",this,"1updateTimeText()",0);
+  connect(uVar7,"2dateChanged()",this,"1updateDateText()",0);
+  connect(uVar7,"2datetimeChanged()",this,"1datetimeChangedSlot()",0);
+  connect(uVar7,"2datetimeSettingsChanged()",this,"1datetimeSettingsChangedSlot()",0);
+  return;
+}
+
+// ===== 00028530 MainView::MainView(QGraphicsWidget*)
+
+/* MainView::MainView(QGraphicsWidget*) */
+
+MainView * __thiscall MainView::MainView__MainView(MainView *this,QGraphicsWidget *param_1)
+
+{
+  
+  iVar1 = 0x12938;
+  DcpStylableWidget::DcpStylableWidget((DcpStylableWidget *)this,param_1);
+  iVar2 = @vtable for MainView;
+  this[0x4c] = (MainView)0x0;
+  *(this + 0x50) = 0;
+  iVar2 = *(int *)(iVar1 + 0x28550 + iVar2);
+  *(int *)(this + 0x10) = iVar2 + 0x1e4;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x148;
+  MainView__initWidget(this);
+  QTimer::singleShot(0,(QObject *)this,(iVar1 + 0x28550 + "1finishMainView()"));
+  return this;
+}
+
+// ===== 000285c0 MainView::MainView(QGraphicsWidget*)
+
+/* MainView::MainView(QGraphicsWidget*) */
+
+MainView * __thiscall MainView::MainView__MainView(MainView *this,QGraphicsWidget *param_1)
+
+{
+  
+  iVar1 = 0x128a8;
+  DcpStylableWidget::DcpStylableWidget((DcpStylableWidget *)this,param_1);
+  iVar2 = @vtable for MainView;
+  this[0x4c] = (MainView)0x0;
+  *(this + 0x50) = 0;
+  iVar2 = *(int *)(iVar1 + 0x285e0 + iVar2);
+  *(int *)(this + 0x10) = iVar2 + 0x1e4;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x148;
+  MainView__initWidget(this);
+  QTimer::singleShot(0,(QObject *)this,(iVar1 + 0x285e0 + "1finishMainView()"));
+  return this;
+}
+
+// ===== 00028650 MainView::finishMainView()
+
+/* MainView::finishMainView() */
+
+void __thiscall MainView::MainView__finishMainView(MainView *this)
+
+{
+  
+  iVar3 = 0x12818;
+  iVar2 = MainView__isViewCreated(this);
+  iVar3 = iVar3 + 0x28670;
+  if (iVar2 == 0) {
+    MainView__updateTimeText(this);
+    MainView__updateDateText(this);
+    MainView__updateTimeFormatText(this);
+    MainView__updateClockTypeText(this);
+    MainView__updateAutoUpdateSwitch(this);
+    uVar4 = *(this + 0x40);
+    qtTrId(local_24,**(int **)@QtnCommSettingsTimeZone);
+    local_28 = QString("");
+    MainView__setupItem(this,uVar4,local_24,&local_28);
+    QTimer::singleShot(200,(QObject *)this,"1updateTimeZoneText()");
+    this[0x4c] = (MainView)0x1;
+  }
+  return;
+}
+
+// ===== 00028798 MainView::updateTimeZoneText()
+
+/* MainView::updateTimeZoneText() */
+
+void __thiscall MainView::MainView__updateTimeZoneText(MainView *this)
+
+{
+  
+  Settings::Settings__instance();
+  iVar4 = 0x126cc + 0x287bc;
+  Settings::Settings__getTimezone();
+  local_28 = QString("");
+  if (*(int *)(local_24 + 8) == 0) {
+    QString::fromAscii(&local_40,"(unset)");
+    QString::operator=((QString *)&local_28,(QString *)&local_40);
+  }
+  else {
+    uVar2 = TimeZoneModel::TimeZoneModel__instance();
+    local_2c = local_24;
+    TimeZoneModel::TimeZoneModel__timeZoneSubtitle((QString *)&local_30,uVar2,&local_2c);
+    QString::operator=((QString *)&local_28,(QString *)&local_30);
+    if (iVar3 + -1 == 0) {
+      QString::free(local_2c);
+      iVar3 = *(int *)(local_28 + 8);
+    }
+    else {
+      iVar3 = *(int *)(local_28 + 8);
+    }
+    if (iVar3 == 0) {
+      TimeZoneModel::TimeZoneModel__instance();
+      TimeZoneModel::TimeZoneModel__toGmt((QString *)&local_34);
+      QString::operator=((QString *)&local_28,(QString *)&local_34);
+    }
+  }
+  uVar2 = *(this + 0x40);
+  qtTrId(&local_38,**(int **)@QtnCommSettingsTimeZone);
+  local_3c = local_28;
+  MainView__setupItem(this,uVar2,&local_38,&local_3c);
+  return;
+}
+
+// ===== 00028ae4 MainView::datetimeSettingsChangedSlot()
+
+/* MainView::datetimeSettingsChangedSlot() */
+
+void __thiscall MainView::MainView__datetimeSettingsChangedSlot(MainView *this)
+
+{
+  MainView__datetimeChangedSlot(this);
+  MainView__updateTimeZoneText(this);
+  MainView__updateTimeFormatText(this);
+  MainView__updateAutoUpdateSwitch(this);
+  return;
+}
+
+// ===== 00028b10 MainView::mlocaleSettingsChanged()
+
+/* MainView::mlocaleSettingsChanged() */
+
+void __thiscall MainView::MainView__mlocaleSettingsChanged(MainView *this)
+
+{
+  qDebug((0x12360 + 0x28b28 + "mlocale settings changed"));
+  MainView__datetimeSettingsChangedSlot(this);
+  return;
+}
+
+// ===== 00028b44 MainView::retranslateUi()
+
+/* MainView::retranslateUi() */
+
+void __thiscall MainView::MainView__retranslateUi(MainView *this)
+
+{
+  MainView__updateTimeText(this);
+  MainView__updateDateText(this);
+  MainView__updateTimeZoneText(this);
+  MainView__updateTimeFormatText(this);
+  MainView__updateClockTypeText(this);
+  return;
+}
+

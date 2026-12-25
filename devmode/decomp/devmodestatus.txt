@@ -1,0 +1,128 @@
+// ===== 0000eb74 DevModeStatus::devmodeChangedSlot()
+
+/* DevModeStatus::devmodeChangedSlot() */
+
+void __thiscall DevModeStatus::DevModeStatus__devmodeChangedSlot(DevModeStatus *this)
+
+{
+  DevModeStatus__devmodeChanged(this);
+  return;
+}
+
+// ===== 0000eb88 DevModeStatus::setStatus(bool)
+
+/* DevModeStatus::setStatus(bool) */
+
+void __thiscall DevModeStatus::DevModeStatus__setStatus(DevModeStatus *this,bool param_1)
+
+{
+  
+  QVariant::QVariant(aQStack_20,param_1);
+  MGConfItem::set((QVariant *)(this + 8));
+  QVariant::~QVariant(aQStack_20);
+  return;
+}
+
+// ===== 0000ebd4 DevModeStatus::getStatus()
+
+/* DevModeStatus::getStatus() */
+
+uint __thiscall DevModeStatus::DevModeStatus__getStatus(DevModeStatus *this)
+
+{
+  
+  iVar4 = 48364;
+  MGConfItem::value();
+  iVar2 = QVariant::isNull();
+  if (iVar2 == 0) {
+    uVar3 = QVariant::toBool();
+  }
+  else {
+    local_1c[0] = (Data *)QString::fromAscii_helper
+                                    (**(undefined4 **)(iVar4 + 0xec04 + @DevMode::pkgsfile),-1);
+    QFile::QFile(aQStack_24,(QString *)local_1c);
+    iVar4 = QFile::exists();
+    if (iVar4 != 0) {
+      DevModeStatus__setStatus(this,true);
+    }
+    else {
+      DevModeStatus__setStatus(this,false);
+    }
+    uVar3 = (uint)(iVar4 != 0);
+    QFile::~QFile(aQStack_24);
+  }
+  QVariant::~QVariant(aQStack_38);
+  return uVar3;
+}
+
+// ===== 0000ed14 DevModeStatus::DevModeStatus()
+
+/* DevModeStatus::DevModeStatus() */
+
+DevModeStatus * __thiscall DevModeStatus::DevModeStatus__DevModeStatus(DevModeStatus *this)
+
+{
+  
+  iVar2 = 48052;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar2 = iVar2 + 0xed3c;
+  pQVar1 = *(QString **)@DevMode::gconfkey;
+  *(int *)this = *(int *)@vtable for DevModeStatus + 8;
+  MGConfItem::MGConfItem((MGConfItem *)(this + 8),pQVar1,(QObject *)0x0);
+  connect((MGConfItem *)(this + 8),"2valueChanged()",this,"1devmodeChangedSlot()",0);
+  return this;
+}
+
+// ===== 0000edc4 DevModeStatus::instance()
+
+/* DevModeStatus::instance() */
+
+int DevModeStatus::DevModeStatus__instance(void)
+
+{
+  
+  iVar1 = &bss_22c00;
+  iVar3 = 47892 + 0xeddc;
+  iVar4 = &bss_22c00;
+  if (((*(uint *)&bss_22c00 & 1) == 0) &&
+     (iVar2 = __cxa_guard_acquire(iVar4), iVar2 != 0)) {
+    DevModeStatus__DevModeStatus((DevModeStatus *)(iVar4 + 4));
+    __cxa_guard_release(iVar4);
+    __aeabi_atexit(iVar4 + 4,*(@DevModeStatus::~DevModeStatus()),
+                   *@data_1aeb4);
+    return iVar3 + iVar1 + 4;
+  }
+  return iVar3 + iVar1 + 4;
+}
+
+// ===== 0000ee5c DevModeStatus::DevModeStatus()
+
+/* DevModeStatus::DevModeStatus() */
+
+DevModeStatus * __thiscall DevModeStatus::DevModeStatus__DevModeStatus(DevModeStatus *this)
+
+{
+  
+  iVar2 = 47724;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar2 = iVar2 + 0xee84;
+  pQVar1 = *(QString **)@DevMode::gconfkey;
+  *(int *)this = *(int *)@vtable for DevModeStatus + 8;
+  MGConfItem::MGConfItem((MGConfItem *)(this + 8),pQVar1,(QObject *)0x0);
+  connect((MGConfItem *)(this + 8),"2valueChanged()",this,"1devmodeChangedSlot()",0);
+  return this;
+}
+
+// ===== 0000ef0c DevModeStatus::~DevModeStatus()
+
+/* DevModeStatus::~DevModeStatus() */
+
+DevModeStatus * __thiscall DevModeStatus::DevModeStatus__D_DevModeStatus(DevModeStatus *this)
+
+{
+  *(int *)this = *(int *)(47572 + 0xef1c + @vtable for DevModeStatus) + 8;
+  MGConfItem::~MGConfItem((MGConfItem *)(this + 8));
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+

@@ -1,0 +1,1598 @@
+// ===== 000329d8 OperatorListModel::rowCount(QModelIndex const&) const
+
+/* OperatorListModel::rowCount(QModelIndex const&) const */
+
+int OperatorListModel::OperatorListModel__rowCount(QModelIndex *param_1)
+
+{
+  return *(int *)(*(int *)(param_1 + 8) + 0xc) - *(int *)(*(int *)(param_1 + 8) + 8);
+}
+
+// ===== 000329fc OperatorList::convert(QStringList const&)
+
+/* OperatorList::convert(QStringList const&) */
+
+void __thiscall OperatorList::OperatorList__convert(OperatorList *this,QStringList *param_1)
+
+{
+  
+  iVar2 = *(int *)param_1;
+  iVar4 = *(int *)(iVar2 + 8);
+  piVar3 = *(int **)(iVar2 + iVar4 * 4 + 0x14);
+  *(int **)this = piVar3;
+  piVar3 = *(int **)(iVar2 + iVar4 * 4 + 0x18);
+  *(int **)(this + 4) = piVar3;
+  piVar3 = *(int **)(iVar2 + iVar4 * 4 + 0x1c);
+  *(int **)(this + 8) = piVar3;
+  piVar3 = *(int **)(iVar2 + iVar4 * 4 + 0x20);
+  *(int **)(this + 0xc) = piVar3;
+  return;
+}
+
+// ===== 00032a98 OperatorList::selectedIndex()
+
+/* OperatorList::selectedIndex() */
+
+undefined4 __thiscall OperatorList::OperatorList__selectedIndex(OperatorList *this)
+
+{
+  return *(this + 0x20);
+}
+
+// ===== 00032ab0 OperatorList::count()
+
+/* OperatorList::count() */
+
+void __thiscall OperatorList::OperatorList__count(OperatorList *this)
+
+{
+  
+  local_14 = 0xffffffff;
+  local_c = 0;
+  local_18 = 0xffffffff;
+  local_10 = 0;
+  (**(code **)(**(int **)(this + 0x1c) + 0x38))(*(int **)(this + 0x1c),&local_18);
+  return;
+}
+
+// ===== 00032af4 OperatorList::setSelectionMode(MList::SelectionMode)
+
+/* OperatorList::setSelectionMode(MList::SelectionMode) */
+
+void __thiscall OperatorList::OperatorList__setSelectionMode(OperatorList *this,int param_2)
+
+{
+  if (param_2 == 0) {
+    QObject::disconnect((QObject *)this,(0x36aac + 0x32b14 + "2itemClicked(QModelIndex)"),
+                        (QObject *)this,(0x36aac + 0x32b14 + "1operatorClicked(QModelIndex)"));
+  }
+  else {
+    connect();
+  }
+  (*(code *)PTR_setSelectionMode_0006986c)(this,param_2);
+  return;
+}
+
+// ===== 00032b64 non-virtual thunk to OperatorList::~OperatorList()
+
+/* non-virtual thunk to OperatorList::~OperatorList() */
+
+void __thiscall OperatorList::non_virtual_thunk_to_OperatorList__D_OperatorList(OperatorList *this)
+
+{
+  OperatorList__D_OperatorList(this + -0x10);
+  return;
+}
+
+// ===== 00032b6c non-virtual thunk to OperatorList::~OperatorList()
+
+/* non-virtual thunk to OperatorList::~OperatorList() */
+
+void __thiscall OperatorList::non_virtual_thunk_to_OperatorList__D_OperatorList(OperatorList *this)
+
+{
+  OperatorList__D_OperatorList(this + -8);
+  return;
+}
+
+// ===== 00032b74 OperatorList::~OperatorList()
+
+/* OperatorList::~OperatorList() */
+
+OperatorList * __thiscall OperatorList::OperatorList__D_OperatorList(OperatorList *this)
+
+{
+  
+  iVar1 = *(int *)(0x36a34 + 0x32b8c + @vtable for OperatorList);
+  *(int *)(this + 0x10) = iVar1 + 0x1c0;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x124;
+  MList::~MList((MList *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00032bc4 non-virtual thunk to OperatorList::~OperatorList()
+
+/* non-virtual thunk to OperatorList::~OperatorList() */
+
+void __thiscall OperatorList::non_virtual_thunk_to_OperatorList__D_OperatorList(OperatorList *this)
+
+{
+  OperatorList__D_OperatorList(this + -0x10);
+  return;
+}
+
+// ===== 00032bcc non-virtual thunk to OperatorList::~OperatorList()
+
+/* non-virtual thunk to OperatorList::~OperatorList() */
+
+void __thiscall OperatorList::non_virtual_thunk_to_OperatorList__D_OperatorList(OperatorList *this)
+
+{
+  OperatorList__D_OperatorList(this + -8);
+  return;
+}
+
+// ===== 00032bd4 OperatorList::~OperatorList()
+
+/* OperatorList::~OperatorList() */
+
+OperatorList * __thiscall OperatorList::OperatorList__D_OperatorList(OperatorList *this)
+
+{
+  
+  iVar1 = *(int *)(0x369d4 + 0x32bec + @vtable for OperatorList);
+  *(int *)(this + 0x10) = iVar1 + 0x1c0;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x124;
+  MList::~MList((MList *)this);
+  return this;
+}
+
+// ===== 00032c1c OperatorList::~OperatorList()
+
+/* OperatorList::~OperatorList() */
+
+OperatorList * __thiscall OperatorList::OperatorList__D_OperatorList(OperatorList *this)
+
+{
+  
+  iVar1 = *(int *)(0x3698c + 0x32c34 + @vtable for OperatorList);
+  *(int *)(this + 0x10) = iVar1 + 0x1c0;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x124;
+  MList::~MList((MList *)this);
+  return this;
+}
+
+// ===== 00032c64 OperatorList::convert(OperatorEntry const&)
+
+/* OperatorList::convert(OperatorEntry const&) */
+
+OperatorList * __thiscall
+OperatorList::OperatorList__convert(OperatorList *this,OperatorEntry *param_1)
+
+{
+  
+  local_1c[0] = *(Data **)(0x3693c + 0x32c84 + @QListData::shared_null);
+  QList<QString>::QList_QString___append((QList<QString> *)local_1c,(QString *)param_1);
+  QList<QString>::QList_QString___append((QList<QString> *)local_1c,(QString *)(param_1 + 4));
+  QList<QString>::QList_QString___append((QList<QString> *)local_1c,(QString *)(param_1 + 8));
+  QList<QString>::QList_QString___append((QList<QString> *)local_1c,(QString *)(param_1 + 0xc));
+  *(Data **)this = local_1c[0];
+  if ((*(byte *)(*(int *)this + 0x10) & 1) == 0) {
+    QList<QString>::QList_QString___detach_helper((QList<QString> *)this);
+  }
+  if (local_1c[0] != (Data *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)local_1c,local_1c[0]);
+    }
+  }
+  return this;
+}
+
+// ===== 00032d60 CellularAdaptationUI::ContentItemCreator::createCell(QModelIndex const&, MWidgetRecycler&) const
+
+/* CellularAdaptationUI::ContentItemCreator::createCell(QModelIndex const&, MWidgetRecycler&) const
+    */
+
+OperatorItem * __thiscall
+CellularAdaptationUI::ContentItemCreator::CellularAdaptationUI__ContentItemCreator__createCell
+          (ContentItemCreator *this,QModelIndex *param_1,MWidgetRecycler *param_2)
+
+{
+  
+  pDVar2 = (Data *)QString::fromAscii_helper
+                             (*(char **)(*(int *)(0x3683c + 0x32d84 + @OperatorItem::staticMetaObject) + 4),-1);
+  this_00 = (OperatorItem *)MWidgetRecycler::take((QString *)param_2);
+  if (this_00 == (OperatorItem *)0x0) {
+    this_00 = operator_new(0x30);
+    OperatorItem::OperatorItem__OperatorItem(this_00,(QGraphicsItem *)0x0);
+  }
+  (**(code **)(*(int *)this + 0xc))(this,param_1,this_00);
+  return this_00;
+}
+
+// ===== 00032e4c OperatorList::updateEntry(int, OperatorEntry)
+
+/* OperatorList::updateEntry(int, OperatorEntry) */
+
+undefined4 __thiscall
+OperatorList::OperatorList__updateEntry(OperatorList *this,int param_1,OperatorEntry *param_3)
+
+{
+  
+  local_2c = 0;
+  local_30 = 0xffffffff;
+  local_34 = 0xffffffff;
+  local_28 = 0;
+  iVar2 = QAbstractItemModel::hasIndex(*(int *)(this + 0x1c),param_1,(QModelIndex *)0x0);
+  local_2c = 0;
+  local_28 = 0;
+  if (iVar2 == 0) {
+    uVar3 = 0;
+  }
+  else {
+    local_50 = 0xffffffff;
+    local_54 = 0xffffffff;
+    local_4c = 0;
+    local_48 = 0;
+    (**(code **)(**(int **)(this + 0x1c) + 0x30))
+              (&local_44,*(int **)(this + 0x1c),param_1,0,&local_54);
+    local_48 = 0;
+    local_4c = 0;
+    if (((local_44 < 0) || (local_40 < 0)) || (local_38 == 0)) {
+      uVar3 = 0;
+    }
+    else {
+      piVar4 = *(int **)(this + 0x1c);
+      pcVar5 = *(code **)(*piVar4 + 0x48);
+      OperatorList__convert((OperatorList *)local_24,param_3);
+      QVariant::QVariant(aQStack_68,(QStringList *)local_24);
+      uVar3 = (*pcVar5)(piVar4,&local_44,aQStack_68,0);
+      QVariant::~QVariant(aQStack_68);
+      if (local_24[0] != (Data *)0x0) {
+        if (iVar2 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)local_24,local_24[0]);
+        }
+      }
+    }
+  }
+  return uVar3;
+}
+
+// ===== 00032fd4 OperatorListModel::removeData()
+
+/* OperatorListModel::removeData() */
+
+void __thiscall OperatorListModel::OperatorListModel__removeData(OperatorListModel *this)
+
+{
+  
+  if (0 < *(int *)(*(int *)(this + 8) + 0xc) - *(int *)(*(int *)(this + 8) + 8)) {
+    local_20 = 0;
+    local_24 = 0xffffffff;
+    local_28 = 0xffffffff;
+    local_1c = 0;
+    QAbstractItemModel::beginRemoveRows((QModelIndex *)this,(int)&local_28,0);
+    piVar2 = *(int **)(this + 8);
+    pOVar4 = this + 8;
+    local_1c = 0;
+    local_20 = 0;
+    if (*piVar2 != 1) {
+      QList<OperatorEntry>::QList_OperatorEntry___detach_helper((int)pOVar4);
+      piVar2 = *(int **)(this + 8);
+    }
+    puVar3 = (*(int *)(this + 8) + *(int *)(*(int *)(this + 8) + 8) * 4 + 0x14);
+    while( true ) {
+      if (*piVar2 != 1) {
+        QList<OperatorEntry>::QList_OperatorEntry___detach_helper((int)pOVar4);
+      }
+      if ((*(int *)(this + 8) + *(int *)(*(int *)(this + 8) + 0xc) * 4 + 0x14) ==
+          puVar3) break;
+      puVar3 = *puVar3;
+      if (puVar3 != 0x0) {
+        piVar2 = (int *)puVar3[3];
+        piVar2 = (int *)puVar3[2];
+        piVar2 = (int *)puVar3[1];
+        piVar2 = (int *)*puVar3;
+        operator_delete(puVar3);
+      }
+      puVar3 = QListData::erase((void **)pOVar4);
+      piVar2 = *(int **)(this + 8);
+    }
+    QAbstractItemModel::endRemoveRows();
+  }
+  return;
+}
+
+// ===== 000331b4 OperatorList::setSpinner(bool, int)
+
+/* OperatorList::setSpinner(bool, int) */
+
+undefined4 __thiscall
+OperatorList::OperatorList__setSpinner(OperatorList *this,bool param_1,int param_2)
+
+{
+  
+  iVar9 = 0x363d0 + 0x331f0;
+  local_40 = 0;
+  local_3c = 0;
+  local_44 = 0xffffffff;
+  local_48 = 0xffffffff;
+  iVar2 = QAbstractItemModel::hasIndex(*(int *)(this + 0x1c),param_2,(QModelIndex *)0x0);
+  local_40 = 0;
+  local_3c = 0;
+  if (iVar2 == 0) {
+    uVar4 = 0;
+  }
+  else {
+    local_64 = 0xffffffff;
+    local_68 = 0xffffffff;
+    local_60 = 0;
+    local_5c = 0;
+    (**(code **)(**(int **)(this + 0x1c) + 0x30))
+              (&local_58,*(int **)(this + 0x1c),param_2,0,&local_68);
+    local_60 = 0;
+    local_5c = 0;
+    if (((local_58 < 0) || (local_54 < 0)) || (local_4c == (int *)0x0)) {
+      uVar4 = 0;
+    }
+    else {
+      (**(code **)(*local_4c + 0x44))(aQStack_78,local_4c,&local_58);
+      iVar3 = QVariant::userType();
+      iVar2 = @QListData::shared_null;
+      if (iVar3 == 0xb) {
+        puVar5 = QVariant::constData();
+        local_2c[0] = (Data *)*puVar5;
+        if (((byte)local_2c[0][0x10] & 1) == 0) {
+          QList<QString>::QList_QString___detach_helper((QList<QString> *)local_2c);
+        }
+      }
+      else {
+        local_30 = *(Data **)@QListData::shared_null;
+        iVar3 = (**(code **)(**(int **)@QVariant::handler + 0x18))
+                          (aQStack_78,0xb,(QList<QString> *)&local_30,0);
+        if (iVar3 == 0) {
+          if (local_30 != (Data *)0x0) {
+            if (iVar3 + -1 == 0) {
+              QList<QString>::QList_QString___free((QList<QString> *)&local_30,local_30);
+            }
+          }
+          local_2c[0] = *(Data **)(iVar9 + iVar2);
+        }
+        else {
+          local_2c[0] = local_30;
+          if (((byte)local_30[0x10] & 1) == 0) {
+            QList<QString>::QList_QString___detach_helper((QList<QString> *)local_2c);
+          }
+          if (local_30 != (Data *)0x0) {
+            if (iVar2 + -1 == 0) {
+              QList<QString>::QList_QString___free((QList<QString> *)&local_30,local_30);
+            }
+          }
+        }
+      }
+      if (param_1) {
+        if (*(int *)local_2c[0] != 1) {
+          QList<QString>::QList_QString___detach_helper((QList<QString> *)local_2c);
+        }
+        pQVar6 = (QString *)(local_2c[0] + *(int *)(local_2c[0] + 8) * 4 + 0x1c);
+        QString::fromAscii(&local_34,"spin now!");
+        QString::operator=(pQVar6,(QString *)&local_34);
+      }
+      else {
+        if (*(int *)local_2c[0] != 1) {
+          QList<QString>::QList_QString___detach_helper((QList<QString> *)local_2c);
+        }
+        pQVar6 = (QString *)(local_2c[0] + *(int *)(local_2c[0] + 8) * 4 + 0x1c);
+        QString::fromAscii(&local_38,"");
+        QString::operator=(pQVar6,(QString *)&local_38);
+      }
+      piVar8 = *(int **)(this + 0x1c);
+      pcVar7 = *(code **)(*piVar8 + 0x48);
+      QVariant::QVariant(aQStack_88,(QStringList *)local_2c);
+      uVar4 = (*pcVar7)(piVar8,&local_58,aQStack_88,0);
+      QVariant::~QVariant(aQStack_88);
+      if (local_2c[0] != (Data *)0x0) {
+        if (iVar2 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)local_2c,local_2c[0]);
+        }
+      }
+      QVariant::~QVariant(aQStack_78);
+    }
+  }
+  return uVar4;
+}
+
+// ===== 00033600 OperatorListModel::data(QModelIndex const&, int) const
+
+/* OperatorListModel::data(QModelIndex const&, int) const */
+
+QModelIndex * OperatorListModel::OperatorListModel__data(QModelIndex *param_1,int param_2)
+
+{
+  
+  iVar4 = *in_r2;
+  iVar2 = 0x35fa0 + 0x33620;
+  if (((-1 < iVar4) && (-1 < in_r2[1])) && (in_r2[3] != 0)) {
+    iVar3 = *(int *)(param_2 + 8);
+    if ((iVar4 < *(int *)(iVar3 + 0xc) - *(int *)(iVar3 + 8)) && (in_r3 == 0)) {
+      puVar5 = *(undefined4 **)(iVar3 + (iVar4 + *(int *)(iVar3 + 8)) * 4 + 0x14);
+      local_2c = (Data *)*puVar5;
+      local_28 = (Data *)puVar5[1];
+      local_24 = (Data *)puVar5[2];
+      local_20 = (Data *)puVar5[3];
+      local_1c[0] = *(Data **)@QListData::shared_null;
+      QList<QString>::QList_QString___append((QList<QString> *)local_1c,(QString *)&local_2c);
+      QList<QString>::QList_QString___append((QList<QString> *)local_1c,(QString *)&local_28);
+      QList<QString>::QList_QString___append((QList<QString> *)local_1c,(QString *)&local_24);
+      QList<QString>::QList_QString___append((QList<QString> *)local_1c,(QString *)&local_20);
+      QVariant::QVariant((QVariant *)param_1,(QStringList *)local_1c);
+      if (local_1c[0] != (Data *)0x0) {
+        if (iVar2 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)local_1c,local_1c[0]);
+        }
+      }
+      if (iVar2 + -1 == 0) {
+        QString::free(local_2c);
+        return param_1;
+      }
+      return param_1;
+    }
+  }
+  *param_1 = 0;
+  *(uint *)(param_1 + 8) = *(uint *)(param_1 + 8) & 0xc0000000;
+  param_1[0xb] = (QModelIndex)0x80;
+  return param_1;
+}
+
+// ===== 000338ac OperatorListModel::~OperatorListModel()
+
+/* OperatorListModel::~OperatorListModel() */
+
+OperatorListModel * __thiscall
+OperatorListModel::OperatorListModel__D_OperatorListModel(OperatorListModel *this)
+
+{
+  
+  pcVar2 = (0x35cf4 + 0x338cc + "virtual OperatorListModel::~OperatorListModel()");
+  *(int *)this = *(int *)(0x35cf4 + 0x338cc + @vtable for OperatorListModel) + 8;
+  local_1c = (Data *)QString::fromAscii_helper(pcVar2,-1);
+  mDebugStream((QString *)&local_20);
+  iVar5 = *(int *)(local_20 + 0xc);
+  if (iVar5 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar3 = (int *)local_24[3], piVar3 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar3 = (int *)local_24[3];
+      }
+      qt_message_output(uVar4,piVar3);
+      this_00 = local_20;
+      if (iVar5 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar3 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  OperatorListModel__removeData(this);
+  QList<OperatorEntry>::QList_OperatorEntry___D_QList((QList<OperatorEntry> *)(this + 8));
+  QAbstractListModel::~QAbstractListModel((QAbstractListModel *)this);
+  return this;
+}
+
+// ===== 00033af0 OperatorListModel::OperatorListModel(QObject*)
+
+/* OperatorListModel::OperatorListModel(QObject*) */
+
+OperatorListModel * __thiscall
+OperatorListModel::OperatorListModel__OperatorListModel(OperatorListModel *this,QObject *param_1)
+
+{
+  
+  iVar4 = 0x35ab8 + 0x33b08;
+  QAbstractListModel::QAbstractListModel((QAbstractListModel *)this,param_1);
+  piVar2 = *(int **)@QListData::shared_null;
+  iVar3 = *(int *)@vtable for OperatorListModel;
+  *(int **)(this + 8) = piVar2;
+  *(int *)this = iVar3 + 8;
+  local_1c = (Data *)QString::fromAscii_helper(("virtual OperatorListModel::~OperatorListModel()" + 0x30),-1);
+  mDebugStream((QString *)&local_20);
+  iVar3 = *(int *)(local_20 + 0xc);
+  if (iVar3 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar5 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar2 = (int *)local_24[3], piVar2 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar2 = (int *)local_24[3];
+      }
+      qt_message_output(uVar5,piVar2);
+      this_00 = local_20;
+      if (iVar3 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar2 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  return this;
+}
+
+// ===== 00033d40 OperatorList::OperatorList(QGraphicsItem*)
+
+/* OperatorList::OperatorList(QGraphicsItem*) */
+
+OperatorList * __thiscall
+OperatorList::OperatorList__OperatorList(OperatorList *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar6 = 0x3585c;
+  MList::MList((MList *)this,param_1);
+  iVar2 = "virtual OperatorListModel::~OperatorListModel()";
+  iVar5 = @vtable for OperatorList;
+  iVar6 = iVar6 + 0x33d64;
+  *(this + 0x20) = 0xffffffff;
+  iVar5 = *(int *)(iVar6 + iVar5);
+  *(this + 0x1c) = 0;
+  *(int *)(this + 0x10) = iVar5 + 0x1c0;
+  *(int *)this = iVar5 + 8;
+  *(int *)(this + 8) = iVar5 + 0x124;
+  local_24 = (Data *)QString::fromAscii_helper((iVar6 + iVar2 + 0x60),-1);
+  mDebugStream((QString *)&local_28);
+  iVar5 = *(int *)(local_28 + 0xc);
+  if (iVar5 + -1 == 0) {
+    this_00 = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar7 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_30 != 1) || (piVar3 = (int *)local_30[3], piVar3 != local_30 + 4)) {
+        QByteArray::realloc((int)&local_30);
+        piVar3 = (int *)local_30[3];
+      }
+      qt_message_output(uVar7,piVar3);
+      this_00 = local_28;
+      if (iVar5 + -1 == 0) {
+        qFree(local_30);
+        this_00 = local_28;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar3 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  local_2c = QString("fast");
+  MWidgetController::setViewType((QString *)this);
+  piVar3 = operator_new(0x14);
+  iVar2 = @vtable for MAbstractCellCreator<OperatorItem>;
+  iVar5 = @QString::shared_null;
+  piVar3[4] = 0;
+  piVar4 = *(int **)(iVar6 + iVar5);
+  iVar5 = *(int *)(iVar6 + iVar2);
+  piVar3[3] = (int)piVar4;
+  *piVar3 = iVar5 + 8;
+  piVar3[2] = -0x40800000;
+  piVar3[1] = -0x40800000;
+  piVar3[4] = (int)piVar4;
+  this_01 = operator_new(0x30);
+  OperatorItem::OperatorItem__OperatorItem(this_01,(QGraphicsItem *)0x0);
+  uVar8 = QGraphicsLayoutItem::effectiveSizeHint(this_01 + 0x10,1);
+  *(undefined8 *)(piVar3 + 1) = uVar8;
+  if (this_01 != (OperatorItem *)0x0) {
+    (**(code **)(*(int *)this_01 + 0x10))(this_01);
+  }
+  *piVar3 = *(int *)@vtable for CellularAdaptationUI::ContentItemCreator + 8;
+  MList::setCellCreator((MCellCreator *)this);
+  this_02 = operator_new(0xc);
+  OperatorListModel::OperatorListModel__OperatorListModel(this_02,(QObject *)this);
+  *(OperatorListModel **)(this + 0x1c) = this_02;
+  MList::setItemModel((QAbstractItemModel *)this);
+  this_03 = operator_new(8);
+  QItemSelectionModel::QItemSelectionModel(this_03,*(QAbstractItemModel **)(this + 0x1c));
+  MList::setSelectionModel((QItemSelectionModel *)this);
+  return this;
+}
+
+// ===== 0003416c OperatorList::OperatorList(QGraphicsItem*)
+
+/* OperatorList::OperatorList(QGraphicsItem*) */
+
+OperatorList * __thiscall
+OperatorList::OperatorList__OperatorList(OperatorList *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar6 = 0x35430;
+  MList::MList((MList *)this,param_1);
+  iVar2 = "virtual OperatorListModel::~OperatorListModel()";
+  iVar5 = @vtable for OperatorList;
+  iVar6 = iVar6 + 0x34190;
+  *(this + 0x20) = 0xffffffff;
+  iVar5 = *(int *)(iVar6 + iVar5);
+  *(this + 0x1c) = 0;
+  *(int *)(this + 0x10) = iVar5 + 0x1c0;
+  *(int *)this = iVar5 + 8;
+  *(int *)(this + 8) = iVar5 + 0x124;
+  local_24 = (Data *)QString::fromAscii_helper((iVar6 + iVar2 + 0x60),-1);
+  mDebugStream((QString *)&local_28);
+  iVar5 = *(int *)(local_28 + 0xc);
+  if (iVar5 + -1 == 0) {
+    this_00 = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar7 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_30 != 1) || (piVar3 = (int *)local_30[3], piVar3 != local_30 + 4)) {
+        QByteArray::realloc((int)&local_30);
+        piVar3 = (int *)local_30[3];
+      }
+      qt_message_output(uVar7,piVar3);
+      this_00 = local_28;
+      if (iVar5 + -1 == 0) {
+        qFree(local_30);
+        this_00 = local_28;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar3 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  local_2c = QString("fast");
+  MWidgetController::setViewType((QString *)this);
+  piVar3 = operator_new(0x14);
+  iVar2 = @vtable for MAbstractCellCreator<OperatorItem>;
+  iVar5 = @QString::shared_null;
+  piVar3[4] = 0;
+  piVar4 = *(int **)(iVar6 + iVar5);
+  iVar5 = *(int *)(iVar6 + iVar2);
+  piVar3[3] = (int)piVar4;
+  *piVar3 = iVar5 + 8;
+  piVar3[2] = -0x40800000;
+  piVar3[1] = -0x40800000;
+  piVar3[4] = (int)piVar4;
+  this_01 = operator_new(0x30);
+  OperatorItem::OperatorItem__OperatorItem(this_01,(QGraphicsItem *)0x0);
+  uVar8 = QGraphicsLayoutItem::effectiveSizeHint(this_01 + 0x10,1);
+  *(undefined8 *)(piVar3 + 1) = uVar8;
+  if (this_01 != (OperatorItem *)0x0) {
+    (**(code **)(*(int *)this_01 + 0x10))(this_01);
+  }
+  *piVar3 = *(int *)@vtable for CellularAdaptationUI::ContentItemCreator + 8;
+  MList::setCellCreator((MCellCreator *)this);
+  this_02 = operator_new(0xc);
+  OperatorListModel::OperatorListModel__OperatorListModel(this_02,(QObject *)this);
+  *(OperatorListModel **)(this + 0x1c) = this_02;
+  MList::setItemModel((QAbstractItemModel *)this);
+  this_03 = operator_new(8);
+  QItemSelectionModel::QItemSelectionModel(this_03,*(QAbstractItemModel **)(this + 0x1c));
+  MList::setSelectionModel((QItemSelectionModel *)this);
+  return this;
+}
+
+// ===== 00034598 CellularAdaptationUI::ContentItemCreator::updateCell(QModelIndex const&, MWidget*) const
+
+/* CellularAdaptationUI::ContentItemCreator::updateCell(QModelIndex const&, MWidget*) const */
+
+void CellularAdaptationUI::ContentItemCreator::CellularAdaptationUI__ContentItemCreator__updateCell
+               (QModelIndex *param_1,MWidget *param_2)
+
+{
+  
+  iVar5 = 0x35010 + 0x345b0;
+  local_28 = (Data *)QString::fromAscii_helper(("virtual OperatorListModel::~OperatorListModel()" + 0x8c),-1);
+  mDebugStream((QString *)&local_2c);
+  iVar7 = *(int *)(local_2c + 0xc);
+  if (iVar7 + -1 == 0) {
+    this = local_2c;
+    if (local_2c[0x15] != (QTextStream)0x0) {
+      uVar6 = *(local_2c + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_34 != 1) || (piVar4 = (int *)local_34[3], piVar4 != local_34 + 4)) {
+        QByteArray::realloc((int)&local_34);
+        piVar4 = (int *)local_34[3];
+      }
+      qt_message_output(uVar6,piVar4);
+      this = local_2c;
+      if (iVar7 + -1 == 0) {
+        qFree(local_34);
+        this = local_2c;
+      }
+    }
+    if (this != (QTextStream *)0x0) {
+      piVar4 = *(int **)(this + 8);
+      QTextStream::~QTextStream(this);
+      operator_delete(this);
+    }
+  }
+  if (((-1 < *(int *)param_2) && (-1 < *(int *)(param_2 + 4))) && (*(int *)(param_2 + 0xc) != 0)) {
+    this_00 = (QString *)QMetaObject::cast(*(QObject **)@OperatorItem::staticMetaObject);
+    piVar4 = *(int **)(param_2 + 0xc);
+    if (piVar4 == (int *)0x0) {
+      local_40 = 0x80000000;
+      local_48[0] = 0;
+    }
+    else {
+      (**(code **)(*piVar4 + 0x44))(local_48,piVar4,param_2,0);
+    }
+    iVar2 = QVariant::userType();
+    iVar7 = @QListData::shared_null;
+    if (iVar2 == 0xb) {
+      puVar3 = QVariant::constData();
+      local_30 = (Data *)*puVar3;
+      if (((byte)local_30[0x10] & 1) == 0) {
+        QList<QString>::QList_QString___detach_helper((QList<QString> *)&local_30);
+      }
+    }
+    else {
+      local_38 = *(Data **)@QListData::shared_null;
+      iVar2 = (**(code **)(**(int **)@QVariant::handler + 0x18))
+                        ((QVariant *)local_48,0xb,(QList<QString> *)&local_38,0);
+      if (iVar2 == 0) {
+        if (local_38 != (Data *)0x0) {
+          if (iVar2 + -1 == 0) {
+            QList<QString>::QList_QString___free((QList<QString> *)&local_38,local_38);
+          }
+        }
+        local_30 = *(Data **)(iVar5 + iVar7);
+      }
+      else {
+        local_30 = local_38;
+        if (((byte)local_38[0x10] & 1) == 0) {
+          QList<QString>::QList_QString___detach_helper((QList<QString> *)&local_30);
+        }
+        if (local_38 != (Data *)0x0) {
+          if (iVar5 + -1 == 0) {
+            QList<QString>::QList_QString___free((QList<QString> *)&local_38,local_38);
+          }
+        }
+      }
+    }
+    OperatorItem::OperatorItem__setTitle(this_00);
+    OperatorItem::OperatorItem__setIconId
+              ((OperatorItem *)this_00,(QString *)(local_30 + *(int *)(local_30 + 8) * 4 + 0x18));
+    local_21 = *(int *)(*(int *)(local_30 + *(int *)(local_30 + 8) * 4 + 0x1c) + 8) != 0;
+    OperatorItem::OperatorItem__setSpinner((OperatorItem *)this_00,&local_21);
+    QGraphicsItem::setEnabled((bool)((char)this_00 + '\b'));
+    if (local_30 != (Data *)0x0) {
+      if (iVar5 + -1 == 0) {
+        QList<QString>::QList_QString___free((QList<QString> *)&local_30,local_30);
+      }
+    }
+    QVariant::~QVariant((QVariant *)local_48);
+  }
+  return;
+}
+
+// ===== 00034a78 OperatorListModel::setData(QModelIndex const&, QVariant const&, int)
+
+/* OperatorListModel::setData(QModelIndex const&, QVariant const&, int) */
+
+undefined4
+OperatorListModel::OperatorListModel__setData(QModelIndex *param_1,QVariant *param_2,int param_3)
+
+{
+  
+  local_24 = (Data *)QString::fromAscii_helper((0x34b34 + "virtual OperatorListModel::~OperatorListModel()" + 0x34b80),-1);
+  mDebugStream((QString *)&local_28);
+  iVar2 = *(int *)(local_28 + 0xc);
+  if (iVar2 + -1 == 0) {
+    this = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar5 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_30 != 1) || (piVar4 = (int *)local_30[3], piVar4 != local_30 + 4)) {
+        QByteArray::realloc((int)&local_30);
+        piVar4 = (int *)local_30[3];
+      }
+      qt_message_output(uVar5,piVar4);
+      this = local_28;
+      if (iVar2 + -1 == 0) {
+        qFree(local_30);
+        this = local_28;
+      }
+    }
+    if (this != (QTextStream *)0x0) {
+      piVar4 = *(int **)(this + 8);
+      QTextStream::~QTextStream(this);
+      operator_delete(this);
+    }
+  }
+  iVar2 = *(int *)param_2;
+  if (-1 < iVar2) {
+    piVar4 = *(int **)(param_1 + 8);
+    iVar3 = piVar4[2];
+    if (iVar2 < piVar4[3] - iVar3) {
+      if (*piVar4 != 1) {
+        QList<OperatorEntry>::QList_OperatorEntry___detach_helper((int)(param_1 + 8));
+        piVar4 = *(int **)(param_1 + 8);
+        iVar3 = piVar4[2];
+      }
+      this_00 = (QString *)piVar4[iVar3 + iVar2 + 5];
+      QVariant::toStringList();
+      OperatorList::OperatorList__convert((OperatorList *)&local_40,(QStringList *)&local_2c);
+      QString::operator=(this_00,(QString *)&local_40);
+      QString::operator=(this_00 + 4,(QString *)&local_3c);
+      QString::operator=(this_00 + 8,(QString *)&local_38);
+      QString::operator=(this_00 + 0xc,(QString *)&local_34);
+      if (local_2c != (Data *)0x0) {
+        if (iVar2 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)&local_2c,local_2c);
+        }
+      }
+      QAbstractItemModel::dataChanged(param_1,(QModelIndex *)param_2);
+      return 1;
+    }
+  }
+  return 0;
+}
+
+// ===== 00034e68 OperatorListModel::addData(QList<OperatorEntry> const&)
+
+/* OperatorListModel::addData(QList<OperatorEntry> const&) */
+
+void __thiscall
+OperatorListModel::OperatorListModel__addData(OperatorListModel *this,QList *param_1)
+
+{
+  
+  local_24 = (Data *)QString::fromAscii_helper((0x34748 + "virtual OperatorListModel::~OperatorListModel()" + 0x34fc0),-1);
+  mDebugStream((QString *)&local_28);
+  pQVar6 = *(QString **)(*(int *)param_1 + *(int *)(*(int *)param_1 + 8) * 4 + 0x14);
+  pQVar2 = (QTextStream *)QTextStream::operator<<(local_28,'\"');
+  pQVar2 = (QTextStream *)QTextStream::operator<<(pQVar2,pQVar6);
+  QTextStream::operator<<(pQVar2,'\"');
+  if (local_28[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_28,' ');
+  }
+  iVar3 = *(int *)(*(int *)param_1 + *(int *)(*(int *)param_1 + 8) * 4 + 0x14);
+  pQVar2 = (QTextStream *)QTextStream::operator<<(local_28,'\"');
+  pQVar2 = (QTextStream *)QTextStream::operator<<(pQVar2,(QString *)(iVar3 + 4));
+  QTextStream::operator<<(pQVar2,'\"');
+  if (local_28[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_28,' ');
+  }
+  iVar3 = *(int *)(*(int *)param_1 + *(int *)(*(int *)param_1 + 8) * 4 + 0x14);
+  pQVar2 = (QTextStream *)QTextStream::operator<<(local_28,'\"');
+  pQVar2 = (QTextStream *)QTextStream::operator<<(pQVar2,(QString *)(iVar3 + 8));
+  QTextStream::operator<<(pQVar2,'\"');
+  if (local_28[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_28,' ');
+  }
+  iVar3 = *(int *)(local_28 + 0xc);
+  if (iVar3 + -1 == 0) {
+    pQVar2 = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar7 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_2c != 1) || (piVar4 = (int *)local_2c[3], piVar4 != local_2c + 4)) {
+        QByteArray::realloc((int)&local_2c);
+        piVar4 = (int *)local_2c[3];
+      }
+      qt_message_output(uVar7,piVar4);
+      pQVar2 = local_28;
+      if (iVar3 + -1 == 0) {
+        qFree(local_2c);
+        pQVar2 = local_28;
+      }
+    }
+    if (pQVar2 != (QTextStream *)0x0) {
+      piVar4 = *(int **)(pQVar2 + 8);
+      QTextStream::~QTextStream(pQVar2);
+      operator_delete(pQVar2);
+    }
+  }
+  local_38 = 0xffffffff;
+  local_3c = 0xffffffff;
+  local_34 = 0;
+  local_30 = 0;
+  QAbstractItemModel::beginInsertRows((QModelIndex *)this,(int)&local_3c,0);
+  piVar4 = *(int **)param_1;
+  local_30 = 0;
+  local_34 = 0;
+  if (*(int **)(this + 8) != piVar4) {
+    piVar5 = *(int **)(this + 8);
+    if (iVar3 + -1 == 0) {
+      QList<OperatorEntry>::QList_OperatorEntry___free
+                ((QList<OperatorEntry> *)(this + 8),*(Data **)(this + 8));
+    }
+    *(int **)(this + 8) = piVar4;
+    if ((*(byte *)(piVar4 + 4) & 1) == 0) {
+      QList<OperatorEntry>::QList_OperatorEntry___detach_helper((int)(this + 8));
+    }
+  }
+  QAbstractItemModel::endInsertRows();
+  return;
+}
+
+// ===== 00035220 OperatorListModel::~OperatorListModel()
+
+/* OperatorListModel::~OperatorListModel() */
+
+OperatorListModel * __thiscall
+OperatorListModel::OperatorListModel__D_OperatorListModel(OperatorListModel *this)
+
+{
+  
+  pcVar2 = (0x34380 + 0x35240 + "virtual OperatorListModel::~OperatorListModel()");
+  *(int *)this = *(int *)(0x34380 + 0x35240 + @vtable for OperatorListModel) + 8;
+  local_1c = (Data *)QString::fromAscii_helper(pcVar2,-1);
+  mDebugStream((QString *)&local_20);
+  iVar5 = *(int *)(local_20 + 0xc);
+  if (iVar5 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar3 = (int *)local_24[3], piVar3 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar3 = (int *)local_24[3];
+      }
+      qt_message_output(uVar4,piVar3);
+      this_00 = local_20;
+      if (iVar5 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar3 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  OperatorListModel__removeData(this);
+  QList<OperatorEntry>::QList_OperatorEntry___D_QList((QList<OperatorEntry> *)(this + 8));
+  QAbstractListModel::~QAbstractListModel((QAbstractListModel *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0003546c OperatorListModel::~OperatorListModel()
+
+/* OperatorListModel::~OperatorListModel() */
+
+OperatorListModel * __thiscall
+OperatorListModel::OperatorListModel__D_OperatorListModel(OperatorListModel *this)
+
+{
+  
+  pcVar2 = (0x34134 + 0x3548c + "virtual OperatorListModel::~OperatorListModel()");
+  *(int *)this = *(int *)(0x34134 + 0x3548c + @vtable for OperatorListModel) + 8;
+  local_1c = (Data *)QString::fromAscii_helper(pcVar2,-1);
+  mDebugStream((QString *)&local_20);
+  iVar5 = *(int *)(local_20 + 0xc);
+  if (iVar5 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar3 = (int *)local_24[3], piVar3 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar3 = (int *)local_24[3];
+      }
+      qt_message_output(uVar4,piVar3);
+      this_00 = local_20;
+      if (iVar5 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar3 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  OperatorListModel__removeData(this);
+  QList<OperatorEntry>::QList_OperatorEntry___D_QList((QList<OperatorEntry> *)(this + 8));
+  QAbstractListModel::~QAbstractListModel((QAbstractListModel *)this);
+  return this;
+}
+
+// ===== 000356b0 OperatorListModel::OperatorListModel(QObject*)
+
+/* OperatorListModel::OperatorListModel(QObject*) */
+
+OperatorListModel * __thiscall
+OperatorListModel::OperatorListModel__OperatorListModel(OperatorListModel *this,QObject *param_1)
+
+{
+  
+  iVar4 = 0x33ef8 + 0x356c8;
+  QAbstractListModel::QAbstractListModel((QAbstractListModel *)this,param_1);
+  piVar2 = *(int **)@QListData::shared_null;
+  iVar3 = *(int *)@vtable for OperatorListModel;
+  *(int **)(this + 8) = piVar2;
+  *(int *)this = iVar3 + 8;
+  local_1c = (Data *)QString::fromAscii_helper(("virtual OperatorListModel::~OperatorListModel()" + 0x30),-1);
+  mDebugStream((QString *)&local_20);
+  iVar3 = *(int *)(local_20 + 0xc);
+  if (iVar3 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar5 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar2 = (int *)local_24[3], piVar2 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar2 = (int *)local_24[3];
+      }
+      qt_message_output(uVar5,piVar2);
+      this_00 = local_20;
+      if (iVar3 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar2 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  return this;
+}
+
+// ===== 00035900 OperatorList::removeSelection()
+
+/* OperatorList::removeSelection() */
+
+void __thiscall OperatorList::OperatorList__removeSelection(OperatorList *this)
+
+{
+  
+  local_1c = (Data *)QString::fromAscii_helper(&0xebff894e + 0x33ca0 + "virtual OperatorListModel::~OperatorListModel()",-1);
+  mDebugStream((QString *)&local_20);
+  iVar4 = *(int *)(local_20 + 0xc);
+  if (iVar4 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar3 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar2 = (int *)local_24[3], piVar2 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar2 = (int *)local_24[3];
+      }
+      qt_message_output(uVar3,piVar2);
+      this_00 = local_20;
+      if (iVar4 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar2 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  OperatorList__setSpinner(this,false,*(int *)(this + 0x20));
+  MList::selectionModel();
+  QItemSelectionModel::clearSelection();
+  *(this + 0x20) = 0xffffffff;
+  return;
+}
+
+// ===== 00035b18 OperatorList::removeOperators()
+
+/* OperatorList::removeOperators() */
+
+void __thiscall OperatorList::OperatorList__removeOperators(OperatorList *this)
+
+{
+  
+  local_1c = (Data *)QString::fromAscii_helper(&0xe19ecf9f + 0x33a88 + "virtual OperatorListModel::~OperatorListModel()",-1);
+  mDebugStream((QString *)&local_20);
+  iVar4 = *(int *)(local_20 + 0xc);
+  if (iVar4 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar3 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar2 = (int *)local_24[3], piVar2 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar2 = (int *)local_24[3];
+      }
+      qt_message_output(uVar3,piVar2);
+      this_00 = local_20;
+      if (iVar4 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar2 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  OperatorList__removeSelection(this);
+  OperatorListModel::OperatorListModel__removeData(*(OperatorListModel **)(this + 0x1c));
+  return;
+}
+
+// ===== 00035d1c OperatorList::select(int)
+
+/* OperatorList::select(int) */
+
+void __thiscall OperatorList::OperatorList__select(OperatorList *this,int param_1)
+
+{
+  
+  iVar3 = 0x3388c + 0x35d34;
+  local_2c = (Data *)QString::fromAscii_helper(("virtual OperatorListModel::~OperatorListModel()" + 0x1d8),-1);
+  mDebugStream((QString *)&local_30);
+  pQVar2 = local_30;
+  QString::fromAscii(&local_34,"Selected index:");
+  QTextStream::operator<<(pQVar2,(QString *)&local_34);
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  QTextStream::operator<<(local_30,param_1);
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  pQVar2 = local_30;
+  QString::fromAscii(&local_38,"exists:");
+  QTextStream::operator<<(pQVar2,(QString *)&local_38);
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  local_44 = 0;
+  local_40 = 0;
+  local_48 = 0xffffffff;
+  local_4c = 0xffffffff;
+  iVar4 = QAbstractItemModel::hasIndex(*(int *)(this + 0x1c),param_1,(QModelIndex *)0x0);
+  if (iVar4 == 0) {
+    iVar4 = "false";
+  }
+  else {
+    iVar4 = "true";
+  }
+  QTextStream::operator<<(local_30,(iVar3 + iVar4));
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  iVar3 = *(int *)(local_30 + 0xc);
+  local_40 = 0;
+  local_44 = 0;
+  if (iVar3 + -1 == 0) {
+    pQVar2 = local_30;
+    if (local_30[0x15] != (QTextStream)0x0) {
+      uVar5 = *(local_30 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_3c != 1) || (piVar6 = (int *)local_3c[3], piVar6 != local_3c + 4)) {
+        QByteArray::realloc((int)&local_3c);
+        piVar6 = (int *)local_3c[3];
+      }
+      qt_message_output(uVar5,piVar6);
+      pQVar2 = local_30;
+      if (iVar3 + -1 == 0) {
+        qFree(local_3c);
+        pQVar2 = local_30;
+      }
+    }
+    if (pQVar2 != (QTextStream *)0x0) {
+      piVar6 = *(int **)(pQVar2 + 8);
+      QTextStream::~QTextStream(pQVar2);
+      operator_delete(pQVar2);
+    }
+  }
+  if ((*(int *)(this + 0x20) != param_1) && (OperatorList__removeSelection(this), -1 < param_1)) {
+    local_54 = 0;
+    local_50 = 0;
+    local_58 = 0xffffffff;
+    local_5c = 0xffffffff;
+    iVar3 = QAbstractItemModel::hasIndex(*(int *)(this + 0x1c),param_1,(QModelIndex *)0x0);
+    local_54 = 0;
+    local_50 = 0;
+    if (iVar3 != 0) {
+      *(int *)(this + 0x20) = param_1;
+      local_64 = 0;
+      local_60 = 0;
+      local_68 = 0xffffffff;
+      local_6c = 0xffffffff;
+      (**(code **)(**(int **)(this + 0x1c) + 0x30))
+                (auStack_7c,*(int **)(this + 0x1c),param_1,0,&local_6c);
+      MList::selectItem((QModelIndex *)this);
+    }
+  }
+  return;
+}
+
+// ===== 000361a8 OperatorList::insertOperators(int, QList<OperatorEntry> const&)
+
+/* OperatorList::insertOperators(int, QList<OperatorEntry> const&) */
+
+void __thiscall
+OperatorList::OperatorList__insertOperators(OperatorList *this,int param_1,QList *param_2)
+
+{
+  
+  local_24 = (Data *)QString::fromAscii_helper(&0xe1a01004 + 0x33404 + "virtual OperatorListModel::~OperatorListModel()",-1);
+  mDebugStream((QString *)&local_28);
+  iVar2 = *(int *)(local_28 + 0xc);
+  if (iVar2 + -1 == 0) {
+    this_00 = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_2c != 1) || (piVar3 = (int *)local_2c[3], piVar3 != local_2c + 4)) {
+        QByteArray::realloc((int)&local_2c);
+        piVar3 = (int *)local_2c[3];
+      }
+      qt_message_output(uVar4,piVar3);
+      this_00 = local_28;
+      if (iVar2 + -1 == 0) {
+        qFree(local_2c);
+        this_00 = local_28;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar3 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  OperatorList__removeOperators(this);
+  OperatorListModel::OperatorListModel__addData(*(OperatorListModel **)(this + 0x1c),param_2);
+  OperatorList__select(this,param_1);
+  return;
+}
+
+// ===== 000363c4 OperatorList::operatorClicked(QModelIndex const&)
+
+/* OperatorList::operatorClicked(QModelIndex const&) */
+
+void __thiscall
+OperatorList::OperatorList__operatorClicked_QModelIndex_const__
+          (OperatorList *this,QModelIndex *param_1)
+
+{
+  
+  iVar10 = "virtual OperatorListModel::~OperatorListModel()";
+  iVar8 = 0x331e4 + 0x363dc;
+  iVar7 = *(int *)param_1;
+  local_2c = (Data *)QString::fromAscii_helper(("virtual OperatorListModel::~OperatorListModel()" + 0x240),-1);
+  mDebugStream((QString *)&local_30);
+  QTextStream::operator<<(local_30,iVar7);
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  MList::selectionModel();
+  QItemSelectionModel::currentIndex();
+  QTextStream::operator<<(local_30,local_54);
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  pQVar3 = (QModelIndex *)MList::selectionModel();
+  iVar4 = QItemSelectionModel::isSelected(pQVar3);
+  if (iVar4 == 0) {
+    iVar4 = "false";
+  }
+  else {
+    iVar4 = "true";
+  }
+  QTextStream::operator<<(local_30,(iVar8 + iVar4));
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  iVar4 = OperatorList__selectedIndex(this);
+  QTextStream::operator<<(local_30,iVar4);
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  QTextStream::operator<<(local_30,*(int *)(this + 0x20));
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  iVar4 = *(int *)(local_30 + 0xc);
+  if (iVar4 + -1 == 0) {
+    pQVar6 = local_30;
+    if (local_30[0x15] != (QTextStream)0x0) {
+      uVar9 = *(local_30 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_3c != 1) || (piVar5 = (int *)local_3c[3], piVar5 != local_3c + 4)) {
+        QByteArray::realloc((int)&local_3c);
+        piVar5 = (int *)local_3c[3];
+      }
+      qt_message_output(uVar9,piVar5);
+      pQVar6 = local_30;
+      if (iVar4 + -1 == 0) {
+        qFree(local_3c);
+        pQVar6 = local_30;
+      }
+    }
+    if (pQVar6 != (QTextStream *)0x0) {
+      piVar5 = *(int **)(pQVar6 + 8);
+      QTextStream::~QTextStream(pQVar6);
+      operator_delete(pQVar6);
+    }
+  }
+  if (*(int *)(this + 0x20) != iVar7) {
+    OperatorList__setSpinner(this,false,*(int *)(this + 0x20));
+    *(int *)(this + 0x20) = iVar7;
+    local_34 = (Data *)QString::fromAscii_helper((iVar8 + iVar10 + 0x240),-1);
+    mDebugStream((QString *)&local_38);
+    pQVar6 = local_38;
+    QString::fromAscii(&local_40,"emit");
+    QTextStream::operator<<(pQVar6,(QString *)&local_40);
+    if (iVar10 + -1 == 0) {
+      QString::free(local_40);
+      QVar1 = local_38[0x14];
+    }
+    else {
+      QVar1 = local_38[0x14];
+    }
+    if (QVar1 != (QTextStream)0x0) {
+      QTextStream::operator<<(local_38,' ');
+    }
+    QTextStream::operator<<(local_38,iVar7);
+    if (local_38[0x14] == (QTextStream)0x0) {
+      iVar10 = *(int *)(local_38 + 0xc) + -1;
+      *(int *)(local_38 + 0xc) = iVar10;
+    }
+    else {
+      QTextStream::operator<<(local_38,' ');
+      iVar10 = *(int *)(local_38 + 0xc) + -1;
+      *(int *)(local_38 + 0xc) = iVar10;
+    }
+    if (iVar10 == 0) {
+      pQVar6 = local_38;
+      if (local_38[0x15] != (QTextStream)0x0) {
+        uVar9 = *(local_38 + 0x10);
+        QString::toLocal8Bit();
+        if ((*local_44 != 1) || (piVar5 = (int *)local_44[3], piVar5 != local_44 + 4)) {
+          QByteArray::realloc((int)&local_44);
+          piVar5 = (int *)local_44[3];
+        }
+        qt_message_output(uVar9,piVar5);
+        if (iVar10 + -1 == 0) {
+          qFree(local_44);
+          pQVar6 = local_38;
+        }
+        else {
+          pQVar6 = local_38;
+        }
+      }
+      if (pQVar6 != (QTextStream *)0x0) {
+        piVar5 = *(int **)(pQVar6 + 8);
+        QTextStream::~QTextStream(pQVar6);
+        operator_delete(pQVar6);
+      }
+    }
+    OperatorList__operatorSelected_int_(this,iVar7);
+  }
+  return;
+}
+
+// ===== 000369f8 MCellCreator::~MCellCreator()
+
+/* MCellCreator::~MCellCreator() */
+
+void __thiscall MCellCreator::MCellCreator__D_MCellCreator(MCellCreator *this)
+
+{
+  *(int *)this = *(int *)(0x32bb8 + 0x36a08 + @vtable for MCellCreator) + 8;
+  return;
+}
+
+// ===== 00036a2c MAbstractCellCreator<OperatorItem>::cellSize() const
+
+/* MAbstractCellCreator<OperatorItem>::cellSize() const */
+
+undefined8 __thiscall
+MAbstractCellCreator<OperatorItem>::MAbstractCellCreator_OperatorItem___cellSize
+          (MAbstractCellCreator<OperatorItem> *this)
+
+{
+  return *(undefined8 *)(this + 4);
+}
+
+// ===== 00036a5c MCellCreator::~MCellCreator()
+
+/* MCellCreator::~MCellCreator() */
+
+MCellCreator * __thiscall MCellCreator::MCellCreator__D_MCellCreator(MCellCreator *this)
+
+{
+  *(int *)this = *(int *)(0x32b50 + 0x36a70 + @vtable for MCellCreator) + 8;
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00036a94 QStringList::~QStringList()
+
+/* QStringList::~QStringList() */
+
+QStringList * __thiscall QStringList::QStringList__D_QStringList(QStringList *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)this,*(Data **)this);
+    }
+  }
+  return this;
+}
+
+// ===== 00036ad8 QList<QString>::detach_helper()
+
+/* QList<QString>::detach_helper() */
+
+void __thiscall QList<QString>::QList_QString___detach_helper(QList<QString> *this)
+
+{
+  
+  iVar5 = *(int *)this;
+  iVar7 = *(int *)(iVar5 + 8);
+  pDVar2 = (Data *)QListData::detach((int)this);
+  iVar4 = *(int *)this;
+  iVar9 = iVar4 + *(int *)(iVar4 + 8) * 4;
+  puVar10 = (iVar9 + 0x14);
+  puVar8 = (iVar4 + *(int *)(iVar4 + 0xc) * 4 + 0x14);
+  if (puVar10 != puVar8) {
+    puVar6 = (iVar5 + iVar7 * 4 + 0x14);
+    if (puVar10 != 0x0) {
+      piVar11 = (int *)*puVar6;
+      *puVar10 = piVar11;
+    }
+    puVar3 = (iVar9 + 0x18);
+    iVar4 = 4;
+    if (puVar8 != puVar3) {
+      if (-1 < ((int)puVar8 + (-4 - (int)puVar10)) * 0x20000000) goto LAB_00036b74;
+      while( true ) {
+        if (puVar3 != 0x0) {
+          piVar11 = *(int **)((int)puVar6 + iVar4);
+          *(int **)((int)puVar10 + iVar4) = piVar11;
+        }
+        puVar3 = puVar3 + 1;
+        iVar4 = iVar4 + 4;
+        if (puVar8 == puVar3) break;
+LAB_00036b74:
+        if (puVar3 != 0x0) {
+          piVar11 = *(int **)((int)puVar6 + iVar4);
+          *(int **)((int)puVar10 + iVar4) = piVar11;
+        }
+        puVar3 = puVar3 + 1;
+        iVar4 = iVar4 + 4;
+      }
+    }
+  }
+  if (iVar4 + -1 == 0) {
+    QList_QString___free(this,pDVar2);
+    return;
+  }
+  return;
+}
+
+// ===== 00036bf8 CellularAdaptationUI::ContentItemCreator::~ContentItemCreator()
+
+/* CellularAdaptationUI::ContentItemCreator::~ContentItemCreator() */
+
+ContentItemCreator * __thiscall
+CellularAdaptationUI::ContentItemCreator::
+CellularAdaptationUI__ContentItemCreator__D_ContentItemCreator(ContentItemCreator *this)
+
+{
+  
+  iVar4 = 0x329b0 + 0x36c10;
+  piVar3 = *(int **)(this + 0x10);
+  *(int *)this = *(int *)@vtable for MAbstractCellCreator<OperatorItem> + 8;
+  piVar3 = *(int **)(this + 0xc);
+  if (iVar2 + -1 == 0) {
+    QString::free(*(Data **)(this + 0xc));
+    *(int *)this = *(int *)@vtable for MCellCreator + 8;
+    return this;
+  }
+  *(int *)this = *(int *)@vtable for MCellCreator + 8;
+  return this;
+}
+
+// ===== 00036cd8 MAbstractCellCreator<OperatorItem>::createCell(QModelIndex const&, MWidgetRecycler&) const
+
+/* MAbstractCellCreator<OperatorItem>::createCell(QModelIndex const&, MWidgetRecycler&) const */
+
+OperatorItem * __thiscall
+MAbstractCellCreator<OperatorItem>::MAbstractCellCreator_OperatorItem___createCell
+          (MAbstractCellCreator<OperatorItem> *this,QModelIndex *param_1,MWidgetRecycler *param_2)
+
+{
+  
+  pDVar2 = (Data *)QString::fromAscii_helper
+                             (*(char **)(*(int *)(0x328c4 + 0x36cfc + @OperatorItem::staticMetaObject) + 4),-1);
+  this_00 = (OperatorItem *)MWidgetRecycler::take((QString *)param_2);
+  if (this_00 == (OperatorItem *)0x0) {
+    this_00 = operator_new(0x30);
+    OperatorItem::OperatorItem__OperatorItem(this_00,(QGraphicsItem *)0x0);
+    if (*(int *)(*(int *)(this + 0xc) + 8) != 0) {
+      MWidgetController::setViewType((QString *)this_00);
+    }
+    if (*(int *)(*(int *)(this + 0x10) + 8) != 0) {
+      (**(code **)(*(int *)this_00 + 0xac))(this_00,this + 0x10);
+    }
+  }
+  (**(code **)(*(int *)this + 0xc))(this,param_1,this_00);
+  return this_00;
+}
+
+// ===== 00036e04 MAbstractCellCreator<OperatorItem>::~MAbstractCellCreator()
+
+/* MAbstractCellCreator<OperatorItem>::~MAbstractCellCreator() */
+
+MAbstractCellCreator<OperatorItem> * __thiscall
+MAbstractCellCreator<OperatorItem>::MAbstractCellCreator_OperatorItem___D_MAbstractCellCreator
+          (MAbstractCellCreator<OperatorItem> *this)
+
+{
+  
+  iVar4 = 0x327a4 + 0x36e1c;
+  piVar3 = *(int **)(this + 0x10);
+  *(int *)this = *(int *)@vtable for MAbstractCellCreator<OperatorItem> + 8;
+  piVar3 = *(int **)(this + 0xc);
+  *(int *)this = *(int *)@vtable for MCellCreator + 8;
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00036ed8 MAbstractCellCreator<OperatorItem>::~MAbstractCellCreator()
+
+/* MAbstractCellCreator<OperatorItem>::~MAbstractCellCreator() */
+
+MAbstractCellCreator<OperatorItem> * __thiscall
+MAbstractCellCreator<OperatorItem>::MAbstractCellCreator_OperatorItem___D_MAbstractCellCreator
+          (MAbstractCellCreator<OperatorItem> *this)
+
+{
+  
+  iVar4 = 0x326d0 + 0x36ef0;
+  piVar3 = *(int **)(this + 0x10);
+  *(int *)this = *(int *)@vtable for MAbstractCellCreator<OperatorItem> + 8;
+  piVar3 = *(int **)(this + 0xc);
+  if (iVar2 + -1 == 0) {
+    QString::free(*(Data **)(this + 0xc));
+    *(int *)this = *(int *)@vtable for MCellCreator + 8;
+    return this;
+  }
+  *(int *)this = *(int *)@vtable for MCellCreator + 8;
+  return this;
+}
+
+// ===== 00036fb8 CellularAdaptationUI::ContentItemCreator::~ContentItemCreator()
+
+/* CellularAdaptationUI::ContentItemCreator::~ContentItemCreator() */
+
+ContentItemCreator * __thiscall
+CellularAdaptationUI::ContentItemCreator::
+CellularAdaptationUI__ContentItemCreator__D_ContentItemCreator(ContentItemCreator *this)
+
+{
+  
+  iVar4 = 0x325f0 + 0x36fd0;
+  piVar3 = *(int **)(this + 0x10);
+  *(int *)this = *(int *)@vtable for MAbstractCellCreator<OperatorItem> + 8;
+  piVar3 = *(int **)(this + 0xc);
+  *(int *)this = *(int *)@vtable for MCellCreator + 8;
+  operator_delete(this);
+  return this;
+}
+

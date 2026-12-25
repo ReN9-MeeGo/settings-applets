@@ -1,0 +1,312 @@
+// ===== 00005564 FUN_00005564
+
+void FUN_00005564(int param_1,char *param_2,char *param_3,undefined4 param_4)
+
+{
+  
+  iVar1 = @stdout;
+  iVar3 = 53360 + 0x5588;
+  uStack_4 = param_4;
+  if (param_1 == 2) {
+    puVar4 = *(undefined4 **)@stdout;
+    iVar2 = rodata_891c;
+  }
+  else {
+    if (param_1 == 3) {
+      puVar4 = *(undefined4 **)@stdout;
+      param4 = (iVar3 + rodata_8b88);
+      fprintf((FILE *)*puVar4,"%s%s%s: ",(iVar3 + rodata_8924),param_2,
+              param4);
+      vfprintf((FILE *)*puVar4,param_3,&uStack_4);
+      fprintf((FILE *)*puVar4,"\n%s%s%s: Aborting program.",(iVar3 + rodata_8948),param_2,
+              param4);
+      _IO_putc(10,(_IO_FILE *)*puVar4);
+      fflush((FILE *)*puVar4);
+                    /* WARNING: Subroutine does not return */
+      abort();
+    }
+    puVar4 = *(undefined4 **)@stdout;
+    if (param_1 == 1) {
+      iVar2 = rodata_8914;
+    }
+    else {
+      iVar2 = rodata_8908;
+    }
+  }
+  fprintf((FILE *)*puVar4,"%s%s%s: ",(iVar3 + iVar2),param_2,
+          (iVar3 + rodata_8b88));
+  vfprintf((FILE *)*puVar4,param_3,&uStack_4);
+  puVar4 = *(undefined4 **)(iVar3 + iVar1);
+  fputc(10,(FILE *)*puVar4);
+  fflush((FILE *)*puVar4);
+  return;
+}
+
+// ===== 000056d0 FUN_000056d0
+
+void FUN_000056d0(void)
+
+{
+  PACustomization::instance();
+  (*(code *)PTR_isMyNokiaSupported_000128d0)();
+  return;
+}
+
+// ===== 000056e4 MyNokiaBusinessLogic::smsSent(bool, QString const&)
+
+void MyNokiaBusinessLogic__smsSent(undefined4 param_1,undefined4 param_2)
+
+{
+  FUN_00005564(0,52984 + 0x5700 + "void MyNokiaBusinessLogic::smsSent(bool, QString)",52984 + 0x5700 + "");
+  MyNokiaBusinessLogic__smsSentFinished(param_1,param_2);
+  return;
+}
+
+// ===== 00005730 FUN_00005730
+
+void FUN_00005730(int param_1)
+
+{
+  
+  iVar1 = FUN_000056d0();
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_isSubscribed_0001267c)(*(param_1 + 0xc));
+  return;
+}
+
+// ===== 00005754 MyNokiaBusinessLogic::~MyNokiaBusinessLogic()
+
+QObject * MyNokiaBusinessLogic__D_MyNokiaBusinessLogic(QObject *param_1)
+
+{
+  *(int *)param_1 = *(int *)(52872 + 0x5770 + @data_rel_ro_12060) + 8;
+  if (*(int **)(param_1 + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x14) + 0x10))();
+  }
+  *(param_1 + 0x14) = 0;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 0x10))();
+  }
+  *(param_1 + 0x10) = 0;
+  if (*(int **)(param_1 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xc) + 0x10))();
+  }
+  *(param_1 + 0xc) = 0;
+  QObject::~QObject(param_1);
+}
+
+// ===== 00005804 FUN_00005804
+
+QObject * FUN_00005804(QObject *param_1)
+
+{
+  *(int *)param_1 = *(int *)(52696 + 0x5820 + @data_rel_ro_12060) + 8;
+  if (*(int **)(param_1 + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x14) + 0x10))();
+  }
+  *(param_1 + 0x14) = 0;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 0x10))();
+  }
+  *(param_1 + 0x10) = 0;
+  if (*(int **)(param_1 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xc) + 0x10))();
+  }
+  *(param_1 + 0xc) = 0;
+  QObject::~QObject(param_1);
+}
+
+// ===== 000058b4 MyNokiaBusinessLogic::~MyNokiaBusinessLogic()
+
+QObject * MyNokiaBusinessLogic__D_MyNokiaBusinessLogic(QObject *param_1)
+
+{
+  *(int *)param_1 = *(int *)(52520 + 0x58d0 + @data_rel_ro_12060) + 8;
+  if (*(int **)(param_1 + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x14) + 0x10))();
+  }
+  *(param_1 + 0x14) = 0;
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 0x10))();
+  }
+  *(param_1 + 0x10) = 0;
+  if (*(int **)(param_1 + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0xc) + 0x10))();
+  }
+  *(param_1 + 0xc) = 0;
+  QObject::~QObject(param_1);
+  operator_delete(param_1);
+}
+
+// ===== 0000596c FUN_0000596c
+
+QObject * FUN_0000596c(QObject *param_1)
+
+{
+  
+  iVar4 = 52324;
+  QObject::QObject(param_1,(QObject *)0x0);
+  iVar4 = iVar4 + 0x5994;
+  *(int *)param_1 = *(int *)@data_rel_ro_12060 + 8;
+  this = operator_new(0x30);
+  PhoneActivation::PhoneActivation(this,(QObject *)0x0);
+  *(PhoneActivation **)(param_1 + 0xc) = this;
+  this_00 = operator_new(0xc);
+  QtMobility::QSystemNetworkInfo::QSystemNetworkInfo(this_00,(QObject *)0x0);
+  *(QSystemNetworkInfo **)(param_1 + 0x10) = this_00;
+  iVar1 = "1smsSent (bool,QString)";
+  iVar3 = "2finished (bool, QString)";
+  *(param_1 + 0x14) = 0;
+  connect(*(param_1 + 0xc),iVar3,param_1,iVar4 + iVar1,2);
+  iVar1 = "2currentMobileNetworkCodeChanged (QString)";
+  connect(*(param_1 + 0x10),"2currentMobileNetworkCodeChanged (QString)",param_1,"1networkModeChanged (QString)"
+                   ,0);
+  uVar5 = *(param_1 + 0x10);
+  uVar2 = PACustomization::instance();
+  connect(uVar5,iVar4 + iVar1,uVar2,"1simChanged ()",0);
+  this_01 = operator_new(0xc);
+  MeeGo::QmDeviceMode::QmDeviceMode(this_01,(QObject *)0x0);
+  iVar3 = "1offlineStateChanged ()";
+  iVar1 = "2deviceModeChanged (MeeGo::QmDeviceMode::DeviceMode)";
+  *(QmDeviceMode **)(param_1 + 0x14) = this_01;
+  connect(this_01,iVar4 + iVar1,param_1,iVar4 + iVar3,0);
+}
+
+// ===== 00005adc FUN_00005adc
+
+QObject * FUN_00005adc(QObject *param_1)
+
+{
+  
+  iVar4 = 51956;
+  QObject::QObject(param_1,(QObject *)0x0);
+  iVar4 = iVar4 + 0x5b04;
+  *(int *)param_1 = *(int *)@data_rel_ro_12060 + 8;
+  this = operator_new(0x30);
+  PhoneActivation::PhoneActivation(this,(QObject *)0x0);
+  *(PhoneActivation **)(param_1 + 0xc) = this;
+  this_00 = operator_new(0xc);
+  QtMobility::QSystemNetworkInfo::QSystemNetworkInfo(this_00,(QObject *)0x0);
+  *(QSystemNetworkInfo **)(param_1 + 0x10) = this_00;
+  iVar1 = "1smsSent (bool,QString)";
+  iVar3 = "2finished (bool, QString)";
+  *(param_1 + 0x14) = 0;
+  connect(*(param_1 + 0xc),iVar3,param_1,iVar4 + iVar1,2);
+  iVar1 = "2currentMobileNetworkCodeChanged (QString)";
+  connect(*(param_1 + 0x10),"2currentMobileNetworkCodeChanged (QString)",param_1,"1networkModeChanged (QString)"
+                   ,0);
+  uVar5 = *(param_1 + 0x10);
+  uVar2 = PACustomization::instance();
+  connect(uVar5,iVar4 + iVar1,uVar2,"1simChanged ()",0);
+  this_01 = operator_new(0xc);
+  MeeGo::QmDeviceMode::QmDeviceMode(this_01,(QObject *)0x0);
+  iVar3 = "1offlineStateChanged ()";
+  iVar1 = "2deviceModeChanged (MeeGo::QmDeviceMode::DeviceMode)";
+  *(QmDeviceMode **)(param_1 + 0x14) = this_01;
+  connect(this_01,iVar4 + iVar1,param_1,iVar4 + iVar3,0);
+}
+
+// ===== 00005c4c MyNokiaBusinessLogic::smsSent(bool, QString)
+
+undefined4 MyNokiaBusinessLogic__smsSent(void)
+
+{
+  
+  iVar3 = 51580;
+  QtMobility::QSystemNetworkInfo::homeMobileCountryCode();
+  iVar3 = iVar3 + 0x5c7c;
+  if ((*(int *)(local_1c + 8) == 0) ||
+     (iVar2 = QString::toInt((bool *)&local_1c,0), iVar5 = "void MyNokiaBusinessLogic::smsSent(bool, QString)", iVar2 == 0)) {
+    iVar5 = "void MyNokiaBusinessLogic::smsSent(bool, QString)";
+    FUN_00005564(0,"void MyNokiaBusinessLogic::smsSent(bool, QString)" + 0x34,"Sim not available");
+    uVar4 = 0;
+  }
+  else {
+    FUN_00005564(0,"void MyNokiaBusinessLogic::smsSent(bool, QString)" + 0x34,"Sim available");
+    iVar2 = MeeGo::QmDeviceMode::getMode();
+    if (iVar2 != 0) {
+      FUN_00005564(0,iVar3 + iVar5 + 0x34,"Device is in offline mode");
+      uVar4 = 0;
+      goto LAB_00005cc0;
+    }
+    uVar4 = 1;
+  }
+  FUN_00005564(0,iVar3 + iVar5 + 0x34,"Device online");
+LAB_00005cc0:
+}
+
+// ===== 00005d84 MyNokiaBusinessLogic::offlineStateChanged()
+
+void MyNokiaBusinessLogic__offlineStateChanged(undefined4 param_1)
+
+{
+  
+  uVar1 = MyNokiaBusinessLogic__smsSent();
+  MyNokiaBusinessLogic__networkModeChanged(param_1,uVar1);
+  return;
+}
+
+// ===== 00005da4 MyNokiaBusinessLogic::networkModeChanged(QString const&)
+
+void MyNokiaBusinessLogic__networkModeChanged(undefined4 param_1)
+
+{
+  
+  iVar4 = 51248 + 0x5dc8;
+  QString::fromAscii(local_24,iVar4 + rodata_8b4c);
+  QString::append((QString *)local_24);
+  local_28 = local_24[0];
+  QString::fromAscii&local_30,iVar4 + rodata_8b88;
+  QString::append((QString *)&local_28);
+  QString::toLatin1();
+  FUN_00005564(0,"void MyNokiaBusinessLogic::smsSent(bool, QString)" + 0x60,"new network mode: %s",local_2c[3]);
+  uVar2 = MyNokiaBusinessLogic__smsSent(param_1);
+  MyNokiaBusinessLogic__networkModeChanged(param_1,uVar2);
+  return;
+}
+
+// ===== 00005fb8 MyNokiaBusinessLogic::setSubscribed(bool)
+
+void MyNokiaBusinessLogic__setSubscribed(int param_1,int param_2)
+
+{
+  
+  iVar3 = 50720 + 0x5fd8;
+  if (param_2 == 0) {
+    iVar2 = rodata_8b6c;
+  }
+  else {
+    iVar2 = rodata_8b80;
+  }
+  iVar5 = "void MyNokiaBusinessLogic::smsSent(bool, QString)" + 0x98;
+  FUN_00005564(0,iVar5,"subscribe = %s",iVar3 + iVar2);
+  iVar2 = FUN_00005730(param_1);
+  if (param_2 == iVar2) {
+    FUN_00005564(0,iVar5,"nothing changed");
+  }
+  else {
+    if (param_2 == 0) {
+      PhoneActivation::unsubscribe();
+    }
+    else {
+      PhoneActivation::setMyNokiaAccepted(SUB41(*(param_1 + 0xc),0));
+      uVar4 = *(param_1 + 0xc);
+      local_1c = QString("");
+      PhoneActivation::subscribe(uVar4,3,&local_1c);
+    }
+    MyNokiaBusinessLogic__changed(param_1);
+  }
+  return;
+}
+
+// ===== 000060e4 FUN_000060e4
+
+undefined4 * FUN_000060e4(undefined4 *param_1)
+
+{
+  
+  piVar3 = (int *)*param_1;
+}
+

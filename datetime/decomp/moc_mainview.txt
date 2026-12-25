@@ -1,0 +1,131 @@
+// ===== 0002baa4 MainView::metaObject() const
+
+/* MainView::metaObject() const */
+
+int __thiscall MainView::MainView__metaObject(MainView *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(62412 + 0x2babc + @MainView::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0002bae4 MainView::refererToChangeWidget(View::Id)
+
+/* MainView::refererToChangeWidget(View::Id) */
+
+void __thiscall MainView::MainView__refererToChangeWidget(MainView *this,undefined4 param_2)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_14;
+  local_14 = param_2;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(62340 + 0x2bb04 + @MainView::staticMetaObject),0,&local_10);
+  return;
+}
+
+// ===== 0002bb30 MainView::qt_metacall(QMetaObject::Call, int, void**)
+
+/* MainView::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+MainView::MainView__qt_metacall(MainView *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = DcpStylableWidget::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -0x10;
+      MainView__refererToChangeWidget(this,**(undefined4 **)(param_4 + 4));
+      break;
+    case 1:
+      iVar1 = iVar1 + -0x10;
+      MainView__showTimeZoneView(this);
+      break;
+    case 2:
+      iVar1 = iVar1 + -0x10;
+      MainView__updateTimeText(this);
+      break;
+    case 3:
+      iVar1 = iVar1 + -0x10;
+      MainView__updateDateText(this);
+      break;
+    case 4:
+      iVar1 = iVar1 + -0x10;
+      MainView__updateTimeZoneText(this);
+      break;
+    case 5:
+      iVar1 = iVar1 + -0x10;
+      MainView__updateTimeFormatText(this);
+      break;
+    case 6:
+      iVar1 = iVar1 + -0x10;
+      MainView__updateClockTypeText(this);
+      break;
+    case 7:
+      iVar1 = iVar1 + -0x10;
+      MainView__updateAutoUpdateSwitch(this);
+      break;
+    case 8:
+      iVar1 = iVar1 + -0x10;
+      MainView__showDateView(this);
+      break;
+    case 9:
+      iVar1 = iVar1 + -0x10;
+      MainView__showTimeView(this);
+      break;
+    case 10:
+      iVar1 = iVar1 + -0x10;
+      MainView__datetimeChangedSlot(this);
+      break;
+    case 0xb:
+      iVar1 = iVar1 + -0x10;
+      MainView__datetimeSettingsChangedSlot(this);
+      break;
+    case 0xc:
+      iVar1 = iVar1 + -0x10;
+      MainView__timeFormatCBoxActivatedSlot(this,**(int **)(param_4 + 4));
+      break;
+    case 0xd:
+      iVar1 = iVar1 + -0x10;
+      MainView__clockTypeCBoxActivatedSlot(this,**(int **)(param_4 + 4));
+      break;
+    case 0xe:
+      iVar1 = iVar1 + -0x10;
+      MainView__mlocaleSettingsChanged(this);
+      break;
+    case 0xf:
+      MainView__finishMainView(this);
+    default:
+      iVar1 = iVar1 + -0x10;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 0002bcc0 MainView::qt_metacast(char const*)
+
+/* MainView::qt_metacast(char const*) */
+
+void __thiscall MainView::MainView__qt_metacast(MainView *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(61872 + 0x2bcd8 + "MainView"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_0003b3cc)(this,param_1);
+  return;
+}
+

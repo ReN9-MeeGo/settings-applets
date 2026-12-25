@@ -1,0 +1,290 @@
+// ===== 0000a194 qt_plugin_query_verification_data
+
+int qt_plugin_query_verification_data(void)
+
+{
+  return 0x1074c + 0xa1a4 + "pattern=QT_PLUGIN_VERIFICATION_DATA\nversion=4.7.4\ndebug=false\nbuildkey=armv6 linux g++-4 full-config";
+}
+
+// ===== 0000a1c0 non-virtual thunk to DevModeApplet::init()
+
+/* non-virtual thunk to DevModeApplet::init() */
+
+void __thiscall DevModeApplet::non_virtual_thunk_to_DevModeApplet__init(DevModeApplet *this)
+
+{
+  DevModeApplet__init();
+  return;
+}
+
+// ===== 0000a1c8 DevModeApplet::init()
+
+/* DevModeApplet::init() */
+
+void DevModeApplet::DevModeApplet__init(void)
+
+{
+  return;
+}
+
+// ===== 0000a1dc non-virtual thunk to DevModeApplet::constructBrief(int)
+
+/* non-virtual thunk to DevModeApplet::constructBrief(int) */
+
+void __thiscall
+DevModeApplet::non_virtual_thunk_to_DevModeApplet__constructBrief(DevModeApplet *this,int param_1)
+
+{
+  DevModeApplet__constructBrief((int)(this + -8));
+  return;
+}
+
+// ===== 0000a1e4 DevModeApplet::constructBrief(int)
+
+/* DevModeApplet::constructBrief(int) */
+
+QObject * DevModeApplet::DevModeApplet__constructBrief(int param_1)
+
+{
+  
+  iVar1 = 0x106ec;
+  this = operator_new(8);
+  QObject::QObject(this,(QObject *)0x0);
+  *(int *)this = *(int *)(iVar1 + 0xa204 + @vtable for DevModeBrief) + 8;
+  return this;
+}
+
+// ===== 0000a23c non-virtual thunk to DevModeApplet::viewMenuItems()
+
+/* non-virtual thunk to DevModeApplet::viewMenuItems() */
+
+void __thiscall
+DevModeApplet::non_virtual_thunk_to_DevModeApplet__viewMenuItems(DevModeApplet *this)
+
+{
+  DevModeApplet__viewMenuItems(this);
+  return;
+}
+
+// ===== 0000a244 DevModeApplet::viewMenuItems()
+
+/* DevModeApplet::viewMenuItems() */
+
+DevModeApplet * __thiscall DevModeApplet::DevModeApplet__viewMenuItems(DevModeApplet *this)
+
+{
+  
+  puVar1 = QVectorData::allocate(0x10,4);
+  if (puVar1 == 0x0) {
+    qBadAlloc();
+  }
+  *(undefined4 **)this = puVar1;
+  puVar1[2] = 0;
+  puVar1[1] = 0;
+  *(byte *)(puVar1 + 3) = *(byte *)(puVar1 + 3) & 0xfd | 1;
+  *puVar1 = 1;
+  qMemSet(puVar1 + 4,0,0);
+  return this;
+}
+
+// ===== 0000a2ac non-virtual thunk to DevModeApplet::title() const
+
+/* non-virtual thunk to DevModeApplet::title() const */
+
+void __thiscall DevModeApplet::non_virtual_thunk_to_DevModeApplet__title(DevModeApplet *this)
+
+{
+  DevModeApplet__title(this);
+  return;
+}
+
+// ===== 0000a2b4 DevModeApplet::title() const
+
+/* DevModeApplet::title() const */
+
+DevModeApplet * __thiscall DevModeApplet::DevModeApplet__title(DevModeApplet *this)
+
+{
+  qtTrId(this,0x10624 + 0xa2cc + "qtn_devmode_appname");
+  return this;
+}
+
+// ===== 0000a2e8 non-virtual thunk to DevModeApplet::constructWidget(int)
+
+/* non-virtual thunk to DevModeApplet::constructWidget(int) */
+
+void __thiscall
+DevModeApplet::non_virtual_thunk_to_DevModeApplet__constructWidget(DevModeApplet *this,int param_1)
+
+{
+  DevModeApplet__constructWidget((int)(this + -8));
+  return;
+}
+
+// ===== 0000a2f0 DevModeApplet::constructWidget(int)
+
+/* DevModeApplet::constructWidget(int) */
+
+DevModeMain * DevModeApplet::DevModeApplet__constructWidget(int param_1)
+
+{
+  
+  this = operator_new(0x2c);
+  DevModeMain::DevModeMain__DevModeMain(this,(QGraphicsWidget *)0x0);
+  return this;
+}
+
+// ===== 0000a328 qt_plugin_instance
+
+QObject * qt_plugin_instance(void)
+
+{
+  
+  iVar4 = &bss_1aecc;
+  iVar3 = 0x105b0 + 0xa340;
+  iVar5 = &bss_1aecc;
+  if (((*(uint *)&bss_1aecc & 1) == 0) &&
+     (iVar1 = __cxa_guard_acquire(iVar5), iVar1 != 0)) {
+    *(iVar5 + 4) = 0;
+    __cxa_guard_release(iVar5);
+    __aeabi_atexit(iVar5 + 4,*(@QPointer<QObject>::~QPointer()),
+                   *@data_1aeb4);
+    this = *(QObject **)(iVar3 + iVar4 + 4);
+  }
+  else {
+    this = *(QObject **)(iVar3 + iVar4 + 4);
+  }
+  if (this == (QObject *)0x0) {
+    this = operator_new(0xc);
+    QObject::QObject(this,(QObject *)0x0);
+    iVar4 = iVar3 + iVar4;
+    pQVar2 = *(QObject **)(iVar4 + 4);
+    iVar3 = *(int *)@vtable for DevModeApplet;
+    *(int *)(this + 8) = iVar3 + 0x54;
+    *(int *)this = iVar3 + 8;
+    if (this != pQVar2) {
+      QMetaObject::changeGuard((QObject **)(iVar4 + 4),this);
+      this = *(QObject **)(iVar4 + 4);
+    }
+  }
+  return this;
+}
+
+// ===== 0000a424 DcpAppletIf::~DcpAppletIf()
+
+/* DcpAppletIf::~DcpAppletIf() */
+
+void __thiscall DcpAppletIf::DcpAppletIf__D_DcpAppletIf(DcpAppletIf *this)
+
+{
+  *(int *)this = *(int *)(0x104bc + 0xa434 + @vtable for DcpAppletIf) + 8;
+  return;
+}
+
+// ===== 0000a458 DcpAppletIf::init()
+
+/* DcpAppletIf::init() */
+
+void DcpAppletIf::DcpAppletIf__init(void)
+
+{
+  return;
+}
+
+// ===== 0000a46c DcpAppletIf::constructWidget(int)
+
+/* DcpAppletIf::constructWidget(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructWidget(int param_1)
+
+{
+  return 0;
+}
+
+// ===== 0000a484 DcpAppletIf::title() const
+
+/* DcpAppletIf::title() const */
+
+void __thiscall DcpAppletIf::DcpAppletIf__title(DcpAppletIf *this)
+
+{
+  
+  piVar2 = *(int **)(0x1045c + 0xa494 + @QString::shared_null);
+  *(int **)this = piVar2;
+  return;
+}
+
+// ===== 0000a4c8 DcpAppletIf::constructBrief(int)
+
+/* DcpAppletIf::constructBrief(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructBrief(int param_1)
+
+{
+  return 0;
+}
+
+// ===== 0000a4e0 DcpAppletIf::partID(QString const&)
+
+/* DcpAppletIf::partID(QString const&) */
+
+undefined4 DcpAppletIf::DcpAppletIf__partID(QString *param_1)
+
+{
+  return 0;
+}
+
+// ===== 0000a4f8 DcpAppletIf::interfaceVersion()
+
+/* DcpAppletIf::interfaceVersion() */
+
+undefined4 DcpAppletIf::DcpAppletIf__interfaceVersion(void)
+
+{
+  return 10;
+}
+
+// ===== 0000a510 DcpAppletIf::constructStylableWidget(int)
+
+/* DcpAppletIf::constructStylableWidget(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructStylableWidget(int param_1)
+
+{
+  return 0;
+}
+
+// ===== 0000a528 DcpAppletIf::constructSheet(int)
+
+/* DcpAppletIf::constructSheet(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructSheet(int param_1)
+
+{
+  return 0;
+}
+
+// ===== 0000a540 DcpAppletIf::~DcpAppletIf()
+
+/* DcpAppletIf::~DcpAppletIf() */
+
+DcpAppletIf * __thiscall DcpAppletIf::DcpAppletIf__D_DcpAppletIf(DcpAppletIf *this)
+
+{
+  *(int *)this = *(int *)(0x1039c + 0xa554 + @vtable for DcpAppletIf) + 8;
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0000a578 QPointer<QObject>::~QPointer()
+
+/* QPointer<QObject>::~QPointer() */
+
+QPointer<QObject> * __thiscall
+QPointer<QObject>::QPointer_QObject___D_QPointer(QPointer<QObject> *this)
+
+{
+  QMetaObject::removeGuard((QObject **)this);
+  return this;
+}
+

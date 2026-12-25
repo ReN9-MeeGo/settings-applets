@@ -1,0 +1,168 @@
+// ===== 0004619c non-virtual thunk to StyledListItem::~StyledListItem()
+
+/* non-virtual thunk to StyledListItem::~StyledListItem() */
+
+void __thiscall
+StyledListItem::non_virtual_thunk_to_StyledListItem__D_StyledListItem(StyledListItem *this)
+
+{
+  StyledListItem__D_StyledListItem(this + -0x10);
+  return;
+}
+
+// ===== 000461a4 non-virtual thunk to StyledListItem::~StyledListItem()
+
+/* non-virtual thunk to StyledListItem::~StyledListItem() */
+
+void __thiscall
+StyledListItem::non_virtual_thunk_to_StyledListItem__D_StyledListItem(StyledListItem *this)
+
+{
+  StyledListItem__D_StyledListItem(this + -8);
+  return;
+}
+
+// ===== 000461ac StyledListItem::~StyledListItem()
+
+/* StyledListItem::~StyledListItem() */
+
+StyledListItem * __thiscall StyledListItem::StyledListItem__D_StyledListItem(StyledListItem *this)
+
+{
+  
+  iVar1 = *(int *)(0x2975c + 0x461c4 + @vtable for StyledListItem);
+  *(int *)(this + 0x10) = iVar1 + 0x1c4;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x128;
+  MBasicListItem::~MBasicListItem((MBasicListItem *)this);
+  return this;
+}
+
+// ===== 000461f4 StyledListItem::~StyledListItem()
+
+/* StyledListItem::~StyledListItem() */
+
+StyledListItem * __thiscall StyledListItem::StyledListItem__D_StyledListItem(StyledListItem *this)
+
+{
+  
+  iVar1 = *(int *)(0x29714 + 0x4620c + @vtable for StyledListItem);
+  *(int *)(this + 0x10) = iVar1 + 0x1c4;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x128;
+  MBasicListItem::~MBasicListItem((MBasicListItem *)this);
+  return this;
+}
+
+// ===== 0004623c non-virtual thunk to StyledListItem::~StyledListItem()
+
+/* non-virtual thunk to StyledListItem::~StyledListItem() */
+
+void __thiscall
+StyledListItem::non_virtual_thunk_to_StyledListItem__D_StyledListItem(StyledListItem *this)
+
+{
+  StyledListItem__D_StyledListItem(this + -0x10);
+  return;
+}
+
+// ===== 00046244 non-virtual thunk to StyledListItem::~StyledListItem()
+
+/* non-virtual thunk to StyledListItem::~StyledListItem() */
+
+void __thiscall
+StyledListItem::non_virtual_thunk_to_StyledListItem__D_StyledListItem(StyledListItem *this)
+
+{
+  StyledListItem__D_StyledListItem(this + -8);
+  return;
+}
+
+// ===== 0004624c StyledListItem::~StyledListItem()
+
+/* StyledListItem::~StyledListItem() */
+
+StyledListItem * __thiscall StyledListItem::StyledListItem__D_StyledListItem(StyledListItem *this)
+
+{
+  
+  iVar1 = *(int *)(0x296bc + 0x46264 + @vtable for StyledListItem);
+  *(int *)(this + 0x10) = iVar1 + 0x1c4;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x128;
+  MBasicListItem::~MBasicListItem((MBasicListItem *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0004629c StyledListItem::StyledListItem(MBasicListItem::ItemStyle, QGraphicsItem*)
+
+/* StyledListItem::StyledListItem(MBasicListItem::ItemStyle, QGraphicsItem*) */
+
+StyledListItem * __thiscall StyledListItem::StyledListItem__StyledListItem(StyledListItem *this)
+
+{
+  
+  iVar4 = 0x29660;
+  MBasicListItem::MBasicListItem();
+  iVar5 = *(int *)(iVar4 + 0x462c0 + @vtable for StyledListItem);
+  pcVar2 = (iVar4 + 0x462c0 + "CommonPanelInverted");
+  *(int *)(this + 0x10) = iVar5 + 0x1c4;
+  *(int *)(this + 8) = iVar5 + 0x128;
+  *(int *)this = iVar5 + 8;
+  pDVar3 = (Data *)QString::fromAscii_helper(pcVar2,-1);
+  MWidgetController::setStyleName((QString *)this);
+  return this;
+}
+
+// ===== 00046380 StyledListItem::StyledListItem(MBasicListItem::ItemStyle, QGraphicsItem*)
+
+/* StyledListItem::StyledListItem(MBasicListItem::ItemStyle, QGraphicsItem*) */
+
+StyledListItem * __thiscall StyledListItem::StyledListItem__StyledListItem(StyledListItem *this)
+
+{
+  
+  iVar4 = 0x2957c;
+  MBasicListItem::MBasicListItem();
+  iVar5 = *(int *)(iVar4 + 0x463a4 + @vtable for StyledListItem);
+  pcVar2 = (iVar4 + 0x463a4 + "CommonPanelInverted");
+  *(int *)(this + 0x10) = iVar5 + 0x1c4;
+  *(int *)(this + 8) = iVar5 + 0x128;
+  *(int *)this = iVar5 + 8;
+  pDVar3 = (Data *)QString::fromAscii_helper(pcVar2,-1);
+  MWidgetController::setStyleName((QString *)this);
+  return this;
+}
+
+// ===== 00046464 StyledListItem::createLayout()
+
+/* StyledListItem::createLayout() */
+
+void StyledListItem::StyledListItem__createLayout(void)
+
+{
+  
+  iVar5 = 0x2949c;
+  iVar2 = MBasicListItem::itemStyle();
+  iVar5 = iVar5 + 0x46484;
+  if ((iVar2 == 0) || (iVar2 = MBasicListItem::itemStyle(), iVar2 == 2)) {
+    pQVar3 = (QString *)MBasicListItem::titleLabelWidget();
+    pDVar4 = QString("CommonSingleTitleInverted");
+    MWidgetController::setStyleName(pQVar3);
+  }
+  else {
+    iVar2 = MBasicListItem::itemStyle();
+    if ((iVar2 == 1) || (iVar2 = MBasicListItem::itemStyle(), iVar2 == 3)) {
+      pQVar3 = (QString *)MBasicListItem::titleLabelWidget();
+      pDVar4 = QString("CommonTitleInverted");
+      MWidgetController::setStyleName(pQVar3);
+      pQVar3 = (QString *)MBasicListItem::subtitleLabelWidget();
+      pDVar4 = QString("CommonSubTitleInverted");
+      MWidgetController::setStyleName(pQVar3);
+    }
+  }
+  MBasicListItem::createLayout();
+  return;
+}
+

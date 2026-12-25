@@ -1,0 +1,70 @@
+// ===== 0001f2b0 Brief::metaObject() const
+
+/* Brief::metaObject() const */
+
+int __thiscall Brief::Brief__metaObject(Brief *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(53984 + 0x1f2c8 + @Brief::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0001f2f0 Brief::qt_metacall(QMetaObject::Call, int, void**)
+
+/* Brief::qt_metacall(QMetaObject::Call, int, void**) */
+
+void Brief::Brief__qt_metacall(void)
+
+{
+  (*(code *)PTR_qt_metacall_0002c84c)();
+  return;
+}
+
+// ===== 0001f304 Brief::qt_metacast(char const*)
+
+/* Brief::qt_metacast(char const*) */
+
+void __thiscall Brief::Brief__qt_metacast(Brief *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(53900 + 0x1f31c + "Brief"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_0002c740)(this,param_1);
+  return;
+}
+
+// ===== 0001f350 Brief::~Brief()
+
+/* Brief::~Brief() */
+
+Brief * __thiscall Brief::Brief__D_Brief(Brief *this)
+
+{
+  *(int *)this = *(int *)(53828 + 0x1f364 + @vtable for Brief) + 8;
+  DcpBrief::~DcpBrief((DcpBrief *)this);
+  return this;
+}
+
+// ===== 0001f388 Brief::~Brief()
+
+/* Brief::~Brief() */
+
+Brief * __thiscall Brief::Brief__D_Brief(Brief *this)
+
+{
+  *(int *)this = *(int *)(53772 + 0x1f39c + @vtable for Brief) + 8;
+  DcpBrief::~DcpBrief((DcpBrief *)this);
+  operator_delete(this);
+  return this;
+}
+

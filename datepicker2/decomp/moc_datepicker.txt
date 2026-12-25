@@ -1,0 +1,220 @@
+// ===== 48909e8c DatePicker::metaObject() const
+
+/* DatePicker::metaObject() const */
+
+int __thiscall DatePicker::DatePicker__metaObject(DatePicker *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x1009c + 0x48909ea4 + @DatePicker::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 48909ecc DatePicker::monthChanged(int, int)
+
+/* DatePicker::monthChanged(int, int) */
+
+void __thiscall DatePicker::DatePicker__monthChanged(DatePicker *this,int param_1,int param_2)
+
+{
+  
+  local_10 = local_1c;
+  local_14 = (void *)0x0;
+  local_c = &local_20;
+  local_20 = param_2;
+  local_1c[0] = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x10054 + 0x48909eec + @DatePicker::staticMetaObject),2,&local_14
+            );
+  return;
+}
+
+// ===== 48909f24 DatePicker::daySelected(int, int, int)
+
+/* DatePicker::daySelected(int, int, int) */
+
+void __thiscall
+DatePicker::DatePicker__daySelected(DatePicker *this,int param_1,int param_2,int param_3)
+
+{
+  
+  local_18 = (void *)0x0;
+  local_14 = &local_1c;
+  local_10 = &local_20;
+  local_c = &local_24;
+  local_24 = param_3;
+  local_20 = param_2;
+  local_1c = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(65532 + 0x48909f44 + @DatePicker::staticMetaObject),1,&local_18
+            );
+  return;
+}
+
+// ===== 48909f88 DatePicker::repaint() const
+
+/* DatePicker::repaint() const */
+
+void __thiscall DatePicker::DatePicker__repaint(DatePicker *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(65440 + 0x48909fa0 + @DatePicker::staticMetaObject),0,
+             (void **)0x0);
+  return;
+}
+
+// ===== 48909fbc DatePicker::qt_metacall(QMetaObject::Call, int, void**)
+
+/* DatePicker::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+DatePicker::DatePicker__qt_metacall
+          (DatePicker *this,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar1 = MStylableWidget::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -0x17;
+      DatePicker__repaint(this);
+      break;
+    case 1:
+      iVar1 = iVar1 + -0x17;
+      DatePicker__daySelected(this,*(int *)param_4[1],*(int *)param_4[2],*(int *)param_4[3]);
+      break;
+    case 2:
+      iVar1 = iVar1 + -0x17;
+      DatePicker__monthChanged(this,*(int *)param_4[1],*(int *)param_4[2]);
+      break;
+    case 3:
+      iVar1 = iVar1 + -0x17;
+      DatePicker__prevMonth(this);
+      break;
+    case 4:
+      iVar1 = iVar1 + -0x17;
+      DatePicker__nextMonth(this);
+      break;
+    case 5:
+      iVar1 = iVar1 + -0x17;
+      DatePicker__scrollToDate(this,*(int *)param_4[1],*(int *)param_4[2],*(int *)param_4[3]);
+      break;
+    case 6:
+      iVar1 = iVar1 + -0x17;
+      uVar2 = DatePicker__monthDialog(this);
+      if (*param_4 != 0x0) {
+        **param_4 = uVar2;
+      }
+      break;
+    case 7:
+      iVar1 = iVar1 + -0x17;
+      DatePicker__panGestureRecognized(this);
+      break;
+    case 8:
+      iVar1 = iVar1 + -0x17;
+      DatePicker__scrollingStarted();
+      break;
+    case 9:
+      iVar1 = iVar1 + -0x17;
+      DatePicker__scrollingStopped(this);
+      break;
+    case 10:
+      iVar1 = iVar1 + -0x17;
+      DatePicker__itemAboutToReappear((QGraphicsWidget *)this,SUB41(*param_4[1],0));
+      break;
+    case 0xb:
+      iVar1 = iVar1 + -0x17;
+      DatePicker__mousePressed((QGraphicsSceneMouseEvent *)this);
+      break;
+    case 0xc:
+      iVar1 = iVar1 + -0x17;
+      DatePicker__mouseMoved((QGraphicsSceneMouseEvent *)this);
+      break;
+    case 0xd:
+      iVar1 = iVar1 + -0x17;
+      DatePicker__mouseReleased((QGraphicsSceneMouseEvent *)this);
+      break;
+    case 0xe:
+      iVar1 = iVar1 + -0x17;
+      DatePicker__monthButtonClicked(this);
+      break;
+    case 0xf:
+      iVar1 = iVar1 + -0x17;
+      DatePicker__monthSheetCanceled(this);
+      break;
+    case 0x10:
+      iVar1 = iVar1 + -0x17;
+      DatePicker__monthSheetDone(this);
+      break;
+    case 0x11:
+      DatePicker__monthSelected(this,(QModelIndex *)param_4[1]);
+      iVar1 = iVar1 + -0x17;
+      break;
+    case 0x12:
+      DatePicker__orientationChanged((Orientation *)this);
+      iVar1 = iVar1 + -0x17;
+      break;
+    case 0x13:
+      iVar1 = iVar1 + -0x17;
+      DatePicker__delayedUpdate(this);
+      break;
+    case 0x14:
+      iVar1 = iVar1 + -0x17;
+      DatePicker__flushCache(this);
+      break;
+    case 0x15:
+      DatePicker__magnifierTimerExpired(this);
+    default:
+      iVar1 = iVar1 + -0x17;
+      break;
+    case 0x16:
+      iVar1 = iVar1 + -0x17;
+      DatePicker__delayedNotifyHighlighter(this);
+    }
+  }
+  return iVar1;
+}
+
+// ===== 4890a23c DatePicker::qt_metacast(char const*)
+
+/* DatePicker::qt_metacast(char const*) */
+
+void __thiscall DatePicker::DatePicker__qt_metacast(DatePicker *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(64748 + 0x4890a254 + "DatePicker"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4891a6bc)(this,param_1);
+  return;
+}
+
+// ===== 4890a288 DatePicker::styleType() const
+
+int DatePicker__styleType(void)
+
+{
+  return 64680 + 0x4890a298 + "DatePickerStyle";
+}
+
+// ===== 4890a2b4 DatePicker::createStyleContainer() const
+
+DatePickerStyleContainer * DatePicker__createStyleContainer(void)
+
+{
+  
+  this = operator_new(0xc);
+  DatePickerStyleContainer::DatePickerStyleContainer__DatePickerStyleContainer(this);
+  return this;
+}
+

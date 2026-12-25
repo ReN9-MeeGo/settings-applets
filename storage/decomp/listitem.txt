@@ -1,0 +1,270 @@
+// ===== 00016634 ListItem::setImage(QString const&)
+
+/* ListItem::setImage(QString const&) */
+
+void __thiscall ListItem::ListItem__setImage(ListItem *this,QString *param_1)
+
+{
+  
+  local_1c[0] = 0;
+  QPixmap::QPixmap(aQStack_28,param_1,0,local_1c);
+  iVar1 = QPixmap::isNull();
+  if (iVar1 == 0) {
+    MImageWidget::setPixmap(*(QPixmap **)(*(int *)(this + 0x1c) + 8));
+  }
+  else {
+    MImageWidget::setImage(*(QString **)(*(int *)(this + 0x1c) + 8));
+  }
+  QPixmap::~QPixmap(aQStack_28);
+  return;
+}
+
+// ===== 000166b8 ListItem::setSubtitle(QString const&)
+
+/* ListItem::setSubtitle(QString const&) */
+
+void ListItem::ListItem__setSubtitle(QString *param_1)
+
+{
+  MLabel::setText(*(QString **)(*(int *)(param_1 + 0x1c) + 4));
+  return;
+}
+
+// ===== 000166d4 ListItem::setTitle(QString const&)
+
+/* ListItem::setTitle(QString const&) */
+
+void ListItem::ListItem__setTitle(QString *param_1)
+
+{
+  MLabel::setText((QString *)**(undefined4 **)(param_1 + 0x1c));
+  return;
+}
+
+// ===== 000166f0 non-virtual thunk to ListItem::~ListItem()
+
+/* non-virtual thunk to ListItem::~ListItem() */
+
+void __thiscall ListItem::non_virtual_thunk_to_ListItem__D_ListItem(ListItem *this)
+
+{
+  ListItem__D_ListItem(this + -0x10);
+  return;
+}
+
+// ===== 000166f8 non-virtual thunk to ListItem::~ListItem()
+
+/* non-virtual thunk to ListItem::~ListItem() */
+
+void __thiscall ListItem::non_virtual_thunk_to_ListItem__D_ListItem(ListItem *this)
+
+{
+  ListItem__D_ListItem(this + -8);
+  return;
+}
+
+// ===== 00016700 ListItem::~ListItem()
+
+/* ListItem::~ListItem() */
+
+ListItem * __thiscall ListItem::ListItem__D_ListItem(ListItem *this)
+
+{
+  
+  iVar1 = *(int *)(0x11cf4 + 0x1671c + @vtable for ListItem);
+  *(int *)(this + 0x10) = iVar1 + 0x1bc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x120;
+  if (*(void **)(this + 0x1c) != (void *)0x0) {
+    operator_delete(*(void **)(this + 0x1c));
+    *(this + 0x1c) = 0;
+  }
+  MListItem::~MListItem((MListItem *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0001676c non-virtual thunk to ListItem::~ListItem()
+
+/* non-virtual thunk to ListItem::~ListItem() */
+
+void __thiscall ListItem::non_virtual_thunk_to_ListItem__D_ListItem(ListItem *this)
+
+{
+  ListItem__D_ListItem(this + -0x10);
+  return;
+}
+
+// ===== 00016774 non-virtual thunk to ListItem::~ListItem()
+
+/* non-virtual thunk to ListItem::~ListItem() */
+
+void __thiscall ListItem::non_virtual_thunk_to_ListItem__D_ListItem(ListItem *this)
+
+{
+  ListItem__D_ListItem(this + -8);
+  return;
+}
+
+// ===== 0001677c ListItem::~ListItem()
+
+/* ListItem::~ListItem() */
+
+ListItem * __thiscall ListItem::ListItem__D_ListItem(ListItem *this)
+
+{
+  
+  iVar1 = *(int *)(0x11c78 + 0x16798 + @vtable for ListItem);
+  *(int *)(this + 0x10) = iVar1 + 0x1bc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x120;
+  if (*(void **)(this + 0x1c) != (void *)0x0) {
+    operator_delete(*(void **)(this + 0x1c));
+    *(this + 0x1c) = 0;
+  }
+  MListItem::~MListItem((MListItem *)this);
+  return this;
+}
+
+// ===== 000167e0 ListItem::~ListItem()
+
+/* ListItem::~ListItem() */
+
+ListItem * __thiscall ListItem::ListItem__D_ListItem(ListItem *this)
+
+{
+  
+  iVar1 = *(int *)(0x11c14 + 0x167fc + @vtable for ListItem);
+  *(int *)(this + 0x10) = iVar1 + 0x1bc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x120;
+  if (*(void **)(this + 0x1c) != (void *)0x0) {
+    operator_delete(*(void **)(this + 0x1c));
+    *(this + 0x1c) = 0;
+  }
+  MListItem::~MListItem((MListItem *)this);
+  return this;
+}
+
+// ===== 00016844 ListItem::ListItem(QString const&, QString const&, QGraphicsItem*)
+
+/* ListItem::ListItem(QString const&, QString const&, QGraphicsItem*) */
+
+ListItem * __thiscall
+ListItem::ListItem__ListItem
+          (ListItem *this,QString *param_1,QString *param_2,QGraphicsItem *param_3)
+
+{
+  
+  iVar7 = @vtable for ListItem;
+  iVar8 = 0x11bb4 + 0x1685c;
+  MListItem::MListItem((MListItem *)this,param_3);
+  iVar7 = *(int *)(iVar8 + iVar7);
+  *(this + 0x1c) = 0;
+  *(int *)(this + 0x10) = iVar7 + 0x1bc;
+  *(int *)this = iVar7 + 8;
+  *(int *)(this + 8) = iVar7 + 0x120;
+  pvVar2 = operator_new(0xc);
+  *(void **)(this + 0x1c) = pvVar2;
+  pQVar3 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout((QGraphicsLinearLayout *)pQVar3,1,0);
+  pQVar4 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar4,2,0);
+  QGraphicsLayout::setContentsMargins(@dynamic_282f8,@dynamic_282f8,@dynamic_282f8,@dynamic_282f8);
+  QGraphicsLayout::setContentsMargins(@dynamic_282f8,@dynamic_282f8,@dynamic_282f8,@dynamic_282f8);
+  QGraphicsLinearLayout::setSpacing(@dynamic_282f8);
+  QGraphicsLinearLayout::setSpacing(@dynamic_282f8);
+  this_00 = operator_new(0x1c);
+  MImageWidget::MImageWidget(this_00,(QGraphicsItem *)0x0);
+  iVar7 = "CommonMainIcon";
+  *(MImageWidget **)(*(int *)(this + 0x1c) + 8) = this_00;
+  pDVar5 = (Data *)QString::fromAscii_helper((iVar8 + iVar7),-1);
+  MWidgetController::setStyleName((QString *)this_00);
+  QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
+  iVar7 = *(int *)(*(int *)(this + 0x1c) + 8);
+  if (iVar7 != 0) {
+    iVar7 = iVar7 + 0x10;
+  }
+  QGraphicsLinearLayout::setStretchFactor(pQVar3,iVar7);
+  QGraphicsLinearLayout::setStretchFactor(pQVar3,(int)pQVar4);
+  pMVar6 = operator_new(0x1c);
+  MLabel::MLabel(pMVar6,param_1,(QGraphicsItem *)0x0);
+  iVar7 = "CommonTitleInverted";
+  **(undefined4 **)(this + 0x1c) = pMVar6;
+  pDVar5 = (Data *)QString::fromAscii_helper((iVar8 + iVar7),-1);
+  MWidgetController::setStyleName((QString *)pMVar6);
+  pMVar6 = operator_new(0x1c);
+  MLabel::MLabel(pMVar6,param_2,(QGraphicsItem *)0x0);
+  iVar7 = "CommonSubTitleInverted";
+  *(MLabel **)(*(int *)(this + 0x1c) + 4) = pMVar6;
+  pDVar5 = (Data *)QString::fromAscii_helper((iVar8 + iVar7),-1);
+  MWidgetController::setStyleName((QString *)pMVar6);
+  QGraphicsLinearLayout::insertItem((int)pQVar4,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem((int)pQVar4,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  QGraphicsItem::setAcceptedMouseButtons(this + 8);
+  return this;
+}
+
+// ===== 00016bc0 ListItem::ListItem(QString const&, QString const&, QGraphicsItem*)
+
+/* ListItem::ListItem(QString const&, QString const&, QGraphicsItem*) */
+
+ListItem * __thiscall
+ListItem::ListItem__ListItem
+          (ListItem *this,QString *param_1,QString *param_2,QGraphicsItem *param_3)
+
+{
+  
+  iVar7 = @vtable for ListItem;
+  iVar8 = 0x11838 + 0x16bd8;
+  MListItem::MListItem((MListItem *)this,param_3);
+  iVar7 = *(int *)(iVar8 + iVar7);
+  *(this + 0x1c) = 0;
+  *(int *)(this + 0x10) = iVar7 + 0x1bc;
+  *(int *)this = iVar7 + 8;
+  *(int *)(this + 8) = iVar7 + 0x120;
+  pvVar2 = operator_new(0xc);
+  *(void **)(this + 0x1c) = pvVar2;
+  pQVar3 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout((QGraphicsLinearLayout *)pQVar3,1,0);
+  pQVar4 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar4,2,0);
+  QGraphicsLayout::setContentsMargins(@dynamic_282f8,@dynamic_282f8,@dynamic_282f8,@dynamic_282f8);
+  QGraphicsLayout::setContentsMargins(@dynamic_282f8,@dynamic_282f8,@dynamic_282f8,@dynamic_282f8);
+  QGraphicsLinearLayout::setSpacing(@dynamic_282f8);
+  QGraphicsLinearLayout::setSpacing(@dynamic_282f8);
+  this_00 = operator_new(0x1c);
+  MImageWidget::MImageWidget(this_00,(QGraphicsItem *)0x0);
+  iVar7 = "CommonMainIcon";
+  *(MImageWidget **)(*(int *)(this + 0x1c) + 8) = this_00;
+  pDVar5 = (Data *)QString::fromAscii_helper((iVar8 + iVar7),-1);
+  MWidgetController::setStyleName((QString *)this_00);
+  QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
+  iVar7 = *(int *)(*(int *)(this + 0x1c) + 8);
+  if (iVar7 != 0) {
+    iVar7 = iVar7 + 0x10;
+  }
+  QGraphicsLinearLayout::setStretchFactor(pQVar3,iVar7);
+  QGraphicsLinearLayout::setStretchFactor(pQVar3,(int)pQVar4);
+  pMVar6 = operator_new(0x1c);
+  MLabel::MLabel(pMVar6,param_1,(QGraphicsItem *)0x0);
+  iVar7 = "CommonTitleInverted";
+  **(undefined4 **)(this + 0x1c) = pMVar6;
+  pDVar5 = (Data *)QString::fromAscii_helper((iVar8 + iVar7),-1);
+  MWidgetController::setStyleName((QString *)pMVar6);
+  pMVar6 = operator_new(0x1c);
+  MLabel::MLabel(pMVar6,param_2,(QGraphicsItem *)0x0);
+  iVar7 = "CommonSubTitleInverted";
+  *(MLabel **)(*(int *)(this + 0x1c) + 4) = pMVar6;
+  pDVar5 = (Data *)QString::fromAscii_helper((iVar8 + iVar7),-1);
+  MWidgetController::setStyleName((QString *)pMVar6);
+  QGraphicsLinearLayout::insertItem((int)pQVar4,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem((int)pQVar4,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  QGraphicsItem::setAcceptedMouseButtons(this + 8);
+  return this;
+}
+

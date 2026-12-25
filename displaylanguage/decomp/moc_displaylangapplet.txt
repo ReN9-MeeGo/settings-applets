@@ -1,0 +1,110 @@
+// ===== 0001f464 DisplayLangApplet::metaObject() const
+
+/* DisplayLangApplet::metaObject() const */
+
+int __thiscall DisplayLangApplet::DisplayLangApplet__metaObject(DisplayLangApplet *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(51172 + 0x1f47c + @DisplayLangApplet::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0001f4a4 DisplayLangApplet::qt_metacall(QMetaObject::Call, int, void**)
+
+/* DisplayLangApplet::qt_metacall(QMetaObject::Call, int, void**) */
+
+void DisplayLangApplet::DisplayLangApplet__qt_metacall(void)
+
+{
+  QObject::qt_metacall();
+  return;
+}
+
+// ===== 0001f4b8 DisplayLangApplet::qt_metacast(char const*)
+
+/* DisplayLangApplet::qt_metacast(char const*) */
+
+DisplayLangApplet * __thiscall
+DisplayLangApplet::DisplayLangApplet__qt_metacast(DisplayLangApplet *this,char *param_1)
+
+{
+  
+  iVar3 = 51080 + 0x1f4d8;
+  if (param_1 == 0x0) {
+    return (DisplayLangApplet *)0x0;
+  }
+  iVar2 = strcmp(param_1,"DisplayLangApplet");
+  if (iVar2 == 0) {
+    return this;
+  }
+  iVar2 = strcmp(param_1,"DcpAppletIf");
+  if ((iVar2 == 0) || (iVar3 = strcmp(param_1,"com.nokia.m.core.DcpAppletIf/1.0"), iVar3 == 0)) {
+    return this + 8;
+  }
+  pDVar1 = (DisplayLangApplet *)(*(code *)PTR_qt_metacast_0002c1e8)(this,param_1);
+  return pDVar1;
+}
+
+// ===== 0001f548 non-virtual thunk to DisplayLangApplet::~DisplayLangApplet()
+
+/* non-virtual thunk to DisplayLangApplet::~DisplayLangApplet() */
+
+void __thiscall
+DisplayLangApplet::non_virtual_thunk_to_DisplayLangApplet__D_DisplayLangApplet
+          (DisplayLangApplet *this)
+
+{
+  DisplayLangApplet__D_DisplayLangApplet(this + -8);
+  return;
+}
+
+// ===== 0001f550 DisplayLangApplet::~DisplayLangApplet()
+
+/* DisplayLangApplet::~DisplayLangApplet() */
+
+DisplayLangApplet * __thiscall
+DisplayLangApplet::DisplayLangApplet__D_DisplayLangApplet(DisplayLangApplet *this)
+
+{
+  
+  iVar1 = *(int *)(50932 + 0x1f56c + @vtable for DcpAppletIf);
+  *(int *)this = *(int *)(50932 + 0x1f56c + @vtable for DisplayLangApplet) + 8;
+  *(int *)(this + 8) = iVar1 + 8;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 0001f59c non-virtual thunk to DisplayLangApplet::~DisplayLangApplet()
+
+/* non-virtual thunk to DisplayLangApplet::~DisplayLangApplet() */
+
+void __thiscall
+DisplayLangApplet::non_virtual_thunk_to_DisplayLangApplet__D_DisplayLangApplet
+          (DisplayLangApplet *this)
+
+{
+  DisplayLangApplet__D_DisplayLangApplet(this + -8);
+  return;
+}
+
+// ===== 0001f5a4 DisplayLangApplet::~DisplayLangApplet()
+
+/* DisplayLangApplet::~DisplayLangApplet() */
+
+DisplayLangApplet * __thiscall
+DisplayLangApplet::DisplayLangApplet__D_DisplayLangApplet(DisplayLangApplet *this)
+
+{
+  
+  iVar1 = *(int *)(50848 + 0x1f5c0 + @vtable for DcpAppletIf);
+  *(int *)this = *(int *)(50848 + 0x1f5c0 + @vtable for DisplayLangApplet) + 8;
+  *(int *)(this + 8) = iVar1 + 8;
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+

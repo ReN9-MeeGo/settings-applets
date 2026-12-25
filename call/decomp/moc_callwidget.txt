@@ -1,0 +1,215 @@
+// ===== 000519f8 CallWidget::metaObject() const
+
+/* CallWidget::metaObject() const */
+
+int __thiscall CallWidget::CallWidget__metaObject(CallWidget *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x1df10 + 0x51a10 + @CallWidget::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00051a38 CallWidget::initContainers()
+
+/* CallWidget::initContainers() */
+
+void __thiscall CallWidget::CallWidget__initContainers(CallWidget *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1ded0 + 0x51a50 + @CallWidget::staticMetaObject),1,(void **)0x0
+            );
+  return;
+}
+
+// ===== 00051a6c CallWidget::initFinished()
+
+/* CallWidget::initFinished() */
+
+void __thiscall CallWidget::CallWidget__initFinished(CallWidget *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1de9c + 0x51a84 + @CallWidget::staticMetaObject),0,(void **)0x0
+            );
+  return;
+}
+
+// ===== 00051aa0 CallWidget::qt_metacall(QMetaObject::Call, int, void**)
+
+/* CallWidget::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+CallWidget::CallWidget__qt_metacall(CallWidget *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = DcpWidget::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -0xf;
+      CallWidget__initFinished(this);
+      break;
+    case 1:
+      iVar1 = iVar1 + -0xf;
+      CallWidget__initContainers(this);
+      break;
+    case 2:
+      iVar1 = iVar1 + -0xf;
+      CallWidget__barringPressed(this);
+      break;
+    case 3:
+      iVar1 = iVar1 + -0xf;
+      CallWidget__forwardingPressed(this);
+      break;
+    case 4:
+      iVar1 = iVar1 + -0xf;
+      CallWidget__activateSimPressed(this);
+      break;
+    case 5:
+      iVar1 = iVar1 + -0xf;
+      CallWidget__updateContainers(this,**(undefined4 **)(param_4 + 4));
+      break;
+    case 6:
+      iVar1 = iVar1 + -0xf;
+      CallWidget__updateCallContainer(this);
+      break;
+    case 7:
+      iVar1 = iVar1 + -0xf;
+      CallWidget__initCellularIf(this);
+      break;
+    case 8:
+      iVar1 = iVar1 + -0xf;
+      CallWidget__doWaitingCheckComplete
+                (this,*(bool *)*(param_4 + 4),*(bool *)*(param_4 + 8));
+      break;
+    case 9:
+      iVar1 = iVar1 + -0xf;
+      CallWidget__doWaitingActivateComplete(this,*(bool *)*(param_4 + 4));
+      break;
+    case 10:
+      iVar1 = iVar1 + -0xf;
+      CallWidget__doWaitingCancelComplete(this,*(bool *)*(param_4 + 4));
+      break;
+    case 0xb:
+      iVar1 = iVar1 + -0xf;
+      CallWidget__pinQueryDone(this,*(bool *)*(param_4 + 4));
+      break;
+    case 0xc:
+      iVar1 = iVar1 + -0xf;
+      CallWidget__doCallWidgetToggled(this,*(bool *)*(param_4 + 4));
+      break;
+    case 0xd:
+      iVar1 = iVar1 + -0xf;
+      CallWidget__doInitStarted(this);
+      break;
+    case 0xe:
+      CallWidget__doInitFinished(this);
+    default:
+      iVar1 = iVar1 + -0xf;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 00051c3c CallWidget::qt_metacast(char const*)
+
+/* CallWidget::qt_metacast(char const*) */
+
+void __thiscall CallWidget::CallWidget__qt_metacast(CallWidget *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x1dccc + 0x51c54 + "CallWidget"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_0006ff08)(this,param_1);
+  return;
+}
+
+// ===== 00051c88 non-virtual thunk to CallWidget::~CallWidget()
+
+/* non-virtual thunk to CallWidget::~CallWidget() */
+
+void __thiscall CallWidget::non_virtual_thunk_to_CallWidget__D_CallWidget(CallWidget *this)
+
+{
+  CallWidget__D_CallWidget(this + -0x10);
+  return;
+}
+
+// ===== 00051c90 non-virtual thunk to CallWidget::~CallWidget()
+
+/* non-virtual thunk to CallWidget::~CallWidget() */
+
+void __thiscall CallWidget::non_virtual_thunk_to_CallWidget__D_CallWidget(CallWidget *this)
+
+{
+  CallWidget__D_CallWidget(this + -8);
+  return;
+}
+
+// ===== 00051c98 CallWidget::~CallWidget()
+
+/* CallWidget::~CallWidget() */
+
+CallWidget * __thiscall CallWidget::CallWidget__D_CallWidget(CallWidget *this)
+
+{
+  
+  iVar1 = *(int *)(0x1dc70 + 0x51cb0 + @vtable for CallWidget);
+  *(int *)(this + 0x10) = iVar1 + 0x1a8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x10c;
+  DcpWidget::~DcpWidget((DcpWidget *)this);
+  return this;
+}
+
+// ===== 00051ce0 non-virtual thunk to CallWidget::~CallWidget()
+
+/* non-virtual thunk to CallWidget::~CallWidget() */
+
+void __thiscall CallWidget::non_virtual_thunk_to_CallWidget__D_CallWidget(CallWidget *this)
+
+{
+  CallWidget__D_CallWidget(this + -0x10);
+  return;
+}
+
+// ===== 00051ce8 non-virtual thunk to CallWidget::~CallWidget()
+
+/* non-virtual thunk to CallWidget::~CallWidget() */
+
+void __thiscall CallWidget::non_virtual_thunk_to_CallWidget__D_CallWidget(CallWidget *this)
+
+{
+  CallWidget__D_CallWidget(this + -8);
+  return;
+}
+
+// ===== 00051cf0 CallWidget::~CallWidget()
+
+/* CallWidget::~CallWidget() */
+
+CallWidget * __thiscall CallWidget::CallWidget__D_CallWidget(CallWidget *this)
+
+{
+  
+  iVar1 = *(int *)(0x1dc18 + 0x51d08 + @vtable for CallWidget);
+  *(int *)(this + 0x10) = iVar1 + 0x1a8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x10c;
+  DcpWidget::~DcpWidget((DcpWidget *)this);
+  operator_delete(this);
+  return this;
+}
+

@@ -1,0 +1,1075 @@
+// ===== 4ab01940 modulo(float, int)
+
+/* modulo(float, int) */
+
+float modulo(float param_1,int param_2)
+
+{
+  
+  uVar1 = in_fpscr & 0xfffffff | (uint)(param_1 < 0.0) << 0x1f | (uint)(param_1 == 0.0) << 0x1e;
+  bVar2 = (byte)(uVar1 >> 0x18);
+  if ((bool)(bVar2 >> 6 & 1) || (bool)(bVar2 >> 7) != NAN(param_1)) {
+    dVar4 = (double)VectorSignedToFloat(param_2,(byte)(uVar1 >> 0x16) & 3);
+    dVar5 = (double)ABS(param_1);
+    uVar1 = in_fpscr & 0xfffffff | (uint)(dVar5 < dVar4) << 0x1f | (uint)(dVar5 == dVar4) << 0x1e;
+    bVar2 = (byte)(uVar1 >> 0x18);
+    if (!(bool)(bVar2 >> 6 & 1) && (bool)(bVar2 >> 7) == (NAN(dVar5) || NAN(dVar4))) {
+      fVar3 = (float)VectorSignedToFloat(param_2,(byte)(uVar1 >> 0x16) & 3);
+      param_1 = param_1 + fVar3;
+    }
+  }
+  else {
+    fVar3 = (float)VectorSignedToFloat(param_2,(byte)(uVar1 >> 0x16) & 3);
+    if (fVar3 < param_1) {
+      param_1 = param_1 - fVar3;
+    }
+  }
+  return param_1;
+}
+
+// ===== 4ab01994 FUN_4ab01994
+
+void FUN_4ab01994(void)
+
+{
+  
+  iVar1 = &bss_4ab0f2b4;
+  iVar4 = 54300 + 0x4ab019ac;
+  this = (MViewCreatorBase *)&bss_4ab0f2b4;
+  MViewCreatorBase::MViewCreatorBase(this,"TimePickerView");
+  iVar2 = @data_4ab0f29c;
+  uVar3 = *(@MViewCreator<TimePickerView, TimePicker>::~MViewCreator());
+  *(int *)(iVar4 + iVar1) = *(int *)@vtable for MViewCreator<TimePickerView, TimePicker> + 8;
+  __aeabi_atexit(this,uVar3,*(iVar4 + iVar2));
+  return;
+}
+
+// ===== 4ab01a00 TimePickerView::timeFormatChanged()
+
+/* TimePickerView::timeFormatChanged() */
+
+void __thiscall TimePickerView::TimePickerView__timeFormatChanged(TimePickerView *this)
+
+{
+  
+  iVar2 = *(int *)(this + 0xc);
+  iVar1 = MLocale::timeFormat24h();
+  *(int *)(iVar2 + 0x44) = iVar1;
+  if (iVar1 != 0) {
+    return;
+  }
+  iVar1 = MLocale::defaultTimeFormat24h();
+  if (iVar1 == 1) {
+    *(iVar2 + 0x44) = 1;
+  }
+  else {
+    *(iVar2 + 0x44) = 2;
+  }
+  return;
+}
+
+// ===== 4ab01a40 TimePickerView::computeAngle(float, float)
+
+/* TimePickerView::computeAngle(float, float) */
+
+float TimePickerView::TimePickerView__computeAngle(float param_1,float param_2)
+
+{
+  
+  *(in_r0 + 0x1c) = @dynamic_4ab0ec90;
+  fVar1 = (float)MWidgetView::size();
+  fVar3 = param_1 + fVar1 * -0.5;
+  MWidgetView::size();
+  fVar4 = param_2 + extraout_s1 * -0.5;
+  fVar1 = SQRT(fVar4 * fVar4 + fVar3 * fVar3);
+  *(float *)(in_r0 + 0x38) = fVar1;
+  if (0.0 <= fVar4) {
+    dVar2 = acos((double)(fVar3 / fVar1));
+    fVar1 = (float)(dVar2 + 0x2e48e8a7);
+    *(float *)(in_r0 + 0x1c) = fVar1;
+  }
+  else if (fVar3 < 0.0) {
+    dVar2 = asin((double)(fVar4 / fVar1));
+    fVar1 = (float)(0x62b6ae7d - dVar2);
+    *(float *)(in_r0 + 0x1c) = fVar1;
+  }
+  else {
+    dVar2 = asin((double)(fVar4 / fVar1));
+    fVar1 = (float)(dVar2 + 0x2e48e8a7);
+    *(float *)(in_r0 + 0x1c) = fVar1;
+  }
+  return (float)((double)(fVar1 * 0x43340000/*180f*/) / 0x2e48e8a7);
+}
+
+// ===== 4ab01b70 TimePickerView::updateData(QList<char const*> const&)
+
+/* TimePickerView::updateData(QList<char const*> const&) */
+
+void __thiscall TimePickerView::TimePickerView__updateData(TimePickerView *this,QList *param_1)
+
+{
+  
+  iVar7 = 53804;
+  iVar9 = *(int *)(this + 0xc);
+  MWidgetView::updateData((QList *)this);
+  piVar6 = *(int **)param_1;
+  local_30 = piVar6;
+  if ((*(byte *)(piVar6 + 4) & 1) == 0) {
+    iVar4 = piVar6[2];
+    piVar3 = (int *)QListData::detach((int)&local_30);
+    __dest = local_30 + local_30[2] + 5;
+    if ((piVar6 + iVar4 + 5 != __dest) &&
+       (uVar5 = (int)local_30 + ((local_30[3] * 4 + 0x14) - (int)__dest), 3 < (int)uVar5)) {
+      memcpy(__dest,piVar6 + iVar4 + 5,uVar5 & 0xfffffffc);
+    }
+    if ((iVar4 + -1 == 0) && (*piVar3 == 0)) {
+      qFree(piVar3);
+    }
+  }
+  local_2c = 0;
+  local_28 = local_30 + local_30[2] + 5;
+  local_24 = local_30 + local_30[3] + 5;
+  if (local_28 == local_24) {
+LAB_4ab01c88:
+    if (local_30 != (int *)0x0) {
+      if ((iVar7 + -1 == 0) && (*local_30 == 0)) {
+        qFree(local_30);
+      }
+    }
+    MWidgetView::update((QRectF *)this);
+    return;
+  }
+  iVar4 = *local_28;
+  iVar8 = **(int **)(iVar7 + 0x4ab01b9c + @TimePickerModel::Minutes);
+  iVar7 = **(int **)(iVar7 + 0x4ab01b9c + @TimePickerModel::Hours);
+  if (iVar8 != iVar4) goto LAB_4ab01c6c;
+  do {
+    pTVar2 = (TimePickerModel *)MWidgetView::model();
+    piVar6 = (int *)TimePickerModel::TimePickerModel__minutes(pTVar2);
+    uVar10 = VectorSignedToFloat(*piVar6 * 6,(byte)(in_fpscr >> 0x16) & 3);
+    *(iVar9 + 0x30) = uVar10;
+    while( true ) {
+      local_28 = local_28 + 1;
+      if ((local_2c != 0) || (local_28 == local_24)) goto LAB_4ab01c88;
+      iVar4 = *local_28;
+      if (iVar8 == iVar4) break;
+LAB_4ab01c6c:
+      if (iVar4 == iVar7) {
+        pTVar2 = (TimePickerModel *)MWidgetView::model();
+        piVar6 = (int *)TimePickerModel::TimePickerModel__hours(pTVar2);
+        uVar10 = VectorSignedToFloat(*piVar6 * 0x1e,(byte)(in_fpscr >> 0x16) & 3);
+        *(iVar9 + 0x2c) = uVar10;
+      }
+    }
+  } while( true );
+}
+
+// ===== 4ab01e04 TimePickerView::setupModel()
+
+/* TimePickerView::setupModel() */
+
+void __thiscall TimePickerView::TimePickerView__setupModel(TimePickerView *this)
+
+{
+  MWidgetView::setupModel();
+  MWidgetView::update((QRectF *)this);
+  return;
+}
+
+// ===== 4ab01e44 TimePickerView::applyStyle()
+
+/* TimePickerView::applyStyle() */
+
+void __thiscall TimePickerView::TimePickerView__applyStyle(TimePickerView *this)
+
+{
+  
+  iVar4 = *(int *)(this + 0xc);
+  MWidgetView::applyStyle();
+  MWidgetView::style();
+  pTVar1 = (TimePickerStyle *)MStyleContainer::currentStyle();
+  uVar2 = TimePickerStyle::TimePickerStyle__timepickerDiscMinutes(pTVar1);
+  *(iVar4 + 0xc) = uVar2;
+  MWidgetView::style();
+  pTVar1 = (TimePickerStyle *)MStyleContainer::currentStyle();
+  uVar2 = TimePickerStyle::TimePickerStyle__timepickerDiscHours(pTVar1);
+  *(iVar4 + 0x10) = uVar2;
+  MWidgetView::style();
+  pTVar1 = (TimePickerStyle *)MStyleContainer::currentStyle();
+  uVar2 = TimePickerStyle::TimePickerStyle__timepickerLightOne(pTVar1);
+  *(iVar4 + 0x14) = uVar2;
+  MWidgetView::style();
+  pTVar1 = (TimePickerStyle *)MStyleContainer::currentStyle();
+  puVar3 = TimePickerStyle::TimePickerStyle__dialSize(pTVar1);
+  uVar2 = puVar3[1];
+  *(iVar4 + 0x18) = *puVar3;
+  *(iVar4 + 0x1c) = uVar2;
+  MWidgetView::style();
+  pTVar1 = (TimePickerStyle *)MStyleContainer::currentStyle();
+  puVar3 = TimePickerStyle::TimePickerStyle__normalHourDialSize(pTVar1);
+  uVar2 = puVar3[1];
+  *(iVar4 + 0x20) = *puVar3;
+  *(iVar4 + 0x24) = uVar2;
+  return;
+}
+
+// ===== 4ab01ed0 TimePickerView::mouseReleaseEvent(QGraphicsSceneMouseEvent*)
+
+/* TimePickerView::mouseReleaseEvent(QGraphicsSceneMouseEvent*) */
+
+void TimePickerView::TimePickerView__mouseReleaseEvent(QGraphicsSceneMouseEvent *param_1)
+
+{
+  
+  if ((param_1[0x3e] == (QGraphicsSceneMouseEvent)0x0) && (*(short *)(param_1 + 0x40) == 0)) {
+    iVar3 = *(int *)(param_1 + 0xc);
+    uVar6 = QGraphicsSceneMouseEvent::pos();
+    fVar5 = (float)MWidgetView::size();
+    *(float *)(param_1 + 0x28) = (float)uVar6 + fVar5 * -0.5;
+    MWidgetView::size();
+    iVar4 = *(int *)(iVar3 + 0x28);
+    *(float *)(param_1 + 0x2c) = (float)((ulonglong)uVar6 >> 0x20) + extraout_s1 * -0.5;
+    if (iVar4 == 0) {
+      pTVar1 = (TimePickerModel *)MWidgetView::model();
+      piVar2 = (int *)TimePickerModel::TimePickerModel__hours(pTVar1);
+      param_1[0x4e] = (QGraphicsSceneMouseEvent)0x0;
+      uVar7 = VectorSignedToFloat(*piVar2 * 0x1e,(byte)(in_fpscr >> 0x16) & 3);
+      *(iVar3 + 0x2c) = uVar7;
+    }
+    else if (iVar4 == 1) {
+      pTVar1 = (TimePickerModel *)MWidgetView::model();
+      piVar2 = (int *)TimePickerModel::TimePickerModel__minutes(pTVar1);
+      param_1[0x4f] = (QGraphicsSceneMouseEvent)0x0;
+      uVar7 = VectorSignedToFloat(*piVar2 * 6,(byte)(in_fpscr >> 0x16) & 3);
+      *(iVar3 + 0x30) = uVar7;
+    }
+    *(iVar3 + 0x28) = 2;
+    MWidgetView::update((QRectF *)param_1);
+    TimePickerView__discReleased((TimePickerView *)param_1);
+  }
+  return;
+}
+
+// ===== 4ab0202c TimePickerView::mouseMoveEvent(QGraphicsSceneMouseEvent*)
+
+/* TimePickerView::mouseMoveEvent(QGraphicsSceneMouseEvent*) */
+
+void TimePickerView::TimePickerView__mouseMoveEvent(QGraphicsSceneMouseEvent *param_1)
+
+{
+  
+  if ((param_1[0x3e] != (QGraphicsSceneMouseEvent)0x0) || (*(short *)(param_1 + 0x40) != 0)) {
+    return;
+  }
+  iVar6 = *(int *)(param_1 + 0xc);
+  uVar11 = QGraphicsSceneMouseEvent::pos();
+  fVar8 = (float)MWidgetView::size();
+  *(float *)(param_1 + 0x30) = (float)uVar11 + fVar8 * -0.5;
+  MWidgetView::size();
+  pcVar7 = *(code **)(*(int *)param_1 + 0xa8);
+  *(float *)(param_1 + 0x34) = (float)((ulonglong)uVar11 >> 0x20) + extraout_s1 * -0.5;
+  uVar9 = QGraphicsSceneMouseEvent::pos();
+  QGraphicsSceneMouseEvent::pos();
+  fVar8 = (float)(*pcVar7)(uVar9,extraout_s1_00,param_1);
+  *(float *)(param_1 + 0x10) = fVar8;
+  fVar8 = fVar8 - *(float *)(iVar6 + 0x34);
+  in_fpscr = in_fpscr & 0xfffffff;
+  *(float *)(param_1 + 0x10) = fVar8;
+  if (fVar8 < 0.0) {
+    fVar8 = fVar8 + 0x43b40000/*360f*/;
+    *(float *)(param_1 + 0x10) = fVar8;
+  }
+  uVar9 = modulo(fVar8,0x168);
+  iVar5 = *(int *)(iVar6 + 0x28);
+  param_1[0x4d] = (QGraphicsSceneMouseEvent)0x0;
+  param_1[0x4c] = (QGraphicsSceneMouseEvent)0x0;
+  *(param_1 + 0x10) = uVar9;
+  if (iVar5 == 0) {
+    param_1[0x4c] = (QGraphicsSceneMouseEvent)0x1;
+    pTVar2 = (TimePickerModel *)MWidgetView::model();
+    piVar3 = (int *)TimePickerModel::TimePickerModel__hours(pTVar2);
+    fVar1 = 0x43340000/*180f*/;
+    fVar12 = *(float *)(param_1 + 0x10);
+    fVar8 = fVar12 - *(float *)(iVar6 + 0x2c);
+    *(float *)(param_1 + 0x18) = fVar8;
+    iVar5 = *piVar3;
+    *(param_1 + 0x54) = 0;
+    *(int *)(param_1 + 0x50) = iVar5;
+    if (fVar1 < fVar8) {
+      *(float *)(iVar6 + 0x2c) = fVar12;
+      if (iVar5 < 0xc) {
+        fVar12 = fVar12 + 0x43b40000/*360f*/;
+        *(float *)(iVar6 + 0x2c) = fVar12;
+      }
+    }
+    else {
+      if (iVar5 == 0 || 0xc < iVar5) {
+        fVar8 = fVar8 + 0x43b40000/*360f*/;
+        *(float *)(param_1 + 0x18) = fVar8;
+      }
+      fVar10 = (float)modulo(fVar8,0x168);
+      fVar1 = 0xc3340000/*-180f*/;
+      fVar8 = 0x43340000/*180f*/;
+      *(float *)(param_1 + 0x18) = fVar10;
+      fVar12 = fVar10;
+      if (fVar10 <= fVar1) {
+        fVar12 = fVar10 + 0x43b40000/*360f*/;
+      }
+      if (fVar10 <= fVar1) {
+        *(float *)(param_1 + 0x18) = fVar12;
+      }
+      if (fVar8 <= fVar12) {
+        fVar12 = fVar12 - 0x43b40000/*360f*/;
+        *(float *)(param_1 + 0x18) = fVar12;
+      }
+      fVar12 = fVar12 + *(float *)(iVar6 + 0x2c);
+      *(float *)(iVar6 + 0x2c) = fVar12;
+    }
+    fVar8 = (float)modulo(fVar12,0x2d0);
+    *(float *)(iVar6 + 0x2c) = fVar8;
+    *(int *)(param_1 + 0x54) = (int)(fVar8 / 30.0);
+    pTVar2 = (TimePickerModel *)MWidgetView::model();
+    piVar3 = (int *)TimePickerModel::TimePickerModel__hours(pTVar2);
+    if ((int)(fVar8 / 30.0) != *piVar3) {
+      iVar6 = QDateTime::currentMSecsSinceEpoch();
+      iVar6 = iVar6 - *(int *)(param_1 + 0x60);
+      if (iVar6 < 0) {
+        iVar6 = -iVar6;
+      }
+      MWidgetView::style();
+      pTVar4 = (TimePickerStyle *)MStyleContainer::currentStyle();
+      piVar3 = (int *)TimePickerStyle::TimePickerStyle__minFeedbackInterval(pTVar4);
+      if (*piVar3 <= iVar6) {
+        uVar11 = QDateTime::currentMSecsSinceEpoch();
+        *(undefined8 *)(param_1 + 0x60) = uVar11;
+        MWidgetView::style();
+        pTVar4 = (TimePickerStyle *)MStyleContainer::currentStyle();
+        TimePickerStyle::TimePickerStyle__handsFeedback(pTVar4);
+        MFeedback::play();
+      }
+      param_1[0x4e] = (QGraphicsSceneMouseEvent)0x1;
+      pTVar2 = (TimePickerModel *)MWidgetView::model();
+      TimePickerModel::TimePickerModel__setHours(pTVar2,(int *)(param_1 + 0x54));
+    }
+  }
+  else if (iVar5 == 1) {
+    *(iVar6 + 0x30) = uVar9;
+    param_1[0x4d] = (QGraphicsSceneMouseEvent)0x1;
+    iVar6 = (int)(*(float *)(param_1 + 0x10) / 6.0);
+    *(int *)(param_1 + 0x58) = iVar6;
+    if (0x3c < iVar6) {
+      dVar13 = (double)VectorSignedToFloat(iVar6,(byte)(in_fpscr >> 0x16) & 3);
+      iVar6 = (int)(longlong)(dVar13 - 0.5);
+      *(int *)(param_1 + 0x58) = iVar6;
+    }
+    pTVar2 = (TimePickerModel *)MWidgetView::model();
+    piVar3 = (int *)TimePickerModel::TimePickerModel__minutes(pTVar2);
+    if (((*piVar3 != iVar6) && (*(float *)(param_1 + 0x20) != *(float *)(param_1 + 0x30))) &&
+       (*(float *)(param_1 + 0x24) != *(float *)(param_1 + 0x34))) {
+      iVar6 = QDateTime::currentMSecsSinceEpoch();
+      iVar6 = iVar6 - *(int *)(param_1 + 0x60);
+      if (iVar6 < 0) {
+        iVar6 = -iVar6;
+      }
+      MWidgetView::style();
+      pTVar4 = (TimePickerStyle *)MStyleContainer::currentStyle();
+      piVar3 = (int *)TimePickerStyle::TimePickerStyle__minFeedbackInterval(pTVar4);
+      if (*piVar3 <= iVar6) {
+        uVar11 = QDateTime::currentMSecsSinceEpoch();
+        *(undefined8 *)(param_1 + 0x60) = uVar11;
+        MWidgetView::style();
+        pTVar4 = (TimePickerStyle *)MStyleContainer::currentStyle();
+        TimePickerStyle::TimePickerStyle__handsFeedback(pTVar4);
+        MFeedback::play();
+      }
+      param_1[0x4f] = (QGraphicsSceneMouseEvent)0x1;
+      pTVar2 = (TimePickerModel *)MWidgetView::model();
+      TimePickerModel::TimePickerModel__setMinutes(pTVar2,(int *)(param_1 + 0x58));
+    }
+  }
+  TimePickerView__discPressed
+            ((TimePickerView *)param_1,(bool *)(param_1 + 0x4c),(bool *)(param_1 + 0x4d));
+  return;
+}
+
+// ===== 4ab0241c TimePickerView::animateMinutes()
+
+/* TimePickerView::animateMinutes() */
+
+void __thiscall TimePickerView::TimePickerView__animateMinutes(TimePickerView *this)
+
+{
+  
+  iVar3 = *(int *)(this + 0xc);
+  if (*(short *)(this + 0x40) == 0) {
+    QTimer::stop();
+    this_00 = (TimePickerModel *)MWidgetView::model();
+    local_24 = (int)(char)this[0x3d];
+    TimePickerModel::TimePickerModel__setMinutes(this_00,&local_24);
+    *(iVar3 + 0x28) = 1;
+    local_19[0] = false;
+    local_1a = true;
+    TimePickerView__discPressed(this,local_19,&local_1a);
+    TimePickerView__discReleased(this);
+  }
+  else {
+    QPainter::QPainter(aQStack_20);
+    sVar1 = *(short *)(this + 0x40);
+    fVar4 = *(float *)(iVar3 + 0x30);
+    if (sVar1 < 1) {
+      fVar5 = extraout_s15;
+    }
+    else {
+      fVar5 = 6.0;
+    }
+    pcVar2 = *(code **)(*(int *)this + 0x94);
+    if (sVar1 < 1) {
+      fVar4 = fVar4 - 6.0;
+    }
+    else {
+      fVar4 = fVar4 + fVar5;
+    }
+    *(float *)(iVar3 + 0x30) = fVar4;
+    (*pcVar2)(this,aQStack_20,0);
+    MWidgetView::update((QRectF *)this);
+    QPainter::~QPainter(aQStack_20);
+  }
+  return;
+}
+
+// ===== 4ab02528 TimePickerView::animateHours()
+
+/* TimePickerView::animateHours() */
+
+void __thiscall TimePickerView::TimePickerView__animateHours(TimePickerView *this)
+
+{
+  
+  TVar1 = this[0x3e];
+  iVar2 = *(int *)(this + 0xc);
+  if (TVar1 == (TimePickerView)0x0) {
+    QTimer::stop();
+    this_00 = (TimePickerModel *)MWidgetView::model();
+    local_24 = (int)(char)this[0x3c];
+    TimePickerModel::TimePickerModel__setHours(this_00,&local_24);
+    *(iVar2 + 0x28) = 0;
+    local_19[0] = true;
+    local_1a = TVar1;
+    TimePickerView__discPressed(this,local_19,(bool *)&local_1a);
+    TimePickerView__discReleased(this);
+  }
+  else {
+    QPainter::QPainter(aQStack_20);
+    iVar3 = *(int *)this;
+    if ((char)this[0x3e] < '\x01') {
+      *(float *)(iVar2 + 0x2c) = *(float *)(iVar2 + 0x2c) - 30.0;
+      TVar1 = (TimePickerView)((char)this[0x3e] + '\x01');
+    }
+    else {
+      *(float *)(iVar2 + 0x2c) = *(float *)(iVar2 + 0x2c) + 30.0;
+      TVar1 = (TimePickerView)((char)this[0x3e] + -1);
+    }
+    this[0x3e] = TVar1;
+    (**(code **)(iVar3 + 0x94))(this,aQStack_20,0);
+    MWidgetView::update((QRectF *)this);
+    QPainter::~QPainter(aQStack_20);
+  }
+  return;
+}
+
+// ===== 4ab02634 TimePickerView::mousePressEvent(QGraphicsSceneMouseEvent*)
+
+/* TimePickerView::mousePressEvent(QGraphicsSceneMouseEvent*) */
+
+void TimePickerView::TimePickerView__mousePressEvent(QGraphicsSceneMouseEvent *param_1)
+
+{
+  
+  iVar6 = *(int *)(param_1 + 0xc);
+  uVar9 = QGraphicsSceneMouseEvent::pos();
+  fVar7 = (float)MWidgetView::size();
+  *(float *)(param_1 + 0x20) = (float)uVar9 + fVar7 * -0.5;
+  MWidgetView::size();
+  fVar7 = (float)((ulonglong)uVar9 >> 0x20) + extraout_s1 * -0.5;
+  *(float *)(param_1 + 0x24) = fVar7;
+  *(float *)(param_1 + 0x38) =
+       SQRT(fVar7 * fVar7 + *(float *)(param_1 + 0x20) * *(float *)(param_1 + 0x20));
+  uVar9 = QDateTime::currentMSecsSinceEpoch();
+  *(undefined8 *)(param_1 + 0x60) = uVar9;
+  MWidgetView::style();
+  this = (TimePickerStyle *)MStyleContainer::currentStyle();
+  TimePickerStyle::TimePickerStyle__handsFeedback(this);
+  MFeedback::play();
+  pcVar5 = *(code **)(*(int *)param_1 + 0xa8);
+  uVar8 = QGraphicsSceneMouseEvent::pos();
+  QGraphicsSceneMouseEvent::pos();
+  fVar7 = (float)(*pcVar5)(uVar8,extraout_s1_00,param_1);
+  iVar6 = *(int *)(iVar6 + 0x20);
+  fVar10 = (float)VectorSignedToFloat(iVar6 / 2,(byte)(in_fpscr >> 0x16) & 3);
+  *(float *)(param_1 + 0x10) = fVar7;
+  if (fVar10 <= *(float *)(param_1 + 0x38)) {
+    fVar10 = (float)VectorSignedToFloat(iVar6,(byte)((in_fpscr & 0xfffffff) >> 0x16) & 3);
+    if (fVar10 <= *(float *)(param_1 + 0x38)) {
+      return;
+    }
+    dVar11 = (double)(fVar7 / 30.0);
+    if (0.0 <= dVar11) {
+      lVar12 = __aeabi_d2lz(SUB84(dVar11 + 0.5,0),(int)((ulonglong)(dVar11 + 0.5) >> 0x20));
+    }
+    else {
+      lVar12 = __aeabi_d2lz(SUB84(dVar11 - 1.0,0),(int)((ulonglong)(dVar11 - 1.0) >> 0x20));
+      fVar7 = (float)__aeabi_l2f();
+      dVar11 = (dVar11 - (double)fVar7) + 0.5;
+      lVar13 = __aeabi_d2lz(SUB84(dVar11,0),(int)((ulonglong)dVar11 >> 0x20));
+      lVar12 = lVar12 + lVar13;
+    }
+    fVar7 = (float)__aeabi_l2f((int)(lVar12 * 0x1e),(int)((ulonglong)(lVar12 * 0x1e) >> 0x20));
+    *(float *)(param_1 + 0x10) = fVar7;
+    QVar3 = SUB41((int)(fVar7 / 6.0),0);
+    param_1[0x3d] = QVar3;
+    if (((int)(fVar7 / 6.0) & 0xffU) == 0x3c) {
+      param_1[0x3d] = (QGraphicsSceneMouseEvent)0x0;
+      sVar4 = 0;
+    }
+    else {
+      sVar4 = (short)(char)QVar3;
+    }
+    pTVar1 = (TimePickerModel *)MWidgetView::model();
+    puVar2 = TimePickerModel::TimePickerModel__minutes(pTVar1);
+    uVar8 = *(param_1 + 0x48);
+    sVar4 = sVar4 - (short)*puVar2;
+    *(short *)(param_1 + 0x40) = sVar4;
+    if (0x1e < sVar4) {
+      sVar4 = sVar4 + -0x3c;
+      *(short *)(param_1 + 0x40) = sVar4;
+    }
+    if (sVar4 < -0x1d) {
+      *(short *)(param_1 + 0x40) = sVar4 + 0x3c;
+    }
+  }
+  else {
+    dVar11 = (double)(fVar7 / 0x42700000/*60f*/);
+    if (0.0 <= dVar11) {
+      lVar12 = __aeabi_d2lz(SUB84(dVar11 + 0.5,0),(int)((ulonglong)(dVar11 + 0.5) >> 0x20));
+    }
+    else {
+      lVar12 = __aeabi_d2lz(SUB84(dVar11 - 1.0,0),(int)((ulonglong)(dVar11 - 1.0) >> 0x20));
+      fVar7 = (float)__aeabi_l2f();
+      dVar11 = (dVar11 - (double)fVar7) + 0.5;
+      lVar13 = __aeabi_d2lz(SUB84(dVar11,0),(int)((ulonglong)dVar11 >> 0x20));
+      lVar12 = lVar12 + lVar13;
+    }
+    uVar8 = __aeabi_l2f((int)(lVar12 * 0x3c),(int)((ulonglong)(lVar12 * 0x3c) >> 0x20));
+    *(param_1 + 0x10) = uVar8;
+    pTVar1 = (TimePickerModel *)MWidgetView::model();
+    puVar2 = TimePickerModel::TimePickerModel__hours(pTVar1);
+    uVar8 = *puVar2;
+    QVar3 = SUB41((int)(*(float *)(param_1 + 0x10) / 30.0),0);
+    param_1[0x3c] = QVar3;
+    QVar3 = (QGraphicsSceneMouseEvent)((char)QVar3 - (char)uVar8);
+    param_1[0x3e] = QVar3;
+    if ('\f' < (char)QVar3) {
+      QVar3 = (QGraphicsSceneMouseEvent)((char)QVar3 + -0xc);
+      param_1[0x3e] = QVar3;
+    }
+    if ((char)QVar3 < -0xc) {
+      QVar3 = (QGraphicsSceneMouseEvent)((char)QVar3 + '\f');
+      param_1[0x3e] = QVar3;
+    }
+    else if ('\x06' < (char)QVar3) {
+      QVar3 = (QGraphicsSceneMouseEvent)((char)QVar3 + -0xc);
+      param_1[0x3e] = QVar3;
+    }
+    if ((char)QVar3 < -5) {
+      QVar3 = (QGraphicsSceneMouseEvent)((char)QVar3 + '\f');
+      param_1[0x3e] = QVar3;
+    }
+    QVar3 = (QGraphicsSceneMouseEvent)((char)uVar8 + (char)QVar3);
+    param_1[0x3c] = QVar3;
+    if ((char)QVar3 < '\0') {
+      param_1[0x3c] = (QGraphicsSceneMouseEvent)((char)QVar3 + '\x18');
+    }
+    else if ('\x17' < (char)QVar3) {
+      param_1[0x3c] = (QGraphicsSceneMouseEvent)((char)QVar3 + -0x18);
+    }
+    uVar8 = *(param_1 + 0x44);
+  }
+  (*(code *)PTR_start_4ab0f0a0)(uVar8,10);
+  return;
+}
+
+// ===== 4ab02a14 TimePickerView::~TimePickerView()
+
+/* TimePickerView::~TimePickerView() */
+
+TimePickerView * __thiscall TimePickerView::TimePickerView__D_TimePickerView(TimePickerView *this)
+
+{
+  *(int *)this = *(int *)(50072 + 0x4ab02a30 + @vtable for TimePickerView) + 8;
+  if (*(int **)(this + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0xc) + 0x10))();
+  }
+  MWidgetView::~MWidgetView((MWidgetView *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4ab02a84 TimePickerView::~TimePickerView()
+
+/* TimePickerView::~TimePickerView() */
+
+TimePickerView * __thiscall TimePickerView::TimePickerView__D_TimePickerView(TimePickerView *this)
+
+{
+  *(int *)this = *(int *)(49960 + 0x4ab02aa0 + @vtable for TimePickerView) + 8;
+  if (*(int **)(this + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0xc) + 0x10))();
+  }
+  MWidgetView::~MWidgetView((MWidgetView *)this);
+  return this;
+}
+
+// ===== 4ab02aec TimePickerView::~TimePickerView()
+
+/* TimePickerView::~TimePickerView() */
+
+TimePickerView * __thiscall TimePickerView::TimePickerView__D_TimePickerView(TimePickerView *this)
+
+{
+  *(int *)this = *(int *)(49856 + 0x4ab02b08 + @vtable for TimePickerView) + 8;
+  if (*(int **)(this + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0xc) + 0x10))();
+  }
+  MWidgetView::~MWidgetView((MWidgetView *)this);
+  return this;
+}
+
+// ===== 4ab02b54 TimePickerViewPrivate::~TimePickerViewPrivate()
+
+/* TimePickerViewPrivate::~TimePickerViewPrivate() */
+
+TimePickerViewPrivate * __thiscall
+TimePickerViewPrivate::TimePickerViewPrivate__D_TimePickerViewPrivate(TimePickerViewPrivate *this)
+
+{
+  *(int *)this = *(int *)(49764 + 0x4ab02b64 + @vtable for TimePickerViewPrivate) + 8;
+  MLocale::~MLocale((MLocale *)(this + 0x38));
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4ab02bb0 TimePickerViewPrivate::~TimePickerViewPrivate()
+
+/* TimePickerViewPrivate::~TimePickerViewPrivate() */
+
+TimePickerViewPrivate * __thiscall
+TimePickerViewPrivate::TimePickerViewPrivate__D_TimePickerViewPrivate(TimePickerViewPrivate *this)
+
+{
+  *(int *)this = *(int *)(49672 + 0x4ab02bc0 + @vtable for TimePickerViewPrivate) + 8;
+  MLocale::~MLocale((MLocale *)(this + 0x38));
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4ab02c04 TimePickerViewPrivate::~TimePickerViewPrivate()
+
+/* TimePickerViewPrivate::~TimePickerViewPrivate() */
+
+TimePickerViewPrivate * __thiscall
+TimePickerViewPrivate::TimePickerViewPrivate__D_TimePickerViewPrivate(TimePickerViewPrivate *this)
+
+{
+  *(int *)this = *(int *)(49588 + 0x4ab02c14 + @vtable for TimePickerViewPrivate) + 8;
+  MLocale::~MLocale((MLocale *)(this + 0x38));
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4ab02c58 TimePickerViewPrivate::TimePickerViewPrivate()
+
+/* TimePickerViewPrivate::TimePickerViewPrivate() */
+
+TimePickerViewPrivate * __thiscall
+TimePickerViewPrivate::TimePickerViewPrivate__TimePickerViewPrivate(TimePickerViewPrivate *this)
+
+{
+  
+  iVar3 = 49484;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar2 = @vtable for TimePickerViewPrivate;
+  uVar1 = @dynamic_4ab0ec90;
+  *(this + 8) = 0;
+  iVar3 = *(int *)(iVar3 + 0x4ab02c7c + iVar2);
+  *(this + 0x34) = uVar1;
+  *(this + 0xc) = 0;
+  *(this + 0x10) = 0;
+  *(int *)this = iVar3 + 8;
+  *(this + 0x2c) = uVar1;
+  *(this + 0x14) = 0;
+  *(this + 0x30) = uVar1;
+  *(this + 0x18) = 0;
+  *(this + 0x28) = 2;
+  *(this + 0x1c) = 0;
+  *(this + 0x20) = 0;
+  *(this + 0x24) = 0;
+  MLocale::MLocale((MLocale *)(this + 0x38),(QObject *)0x0);
+  *(this + 0x44) = 2;
+  return this;
+}
+
+// ===== 4ab02cfc TimePickerView::TimePickerView(TimePicker*)
+
+/* TimePickerView::TimePickerView(TimePicker*) */
+
+TimePickerView * __thiscall
+TimePickerView::TimePickerView__TimePickerView(TimePickerView *this,TimePicker *param_1)
+
+{
+  
+  iVar6 = 49316;
+  MWidgetView::MWidgetView((MWidgetView *)this,(MWidgetController *)param_1);
+  iVar6 = iVar6 + 0x4ab02d24;
+  *(int *)this = *(int *)@vtable for TimePickerView + 8;
+  this_00 = operator_new(0x48);
+  TimePickerViewPrivate::TimePickerViewPrivate__TimePickerViewPrivate(this_00);
+  uVar7 = @dynamic_4ab0ec90;
+  uVar1 = @dynamic_4ab0ec90;
+  *(TimePickerViewPrivate **)(this + 0xc) = this_00;
+  *(this + 0x58) = 0;
+  *(this + 0x38) = uVar7;
+  *(this + 0x10) = uVar7;
+  *(this + 0x18) = uVar7;
+  *(this + 0x1c) = uVar7;
+  *(this + 0x20) = uVar7;
+  *(this + 0x24) = uVar7;
+  this[0x3e] = (TimePickerView)0x0;
+  *(undefined8 *)(this + 0x60) = uVar1;
+  *(undefined2 *)(this + 0x40) = 0;
+  this[0x4c] = (TimePickerView)0x0;
+  this[0x4d] = (TimePickerView)0x0;
+  *(this + 0x50) = 0;
+  *(this + 0x54) = 0;
+  pQVar3 = operator_new(0x18);
+  QTimer::QTimer(pQVar3,(QObject *)this);
+  *(QTimer **)(this + 0x44) = pQVar3;
+  pQVar3 = operator_new(0x18);
+  QTimer::QTimer(pQVar3,(QObject *)this);
+  iVar2 = "1animateHours()";
+  iVar4 = "2timeout()";
+  iVar5 = "2timeout()";
+  *(QTimer **)(this + 0x48) = pQVar3;
+  connect(*(this + 0x44),iVar5,this,iVar6 + iVar2,0);
+  connect(*(this + 0x48),iVar6 + iVar4,this,"1animateMinutes()",0);
+  *(TimePicker **)(this_00 + 8) = param_1;
+  iVar4 = TimePicker::TimePicker__minutes();
+  uVar7 = VectorSignedToFloat(iVar4 * 6,(byte)(in_fpscr >> 0x16) & 3);
+  *(this_00 + 0x30) = uVar7;
+  iVar4 = TimePicker::TimePicker__hours();
+  uVar7 = VectorSignedToFloat(iVar4 * 0x1e,(byte)(in_fpscr >> 0x16) & 3);
+  *(this_00 + 0x2c) = uVar7;
+  MLocale::connectSettings();
+  connect(this_00 + 0x38,"2settingsChanged()",this,"1timeFormatChanged()",0);
+  connect(this,"2discReleased(void)",param_1,"2discReleased(void)",0);
+  connect(this,"2discPressed(const bool&,const bool&)",param_1,"2discPressed(const bool&,const bool&)",0);
+  TimePickerView__timeFormatChanged(this);
+  return this;
+}
+
+// ===== 4ab02f30 TimePickerView::TimePickerView(TimePicker*)
+
+/* TimePickerView::TimePickerView(TimePicker*) */
+
+TimePickerView * __thiscall
+TimePickerView::TimePickerView__TimePickerView(TimePickerView *this,TimePicker *param_1)
+
+{
+  
+  iVar6 = 48752;
+  MWidgetView::MWidgetView((MWidgetView *)this,(MWidgetController *)param_1);
+  iVar6 = iVar6 + 0x4ab02f58;
+  *(int *)this = *(int *)@vtable for TimePickerView + 8;
+  this_00 = operator_new(0x48);
+  TimePickerViewPrivate::TimePickerViewPrivate__TimePickerViewPrivate(this_00);
+  uVar7 = @dynamic_4ab0ec90;
+  uVar1 = @dynamic_4ab0ec90;
+  *(TimePickerViewPrivate **)(this + 0xc) = this_00;
+  *(this + 0x58) = 0;
+  *(this + 0x38) = uVar7;
+  *(this + 0x10) = uVar7;
+  *(this + 0x18) = uVar7;
+  *(this + 0x1c) = uVar7;
+  *(this + 0x20) = uVar7;
+  *(this + 0x24) = uVar7;
+  this[0x3e] = (TimePickerView)0x0;
+  *(undefined8 *)(this + 0x60) = uVar1;
+  *(undefined2 *)(this + 0x40) = 0;
+  this[0x4c] = (TimePickerView)0x0;
+  this[0x4d] = (TimePickerView)0x0;
+  *(this + 0x50) = 0;
+  *(this + 0x54) = 0;
+  pQVar3 = operator_new(0x18);
+  QTimer::QTimer(pQVar3,(QObject *)this);
+  *(QTimer **)(this + 0x44) = pQVar3;
+  pQVar3 = operator_new(0x18);
+  QTimer::QTimer(pQVar3,(QObject *)this);
+  iVar2 = "1animateHours()";
+  iVar4 = "2timeout()";
+  iVar5 = "2timeout()";
+  *(QTimer **)(this + 0x48) = pQVar3;
+  connect(*(this + 0x44),iVar5,this,iVar6 + iVar2,0);
+  connect(*(this + 0x48),iVar6 + iVar4,this,"1animateMinutes()",0);
+  *(TimePicker **)(this_00 + 8) = param_1;
+  iVar4 = TimePicker::TimePicker__minutes();
+  uVar7 = VectorSignedToFloat(iVar4 * 6,(byte)(in_fpscr >> 0x16) & 3);
+  *(this_00 + 0x30) = uVar7;
+  iVar4 = TimePicker::TimePicker__hours();
+  uVar7 = VectorSignedToFloat(iVar4 * 0x1e,(byte)(in_fpscr >> 0x16) & 3);
+  *(this_00 + 0x2c) = uVar7;
+  MLocale::connectSettings();
+  connect(this_00 + 0x38,"2settingsChanged()",this,"1timeFormatChanged()",0);
+  connect(this,"2discReleased(void)",param_1,"2discReleased(void)",0);
+  connect(this,"2discPressed(const bool&,const bool&)",param_1,"2discPressed(const bool&,const bool&)",0);
+  TimePickerView__timeFormatChanged(this);
+  return this;
+}
+
+// ===== 4ab03160 TimePickerViewPrivate::TimePickerViewPrivate()
+
+/* TimePickerViewPrivate::TimePickerViewPrivate() */
+
+TimePickerViewPrivate * __thiscall
+TimePickerViewPrivate::TimePickerViewPrivate__TimePickerViewPrivate(TimePickerViewPrivate *this)
+
+{
+  
+  iVar3 = 48196;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar2 = @vtable for TimePickerViewPrivate;
+  uVar1 = @dynamic_4ab0ec90;
+  *(this + 8) = 0;
+  iVar3 = *(int *)(iVar3 + 0x4ab03184 + iVar2);
+  *(this + 0x34) = uVar1;
+  *(this + 0xc) = 0;
+  *(this + 0x10) = 0;
+  *(int *)this = iVar3 + 8;
+  *(this + 0x2c) = uVar1;
+  *(this + 0x14) = 0;
+  *(this + 0x30) = uVar1;
+  *(this + 0x18) = 0;
+  *(this + 0x28) = 2;
+  *(this + 0x1c) = 0;
+  *(this + 0x20) = 0;
+  *(this + 0x24) = 0;
+  MLocale::MLocale((MLocale *)(this + 0x38),(QObject *)0x0);
+  *(this + 0x44) = 2;
+  return this;
+}
+
+// ===== 4ab03204 TimePickerViewPrivate::getFormatedNumberWithLeadingZero(int) const
+
+/* TimePickerViewPrivate::getFormatedNumberWithLeadingZero(int) const */
+
+int TimePickerViewPrivate::TimePickerViewPrivate__getFormatedNumberWithLeadingZero(int param_1)
+
+{
+  
+  MLocale::formatNumber(param_1);
+  if (in_r2 < 10) {
+    MLocale::formatNumber((int)local_1c);
+    iVar2 = MLocale::directionForText((QString *)param_1);
+    if (iVar2 == 1) {
+      QString::append((QString *)param_1);
+    }
+    else {
+      QString::insert(param_1,(QChar *)0x0,*(int *)(local_1c[0] + 0xc));
+    }
+  }
+  return param_1;
+}
+
+// ===== 4ab03314 TimePickerView::drawContents(QPainter*, QStyleOptionGraphicsItem const*) const
+
+/* TimePickerView::drawContents(QPainter*, QStyleOptionGraphicsItem const*) const */
+
+void TimePickerView::TimePickerView__drawContents
+               (QPainter *param_1,QStyleOptionGraphicsItem *param_2)
+
+{
+  
+  iVar8 = *(int *)(param_1 + 0xc);
+  MWidgetView::style();
+  pTVar2 = (TimePickerStyle *)MStyleContainer::currentStyle();
+  TimePickerStyle::TimePickerStyle__font(pTVar2);
+  QPainter::setFont((QFont *)param_2);
+  QPainter::setRenderHint(param_2,4,1);
+  local_60 = MWidgetView::size();
+  fVar15 = (float)local_60;
+  local_68 = MWidgetView::size();
+  fStack_6c = (float)((ulonglong)local_68 >> 0x20) * 0.5;
+  fStack_70 = fVar15 * 0.5;
+  QPainter::translate((QPointF *)param_2);
+  QPainter::fontMetrics();
+  iVar9 = *(int *)(iVar8 + 0x18);
+  iVar10 = *(int *)(iVar8 + 0x1c);
+  QPainter::save();
+  uVar13 = VectorSignedToFloat(iVar9,(byte)(in_fpscr >> 0x16) & 3);
+  uStack_a8 = @dynamic_4ab0ec90;
+  uStack_ac = @dynamic_4ab0ec90;
+  uStack_b0 = @dynamic_4ab0ec90;
+  uStack_a4 = @dynamic_4ab0ec90;
+  uVar11 = VectorSignedToFloat(-iVar9 / 2,(byte)(in_fpscr >> 0x16) & 3);
+  uVar12 = VectorSignedToFloat(-iVar10 / 2,(byte)(in_fpscr >> 0x16) & 3);
+  uVar14 = VectorSignedToFloat(iVar10,(byte)(in_fpscr >> 0x16) & 3);
+  uStack_c0 = uVar11;
+  uStack_bc = uVar12;
+  uStack_b8 = uVar13;
+  uStack_b4 = uVar14;
+  QPainter::drawPixmap((QRectF *)param_2,(QPixmap *)&uStack_c0,*(QRectF **)(iVar8 + 0x14));
+  fVar15 = (float)VectorSignedToFloat((int)*(float *)(iVar8 + 0x30) % 6,(byte)(in_fpscr >> 0x16) & 3
+                                     );
+  QPainter::rotate(*(float *)(iVar8 + 0x30) - fVar15);
+  uStack_c8 = @dynamic_4ab0ec90;
+  uStack_cc = @dynamic_4ab0ec90;
+  uStack_d0 = @dynamic_4ab0ec90;
+  uStack_c4 = @dynamic_4ab0ec90;
+  uStack_e0 = uVar11;
+  uStack_dc = uVar12;
+  uStack_d8 = uVar13;
+  uStack_d4 = uVar14;
+  QPainter::drawPixmap((QRectF *)param_2,(QPixmap *)&uStack_e0,*(QRectF **)(iVar8 + 0xc));
+  dVar16 = (double)VectorSignedToFloat(-*(int *)(iVar8 + 0x20) / 2,(byte)(in_fpscr >> 0x16) & 3);
+  uVar3 = QFontMetrics::height();
+  uStack_78 = @dynamic_4ab0ec90;
+  dVar17 = (double)VectorSignedToFloat(uVar3,(byte)(in_fpscr >> 0x16) & 3);
+  fStack_74 = (float)(dVar16 + dVar17 * -1.25);
+  QPainter::translate((QPointF *)param_2);
+  QPainter::rotate(fVar15 - *(float *)(iVar8 + 0x30));
+  pQVar4 = (QPen *)QPainter::pen();
+  QPen::QPen(aQStack_50,pQVar4);
+  MWidgetView::style();
+  pTVar2 = (TimePickerStyle *)MStyleContainer::currentStyle();
+  TimePickerStyle::TimePickerStyle__minutesColor(pTVar2);
+  QPen::setColor((QColor *)aQStack_50);
+  QPainter::setPen((QPen *)param_2);
+  pTVar5 = (TimePickerModel *)MWidgetView::model();
+  TimePickerModel::TimePickerModel__minutes(pTVar5);
+  TimePickerViewPrivate::TimePickerViewPrivate__getFormatedNumberWithLeadingZero((int)&local_54);
+  iVar9 = QFontMetrics::width(aQStack_4c,(int)&local_54);
+  iVar10 = QFontMetrics::height();
+  iVar6 = QFontMetrics::width(aQStack_4c,(int)&local_54);
+  local_84 = QFontMetrics::height();
+  local_84 = -iVar10 / 2 + -1 + local_84;
+  local_88 = -iVar9 / 2 + -1 + iVar6;
+  local_90 = -iVar9 / 2;
+  local_8c = -iVar10 / 2;
+  QPainter::drawText((QRect *)param_2,(int)&local_90,(QString *)0x84,(QRect *)&local_54);
+  QPainter::restore();
+  QPainter::save();
+  fVar15 = (float)VectorSignedToFloat((int)*(float *)(iVar8 + 0x2c) % 0x1e,
+                                      (byte)(in_fpscr >> 0x16) & 3);
+  QPainter::rotate(*(float *)(iVar8 + 0x2c) - fVar15);
+  uStack_e8 = @dynamic_4ab0ec90;
+  uStack_ec = @dynamic_4ab0ec90;
+  uStack_f0 = @dynamic_4ab0ec90;
+  uStack_e4 = @dynamic_4ab0ec90;
+  uStack_100 = uVar11;
+  uStack_fc = uVar12;
+  uStack_f8 = uVar13;
+  uStack_f4 = uVar14;
+  QPainter::drawPixmap((QRectF *)param_2,(QPixmap *)&uStack_100,*(QRectF **)(iVar8 + 0x10));
+  dVar16 = (double)VectorSignedToFloat(-*(int *)(iVar8 + 0x20) / 2,(byte)(in_fpscr >> 0x16) & 3);
+  uVar3 = QFontMetrics::height();
+  dVar17 = (double)VectorSignedToFloat(uVar3,(byte)(in_fpscr >> 0x16) & 3);
+  uStack_80 = @dynamic_4ab0ec90;
+  fStack_7c = (float)(dVar16 + dVar17 * 0x9999999a);
+  QPainter::translate((QPointF *)param_2);
+  QPainter::rotate(fVar15 - *(float *)(iVar8 + 0x2c));
+  pTVar5 = (TimePickerModel *)MWidgetView::model();
+  piVar7 = (int *)TimePickerModel::TimePickerModel__hours(pTVar5);
+  if (*(int *)(iVar8 + 0x44) == 1) {
+    VectorSignedToFloat(*piVar7 % 0xc,(byte)(in_fpscr >> 0x16) & 3);
+  }
+  else {
+    pTVar5 = (TimePickerModel *)MWidgetView::model();
+    TimePickerModel::TimePickerModel__hours(pTVar5);
+  }
+  pQVar4 = (QPen *)QPainter::pen();
+  QPen::operator=(aQStack_50,pQVar4);
+  MWidgetView::style();
+  pTVar2 = (TimePickerStyle *)MStyleContainer::currentStyle();
+  TimePickerStyle::TimePickerStyle__hoursColor(pTVar2);
+  QPen::setColor((QColor *)aQStack_50);
+  QPainter::setPen((QPen *)param_2);
+  TimePickerViewPrivate::TimePickerViewPrivate__getFormatedNumberWithLeadingZero((int)&local_58);
+  iVar9 = QFontMetrics::width(aQStack_4c,(int)&local_58);
+  iVar10 = QFontMetrics::height();
+  iVar6 = QFontMetrics::width(aQStack_4c,(int)&local_58);
+  local_94 = QFontMetrics::height();
+  local_94 = -iVar10 / 2 + -1 + local_94;
+  local_98 = -iVar9 / 2 + -1 + iVar6;
+  local_a0 = -iVar9 / 2;
+  local_9c = -iVar10 / 2;
+  QPainter::drawText((QRect *)param_2,(int)&local_a0,(QString *)0x84,(QRect *)&local_58);
+  QPainter::restore();
+  QPen::~QPen(aQStack_50);
+  QFontMetrics::~QFontMetrics((QFontMetrics *)aQStack_4c);
+  return;
+}
+
+// ===== 4ab03950 MViewCreator<TimePickerView, TimePicker>::styleType() const
+
+/* MViewCreator<TimePickerView, TimePicker>::styleType() const */
+
+int MViewCreator<TimePickerView,TimePicker>::MViewCreator_TimePickerView__TimePicker___styleType
+              (void)
+
+{
+  return 46184 + 0x4ab03960 + "TimePickerStyle";
+}
+
+// ===== 4ab0397c MViewCreator<TimePickerView, TimePicker>::~MViewCreator()
+
+/* MViewCreator<TimePickerView, TimePicker>::~MViewCreator() */
+
+MViewCreator<TimePickerView,TimePicker> * __thiscall
+MViewCreator<TimePickerView,TimePicker>::MViewCreator_TimePickerView__TimePicker___D_MViewCreator
+          (MViewCreator<TimePickerView,TimePicker> *this)
+
+{
+  *(int *)this = *(int *)(46136 + 0x4ab03990 + @vtable for MViewCreator<TimePickerView, TimePicker>) + 8;
+  MViewCreatorBase::~MViewCreatorBase((MViewCreatorBase *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4ab039bc MViewCreator<TimePickerView, TimePicker>::~MViewCreator()
+
+/* MViewCreator<TimePickerView, TimePicker>::~MViewCreator() */
+
+MViewCreator<TimePickerView,TimePicker> * __thiscall
+MViewCreator<TimePickerView,TimePicker>::MViewCreator_TimePickerView__TimePicker___D_MViewCreator
+          (MViewCreator<TimePickerView,TimePicker> *this)
+
+{
+  *(int *)this = *(int *)(46072 + 0x4ab039d0 + @vtable for MViewCreator<TimePickerView, TimePicker>) + 8;
+  MViewCreatorBase::~MViewCreatorBase((MViewCreatorBase *)this);
+  return this;
+}
+
+// ===== 4ab039f4 MViewCreator<TimePickerView, TimePicker>::create(MWidgetController const*) const
+
+/* MViewCreator<TimePickerView, TimePicker>::create(MWidgetController const*) const */
+
+TimePickerView * __thiscall
+MViewCreator<TimePickerView,TimePicker>::MViewCreator_TimePickerView__TimePicker___create
+          (MViewCreator<TimePickerView,TimePicker> *this,MWidgetController *param_1)
+
+{
+  
+  this_00 = operator_new(0x68);
+  TimePickerView::TimePickerView__TimePickerView(this_00,(TimePicker *)param_1);
+  return this_00;
+}
+

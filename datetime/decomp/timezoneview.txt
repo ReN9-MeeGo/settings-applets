@@ -1,0 +1,1526 @@
+// ===== 00022a28 TimeZoneView::title() const
+
+/* TimeZoneView::title() const */
+
+TimeZoneView * __thiscall TimeZoneView::TimeZoneView__title(TimeZoneView *this)
+
+{
+  qtTrId(this,**(int **)(0x18448 + 0x22a40 + @QtnCommSettingsTimeZone));
+  return this;
+}
+
+// ===== 00022a60 TimeZoneView::displayEnteredSlot()
+
+/* TimeZoneView::displayEnteredSlot() */
+
+void __thiscall TimeZoneView::TimeZoneView__displayEnteredSlot(TimeZoneView *this)
+
+{
+  if (this[0x21] == (TimeZoneView)0x0) {
+    QTimer::singleShot(1,(QObject *)this,(0x18408 + 0x22a80 + "1scrollToSelected()"));
+    this[0x21] = (TimeZoneView)0x1;
+    return;
+  }
+  return;
+}
+
+// ===== 00022aa8 TimeZoneView::setDoneButtonEnabled(bool)
+
+/* TimeZoneView::setDoneButtonEnabled(bool) */
+
+void TimeZoneView::TimeZoneView__setDoneButtonEnabled(bool param_1)
+
+{
+  
+  MSheet::headerWidget();
+  iVar1 = QMetaObject::cast(*(QObject **)(0x183c0 + 0x22ac8 + @MBasicSheetHeader::staticMetaObject));
+  if (iVar1 == 0) {
+    return;
+  }
+  iVar1 = MBasicSheetHeader::positiveAction();
+  if (iVar1 == 0) {
+    return;
+  }
+  QAction::setEnabled(SUB41(iVar1,0));
+  return;
+}
+
+// ===== 00022af8 TimeZoneView::getLayout()
+
+/* TimeZoneView::getLayout() */
+
+undefined4 TimeZoneView::TimeZoneView__getLayout(void)
+
+{
+  
+  iVar1 = MSheet::centralWidget();
+  iVar3 = 0x18378 + 0x22b10;
+  if ((iVar1 != 0) &&
+     (iVar1 = __dynamic_cast(iVar1,*@typeinfo for QGraphicsWidget,
+                             *@typeinfo for MPannableViewport,0), iVar1 != 0)) {
+    MPannableViewport::widget();
+    iVar1 = QGraphicsWidget::layout();
+    if (iVar1 != 0) {
+      uVar2 = __dynamic_cast(iVar1,*@typeinfo for QGraphicsLayout,
+                             *@typeinfo for QGraphicsLinearLayout,0);
+      return uVar2;
+    }
+  }
+  return 0;
+}
+
+// ===== 00022b7c TimeZoneView::addHeader()
+
+/* TimeZoneView::addHeader() */
+
+void __thiscall TimeZoneView::TimeZoneView__addHeader(TimeZoneView *this)
+
+{
+  
+  this_00 = operator_new(0x20);
+  iVar5 = 0x182e4 + 0x22ba4;
+  MBasicSheetHeader::MBasicSheetHeader(this_00,(QGraphicsItem *)0x0);
+  local_24 = QString("Inverted");
+  MWidgetController::setStyleName((QString *)this_00);
+  qtTrId(&local_28,"qtn_comm_cancel");
+  pQVar2 = operator_new(8);
+  QAction::QAction(pQVar2,(QString *)&local_28,(QObject *)this_00);
+  MBasicSheetHeader::setNegativeAction((QAction *)this_00);
+  qtTrId(&local_2c,"qtn_comm_command_done");
+  pQVar2 = operator_new(8);
+  QAction::QAction(pQVar2,(QString *)&local_2c,(QObject *)this_00);
+  QAction::setEnabled(SUB41(pQVar2,0));
+  iVar4 = "2triggered()";
+  MBasicSheetHeader::setPositiveAction((QAction *)this_00);
+  uVar3 = MBasicSheetHeader::negativeAction();
+  connect(uVar3,iVar5 + iVar4,this,"1dismiss()",0);
+  uVar3 = MBasicSheetHeader::positiveAction();
+  connect(uVar3,iVar5 + iVar4,this,"1acceptTimeZone()",0);
+  MSheet::setHeaderWidget((QGraphicsWidget *)this);
+  TimeZoneModel::TimeZoneModel__instance();
+  MList::setItemModel(*(QAbstractItemModel **)(this + 0x24));
+  MList::setIndexDisplayMode(*(this + 0x24),2);
+  iVar4 = MList::filtering();
+  MListFilter::setEnabled(SUB41(iVar4,0));
+  MListFilter::setFilterRole(iVar4);
+  MListFilter::setFilterMode(iVar4,0);
+  bVar1 = (bool)MListFilter::editor();
+  MWidget::setVisible(bVar1);
+  connect(iVar4,"2listPannedUpFromTop()",this,"1filteringVKBSlot()",0);
+  uVar3 = MListFilter::editor();
+  connect(uVar3,"2textChanged()",this,"1liveFilteringTextChangedSlot()",0);
+  connect(this,"2displayEntered()",this,"1displayEnteredSlot()",0);
+  return;
+}
+
+// ===== 00022e88 non-virtual thunk to TimeZoneView::~TimeZoneView()
+
+/* non-virtual thunk to TimeZoneView::~TimeZoneView() */
+
+void __thiscall TimeZoneView::non_virtual_thunk_to_TimeZoneView__D_TimeZoneView(TimeZoneView *this)
+
+{
+  TimeZoneView__D_TimeZoneView(this + -0x10);
+  return;
+}
+
+// ===== 00022e90 non-virtual thunk to TimeZoneView::~TimeZoneView()
+
+/* non-virtual thunk to TimeZoneView::~TimeZoneView() */
+
+void __thiscall TimeZoneView::non_virtual_thunk_to_TimeZoneView__D_TimeZoneView(TimeZoneView *this)
+
+{
+  TimeZoneView__D_TimeZoneView(this + -8);
+  return;
+}
+
+// ===== 00022e98 TimeZoneView::~TimeZoneView()
+
+/* TimeZoneView::~TimeZoneView() */
+
+TimeZoneView * __thiscall TimeZoneView::TimeZoneView__D_TimeZoneView(TimeZoneView *this)
+
+{
+  
+  piVar2 = *(int **)(this + 0x2c);
+  iVar3 = *(int *)(0x17fd4 + 0x22eb4 + @vtable for TimeZoneView);
+  *(int *)(this + 0x10) = iVar3 + 0x1cc;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x130;
+  if (iVar3 + -1 == 0) {
+    QString::free(*(Data **)(this + 0x2c));
+    MSheet::~MSheet((MSheet *)this);
+    operator_delete(this);
+    return this;
+  }
+  MSheet::~MSheet((MSheet *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00022f40 non-virtual thunk to TimeZoneView::~TimeZoneView()
+
+/* non-virtual thunk to TimeZoneView::~TimeZoneView() */
+
+void __thiscall TimeZoneView::non_virtual_thunk_to_TimeZoneView__D_TimeZoneView(TimeZoneView *this)
+
+{
+  TimeZoneView__D_TimeZoneView(this + -0x10);
+  return;
+}
+
+// ===== 00022f48 non-virtual thunk to TimeZoneView::~TimeZoneView()
+
+/* non-virtual thunk to TimeZoneView::~TimeZoneView() */
+
+void __thiscall TimeZoneView::non_virtual_thunk_to_TimeZoneView__D_TimeZoneView(TimeZoneView *this)
+
+{
+  TimeZoneView__D_TimeZoneView(this + -8);
+  return;
+}
+
+// ===== 00022f50 TimeZoneView::~TimeZoneView()
+
+/* TimeZoneView::~TimeZoneView() */
+
+TimeZoneView * __thiscall TimeZoneView::TimeZoneView__D_TimeZoneView(TimeZoneView *this)
+
+{
+  
+  piVar2 = *(int **)(this + 0x2c);
+  iVar3 = *(int *)(0x17f1c + 0x22f6c + @vtable for TimeZoneView);
+  *(int *)(this + 0x10) = iVar3 + 0x1cc;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x130;
+  if (iVar3 + -1 == 0) {
+    QString::free(*(Data **)(this + 0x2c));
+    MSheet::~MSheet((MSheet *)this);
+    return this;
+  }
+  MSheet::~MSheet((MSheet *)this);
+  return this;
+}
+
+// ===== 00022fe8 TimeZoneView::~TimeZoneView()
+
+/* TimeZoneView::~TimeZoneView() */
+
+TimeZoneView * __thiscall TimeZoneView::TimeZoneView__D_TimeZoneView(TimeZoneView *this)
+
+{
+  
+  piVar2 = *(int **)(this + 0x2c);
+  iVar3 = *(int *)(0x17e84 + 0x23004 + @vtable for TimeZoneView);
+  *(int *)(this + 0x10) = iVar3 + 0x1cc;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x130;
+  if (iVar3 + -1 == 0) {
+    QString::free(*(Data **)(this + 0x2c));
+    MSheet::~MSheet((MSheet *)this);
+    return this;
+  }
+  MSheet::~MSheet((MSheet *)this);
+  return this;
+}
+
+// ===== 00023080 TimeZoneView::itemAcceptedSlot()
+
+/* TimeZoneView::itemAcceptedSlot() */
+
+void __thiscall TimeZoneView::TimeZoneView__itemAcceptedSlot(TimeZoneView *this)
+
+{
+  
+  iVar2 = 0x17dd8;
+  QString::toLocal8Bit();
+  qDebug((iVar2 + 0x230b0 + "Selected timezone to set: %s"),local_14[3]);
+  pSVar3 = (Settings *)Settings::Settings__instance();
+  local_18 = *(Data **)(this + 0x2c);
+  iVar5 = Settings::Settings__setTimezone(pSVar3,&local_18);
+  if (iVar5 == 0) {
+    qWarning((iVar2 + 0x230b0 + "Could not set timezone."));
+  }
+  return;
+}
+
+// ===== 000231ac TimeZoneView::acceptTimeZone()
+
+/* TimeZoneView::acceptTimeZone() */
+
+void __thiscall TimeZoneView::TimeZoneView__acceptTimeZone(TimeZoneView *this)
+
+{
+  if (*(int *)(*(int *)(this + 0x2c) + 8) != 0) {
+    TimeZoneView__itemAcceptedSlot(this);
+  }
+  MSceneWindow::dismiss();
+  return;
+}
+
+// ===== 000231d8 TimezoneContentItemCreator::createCell(QModelIndex const&, MWidgetRecycler&) const
+
+/* TimezoneContentItemCreator::createCell(QModelIndex const&, MWidgetRecycler&) const */
+
+QString * __thiscall
+TimezoneContentItemCreator::TimezoneContentItemCreator__createCell
+          (TimezoneContentItemCreator *this,QModelIndex *param_1,MWidgetRecycler *param_2)
+
+{
+  
+  iVar6 = 0x17c90 + 0x231f8;
+  pDVar2 = (Data *)QString::fromAscii_helper(*(char **)(*(int *)@TimeZoneCell::staticMetaObject + 4),-1);
+  iVar3 = MWidgetRecycler::take((QString *)param_2);
+  pQVar4 = (QString *)0x0;
+  if (iVar3 != 0) {
+    pQVar4 = (QString *)
+             __dynamic_cast(iVar3,*@typeinfo for MWidget,
+                            *@typeinfo for TimeZoneCell,0);
+  }
+  if (pQVar4 == (QString *)0x0) {
+    pQVar4 = operator_new(0x20);
+    MBasicListItem::MBasicListItem((MBasicListItem *)pQVar4,1,0);
+    iVar3 = *(int *)@vtable for TimeZoneCell;
+    *(int *)(pQVar4 + 0x10) = iVar3 + 0x1c4;
+    *(int *)pQVar4 = iVar3 + 8;
+    *(int *)(pQVar4 + 8) = iVar3 + 0x128;
+    pQVar5 = (QString *)MBasicListItem::titleLabelWidget();
+    pDVar2 = QString("CommonTitleInverted");
+    MWidgetController::setStyleName(pQVar5);
+    pQVar5 = (QString *)MBasicListItem::subtitleLabelWidget();
+    pDVar2 = QString("CommonSubTitleInverted");
+    MWidgetController::setStyleName(pQVar5);
+    pDVar2 = QString("CommonPanelInverted");
+    MWidgetController::setStyleName(pQVar4);
+    MWidgetController::setLayoutPosition(pQVar4,5);
+  }
+  (**(code **)(*(int *)this + 0xc))(this,param_1,pQVar4);
+  return pQVar4;
+}
+
+// ===== 00023470 TimeZoneView::selectItem(QModelIndex const&)
+
+/* TimeZoneView::selectItem(QModelIndex const&) */
+
+void __thiscall TimeZoneView::TimeZoneView__selectItem(TimeZoneView *this,QModelIndex *param_1)
+
+{
+  
+  piVar2 = *(int **)(param_1 + 0xc);
+  if (piVar2 == (int *)0x0) {
+    local_28 = 0x80000000;
+    local_30[0] = 0;
+  }
+  else {
+    (**(code **)(*piVar2 + 0x44))(local_30,piVar2,param_1,0x22);
+  }
+  QVariant::toString();
+  QString::operator=((QString *)(this + 0x2c),(QString *)&local_1c);
+  QVariant::~QVariant((QVariant *)local_30);
+  MList::selectItem(*(QModelIndex **)(this + 0x24));
+  return;
+}
+
+// ===== 00023560 TimeZoneView::onItemClicked(QModelIndex const&)
+
+/* TimeZoneView::onItemClicked(QModelIndex const&) */
+
+void __thiscall TimeZoneView::TimeZoneView__onItemClicked(TimeZoneView *this,QModelIndex *param_1)
+
+{
+  
+  piVar3 = *(int **)(param_1 + 0xc);
+  if (piVar3 == (int *)0x0) {
+    local_28 = 0x80000000;
+    local_30[0] = 0;
+  }
+  else {
+    (**(code **)(*piVar3 + 0x44))(local_30,piVar3,param_1,0x22);
+  }
+  QVariant::toString();
+  QVariant::~QVariant((QVariant *)local_30);
+  iVar2 = QString::operator==((QString *)(this + 0x2c),(QString *)local_1c);
+  if (iVar2 == 0) {
+    QString::operator=((QString *)(this + 0x2c),(QString *)local_1c);
+    TimeZoneView__setDoneButtonEnabled(SUB41(this,0));
+  }
+  return;
+}
+
+// ===== 00023664 TimeZoneView::showTextEdit(bool)
+
+/* TimeZoneView::showTextEdit(bool) */
+
+void __thiscall TimeZoneView::TimeZoneView__showTextEdit(TimeZoneView *this,bool param_1)
+
+{
+  
+  iVar6 = 0x177fc;
+  MList::filtering();
+  iVar6 = iVar6 + 0x2368c;
+  pQVar2 = (QString *)MListFilter::editor();
+  piVar3 = (int *)TimeZoneView__getLayout();
+  if (piVar3 != (int *)0x0) {
+    iVar4 = (**(code **)(*piVar3 + 0x24))(piVar3,1);
+    if (iVar4 == 0) {
+      iVar4 = 0;
+    }
+    else {
+      iVar4 = __dynamic_cast(iVar4,*@typeinfo for QGraphicsLayoutItem,
+                             *@typeinfo for MTextEdit,0x10);
+    }
+    if (param_1) {
+      if (iVar4 == 0) {
+        MWidget::setVisible(SUB41(pQVar2,0));
+        QGraphicsLinearLayout::insertItem
+                  ((int)piVar3,(QGraphicsLayoutItem *)Elf32_Ehdr_00000000.e_ident_magic_str);
+        MWidgetController::setLayoutPosition(*(this + 0x24),2);
+      }
+    }
+    else if (iVar4 != 0) {
+      QGraphicsItem::setFocus(*(int *)(this + 0x24) + 8,7);
+      MWidget::setVisible(SUB41(pQVar2,0));
+      (**(code **)(*piVar3 + 0x28))(piVar3,1);
+      pDVar5 = QString("");
+      MTextEdit::setText(pQVar2);
+    }
+  }
+  return;
+}
+
+// ===== 000237cc TimeZoneView::retranslateUi()
+
+/* TimeZoneView::retranslateUi() */
+
+void __thiscall TimeZoneView::TimeZoneView__retranslateUi(TimeZoneView *this)
+
+{
+  
+  TimeZoneView__showTextEdit(this,false);
+  piVar2 = (int *)TimeZoneView__getLayout();
+  iVar5 = 0x1768c + 0x237fc;
+  iVar3 = (**(code **)(*piVar2 + 0x24))(piVar2,0);
+  if ((iVar3 != 0) &&
+     (pQVar4 = (QString *)
+               __dynamic_cast(iVar3,*@typeinfo for QGraphicsLayoutItem,
+                              *@typeinfo for TitleWidget,0x10), pQVar4 != (QString *)0x0)
+     ) {
+    qtTrId(&local_1c,**(int **)@QtnCommSettingsTimeZone);
+    MLabel::setText(pQVar4);
+  }
+  MSheet::headerWidget();
+  iVar3 = QMetaObject::cast(*(QObject **)@MBasicSheetHeader::staticMetaObject);
+  if (iVar3 != 0) {
+    pQVar4 = (QString *)MBasicSheetHeader::positiveAction();
+    qtTrId(&local_20,"qtn_comm_command_done");
+    QAction::setText(pQVar4);
+    pQVar4 = (QString *)MBasicSheetHeader::negativeAction();
+    qtTrId(&local_24,"qtn_comm_cancel");
+    QAction::setText(pQVar4);
+  }
+  return;
+}
+
+// ===== 000239b0 TimeZoneView::filteringVKBSlot()
+
+/* TimeZoneView::filteringVKBSlot() */
+
+void __thiscall TimeZoneView::TimeZoneView__filteringVKBSlot(TimeZoneView *this)
+
+{
+  
+  MList::filtering();
+  MListFilter::editor();
+  iVar1 = MWidget::isOnDisplay();
+  if (iVar1 == 0) {
+    TimeZoneView__showTextEdit(this,true);
+    MList::filtering();
+    iVar1 = MListFilter::editor();
+    QGraphicsItem::setFocus(iVar1 + 8,7);
+    return;
+  }
+  return;
+}
+
+// ===== 000239fc TimeZoneView::dismissEvent(MDismissEvent*)
+
+/* TimeZoneView::dismissEvent(MDismissEvent*) */
+
+void TimeZoneView::TimeZoneView__dismissEvent(MDismissEvent *param_1)
+
+{
+  TimeZoneView__showTextEdit((TimeZoneView *)param_1,false);
+  param_1[0x21] = (MDismissEvent)0x0;
+  return;
+}
+
+// ===== 00023a1c TimezoneContentItemCreator::formatText(QString) const
+
+/* TimezoneContentItemCreator::formatText(QString) const */
+
+undefined4 *
+TimezoneContentItemCreator::TimezoneContentItemCreator__formatText
+          (undefined4 *param_1,int param_2,undefined4 *param_3)
+
+{
+  
+  iVar3 = 0x17448 + 0x23a40;
+  local_24 = (Data *)*param_3;
+  if (*(int *)(*(int *)(param_2 + 0x18) + 8) == 0) {
+    *param_1 = local_24;
+  }
+  else {
+    pQVar2 = (QChar *)QString::indexOf((QString *)&local_24,param_2 + 0x18,0,0);
+    if (pQVar2 != (QChar *)0xffffffff) {
+      iVar4 = *(int *)(*(int *)(param_2 + 0x18) + 8);
+      local_28 = QString("</hi>");
+      QString::insert((int)&local_24,pQVar2 + iVar4,*(int *)(local_28 + 0xc));
+      local_2c = QString("<hi>");
+      QString::insert((int)&local_24,pQVar2,*(int *)(local_2c + 0xc));
+      local_30 = *(Data **)(param_2 + 0x14);
+      QString::append((QString *)&local_30);
+      QString::operator=((QString *)&local_24,(QString *)&local_30);
+    }
+    *param_1 = local_24;
+    *(int *)local_24 = iVar3 + -1;
+  }
+  return param_1;
+}
+
+// ===== 00023c78 TimeZoneView::hideEmptyTextEdit()
+
+/* TimeZoneView::hideEmptyTextEdit() */
+
+void __thiscall TimeZoneView::TimeZoneView__hideEmptyTextEdit(TimeZoneView *this)
+
+{
+  
+  iVar3 = 0x171f0 + 0x23c98;
+  MList::filtering();
+  iVar2 = MListFilter::enabled();
+  if (iVar2 != 0) {
+    MList::filtering();
+    MListFilter::editor();
+    MTextEdit::text();
+    if (**(int **)@QString::codecForCStrings == 0) {
+      local_2c = "";
+      iVar2 = QString::operator==((QString *)local_24,(QLatin1String *)&local_2c);
+    }
+    else {
+      QString::fromAscii(&local_28,"");
+      iVar2 = QString::operator==((QString *)local_24,(QString *)&local_28);
+    }
+    if (iVar2 != 0) {
+      TimeZoneView__showTextEdit(this,false);
+    }
+  }
+  return;
+}
+
+// ===== 00023dd4 TimeZoneView::hideVKB()
+
+/* TimeZoneView::hideVKB() */
+
+void __thiscall TimeZoneView::TimeZoneView__hideVKB(TimeZoneView *this)
+
+{
+  MInputMethodState::closeSoftwareInputPanel();
+  TimeZoneView__hideEmptyTextEdit(this);
+  QGraphicsItem::setFocus(*(int *)(this + 0x24) + 8,7);
+  return;
+}
+
+// ===== 00023e00 TimezoneContentItemCreator::updateCell(QModelIndex const&, MWidget*) const
+
+/* TimezoneContentItemCreator::updateCell(QModelIndex const&, MWidget*) const */
+
+void __thiscall
+TimezoneContentItemCreator::TimezoneContentItemCreator__updateCell
+          (TimezoneContentItemCreator *this,QModelIndex *param_1,MWidget *param_2)
+
+{
+  
+  if ((((param_2 != (MWidget *)0x0) && (-1 < *(int *)param_1)) && (-1 < *(int *)(param_1 + 4))) &&
+     ((*(int *)(param_1 + 0xc) != 0 &&
+      (pQVar2 = (QString *)QMetaObject::cast(*(QObject **)(0x17064 + 0x23e24 + @TimeZoneCell::staticMetaObject)),
+      pQVar2 != (QString *)0x0)))) {
+    piVar4 = *(int **)(param_1 + 0xc);
+    if (piVar4 == (int *)0x0) {
+      local_48 = 0x80000000;
+      local_50[0] = 0;
+    }
+    else {
+      (**(code **)(*piVar4 + 0x44))(local_50,piVar4,param_1,0);
+    }
+    QVariant::toStringList();
+    if (*(int *)local_2c[0] != 1) {
+      pDVar6 = local_2c[0] + *(int *)(local_2c[0] + 8) * 4 + 0x14;
+      pDVar3 = (Data *)QListData::detach((int)local_2c);
+      iVar8 = *(int *)(local_2c[0] + 8);
+      pDVar9 = local_2c[0] + iVar8 * 4 + 0x14;
+      pDVar7 = local_2c[0] + *(int *)(local_2c[0] + 0xc) * 4 + 0x14;
+      if (pDVar9 != pDVar7) {
+        if (pDVar9 != (Data *)0x0) {
+          piVar4 = *(int **)pDVar6;
+          *(int **)pDVar9 = piVar4;
+        }
+        pDVar5 = local_2c[0] + iVar8 * 4 + 0x18;
+        iVar8 = 4;
+        if (pDVar7 != pDVar5) {
+          if (-1 < (int)(pDVar7 + (-4 - (int)pDVar9)) * 0x20000000) goto LAB_00023f38;
+          while( true ) {
+            if (pDVar5 != (Data *)0x0) {
+              piVar4 = *(int **)(pDVar6 + iVar8);
+              *(int **)(pDVar9 + iVar8) = piVar4;
+            }
+            pDVar5 = pDVar5 + 4;
+            iVar8 = iVar8 + 4;
+            if (pDVar7 == pDVar5) break;
+LAB_00023f38:
+            if (pDVar5 != (Data *)0x0) {
+              piVar4 = *(int **)(pDVar6 + iVar8);
+              *(int **)(pDVar9 + iVar8) = piVar4;
+            }
+            pDVar5 = pDVar5 + 4;
+            iVar8 = iVar8 + 4;
+          }
+        }
+      }
+      if (iVar8 + -1 == 0) {
+        QList<QString>::QList_QString___free((QList<QString> *)local_2c,pDVar3);
+      }
+    }
+    local_30 = *(Data **)(local_2c[0] + *(int *)(local_2c[0] + 8) * 4 + 0x14);
+    TimezoneContentItemCreator__formatText(&local_34,this,&local_30);
+    MBasicListItem::setTitle(pQVar2);
+    if (*(int *)local_2c[0] != 1) {
+      pDVar6 = local_2c[0] + *(int *)(local_2c[0] + 8) * 4 + 0x14;
+      pDVar3 = (Data *)QListData::detach((int)local_2c);
+      iVar8 = *(int *)(local_2c[0] + 8);
+      pDVar9 = local_2c[0] + iVar8 * 4 + 0x14;
+      pDVar7 = local_2c[0] + *(int *)(local_2c[0] + 0xc) * 4 + 0x14;
+      if (pDVar9 != pDVar7) {
+        if (pDVar9 != (Data *)0x0) {
+          piVar4 = *(int **)pDVar6;
+          *(int **)pDVar9 = piVar4;
+        }
+        pDVar5 = local_2c[0] + iVar8 * 4 + 0x18;
+        iVar8 = 4;
+        if (pDVar7 != pDVar5) {
+          if (-1 < (int)(pDVar7 + (-4 - (int)pDVar9)) * 0x20000000) goto LAB_000240dc;
+          while( true ) {
+            if (pDVar5 != (Data *)0x0) {
+              piVar4 = *(int **)(pDVar6 + iVar8);
+              *(int **)(pDVar9 + iVar8) = piVar4;
+            }
+            pDVar5 = pDVar5 + 4;
+            iVar8 = iVar8 + 4;
+            if (pDVar7 == pDVar5) break;
+LAB_000240dc:
+            if (pDVar5 != (Data *)0x0) {
+              piVar4 = *(int **)(pDVar6 + iVar8);
+              *(int **)(pDVar9 + iVar8) = piVar4;
+            }
+            pDVar5 = pDVar5 + 4;
+            iVar8 = iVar8 + 4;
+          }
+        }
+      }
+      if (iVar8 + -1 == 0) {
+        QList<QString>::QList_QString___free((QList<QString> *)local_2c,pDVar3);
+      }
+    }
+    local_38 = *(Data **)(local_2c[0] + *(int *)(local_2c[0] + 8) * 4 + 0x18);
+    TimezoneContentItemCreator__formatText(&local_3c,this,&local_38);
+    MBasicListItem::setSubtitle(pQVar2);
+    if (local_2c[0] != (Data *)0x0) {
+      if (iVar8 + -1 == 0) {
+        QList<QString>::QList_QString___free((QList<QString> *)local_2c,local_2c[0]);
+      }
+    }
+    QVariant::~QVariant((QVariant *)local_50);
+  }
+  return;
+}
+
+// ===== 00024338 TimezoneContentItemCreator::TimezoneContentItemCreator()
+
+/* TimezoneContentItemCreator::TimezoneContentItemCreator() */
+
+TimezoneContentItemCreator * __thiscall
+TimezoneContentItemCreator::TimezoneContentItemCreator__TimezoneContentItemCreator
+          (TimezoneContentItemCreator *this)
+
+{
+  
+  iVar5 = @QString::shared_null;
+  iVar8 = 0x16b2c + 0x2435c;
+  piVar7 = *(int **)@QString::shared_null;
+  iVar2 = *(int *)@vtable for MAbstractCellCreator<TimeZoneCell>;
+  *(int **)(this + 0xc) = piVar7;
+  *(this + 8) = 0xbf800000;
+  *(int *)this = iVar2 + 8;
+  *(this + 4) = 0xbf800000;
+  *(int **)(this + 0x10) = piVar7;
+  pQVar3 = operator_new(0x20);
+  MBasicListItem::MBasicListItem((MBasicListItem *)pQVar3,1,0);
+  iVar2 = *(int *)@vtable for TimeZoneCell;
+  *(int *)(pQVar3 + 0x10) = iVar2 + 0x1c4;
+  *(int *)pQVar3 = iVar2 + 8;
+  *(int *)(pQVar3 + 8) = iVar2 + 0x128;
+  pQVar4 = (QString *)MBasicListItem::titleLabelWidget();
+  local_38 = QString("CommonTitleInverted");
+  MWidgetController::setStyleName(pQVar4);
+  pQVar4 = (QString *)MBasicListItem::subtitleLabelWidget();
+  local_3c = QString("CommonSubTitleInverted");
+  MWidgetController::setStyleName(pQVar4);
+  local_40 = QString("CommonPanelInverted");
+  MWidgetController::setStyleName(pQVar3);
+  uVar10 = QGraphicsLayoutItem::effectiveSizeHint(pQVar3 + 0x10,1);
+  iVar2 = *(int *)pQVar3;
+  *(undefined8 *)(this + 4) = uVar10;
+  (**(code **)(iVar2 + 0x10))(pQVar3);
+  piVar7 = *(int **)(iVar8 + iVar5);
+  iVar5 = *(int *)@vtable for TimezoneContentItemCreator;
+  *(int **)(this + 0x14) = piVar7;
+  *(int *)this = iVar5 + 8;
+  *(int **)(this + 0x18) = piVar7;
+  local_2c[0] = QString("CommonSingleTitleAccented");
+  MTheme::style("MLabelStyle",(QString *)local_2c);
+  iVar5 = QMetaObject::cast(*(QObject **)@MLabelStyle::staticMetaObject);
+  if (iVar5 != 0) {
+    MLabelStyle::color();
+    QColor::name();
+    iVar5 = *(int *)(local_30 + 8);
+    pcVar6 = "<style> hi { color: ";
+    QString::QString((QString *)&local_34,iVar5 + 0x4f,0);
+    if ((*(int *)local_34 != 1) || (pDVar9 = *(Data **)(local_34 + 0xc), pDVar9 != local_34 + 0x12))
+    {
+      QString::realloc();
+      pDVar9 = *(Data **)(local_34 + 0xc);
+    }
+    local_44 = pDVar9;
+    QAbstractConcatenable::convertFromAscii(pcVar6,0x15,(QChar **)&local_44);
+    iVar2 = *(int *)(local_30 + 8);
+    memcpy(local_44,*(void **)(local_30 + 0xc),iVar2 * 2);
+    local_44 = local_44 + iVar2 * 2;
+    QAbstractConcatenable::convertFromAscii("; font-weight: bold; text-decoration: underline; } </style>",0x3c,(QChar **)&local_44)
+    ;
+    if (iVar5 + 0x4f != (int)local_44 - (int)pDVar9 >> 1) {
+      QString::resize((int)&local_34);
+    }
+    QString::operator=((QString *)(this + 0x14),(QString *)&local_34);
+  }
+  return this;
+}
+
+// ===== 0002485c TimeZoneView::translateModelIndex(QModelIndex const&) const
+
+/* TimeZoneView::translateModelIndex(QModelIndex const&) const */
+
+QModelIndex * TimeZoneView::TimeZoneView__translateModelIndex(QModelIndex *param_1)
+
+{
+  
+  iVar7 = 0x1660c + 0x2487c;
+  iVar9 = in_r2[3];
+  local_2c[0] = *(int **)@QListData::shared_null;
+  iVar3 = MList::itemModel();
+  iVar2 = @MSortFilterProxyModel::staticMetaObject;
+  if (iVar3 != iVar9) {
+    local_30 = (MSortFilterProxyModel *)QMetaObject::cast(*(QObject **)@MSortFilterProxyModel::staticMetaObject);
+    if (local_30 != (MSortFilterProxyModel *)0x0) {
+      QList<MSortFilterProxyModel_const*>::QList_MSortFilterProxyModel_const____append
+                ((QList<MSortFilterProxyModel_const*> *)local_2c,&local_30);
+      iVar3 = QAbstractProxyModel::sourceModel();
+      if (iVar3 == iVar9) goto LAB_00024b14;
+      local_30 = (MSortFilterProxyModel *)QMetaObject::cast(*(QObject **)(iVar7 + iVar2));
+      if (local_30 != (MSortFilterProxyModel *)0x0) {
+        QList<MSortFilterProxyModel_const*>::QList_MSortFilterProxyModel_const____append
+                  ((QList<MSortFilterProxyModel_const*> *)local_2c,&local_30);
+        iVar3 = QAbstractProxyModel::sourceModel();
+        if (iVar3 == iVar9) goto LAB_00024b14;
+        local_30 = (MSortFilterProxyModel *)QMetaObject::cast(*(QObject **)(iVar7 + iVar2));
+        if (local_30 != (MSortFilterProxyModel *)0x0) {
+          QList<MSortFilterProxyModel_const*>::QList_MSortFilterProxyModel_const____append
+                    ((QList<MSortFilterProxyModel_const*> *)local_2c,&local_30);
+          iVar3 = QAbstractProxyModel::sourceModel();
+        }
+      }
+    }
+    if (iVar3 != iVar9) {
+      pQVar4 = operator_new(0x18);
+      local_38 = 2;
+      QTextStream::QTextStream(pQVar4,pQVar4 + 8);
+      piVar10 = *(int **)@QString::shared_null;
+      *(int **)(pQVar4 + 8) = piVar10;
+      iVar9 = "original timezone model not found in proxy chain";
+      pQVar4[0x15] = (QTextStream)0x1;
+      *(pQVar4 + 0xc) = 1;
+      *(pQVar4 + 0x10) = 1;
+      pQVar4[0x14] = (QTextStream)0x1;
+      local_34 = pQVar4;
+      QString::fromAscii(&local_3c,iVar7 + iVar9);
+      QTextStream::operator<<(pQVar4,(QString *)&local_3c);
+      if (iVar7 + -1 == 0) {
+        QString::free(local_3c);
+        if (local_34[0x14] == (QTextStream)0x0) goto LAB_00024a10;
+LAB_00024acc:
+        QTextStream::operator<<(local_34,' ');
+        iVar7 = *(int *)(local_34 + 0xc) + -1;
+        *(int *)(local_34 + 0xc) = iVar7;
+      }
+      else {
+        if (local_34[0x14] != (QTextStream)0x0) goto LAB_00024acc;
+LAB_00024a10:
+        iVar7 = *(int *)(local_34 + 0xc) + -1;
+        *(int *)(local_34 + 0xc) = iVar7;
+      }
+      if (iVar7 == 0) {
+        if (local_34[0x15] != (QTextStream)0x0) {
+          uVar8 = *(local_34 + 0x10);
+          QString::toLocal8Bit();
+          if ((*local_40 != 1) || (piVar10 = (int *)local_40[3], piVar10 != local_40 + 4)) {
+            QByteArray::realloc((int)&local_40);
+            piVar10 = (int *)local_40[3];
+          }
+          qt_message_output(uVar8,piVar10);
+        }
+        pQVar4 = local_34;
+        if (local_34 != (QTextStream *)0x0) {
+          piVar10 = *(int **)(local_34 + 8);
+          QTextStream::~QTextStream(pQVar4);
+          operator_delete(pQVar4);
+        }
+      }
+      *(param_1 + 4) = 0xffffffff;
+      *param_1 = 0xffffffff;
+      *(param_1 + 0xc) = 0;
+      *(param_1 + 8) = 0;
+      goto LAB_00024a88;
+    }
+  }
+LAB_00024b14:
+  if (local_2c[0][3] == local_2c[0][2]) {
+    uVar8 = in_r2[1];
+    uVar5 = in_r2[2];
+    uVar6 = in_r2[3];
+    *param_1 = *in_r2;
+    *(param_1 + 4) = uVar8;
+    *(param_1 + 8) = uVar5;
+    *(param_1 + 0xc) = uVar6;
+  }
+  else {
+    local_44 = in_r2[3];
+    local_50 = *in_r2;
+    uVar11 = (local_2c[0][3] + -1) - local_2c[0][2];
+    local_4c = in_r2[1];
+    local_48 = in_r2[2];
+    if (-1 < (int)uVar11) {
+      if (*local_2c[0] != 1) {
+        QList<MSortFilterProxyModel_const*>::QList_MSortFilterProxyModel_const____detach_helper
+                  ((int)local_2c);
+      }
+      (**(code **)(*(int *)local_2c[0][uVar11 + local_2c[0][2] + 5] + 0xa8))
+                (&local_60,(int *)local_2c[0][uVar11 + local_2c[0][2] + 5],&local_50);
+      local_44 = local_54;
+      local_48 = local_58;
+      iVar7 = uVar11 - 1;
+      local_58 = 0;
+      local_54 = 0;
+      local_50 = local_60;
+      local_4c = uStack_5c;
+      if (-1 < iVar7) {
+        if ((uVar11 & 1) == 0) goto LAB_00024c20;
+        if (*local_2c[0] != 1) {
+          QList<MSortFilterProxyModel_const*>::QList_MSortFilterProxyModel_const____detach_helper
+                    ((int)local_2c);
+        }
+        while( true ) {
+          (**(code **)(*(int *)local_2c[0][iVar7 + local_2c[0][2] + 5] + 0xa8))
+                    (&local_60,(int *)local_2c[0][iVar7 + local_2c[0][2] + 5],&local_50);
+          iVar7 = iVar7 + -1;
+          local_50 = local_60;
+          local_4c = uStack_5c;
+          local_48 = local_58;
+          local_44 = local_54;
+          if (iVar7 < 0) break;
+LAB_00024c20:
+          local_54 = 0;
+          local_58 = 0;
+          if (*local_2c[0] != 1) {
+            QList<MSortFilterProxyModel_const*>::QList_MSortFilterProxyModel_const____detach_helper
+                      ((int)local_2c);
+          }
+          (**(code **)(*(int *)local_2c[0][iVar7 + local_2c[0][2] + 5] + 0xa8))
+                    (&local_60,(int *)local_2c[0][iVar7 + local_2c[0][2] + 5],&local_50);
+          local_44 = local_54;
+          local_48 = local_58;
+          local_58 = 0;
+          iVar7 = iVar7 + -1;
+          local_54 = 0;
+          local_50 = local_60;
+          local_4c = uStack_5c;
+          if (*local_2c[0] != 1) {
+            QList<MSortFilterProxyModel_const*>::QList_MSortFilterProxyModel_const____detach_helper
+                      ((int)local_2c);
+          }
+        }
+      }
+      local_54 = 0;
+      local_58 = 0;
+    }
+    *param_1 = local_50;
+    *(param_1 + 8) = local_48;
+    *(param_1 + 0xc) = local_44;
+    *(param_1 + 4) = local_4c;
+    local_44 = 0;
+    local_48 = 0;
+  }
+LAB_00024a88:
+  if (local_2c[0] != (int *)0x0) {
+    if ((iVar7 + -1 == 0) && (*local_2c[0] == 0)) {
+      qFree(local_2c[0]);
+    }
+  }
+  return param_1;
+}
+
+// ===== 00024e80 TimeZoneView::indexOfCurrentTimeZone() const
+
+/* TimeZoneView::indexOfCurrentTimeZone() const */
+
+TimeZoneView * __thiscall TimeZoneView::TimeZoneView__indexOfCurrentTimeZone(TimeZoneView *this)
+
+{
+  
+  Settings::Settings__instance();
+  Settings::Settings__getTimezone();
+  TimeZoneModel::TimeZoneModel__instance();
+  TimeZoneModel::TimeZoneModel__getIndex((QString *)&local_2c);
+  if (((local_2c < 0) || (local_28 < 0)) || (local_20 == 0)) {
+    *(this + 4) = 0xffffffff;
+    *this = 0xffffffff;
+    *(this + 0xc) = 0;
+    *(this + 8) = 0;
+  }
+  else {
+    TimeZoneView__translateModelIndex((QModelIndex *)this);
+  }
+  local_20 = 0;
+  local_24 = 0;
+  return this;
+}
+
+// ===== 00024f78 TimeZoneView::liveFilteringTextChangedSlot()
+
+/* TimeZoneView::liveFilteringTextChangedSlot() */
+
+void __thiscall TimeZoneView::TimeZoneView__liveFilteringTextChangedSlot(TimeZoneView *this)
+
+{
+  
+  iVar6 = 0x15ef0 + 0x24f98;
+  MList::filtering();
+  MListFilter::editor();
+  MTextEdit::text();
+  iVar8 = "";
+  iVar7 = @QString::codecForCStrings;
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_44 = "";
+    iVar3 = QString::operator==((QString *)local_2c,(QLatin1String *)&local_44);
+joined_r0x00025368:
+    if (iVar3 == 0) goto LAB_00025018;
+LAB_000252fc:
+    MList::filtering();
+    MListFilter::editor();
+    iVar3 = MWidget::isOnDisplay();
+    if (iVar3 == 0) goto LAB_00025018;
+    bVar1 = true;
+  }
+  else {
+    QString::fromAscii(&local_40,"");
+    iVar3 = QString::operator==((QString *)local_2c,(QString *)&local_40);
+    if (iVar5 + -1 == 0) {
+      QString::free(local_40);
+      goto joined_r0x00025368;
+    }
+    if (iVar3 != 0) goto LAB_000252fc;
+LAB_00025018:
+    bVar1 = false;
+  }
+  if (bVar1) {
+    QTimer::singleShot(0x5dc,(QObject *)this,"1hideEmptyTextEdit()");
+    goto LAB_00025060;
+  }
+  MList::filtering();
+  MListFilter::editor();
+  MTextEdit::text();
+  if (**(int **)(iVar6 + iVar7) == 0) {
+    local_4c = iVar6 + iVar8;
+    iVar7 = QString::operator==((QString *)&local_30,(QLatin1String *)&local_4c);
+    if (iVar7 == 0) goto LAB_00025390;
+LAB_000252b8:
+    bVar1 = false;
+  }
+  else {
+    QString::fromAscii(&local_48,iVar6 + iVar8);
+    iVar7 = QString::operator==((QString *)&local_30,(QString *)&local_48);
+    if (iVar7 != 0) goto LAB_000252b8;
+LAB_00025390:
+    MList::filtering();
+    MListFilter::editor();
+    iVar7 = MWidget::isOnDisplay();
+    if (iVar7 != 0) goto LAB_000252b8;
+    bVar1 = true;
+  }
+  if (bVar1) {
+    TimeZoneView__showTextEdit(this,true);
+  }
+LAB_00025060:
+  iVar7 = *(int *)(this + 0x28);
+  MList::filtering();
+  MListFilter::editor();
+  MTextEdit::text();
+  QString::operator=((QString *)(iVar7 + 0x18),(QString *)&local_34);
+  local_3c = QString("\\+");
+  local_38 = QString("+");
+  QString::replace((QString *)(iVar7 + 0x18),&local_3c,&local_38,1);
+  MList::filtering();
+  MListFilter::proxy();
+  QSortFilterProxyModel::invalidate();
+  MList::itemModel();
+  pQVar4 = (QModelIndex *)QMetaObject::cast(*(QObject **)@TimeZoneModel::staticMetaObject);
+  if (pQVar4 != (QModelIndex *)0x0) {
+    MList::firstVisibleItem();
+    MList::lastVisibleItem();
+    TimeZoneModel::TimeZoneModel__updateData(pQVar4,aQStack_5c);
+    local_50 = 0;
+    local_64 = 0;
+    local_60 = 0;
+    local_54 = 0;
+  }
+  TimeZoneModel::TimeZoneModel__instance();
+  TimeZoneModel::TimeZoneModel__getIndex((QString *)&local_7c);
+  if ((((-1 < local_7c) && (-1 < local_78)) && (local_70 != 0)) &&
+     (((TimeZoneView__translateModelIndex((QModelIndex *)&local_8c), -1 < local_8c &&
+       (-1 < local_88)) && (local_80 != 0)))) {
+    MList::selectItem(*(QModelIndex **)(this + 0x24));
+  }
+  return;
+}
+
+// ===== 0002546c TimeZoneView::scrollToSelected()
+
+/* TimeZoneView::scrollToSelected() */
+
+void __thiscall TimeZoneView::TimeZoneView__scrollToSelected(TimeZoneView *this)
+
+{
+  
+  TimeZoneView__indexOfCurrentTimeZone((TimeZoneView *)&local_38);
+  iVar7 = 0x159e8 + 0x254a0;
+  if (((-1 < local_38) && (-1 < local_34)) && (local_2c != 0)) {
+    MList::scrollTo(*(this + 0x24),(TimeZoneView *)&local_38,1);
+    TimeZoneView__selectItem(this,(QModelIndex *)&local_38);
+    QGraphicsItem::setFocus(*(int *)(this + 0x24) + 8,7);
+    TimeZoneView__setDoneButtonEnabled(SUB41(this,0));
+    return;
+  }
+  pQVar4 = operator_new(0x18);
+  local_20 = 2;
+  QTextStream::QTextStream(pQVar4,pQVar4 + 8);
+  piVar6 = *(int **)@QString::shared_null;
+  *(int **)(pQVar4 + 8) = piVar6;
+  iVar3 = "unknown timezone to scroll to";
+  pQVar4[0x15] = (QTextStream)0x1;
+  *(pQVar4 + 0xc) = 1;
+  *(pQVar4 + 0x10) = 1;
+  pQVar4[0x14] = (QTextStream)0x1;
+  local_1c = pQVar4;
+  QString::fromAscii(&local_24,iVar7 + iVar3);
+  QTextStream::operator<<(pQVar4,(QString *)&local_24);
+  if (iVar7 + -1 == 0) {
+    QString::free(local_24);
+    QVar1 = local_1c[0x14];
+  }
+  else {
+    QVar1 = local_1c[0x14];
+  }
+  if (QVar1 == (QTextStream)0x0) {
+    iVar7 = *(int *)(local_1c + 0xc) + -1;
+    *(int *)(local_1c + 0xc) = iVar7;
+  }
+  else {
+    QTextStream::operator<<(local_1c,' ');
+    iVar7 = *(int *)(local_1c + 0xc) + -1;
+    *(int *)(local_1c + 0xc) = iVar7;
+  }
+  if (iVar7 == 0) {
+    if (local_1c[0x15] != (QTextStream)0x0) {
+      uVar5 = *(local_1c + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_28 != 1) || (piVar6 = (int *)local_28[3], piVar6 != local_28 + 4)) {
+        QByteArray::realloc((int)&local_28);
+        piVar6 = (int *)local_28[3];
+      }
+      qt_message_output(uVar5,piVar6);
+    }
+    pQVar4 = local_1c;
+    if (local_1c != (QTextStream *)0x0) {
+      piVar6 = *(int **)(local_1c + 8);
+      QTextStream::~QTextStream(pQVar4);
+      operator_delete(pQVar4);
+    }
+  }
+  return;
+}
+
+// ===== 0002578c TimezoneContentItemCreator::TimezoneContentItemCreator()
+
+/* TimezoneContentItemCreator::TimezoneContentItemCreator() */
+
+TimezoneContentItemCreator * __thiscall
+TimezoneContentItemCreator::TimezoneContentItemCreator__TimezoneContentItemCreator
+          (TimezoneContentItemCreator *this)
+
+{
+  
+  iVar5 = @QString::shared_null;
+  iVar8 = 0x156d8 + 0x257b0;
+  piVar7 = *(int **)@QString::shared_null;
+  iVar2 = *(int *)@vtable for MAbstractCellCreator<TimeZoneCell>;
+  *(int **)(this + 0xc) = piVar7;
+  *(this + 8) = 0xbf800000;
+  *(int *)this = iVar2 + 8;
+  *(this + 4) = 0xbf800000;
+  *(int **)(this + 0x10) = piVar7;
+  pQVar3 = operator_new(0x20);
+  MBasicListItem::MBasicListItem((MBasicListItem *)pQVar3,1,0);
+  iVar2 = *(int *)@vtable for TimeZoneCell;
+  *(int *)(pQVar3 + 0x10) = iVar2 + 0x1c4;
+  *(int *)pQVar3 = iVar2 + 8;
+  *(int *)(pQVar3 + 8) = iVar2 + 0x128;
+  pQVar4 = (QString *)MBasicListItem::titleLabelWidget();
+  local_38 = QString("CommonTitleInverted");
+  MWidgetController::setStyleName(pQVar4);
+  pQVar4 = (QString *)MBasicListItem::subtitleLabelWidget();
+  local_3c = QString("CommonSubTitleInverted");
+  MWidgetController::setStyleName(pQVar4);
+  local_40 = QString("CommonPanelInverted");
+  MWidgetController::setStyleName(pQVar3);
+  uVar10 = QGraphicsLayoutItem::effectiveSizeHint(pQVar3 + 0x10,1);
+  iVar2 = *(int *)pQVar3;
+  *(undefined8 *)(this + 4) = uVar10;
+  (**(code **)(iVar2 + 0x10))(pQVar3);
+  piVar7 = *(int **)(iVar8 + iVar5);
+  iVar5 = *(int *)@vtable for TimezoneContentItemCreator;
+  *(int **)(this + 0x14) = piVar7;
+  *(int *)this = iVar5 + 8;
+  *(int **)(this + 0x18) = piVar7;
+  local_2c[0] = QString("CommonSingleTitleAccented");
+  MTheme::style("MLabelStyle",(QString *)local_2c);
+  iVar5 = QMetaObject::cast(*(QObject **)@MLabelStyle::staticMetaObject);
+  if (iVar5 != 0) {
+    MLabelStyle::color();
+    QColor::name();
+    iVar5 = *(int *)(local_30 + 8);
+    pcVar6 = "<style> hi { color: ";
+    QString::QString((QString *)&local_34,iVar5 + 0x4f,0);
+    if ((*(int *)local_34 != 1) || (pDVar9 = *(Data **)(local_34 + 0xc), pDVar9 != local_34 + 0x12))
+    {
+      QString::realloc();
+      pDVar9 = *(Data **)(local_34 + 0xc);
+    }
+    local_44 = pDVar9;
+    QAbstractConcatenable::convertFromAscii(pcVar6,0x15,(QChar **)&local_44);
+    iVar2 = *(int *)(local_30 + 8);
+    memcpy(local_44,*(void **)(local_30 + 0xc),iVar2 * 2);
+    local_44 = local_44 + iVar2 * 2;
+    QAbstractConcatenable::convertFromAscii("; font-weight: bold; text-decoration: underline; } </style>",0x3c,(QChar **)&local_44)
+    ;
+    if (iVar5 + 0x4f != (int)local_44 - (int)pDVar9 >> 1) {
+      QString::resize((int)&local_34);
+    }
+    QString::operator=((QString *)(this + 0x14),(QString *)&local_34);
+  }
+  return this;
+}
+
+// ===== 00025cb0 TimeZoneView::initWidget()
+
+/* TimeZoneView::initWidget() */
+
+void __thiscall TimeZoneView::TimeZoneView__initWidget(TimeZoneView *this)
+
+{
+  
+  iVar8 = 0x151bc + 0x25ccc;
+  local_2c = QString("Inverted");
+  MWidgetController::setStyleName((QString *)this);
+  local_30 = 0;
+  pQVar2 = operator_new(0x18);
+  QGraphicsWidget::QGraphicsWidget((QGraphicsWidget *)pQVar2,0,&local_30);
+  pQVar3 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar3,2,0);
+  QGraphicsLayout::setContentsMargins(@dynamic_3ad28,@dynamic_3ad28,@dynamic_3ad28,@dynamic_3ad28);
+  QGraphicsWidget::setLayout(pQVar2);
+  this_00 = operator_new(0x1c);
+  MPannableViewport::MPannableViewport(this_00,(QGraphicsItem *)0x0);
+  qtTrId(&local_34,**(int **)@QtnCommSettingsTimeZone);
+  local_38 = QString("CommonHeaderInverted");
+  this_01 = operator_new(0x1c);
+  MLabel::MLabel(this_01,(QString *)&local_34,(QGraphicsItem *)0x0);
+  iVar6 = *(int *)@vtable for TitleWidget;
+  *(int *)(this_01 + 0x10) = iVar6 + 0x1bc;
+  *(int *)this_01 = iVar6 + 8;
+  *(int *)(this_01 + 8) = iVar6 + 0x120;
+  MLabel::setWordWrap(SUB41(this_01,0));
+  MWidgetController::setStyleName((QString *)this_01);
+  MLabel::setAlignment(this_01);
+  QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
+  this_02 = operator_new(0x1c);
+  MStylableWidget::MStylableWidget(this_02,(QGraphicsItem *)0x0);
+  iVar6 = "CommonSmallSpacer";
+  QGraphicsLayoutItem::setSizePolicy(this_02 + 0x10,7,7,1);
+  local_3c = (Data *)QString::fromAscii_helper((iVar8 + iVar6),-1);
+  MWidgetController::setStyleName((QString *)this_02);
+  QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
+  this_03 = operator_new(0x1c);
+  MList::MList(this_03,(QGraphicsItem *)0x0);
+  iVar6 = "TimeZoneViewMList";
+  iVar7 = *(int *)this_03;
+  *(MList **)(this + 0x24) = this_03;
+  pcVar10 = *(code **)(iVar7 + 0xac);
+  local_40 = (Data *)QString::fromAscii_helper((iVar8 + iVar6),-1);
+  (*pcVar10)(this_03,&local_40);
+  pQVar9 = *(QString **)(this + 0x24);
+  pDVar4 = QString("CommonListInverted");
+  MWidgetController::setStyleName(pQVar9);
+  this_04 = operator_new(0x1c);
+  TimezoneContentItemCreator::TimezoneContentItemCreator__TimezoneContentItemCreator(this_04);
+  *(TimezoneContentItemCreator **)(this + 0x28) = this_04;
+  MList::setCellCreator(*(MCellCreator **)(this + 0x24));
+  MList::setSelectionMode(*(this + 0x24),1);
+  bVar1 = (bool)TimeZoneModel::TimeZoneModel__instance();
+  MList::setShowGroups(SUB41(*(this + 0x24),0));
+  MAbstractItemModel::setGrouped(bVar1);
+  QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
+  MPannableViewport::setWidget((QGraphicsWidget *)this_00);
+  MSheet::setCentralWidget((QGraphicsWidget *)this);
+  TimeZoneView__addHeader(this);
+  connect(*(this + 0x24),"2itemClicked (QModelIndex)",this,"1onItemClicked (QModelIndex)",0);
+  MList::filtering();
+  uVar5 = MListFilter::editor();
+  connect(uVar5,"2returnPressed()",this,"1hideVKB()",0);
+  return;
+}
+
+// ===== 000261e0 TimeZoneView::TimeZoneView()
+
+/* TimeZoneView::TimeZoneView() */
+
+TimeZoneView * __thiscall TimeZoneView::TimeZoneView__TimeZoneView(TimeZoneView *this)
+
+{
+  
+  iVar4 = 0x14c88;
+  MSheet::MSheet((MSheet *)this);
+  iVar3 = @vtable for TimeZoneView;
+  iVar2 = @QString::shared_null;
+  this[0x21] = (TimeZoneView)0x0;
+  piVar5 = *(int **)(iVar4 + 0x26200 + iVar2);
+  iVar4 = *(int *)(iVar4 + 0x26200 + iVar3);
+  *(int **)(this + 0x2c) = piVar5;
+  *(int *)(this + 0x10) = iVar4 + 0x1cc;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 8) = iVar4 + 0x130;
+  TimeZoneView__initWidget(this);
+  return this;
+}
+
+// ===== 00026278 TimeZoneView::TimeZoneView()
+
+/* TimeZoneView::TimeZoneView() */
+
+TimeZoneView * __thiscall TimeZoneView::TimeZoneView__TimeZoneView(TimeZoneView *this)
+
+{
+  
+  iVar4 = 0x14bf0;
+  MSheet::MSheet((MSheet *)this);
+  iVar3 = @vtable for TimeZoneView;
+  iVar2 = @QString::shared_null;
+  this[0x21] = (TimeZoneView)0x0;
+  piVar5 = *(int **)(iVar4 + 0x26298 + iVar2);
+  iVar4 = *(int *)(iVar4 + 0x26298 + iVar3);
+  *(int **)(this + 0x2c) = piVar5;
+  *(int *)(this + 0x10) = iVar4 + 0x1cc;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 8) = iVar4 + 0x130;
+  TimeZoneView__initWidget(this);
+  return this;
+}
+
+// ===== 00026310 MCellCreator::~MCellCreator()
+
+/* MCellCreator::~MCellCreator() */
+
+void __thiscall MCellCreator::MCellCreator__D_MCellCreator(MCellCreator *this)
+
+{
+  *(int *)this = *(int *)(0x14b68 + 0x26320 + @vtable for MCellCreator) + 8;
+  return;
+}
+
+// ===== 00026344 MAbstractCellCreator<TimeZoneCell>::cellSize() const
+
+/* MAbstractCellCreator<TimeZoneCell>::cellSize() const */
+
+undefined8 __thiscall
+MAbstractCellCreator<TimeZoneCell>::MAbstractCellCreator_TimeZoneCell___cellSize
+          (MAbstractCellCreator<TimeZoneCell> *this)
+
+{
+  return *(undefined8 *)(this + 4);
+}
+
+// ===== 00026374 MCellCreator::~MCellCreator()
+
+/* MCellCreator::~MCellCreator() */
+
+MCellCreator * __thiscall MCellCreator::MCellCreator__D_MCellCreator(MCellCreator *this)
+
+{
+  *(int *)this = *(int *)(0x14b00 + 0x26388 + @vtable for MCellCreator) + 8;
+  operator_delete(this);
+  return this;
+}
+
+// ===== 000263ac QList<MSortFilterProxyModel const*>::append(MSortFilterProxyModel const* const&)
+
+/* QList<MSortFilterProxyModel const*>::append(MSortFilterProxyModel const* const&) */
+
+void __thiscall
+QList<MSortFilterProxyModel_const*>::QList_MSortFilterProxyModel_const____append
+          (QList<MSortFilterProxyModel_const*> *this,MSortFilterProxyModel **param_1)
+
+{
+  
+  piVar5 = *(int **)this;
+  if (*piVar5 == 1) {
+    pMVar8 = *param_1;
+    puVar3 = QListData::append();
+    *puVar3 = pMVar8;
+  }
+  else {
+    local_24[0] = 0x7fffffff;
+    iVar7 = piVar5[2];
+    piVar2 = (int *)QListData::detach_grow((int *)this,(int)local_24);
+    iVar6 = *(int *)this;
+    piVar5 = piVar5 + iVar7 + 5;
+    __n = local_24[0] * 4;
+    iVar7 = *(int *)(iVar6 + 8) + 4;
+    __dest = (int *)(iVar6 + iVar7 * 4 + 4);
+    if ((piVar5 != __dest) && (3 < (int)__n)) {
+      memcpy(__dest,piVar5,__n);
+      iVar6 = *(int *)this;
+      __n = local_24[0] << 2;
+      iVar7 = *(int *)(iVar6 + 8) + 4;
+    }
+    __dest_00 = (void *)(iVar6 + iVar7 * 4 + local_24[0] * 4 + 8);
+    if ((__dest_00 != (void *)((int)piVar5 + __n)) &&
+       (uVar4 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14) - (int)__dest_00, 3 < (int)uVar4)) {
+      memcpy(__dest_00,(void *)((int)piVar5 + __n),uVar4 & 0xfffffffc);
+    }
+    if ((iVar6 + -1 == 0) && (*piVar2 == 0)) {
+      qFree(piVar2);
+    }
+    *(MSortFilterProxyModel **)
+     (*(int *)this + *(int *)(*(int *)this + 8) * 4 + 0x14 + local_24[0] * 4) = *param_1;
+  }
+  return;
+}
+
+// ===== 00026500 QList<MSortFilterProxyModel const*>::detach_helper(int)
+
+/* QList<MSortFilterProxyModel const*>::detach_helper(int) */
+
+void QList<MSortFilterProxyModel_const*>::QList_MSortFilterProxyModel_const____detach_helper
+               (int param_1)
+
+{
+  
+  iVar5 = *(int *)param_1;
+  iVar3 = *(int *)(iVar5 + 8);
+  piVar2 = (int *)QListData::detach(param_1);
+  iVar6 = *(int *)param_1;
+  __src = (void *)(iVar5 + iVar3 * 4 + 0x14);
+  __dest = (void *)(iVar6 + *(int *)(iVar6 + 8) * 4 + 0x14);
+  if ((__src != __dest) &&
+     (uVar4 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14) - (int)__dest, 3 < (int)uVar4)) {
+    memcpy(__dest,__src,uVar4 & 0xfffffffc);
+  }
+  if (iVar3 + -1 != 0) {
+    return;
+  }
+  if (*piVar2 == 0) {
+    qFree(piVar2);
+    return;
+  }
+  return;
+}
+
+// ===== 00026594 MAbstractCellCreator<TimeZoneCell>::~MAbstractCellCreator()
+
+/* MAbstractCellCreator<TimeZoneCell>::~MAbstractCellCreator() */
+
+MAbstractCellCreator<TimeZoneCell> * __thiscall
+MAbstractCellCreator<TimeZoneCell>::MAbstractCellCreator_TimeZoneCell___D_MAbstractCellCreator
+          (MAbstractCellCreator<TimeZoneCell> *this)
+
+{
+  
+  iVar4 = 0x148dc + 0x265ac;
+  piVar3 = *(int **)(this + 0x10);
+  *(int *)this = *(int *)@vtable for MAbstractCellCreator<TimeZoneCell> + 8;
+  piVar3 = *(int **)(this + 0xc);
+  *(int *)this = *(int *)@vtable for MCellCreator + 8;
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00026668 MAbstractCellCreator<TimeZoneCell>::~MAbstractCellCreator()
+
+/* MAbstractCellCreator<TimeZoneCell>::~MAbstractCellCreator() */
+
+MAbstractCellCreator<TimeZoneCell> * __thiscall
+MAbstractCellCreator<TimeZoneCell>::MAbstractCellCreator_TimeZoneCell___D_MAbstractCellCreator
+          (MAbstractCellCreator<TimeZoneCell> *this)
+
+{
+  
+  iVar4 = 0x14808 + 0x26680;
+  piVar3 = *(int **)(this + 0x10);
+  *(int *)this = *(int *)@vtable for MAbstractCellCreator<TimeZoneCell> + 8;
+  piVar3 = *(int **)(this + 0xc);
+  if (iVar2 + -1 == 0) {
+    QString::free(*(Data **)(this + 0xc));
+    *(int *)this = *(int *)@vtable for MCellCreator + 8;
+    return this;
+  }
+  *(int *)this = *(int *)@vtable for MCellCreator + 8;
+  return this;
+}
+
+// ===== 00026748 MAbstractCellCreator<TimeZoneCell>::~MAbstractCellCreator()
+
+/* MAbstractCellCreator<TimeZoneCell>::~MAbstractCellCreator() */
+
+MAbstractCellCreator<TimeZoneCell> * __thiscall
+MAbstractCellCreator<TimeZoneCell>::MAbstractCellCreator_TimeZoneCell___D_MAbstractCellCreator
+          (MAbstractCellCreator<TimeZoneCell> *this)
+
+{
+  
+  iVar4 = 0x14728 + 0x26760;
+  piVar3 = *(int **)(this + 0x10);
+  *(int *)this = *(int *)@vtable for MAbstractCellCreator<TimeZoneCell> + 8;
+  piVar3 = *(int **)(this + 0xc);
+  if (iVar2 + -1 == 0) {
+    QString::free(*(Data **)(this + 0xc));
+    *(int *)this = *(int *)@vtable for MCellCreator + 8;
+    return this;
+  }
+  *(int *)this = *(int *)@vtable for MCellCreator + 8;
+  return this;
+}
+
+// ===== 00026828 TimezoneContentItemCreator::~TimezoneContentItemCreator()
+
+/* TimezoneContentItemCreator::~TimezoneContentItemCreator() */
+
+TimezoneContentItemCreator * __thiscall
+TimezoneContentItemCreator::TimezoneContentItemCreator__D_TimezoneContentItemCreator
+          (TimezoneContentItemCreator *this)
+
+{
+  
+  iVar4 = 0x14648 + 0x26840;
+  piVar3 = *(int **)(this + 0x18);
+  *(int *)this = *(int *)@vtable for TimezoneContentItemCreator + 8;
+  piVar3 = *(int **)(this + 0x14);
+  piVar3 = *(int **)(this + 0x10);
+  *(int *)this = *(int *)@vtable for MAbstractCellCreator<TimeZoneCell> + 8;
+  piVar3 = *(int **)(this + 0xc);
+  *(int *)this = *(int *)@vtable for MCellCreator + 8;
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0002698c TimezoneContentItemCreator::~TimezoneContentItemCreator()
+
+/* TimezoneContentItemCreator::~TimezoneContentItemCreator() */
+
+TimezoneContentItemCreator * __thiscall
+TimezoneContentItemCreator::TimezoneContentItemCreator__D_TimezoneContentItemCreator
+          (TimezoneContentItemCreator *this)
+
+{
+  
+  iVar4 = 0x144e4 + 0x269a4;
+  piVar3 = *(int **)(this + 0x18);
+  *(int *)this = *(int *)@vtable for TimezoneContentItemCreator + 8;
+  piVar3 = *(int **)(this + 0x14);
+  piVar3 = *(int **)(this + 0x10);
+  *(int *)this = *(int *)@vtable for MAbstractCellCreator<TimeZoneCell> + 8;
+  piVar3 = *(int **)(this + 0xc);
+  if (iVar2 + -1 == 0) {
+    QString::free(*(Data **)(this + 0xc));
+    *(int *)this = *(int *)@vtable for MCellCreator + 8;
+    return this;
+  }
+  *(int *)this = *(int *)@vtable for MCellCreator + 8;
+  return this;
+}
+
+// ===== 00026afc MAbstractCellCreator<TimeZoneCell>::createCell(QModelIndex const&, MWidgetRecycler&) const
+
+/* MAbstractCellCreator<TimeZoneCell>::createCell(QModelIndex const&, MWidgetRecycler&) const */
+
+QString * __thiscall
+MAbstractCellCreator<TimeZoneCell>::MAbstractCellCreator_TimeZoneCell___createCell
+          (MAbstractCellCreator<TimeZoneCell> *this,QModelIndex *param_1,MWidgetRecycler *param_2)
+
+{
+  
+  iVar6 = 0x1436c + 0x26b1c;
+  pDVar2 = (Data *)QString::fromAscii_helper(*(char **)(*(int *)@TimeZoneCell::staticMetaObject + 4),-1);
+  pQVar3 = (QString *)MWidgetRecycler::take((QString *)param_2);
+  if (pQVar3 == (QString *)0x0) {
+    pQVar3 = operator_new(0x20);
+    MBasicListItem::MBasicListItem((MBasicListItem *)pQVar3,1,0);
+    iVar5 = *(int *)@vtable for TimeZoneCell;
+    *(int *)(pQVar3 + 0x10) = iVar5 + 0x1c4;
+    *(int *)pQVar3 = iVar5 + 8;
+    *(int *)(pQVar3 + 8) = iVar5 + 0x128;
+    pQVar4 = (QString *)MBasicListItem::titleLabelWidget();
+    pDVar2 = QString("CommonTitleInverted");
+    MWidgetController::setStyleName(pQVar4);
+    pQVar4 = (QString *)MBasicListItem::subtitleLabelWidget();
+    pDVar2 = QString("CommonSubTitleInverted");
+    MWidgetController::setStyleName(pQVar4);
+    pDVar2 = QString("CommonPanelInverted");
+    MWidgetController::setStyleName(pQVar3);
+    if (*(int *)(*(int *)(this + 0xc) + 8) != 0) {
+      MWidgetController::setViewType(pQVar3);
+    }
+    if (*(int *)(*(int *)(this + 0x10) + 8) != 0) {
+      (**(code **)(*(int *)pQVar3 + 0xac))(pQVar3,this + 0x10);
+    }
+  }
+  (**(code **)(*(int *)this + 0xc))(this,param_1,pQVar3);
+  return pQVar3;
+}
+

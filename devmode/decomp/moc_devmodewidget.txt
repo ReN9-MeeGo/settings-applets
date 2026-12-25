@@ -1,0 +1,179 @@
+// ===== 0000f4d0 DevModeWidget::metaObject() const
+
+/* DevModeWidget::metaObject() const */
+
+int __thiscall DevModeWidget::DevModeWidget__metaObject(DevModeWidget *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(46088 + 0xf4e8 + @DevModeWidget::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0000f510 MousePressLabel::metaObject() const
+
+/* MousePressLabel::metaObject() const */
+
+int __thiscall MousePressLabel::MousePressLabel__metaObject(MousePressLabel *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(46024 + 0xf528 + @MousePressLabel::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0000f550 MousePressLabel::qt_metacall(QMetaObject::Call, int, void**)
+
+/* MousePressLabel::qt_metacall(QMetaObject::Call, int, void**) */
+
+int MousePressLabel::MousePressLabel__qt_metacall(MousePressLabel *param_1,int param_2)
+
+{
+  
+  iVar1 = MLabel::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 1) {
+      iVar1 = -2;
+      MousePressLabel__itemButtonNotificationClosed(param_1);
+    }
+    else if (iVar1 == 2) {
+      iVar1 = -1;
+      MousePressLabel__installAborted(param_1);
+    }
+    else {
+      if (iVar1 == 0) {
+        MousePressLabel__itemButtonPressed(SUB41(param_1,0));
+      }
+      iVar1 = iVar1 + -3;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 0000f5cc MousePressLabel::qt_metacast(char const*)
+
+/* MousePressLabel::qt_metacast(char const*) */
+
+void __thiscall MousePressLabel::MousePressLabel__qt_metacast(MousePressLabel *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(45836 + 0xf5e4 + "MousePressLabel"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_0001accc)(this,param_1);
+  return;
+}
+
+// ===== 0000f618 DevModeWidget::operationAborted()
+
+/* DevModeWidget::operationAborted() */
+
+void __thiscall DevModeWidget::DevModeWidget__operationAborted(DevModeWidget *this)
+
+{
+  (*(code *)PTR_activate_0001a924)(this,*(45760 + 0xf630 + @DevModeWidget::staticMetaObject),0,0);
+  return;
+}
+
+// ===== 0000f64c DevModeWidget::qt_metacall(QMetaObject::Call, int, void**)
+
+/* DevModeWidget::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+DevModeWidget::DevModeWidget__qt_metacall
+          (DevModeWidget *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar2 = MWidgetController::qt_metacall();
+  if ((-1 < iVar2) && (param_2 == 0)) {
+    switch(iVar2) {
+    case 0:
+      iVar2 = iVar2 + -8;
+      DevModeWidget__operationAborted(this);
+      break;
+    case 1:
+      iVar2 = iVar2 + -8;
+      DevModeWidget__devmodeSwitchToggled(this,*(bool *)*(param_4 + 4));
+      break;
+    case 2:
+      iVar2 = iVar2 + -8;
+      DevModeWidget__masterSwitchNotificationClosed(this);
+      break;
+    case 3:
+      local_24 = (int *)**(undefined4 **)(param_4 + 4);
+      local_28 = (int *)**(undefined4 **)(param_4 + 8);
+      DevModeWidget__dbusDevmodeSignal(this,(QString *)&local_24,(QString *)&local_28);
+      QString::QString__D_QString((QString *)&local_28);
+      iVar2 = iVar2 + -8;
+      QString::QString__D_QString((QString *)&local_24);
+      break;
+    case 4:
+      local_2c = (int *)**(undefined4 **)(param_4 + 4);
+      local_30 = (int *)**(undefined4 **)(param_4 + 8);
+      local_34 = (int *)**(undefined4 **)(param_4 + 0xc);
+      DevModeWidget__dbusOperationProgress
+                (this,(QString *)&local_2c,(QString *)&local_30,(QString *)&local_34,
+                 **(undefined4 **)(param_4 + 0x10));
+      QString::QString__D_QString((QString *)&local_34);
+      QString::QString__D_QString((QString *)&local_30);
+      iVar2 = iVar2 + -8;
+      QString::QString__D_QString((QString *)&local_2c);
+      break;
+    case 5:
+      local_38 = (int *)**(undefined4 **)(param_4 + 4);
+      local_3c = (int *)**(undefined4 **)(param_4 + 8);
+      local_40 = (int *)**(undefined4 **)(param_4 + 0xc);
+      local_44 = (int *)**(undefined4 **)(param_4 + 0x10);
+      DevModeWidget__dbusOperationComplete
+                (this,(QString *)&local_38,(QString *)&local_3c,(QString *)&local_40,
+                 (QString *)&local_44,**(undefined1 **)(param_4 + 0x14));
+      QString::QString__D_QString((QString *)&local_44);
+      QString::QString__D_QString((QString *)&local_40);
+      QString::QString__D_QString((QString *)&local_3c);
+      QString::QString__D_QString((QString *)&local_38);
+    default:
+      iVar2 = iVar2 + -8;
+      break;
+    case 6:
+      iVar2 = iVar2 + -8;
+      DevModeWidget__enableAborted(this);
+      break;
+    case 7:
+      iVar2 = iVar2 + -8;
+      DevModeWidget__disableAborted(this);
+    }
+  }
+  return iVar2;
+}
+
+// ===== 0000f998 DevModeWidget::qt_metacast(char const*)
+
+/* DevModeWidget::qt_metacast(char const*) */
+
+void __thiscall DevModeWidget::DevModeWidget__qt_metacast(DevModeWidget *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(44864 + "MousePressLabel" + 0xfa0c));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_0001ab2c)(this,param_1);
+  return;
+}
+

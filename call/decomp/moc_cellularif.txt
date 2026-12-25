@@ -1,0 +1,610 @@
+// ===== 000544e8 CellularIf::metaObject() const
+
+/* CellularIf::metaObject() const */
+
+int __thiscall CellularIf::CellularIf__metaObject(CellularIf *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x1b420 + 0x54500 + @CellularIf::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00054528 CellularIf::requeueCellularAction()
+
+/* CellularIf::requeueCellularAction() */
+
+void __thiscall CellularIf::CellularIf__requeueCellularAction(CellularIf *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1b3e0 + 0x54540 + @CellularIf::staticMetaObject),0xd,
+             (void **)0x0);
+  return;
+}
+
+// ===== 0005455c CellularIf::checkFailed()
+
+/* CellularIf::checkFailed() */
+
+void __thiscall CellularIf::CellularIf__checkFailed(CellularIf *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1b3ac + 0x54574 + @CellularIf::staticMetaObject),0xc,
+             (void **)0x0);
+  return;
+}
+
+// ===== 00054590 CellularIf::errorOccured(QString)
+
+/* CellularIf::errorOccured(QString) */
+
+void __thiscall CellularIf::CellularIf__errorOccured(CellularIf *this,undefined4 param_2)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_2;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1b370 + 0x545b0 + @CellularIf::staticMetaObject),0xb,&local_10)
+  ;
+  return;
+}
+
+// ===== 000545d4 CellularIf::clipCheckComplete(bool, CellularIfConstants::SSError)
+
+/* CellularIf::clipCheckComplete(bool, CellularIfConstants::SSError) */
+
+void __thiscall
+CellularIf::CellularIf__clipCheckComplete(CellularIf *this,undefined1 param_1,undefined4 param_3)
+
+{
+  
+  local_10 = local_19;
+  local_14 = (void *)0x0;
+  local_c = &local_20;
+  local_20 = param_3;
+  local_19[0] = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1b32c + 0x545f4 + @CellularIf::staticMetaObject),10,&local_14);
+  return;
+}
+
+// ===== 0005462c CellularIf::clirCheckComplete(CellularIfConstants::ClirStatus, CellularIfConstants::SSError)
+
+/* CellularIf::clirCheckComplete(CellularIfConstants::ClirStatus, CellularIfConstants::SSError) */
+
+void __thiscall
+CellularIf::CellularIf__clirCheckComplete(CellularIf *this,undefined4 param_2,undefined4 param_3)
+
+{
+  
+  local_10 = local_1c;
+  local_14 = (void *)0x0;
+  local_c = &local_20;
+  local_20 = param_3;
+  local_1c[0] = param_2;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1b2d4 + 0x5464c + @CellularIf::staticMetaObject),9,&local_14);
+  return;
+}
+
+// ===== 00054684 CellularIf::callWaitingCancelComplete(bool)
+
+/* CellularIf::callWaitingCancelComplete(bool) */
+
+void __thiscall CellularIf::CellularIf__callWaitingCancelComplete(CellularIf *this,bool param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_11;
+  local_11 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1b27c + 0x546a4 + @CellularIf::staticMetaObject),8,&local_10);
+  return;
+}
+
+// ===== 000546d0 CellularIf::callWaitingActivateComplete(bool)
+
+/* CellularIf::callWaitingActivateComplete(bool) */
+
+void __thiscall CellularIf::CellularIf__callWaitingActivateComplete(CellularIf *this,bool param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_11;
+  local_11 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1b230 + 0x546f0 + @CellularIf::staticMetaObject),7,&local_10);
+  return;
+}
+
+// ===== 0005471c CellularIf::callWaitingCheckComplete(bool, bool)
+
+/* CellularIf::callWaitingCheckComplete(bool, bool) */
+
+void __thiscall
+CellularIf::CellularIf__callWaitingCheckComplete(CellularIf *this,bool param_1,bool param_2)
+
+{
+  
+  local_10 = local_19;
+  local_14 = (void *)0x0;
+  local_c = &local_1a;
+  local_1a = param_2;
+  local_19[0] = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1b1e4 + 0x5473c + @CellularIf::staticMetaObject),6,&local_14);
+  return;
+}
+
+// ===== 00054774 CellularIf::callBarringCancelComplete(bool)
+
+/* CellularIf::callBarringCancelComplete(bool) */
+
+void __thiscall CellularIf::CellularIf__callBarringCancelComplete(CellularIf *this,bool param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_11;
+  local_11 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1b18c + 0x54794 + @CellularIf::staticMetaObject),5,&local_10);
+  return;
+}
+
+// ===== 000547c0 CellularIf::callBarringActivateComplete(bool)
+
+/* CellularIf::callBarringActivateComplete(bool) */
+
+void __thiscall CellularIf::CellularIf__callBarringActivateComplete(CellularIf *this,bool param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_11;
+  local_11 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1b140 + 0x547e0 + @CellularIf::staticMetaObject),4,&local_10);
+  return;
+}
+
+// ===== 0005480c CellularIf::callBarringCheckComplete(bool, bool)
+
+/* CellularIf::callBarringCheckComplete(bool, bool) */
+
+void __thiscall
+CellularIf::CellularIf__callBarringCheckComplete(CellularIf *this,bool param_1,bool param_2)
+
+{
+  
+  local_10 = local_19;
+  local_14 = (void *)0x0;
+  local_c = &local_1a;
+  local_1a = param_2;
+  local_19[0] = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1b0f4 + 0x5482c + @CellularIf::staticMetaObject),3,&local_14);
+  return;
+}
+
+// ===== 00054864 CellularIf::callForwardingCancelComplete(bool)
+
+/* CellularIf::callForwardingCancelComplete(bool) */
+
+void __thiscall CellularIf::CellularIf__callForwardingCancelComplete(CellularIf *this,bool param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_11;
+  local_11 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1b09c + 0x54884 + @CellularIf::staticMetaObject),2,&local_10);
+  return;
+}
+
+// ===== 000548b0 CellularIf::callForwardingActivateComplete(bool)
+
+/* CellularIf::callForwardingActivateComplete(bool) */
+
+void __thiscall
+CellularIf::CellularIf__callForwardingActivateComplete(CellularIf *this,bool param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_11;
+  local_11 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1b050 + 0x548d0 + @CellularIf::staticMetaObject),1,&local_10);
+  return;
+}
+
+// ===== 000548fc CellularIf::callForwardingCheckComplete(CellularAction::DivertType, bool, QString, int, bool)
+
+/* CellularIf::callForwardingCheckComplete(CellularAction::DivertType, bool, QString, int, bool) */
+
+void CellularIf::CellularIf__callForwardingCheckComplete
+               (QObject *param_1,undefined4 param_2,undefined1 param_3,undefined4 param_4)
+
+{
+  
+  local_20 = (void *)0x0;
+  local_1c = &local_24;
+  local_18 = &local_25;
+  local_25 = param_3;
+  local_24 = param_2;
+  local_14 = param_4;
+  QMetaObject::activate
+            (param_1,*(QMetaObject **)(0x1b004 + 0x5491c + @CellularIf::staticMetaObject),0,&local_20);
+  return;
+}
+
+// ===== 00054968 CellularIf::qt_metacall(QMetaObject::Call, int, void**)
+
+/* CellularIf::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+CellularIf::CellularIf__qt_metacall(CellularIf *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar3 = QObject::qt_metacall();
+  if (iVar3 < 0) {
+    return iVar3;
+  }
+  if (param_2 != 0) {
+    return iVar3;
+  }
+  switch(iVar3) {
+  case 0:
+    local_1c = (Data *)**(undefined4 **)(param_4 + 0xc);
+    uVar4 = **(undefined4 **)(param_4 + 4);
+    uVar1 = **(undefined1 **)(param_4 + 8);
+    CellularIf__callForwardingCheckComplete
+              (this,uVar4,uVar1,&local_1c,**(undefined4 **)(param_4 + 0x10),
+               **(undefined1 **)(param_4 + 0x14));
+    if (iVar5 + -1 == 0) {
+      QString::free(local_1c);
+      return iVar3 + -0x15;
+    }
+  default:
+switchD_00054998_default:
+    break;
+  case 1:
+    CellularIf__callForwardingActivateComplete(this,*(bool *)*(param_4 + 4));
+    break;
+  case 2:
+    CellularIf__callForwardingCancelComplete(this,*(bool *)*(param_4 + 4));
+    break;
+  case 3:
+    CellularIf__callBarringCheckComplete
+              (this,*(bool *)*(param_4 + 4),*(bool *)*(param_4 + 8));
+    break;
+  case 4:
+    CellularIf__callBarringActivateComplete(this,*(bool *)*(param_4 + 4));
+    break;
+  case 5:
+    CellularIf__callBarringCancelComplete(this,*(bool *)*(param_4 + 4));
+    break;
+  case 6:
+    CellularIf__callWaitingCheckComplete
+              (this,*(bool *)*(param_4 + 4),*(bool *)*(param_4 + 8));
+    break;
+  case 7:
+    CellularIf__callWaitingActivateComplete(this,*(bool *)*(param_4 + 4));
+    break;
+  case 8:
+    CellularIf__callWaitingCancelComplete(this,*(bool *)*(param_4 + 4));
+    break;
+  case 9:
+    CellularIf__clirCheckComplete
+              (this,**(undefined4 **)(param_4 + 4),**(undefined4 **)(param_4 + 8));
+    break;
+  case 10:
+    CellularIf__clipCheckComplete
+              (this,**(undefined1 **)(param_4 + 4),**(undefined4 **)(param_4 + 8));
+    break;
+  case 0xb:
+    local_20 = (Data *)**(undefined4 **)(param_4 + 4);
+    CellularIf__errorOccured(this);
+    if (iVar5 + -1 == 0) {
+      QString::free(local_20);
+      return iVar3 + -0x15;
+    }
+    goto switchD_00054998_default;
+  case 0xc:
+    CellularIf__checkFailed(this);
+    break;
+  case 0xd:
+    CellularIf__requeueCellularAction(this);
+    break;
+  case 0xe:
+    CellularIf__handleAction(this);
+    break;
+  case 0xf:
+    local_24 = (Data *)**(undefined4 **)(param_4 + 4);
+    if (((byte)local_24[0x10] & 1) == 0) {
+      QList<Cellular::SupplementaryServices::DivertService>::
+      QList_Cellular__SupplementaryServices__DivertService___detach_helper((int)&local_24);
+    }
+    CellularIf__cellularCallForwardingCheckComplete
+              (this,(QList<Cellular::SupplementaryServices::DivertService> *)&local_24,
+               **(undefined4 **)(param_4 + 8));
+    if (local_24 != (Data *)0x0) {
+      if (iVar5 + -1 == 0) {
+        QList<Cellular::SupplementaryServices::DivertService>::
+        QList_Cellular__SupplementaryServices__DivertService___free
+                  ((QList<Cellular::SupplementaryServices::DivertService> *)&local_24,local_24);
+      }
+    }
+    goto switchD_00054998_default;
+  case 0x10:
+    CellularIf__cellularCallForwardingChangeComplete(this,**(undefined4 **)(param_4 + 4));
+    break;
+  case 0x11:
+    local_28 = (Data *)**(undefined4 **)(param_4 + 4);
+    if (((byte)local_28[0x10] & 1) == 0) {
+      QList<Cellular::SupplementaryServices::BasicService>::
+      QList_Cellular__SupplementaryServices__BasicService___detach_helper((int)&local_28);
+    }
+    CellularIf__cellularCallWaitingCheckComplete
+              (this,(QList<Cellular::SupplementaryServices::BasicService> *)&local_28,
+               **(undefined4 **)(param_4 + 8));
+    if (local_28 != (Data *)0x0) {
+      if (iVar5 + -1 == 0) {
+        QList<Cellular::SupplementaryServices::BasicService>::
+        QList_Cellular__SupplementaryServices__BasicService___free
+                  ((QList<Cellular::SupplementaryServices::BasicService> *)&local_28,local_28);
+        return iVar3 + -0x15;
+      }
+    }
+    goto switchD_00054998_default;
+  case 0x12:
+    CellularIf__cellularCallWaitingChangeComplete(this,**(undefined4 **)(param_4 + 4));
+    break;
+  case 0x13:
+    CellularIf__cellularClirCheckComplete
+              (this,**(undefined4 **)(param_4 + 4),**(undefined4 **)(param_4 + 8));
+    break;
+  case 0x14:
+    CellularIf__cellularClipCheckComplete
+              (this,**(undefined1 **)(param_4 + 4),**(undefined4 **)(param_4 + 8));
+  }
+  return iVar3 + -0x15;
+}
+
+// ===== 00054e8c CellularIf::qt_metacast(char const*)
+
+/* CellularIf::qt_metacast(char const*) */
+
+void __thiscall CellularIf::CellularIf__qt_metacast(CellularIf *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x1aa7c + 0x54ea4 + "CellularIf"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00070058)(this,param_1);
+  return;
+}
+
+// ===== 00054ed8 QList<Cellular::SupplementaryServices::DivertService>::free(QListData::Data*)
+
+/* QList<Cellular::SupplementaryServices::DivertService>::free(QListData::Data*) */
+
+void __thiscall
+QList<Cellular::SupplementaryServices::DivertService>::
+QList_Cellular__SupplementaryServices__DivertService___free
+          (QList<Cellular::SupplementaryServices::DivertService> *this,Data *param_1)
+
+{
+  
+  pDVar6 = param_1 + *(int *)(param_1 + 8) * 4 + 0x14;
+  pDVar3 = param_1 + *(int *)(param_1 + 0xc) * 4 + 0x14;
+  if (pDVar6 != pDVar3) {
+    pvVar5 = *(void **)(pDVar3 + -4);
+    if (pvVar5 != (void *)0x0) {
+      piVar2 = *(int **)((int)pvVar5 + 8);
+      operator_delete(pvVar5);
+    }
+    pDVar4 = pDVar3 + -4;
+    if (pDVar6 != pDVar4) {
+      if (-1 < (int)(pDVar3 + (-4 - (int)pDVar6)) * 0x20000000) goto LAB_00054f78;
+      pvVar5 = *(void **)(pDVar3 + -8);
+      pDVar3 = pDVar4;
+      while( true ) {
+        if (pvVar5 != (void *)0x0) {
+          piVar2 = *(int **)((int)pvVar5 + 8);
+          operator_delete(pvVar5);
+        }
+        pDVar4 = pDVar3 + -4;
+        if (pDVar6 == pDVar4) break;
+LAB_00054f78:
+        pvVar5 = *(void **)(pDVar4 + -4);
+        if (pvVar5 != (void *)0x0) {
+          piVar2 = *(int **)((int)pvVar5 + 8);
+          operator_delete(pvVar5);
+        }
+        pDVar3 = pDVar4 + -4;
+        pvVar5 = *(void **)(pDVar4 + -8);
+      }
+    }
+  }
+  if (*(int *)param_1 == 0) {
+    qFree(param_1);
+    return;
+  }
+  return;
+}
+
+// ===== 00055018 QList<Cellular::SupplementaryServices::DivertService>::detach_helper(int)
+
+/* QList<Cellular::SupplementaryServices::DivertService>::detach_helper(int) */
+
+void QList<Cellular::SupplementaryServices::DivertService>::
+     QList_Cellular__SupplementaryServices__DivertService___detach_helper(int param_1)
+
+{
+  
+  iVar9 = *(int *)param_1;
+  iVar10 = *(int *)(iVar9 + 8);
+  pDVar3 = (Data *)QListData::detach(param_1);
+  iVar5 = *(int *)param_1;
+  iVar12 = iVar5 + *(int *)(iVar5 + 8) * 4;
+  puVar14 = (iVar5 + *(int *)(iVar5 + 0xc) * 4 + 0x14);
+  puVar13 = (iVar12 + 0x14);
+  if (puVar13 != puVar14) {
+    puVar8 = (iVar12 + 0x18);
+    piVar11 = (int *)(iVar9 + iVar10 * 4 + 0x14);
+    iVar5 = 0;
+    puVar6 = puVar8;
+    if (((int)puVar14 - (int)puVar8 & 4U) != 0) {
+      puVar4 = operator_new(0x10);
+      puVar6 = *piVar11;
+      uVar1 = *(undefined1 *)(puVar6 + 1);
+      piVar7 = (int *)puVar6[2];
+      *puVar4 = *puVar6;
+      *(undefined1 *)(puVar4 + 1) = uVar1;
+      puVar4[2] = piVar7;
+      uVar15 = puVar6[3];
+      *puVar13 = puVar4;
+      puVar6 = (iVar12 + 0x1c);
+      iVar5 = 4;
+      puVar4[3] = uVar15;
+      puVar13 = puVar8;
+    }
+    while( true ) {
+      puVar8 = operator_new(0x10);
+      puVar4 = *(undefined4 **)((int)piVar11 + iVar5);
+      uVar1 = *(undefined1 *)(puVar4 + 1);
+      piVar7 = (int *)puVar4[2];
+      *puVar8 = *puVar4;
+      *(undefined1 *)(puVar8 + 1) = uVar1;
+      puVar8[2] = piVar7;
+      uVar15 = puVar4[3];
+      *puVar13 = puVar8;
+      puVar8[3] = uVar15;
+      if (puVar14 == puVar6) break;
+      puVar13 = puVar6 + 1;
+      puVar8 = operator_new(0x10);
+      puVar4 = *(undefined4 **)((int)piVar11 + iVar5 + 4);
+      uVar1 = *(undefined1 *)(puVar4 + 1);
+      piVar7 = (int *)puVar4[2];
+      *puVar8 = *puVar4;
+      *(undefined1 *)(puVar8 + 1) = uVar1;
+      puVar8[2] = piVar7;
+      uVar15 = puVar4[3];
+      iVar5 = iVar5 + 8;
+      *puVar6 = puVar8;
+      puVar6 = puVar6 + 2;
+      puVar8[3] = uVar15;
+    }
+  }
+  if (iVar5 + -1 == 0) {
+    QList_Cellular__SupplementaryServices__DivertService___free
+              ((QList<Cellular::SupplementaryServices::DivertService> *)param_1,pDVar3);
+    return;
+  }
+  return;
+}
+
+// ===== 00055244 QList<Cellular::SupplementaryServices::BasicService>::free(QListData::Data*)
+
+/* QList<Cellular::SupplementaryServices::BasicService>::free(QListData::Data*) */
+
+void __thiscall
+QList<Cellular::SupplementaryServices::BasicService>::
+QList_Cellular__SupplementaryServices__BasicService___free
+          (QList<Cellular::SupplementaryServices::BasicService> *this,Data *param_1)
+
+{
+  
+  pDVar2 = param_1 + *(int *)(param_1 + 8) * 4 + 0x14;
+  pDVar3 = param_1 + *(int *)(param_1 + 0xc) * 4 + 0x14;
+  if (pDVar2 != pDVar3) {
+    pDVar1 = pDVar3 + -4;
+    operator_delete(*(void **)pDVar1);
+    if (pDVar2 != pDVar1) {
+      if ((int)(pDVar3 + (-4 - (int)pDVar2)) * 0x20000000 < 0) goto LAB_0005529c;
+      do {
+        pDVar1 = pDVar1 + -4;
+        operator_delete(*(void **)pDVar1);
+LAB_0005529c:
+        pDVar1 = pDVar1 + -4;
+        operator_delete(*(void **)pDVar1);
+      } while (pDVar2 != pDVar1);
+    }
+  }
+  if (*(int *)param_1 == 0) {
+    qFree(param_1);
+    return;
+  }
+  return;
+}
+
+// ===== 000552c4 QList<Cellular::SupplementaryServices::BasicService>::detach_helper(int)
+
+/* QList<Cellular::SupplementaryServices::BasicService>::detach_helper(int) */
+
+void QList<Cellular::SupplementaryServices::BasicService>::
+     QList_Cellular__SupplementaryServices__BasicService___detach_helper(int param_1)
+
+{
+  
+  iVar7 = *(int *)param_1;
+  iVar8 = *(int *)(iVar7 + 8);
+  pDVar2 = (Data *)QListData::detach(param_1);
+  iVar4 = *(int *)param_1;
+  iVar10 = iVar4 + *(int *)(iVar4 + 8) * 4;
+  puVar12 = (iVar4 + *(int *)(iVar4 + 0xc) * 4 + 0x14);
+  puVar11 = (iVar10 + 0x14);
+  if (puVar11 != puVar12) {
+    puVar5 = (iVar10 + 0x18);
+    puVar9 = (iVar7 + iVar8 * 4 + 0x14);
+    iVar4 = 0;
+    puVar6 = puVar5;
+    if (((int)puVar12 - (int)puVar5 & 4U) != 0) {
+      puVar3 = operator_new(4);
+      puVar13 = *puVar9;
+      *puVar11 = puVar3;
+      puVar6 = (iVar10 + 0x1c);
+      iVar4 = 4;
+      *puVar3 = *puVar13;
+      puVar11 = puVar5;
+    }
+    while( true ) {
+      puVar5 = operator_new(4);
+      puVar3 = *(undefined4 **)((int)puVar9 + iVar4);
+      *puVar11 = puVar5;
+      *puVar5 = *puVar3;
+      if (puVar12 == puVar6) break;
+      puVar11 = puVar6 + 1;
+      puVar5 = operator_new(4);
+      puVar3 = *(undefined4 **)((int)puVar9 + iVar4 + 4);
+      iVar4 = iVar4 + 8;
+      *puVar6 = puVar5;
+      puVar6 = puVar6 + 2;
+      *puVar5 = *puVar3;
+    }
+  }
+  if (iVar4 + -1 == 0) {
+    QList_Cellular__SupplementaryServices__BasicService___free
+              ((QList<Cellular::SupplementaryServices::BasicService> *)param_1,pDVar2);
+    return;
+  }
+  return;
+}
+

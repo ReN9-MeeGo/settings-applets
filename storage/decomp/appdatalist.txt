@@ -1,0 +1,352 @@
+// ===== 00015af4 AppDataList::CellCreator::cellSize() const
+
+/* AppDataList::CellCreator::cellSize() const */
+
+undefined8 __thiscall
+AppDataList::CellCreator::AppDataList__CellCreator__cellSize(CellCreator *this)
+
+{
+  return *(undefined8 *)(this + 4);
+}
+
+// ===== 00015b24 non-virtual thunk to AppDataList::~AppDataList()
+
+/* non-virtual thunk to AppDataList::~AppDataList() */
+
+void __thiscall AppDataList::non_virtual_thunk_to_AppDataList__D_AppDataList(AppDataList *this)
+
+{
+  AppDataList__D_AppDataList(this + -0x10);
+  return;
+}
+
+// ===== 00015b2c non-virtual thunk to AppDataList::~AppDataList()
+
+/* non-virtual thunk to AppDataList::~AppDataList() */
+
+void __thiscall AppDataList::non_virtual_thunk_to_AppDataList__D_AppDataList(AppDataList *this)
+
+{
+  AppDataList__D_AppDataList(this + -8);
+  return;
+}
+
+// ===== 00015b34 AppDataList::~AppDataList()
+
+/* AppDataList::~AppDataList() */
+
+AppDataList * __thiscall AppDataList::AppDataList__D_AppDataList(AppDataList *this)
+
+{
+  
+  iVar1 = *(int *)(0x128c0 + 0x15b50 + @vtable for AppDataList);
+  *(int *)(this + 0x10) = iVar1 + 0x1c0;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x124;
+  if (*(void **)(this + 0x1c) != (void *)0x0) {
+    operator_delete(*(void **)(this + 0x1c));
+    *(this + 0x1c) = 0;
+  }
+  MList::~MList((MList *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00015ba0 non-virtual thunk to AppDataList::~AppDataList()
+
+/* non-virtual thunk to AppDataList::~AppDataList() */
+
+void __thiscall AppDataList::non_virtual_thunk_to_AppDataList__D_AppDataList(AppDataList *this)
+
+{
+  AppDataList__D_AppDataList(this + -0x10);
+  return;
+}
+
+// ===== 00015ba8 non-virtual thunk to AppDataList::~AppDataList()
+
+/* non-virtual thunk to AppDataList::~AppDataList() */
+
+void __thiscall AppDataList::non_virtual_thunk_to_AppDataList__D_AppDataList(AppDataList *this)
+
+{
+  AppDataList__D_AppDataList(this + -8);
+  return;
+}
+
+// ===== 00015bb0 AppDataList::~AppDataList()
+
+/* AppDataList::~AppDataList() */
+
+AppDataList * __thiscall AppDataList::AppDataList__D_AppDataList(AppDataList *this)
+
+{
+  
+  iVar1 = *(int *)(0x12844 + 0x15bcc + @vtable for AppDataList);
+  *(int *)(this + 0x10) = iVar1 + 0x1c0;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x124;
+  if (*(void **)(this + 0x1c) != (void *)0x0) {
+    operator_delete(*(void **)(this + 0x1c));
+    *(this + 0x1c) = 0;
+  }
+  MList::~MList((MList *)this);
+  return this;
+}
+
+// ===== 00015c14 AppDataList::~AppDataList()
+
+/* AppDataList::~AppDataList() */
+
+AppDataList * __thiscall AppDataList::AppDataList__D_AppDataList(AppDataList *this)
+
+{
+  
+  iVar1 = *(int *)(0x127e0 + 0x15c30 + @vtable for AppDataList);
+  *(int *)(this + 0x10) = iVar1 + 0x1c0;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x124;
+  if (*(void **)(this + 0x1c) != (void *)0x0) {
+    operator_delete(*(void **)(this + 0x1c));
+    *(this + 0x1c) = 0;
+  }
+  MList::~MList((MList *)this);
+  return this;
+}
+
+// ===== 00015c78 AppDataList::CellCreator::CellCreator(AppDataList*)
+
+/* AppDataList::CellCreator::CellCreator(AppDataList*) */
+
+CellCreator * __thiscall
+AppDataList::CellCreator::AppDataList__CellCreator__CellCreator
+          (CellCreator *this,AppDataList *param_1)
+
+{
+  
+  iVar4 = @vtable for AppDataList::CellCreator;
+  iVar3 = 0x12778 + 0x15c98;
+  *(AppDataList **)(this + 0xc) = param_1;
+  iVar2 = "foo";
+  *(int *)this = *(int *)(iVar3 + iVar4) + 8;
+  *(this + 4) = 0xbf800000;
+  *(this + 8) = 0xbf800000;
+  local_24 = (Data *)QString::fromAscii_helper((iVar3 + iVar2),-1);
+  local_28 = QString("bar");
+  ListItem::ListItem__ListItem
+            (aLStack_50,(QString *)&local_24,(QString *)&local_28,(QGraphicsItem *)0x0);
+  uStack_2c = 0xbf800000;
+  local_30 = 0xbf800000;
+  uVar5 = MWidgetController::sizeHint(aLStack_50,1);
+  *(undefined8 *)(this + 4) = uVar5;
+  ListItem::ListItem__D_ListItem(aLStack_50);
+  return this;
+}
+
+// ===== 00015e10 AppDataList::AppDataList(AppDataList::Model*, QGraphicsItem*)
+
+/* AppDataList::AppDataList(AppDataList::Model*, QGraphicsItem*) */
+
+AppDataList * __thiscall
+AppDataList::AppDataList__AppDataList(AppDataList *this,Model *param_1,QGraphicsItem *param_2)
+
+{
+  
+  iVar2 = 0x125d8;
+  MList::MList((MList *)this,param_2);
+  iVar2 = *(int *)(iVar2 + 0x15e38 + @vtable for AppDataList);
+  *(int *)(this + 0x10) = iVar2 + 0x1c0;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x124;
+  puVar1 = operator_new(4);
+  *puVar1 = param_1;
+  *(undefined4 **)(this + 0x1c) = puVar1;
+  MList::setItemModel((QAbstractItemModel *)this);
+  this_00 = operator_new(0x10);
+  CellCreator::AppDataList__CellCreator__CellCreator(this_00,this);
+  MList::setCellCreator((MCellCreator *)this);
+  return this;
+}
+
+// ===== 00015ec4 AppDataList::AppDataList(AppDataList::Model*, QGraphicsItem*)
+
+/* AppDataList::AppDataList(AppDataList::Model*, QGraphicsItem*) */
+
+AppDataList * __thiscall
+AppDataList::AppDataList__AppDataList(AppDataList *this,Model *param_1,QGraphicsItem *param_2)
+
+{
+  
+  iVar2 = 0x12524;
+  MList::MList((MList *)this,param_2);
+  iVar2 = *(int *)(iVar2 + 0x15eec + @vtable for AppDataList);
+  *(int *)(this + 0x10) = iVar2 + 0x1c0;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x124;
+  puVar1 = operator_new(4);
+  *puVar1 = param_1;
+  *(undefined4 **)(this + 0x1c) = puVar1;
+  MList::setItemModel((QAbstractItemModel *)this);
+  this_00 = operator_new(0x10);
+  CellCreator::AppDataList__CellCreator__CellCreator(this_00,this);
+  MList::setCellCreator((MCellCreator *)this);
+  return this;
+}
+
+// ===== 00015f78 AppDataList::CellCreator::CellCreator(AppDataList*)
+
+/* AppDataList::CellCreator::CellCreator(AppDataList*) */
+
+CellCreator * __thiscall
+AppDataList::CellCreator::AppDataList__CellCreator__CellCreator
+          (CellCreator *this,AppDataList *param_1)
+
+{
+  
+  iVar4 = @vtable for AppDataList::CellCreator;
+  iVar3 = 0x12478 + 0x15f98;
+  *(AppDataList **)(this + 0xc) = param_1;
+  iVar2 = "foo";
+  *(int *)this = *(int *)(iVar3 + iVar4) + 8;
+  *(this + 4) = 0xbf800000;
+  *(this + 8) = 0xbf800000;
+  local_24 = (Data *)QString::fromAscii_helper((iVar3 + iVar2),-1);
+  local_28 = QString("bar");
+  ListItem::ListItem__ListItem
+            (aLStack_50,(QString *)&local_24,(QString *)&local_28,(QGraphicsItem *)0x0);
+  uStack_2c = 0xbf800000;
+  local_30 = 0xbf800000;
+  uVar5 = MWidgetController::sizeHint(aLStack_50,1);
+  *(undefined8 *)(this + 4) = uVar5;
+  ListItem::ListItem__D_ListItem(aLStack_50);
+  return this;
+}
+
+// ===== 00016110 AppDataList::CellCreator::updateCell(QModelIndex const&, MWidget*) const
+
+/* AppDataList::CellCreator::updateCell(QModelIndex const&, MWidget*) const */
+
+void AppDataList::CellCreator::AppDataList__CellCreator__updateCell
+               (QModelIndex *param_1,MWidget *param_2)
+
+{
+  
+  iVar6 = 0x122e4 + 0x1612c;
+  this = (QString *)QMetaObject::cast(*(QObject **)@ListItem::staticMetaObject);
+  if (this != (QString *)0x0) {
+    piVar4 = *(int **)(param_2 + 0xc);
+    if (piVar4 == (int *)0x0) {
+      local_30 = 0x80000000;
+      local_38[0] = 0;
+    }
+    else {
+      (**(code **)(*piVar4 + 0x44))(local_38,piVar4,param_2,0);
+    }
+    iVar2 = QVariant::userType();
+    if (iVar2 == 0x80) {
+      puVar3 = QVariant::constData();
+      puVar3 = *puVar3;
+    }
+    else {
+      iVar6 = (**(code **)(**(int **)@QVariant::handler + 0x18))
+                        ((QVariant *)local_38,0x80,&local_28,0);
+      puVar3 = 0x0;
+      if (iVar6 != 0) {
+        puVar3 = local_28;
+      }
+    }
+    QVariant::~QVariant((QVariant *)local_38);
+    local_1c = (Data *)*puVar3;
+    ListItem::ListItem__setTitle(this);
+    uVar5 = 0;
+    if (iVar6 + -1 == 0) {
+      QString::free(local_1c);
+      uVar5 = extraout_r1;
+    }
+    Stringie::Stringie__sizeString(CONCAT44(uVar5,&local_20));
+    ListItem::ListItem__setSubtitle(this);
+    local_24 = (Data *)puVar3[4];
+    ListItem::ListItem__setImage((ListItem *)this,(QString *)&local_24);
+  }
+  return;
+}
+
+// ===== 00016334 AppDataList::CellCreator::createCell(QModelIndex const&, MWidgetRecycler&) const
+
+/* AppDataList::CellCreator::createCell(QModelIndex const&, MWidgetRecycler&) const */
+
+ListItem * __thiscall
+AppDataList::CellCreator::AppDataList__CellCreator__createCell
+          (CellCreator *this,QModelIndex *param_1,MWidgetRecycler *param_2)
+
+{
+  
+  iVar3 = @ListItem::staticMetaObject;
+  iVar5 = 0x120c0 + 0x16350;
+  local_2c = (Data *)QString::fromAscii_helper(*(char **)(*(int *)@ListItem::staticMetaObject + 4),-1);
+  MWidgetRecycler::take((QString *)param_2);
+  this_00 = (ListItem *)QMetaObject::cast(*(QObject **)(iVar5 + iVar3));
+  iVar3 = "bar";
+  if (this_00 == (ListItem *)0x0) {
+    local_30 = QString("foo");
+    local_34 = (Data *)QString::fromAscii_helper((iVar5 + iVar3),-1);
+    this_00 = operator_new(0x20);
+    pQVar4 = *(QGraphicsItem **)(this + 0xc);
+    if (pQVar4 != (QGraphicsItem *)0x0) {
+      pQVar4 = pQVar4 + 8;
+    }
+    ListItem::ListItem__ListItem(this_00,(QString *)&local_30,(QString *)&local_34,pQVar4);
+    pDVar2 = QString("CommonLargePanelInverted");
+    MWidgetController::setStyleName((QString *)this_00);
+  }
+  (**(code **)(*(int *)this + 0xc))(this,param_1,this_00);
+  return this_00;
+}
+
+// ===== 0001655c MCellCreator::~MCellCreator()
+
+/* MCellCreator::~MCellCreator() */
+
+void __thiscall MCellCreator::MCellCreator__D_MCellCreator(MCellCreator *this)
+
+{
+  *(int *)this = *(int *)(0x11ea4 + 0x1656c + @vtable for MCellCreator) + 8;
+  return;
+}
+
+// ===== 00016590 AppDataList::CellCreator::~CellCreator()
+
+/* AppDataList::CellCreator::~CellCreator() */
+
+void __thiscall AppDataList::CellCreator::AppDataList__CellCreator__D_CellCreator(CellCreator *this)
+
+{
+  *(int *)this = *(int *)(0x11e70 + 0x165a0 + @vtable for MCellCreator) + 8;
+  return;
+}
+
+// ===== 000165c4 AppDataList::CellCreator::~CellCreator()
+
+/* AppDataList::CellCreator::~CellCreator() */
+
+CellCreator * __thiscall
+AppDataList::CellCreator::AppDataList__CellCreator__D_CellCreator(CellCreator *this)
+
+{
+  *(int *)this = *(int *)(0x11e38 + 0x165d8 + @vtable for MCellCreator) + 8;
+  operator_delete(this);
+  return this;
+}
+
+// ===== 000165fc MCellCreator::~MCellCreator()
+
+/* MCellCreator::~MCellCreator() */
+
+MCellCreator * __thiscall MCellCreator::MCellCreator__D_MCellCreator(MCellCreator *this)
+
+{
+  *(int *)this = *(int *)(0x11e00 + 0x16610 + @vtable for MCellCreator) + 8;
+  operator_delete(this);
+  return this;
+}
+

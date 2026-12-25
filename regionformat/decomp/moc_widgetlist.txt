@@ -1,0 +1,45 @@
+// ===== 0001ee80 WidgetList::metaObject() const
+
+/* WidgetList::metaObject() const */
+
+int __thiscall WidgetList::WidgetList__metaObject(WidgetList *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(55056 + 0x1ee98 + @WidgetList::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0001eec0 WidgetList::qt_metacall(QMetaObject::Call, int, void**)
+
+/* WidgetList::qt_metacall(QMetaObject::Call, int, void**) */
+
+void WidgetList::WidgetList__qt_metacall(void)
+
+{
+  (*(code *)PTR_qt_metacall_0002ccf4)();
+  return;
+}
+
+// ===== 0001eed4 WidgetList::qt_metacast(char const*)
+
+/* WidgetList::qt_metacast(char const*) */
+
+void __thiscall WidgetList::WidgetList__qt_metacast(WidgetList *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(54972 + 0x1eeec + "WidgetList"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_0002caec)(this,param_1);
+  return;
+}
+

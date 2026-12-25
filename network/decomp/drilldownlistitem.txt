@@ -1,0 +1,342 @@
+// ===== 00040944 FUN_00040944
+
+void FUN_00040944(void)
+
+{
+  
+  iVar1 = &bss_6a36c;
+  iVar4 = 0x28c64 + 0x4095c;
+  pMVar5 = (MWidgetCreatorBase *)&bss_6a36c;
+  MWidgetCreatorBase::MWidgetCreatorBase(pMVar5,"DrillDownListItem","libnetworkapplet",0);
+  iVar2 = @data_6a1dc;
+  uVar3 = *(@MWidgetNullCreator<DrillDownListItem>::~MWidgetNullCreator());
+  *(int *)(iVar4 + iVar1) = *(int *)@vtable for MWidgetNullCreator<DrillDownListItem> + 8;
+  __aeabi_atexit(pMVar5,uVar3,*(iVar4 + iVar2));
+  return;
+}
+
+// ===== 000409c0 DrillDownListItem::imageWidget()
+
+/* DrillDownListItem::imageWidget() */
+
+void DrillDownListItem::DrillDownListItem__imageWidget(void)
+
+{
+  (*(code *)PTR_imageWidget_00069ac8)();
+  return;
+}
+
+// ===== 000409d4 DrillDownListItem::setImageWidget(MImageWidget*)
+
+/* DrillDownListItem::setImageWidget(MImageWidget*) */
+
+void DrillDownListItem::DrillDownListItem__setImageWidget(MImageWidget *param_1)
+
+{
+  (*(code *)PTR_setImageWidget_000696a4)(param_1);
+  return;
+}
+
+// ===== 000409e8 DrillDownListItem::createSpacer()
+
+/* DrillDownListItem::createSpacer() */
+
+QGraphicsWidget * __thiscall
+DrillDownListItem::DrillDownListItem__createSpacer(DrillDownListItem *this)
+
+{
+  
+  local_1c[0] = 0;
+  pQVar1 = operator_new(0x18);
+  QGraphicsWidget::QGraphicsWidget(pQVar1,this + 8,local_1c);
+  QGraphicsLayoutItem::setSizePolicy(pQVar1 + 0x10,7,7,1);
+  return pQVar1;
+}
+
+// ===== 00040a50 non-virtual thunk to DrillDownListItem::~DrillDownListItem()
+
+/* non-virtual thunk to DrillDownListItem::~DrillDownListItem() */
+
+void __thiscall
+DrillDownListItem::non_virtual_thunk_to_DrillDownListItem__D_DrillDownListItem
+          (DrillDownListItem *this)
+
+{
+  DrillDownListItem__D_DrillDownListItem(this + -0x10);
+  return;
+}
+
+// ===== 00040a58 non-virtual thunk to DrillDownListItem::~DrillDownListItem()
+
+/* non-virtual thunk to DrillDownListItem::~DrillDownListItem() */
+
+void __thiscall
+DrillDownListItem::non_virtual_thunk_to_DrillDownListItem__D_DrillDownListItem
+          (DrillDownListItem *this)
+
+{
+  DrillDownListItem__D_DrillDownListItem(this + -8);
+  return;
+}
+
+// ===== 00040a60 DrillDownListItem::~DrillDownListItem()
+
+/* DrillDownListItem::~DrillDownListItem() */
+
+DrillDownListItem * __thiscall
+DrillDownListItem::DrillDownListItem__D_DrillDownListItem(DrillDownListItem *this)
+
+{
+  
+  iVar1 = *(int *)(0x28b48 + 0x40a78 + @vtable for DrillDownListItem);
+  *(int *)(this + 0x10) = iVar1 + 0x1d0;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x134;
+  MBasicListItem::~MBasicListItem((MBasicListItem *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00040ab0 non-virtual thunk to DrillDownListItem::~DrillDownListItem()
+
+/* non-virtual thunk to DrillDownListItem::~DrillDownListItem() */
+
+void __thiscall
+DrillDownListItem::non_virtual_thunk_to_DrillDownListItem__D_DrillDownListItem
+          (DrillDownListItem *this)
+
+{
+  DrillDownListItem__D_DrillDownListItem(this + -0x10);
+  return;
+}
+
+// ===== 00040ab8 non-virtual thunk to DrillDownListItem::~DrillDownListItem()
+
+/* non-virtual thunk to DrillDownListItem::~DrillDownListItem() */
+
+void __thiscall
+DrillDownListItem::non_virtual_thunk_to_DrillDownListItem__D_DrillDownListItem
+          (DrillDownListItem *this)
+
+{
+  DrillDownListItem__D_DrillDownListItem(this + -8);
+  return;
+}
+
+// ===== 00040ac0 DrillDownListItem::~DrillDownListItem()
+
+/* DrillDownListItem::~DrillDownListItem() */
+
+DrillDownListItem * __thiscall
+DrillDownListItem::DrillDownListItem__D_DrillDownListItem(DrillDownListItem *this)
+
+{
+  
+  iVar1 = *(int *)(0x28ae8 + 0x40ad8 + @vtable for DrillDownListItem);
+  *(int *)(this + 0x10) = iVar1 + 0x1d0;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x134;
+  MBasicListItem::~MBasicListItem((MBasicListItem *)this);
+  return this;
+}
+
+// ===== 00040b08 DrillDownListItem::~DrillDownListItem()
+
+/* DrillDownListItem::~DrillDownListItem() */
+
+DrillDownListItem * __thiscall
+DrillDownListItem::DrillDownListItem__D_DrillDownListItem(DrillDownListItem *this)
+
+{
+  
+  iVar1 = *(int *)(0x28aa0 + 0x40b20 + @vtable for DrillDownListItem);
+  *(int *)(this + 0x10) = iVar1 + 0x1d0;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x134;
+  MBasicListItem::~MBasicListItem((MBasicListItem *)this);
+  return this;
+}
+
+// ===== 00040b50 DrillDownListItem::DrillDownListItem(MBasicListItem::ItemStyle, QGraphicsItem*)
+
+/* DrillDownListItem::DrillDownListItem(MBasicListItem::ItemStyle, QGraphicsItem*) */
+
+DrillDownListItem * __thiscall
+DrillDownListItem::DrillDownListItem__DrillDownListItem(DrillDownListItem *this)
+
+{
+  
+  iVar4 = 0x28a58 + 0x40b68;
+  MBasicListItem::MBasicListItem();
+  iVar5 = *(int *)@vtable for DrillDownListItem;
+  pcVar2 = "CommonPanelInverted";
+  *(int *)(this + 0x10) = iVar5 + 0x1d0;
+  *(int *)this = iVar5 + 8;
+  *(int *)(this + 8) = iVar5 + 0x134;
+  pDVar3 = (Data *)QString::fromAscii_helper(pcVar2,-1);
+  MWidgetController::setStyleName((QString *)this);
+  return this;
+}
+
+// ===== 00040c18 DrillDownListItem::DrillDownListItem(MBasicListItem::ItemStyle, QGraphicsItem*)
+
+/* DrillDownListItem::DrillDownListItem(MBasicListItem::ItemStyle, QGraphicsItem*) */
+
+DrillDownListItem * __thiscall
+DrillDownListItem::DrillDownListItem__DrillDownListItem(DrillDownListItem *this)
+
+{
+  
+  iVar4 = 0x28990 + 0x40c30;
+  MBasicListItem::MBasicListItem();
+  iVar5 = *(int *)@vtable for DrillDownListItem;
+  pcVar2 = "CommonPanelInverted";
+  *(int *)(this + 0x10) = iVar5 + 0x1d0;
+  *(int *)this = iVar5 + 8;
+  *(int *)(this + 8) = iVar5 + 0x134;
+  pDVar3 = (Data *)QString::fromAscii_helper(pcVar2,-1);
+  MWidgetController::setStyleName((QString *)this);
+  return this;
+}
+
+// ===== 00040ce0 DrillDownListItem::createLayout()
+
+/* DrillDownListItem::createLayout() */
+
+QGraphicsGridLayout * __thiscall
+DrillDownListItem::DrillDownListItem__createLayout(DrillDownListItem *this)
+
+{
+  
+  iVar4 = 0x288c0;
+  iVar2 = MBasicListItem::itemStyle();
+  iVar4 = iVar4 + 0x40d00;
+  if ((iVar2 == 3) || (iVar2 = MBasicListItem::itemStyle(), iVar2 == 2)) {
+    this_00 = (QGraphicsGridLayout *)MBasicListItem::createLayout();
+  }
+  else {
+    this_00 = operator_new(8);
+    QGraphicsGridLayout::QGraphicsGridLayout(this_00,(QGraphicsLayoutItem *)(this + 0x10));
+    QGraphicsLayout::setContentsMargins(@dynamic_69470,@dynamic_69470,@dynamic_69470,@dynamic_69470);
+    QGraphicsGridLayout::setSpacing(@dynamic_69470);
+    pQVar3 = (QString *)(**(code **)(*(int *)this + 0x11c))(this);
+    local_24 = QString("CommonDrilldownIconInverted");
+    MWidgetController::setStyleName(pQVar3);
+    pQVar3 = (QString *)(**(code **)(*(int *)this + 0x11c))(this);
+    local_28 = QString("icon-m-common-drilldown-arrow-inverse");
+    MImageWidget::setImage(pQVar3);
+    iVar2 = MBasicListItem::itemStyle();
+    if (iVar2 == 0) {
+      pQVar3 = (QString *)MBasicListItem::titleLabelWidget();
+      local_2c = QString("CommonSingleTitleInverted");
+      MWidgetController::setStyleName(pQVar3);
+      iVar4 = MBasicListItem::titleLabelWidget();
+      local_40 = 0x81;
+      if (iVar4 != 0) {
+        iVar4 = iVar4 + 0x10;
+      }
+      QGraphicsGridLayout::addItem(this_00,iVar4,0,0,1,1,&local_40);
+      iVar4 = (**(code **)(*(int *)this + 0x11c))(this);
+      local_44 = 0x84;
+      if (iVar4 != 0) {
+        iVar4 = iVar4 + 0x10;
+      }
+      QGraphicsGridLayout::addItem(this_00,iVar4,0,1,1,1,&local_44);
+    }
+    else {
+      iVar2 = MBasicListItem::itemStyle();
+      if (iVar2 == 1) {
+        pQVar3 = (QString *)MBasicListItem::titleLabelWidget();
+        local_30 = QString::fromAscii_helper("CommonTitleInverted",-1);
+        MWidgetController::setStyleName(pQVar3);
+        QString::QString__D_QString((QString *)&local_30);
+        pQVar3 = (QString *)MBasicListItem::subtitleLabelWidget();
+        local_34 = QString::fromAscii_helper("CommonSubTitleInverted",-1);
+        MWidgetController::setStyleName(pQVar3);
+        QString::QString__D_QString((QString *)&local_34);
+        iVar4 = MBasicListItem::subtitleLabelWidget();
+        QGraphicsLayoutItem::setSizePolicy(iVar4 + 0x10,7,5,1);
+        iVar4 = MBasicListItem::titleLabelWidget();
+        local_48 = 0x81;
+        if (iVar4 != 0) {
+          iVar4 = iVar4 + 0x10;
+        }
+        QGraphicsGridLayout::addItem(this_00,iVar4,0,0,1,1,&local_48);
+        iVar4 = MBasicListItem::subtitleLabelWidget();
+        local_4c = 0x81;
+        if (iVar4 != 0) {
+          iVar4 = iVar4 + 0x10;
+        }
+        QGraphicsGridLayout::addItem(this_00,iVar4,1,0,1,1,&local_4c);
+        iVar4 = (**(code **)(*(int *)this + 0x120))(this);
+        local_38 = 0;
+        if (iVar4 != 0) {
+          iVar4 = iVar4 + 0x10;
+        }
+        QGraphicsGridLayout::addItem(this_00,iVar4,2,0,1,1,&local_38);
+        iVar4 = (**(code **)(*(int *)this + 0x11c))(this);
+        local_3c = 0x84;
+        if (iVar4 != 0) {
+          iVar4 = iVar4 + 0x10;
+        }
+        QGraphicsGridLayout::addItem(this_00,iVar4,0,1,3,1,&local_3c);
+      }
+    }
+    iVar4 = MBasicListItem::titleLabelWidget();
+    QGraphicsLayoutItem::setSizePolicy(iVar4 + 0x10,7,5,1);
+    QGraphicsGridLayout::setColumnStretchFactor((int)this_00,0);
+  }
+  return this_00;
+}
+
+// ===== 00041170 MWidgetNullCreator<DrillDownListItem>::create() const
+
+/* MWidgetNullCreator<DrillDownListItem>::create() const */
+
+undefined4
+MWidgetNullCreator<DrillDownListItem>::MWidgetNullCreator_DrillDownListItem___create(void)
+
+{
+  return 0;
+}
+
+// ===== 00041188 MWidgetNullCreator<DrillDownListItem>::metaObject() const
+
+/* MWidgetNullCreator<DrillDownListItem>::metaObject() const */
+
+undefined4
+MWidgetNullCreator<DrillDownListItem>::MWidgetNullCreator_DrillDownListItem___metaObject(void)
+
+{
+  return *(0x28428 + 0x41198 + @DrillDownListItem::staticMetaObject);
+}
+
+// ===== 000411b4 MWidgetNullCreator<DrillDownListItem>::~MWidgetNullCreator()
+
+/* MWidgetNullCreator<DrillDownListItem>::~MWidgetNullCreator() */
+
+MWidgetNullCreator<DrillDownListItem> * __thiscall
+MWidgetNullCreator<DrillDownListItem>::MWidgetNullCreator_DrillDownListItem___D_MWidgetNullCreator
+          (MWidgetNullCreator<DrillDownListItem> *this)
+
+{
+  *(int *)this = *(int *)(0x283f8 + 0x411c8 + @vtable for MWidgetNullCreator<DrillDownListItem>) + 8;
+  MWidgetCreatorBase::~MWidgetCreatorBase((MWidgetCreatorBase *)this);
+  return this;
+}
+
+// ===== 000411ec MWidgetNullCreator<DrillDownListItem>::~MWidgetNullCreator()
+
+/* MWidgetNullCreator<DrillDownListItem>::~MWidgetNullCreator() */
+
+MWidgetNullCreator<DrillDownListItem> * __thiscall
+MWidgetNullCreator<DrillDownListItem>::MWidgetNullCreator_DrillDownListItem___D_MWidgetNullCreator
+          (MWidgetNullCreator<DrillDownListItem> *this)
+
+{
+  *(int *)this = *(int *)(0x283c0 + 0x41200 + @vtable for MWidgetNullCreator<DrillDownListItem>) + 8;
+  MWidgetCreatorBase::~MWidgetCreatorBase((MWidgetCreatorBase *)this);
+  operator_delete(this);
+  return this;
+}
+

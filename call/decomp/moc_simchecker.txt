@@ -1,0 +1,128 @@
+// ===== 00055770 SimChecker::metaObject() const
+
+/* SimChecker::metaObject() const */
+
+int __thiscall SimChecker::SimChecker__metaObject(SimChecker *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x1a198 + 0x55788 + @SimChecker::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 000557b0 SimChecker::callingChanged(bool)
+
+/* SimChecker::callingChanged(bool) */
+
+void __thiscall SimChecker::SimChecker__callingChanged(SimChecker *this,bool param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_11;
+  local_11 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1a150 + 0x557d0 + @SimChecker::staticMetaObject),1,&local_10);
+  return;
+}
+
+// ===== 000557fc SimChecker::statusChange(SimChecker::Status)
+
+/* SimChecker::statusChange(SimChecker::Status) */
+
+void __thiscall SimChecker::SimChecker__statusChange(SimChecker *this,undefined4 param_2)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_14;
+  local_14 = param_2;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1a104 + 0x5581c + @SimChecker::staticMetaObject),0,&local_10);
+  return;
+}
+
+// ===== 00055848 SimChecker::qt_metacall(QMetaObject::Call, int, void**)
+
+/* SimChecker::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+SimChecker::SimChecker__qt_metacall(SimChecker *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -5;
+      SimChecker__statusChange(this,**(undefined4 **)(param_4 + 4));
+      break;
+    case 1:
+      iVar1 = iVar1 + -5;
+      SimChecker__callingChanged(this,*(bool *)*(param_4 + 4));
+      break;
+    case 2:
+      iVar1 = iVar1 + -5;
+      SimChecker__statusComplete(this,**(undefined4 **)(param_4 + 4));
+      break;
+    case 3:
+      iVar1 = iVar1 + -5;
+      SimChecker__statusChanged(this,**(undefined4 **)(param_4 + 4));
+      break;
+    case 4:
+      SimChecker__offlineChanged(this,*(bool *)*(param_4 + 4));
+    default:
+      iVar1 = iVar1 + -5;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 0005590c SimChecker::qt_metacast(char const*)
+
+/* SimChecker::qt_metacast(char const*) */
+
+void __thiscall SimChecker::SimChecker__qt_metacast(SimChecker *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x19ffc + 0x55924 + "SimChecker"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00070058)(this,param_1);
+  return;
+}
+
+// ===== 00055958 SimChecker::~SimChecker()
+
+/* SimChecker::~SimChecker() */
+
+SimChecker * __thiscall SimChecker::SimChecker__D_SimChecker(SimChecker *this)
+
+{
+  *(int *)this = *(int *)(0x19fb4 + 0x5596c + @vtable for SimChecker) + 8;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 00055990 SimChecker::~SimChecker()
+
+/* SimChecker::~SimChecker() */
+
+SimChecker * __thiscall SimChecker::SimChecker__D_SimChecker(SimChecker *this)
+
+{
+  *(int *)this = *(int *)(0x19f7c + 0x559a4 + @vtable for SimChecker) + 8;
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+

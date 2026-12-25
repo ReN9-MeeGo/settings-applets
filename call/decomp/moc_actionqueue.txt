@@ -1,0 +1,760 @@
+// ===== 00052ee8 ActionQueue::metaObject() const
+
+/* ActionQueue::metaObject() const */
+
+int __thiscall ActionQueue::ActionQueue__metaObject(ActionQueue *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x1ca20 + 0x52f00 + @ActionQueue::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00052f28 ActionQueue::checkFailed()
+
+/* ActionQueue::checkFailed() */
+
+void __thiscall ActionQueue::ActionQueue__checkFailed(ActionQueue *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1c9e0 + 0x52f40 + @ActionQueue::staticMetaObject),0xd,
+             (void **)0x0);
+  return;
+}
+
+// ===== 00052f5c ActionQueue::errorOccured(QString)
+
+/* ActionQueue::errorOccured(QString) */
+
+void __thiscall ActionQueue::ActionQueue__errorOccured(ActionQueue *this,undefined4 param_2)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_2;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1c9a4 + 0x52f7c + @ActionQueue::staticMetaObject),0xc,&local_10)
+  ;
+  return;
+}
+
+// ===== 00052fa0 ActionQueue::barringCancelComplete(bool)
+
+/* ActionQueue::barringCancelComplete(bool) */
+
+void __thiscall ActionQueue::ActionQueue__barringCancelComplete(ActionQueue *this,bool param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_11;
+  local_11 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1c960 + 0x52fc0 + @ActionQueue::staticMetaObject),0xb,&local_10)
+  ;
+  return;
+}
+
+// ===== 00052fec ActionQueue::barringActivateComplete(bool)
+
+/* ActionQueue::barringActivateComplete(bool) */
+
+void __thiscall ActionQueue::ActionQueue__barringActivateComplete(ActionQueue *this,bool param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_11;
+  local_11 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1c914 + 0x5300c + @ActionQueue::staticMetaObject),10,&local_10);
+  return;
+}
+
+// ===== 00053038 ActionQueue::barringCheckComplete(bool, bool)
+
+/* ActionQueue::barringCheckComplete(bool, bool) */
+
+void __thiscall
+ActionQueue::ActionQueue__barringCheckComplete(ActionQueue *this,bool param_1,bool param_2)
+
+{
+  
+  local_10 = local_19;
+  local_14 = (void *)0x0;
+  local_c = &local_1a;
+  local_1a = param_2;
+  local_19[0] = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1c8c8 + 0x53058 + @ActionQueue::staticMetaObject),9,&local_14);
+  return;
+}
+
+// ===== 00053090 ActionQueue::clipCheckComplete(bool, CellularIfConstants::SSError)
+
+/* ActionQueue::clipCheckComplete(bool, CellularIfConstants::SSError) */
+
+void __thiscall
+ActionQueue::ActionQueue__clipCheckComplete(ActionQueue *this,undefined1 param_1,undefined4 param_3)
+
+{
+  
+  local_10 = local_19;
+  local_14 = (void *)0x0;
+  local_c = &local_20;
+  local_20 = param_3;
+  local_19[0] = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1c870 + 0x530b0 + @ActionQueue::staticMetaObject),8,&local_14);
+  return;
+}
+
+// ===== 000530e8 ActionQueue::clirCheckComplete(CellularIfConstants::ClirStatus, CellularIfConstants::SSError)
+
+/* ActionQueue::clirCheckComplete(CellularIfConstants::ClirStatus, CellularIfConstants::SSError) */
+
+void __thiscall
+ActionQueue::ActionQueue__clirCheckComplete(ActionQueue *this,undefined4 param_2,undefined4 param_3)
+
+{
+  
+  local_10 = local_1c;
+  local_14 = (void *)0x0;
+  local_c = &local_20;
+  local_20 = param_3;
+  local_1c[0] = param_2;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1c818 + 0x53108 + @ActionQueue::staticMetaObject),7,&local_14);
+  return;
+}
+
+// ===== 00053140 ActionQueue::waitingCancelComplete(bool)
+
+/* ActionQueue::waitingCancelComplete(bool) */
+
+void __thiscall ActionQueue::ActionQueue__waitingCancelComplete(ActionQueue *this,bool param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_11;
+  local_11 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1c7c0 + 0x53160 + @ActionQueue::staticMetaObject),6,&local_10);
+  return;
+}
+
+// ===== 0005318c ActionQueue::waitingActivateComplete(bool)
+
+/* ActionQueue::waitingActivateComplete(bool) */
+
+void __thiscall ActionQueue::ActionQueue__waitingActivateComplete(ActionQueue *this,bool param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_11;
+  local_11 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1c774 + 0x531ac + @ActionQueue::staticMetaObject),5,&local_10);
+  return;
+}
+
+// ===== 000531d8 ActionQueue::waitingCheckComplete(bool, bool)
+
+/* ActionQueue::waitingCheckComplete(bool, bool) */
+
+void __thiscall
+ActionQueue::ActionQueue__waitingCheckComplete(ActionQueue *this,bool param_1,bool param_2)
+
+{
+  
+  local_10 = local_19;
+  local_14 = (void *)0x0;
+  local_c = &local_1a;
+  local_1a = param_2;
+  local_19[0] = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1c728 + 0x531f8 + @ActionQueue::staticMetaObject),4,&local_14);
+  return;
+}
+
+// ===== 00053230 ActionQueue::forwardingCancelComplete(bool, CellularAction)
+
+/* ActionQueue::forwardingCancelComplete(bool, CellularAction) */
+
+void __thiscall
+ActionQueue::ActionQueue__forwardingCancelComplete
+          (ActionQueue *this,undefined1 param_1,undefined4 param_3)
+
+{
+  
+  local_10 = local_19;
+  local_14 = (void *)0x0;
+  local_19[0] = param_1;
+  local_c = param_3;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1c6d0 + 0x53250 + @ActionQueue::staticMetaObject),3,&local_14);
+  return;
+}
+
+// ===== 00053280 ActionQueue::forwardingActivateComplete(bool, CellularAction)
+
+/* ActionQueue::forwardingActivateComplete(bool, CellularAction) */
+
+void __thiscall
+ActionQueue::ActionQueue__forwardingActivateComplete
+          (ActionQueue *this,undefined1 param_1,undefined4 param_3)
+
+{
+  
+  local_10 = local_19;
+  local_14 = (void *)0x0;
+  local_19[0] = param_1;
+  local_c = param_3;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1c680 + 0x532a0 + @ActionQueue::staticMetaObject),2,&local_14);
+  return;
+}
+
+// ===== 000532d0 ActionQueue::forwardingCheckComplete(CellularAction::DivertType, bool, QString const&, int, bool)
+
+/* ActionQueue::forwardingCheckComplete(CellularAction::DivertType, bool, QString const&, int, bool)
+    */
+
+void ActionQueue::ActionQueue__forwardingCheckComplete
+               (QObject *param_1,undefined4 param_2,undefined1 param_3,undefined4 param_4)
+
+{
+  
+  local_1c = &local_24;
+  local_20 = (void *)0x0;
+  local_18 = &local_25;
+  local_25 = param_3;
+  local_24 = param_2;
+  local_14 = param_4;
+  QMetaObject::activate
+            (param_1,*(QMetaObject **)(0x1c630 + 0x532f0 + @ActionQueue::staticMetaObject),1,&local_20);
+  return;
+}
+
+// ===== 0005333c ActionQueue::queueProcessed()
+
+/* ActionQueue::queueProcessed() */
+
+void __thiscall ActionQueue::ActionQueue__queueProcessed(ActionQueue *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1c5cc + 0x53354 + @ActionQueue::staticMetaObject),0,(void **)0x0
+            );
+  return;
+}
+
+// ===== 00053370 ActionQueue::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ActionQueue::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ActionQueue::ActionQueue__qt_metacall
+          (ActionQueue *this,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar3 = QObject::qt_metacall();
+  if (iVar3 < 0) {
+    return iVar3;
+  }
+  if (param_2 != 0) {
+    return iVar3;
+  }
+  switch(iVar3) {
+  case 0:
+    ActionQueue__queueProcessed(this);
+    break;
+  case 1:
+    ActionQueue__forwardingCheckComplete
+              (this,*param_4[1],*(undefined1 *)param_4[2],param_4[3],
+               *param_4[4],*(undefined1 *)param_4[5]);
+    break;
+  case 2:
+    puVar4 = param_4[2];
+    local_3c = puVar4[1];
+    local_40 = *puVar4;
+    local_38 = puVar4[2];
+    local_34 = (int *)puVar4[3];
+    uVar2 = *(undefined1 *)param_4[1];
+    local_30 = puVar4[4];
+    puVar4 = &local_40;
+    ActionQueue__forwardingActivateComplete(this,uVar2,puVar4);
+    goto LAB_000534c0;
+  case 3:
+    puVar4 = param_4[2];
+    local_50 = puVar4[1];
+    local_54 = *puVar4;
+    local_4c = puVar4[2];
+    local_48 = (int *)puVar4[3];
+    uVar2 = *(undefined1 *)param_4[1];
+    local_44 = puVar4[4];
+    puVar4 = &local_54;
+    ActionQueue__forwardingCancelComplete(this,uVar2,puVar4);
+LAB_000534c0:
+    QString::QString__D_QString((QString *)(puVar4 + 3));
+switchD_000533a8_default:
+    break;
+  case 4:
+    ActionQueue__waitingCheckComplete(this,*(bool *)param_4[1],*(bool *)param_4[2]);
+    break;
+  case 5:
+    ActionQueue__waitingActivateComplete(this,*(bool *)param_4[1]);
+    break;
+  case 6:
+    ActionQueue__waitingCancelComplete(this,*(bool *)param_4[1]);
+    break;
+  case 7:
+    ActionQueue__clirCheckComplete(this,*param_4[1],*param_4[2]);
+    break;
+  case 8:
+    ActionQueue__clipCheckComplete(this,*(undefined1 *)param_4[1],*param_4[2]);
+    break;
+  case 9:
+    ActionQueue__barringCheckComplete(this,*(bool *)param_4[1],*(bool *)param_4[2]);
+    break;
+  case 10:
+    ActionQueue__barringActivateComplete(this,*(bool *)param_4[1]);
+    break;
+  case 0xb:
+    ActionQueue__barringCancelComplete(this,*(bool *)param_4[1]);
+    break;
+  case 0xc:
+    local_24 = *(int **)param_4[1];
+    this_00 = (QString *)&local_24;
+    ActionQueue__errorOccured(this,this_00);
+    goto LAB_0005369c;
+  case 0xd:
+    ActionQueue__checkFailed(this);
+    break;
+  case 0xe:
+    ActionQueue__initCellularIf(this);
+    break;
+  case 0xf:
+    ActionQueue__clearQueue(this);
+    break;
+  case 0x10:
+    ActionQueue__reset(this);
+    break;
+  case 0x11:
+    ActionQueue__requeueCellularAction(this);
+    break;
+  case 0x12:
+    ActionQueue__processQueue(this);
+    break;
+  case 0x13:
+    ActionQueue__serviceCheckFailed(this);
+    break;
+  case 0x14:
+    ActionQueue__showErrorNotification(this,(QString *)param_4[1]);
+    break;
+  case 0x15:
+    ActionQueue__checkCallSettings(this);
+    break;
+  case 0x16:
+    ActionQueue__checkDivert(this,*param_4[1]);
+    break;
+  case 0x17:
+    ActionQueue__checkConditionalDiverts(this);
+    break;
+  case 0x18:
+    ActionQueue__setDivert
+              (this,*param_4[1],*(undefined1 *)param_4[2],param_4[3],
+               *param_4[4]);
+    break;
+  case 0x19:
+    ActionQueue__setDivert(this,*param_4[1],*(undefined1 *)param_4[2],param_4[3],0);
+    break;
+  case 0x1a:
+    uVar2 = *(undefined1 *)param_4[2];
+    uVar5 = *param_4[1];
+    local_28 = QString::fromAscii_helper((0x1c588 + 0x53398 + ""),-1);
+    this_00 = (QString *)&local_28;
+    ActionQueue__setDivert(this,uVar5,uVar2,this_00,0);
+    goto LAB_0005369c;
+  case 0x1b:
+    uVar5 = *param_4[1];
+    local_2c = QString::fromAscii_helper((0x1c588 + 0x53398 + ""),-1);
+    this_00 = (QString *)&local_2c;
+    ActionQueue__setDivert(this,uVar5,0,this_00,0);
+LAB_0005369c:
+    QString::QString__D_QString(this_00);
+    break;
+  case 0x1c:
+    ActionQueue__setWaiting(this,*(bool *)param_4[1]);
+    break;
+  case 0x1d:
+    ActionQueue__doForwardingCheckCompleted
+              (this,*param_4[1],*(undefined1 *)param_4[2],param_4[3],
+               *param_4[4],*(undefined1 *)param_4[5]);
+    break;
+  case 0x1e:
+    ActionQueue__doForwardingActivateCompleted(this,*(bool *)param_4[1]);
+    break;
+  case 0x1f:
+    ActionQueue__doForwardingCancelCompleted(this,*(bool *)param_4[1]);
+    break;
+  case 0x20:
+    ActionQueue__doWaitingCheckCompleted(this,*(bool *)param_4[1],*(bool *)param_4[2]);
+    break;
+  case 0x21:
+    ActionQueue__doWaitingActivateCompleted(this,*(bool *)param_4[1]);
+    break;
+  case 0x22:
+    ActionQueue__doWaitingCancelCompleted(this,*(bool *)param_4[1]);
+    break;
+  case 0x23:
+    ActionQueue__doClirCheckCompleted(this,*param_4[1],*param_4[2]);
+    break;
+  case 0x24:
+    ActionQueue__doClipCheckCompleted(this,*(undefined1 *)param_4[1],*param_4[2]);
+    break;
+  case 0x25:
+    ActionQueue__doBarringCheckCompleted(this,*(bool *)param_4[1],*(bool *)param_4[2]);
+    break;
+  case 0x26:
+    ActionQueue__doBarringActivateCompleted(this,*(bool *)param_4[1]);
+    break;
+  case 0x27:
+    ActionQueue__doBarringCancelCompleted(this,*(bool *)param_4[1]);
+    break;
+  case 0x28:
+    ActionQueue__doInitStarted(this);
+    break;
+  case 0x29:
+    ActionQueue__doInitFinished(this);
+    break;
+  case 0x2a:
+    ActionQueue__connectToPageAppearedSignal(this);
+    break;
+  case 0x2b:
+    ActionQueue__processErrorNotes(this);
+    break;
+  case 0x2c:
+    ActionQueue__doNetworkChanged(this,*(bool *)param_4[1]);
+    break;
+  case 0x2d:
+    uVar2 = ActionQueue__canUpdate(this);
+    if ((undefined1 *)*param_4 != (undefined1 *)0x0) {
+      *(undefined1 *)*param_4 = uVar2;
+    }
+    break;
+  case 0x2e:
+    ActionQueue__playSound(this);
+    break;
+  default:
+    goto switchD_000533a8_default;
+  }
+  return iVar3 + -0x2f;
+}
+
+// ===== 00053a8c ActionQueue::qt_metacast(char const*)
+
+/* ActionQueue::qt_metacast(char const*) */
+
+void __thiscall ActionQueue::ActionQueue__qt_metacast(ActionQueue *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x1be7c + 0x53aa4 + "ActionQueue"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00070058)(this,param_1);
+  return;
+}
+
+// ===== 00053ad8 QQueue<CellularAction>::~QQueue()
+
+/* QQueue<CellularAction>::~QQueue() */
+
+QQueue<CellularAction> * __thiscall
+QQueue<CellularAction>::QQueue_CellularAction___D_QQueue(QQueue<CellularAction> *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      piVar7 = *(int **)this;
+      piVar6 = piVar7 + piVar7[2] + 5;
+      piVar3 = piVar7 + piVar7[3] + 5;
+      if (piVar6 != piVar3) {
+        pvVar5 = (void *)piVar3[-1];
+        if (pvVar5 != (void *)0x0) {
+          piVar4 = *(int **)((int)pvVar5 + 0xc);
+          operator_delete(pvVar5);
+        }
+        piVar4 = piVar3 + -1;
+        if (piVar6 != piVar4) {
+          if (-1 < ((int)piVar3 + (-4 - (int)piVar6)) * 0x20000000) goto LAB_00053b98;
+          pvVar5 = (void *)piVar3[-2];
+          piVar3 = piVar4;
+          while( true ) {
+            if (pvVar5 != (void *)0x0) {
+              piVar4 = *(int **)((int)pvVar5 + 0xc);
+              operator_delete(pvVar5);
+            }
+            piVar4 = piVar3 + -1;
+            if (piVar6 == piVar4) break;
+LAB_00053b98:
+            pvVar5 = (void *)piVar4[-1];
+            if (pvVar5 != (void *)0x0) {
+              piVar3 = *(int **)((int)pvVar5 + 0xc);
+              operator_delete(pvVar5);
+            }
+            piVar3 = piVar4 + -1;
+            pvVar5 = (void *)piVar4[-2];
+          }
+        }
+      }
+      if (*piVar7 == 0) {
+        qFree(piVar7);
+      }
+    }
+  }
+  return this;
+}
+
+// ===== 00053c3c QQueue<QString>::~QQueue()
+
+/* QQueue<QString>::~QQueue() */
+
+QQueue<QString> * __thiscall QQueue<QString>::QQueue_QString___D_QQueue(QQueue<QString> *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  if (piVar3 == (int *)0x0) {
+    return this;
+  }
+  if (iVar2 + -1 != 0) {
+    return this;
+  }
+  piVar5 = *(int **)this;
+  piVar4 = piVar5 + piVar5[2] + 5;
+  piVar3 = piVar5 + piVar5[3] + 5;
+  if (piVar4 != piVar3) {
+    piVar6 = (int *)piVar3[-1];
+    piVar6 = piVar3 + -1;
+    if (piVar4 != piVar6) {
+      if (((int)piVar3 + (-4 - (int)piVar4)) * 0x20000000 < 0) {
+        piVar6 = (int *)piVar3[-2];
+        piVar6 = piVar3 + -2;
+        if (piVar4 == piVar6) goto LAB_00053d6c;
+      }
+      do {
+        piVar3 = (int *)piVar6[-1];
+        piVar3 = (int *)piVar6[-2];
+        piVar6 = piVar6 + -2;
+      } while (piVar4 != piVar6);
+    }
+  }
+LAB_00053d6c:
+  if (*piVar5 == 0) {
+    qFree(piVar5);
+  }
+  return this;
+}
+
+// ===== 00053d88 ActionQueue::~ActionQueue()
+
+/* ActionQueue::~ActionQueue() */
+
+ActionQueue * __thiscall ActionQueue::ActionQueue__D_ActionQueue(ActionQueue *this)
+
+{
+  
+  piVar3 = *(int **)(this + 0x2c);
+  *(int *)this = *(int *)(0x1bb80 + 0x53da0 + @vtable for ActionQueue) + 8;
+  piVar3 = *(int **)(this + 0x28);
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      piVar7 = *(int **)(this + 0x28);
+      piVar5 = piVar7 + piVar7[2] + 5;
+      piVar3 = piVar7 + piVar7[3] + 5;
+      if (piVar5 != piVar3) {
+        piVar8 = (int *)piVar3[-1];
+        piVar8 = piVar3 + -1;
+        if (piVar5 != piVar8) {
+          piVar4 = piVar8;
+          if (-1 < ((int)piVar3 + (-4 - (int)piVar5)) * 0x20000000) goto LAB_00053e80;
+          piVar3 = (int *)piVar3[-2];
+          if (iVar2 + -1 == 0) goto LAB_00053ec4;
+          while (piVar4 = piVar8 + -1, piVar5 != piVar4) {
+LAB_00053e80:
+            while( true ) {
+              piVar3 = (int *)piVar4[-1];
+              piVar8 = piVar4 + -1;
+              piVar3 = (int *)piVar4[-2];
+              if (iVar2 + -1 != 0) break;
+LAB_00053ec4:
+              QString::free((Data *)piVar8[-1]);
+              piVar4 = piVar8 + -1;
+              if (piVar5 == piVar4) goto LAB_00053ed8;
+            }
+          }
+        }
+      }
+LAB_00053ed8:
+      if (*piVar7 == 0) {
+        qFree(piVar7);
+      }
+    }
+  }
+  piVar3 = *(int **)(this + 0x1c);
+  piVar3 = *(int **)(this + 0xc);
+  if (piVar3 == (int *)0x0) goto LAB_00054084;
+  if (iVar2 + -1 != 0) goto LAB_00054084;
+  piVar7 = *(int **)(this + 0xc);
+  piVar5 = piVar7 + piVar7[2] + 5;
+  piVar3 = piVar7 + piVar7[3] + 5;
+  if (piVar5 != piVar3) {
+    pvVar6 = (void *)piVar3[-1];
+    if (pvVar6 != (void *)0x0) {
+      piVar8 = *(int **)((int)pvVar6 + 0xc);
+      operator_delete(pvVar6);
+    }
+    piVar8 = piVar3 + -1;
+    if (piVar5 != piVar8) {
+      if (((int)piVar3 + (-4 - (int)piVar5)) * 0x20000000 < 0) {
+        pvVar6 = (void *)piVar3[-2];
+        if (pvVar6 != (void *)0x0) {
+          piVar8 = *(int **)((int)pvVar6 + 0xc);
+          operator_delete(pvVar6);
+        }
+        piVar8 = piVar3 + -2;
+        if (piVar5 == piVar8) goto LAB_00054070;
+      }
+      do {
+        pvVar6 = (void *)piVar8[-1];
+        if (pvVar6 != (void *)0x0) {
+          piVar3 = *(int **)((int)pvVar6 + 0xc);
+          operator_delete(pvVar6);
+        }
+        pvVar6 = (void *)piVar8[-2];
+        if (pvVar6 != (void *)0x0) {
+          piVar3 = *(int **)((int)pvVar6 + 0xc);
+          operator_delete(pvVar6);
+        }
+        piVar8 = piVar8 + -2;
+      } while (piVar5 != piVar8);
+    }
+  }
+LAB_00054070:
+  if (*piVar7 == 0) {
+    qFree(piVar7);
+  }
+LAB_00054084:
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 00054134 ActionQueue::~ActionQueue()
+
+/* ActionQueue::~ActionQueue() */
+
+ActionQueue * __thiscall ActionQueue::ActionQueue__D_ActionQueue(ActionQueue *this)
+
+{
+  
+  piVar3 = *(int **)(this + 0x2c);
+  *(int *)this = *(int *)(0x1b7d4 + 0x5414c + @vtable for ActionQueue) + 8;
+  piVar3 = *(int **)(this + 0x28);
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      piVar7 = *(int **)(this + 0x28);
+      piVar5 = piVar7 + piVar7[2] + 5;
+      piVar3 = piVar7 + piVar7[3] + 5;
+      if (piVar5 != piVar3) {
+        piVar8 = (int *)piVar3[-1];
+        piVar8 = piVar3 + -1;
+        if (piVar5 != piVar8) {
+          piVar4 = piVar8;
+          if (-1 < ((int)piVar3 + (-4 - (int)piVar5)) * 0x20000000) goto LAB_0005422c;
+          piVar3 = (int *)piVar3[-2];
+          if (iVar2 + -1 == 0) goto LAB_00054270;
+          while (piVar4 = piVar8 + -1, piVar5 != piVar4) {
+LAB_0005422c:
+            while( true ) {
+              piVar3 = (int *)piVar4[-1];
+              piVar8 = piVar4 + -1;
+              piVar3 = (int *)piVar4[-2];
+              if (iVar2 + -1 != 0) break;
+LAB_00054270:
+              QString::free((Data *)piVar8[-1]);
+              piVar4 = piVar8 + -1;
+              if (piVar5 == piVar4) goto LAB_00054284;
+            }
+          }
+        }
+      }
+LAB_00054284:
+      if (*piVar7 == 0) {
+        qFree(piVar7);
+      }
+    }
+  }
+  piVar3 = *(int **)(this + 0x1c);
+  piVar3 = *(int **)(this + 0xc);
+  if (piVar3 == (int *)0x0) goto LAB_00054430;
+  if (iVar2 + -1 != 0) goto LAB_00054430;
+  piVar7 = *(int **)(this + 0xc);
+  piVar5 = piVar7 + piVar7[2] + 5;
+  piVar3 = piVar7 + piVar7[3] + 5;
+  if (piVar5 != piVar3) {
+    pvVar6 = (void *)piVar3[-1];
+    if (pvVar6 != (void *)0x0) {
+      piVar8 = *(int **)((int)pvVar6 + 0xc);
+      operator_delete(pvVar6);
+    }
+    piVar8 = piVar3 + -1;
+    if (piVar5 != piVar8) {
+      if (((int)piVar3 + (-4 - (int)piVar5)) * 0x20000000 < 0) {
+        pvVar6 = (void *)piVar3[-2];
+        if (pvVar6 != (void *)0x0) {
+          piVar8 = *(int **)((int)pvVar6 + 0xc);
+          operator_delete(pvVar6);
+        }
+        piVar8 = piVar3 + -2;
+        if (piVar5 == piVar8) goto LAB_0005441c;
+      }
+      do {
+        pvVar6 = (void *)piVar8[-1];
+        if (pvVar6 != (void *)0x0) {
+          piVar3 = *(int **)((int)pvVar6 + 0xc);
+          operator_delete(pvVar6);
+        }
+        pvVar6 = (void *)piVar8[-2];
+        if (pvVar6 != (void *)0x0) {
+          piVar3 = *(int **)((int)pvVar6 + 0xc);
+          operator_delete(pvVar6);
+        }
+        piVar8 = piVar8 + -2;
+      } while (piVar5 != piVar8);
+    }
+  }
+LAB_0005441c:
+  if (*piVar7 == 0) {
+    qFree(piVar7);
+  }
+LAB_00054430:
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+

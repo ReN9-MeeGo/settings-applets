@@ -1,0 +1,581 @@
+// ===== 00019ce0 AppDataList::PackageInfoFetcher::getPackageEntry() const
+
+/* AppDataList::PackageInfoFetcher::getPackageEntry() const */
+
+Entry * __thiscall
+AppDataList::PackageInfoFetcher::AppDataList__PackageInfoFetcher__getPackageEntry
+          (PackageInfoFetcher *this)
+
+{
+  
+  this_00 = (Entry *)0x0;
+  if (*(int *)(*(int *)(this + 8) + 8) != 0) {
+    this_00 = operator_new(0x18);
+    Entry::AppDataList__Entry__Entry
+              (this_00,(QString *)(this + 0xc),*(ulonglong *)(this + 0x10),(QString *)(this + 0x18))
+    ;
+  }
+  return this_00;
+}
+
+// ===== 00019d4c AppDataList::PackageInfoFetcher::PackageInfoFetcher(QObject*)
+
+/* AppDataList::PackageInfoFetcher::PackageInfoFetcher(QObject*) */
+
+PackageInfoFetcher * __thiscall
+AppDataList::PackageInfoFetcher::AppDataList__PackageInfoFetcher__PackageInfoFetcher
+          (PackageInfoFetcher *this,QObject *param_1)
+
+{
+  
+  iVar4 = 59044;
+  QObject::QObject((QObject *)this,param_1);
+  iVar4 = iVar4 + 0x19d6c;
+  piVar5 = *(int **)@QString::shared_null;
+  iVar3 = *(int *)@vtable for AppDataList::PackageInfoFetcher;
+  *(int **)(this + 8) = piVar5;
+  *(int *)this = iVar3 + 8;
+  *(int **)(this + 0xc) = piVar5;
+  uVar2 = @dynamic_282f8;
+  *(int **)(this + 0x18) = piVar5;
+  *(undefined8 *)(this + 0x10) = uVar2;
+  piVar5 = *(int **)@QListData::shared_null;
+  *(int **)(this + 0x1c) = piVar5;
+  return this;
+}
+
+// ===== 00019e10 AppDataList::PackageInfoFetcher::PackageInfoFetcher(QObject*)
+
+/* AppDataList::PackageInfoFetcher::PackageInfoFetcher(QObject*) */
+
+PackageInfoFetcher * __thiscall
+AppDataList::PackageInfoFetcher::AppDataList__PackageInfoFetcher__PackageInfoFetcher
+          (PackageInfoFetcher *this,QObject *param_1)
+
+{
+  
+  iVar4 = 58848;
+  QObject::QObject((QObject *)this,param_1);
+  iVar4 = iVar4 + 0x19e30;
+  piVar5 = *(int **)@QString::shared_null;
+  iVar3 = *(int *)@vtable for AppDataList::PackageInfoFetcher;
+  *(int **)(this + 8) = piVar5;
+  *(int *)this = iVar3 + 8;
+  *(int **)(this + 0xc) = piVar5;
+  uVar2 = @dynamic_282f8;
+  *(int **)(this + 0x18) = piVar5;
+  *(undefined8 *)(this + 0x10) = uVar2;
+  piVar5 = *(int **)@QListData::shared_null;
+  *(int **)(this + 0x1c) = piVar5;
+  return this;
+}
+
+// ===== 00019ed0 FUN_00019ed0
+
+void FUN_00019ed0(void)
+
+{
+  
+  iVar5 = @QString::~QString();
+  iVar2 = 58664 + 0x19ee8;
+  uVar1 = QString::fromAscii_helper(".list",-1);
+  uVar4 = *(iVar2 + iVar5);
+  uVar3 = *@data_28b74;
+  iVar5 = &bss_28ba0;
+  *&bss_28ba0 = uVar1;
+  __aeabi_atexit(iVar5,uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper(".desktop",-1);
+  *(iVar5 + 4) = uVar1;
+  __aeabi_atexit((iVar5 + 4),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("/var/lib/dpkg/info/",-1);
+  *(iVar5 + 8) = uVar1;
+  __aeabi_atexit((iVar5 + 8),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("/usr/share/applications/",-1);
+  *(iVar5 + 0xc) = uVar1;
+  __aeabi_atexit((iVar5 + 0xc),uVar4,uVar3);
+  return;
+}
+
+// ===== 00019fb4 AppDataList::PackageInfoFetcher::crawlForDiskUsage(char const*)
+
+/* AppDataList::PackageInfoFetcher::crawlForDiskUsage(char const*) */
+
+undefined8 __thiscall
+AppDataList::PackageInfoFetcher::AppDataList__PackageInfoFetcher__crawlForDiskUsage
+          (PackageInfoFetcher *this,char *param_1)
+
+{
+  
+  local_2c[0] = *(QLinkedListData **)(58428 + 0x19fd4 + @QLinkedListData::shared_null);
+  pQVar7 = local_2c[0] + 8;
+  sVar1 = strlen(param_1);
+  __dest = operator_new__(sVar1 + 1);
+  memcpy(__dest,param_1,sVar1);
+  *(undefined1 *)((int)__dest + sVar1) = 0;
+  if (*(int *)(local_2c[0] + 8) != 1) {
+    QLinkedList<char*>::QLinkedList_char____detach_helper((QLinkedList<char*> *)local_2c);
+  }
+  puVar2 = operator_new(0xc);
+  puVar2[2] = __dest;
+  local_90 = 0;
+  local_8c = 0;
+  puVar6 = *(undefined4 **)(local_2c[0] + 4);
+  *puVar2 = local_2c[0];
+  puVar2[1] = puVar6;
+  *puVar6 = puVar2;
+  *(undefined4 **)(local_2c[0] + 4) = puVar2;
+  iVar8 = *(int *)(local_2c[0] + 0xc) + 1;
+  *(int *)(local_2c[0] + 0xc) = iVar8;
+  while (iVar8 != 0) {
+    if (*(int *)(local_2c[0] + 8) != 1) {
+      QLinkedList<char*>::QLinkedList_char____detach_helper((QLinkedList<char*> *)local_2c);
+    }
+    pQVar7 = *(QLinkedListData **)local_2c[0];
+    __name = *(char **)(pQVar7 + 8);
+    if (*(int *)(local_2c[0] + 8) != 1) {
+      QLinkedList<char*>::QLinkedList_char____detach_helper((QLinkedList<char*> *)local_2c);
+      pQVar7 = *(QLinkedListData **)local_2c[0];
+    }
+    if (*(int *)(local_2c[0] + 8) != 1) {
+      QLinkedList<char*>::QLinkedList_char____detach_helper((QLinkedList<char*> *)local_2c);
+    }
+    if (pQVar7 != local_2c[0]) {
+      iVar8 = *(int *)pQVar7;
+      *(iVar8 + 4) = *(pQVar7 + 4);
+      **(int **)(pQVar7 + 4) = iVar8;
+      operator_delete(pQVar7);
+    }
+    __dirp = opendir(__name);
+    if (__dirp == (DIR *)0x0) {
+      if (__name != 0x0) {
+        operator_delete__(__name);
+      }
+    }
+    else {
+      sVar1 = strlen(__name);
+      __dest_00 = operator_new__(sVar1 + 0x102);
+      sVar1 = strlen(__name);
+      memcpy(__dest_00,__name,sVar1);
+      sVar1 = strlen(__name);
+      __dest_00[sVar1] = '/';
+      pdVar3 = readdir(__dirp);
+      while (pdVar3 != (dirent *)0x0) {
+        if (pdVar3->d_type == '\x04') {
+          if ((pdVar3->d_name[0] != '.') || (pdVar3->d_name[1] != '.' && pdVar3->d_name[1] != '\0'))
+          {
+            pcVar4 = charbufutils::charbufutils__appendPath(__name,pdVar3->d_name);
+            if (*(int *)(local_2c[0] + 8) != 1) {
+              QLinkedList<char*>::QLinkedList_char____detach_helper((QLinkedList<char*> *)local_2c);
+            }
+            puVar2 = operator_new(0xc);
+            puVar2[2] = pcVar4;
+            puVar6 = *(undefined4 **)(local_2c[0] + 4);
+            iVar8 = *(int *)(local_2c[0] + 0xc);
+            *puVar2 = local_2c[0];
+            puVar2[1] = puVar6;
+            *puVar6 = puVar2;
+            *(undefined4 **)(local_2c[0] + 4) = puVar2;
+            iVar8 = __xstat(3,pcVar4,&sStack_88);
+            if (iVar8 == 0) {
+              bVar9 = CARRY4(local_90,sStack_88.st_size);
+              local_90 = local_90 + sStack_88.st_size;
+              local_8c = local_8c + (sStack_88.st_size >> 0x1f) + (uint)bVar9;
+            }
+          }
+        }
+        else if (pdVar3->d_type == '\b') {
+          pcVar4 = pdVar3->d_name;
+          sVar5 = strlen(pcVar4);
+          if (sVar5 < 0x101) {
+            memcpy(__dest_00 + sVar1 + 1,pcVar4,sVar5 + 1);
+            pcVar4 = __dest_00;
+          }
+          else {
+            pcVar4 = charbufutils::charbufutils__appendPath(__name,pcVar4);
+          }
+          iVar8 = __xstat(3,pcVar4,&sStack_88);
+          if (iVar8 == 0) {
+            bVar9 = CARRY4(local_90,sStack_88.st_size);
+            local_90 = local_90 + sStack_88.st_size;
+            local_8c = local_8c + (sStack_88.st_size >> 0x1f) + (uint)bVar9;
+          }
+          if (sVar5 >= 0x101) {
+            operator_delete(pcVar4);
+          }
+        }
+        pdVar3 = readdir(__dirp);
+      }
+      if (__name != 0x0) {
+        operator_delete__(__name);
+      }
+      if (__dest_00 != 0x0) {
+        operator_delete__(__dest_00);
+      }
+      closedir(__dirp);
+    }
+    iVar8 = *(int *)(local_2c[0] + 0xc);
+  }
+  pQVar7 = local_2c[0] + 8;
+  if (iVar8 + -1 == 0) {
+    QLinkedList<char*>::QLinkedList_char____free((QLinkedList<char*> *)local_2c,local_2c[0]);
+  }
+  return CONCAT44(local_8c,local_90);
+}
+
+// ===== 0001a398 AppDataList::PackageInfoFetcher::countStorageUse()
+
+/* AppDataList::PackageInfoFetcher::countStorageUse() */
+
+void __thiscall
+AppDataList::PackageInfoFetcher::AppDataList__PackageInfoFetcher__countStorageUse
+          (PackageInfoFetcher *this)
+
+{
+  
+  if (*(int *)(*(int *)(this + 0xc) + 8) == 0) {
+    AppDataList__PackageInfoFetcher__infoFilled(this);
+  }
+  else {
+    StorageAppletUtils::StorageAppletUtils__dataContainerList((StorageAppletUtils *)local_2c);
+    local_48 = local_2c[0];
+    if (((byte)local_2c[0][0x10] & 1) == 0) {
+      QList<QString>::QList_QString___detach_helper((QList<QString> *)&local_48);
+    }
+    local_44 = 0;
+    local_40 = local_48 + *(int *)(local_48 + 8) * 4 + 0x14;
+    local_3c = local_48 + *(int *)(local_48 + 0xc) * 4 + 0x14;
+    if (local_40 != local_3c) {
+      do {
+        local_44 = 0;
+        local_34 = *(Data **)local_40;
+        *(int *)local_34 = *(int *)local_34 + 1;
+        local_30 = local_34;
+        QString::append((QString *)&local_34);
+        lVar2 = *(longlong *)(this + 0x10);
+        QString::toLocal8Bit();
+        lVar4 = AppDataList__PackageInfoFetcher__crawlForDiskUsage(this,local_38[3]);
+        *(longlong *)(this + 0x10) = lVar4 + lVar2;
+        local_44 = local_44 + -1;
+        local_44 = local_44 + 1;
+        local_40 = local_40 + 4;
+      } while ((local_44 == 0) && (local_40 != local_3c));
+    }
+    if (local_48 != (Data *)0x0) {
+      if (iVar3 + -1 == 0) {
+        QList<QString>::QList_QString___free((QList<QString> *)&local_48,local_48);
+      }
+    }
+    AppDataList__PackageInfoFetcher__infoFilled(this);
+    if (local_2c[0] != (Data *)0x0) {
+      if (iVar3 + -1 == 0) {
+        QList<QString>::QList_QString___free((QList<QString> *)local_2c,local_2c[0]);
+      }
+    }
+  }
+  return;
+}
+
+// ===== 0001a670 AppDataList::PackageInfoFetcher::openListFile()
+
+/* AppDataList::PackageInfoFetcher::openListFile() */
+
+void __thiscall
+AppDataList::PackageInfoFetcher::AppDataList__PackageInfoFetcher__openListFile
+          (PackageInfoFetcher *this)
+
+{
+  
+  iVar2 = &bss_28ba0;
+  iVar3 = 56712 + 0x1a688;
+  local_30 = *(Data **)&bss_28ba0 + 8;
+  QString::append((QString *)&local_30);
+  local_2c[0] = local_30;
+  QString::append((QString *)local_2c);
+  QFile::QFile(aQStack_40,(QString *)local_2c);
+  local_34 = 0x11;
+  iVar4 = QFile::open(aQStack_40);
+  if (iVar4 == 0) {
+    AppDataList__PackageInfoFetcher__infoFilled(this);
+  }
+  else {
+    QTextStream::QTextStream(aQStack_48,(QIODevice *)aQStack_40);
+    while (iVar4 = QTextStream::atEnd(), iVar4 == 0) {
+      QTextStream::readLine(CONCAT44(aQStack_48,(QString *)&local_38));
+      iVar4 = QString::startsWith((QString *)&local_38,iVar3 + iVar2 + 0xc,1);
+      if ((iVar4 != 0) &&
+         (iVar4 = QString::endsWith((QString *)&local_38,iVar3 + iVar2 + 4,1), iVar4 != 0)) {
+        QList<QString>::QList_QString___append((QList<QString> *)(this + 0x1c),(QString *)&local_38)
+        ;
+      }
+    }
+    QTimer::singleShot(0,(QObject *)this,"1parseDesktopFiles()");
+    QTextStream::~QTextStream(aQStack_48);
+  }
+  QFile::~QFile(aQStack_40);
+  return;
+}
+
+// ===== 0001a8ec AppDataList::PackageInfoFetcher::fetchInfo(QString const&)
+
+/* AppDataList::PackageInfoFetcher::fetchInfo(QString const&) */
+
+void __thiscall
+AppDataList::PackageInfoFetcher::AppDataList__PackageInfoFetcher__fetchInfo
+          (PackageInfoFetcher *this,QString *param_1)
+
+{
+  
+  iVar5 = @QString::shared_null;
+  iVar4 = 56076 + 0x1a904;
+  QString::operator=((QString *)(this + 8),param_1);
+  pDVar3 = *(Data **)(iVar4 + iVar5);
+  if (*(Data **)(this + 0xc) != pDVar3) {
+    local_1c = pDVar3;
+    QString::operator=((QString *)(this + 0xc),(QString *)&local_1c);
+  }
+  pDVar3 = *(Data **)(iVar4 + iVar5);
+  *(undefined8 *)(this + 0x10) = @dynamic_282f8;
+  if (*(Data **)(this + 0x18) != pDVar3) {
+    local_20 = pDVar3;
+    QString::operator=((QString *)(this + 0x18),(QString *)&local_20);
+  }
+  QList<QString>::QList_QString___clear((QList<QString> *)(this + 0x1c));
+  QTimer::singleShot(0,(QObject *)this,"1openListFile()");
+  return;
+}
+
+// ===== 0001aa3c AppDataList::PackageInfoFetcher::parseDesktopFiles()
+
+/* AppDataList::PackageInfoFetcher::parseDesktopFiles() */
+
+void __thiscall
+AppDataList::PackageInfoFetcher::AppDataList__PackageInfoFetcher__parseDesktopFiles
+          (PackageInfoFetcher *this)
+
+{
+  QList<QString> *this_00;
+  
+  iVar7 = 55736 + 0x1aa58;
+  iVar3 = *(int *)(this + 0x1c);
+  if (*(int *)(iVar3 + 0xc) == *(int *)(iVar3 + 8)) {
+    AppDataList__PackageInfoFetcher__infoFilled(this);
+  }
+  else {
+    this_00 = (QList<QString> *)(this + 0x1c);
+    pcVar6 = "X-MeeGo";
+    pcVar4 = "Application";
+    do {
+      if (**(int **)(this + 0x1c) != 1) {
+        QList<QString>::QList_QString___detach_helper(this_00);
+        iVar3 = *(int *)(this + 0x1c);
+      }
+      local_30 = *(Data **)(iVar3 + *(int *)(iVar3 + 8) * 4 + 0x14);
+      if (**(int **)(this + 0x1c) != 1) {
+        QList<QString>::QList_QString___detach_helper(this_00);
+      }
+      iVar3 = *(int *)(this + 0x1c) + (*(int *)(*(int *)(this + 0x1c) + 8) + 4) * 4;
+      piVar9 = *(int **)(iVar3 + 4);
+      QListData::erase((void **)this_00);
+      MDesktopEntry::MDesktopEntry(aMStack_5c,(QString *)&local_30);
+      iVar3 = MDesktopEntry::isValid();
+      if (iVar3 != 0) {
+        MDesktopEntry::type();
+        local_38 = (Data *)QString::fromAscii_helper(pcVar4,-1);
+        iVar3 = QString::operator==((QString *)&local_34,(QString *)&local_38);
+        if (iVar3 != 0) {
+          MDesktopEntry::notShowIn();
+          local_40 = (Data *)QString::fromAscii_helper(pcVar6,-1);
+          local_2c[0] = QtPrivate::QStringList_contains((QList<QString> *)&local_3c,&local_40,1);
+          pbVar5 = (byte *)(uint)local_2c[0];
+          if (pbVar5 != (byte *)0x0) {
+            pbVar5 = local_2c;
+          }
+          if (local_3c != (Data *)0x0) {
+            if (iVar3 + -1 == 0) {
+              QList<QString>::QList_QString___free((QList<QString> *)&local_3c,local_3c);
+            }
+          }
+          if (pbVar5 == (byte *)0x0) {
+            MDesktopEntry::onlyShowIn();
+            if (*(int *)(local_44 + 0xc) == *(int *)(local_44 + 8)) {
+              bVar10 = false;
+            }
+            else {
+              MDesktopEntry::onlyShowIn();
+              local_4c = QString::fromAscii_helper(pcVar6,-1);
+              cVar2 = QtPrivate::QStringList_contains
+                                ((QList<QString> *)&local_48,(QString *)&local_4c,1);
+              bVar10 = cVar2 == '\0';
+              QString::QString__D_QString((QString *)&local_4c);
+              if (local_48 != (Data *)0x0) {
+                if (iVar3 + -1 == 0) {
+                  QList<QString>::QList_QString___free((QList<QString> *)&local_48,local_48);
+                }
+              }
+            }
+            if (local_44 != (Data *)0x0) {
+              if (iVar3 + -1 == 0) {
+                QList<QString>::QList_QString___free((QList<QString> *)&local_44,local_44);
+              }
+            }
+            if (!bVar10) {
+              MDesktopEntry::name();
+              QString::operator=((QString *)(this + 0xc),aQStack_50);
+              QString::QString__D_QString(aQStack_50);
+              MDesktopEntry::icon();
+              QString::operator=((QString *)(this + 0x18),aQStack_54);
+              QString::QString__D_QString(aQStack_54);
+              MDesktopEntry::~MDesktopEntry(aMStack_5c);
+              QString::QString__D_QString((QString *)&local_30);
+              break;
+            }
+          }
+        }
+      }
+      MDesktopEntry::~MDesktopEntry(aMStack_5c);
+      iVar3 = *(int *)(this + 0x1c);
+    } while (*(int *)(iVar3 + 0xc) != *(int *)(iVar3 + 8));
+    QTimer::singleShot(0,(QObject *)this,"1countStorageUse()");
+  }
+  return;
+}
+
+// ===== 0001af70 QLinkedList<char*>::free(QLinkedListData*)
+
+/* QLinkedList<char*>::free(QLinkedListData*) */
+
+void __thiscall
+QLinkedList<char*>::QLinkedList_char____free(QLinkedList<char*> *this,QLinkedListData *param_1)
+
+{
+  
+  pQVar1 = *(QLinkedListData **)param_1;
+  if (*(int *)(param_1 + 8) != 0) {
+    return;
+  }
+  while (param_1 != pQVar1) {
+    pQVar2 = *(QLinkedListData **)pQVar1;
+    operator_delete(pQVar1);
+    pQVar1 = pQVar2;
+  }
+  operator_delete(param_1);
+  return;
+}
+
+// ===== 0001afb4 QLinkedList<char*>::detach_helper()
+
+/* QLinkedList<char*>::detach_helper() */
+
+void __thiscall QLinkedList<char*>::QLinkedList_char____detach_helper(QLinkedList<char*> *this)
+
+{
+  
+  puVar2 = operator_new(0x14);
+  puVar2[2] = 1;
+  uVar3 = *(*(int *)this + 0xc);
+  *(byte *)(puVar2 + 4) = *(byte *)(puVar2 + 4) | 1;
+  puVar2[3] = uVar3;
+  piVar5 = (int *)**(int **)this;
+  puVar6 = puVar2;
+  puVar4 = puVar2;
+  if (*(int **)this != piVar5) {
+    do {
+      puVar4 = operator_new(0xc);
+      iVar7 = piVar5[2];
+      *puVar6 = puVar4;
+      puVar4[1] = puVar6;
+      puVar4[2] = iVar7;
+      piVar5 = (int *)*piVar5;
+      puVar6 = puVar4;
+    } while ((int *)*(int *)this != piVar5);
+  }
+  puVar2[1] = puVar4;
+  *puVar4 = puVar2;
+  piVar5 = (int *)(*(int *)this + 8);
+  if (iVar7 + -1 == 0) {
+    QLinkedList_char____free(this,*(QLinkedListData **)this);
+  }
+  *(undefined4 **)this = puVar2;
+  return;
+}
+
+// ===== 0001b094 QList<QString>::detach_helper()
+
+/* QList<QString>::detach_helper() */
+
+void __thiscall QList<QString>::QList_QString___detach_helper(QList<QString> *this)
+
+{
+  
+  iVar5 = *(int *)this;
+  iVar7 = *(int *)(iVar5 + 8);
+  pDVar2 = (Data *)QListData::detach((int)this);
+  iVar4 = *(int *)this;
+  iVar9 = iVar4 + *(int *)(iVar4 + 8) * 4;
+  puVar10 = (iVar9 + 0x14);
+  puVar8 = (iVar4 + *(int *)(iVar4 + 0xc) * 4 + 0x14);
+  if (puVar10 != puVar8) {
+    puVar6 = (iVar5 + iVar7 * 4 + 0x14);
+    if (puVar10 != 0x0) {
+      piVar11 = (int *)*puVar6;
+      *puVar10 = piVar11;
+    }
+    puVar3 = (iVar9 + 0x18);
+    iVar4 = 4;
+    if (puVar8 != puVar3) {
+      if (-1 < ((int)puVar8 + (-4 - (int)puVar10)) * 0x20000000) goto LAB_0001b130;
+      while( true ) {
+        if (puVar3 != 0x0) {
+          piVar11 = *(int **)((int)puVar6 + iVar4);
+          *(int **)((int)puVar10 + iVar4) = piVar11;
+        }
+        puVar3 = puVar3 + 1;
+        iVar4 = iVar4 + 4;
+        if (puVar8 == puVar3) break;
+LAB_0001b130:
+        if (puVar3 != 0x0) {
+          piVar11 = *(int **)((int)puVar6 + iVar4);
+          *(int **)((int)puVar10 + iVar4) = piVar11;
+        }
+        puVar3 = puVar3 + 1;
+        iVar4 = iVar4 + 4;
+      }
+    }
+  }
+  if (iVar4 + -1 == 0) {
+    QList_QString___free(this,pDVar2);
+    return;
+  }
+  return;
+}
+
+// ===== 0001b1b4 QList<QString>::clear()
+
+/* QList<QString>::clear() */
+
+void __thiscall QList<QString>::QList_QString___clear(QList<QString> *this)
+
+{
+  
+  pDVar2 = *(Data **)(53824 + 0x1b1d0 + @QListData::shared_null);
+  pDVar4 = *(Data **)this;
+  local_14 = pDVar2;
+  if (*(Data **)this != pDVar2) {
+    piVar3 = *(int **)this;
+    if (iVar5 + -1 == 0) {
+      QList_QString___free(this,*(Data **)this);
+    }
+    *(Data **)this = pDVar2;
+    if (((byte)pDVar2[0x10] & 1) == 0) {
+      QList_QString___detach_helper(this);
+    }
+    pDVar4 = local_14;
+  }
+  if (pDVar4 != (Data *)0x0) {
+    if (iVar5 + -1 == 0) {
+      QList_QString___free((QList<QString> *)&local_14,local_14);
+    }
+  }
+  return;
+}
+

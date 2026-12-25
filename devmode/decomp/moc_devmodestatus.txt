@@ -1,0 +1,98 @@
+// ===== 0000fb00 DevModeStatus::metaObject() const
+
+/* DevModeStatus::metaObject() const */
+
+int __thiscall DevModeStatus::DevModeStatus__metaObject(DevModeStatus *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(44504 + 0xfb18 + @DevModeStatus::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0000fb40 DevModeStatus::settingsChanged()
+
+/* DevModeStatus::settingsChanged() */
+
+void __thiscall DevModeStatus::DevModeStatus__settingsChanged(DevModeStatus *this)
+
+{
+  (*(code *)PTR_activate_0001a924)(this,*(44440 + 0xfb58 + @DevModeStatus::staticMetaObject),1,0);
+  return;
+}
+
+// ===== 0000fb74 DevModeStatus::devmodeChanged()
+
+/* DevModeStatus::devmodeChanged() */
+
+void __thiscall DevModeStatus::DevModeStatus__devmodeChanged(DevModeStatus *this)
+
+{
+  (*(code *)PTR_activate_0001a924)(this,*(44388 + 0xfb8c + @DevModeStatus::staticMetaObject),0,0);
+  return;
+}
+
+// ===== 0000fba8 DevModeStatus::qt_metacall(QMetaObject::Call, int, void**)
+
+/* DevModeStatus::qt_metacall(QMetaObject::Call, int, void**) */
+
+int DevModeStatus::DevModeStatus__qt_metacall(DevModeStatus *param_1,int param_2)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 1) {
+      iVar1 = -2;
+      DevModeStatus__settingsChanged(param_1);
+    }
+    else if (iVar1 == 2) {
+      iVar1 = -1;
+      DevModeStatus__devmodeChangedSlot(param_1);
+    }
+    else {
+      if (iVar1 == 0) {
+        DevModeStatus__devmodeChanged(param_1);
+      }
+      iVar1 = iVar1 + -3;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 0000fc18 DevModeStatus::qt_metacast(char const*)
+
+/* DevModeStatus::qt_metacast(char const*) */
+
+void __thiscall DevModeStatus::DevModeStatus__qt_metacast(DevModeStatus *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(44224 + 0xfc30 + "DevModeStatus"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_0001ac98)(this,param_1);
+  return;
+}
+
+// ===== 0000fc64 DevModeStatus::~DevModeStatus()
+
+/* DevModeStatus::~DevModeStatus() */
+
+DevModeStatus * __thiscall DevModeStatus::DevModeStatus__D_DevModeStatus(DevModeStatus *this)
+
+{
+  *(int *)this = *(int *)(44156 + 0xfc74 + @vtable for DevModeStatus) + 8;
+  MGConfItem::~MGConfItem((MGConfItem *)(this + 8));
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+

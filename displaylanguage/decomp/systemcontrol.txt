@@ -1,0 +1,321 @@
+// ===== 0000e240 SystemControl::~SystemControl()
+
+/* SystemControl::~SystemControl() */
+
+SystemControl * __thiscall SystemControl::SystemControl__D_SystemControl(SystemControl *this)
+
+{
+  *(int *)this = *(int *)(0x1da0c + 0xe254 + @vtable for SystemControl) + 8;
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0000e280 SystemControl::~SystemControl()
+
+/* SystemControl::~SystemControl() */
+
+SystemControl * __thiscall SystemControl::SystemControl__D_SystemControl(SystemControl *this)
+
+{
+  *(int *)this = *(int *)(0x1d9cc + 0xe294 + @vtable for SystemControl) + 8;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 0000e2b8 SystemControl::~SystemControl()
+
+/* SystemControl::~SystemControl() */
+
+SystemControl * __thiscall SystemControl::SystemControl__D_SystemControl(SystemControl *this)
+
+{
+  *(int *)this = *(int *)(0x1d994 + 0xe2cc + @vtable for SystemControl) + 8;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 0000e2f0 SystemControl::SystemControl(QObject*)
+
+/* SystemControl::SystemControl(QObject*) */
+
+SystemControl * __thiscall
+SystemControl::SystemControl__SystemControl(SystemControl *this,QObject *param_1)
+
+{
+  
+  iVar1 = 0x1d950;
+  QObject::QObject((QObject *)this,param_1);
+  *(int *)this = *(int *)(iVar1 + 0xe310 + @vtable for SystemControl) + 8;
+  return this;
+}
+
+// ===== 0000e328 SystemControl::SystemControl(QObject*)
+
+/* SystemControl::SystemControl(QObject*) */
+
+SystemControl * __thiscall
+SystemControl::SystemControl__SystemControl(SystemControl *this,QObject *param_1)
+
+{
+  
+  iVar1 = 0x1d918;
+  QObject::QObject((QObject *)this,param_1);
+  *(int *)this = *(int *)(iVar1 + 0xe348 + @vtable for SystemControl) + 8;
+  return this;
+}
+
+// ===== 0000e360 SystemControl::needToRebootAfterLanguageChange()
+
+/* SystemControl::needToRebootAfterLanguageChange() */
+
+byte SystemControl::SystemControl__needToRebootAfterLanguageChange(void)
+
+{
+  
+  iVar3 = @QString::codecForCStrings;
+  iVar4 = 0x1d8e4 + 0xe37c;
+  QCoreApplication::applicationName();
+  if (**(int **)(iVar4 + iVar3) == 0) {
+    local_2c = **(int **)@MStartupAppName;
+    iVar3 = QString::operator==((QString *)local_1c,(QLatin1String *)&local_2c);
+  }
+  else {
+    QString::fromAscii(&local_28,**(int **)@MStartupAppName);
+    iVar3 = QString::operator==((QString *)local_1c,(QString *)&local_28);
+  }
+  if (iVar3 == 0) {
+    local_24 = (Data *)QString::fromAscii_helper(**(undefined4 **)@NoRebootFile,-1)
+    ;
+    QFileInfo::QFileInfo(aQStack_20,(QString *)&local_24);
+    bVar2 = QFileInfo::exists();
+    bVar2 = bVar2 ^ 1;
+    QFileInfo::~QFileInfo(aQStack_20);
+  }
+  else {
+    bVar2 = 0;
+  }
+  return bVar2;
+}
+
+// ===== 0000e518 SystemControl::isUsbConnected()
+
+/* SystemControl::isUsbConnected() */
+
+bool SystemControl::SystemControl__isUsbConnected(void)
+
+{
+  
+  iVar5 = 0x1d71c;
+  MeeGo::QmUSBMode::QmUSBMode(aQStack_3c,(QObject *)0x0);
+  iVar3 = MeeGo::QmUSBMode::getMode();
+  pQVar4 = operator_new(0x18);
+  local_28 = 2;
+  QTextStream::QTextStream(pQVar4,pQVar4 + 8);
+  piVar7 = *(int **)(iVar5 + 0xe544 + @QString::shared_null);
+  *(int **)(pQVar4 + 8) = piVar7;
+  iVar2 = "usbmode";
+  pQVar4[0x15] = (QTextStream)0x1;
+  *(pQVar4 + 0xc) = 1;
+  pQVar4[0x14] = (QTextStream)0x1;
+  *(pQVar4 + 0x10) = 0;
+  local_24 = pQVar4;
+  QString::fromAscii(&local_2c,iVar5 + 0xe544 + iVar2);
+  QTextStream::operator<<(pQVar4,(QString *)&local_2c);
+  if (local_24[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_24,' ');
+  }
+  QTextStream::operator<<(local_24,iVar3);
+  if (local_24[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_24,' ');
+  }
+  iVar5 = *(int *)(local_24 + 0xc);
+  if (iVar5 + -1 == 0) {
+    pQVar4 = local_24;
+    if (local_24[0x15] != (QTextStream)0x0) {
+      uVar6 = *(local_24 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_30 != 1) || (piVar7 = (int *)local_30[3], piVar7 != local_30 + 4)) {
+        QByteArray::realloc((int)&local_30);
+        piVar7 = (int *)local_30[3];
+      }
+      qt_message_output(uVar6,piVar7);
+      pQVar4 = local_24;
+      if (iVar5 + -1 == 0) {
+        qFree(local_30);
+        pQVar4 = local_24;
+      }
+    }
+    local_24 = pQVar4;
+    if (pQVar4 != (QTextStream *)0x0) {
+      piVar7 = *(int **)(pQVar4 + 8);
+      QTextStream::~QTextStream(pQVar4);
+      operator_delete(pQVar4);
+    }
+  }
+  MeeGo::QmUSBMode::~QmUSBMode(aQStack_3c);
+  return iVar3 == 3;
+}
+
+// ===== 0000e80c SystemControl::turnOffScreen()
+
+/* SystemControl::turnOffScreen() */
+
+void SystemControl::SystemControl__turnOffScreen(void)
+
+{
+  
+  iVar5 = 0x1d424;
+  MeeGo::QmDisplayState::QmDisplayState(aQStack_34,(QObject *)0x0);
+  iVar2 = MeeGo::QmDisplayState::set(aQStack_34,0xffffffff);
+  if (iVar2 != 0) goto LAB_0000e948;
+  pQVar3 = operator_new(0x18);
+  local_20 = 2;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  piVar4 = *(int **)(iVar5 + 0xe83c + @QString::shared_null);
+  *(int **)(pQVar3 + 8) = piVar4;
+  iVar2 = "Turning off the display failed";
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0xc) = 1;
+  *(pQVar3 + 0x10) = 1;
+  pQVar3[0x14] = (QTextStream)0x1;
+  local_1c = pQVar3;
+  QString::fromAscii(&local_24,iVar5 + 0xe83c + iVar2);
+  QTextStream::operator<<(pQVar3,(QString *)&local_24);
+  if (iVar5 + -1 == 0) {
+    QString::free(local_24);
+    if (local_1c[0x14] == (QTextStream)0x0) goto LAB_0000e8f0;
+LAB_0000e958:
+    QTextStream::operator<<(local_1c,' ');
+    iVar5 = *(int *)(local_1c + 0xc) + -1;
+    *(int *)(local_1c + 0xc) = iVar5;
+  }
+  else {
+    if (local_1c[0x14] != (QTextStream)0x0) goto LAB_0000e958;
+LAB_0000e8f0:
+    iVar5 = *(int *)(local_1c + 0xc) + -1;
+    *(int *)(local_1c + 0xc) = iVar5;
+  }
+  if (iVar5 == 0) {
+    if (local_1c[0x15] != (QTextStream)0x0) {
+      uVar6 = *(local_1c + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_28 != 1) || (piVar4 = (int *)local_28[3], piVar4 != local_28 + 4)) {
+        QByteArray::realloc((int)&local_28);
+        piVar4 = (int *)local_28[3];
+      }
+      qt_message_output(uVar6,piVar4);
+    }
+    pQVar3 = local_1c;
+    if (local_1c != (QTextStream *)0x0) {
+      piVar4 = *(int **)(local_1c + 8);
+      QTextStream::~QTextStream(pQVar3);
+      operator_delete(pQVar3);
+    }
+  }
+LAB_0000e948:
+  MeeGo::QmDisplayState::~QmDisplayState(aQStack_34);
+  return;
+}
+
+// ===== 0000eaec SystemControl::reboot()
+
+/* SystemControl::reboot() */
+
+void SystemControl::SystemControl__reboot(void)
+
+{
+  
+  iVar2 = 0x1d154;
+  SystemControl__turnOffScreen();
+  iVar2 = iVar2 + 0xeb0c;
+  local_30 = QString("com.nokia.dsme");
+  local_34 = QString("/com/nokia/dsme/request");
+  local_38 = QString("com.nokia.dsme.request");
+  QDBusConnection::systemBus();
+  QDBusInterface::QDBusInterface
+            (aQStack_48,(QString *)&local_30,(QString *)&local_34,(QString *)&local_38,aQStack_2c,
+             (QObject *)0x0);
+  QDBusConnection::~QDBusConnection(aQStack_2c);
+  local_3c = QString("req_reboot");
+  local_50 = 0x80000000;
+  local_60 = 0x80000000;
+  local_c8[0] = 0;
+  local_80 = 0x80000000;
+  local_70 = 0x80000000;
+  local_b0 = 0x80000000;
+  local_90 = 0x80000000;
+  local_c0 = 0x80000000;
+  local_58[0] = 0;
+  local_68[0] = 0;
+  local_78[0] = 0;
+  local_88[0] = 0;
+  local_98[0] = 0;
+  local_a8[0] = 0;
+  local_b8[0] = 0;
+  local_a0 = 0x80000000;
+  QDBusAbstractInterface::call
+            (aQStack_40,(QVariant *)aQStack_48,(QVariant *)&local_3c,(QVariant *)local_58,
+             (QVariant *)local_68,(QVariant *)local_78,(QVariant *)local_88,(QVariant *)local_98,
+             (QVariant *)local_a8);
+  QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_40);
+  QVariant::~QVariant((QVariant *)local_c8);
+  QVariant::~QVariant((QVariant *)local_b8);
+  QVariant::~QVariant((QVariant *)local_a8);
+  QVariant::~QVariant((QVariant *)local_98);
+  QVariant::~QVariant((QVariant *)local_88);
+  QVariant::~QVariant((QVariant *)local_78);
+  QVariant::~QVariant((QVariant *)local_68);
+  QVariant::~QVariant((QVariant *)local_58);
+  QDBusInterface::~QDBusInterface(aQStack_48);
+  return;
+}
+
+// ===== 0000ef94 QString::~QString()
+
+/* QString::~QString() */
+
+QString * __thiscall QString::QString__D_QString(QString *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  return this;
+}
+
+// ===== 0000efd0 QDebug::~QDebug()
+
+/* QDebug::~QDebug() */
+
+QDebug * __thiscall QDebug::QDebug__D_QDebug(QDebug *this)
+
+{
+  
+  this_00 = *(QTextStream **)this;
+  iVar2 = *(int *)(this_00 + 0xc);
+  if (iVar2 + -1 == 0) {
+    if (this_00[0x15] != (QTextStream)0x0) {
+      uVar4 = *(this_00 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_1c[0] != 1) || (piVar3 = (int *)local_1c[0][3], piVar3 != local_1c[0] + 4)) {
+        QByteArray::realloc((int)local_1c);
+        piVar3 = (int *)local_1c[0][3];
+      }
+      qt_message_output(uVar4,piVar3);
+      if (iVar2 + -1 == 0) {
+        qFree(local_1c[0]);
+        this_00 = *(QTextStream **)this;
+      }
+      else {
+        this_00 = *(QTextStream **)this;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar3 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  return this;
+}
+

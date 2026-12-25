@@ -1,0 +1,52 @@
+// ===== 0001bc84 StorageData::metaObject() const
+
+/* StorageData::metaObject() const */
+
+int __thiscall StorageData::StorageData__metaObject(StorageData *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(51060 + 0x1bc9c + @StorageData::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0001bcc4 StorageData::qt_metacall(QMetaObject::Call, int, void**)
+
+/* StorageData::qt_metacall(QMetaObject::Call, int, void**) */
+
+int StorageData::StorageData__qt_metacall(StorageData *param_1,int param_2)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      StorageData__updateUsage(param_1);
+    }
+    iVar1 = iVar1 + -1;
+  }
+  return iVar1;
+}
+
+// ===== 0001bd04 StorageData::qt_metacast(char const*)
+
+/* StorageData::qt_metacast(char const*) */
+
+void __thiscall StorageData::StorageData__qt_metacast(StorageData *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(50932 + 0x1bd1c + "StorageData"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00028898)(this,param_1);
+  return;
+}
+

@@ -1,0 +1,49 @@
+// ===== 0000ffb0 _nothing()
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+/* _nothing() */
+
+void _nothing(void)
+
+{
+  return;
+}
+
+// ===== 0000ffc4 message_print_warning(char const*, char const*, ...)
+
+/* message_print_warning(char const*, char const*, ...) */
+
+void message_print_warning(char *param_1,char *param_2,...)
+
+{
+  
+  iVar1 = 0x1bc7c + 0xffe4;
+  uStack_8 = in_r2;
+  uStack_4 = in_r3;
+  printf((iVar1 + rodata_1fa00),param_1);
+  puVar2 = *(undefined4 **)@stdout;
+  vfprintf((FILE *)*puVar2,param_2,&uStack_8);
+  _IO_putc(10,(_IO_FILE *)*puVar2);
+  fflush((FILE *)*puVar2);
+  return;
+}
+
+// ===== 0001003c message_print_debug(char const*, char const*, ...)
+
+/* message_print_debug(char const*, char const*, ...) */
+
+void message_print_debug(char *param_1,char *param_2,...)
+
+{
+  
+  iVar1 = 0x1bc04 + 0x1005c;
+  uStack_8 = in_r2;
+  uStack_4 = in_r3;
+  printf((iVar1 + rodata_1fa18),param_1);
+  puVar2 = *(undefined4 **)@stdout;
+  vfprintf((FILE *)*puVar2,param_2,&uStack_8);
+  _IO_putc(10,(_IO_FILE *)*puVar2);
+  fflush((FILE *)*puVar2);
+  return;
+}
+

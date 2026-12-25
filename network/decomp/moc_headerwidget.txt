@@ -1,0 +1,135 @@
+// ===== 00052448 HeaderWidget::metaObject() const
+
+/* HeaderWidget::metaObject() const */
+
+int __thiscall HeaderWidget::HeaderWidget__metaObject(HeaderWidget *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x17160 + 0x52460 + @HeaderWidget::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00052488 HeaderWidget::qt_metacall(QMetaObject::Call, int, void**)
+
+/* HeaderWidget::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+HeaderWidget::HeaderWidget__qt_metacall
+          (HeaderWidget *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QGraphicsWidget::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      HeaderWidget__setProgressIndicatorVisible(this,*(bool *)*(param_4 + 4));
+    }
+    iVar1 = iVar1 + -1;
+  }
+  return iVar1;
+}
+
+// ===== 000524d4 HeaderWidget::qt_metacast(char const*)
+
+/* HeaderWidget::qt_metacast(char const*) */
+
+void __thiscall HeaderWidget::HeaderWidget__qt_metacast(HeaderWidget *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x170d4 + 0x524ec + "HeaderWidget"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00069c18)(this,param_1);
+  return;
+}
+
+// ===== 00052520 non-virtual thunk to HeaderWidget::~HeaderWidget()
+
+/* non-virtual thunk to HeaderWidget::~HeaderWidget() */
+
+void __thiscall HeaderWidget::non_virtual_thunk_to_HeaderWidget__D_HeaderWidget(HeaderWidget *this)
+
+{
+  HeaderWidget__D_HeaderWidget(this + -0x10);
+  return;
+}
+
+// ===== 00052528 non-virtual thunk to HeaderWidget::~HeaderWidget()
+
+/* non-virtual thunk to HeaderWidget::~HeaderWidget() */
+
+void __thiscall HeaderWidget::non_virtual_thunk_to_HeaderWidget__D_HeaderWidget(HeaderWidget *this)
+
+{
+  HeaderWidget__D_HeaderWidget(this + -8);
+  return;
+}
+
+// ===== 00052530 HeaderWidget::~HeaderWidget()
+
+/* HeaderWidget::~HeaderWidget() */
+
+HeaderWidget * __thiscall HeaderWidget::HeaderWidget__D_HeaderWidget(HeaderWidget *this)
+
+{
+  
+  iVar1 = *(int *)(0x1707c + 0x52544 + @vtable for HeaderWidget);
+  *(int *)(this + 0x10) = iVar1 + 0x158;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0xbc;
+  QMetaObject::removeGuard((QObject **)(this + 0x1c));
+  QMetaObject::removeGuard((QObject **)(this + 0x18));
+  QGraphicsWidget::~QGraphicsWidget((QGraphicsWidget *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 000525b8 non-virtual thunk to HeaderWidget::~HeaderWidget()
+
+/* non-virtual thunk to HeaderWidget::~HeaderWidget() */
+
+void __thiscall HeaderWidget::non_virtual_thunk_to_HeaderWidget__D_HeaderWidget(HeaderWidget *this)
+
+{
+  HeaderWidget__D_HeaderWidget(this + -0x10);
+  return;
+}
+
+// ===== 000525c0 non-virtual thunk to HeaderWidget::~HeaderWidget()
+
+/* non-virtual thunk to HeaderWidget::~HeaderWidget() */
+
+void __thiscall HeaderWidget::non_virtual_thunk_to_HeaderWidget__D_HeaderWidget(HeaderWidget *this)
+
+{
+  HeaderWidget__D_HeaderWidget(this + -8);
+  return;
+}
+
+// ===== 000525c8 HeaderWidget::~HeaderWidget()
+
+/* HeaderWidget::~HeaderWidget() */
+
+HeaderWidget * __thiscall HeaderWidget::HeaderWidget__D_HeaderWidget(HeaderWidget *this)
+
+{
+  
+  iVar1 = *(int *)(0x16fe4 + 0x525dc + @vtable for HeaderWidget);
+  *(int *)(this + 0x10) = iVar1 + 0x158;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0xbc;
+  QMetaObject::removeGuard((QObject **)(this + 0x1c));
+  QMetaObject::removeGuard((QObject **)(this + 0x18));
+  QGraphicsWidget::~QGraphicsWidget((QGraphicsWidget *)this);
+  return this;
+}
+

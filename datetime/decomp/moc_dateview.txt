@@ -1,0 +1,82 @@
+// ===== 0002b640 DateView::metaObject() const
+
+/* DateView::metaObject() const */
+
+int __thiscall DateView::DateView__metaObject(DateView *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(63536 + 0x2b658 + @DateView::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0002b680 DateView::qt_metacall(QMetaObject::Call, int, void**)
+
+/* DateView::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+DateView::DateView__qt_metacall(DateView *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = MSheet::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -5;
+      DateView__cancelSlot(this);
+      break;
+    case 1:
+      iVar1 = iVar1 + -5;
+      DateView__daySelected
+                (this,**(int **)(param_4 + 4),**(int **)(param_4 + 8),**(int **)(param_4 + 0xc));
+      break;
+    case 2:
+      iVar1 = iVar1 + -5;
+      DateView__timeOrDateChangedSlot(this);
+      break;
+    case 3:
+      iVar1 = iVar1 + -5;
+      DateView__finishView(this);
+      break;
+    case 4:
+      DateView__acceptDate(this);
+    default:
+      iVar1 = iVar1 + -5;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 0002b734 DateView::qt_metacast(char const*)
+
+/* DateView::qt_metacast(char const*) */
+
+void __thiscall DateView::DateView__qt_metacast(DateView *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(63292 + 0x2b74c + "DateView"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_0003b5b4)(this,param_1);
+  return;
+}
+
+// ===== 0002b780 DateView::pagePans() const
+
+/* DateView::pagePans() const */
+
+undefined4 DateView::DateView__pagePans(void)
+
+{
+  return 0;
+}
+

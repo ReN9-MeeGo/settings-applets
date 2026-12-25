@@ -1,0 +1,56 @@
+// ===== 00015e24 DisplayLangBrief::valueText() const
+
+/* DisplayLangBrief::valueText() const */
+
+DisplayLangBrief * __thiscall DisplayLangBrief::DisplayLangBrief__valueText(DisplayLangBrief *this)
+
+{
+  
+  _nothing();
+  DcpDisplayLangConf::DcpDisplayLangConf__instance();
+  DcpDisplayLangConf::DcpDisplayLangConf__displayLanguage((DcpDisplayLangConf *)&local_14);
+  DcpDisplayLangConf::DcpDisplayLangConf__fullName((DcpDisplayLangConf *)this,(QString *)&local_14);
+  _nothing();
+  return this;
+}
+
+// ===== 00015f28 DisplayLangBrief::DisplayLangBrief()
+
+/* DisplayLangBrief::DisplayLangBrief() */
+
+DisplayLangBrief * __thiscall
+DisplayLangBrief::DisplayLangBrief__DisplayLangBrief(DisplayLangBrief *this)
+
+{
+  
+  iVar2 = 0x15d10;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar2 = iVar2 + 0x15f50;
+  *(int *)this = *(int *)@vtable for DisplayLangBrief + 8;
+  _nothing();
+  uVar1 = DcpDisplayLangConf::DcpDisplayLangConf__instance();
+  connect(uVar1,"2displayLanguageChanged()",this,"2valuesChanged()",0);
+  _nothing();
+  return this;
+}
+
+// ===== 00015fb4 DisplayLangBrief::DisplayLangBrief()
+
+/* DisplayLangBrief::DisplayLangBrief() */
+
+DisplayLangBrief * __thiscall
+DisplayLangBrief::DisplayLangBrief__DisplayLangBrief(DisplayLangBrief *this)
+
+{
+  
+  iVar2 = 0x15c84;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar2 = iVar2 + 0x15fdc;
+  *(int *)this = *(int *)@vtable for DisplayLangBrief + 8;
+  _nothing();
+  uVar1 = DcpDisplayLangConf::DcpDisplayLangConf__instance();
+  connect(uVar1,"2displayLanguageChanged()",this,"2valuesChanged()",0);
+  _nothing();
+  return this;
+}
+

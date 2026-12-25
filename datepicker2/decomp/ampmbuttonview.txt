@@ -1,0 +1,158 @@
+// ===== 488f6098 FUN_488f6098
+
+void FUN_488f6098(void)
+
+{
+  
+  iVar1 = &bss_4891aa84;
+  iVar4 = 0x23e90 + 0x488f60b0;
+  this = (MViewCreatorBase *)&bss_4891aa84;
+  MViewCreatorBase::MViewCreatorBase(this,"AMPMButtonView");
+  iVar3 = 0xfffdc404;
+  iVar2 = @data_4891aa6c;
+  *(int *)(iVar4 + iVar1) = &AMPMButtonPrivate::typeinfo+8 + 8;
+  __aeabi_atexit(this,iVar4 + iVar3,*(iVar4 + iVar2));
+  return;
+}
+
+// ===== 488f6104 AMPMButtonView::~AMPMButtonView()
+
+MButtonView * AMPMButtonView__D_AMPMButtonView(MButtonView *param_1)
+
+{
+  *(int *)param_1 = *(int *)(0x23e20 + 0x488f6120 + @data_rel_ro_48919568) + 8;
+  if (*(void **)(param_1 + 0xc) != (void *)0x0) {
+    operator_delete(*(void **)(param_1 + 0xc));
+  }
+  *(param_1 + 0xc) = 0;
+  MButtonView::~MButtonView(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 488f6160 AMPMButtonView::~AMPMButtonView()
+
+MButtonView * AMPMButtonView__D_AMPMButtonView(MButtonView *param_1)
+
+{
+  *(int *)param_1 = *(int *)(0x23dc4 + 0x488f617c + @data_rel_ro_48919568) + 8;
+  if (*(void **)(param_1 + 0xc) != (void *)0x0) {
+    operator_delete(*(void **)(param_1 + 0xc));
+  }
+  *(param_1 + 0xc) = 0;
+  MButtonView::~MButtonView(param_1);
+  return param_1;
+}
+
+// ===== 488f61b4 FUN_488f61b4
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MButtonView * FUN_488f61b4(MButtonView *param_1)
+
+{
+  *(int *)param_1 = *(int *)&0xe7931002 + _UNK_488f6204 + _UNK_488f6200 + 8;
+  if (*(void **)(param_1 + 0xc) != (void *)0x0) {
+    operator_delete(*(void **)(param_1 + 0xc));
+  }
+  *(param_1 + 0xc) = 0;
+  MButtonView::~MButtonView(param_1);
+  return param_1;
+}
+
+// ===== 488f6208 FUN_488f6208
+
+MButtonView * FUN_488f6208(MButtonView *param_1,MButton *param_2)
+
+{
+  
+  iVar1 = 0x23d14;
+  MButtonView::MButtonView(param_1,param_2);
+  *(int *)param_1 = *(int *)(iVar1 + 0x488f622c + @data_rel_ro_48919568) + 8;
+  puVar2 = operator_new(8);
+  *puVar2 = param_2;
+  puVar2[1] = param_1;
+  *(undefined4 **)(param_1 + 0xc) = puVar2;
+  return param_1;
+}
+
+// ===== 488f6270 FUN_488f6270
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+MButtonView * FUN_488f6270(MButtonView *param_1,MButton *param_2)
+
+{
+  
+  iVar1 = _UNK_488f62d0;
+  MButtonView::MButtonView(param_1,param_2);
+  *(int *)param_1 = *(int *)&0xe7961002 + _UNK_488f62d4 + iVar1 + 8;
+  puVar2 = operator_new(8);
+  *puVar2 = param_2;
+  puVar2[1] = param_1;
+  *(undefined4 **)(param_1 + 0xc) = puVar2;
+  return param_1;
+}
+
+// ===== 488f62d8 MViewCreator_AMPMButtonView_AMPMButton___vslot3
+
+int MViewCreator_AMPMButtonView_AMPMButton___vslot3(void)
+
+{
+  return 0x23c58 + 0x488f62e8 + "AMPMButtonStyle";
+}
+
+// ===== 488f6304 MViewCreator<AMPMButtonView, AMPMButton>::~MViewCreator()
+
+MViewCreatorBase *
+MViewCreator_AMPMButtonView__AMPMButton___D_MViewCreator(MViewCreatorBase *param_1)
+
+{
+  *(int *)param_1 = 0x23c28 + &AMPMButtonPrivate::typeinfo+8 + 0x488f6320;
+  MViewCreatorBase::~MViewCreatorBase(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 488f6344 MViewCreator<AMPMButtonView, AMPMButton>::~MViewCreator()
+
+MViewCreatorBase *
+MViewCreator_AMPMButtonView__AMPMButton___D_MViewCreator(MViewCreatorBase *param_1)
+
+{
+  *(int *)param_1 = 0x23be8 + &AMPMButtonPrivate::typeinfo+8 + 0x488f6360;
+  MViewCreatorBase::~MViewCreatorBase(param_1);
+  return param_1;
+}
+
+// ===== 488f637c MViewCreator_AMPMButtonView_AMPMButton___vslot2
+
+void * MViewCreator_AMPMButtonView_AMPMButton___vslot2(undefined4 param_1,undefined4 param_2)
+
+{
+  
+  pvVar1 = operator_new(0x10);
+  FUN_488f6208(pvVar1,param_2);
+  return pvVar1;
+}
+
+// ===== 488f63b8 FUN_488f63b8
+
+bool FUN_488f63b8(int param_1)
+
+{
+  return *(int *)(param_1 + 0x40) != 0;
+}
+
+// ===== 488f63d8 FUN_488f63d8
+
+void FUN_488f63d8(int param_1)
+
+{
+  if (*(int **)(param_1 + 0x44) == (int *)0x0) {
+    return;
+  }
+  (**(code **)(**(int **)(param_1 + 0x44) + 0x10))();
+  return;
+}
+

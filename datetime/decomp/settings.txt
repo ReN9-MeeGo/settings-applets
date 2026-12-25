@@ -1,0 +1,1053 @@
+// ===== 0001b264 Settings::onSimStatusChanged(Cellular::SIM::SIMStatus::Status)
+
+/* Settings::onSimStatusChanged(Cellular::SIM::SIMStatus::Status) */
+
+void __thiscall Settings::Settings__onSimStatusChanged(Settings *this,undefined4 param_2)
+
+{
+  *(this + 0x14) = param_2;
+  return;
+}
+
+// ===== 0001b27c Settings::isSimInserted()
+
+/* Settings::isSimInserted() */
+
+int __thiscall Settings::Settings__isSimInserted(Settings *this)
+
+{
+  
+  iVar1 = 1 - *(uint *)(this + 0x14);
+  if (1 < *(uint *)(this + 0x14)) {
+    iVar1 = 0;
+  }
+  return iVar1;
+}
+
+// ===== 0001b29c Settings::listSeparator() const
+
+/* Settings::listSeparator() const */
+
+void Settings::Settings__listSeparator(void)
+
+{
+  
+  piVar2 = *(int **)(in_r1 + 0x84);
+  *in_r0 = piVar2;
+  return;
+}
+
+// ===== 0001b2cc Settings::displayStateChangedSlot(MeeGo::QmDisplayState::DisplayState)
+
+/* Settings::displayStateChangedSlot(MeeGo::QmDisplayState::DisplayState) */
+
+void __thiscall Settings::Settings__displayStateChangedSlot(Settings *this,uint param_2)
+
+{
+  if (param_2 < 2) {
+    if (*(int *)(this + 0x38) < 0) {
+      (*(code *)PTR_start_0003b594)(this + 0x30,1000);
+      return;
+    }
+  }
+  else if (-1 < *(int *)(this + 0x38)) {
+    (*(code *)PTR_stop_0003b4f4)(this + 0x30);
+    return;
+  }
+  return;
+}
+
+// ===== 0001b320 Settings::setClockType(ClockTypeId)
+
+/* Settings::setClockType(ClockTypeId) */
+
+void __thiscall Settings::Settings__setClockType(Settings *this,int param_2)
+
+{
+  
+  iVar1 = 0x1fb4c + 0x1b33c;
+  if (param_2 == 0) {
+    pQVar2 = *(QVariant **)(this + 0x7c);
+    this_00 = aQStack_20;
+    QVariant::QVariant(this_00,"analog");
+    MGConfItem::set(pQVar2);
+  }
+  else {
+    if (param_2 != 1) {
+      qWarning("invalid clock type: %d");
+      return;
+    }
+    pQVar2 = *(QVariant **)(this + 0x7c);
+    this_00 = aQStack_30;
+    QVariant::QVariant(this_00,"digital");
+    MGConfItem::set(pQVar2);
+  }
+  QVariant::~QVariant(this_00);
+  return;
+}
+
+// ===== 0001b3e8 Settings::setTimeFormat(TimeFormatId)
+
+/* Settings::setTimeFormat(TimeFormatId) */
+
+void __thiscall Settings::Settings__setTimeFormat(Settings *this,int param_2)
+
+{
+  
+  iVar1 = 0x1fa84 + 0x1b404;
+  if (param_2 == 1) {
+    pQVar2 = *(QVariant **)(this + 0x78);
+    this_00 = aQStack_30;
+    QVariant::QVariant(this_00,"12");
+    MGConfItem::set(pQVar2);
+  }
+  else if (param_2 == 2) {
+    pQVar2 = *(QVariant **)(this + 0x78);
+    this_00 = aQStack_40;
+    QVariant::QVariant(this_00,"24");
+    MGConfItem::set(pQVar2);
+  }
+  else {
+    if (param_2 != 0) {
+      qWarning("invalid timeformat id: %d");
+      return;
+    }
+    pQVar2 = *(QVariant **)(this + 0x78);
+    this_00 = aQStack_20;
+    QVariant::QVariant(this_00,"");
+    MGConfItem::set(pQVar2);
+  }
+  QVariant::~QVariant(this_00);
+  return;
+}
+
+// ===== 0001b4f8 Settings::getTime(int&, int&) const
+
+/* Settings::getTime(int&, int&) const */
+
+void __thiscall Settings::Settings__getTime(Settings *this,int *param_1,int *param_2)
+
+{
+  
+  QTime::currentTime();
+  iVar1 = QTime::hour();
+  *param_1 = iVar1;
+  iVar1 = QTime::minute();
+  *param_2 = iVar1;
+  return;
+}
+
+// ===== 0001b540 Settings::timerTimeoutSlot()
+
+/* Settings::timerTimeoutSlot() */
+
+void __thiscall Settings::Settings__timerTimeoutSlot(Settings *this)
+
+{
+  
+  Settings__getTime(this,&local_14,&local_18);
+  iVar1 = QTime::hour();
+  if ((iVar1 == local_14) && (iVar1 = QTime::minute(), iVar1 == local_18)) {
+    return;
+  }
+  QTime::setHMS((int)(this + 0x60),local_14,local_18,0);
+  Settings__timeChanged(this);
+  iVar1 = QDate::currentDate();
+  if (*(int *)(this + 100) != iVar1) {
+    Settings__dateChanged(this);
+    uVar2 = QDate::currentDate();
+    *(this + 100) = uVar2;
+  }
+  return;
+}
+
+// ===== 0001b5d8 Settings::getDate(int&, int&, int&) const
+
+/* Settings::getDate(int&, int&, int&) const */
+
+void __thiscall Settings::Settings__getDate(Settings *this,int *param_1,int *param_2,int *param_3)
+
+{
+  
+  QDate::currentDate();
+  iVar1 = QDate::year();
+  *param_1 = iVar1;
+  iVar1 = QDate::month();
+  *param_2 = iVar1;
+  iVar1 = QDate::day();
+  *param_3 = iVar1;
+  return;
+}
+
+// ===== 0001b630 Settings::cellularNetworkIsAvailable()
+
+/* Settings::cellularNetworkIsAvailable() */
+
+bool Settings::Settings__cellularNetworkIsAvailable(void)
+
+{
+  
+  uVar1 = Cellular::SystemControl::status();
+  Cellular::SIM::SIMStatus::status();
+  iVar2 = Cellular::SystemControl::isValid();
+  if (iVar2 == 0) {
+    return false;
+  }
+  return uVar1 < 2;
+}
+
+// ===== 0001b674 Settings::setAutoSystemTime(bool)
+
+/* Settings::setAutoSystemTime(bool) */
+
+undefined4 __thiscall Settings::Settings__setAutoSystemTime(Settings *this,bool param_1)
+
+{
+  
+  iVar3 = 0x1f7f8 + 0x1b690;
+  if ((param_1) && (iVar2 = Settings__cellularNetworkIsAvailable(), iVar2 == 0)) {
+    qCritical("Cellular network is not available: could not turn on network time autosync");
+    return 0;
+  }
+  iVar2 = MeeGo::QmTime::setAutoSystemTime(this + 0x24,param_1);
+  if (iVar2 != 0) {
+    iVar2 = MeeGo::QmTime::autoSystemTime();
+    if ((iVar2 != 0) != param_1) {
+      if (param_1) {
+        iVar1 = "true";
+      }
+      else {
+        iVar1 = "false";
+      }
+      if (iVar2 != 0) {
+        iVar2 = "true";
+      }
+      else {
+        iVar2 = "false";
+      }
+      qCritical("QmTime::setAutoSystemTime(%s) returned true but autoSystemTime() returned %s",iVar3 + iVar1,iVar3 + iVar2);
+    }
+    return 1;
+  }
+  if (param_1) {
+    qCritical("Could not turn %s auto system time","on");
+    return 0;
+  }
+  qCritical("Could not turn %s auto system time","off");
+  return 0;
+}
+
+// ===== 0001b78c Settings::timeOrSettingsChangedSlot(MeeGo::QmTime::WhatChanged)
+
+/* Settings::timeOrSettingsChangedSlot(MeeGo::QmTime::WhatChanged) */
+
+void __thiscall Settings::Settings__timeOrSettingsChangedSlot(Settings *this,int param_2)
+
+{
+  if (param_2 == 0) {
+    Settings__datetimeSettingsChanged(this);
+    Settings__datetimeChanged(this);
+    return;
+  }
+  if (param_2 == 1) {
+    Settings__datetimeSettingsChanged(this);
+    return;
+  }
+  qCritical((0x1f6e8 + 0x1b7a0 + "Qmtime returned unknown changed status : %d"));
+  return;
+}
+
+// ===== 0001b7e0 Settings::~Settings()
+
+/* Settings::~Settings() */
+
+Settings * __thiscall Settings::Settings__D_Settings(Settings *this)
+
+{
+  
+  *(int *)this = *(int *)(0x1f68c + 0x1b7fc + @vtable for Settings) + 8;
+  if (*(int **)(this + 0x78) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x78) + 0x10))();
+  }
+  if (*(int **)(this + 0x7c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x7c) + 0x10))();
+  }
+  MLocale::disconnectSettings();
+  if (*(int **)(this + 0x80) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x80) + 0x10))();
+  }
+  piVar3 = *(int **)(this + 0x84);
+  piVar3 = *(int **)(this + 0x74);
+  MeeGo::QmDisplayState::~QmDisplayState((QmDisplayState *)(this + 0x68));
+  QTimer::~QTimer((QTimer *)(this + 0x48));
+  QTimer::~QTimer((QTimer *)(this + 0x30));
+  MeeGo::QmTime::~QmTime((QmTime *)(this + 0x24));
+  Cellular::SystemControl::~SystemControl((SystemControl *)(this + 0x18));
+  Cellular::SIM::SIMStatus::~SIMStatus((SIMStatus *)(this + 8));
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0001b990 Settings::~Settings()
+
+/* Settings::~Settings() */
+
+Settings * __thiscall Settings::Settings__D_Settings(Settings *this)
+
+{
+  
+  *(int *)this = *(int *)(0x1f4dc + 0x1b9ac + @vtable for Settings) + 8;
+  if (*(int **)(this + 0x78) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x78) + 0x10))();
+  }
+  if (*(int **)(this + 0x7c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x7c) + 0x10))();
+  }
+  MLocale::disconnectSettings();
+  if (*(int **)(this + 0x80) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x80) + 0x10))();
+  }
+  piVar3 = *(int **)(this + 0x84);
+  piVar3 = *(int **)(this + 0x74);
+  MeeGo::QmDisplayState::~QmDisplayState((QmDisplayState *)(this + 0x68));
+  QTimer::~QTimer((QTimer *)(this + 0x48));
+  QTimer::~QTimer((QTimer *)(this + 0x30));
+  MeeGo::QmTime::~QmTime((QmTime *)(this + 0x24));
+  Cellular::SystemControl::~SystemControl((SystemControl *)(this + 0x18));
+  Cellular::SIM::SIMStatus::~SIMStatus((SIMStatus *)(this + 8));
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 0001bb38 Settings::~Settings()
+
+/* Settings::~Settings() */
+
+Settings * __thiscall Settings::Settings__D_Settings(Settings *this)
+
+{
+  
+  *(int *)this = *(int *)(0x1f334 + 0x1bb54 + @vtable for Settings) + 8;
+  if (*(int **)(this + 0x78) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x78) + 0x10))();
+  }
+  if (*(int **)(this + 0x7c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x7c) + 0x10))();
+  }
+  MLocale::disconnectSettings();
+  if (*(int **)(this + 0x80) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x80) + 0x10))();
+  }
+  piVar3 = *(int **)(this + 0x84);
+  piVar3 = *(int **)(this + 0x74);
+  MeeGo::QmDisplayState::~QmDisplayState((QmDisplayState *)(this + 0x68));
+  QTimer::~QTimer((QTimer *)(this + 0x48));
+  QTimer::~QTimer((QTimer *)(this + 0x30));
+  MeeGo::QmTime::~QmTime((QmTime *)(this + 0x24));
+  Cellular::SystemControl::~SystemControl((SystemControl *)(this + 0x18));
+  Cellular::SIM::SIMStatus::~SIMStatus((SIMStatus *)(this + 8));
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 0001bce0 Settings::updateListSeparator()
+
+/* Settings::updateListSeparator() */
+
+void __thiscall Settings::Settings__updateListSeparator(Settings *this)
+
+{
+  
+  QString::QString((QString *)&local_30,0x60c);
+  iVar5 = *(int *)(local_30 + 8);
+  iVar4 = 0x1f168 + 0x1bd20;
+  QString::QString((QString *)local_2c,iVar5 + 1,0);
+  if ((*(int *)local_2c[0] != 1) ||
+     (__dest = *(Data **)(local_2c[0] + 0xc), __dest != local_2c[0] + 0x12)) {
+    QString::realloc();
+    __dest = *(Data **)(local_2c[0] + 0xc);
+  }
+  iVar6 = *(int *)(local_30 + 8);
+  local_40 = __dest;
+  memcpy(__dest,*(void **)(local_30 + 0xc),iVar6 * 2);
+  local_40 = local_40 + iVar6 * 2;
+  QAbstractConcatenable::convertFromAscii(" ",2,(QChar **)&local_40);
+  if (iVar5 + 1 != (int)local_40 - (int)__dest >> 1) {
+    QString::resize((int)local_2c);
+  }
+  bVar1 = false;
+  MLocale::language();
+  iVar5 = @QString::codecForCStrings;
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_48 = "ar";
+    iVar6 = QString::operator==((QString *)&local_34,(QLatin1String *)&local_48);
+  }
+  else {
+    QString::fromAscii(&local_44,"ar");
+    iVar6 = QString::operator==((QString *)&local_34,(QString *)&local_44);
+  }
+  if (iVar6 == 0) {
+    MLocale::language();
+    bVar1 = true;
+    if (**(int **)(iVar4 + iVar5) == 0) {
+      local_50 = "fa";
+      iVar5 = QString::operator==((QString *)&local_38,(QLatin1String *)&local_50);
+    }
+    else {
+      QString::fromAscii(&local_4c,"fa");
+      iVar5 = QString::operator==((QString *)&local_38,(QString *)&local_4c);
+    }
+    if (iVar5 == 0) {
+      local_3c = QString(", ");
+      goto LAB_0001be70;
+    }
+  }
+  local_3c = local_2c[0];
+LAB_0001be70:
+  QString::operator=((QString *)(this + 0x84),(QString *)&local_3c);
+  if (bVar1) {
+  }
+  return;
+}
+
+// ===== 0001c0fc Settings::localeChangedSlot()
+
+/* Settings::localeChangedSlot() */
+
+void __thiscall Settings::Settings__localeChangedSlot(Settings *this)
+
+{
+  QTimer::start();
+  Settings__updateListSeparator(this);
+  return;
+}
+
+// ===== 0001c11c Settings::Settings(QObject*)
+
+/* Settings::Settings(QObject*) */
+
+Settings * __thiscall Settings::Settings__Settings(Settings *this,QObject *param_1)
+
+{
+  
+  iVar5 = 0x1ed44;
+  QObject::QObject((QObject *)this,param_1);
+  iVar5 = iVar5 + 0x1c144;
+  this_01 = (SIMStatus *)(this + 8);
+  *(int *)this = *(int *)@vtable for Settings + 8;
+  Cellular::SIM::SIMStatus::SIMStatus(this_01,(QObject *)0x0);
+  *(this + 0x14) = 1;
+  Cellular::SystemControl::SystemControl((SystemControl *)(this + 0x18),(QObject *)0x0);
+  MeeGo::QmTime::QmTime((QmTime *)(this + 0x24),(QObject *)0x0);
+  QTimer::QTimer((QTimer *)(this + 0x30),(QObject *)0x0);
+  this_02 = (QTimer *)(this + 0x48);
+  QTimer::QTimer(this_02,(QObject *)0x0);
+  *(this + 100) = 0;
+  *(this + 0x60) = 0xffffffff;
+  MeeGo::QmDisplayState::QmDisplayState((QmDisplayState *)(this + 0x68),(QObject *)0x0);
+  piVar4 = *(int **)@QString::shared_null;
+  *(int **)(this + 0x74) = piVar4;
+  *(int **)(this + 0x84) = piVar4;
+  *(this + 0x78) = 0;
+  iVar7 = &data_rel_ro_39990;
+  local_2c[0] = (Data *)QString::fromAscii_helper(*(char **)&data_rel_ro_39990,-1);
+  pMVar2 = operator_new(0xc);
+  MGConfItem::MGConfItem(pMVar2,(QString *)local_2c,(QObject *)0x0);
+  *(MGConfItem **)(this + 0x78) = pMVar2;
+  local_30 = (Data *)QString::fromAscii_helper(*(char **)(iVar5 + iVar7 + 4),-1);
+  pMVar2 = operator_new(0xc);
+  MGConfItem::MGConfItem(pMVar2,(QString *)&local_30,(QObject *)0x0);
+  *(MGConfItem **)(this + 0x7c) = pMVar2;
+  iVar6 = "2datetimeSettingsChanged()";
+  iVar7 = "2valueChanged()";
+  connect(*(this + 0x78),"2valueChanged()",this,"2datetimeSettingsChanged()",0);
+  connect(*(this + 0x7c),iVar5 + iVar7,this,iVar5 + iVar6,0);
+  connect((QmTime *)(this + 0x24),"2timeOrSettingsChanged(MeeGo::QmTime::WhatChanged)",this,"1timeOrSettingsChangedSlot(MeeGo::QmTime::WhatChanged)",0);
+  iVar7 = "1onSimStatusChanged (SIMStatus::Status)";
+  connect(this_01,"2statusChanged (SIMStatus::Status)",this,"1onSimStatusChanged (SIMStatus::Status)",0);
+  connect(this_01,"2statusComplete (SIMStatus::Status, SIMError)",this,iVar5 + iVar7,0);
+  Cellular::SIM::SIMStatus::status();
+  uVar3 = QTime::currentTime();
+  *(this + 0x60) = uVar3;
+  uVar3 = QDate::currentDate();
+  *(this + 100) = uVar3;
+  iVar7 = "2timeout()";
+  connect((QTimer *)(this + 0x30),"2timeout()",this,"1timerTimeoutSlot()",0);
+  this[0x5c] = (Settings)((byte)this[0x5c] | 1);
+  QTimer::setInterval((int)this_02);
+  connect(this_02,iVar5 + iVar7,this,"2localeChanged()",0);
+  Settings__displayStateChangedSlot(this,1);
+  connect((QmDisplayState *)(this + 0x68),"2displayStateChanged(MeeGo::QmDisplayState::DisplayState)",this,"1displayStateChangedSlot(MeeGo::QmDisplayState::DisplayState)",0)
+  ;
+  this_00 = operator_new(0xc);
+  MLocale::MLocale(this_00,(QObject *)0x0);
+  *(MLocale **)(this + 0x80) = this_00;
+  MLocale::connectSettings();
+  connect(*(this + 0x80),"2settingsChanged()",this,"1localeChangedSlot()",0);
+  Settings__updateListSeparator(this);
+  return this;
+}
+
+// ===== 0001c598 Settings::instance()
+
+/* Settings::instance() */
+
+int Settings::Settings__instance(void)
+
+{
+  
+  iVar1 = &bss_3bad0;
+  iVar3 = 0x1e8d8 + 0x1c5b0;
+  iVar4 = &bss_3bad0;
+  if (((*(uint *)&bss_3bad0 & 1) == 0) &&
+     (iVar2 = __cxa_guard_acquire(iVar4), iVar2 != 0)) {
+    Settings__Settings((Settings *)(iVar4 + 4),(QObject *)0x0);
+    __cxa_guard_release(iVar4);
+    __aeabi_atexit(iVar4 + 4,*(@Settings::~Settings()),
+                   *@data_3ba50);
+    return iVar3 + iVar1 + 4;
+  }
+  return iVar3 + iVar1 + 4;
+}
+
+// ===== 0001c634 Settings::Settings(QObject*)
+
+/* Settings::Settings(QObject*) */
+
+Settings * __thiscall Settings::Settings__Settings(Settings *this,QObject *param_1)
+
+{
+  
+  iVar5 = 0x1e82c;
+  QObject::QObject((QObject *)this,param_1);
+  iVar5 = iVar5 + 0x1c65c;
+  this_01 = (SIMStatus *)(this + 8);
+  *(int *)this = *(int *)@vtable for Settings + 8;
+  Cellular::SIM::SIMStatus::SIMStatus(this_01,(QObject *)0x0);
+  *(this + 0x14) = 1;
+  Cellular::SystemControl::SystemControl((SystemControl *)(this + 0x18),(QObject *)0x0);
+  MeeGo::QmTime::QmTime((QmTime *)(this + 0x24),(QObject *)0x0);
+  QTimer::QTimer((QTimer *)(this + 0x30),(QObject *)0x0);
+  this_02 = (QTimer *)(this + 0x48);
+  QTimer::QTimer(this_02,(QObject *)0x0);
+  *(this + 100) = 0;
+  *(this + 0x60) = 0xffffffff;
+  MeeGo::QmDisplayState::QmDisplayState((QmDisplayState *)(this + 0x68),(QObject *)0x0);
+  piVar4 = *(int **)@QString::shared_null;
+  *(int **)(this + 0x74) = piVar4;
+  *(int **)(this + 0x84) = piVar4;
+  *(this + 0x78) = 0;
+  iVar7 = &data_rel_ro_39990;
+  local_2c[0] = (Data *)QString::fromAscii_helper(*(char **)&data_rel_ro_39990,-1);
+  pMVar2 = operator_new(0xc);
+  MGConfItem::MGConfItem(pMVar2,(QString *)local_2c,(QObject *)0x0);
+  *(MGConfItem **)(this + 0x78) = pMVar2;
+  local_30 = (Data *)QString::fromAscii_helper(*(char **)(iVar5 + iVar7 + 4),-1);
+  pMVar2 = operator_new(0xc);
+  MGConfItem::MGConfItem(pMVar2,(QString *)&local_30,(QObject *)0x0);
+  *(MGConfItem **)(this + 0x7c) = pMVar2;
+  iVar6 = "2datetimeSettingsChanged()";
+  iVar7 = "2valueChanged()";
+  connect(*(this + 0x78),"2valueChanged()",this,"2datetimeSettingsChanged()",0);
+  connect(*(this + 0x7c),iVar5 + iVar7,this,iVar5 + iVar6,0);
+  connect((QmTime *)(this + 0x24),"2timeOrSettingsChanged(MeeGo::QmTime::WhatChanged)",this,"1timeOrSettingsChangedSlot(MeeGo::QmTime::WhatChanged)",0);
+  iVar7 = "1onSimStatusChanged (SIMStatus::Status)";
+  connect(this_01,"2statusChanged (SIMStatus::Status)",this,"1onSimStatusChanged (SIMStatus::Status)",0);
+  connect(this_01,"2statusComplete (SIMStatus::Status, SIMError)",this,iVar5 + iVar7,0);
+  Cellular::SIM::SIMStatus::status();
+  uVar3 = QTime::currentTime();
+  *(this + 0x60) = uVar3;
+  uVar3 = QDate::currentDate();
+  *(this + 100) = uVar3;
+  iVar7 = "2timeout()";
+  connect((QTimer *)(this + 0x30),"2timeout()",this,"1timerTimeoutSlot()",0);
+  this[0x5c] = (Settings)((byte)this[0x5c] | 1);
+  QTimer::setInterval((int)this_02);
+  connect(this_02,iVar5 + iVar7,this,"2localeChanged()",0);
+  Settings__displayStateChangedSlot(this,1);
+  connect((QmDisplayState *)(this + 0x68),"2displayStateChanged(MeeGo::QmDisplayState::DisplayState)",this,"1displayStateChangedSlot(MeeGo::QmDisplayState::DisplayState)",0)
+  ;
+  this_00 = operator_new(0xc);
+  MLocale::MLocale(this_00,(QObject *)0x0);
+  *(MLocale **)(this + 0x80) = this_00;
+  MLocale::connectSettings();
+  connect(*(this + 0x80),"2settingsChanged()",this,"1localeChangedSlot()",0);
+  Settings__updateListSeparator(this);
+  return this;
+}
+
+// ===== 0001cab0 Settings::getClockType()
+
+/* Settings::getClockType() */
+
+undefined4 Settings::Settings__getClockType(void)
+
+{
+  
+  iVar5 = 0x1e3a4;
+  MGConfItem::value();
+  iVar5 = iVar5 + 0x1cae4;
+  QVariant::toString();
+  QVariant::~QVariant(aQStack_40);
+  iVar4 = @QString::codecForCStrings;
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_24 = "analog";
+    iVar2 = QString::operator==((QString *)&local_1c,(QLatin1String *)&local_24);
+  }
+  else {
+    QString::fromAscii(&local_20,"analog");
+    iVar2 = QString::operator==((QString *)&local_1c,(QString *)&local_20);
+  }
+  if (iVar2 == 0) {
+    if (**(int **)(iVar5 + iVar4) == 0) {
+      local_2c = "digital";
+      iVar5 = QString::operator==((QString *)&local_1c,(QLatin1String *)&local_2c);
+    }
+    else {
+      QString::fromAscii(&local_28,"digital");
+      iVar5 = QString::operator==((QString *)&local_1c,(QString *)&local_28);
+    }
+    if (iVar5 != 0) {
+      uVar6 = 1;
+      goto LAB_0001cbbc;
+    }
+  }
+  uVar6 = 0;
+LAB_0001cbbc:
+  return uVar6;
+}
+
+// ===== 0001cc9c Settings::getTimeFormat()
+
+/* Settings::getTimeFormat() */
+
+undefined4 Settings::Settings__getTimeFormat(void)
+
+{
+  
+  iVar5 = 0x1e1b8;
+  MGConfItem::value();
+  iVar5 = iVar5 + 0x1ccd0;
+  QVariant::toString();
+  QVariant::~QVariant(aQStack_40);
+  iVar4 = @QString::codecForCStrings;
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_24 = "12";
+    iVar2 = QString::operator==((QString *)&local_1c,(QLatin1String *)&local_24);
+  }
+  else {
+    QString::fromAscii(&local_20,"12");
+    iVar2 = QString::operator==((QString *)&local_1c,(QString *)&local_20);
+  }
+  if (iVar2 == 0) {
+    if (**(int **)(iVar5 + iVar4) == 0) {
+      local_2c = "24";
+      iVar5 = QString::operator==((QString *)&local_1c,(QLatin1String *)&local_2c);
+    }
+    else {
+      QString::fromAscii(&local_28,"24");
+      iVar5 = QString::operator==((QString *)&local_1c,(QString *)&local_28);
+    }
+    uVar6 = 0;
+    if (iVar5 != 0) {
+      uVar6 = 2;
+    }
+  }
+  else {
+    uVar6 = 1;
+  }
+  return uVar6;
+}
+
+// ===== 0001ce8c Settings::getEffectiveTimeFormat()
+
+/* Settings::getEffectiveTimeFormat() */
+
+int Settings::Settings__getEffectiveTimeFormat(void)
+
+{
+  
+  iVar1 = Settings__getTimeFormat();
+  iVar2 = 0x1dfe0 + 0x1cea8;
+  if (iVar1 != 0) {
+    return iVar1;
+  }
+  iVar1 = MLocale::defaultTimeFormat24h();
+  if (iVar1 == 1) {
+    return 1;
+  }
+  if (iVar1 == 2) {
+    return 2;
+  }
+  qWarning("MLocale::defaultTimeFormat24h() returned %d",iVar1);
+  return 2;
+}
+
+// ===== 0001cee4 Settings::getTimezone()
+
+/* Settings::getTimezone() */
+
+void Settings::Settings__getTimezone(void)
+
+{
+  
+  iVar4 = 0x1df84 + 0x1cf04;
+  piVar3 = *(int **)@QString::shared_null;
+  *in_r0 = piVar3;
+  iVar2 = MeeGo::QmTime::getTimezone((QString *)(in_r1 + 0x24));
+  if (iVar2 == 0) {
+    qCritical("Error during asking QmTime for timezone");
+  }
+  QString::toLocal8Bit();
+  qDebug("Reported timezone in use: %s",local_14[3]);
+  return;
+}
+
+// ===== 0001cfe8 Settings::setTimezone(QString)
+
+/* Settings::setTimezone(QString) */
+
+undefined4 __thiscall Settings::Settings__setTimezone(Settings *this,QString *param_2)
+
+{
+  
+  local_1c = *(Data **)param_2;
+  iVar6 = 0x1de7c + 0x1d00c;
+  iVar2 = MeeGo::QmTime::setTimezone(this + 0x24,&local_1c);
+  if (iVar2 == 0) {
+    pQVar4 = operator_new(0x18);
+    local_24 = 2;
+    QTextStream::QTextStream(pQVar4,pQVar4 + 8);
+    piVar7 = *(int **)@QString::shared_null;
+    *(int **)(pQVar4 + 8) = piVar7;
+    iVar2 = "Could not set timezone ";
+    pQVar4[0x15] = (QTextStream)0x1;
+    *(pQVar4 + 0x10) = 2;
+    *(pQVar4 + 0xc) = 1;
+    pQVar4[0x14] = (QTextStream)0x1;
+    local_20 = pQVar4;
+    QString::fromAscii(&local_28,iVar6 + iVar2);
+    QTextStream::operator<<(pQVar4,(QString *)&local_28);
+    if (local_20[0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(local_20,' ');
+    }
+    pQVar4 = (QTextStream *)QTextStream::operator<<(local_20,'\"');
+    pQVar4 = (QTextStream *)QTextStream::operator<<(pQVar4,param_2);
+    QTextStream::operator<<(pQVar4,'\"');
+    if (local_20[0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(local_20,' ');
+    }
+    iVar6 = *(int *)(local_20 + 0xc);
+    if (iVar6 + -1 == 0) {
+      if (local_20[0x15] != (QTextStream)0x0) {
+        uVar3 = *(local_20 + 0x10);
+        QString::toLocal8Bit();
+        if ((*local_2c != 1) || (piVar7 = (int *)local_2c[3], piVar7 != local_2c + 4)) {
+          QByteArray::realloc((int)&local_2c);
+          piVar7 = (int *)local_2c[3];
+        }
+        qt_message_output(uVar3,piVar7);
+      }
+      pQVar4 = local_20;
+      if (local_20 != (QTextStream *)0x0) {
+        piVar7 = *(int **)(local_20 + 8);
+        QTextStream::~QTextStream(pQVar4);
+        operator_delete(pQVar4);
+        return 0;
+      }
+    }
+    uVar3 = 0;
+  }
+  else {
+    uVar3 = 1;
+  }
+  return uVar3;
+}
+
+// ===== 0001d334 Settings::setAutoTimeZone(bool)
+
+/* Settings::setAutoTimeZone(bool) */
+
+undefined4 __thiscall Settings::Settings__setAutoTimeZone(Settings *this,bool param_1)
+
+{
+  
+  iVar4 = 0x1db34 + 0x1d354;
+  if (param_1) {
+    iVar3 = Settings__cellularNetworkIsAvailable();
+    if (iVar3 == 0) {
+      qCritical("Cellular network is not available: could not turn on auto timezone");
+      uVar2 = 0;
+    }
+    else {
+      iVar3 = MeeGo::QmTime::setAutoTimeZone(this + 0x24,1);
+      if (iVar3 == 0) {
+        qCritical("Could not turn %s auto system time","on");
+        uVar2 = 0;
+      }
+      else {
+        uVar2 = 1;
+        iVar3 = MeeGo::QmTime::autoTimeZone();
+        if (iVar3 == 0) {
+          qCritical("QmTime::setAutoTimeZone(%s) returned true but autoTimeZone() returned %s","true","false");
+        }
+      }
+    }
+  }
+  else {
+    Settings__getTimezone();
+    uVar2 = Settings__setTimezone(this,local_1c);
+  }
+  return uVar2;
+}
+
+// ===== 0001d45c Settings::setAutoSync(bool)
+
+/* Settings::setAutoSync(bool) */
+
+undefined4 __thiscall Settings::Settings__setAutoSync(Settings *this,bool param_1)
+
+{
+  
+  iVar1 = Settings__setAutoSystemTime(this,param_1);
+  if ((iVar1 == 0) || (iVar1 = Settings__setAutoTimeZone(this,param_1), iVar1 == 0)) {
+    return 0;
+  }
+  Settings__datetimeSettingsChanged(this);
+  return 1;
+}
+
+// ===== 0001d4a4 Settings::autoTimeZone()
+
+/* Settings::autoTimeZone() */
+
+void Settings::Settings__autoTimeZone(void)
+
+{
+  
+  iVar5 = 0x1d9c4;
+  local_20 = MeeGo::QmTime::autoTimeZone();
+  if (local_20 == 2) {
+    pQVar3 = operator_new(0x18);
+    QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+    piVar4 = *(int **)(iVar5 + 0x1d4c4 + @QString::shared_null);
+    *(int **)(pQVar3 + 8) = piVar4;
+    iVar2 = "There is an error getting auto timezone";
+    pQVar3[0x15] = (QTextStream)0x1;
+    *(pQVar3 + 0xc) = 1;
+    *(pQVar3 + 0x10) = 1;
+    pQVar3[0x14] = (QTextStream)0x1;
+    local_1c = pQVar3;
+    QString::fromAscii(&local_24,iVar5 + 0x1d4c4 + iVar2);
+    QTextStream::operator<<(pQVar3,(QString *)&local_24);
+    if (local_1c[0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(local_1c,' ');
+    }
+    iVar5 = *(int *)(local_1c + 0xc);
+    if (iVar5 + -1 == 0) {
+      if (local_1c[0x15] != (QTextStream)0x0) {
+        uVar6 = *(local_1c + 0x10);
+        QString::toLocal8Bit();
+        if ((*local_28 != 1) || (piVar4 = (int *)local_28[3], piVar4 != local_28 + 4)) {
+          QByteArray::realloc((int)&local_28);
+          piVar4 = (int *)local_28[3];
+        }
+        qt_message_output(uVar6,piVar4);
+      }
+      pQVar3 = local_1c;
+      if (local_1c != (QTextStream *)0x0) {
+        piVar4 = *(int **)(local_1c + 8);
+        QTextStream::~QTextStream(pQVar3);
+        operator_delete(pQVar3);
+      }
+    }
+  }
+  return;
+}
+
+// ===== 0001d750 Settings::autoSystemTime()
+
+/* Settings::autoSystemTime() */
+
+void Settings::Settings__autoSystemTime(void)
+
+{
+  
+  iVar5 = 0x1d718;
+  local_20 = MeeGo::QmTime::autoSystemTime();
+  if (local_20 == 2) {
+    pQVar3 = operator_new(0x18);
+    QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+    piVar4 = *(int **)(iVar5 + 0x1d770 + @QString::shared_null);
+    *(int **)(pQVar3 + 8) = piVar4;
+    iVar2 = "There is an error getting auto system time";
+    pQVar3[0x15] = (QTextStream)0x1;
+    *(pQVar3 + 0xc) = 1;
+    *(pQVar3 + 0x10) = 1;
+    pQVar3[0x14] = (QTextStream)0x1;
+    local_1c = pQVar3;
+    QString::fromAscii(&local_24,iVar5 + 0x1d770 + iVar2);
+    QTextStream::operator<<(pQVar3,(QString *)&local_24);
+    if (local_1c[0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(local_1c,' ');
+    }
+    iVar5 = *(int *)(local_1c + 0xc);
+    if (iVar5 + -1 == 0) {
+      if (local_1c[0x15] != (QTextStream)0x0) {
+        uVar6 = *(local_1c + 0x10);
+        QString::toLocal8Bit();
+        if ((*local_28 != 1) || (piVar4 = (int *)local_28[3], piVar4 != local_28 + 4)) {
+          QByteArray::realloc((int)&local_28);
+          piVar4 = (int *)local_28[3];
+        }
+        qt_message_output(uVar6,piVar4);
+      }
+      pQVar3 = local_1c;
+      if (local_1c != (QTextStream *)0x0) {
+        piVar4 = *(int **)(local_1c + 8);
+        QTextStream::~QTextStream(pQVar3);
+        operator_delete(pQVar3);
+      }
+    }
+  }
+  return;
+}
+
+// ===== 0001d9fc Settings::getAutoSync()
+
+/* Settings::getAutoSync() */
+
+void Settings::Settings__getAutoSync(void)
+
+{
+  
+  iVar1 = Settings__cellularNetworkIsAvailable();
+  if (iVar1 == 0) {
+    return;
+  }
+                    /* WARNING: Could not recover jumptable at 0x000134e0. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*(code *)PTR_Settings__autoSystemTime_0003b384)();
+  return;
+}
+
+// ===== 0001da20 Settings::setDateTime(QDateTime const&)
+
+/* Settings::setDateTime(QDateTime const&) */
+
+void Settings::Settings__setDateTime(QDateTime *param_1)
+
+{
+  
+  iVar2 = Settings__getAutoSync();
+  iVar3 = 0x1d444 + 0x1da44;
+  if (iVar2 != 0) {
+    Settings__setAutoSync((Settings *)param_1,false);
+  }
+  local_24 = QString("yyyy/MM/dd - hh:mm");
+  QDateTime::toString((QString *)&local_28);
+  QString::toLocal8Bit();
+  qDebug("Settings datetime in %s to %s","bool Settings::setDateTime(const QDateTime&)",local_2c[3]);
+  QDateTime::toTime_t();
+  MeeGo::QmTime::setTime((long)(param_1 + 0x24));
+  return;
+}
+
+// ===== 0001dbac Settings::setDate(int, int, int)
+
+/* Settings::setDate(int, int, int) */
+
+undefined4 __thiscall
+Settings::Settings__setDate(Settings *this,int param_1,int param_2,int param_3)
+
+{
+  
+  iVar4 = 0x1d294;
+  QDateTime::QDateTime(aQStack_2c);
+  QDate::QDate(aQStack_30,param_1,param_2,param_3);
+  QDateTime::setDate((QDate *)aQStack_2c);
+  local_34 = QTime::currentTime();
+  QDateTime::setTime((QTime *)aQStack_2c);
+  iVar2 = Settings__setDateTime((QDateTime *)this);
+  if (iVar2 == 0) {
+    local_38 = (Data *)QString::fromAscii_helper((iVar4 + 0x1dbf4 + "yyyy/MM/dd - hh:mm"),-1);
+    QDateTime::toString((QString *)&local_3c);
+    QString::toLocal8Bit();
+    qCritical((iVar4 + 0x1dbf4 + "Could not set date to %s"),local_40[3]);
+    uVar3 = 0;
+  }
+  else {
+    Settings__dateChanged(this);
+    uVar3 = 1;
+  }
+  QDateTime::~QDateTime(aQStack_2c);
+  return uVar3;
+}
+
+// ===== 0001dd90 Settings::setTime(int, int)
+
+/* Settings::setTime(int, int) */
+
+undefined4 __thiscall Settings::Settings__setTime(Settings *this,int param_1,int param_2)
+
+{
+  
+  iVar4 = 0x1d0b0;
+  QDateTime::QDateTime(aQStack_24);
+  QTime::QTime(aQStack_28,param_1,param_2,0,0);
+  QDateTime::setTime((QTime *)aQStack_24);
+  local_2c = QDate::currentDate();
+  QDateTime::setDate((QDate *)aQStack_24);
+  iVar2 = Settings__setDateTime((QDateTime *)this);
+  if (iVar2 == 0) {
+    local_30 = (Data *)QString::fromAscii_helper((iVar4 + 0x1ddd8 + "yyyy/MM/dd - hh:mm"),-1);
+    QDateTime::toString((QString *)&local_34);
+    QString::toLocal8Bit();
+    qCritical((iVar4 + 0x1ddd8 + "Could not set time to %s"),local_38[3]);
+    uVar3 = 0;
+  }
+  else {
+    Settings__timeChanged(this);
+    uVar3 = 1;
+  }
+  QDateTime::~QDateTime(aQStack_24);
+  return uVar3;
+}
+
+// ===== 0001df78 QDebug::~QDebug()
+
+/* QDebug::~QDebug() */
+
+QDebug * __thiscall QDebug::QDebug__D_QDebug(QDebug *this)
+
+{
+  
+  this_00 = *(QTextStream **)this;
+  iVar2 = *(int *)(this_00 + 0xc);
+  if (iVar2 + -1 == 0) {
+    if (this_00[0x15] != (QTextStream)0x0) {
+      uVar4 = *(this_00 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_1c[0] != 1) || (piVar3 = (int *)local_1c[0][3], piVar3 != local_1c[0] + 4)) {
+        QByteArray::realloc((int)local_1c);
+        piVar3 = (int *)local_1c[0][3];
+      }
+      qt_message_output(uVar4,piVar3);
+      if (iVar2 + -1 == 0) {
+        qFree(local_1c[0]);
+        this_00 = *(QTextStream **)this;
+      }
+      else {
+        this_00 = *(QTextStream **)this;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar3 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  return this;
+}
+

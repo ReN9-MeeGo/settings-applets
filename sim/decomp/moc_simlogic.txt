@@ -1,0 +1,230 @@
+// ===== 000222a0 PinQueryInterface::metaObject() const
+
+/* PinQueryInterface::metaObject() const */
+
+int __thiscall PinQueryInterface::PinQueryInterface__metaObject(PinQueryInterface *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(62440 + 0x222b8 + @PinQueryInterface::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 000222e0 SimLogic::metaObject() const
+
+/* SimLogic::metaObject() const */
+
+int __thiscall SimLogic::SimLogic__metaObject(SimLogic *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(62376 + 0x222f8 + @SimLogic::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00022320 SimLogic::setSpinner(bool)
+
+/* SimLogic::setSpinner(bool) */
+
+void __thiscall SimLogic::SimLogic__setSpinner(SimLogic *this,bool param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_11;
+  local_11 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(62304 + 0x22340 + @SimLogic::staticMetaObject),0,&local_10);
+  return;
+}
+
+// ===== 0002236c PinQueryInterface::SimLockUnlockComplete(bool)
+
+/* PinQueryInterface::SimLockUnlockComplete(bool) */
+
+void __thiscall
+PinQueryInterface::PinQueryInterface__SimLockUnlockComplete(PinQueryInterface *this,bool param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_11;
+  local_11 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(62228 + 0x2238c + @PinQueryInterface::staticMetaObject),1,&local_10);
+  return;
+}
+
+// ===== 000223b8 PinQueryInterface::PinQueryEnabled(int)
+
+/* PinQueryInterface::PinQueryEnabled(int) */
+
+void __thiscall
+PinQueryInterface::PinQueryInterface__PinQueryEnabled(PinQueryInterface *this,int param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_14;
+  local_14 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(62152 + 0x223d8 + @PinQueryInterface::staticMetaObject),0,&local_10);
+  return;
+}
+
+// ===== 00022404 PinQueryInterface::qt_metacall(QMetaObject::Call, int, void**)
+
+/* PinQueryInterface::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+PinQueryInterface::PinQueryInterface__qt_metacall
+          (PinQueryInterface *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      PinQueryInterface__PinQueryEnabled(this,**(int **)(param_4 + 4));
+    }
+    else if (iVar1 == 1) {
+      PinQueryInterface__SimLockUnlockComplete(this,*(bool *)*(param_4 + 4));
+      return -1;
+    }
+    iVar1 = iVar1 + -2;
+  }
+  return iVar1;
+}
+
+// ===== 00022470 SimLogic::qt_metacall(QMetaObject::Call, int, void**)
+
+/* SimLogic::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+SimLogic::SimLogic__qt_metacall(SimLogic *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -10;
+      SimLogic__setSpinner(this,*(bool *)*(param_4 + 4));
+      break;
+    case 1:
+      iVar1 = iVar1 + -10;
+      SimLogic__onSimCheckerStatusChanged(this,**(undefined4 **)(param_4 + 4));
+      break;
+    case 2:
+      iVar1 = iVar1 + -10;
+      SimLogic__onSimLockStatusComplete
+                (this,**(undefined4 **)(param_4 + 4),**(undefined4 **)(param_4 + 8));
+      break;
+    case 3:
+      iVar1 = iVar1 + -10;
+      SimLogic__onSimSecurityStatusComplete
+                (this,**(undefined4 **)(param_4 + 4),**(undefined4 **)(param_4 + 8));
+      break;
+    case 4:
+      iVar1 = iVar1 + -10;
+      SimLogic__onActivationRequested();
+      break;
+    case 5:
+      iVar1 = iVar1 + -10;
+      SimLogic__onUnlockRequested(this);
+      break;
+    case 6:
+      iVar1 = iVar1 + -10;
+      SimLogic__onEnablePinRequested(this,*(bool *)*(param_4 + 4));
+      break;
+    case 7:
+      iVar1 = iVar1 + -10;
+      SimLogic__onChangePinRequested(this);
+      break;
+    case 8:
+      iVar1 = iVar1 + -10;
+      SimLogic__onPinQueryEnabled(this,**(int **)(param_4 + 4));
+      break;
+    case 9:
+      SimLogic__onSimLockUnlockComplete(this,*(bool *)*(param_4 + 4));
+    default:
+      iVar1 = iVar1 + -10;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 000225b8 SimLogic::qt_metacast(char const*)
+
+/* SimLogic::qt_metacast(char const*) */
+
+void __thiscall SimLogic::SimLogic__qt_metacast(SimLogic *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(61648 + 0x225d0 + "SimLogic"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00031b0c)(this,param_1);
+  return;
+}
+
+// ===== 00022604 PinQueryInterface::qt_metacast(char const*)
+
+/* PinQueryInterface::qt_metacast(char const*) */
+
+void __thiscall
+PinQueryInterface::PinQueryInterface__qt_metacast(PinQueryInterface *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(StyledListItem::StyledListItem__qt_metacast +
+                                 61572 + "SimLogic" + 4));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00031b0c)(this,param_1);
+  return;
+}
+
+// ===== 00022654 PinQueryInterface::~PinQueryInterface()
+
+/* PinQueryInterface::~PinQueryInterface() */
+
+PinQueryInterface * __thiscall
+PinQueryInterface::PinQueryInterface__D_PinQueryInterface(PinQueryInterface *this)
+
+{
+  *(int *)this = *(int *)(61496 + 0x22668 + @vtable for PinQueryInterface) + 8;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 0002268c PinQueryInterface::~PinQueryInterface()
+
+/* PinQueryInterface::~PinQueryInterface() */
+
+PinQueryInterface * __thiscall
+PinQueryInterface::PinQueryInterface__D_PinQueryInterface(PinQueryInterface *this)
+
+{
+  *(int *)this = *(int *)(61440 + 0x226a0 + @vtable for PinQueryInterface) + 8;
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+

@@ -1,0 +1,872 @@
+// ===== 0000facc SimContainer::itemIndex(MWidget*)
+
+/* SimContainer::itemIndex(MWidget*) */
+
+int SimContainer::SimContainer__itemIndex(MWidget *param_1)
+
+{
+  
+  piVar1 = *(int **)(param_1 + 0x30);
+  if (in_r1 != 0 && piVar1 != (int *)0x0) {
+    for (iVar3 = 0; iVar2 = (**(code **)(*piVar1 + 0x20))(), iVar3 < iVar2; iVar3 = iVar3 + 1) {
+      iVar2 = (**(code **)(**(int **)(param_1 + 0x30) + 0x24))(*(int **)(param_1 + 0x30),iVar3);
+      if (in_r1 + 0x10 == iVar2) {
+        return iVar3;
+      }
+      piVar1 = *(int **)(param_1 + 0x30);
+    }
+  }
+  return -1;
+}
+
+// ===== 0000fb38 SimContainer::removeItem(MWidget*)
+
+/* SimContainer::removeItem(MWidget*) */
+
+void __thiscall SimContainer::SimContainer__removeItem(SimContainer *this,MWidget *param_1)
+
+{
+  
+  uVar1 = SimContainer__itemIndex((MWidget *)this);
+  uVar2 = ~uVar1 >> 0x1f;
+  if (*(int *)(this + 0x30) == 0) {
+    uVar2 = 0;
+  }
+  if (uVar2 == 0) {
+    return;
+  }
+  MWidget::setVisible(SUB41(param_1,0));
+  (**(code **)(**(int **)(this + 0x30) + 0x28))(*(int **)(this + 0x30),uVar1);
+  return;
+}
+
+// ===== 0000fb90 SimContainer::pinSwitchState()
+
+/* SimContainer::pinSwitchState() */
+
+void __thiscall SimContainer::SimContainer__pinSwitchState(SimContainer *this)
+
+{
+  if (*(SettingsItem **)(this + 0x2c) == (SettingsItem *)0x0) {
+    return;
+  }
+  SettingsItem::SettingsItem__button(*(SettingsItem **)(this + 0x2c));
+  (*(code *)PTR_isChecked_00031b64)();
+  return;
+}
+
+// ===== 0000fbb0 SimContainer::setPinRequestState(bool)
+
+/* SimContainer::setPinRequestState(bool) */
+
+void SimContainer::SimContainer__setPinRequestState(bool param_1)
+
+{
+  
+  pMVar2 = (MWidget *)(uint)param_1;
+  if ((*(int *)(pMVar2 + 0x2c) != 0) && (iVar3 = SimContainer__itemIndex(pMVar2), -1 < iVar3)) {
+    bVar1 = (bool)SettingsItem::SettingsItem__button(*(SettingsItem **)(pMVar2 + 0x2c));
+    QObject::blockSignals(bVar1);
+    bVar1 = (bool)SettingsItem::SettingsItem__button(*(SettingsItem **)(pMVar2 + 0x2c));
+    MButton::setChecked(bVar1);
+    bVar1 = (bool)SettingsItem::SettingsItem__button(*(SettingsItem **)(pMVar2 + 0x2c));
+    QObject::blockSignals(bVar1);
+  }
+  if (*(int *)(pMVar2 + 0x28) == 0) {
+    return;
+  }
+  iVar3 = SimContainer__itemIndex(pMVar2);
+  if (iVar3 < 0) {
+    return;
+  }
+  MWidget::setVisible(SUB41(*(pMVar2 + 0x28),0));
+  return;
+}
+
+// ===== 0000fc34 SimContainer::retranslateUi()
+
+/* SimContainer::retranslateUi() */
+
+void __thiscall SimContainer::SimContainer__retranslateUi(SimContainer *this)
+
+{
+  
+  iVar3 = 0x21a50 + 0xfc50;
+  pQVar4 = *(QString **)(this + 0x2c);
+  if (pQVar4 != (QString *)0x0) {
+    qtTrId(&local_1c,**(int **)@DcpSim::PinCodeRequestText);
+    SettingsItem::SettingsItem__setTitle(pQVar4);
+  }
+  pQVar4 = *(QString **)(this + 0x28);
+  if (pQVar4 != (QString *)0x0) {
+    qtTrId(&local_20,**(int **)@DcpSim::ChangePinText);
+    MBasicListItem::setTitle(pQVar4);
+  }
+  pQVar4 = *(QString **)(this + 0x24);
+  if (pQVar4 != (QString *)0x0) {
+    qtTrId(&local_24,**(int **)@DcpSim::UnlockSimText);
+    MBasicListItem::setTitle(pQVar4);
+  }
+  pQVar4 = *(QString **)(this + 0x20);
+  if (pQVar4 != (QString *)0x0) {
+    qtTrId(&local_28,**(int **)@DcpSim::ActivateSimCardText);
+    MBasicListItem::setTitle(pQVar4);
+  }
+  return;
+}
+
+// ===== 0000fe38 non-virtual thunk to SimContainer::~SimContainer()
+
+/* non-virtual thunk to SimContainer::~SimContainer() */
+
+void __thiscall SimContainer::non_virtual_thunk_to_SimContainer__D_SimContainer(SimContainer *this)
+
+{
+  SimContainer__D_SimContainer(this + -0x10);
+  return;
+}
+
+// ===== 0000fe40 non-virtual thunk to SimContainer::~SimContainer()
+
+/* non-virtual thunk to SimContainer::~SimContainer() */
+
+void __thiscall SimContainer::non_virtual_thunk_to_SimContainer__D_SimContainer(SimContainer *this)
+
+{
+  SimContainer__D_SimContainer(this + -8);
+  return;
+}
+
+// ===== 0000fe48 SimContainer::~SimContainer()
+
+/* SimContainer::~SimContainer() */
+
+SimContainer * __thiscall SimContainer::SimContainer__D_SimContainer(SimContainer *this)
+
+{
+  
+  iVar3 = *(int *)(0x2183c + 0xfe64 + @vtable for SimContainer);
+  pcVar2 = (0x2183c + 0xfe64 + "virtual SimContainer::~SimContainer()");
+  *(int *)(this + 0x10) = iVar3 + 0x1bc;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x120;
+  local_1c = (Data *)QString::fromAscii_helper(pcVar2,-1);
+  mDebugStream((QString *)&local_20);
+  iVar3 = *(int *)(local_20 + 0xc);
+  if (iVar3 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar5 = (int *)local_24[3], piVar5 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar5 = (int *)local_24[3];
+      }
+      qt_message_output(uVar4,piVar5);
+      this_00 = local_20;
+      if (iVar3 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar5 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  if (*(int **)(this + 0x1c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x1c) + 0x10))();
+  }
+  if (*(int **)(this + 0x28) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x28) + 0x10))();
+  }
+  if (*(int **)(this + 0x2c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x2c) + 0x10))();
+  }
+  if (*(int **)(this + 0x24) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x24) + 0x10))();
+  }
+  if (*(int **)(this + 0x20) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x20) + 0x10))();
+  }
+  QMetaObject::removeGuard((QObject **)(this + 0x2c));
+  QMetaObject::removeGuard((QObject **)(this + 0x28));
+  QMetaObject::removeGuard((QObject **)(this + 0x24));
+  QMetaObject::removeGuard((QObject **)(this + 0x20));
+  QMetaObject::removeGuard((QObject **)(this + 0x1c));
+  MWidgetController::~MWidgetController((MWidgetController *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00010174 non-virtual thunk to SimContainer::~SimContainer()
+
+/* non-virtual thunk to SimContainer::~SimContainer() */
+
+void __thiscall SimContainer::non_virtual_thunk_to_SimContainer__D_SimContainer(SimContainer *this)
+
+{
+  SimContainer__D_SimContainer(this + -0x10);
+  return;
+}
+
+// ===== 0001017c non-virtual thunk to SimContainer::~SimContainer()
+
+/* non-virtual thunk to SimContainer::~SimContainer() */
+
+void __thiscall SimContainer::non_virtual_thunk_to_SimContainer__D_SimContainer(SimContainer *this)
+
+{
+  SimContainer__D_SimContainer(this + -8);
+  return;
+}
+
+// ===== 00010184 SimContainer::~SimContainer()
+
+/* SimContainer::~SimContainer() */
+
+SimContainer * __thiscall SimContainer::SimContainer__D_SimContainer(SimContainer *this)
+
+{
+  
+  iVar3 = *(int *)(0x21500 + 0x101a0 + @vtable for SimContainer);
+  pcVar2 = (0x21500 + 0x101a0 + "virtual SimContainer::~SimContainer()");
+  *(int *)(this + 0x10) = iVar3 + 0x1bc;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x120;
+  local_1c = (Data *)QString::fromAscii_helper(pcVar2,-1);
+  mDebugStream((QString *)&local_20);
+  iVar3 = *(int *)(local_20 + 0xc);
+  if (iVar3 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar5 = (int *)local_24[3], piVar5 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar5 = (int *)local_24[3];
+      }
+      qt_message_output(uVar4,piVar5);
+      this_00 = local_20;
+      if (iVar3 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar5 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  if (*(int **)(this + 0x1c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x1c) + 0x10))();
+  }
+  if (*(int **)(this + 0x28) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x28) + 0x10))();
+  }
+  if (*(int **)(this + 0x2c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x2c) + 0x10))();
+  }
+  if (*(int **)(this + 0x24) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x24) + 0x10))();
+  }
+  if (*(int **)(this + 0x20) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x20) + 0x10))();
+  }
+  QMetaObject::removeGuard((QObject **)(this + 0x2c));
+  QMetaObject::removeGuard((QObject **)(this + 0x28));
+  QMetaObject::removeGuard((QObject **)(this + 0x24));
+  QMetaObject::removeGuard((QObject **)(this + 0x20));
+  QMetaObject::removeGuard((QObject **)(this + 0x1c));
+  MWidgetController::~MWidgetController((MWidgetController *)this);
+  return this;
+}
+
+// ===== 000104a8 SimContainer::~SimContainer()
+
+/* SimContainer::~SimContainer() */
+
+SimContainer * __thiscall SimContainer::SimContainer__D_SimContainer(SimContainer *this)
+
+{
+  
+  iVar3 = *(int *)(0x211dc + 0x104c4 + @vtable for SimContainer);
+  pcVar2 = (0x211dc + 0x104c4 + "virtual SimContainer::~SimContainer()");
+  *(int *)(this + 0x10) = iVar3 + 0x1bc;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x120;
+  local_1c = (Data *)QString::fromAscii_helper(pcVar2,-1);
+  mDebugStream((QString *)&local_20);
+  iVar3 = *(int *)(local_20 + 0xc);
+  if (iVar3 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar5 = (int *)local_24[3], piVar5 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar5 = (int *)local_24[3];
+      }
+      qt_message_output(uVar4,piVar5);
+      this_00 = local_20;
+      if (iVar3 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar5 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  if (*(int **)(this + 0x1c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x1c) + 0x10))();
+  }
+  if (*(int **)(this + 0x28) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x28) + 0x10))();
+  }
+  if (*(int **)(this + 0x2c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x2c) + 0x10))();
+  }
+  if (*(int **)(this + 0x24) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x24) + 0x10))();
+  }
+  if (*(int **)(this + 0x20) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x20) + 0x10))();
+  }
+  QMetaObject::removeGuard((QObject **)(this + 0x2c));
+  QMetaObject::removeGuard((QObject **)(this + 0x28));
+  QMetaObject::removeGuard((QObject **)(this + 0x24));
+  QMetaObject::removeGuard((QObject **)(this + 0x20));
+  QMetaObject::removeGuard((QObject **)(this + 0x1c));
+  MWidgetController::~MWidgetController((MWidgetController *)this);
+  return this;
+}
+
+// ===== 000107cc SimContainer::SimContainer(MWidget*)
+
+/* SimContainer::SimContainer(MWidget*) */
+
+SimContainer * __thiscall
+SimContainer::SimContainer__SimContainer(SimContainer *this,MWidget *param_1)
+
+{
+  
+  iVar5 = @vtable for SimContainer;
+  iVar7 = 0x20eb4 + 0x107ec;
+  if (param_1 != (MWidget *)0x0) {
+    param_1 = param_1 + 8;
+  }
+  MWidgetController::MWidgetController((MWidgetController *)this,(QGraphicsItem *)param_1);
+  iVar5 = *(int *)(iVar7 + iVar5);
+  *(this + 0x1c) = 0;
+  *(int *)(this + 0x10) = iVar5 + 0x1bc;
+  *(int *)this = iVar5 + 8;
+  *(int *)(this + 8) = iVar5 + 0x120;
+  QMetaObject::addGuard((QObject **)(this + 0x1c));
+  *(this + 0x20) = 0;
+  QMetaObject::addGuard((QObject **)(this + 0x20));
+  *(this + 0x24) = 0;
+  QMetaObject::addGuard((QObject **)(this + 0x24));
+  *(this + 0x28) = 0;
+  QMetaObject::addGuard((QObject **)(this + 0x28));
+  *(this + 0x2c) = 0;
+  QMetaObject::addGuard((QObject **)(this + 0x2c));
+  local_2c = (Data *)QString::fromAscii_helper(("virtual SimContainer::~SimContainer()" + 0x28),-1);
+  mDebugStream((QString *)&local_30);
+  iVar5 = *(int *)(local_30 + 0xc);
+  if (iVar5 + -1 == 0) {
+    this_00 = local_30;
+    if (local_30[0x15] != (QTextStream)0x0) {
+      uVar6 = *(local_30 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_38 != 1) || (piVar3 = (int *)local_38[3], piVar3 != local_38 + 4)) {
+        QByteArray::realloc((int)&local_38);
+        piVar3 = (int *)local_38[3];
+      }
+      qt_message_output(uVar6,piVar3);
+      this_00 = local_30;
+      if (iVar5 + -1 == 0) {
+        qFree(local_38);
+        this_00 = local_30;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar3 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  local_34 = QString("CommonContainerInverted");
+  MWidgetController::setStyleName((QString *)this);
+  pQVar4 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar4,2,this + 0x10);
+  fVar2 = @dynamic_31548;
+  *(QGraphicsLinearLayout **)(this + 0x30) = pQVar4;
+  QGraphicsLayout::setContentsMargins(fVar2,fVar2,fVar2,fVar2);
+  QGraphicsLinearLayout::setSpacing(@dynamic_31548);
+  return this;
+}
+
+// ===== 00010b80 SimContainer::SimContainer(MWidget*)
+
+/* SimContainer::SimContainer(MWidget*) */
+
+SimContainer * __thiscall
+SimContainer::SimContainer__SimContainer(SimContainer *this,MWidget *param_1)
+
+{
+  
+  iVar5 = @vtable for SimContainer;
+  iVar7 = 0x20b00 + 0x10ba0;
+  if (param_1 != (MWidget *)0x0) {
+    param_1 = param_1 + 8;
+  }
+  MWidgetController::MWidgetController((MWidgetController *)this,(QGraphicsItem *)param_1);
+  iVar5 = *(int *)(iVar7 + iVar5);
+  *(this + 0x1c) = 0;
+  *(int *)(this + 0x10) = iVar5 + 0x1bc;
+  *(int *)this = iVar5 + 8;
+  *(int *)(this + 8) = iVar5 + 0x120;
+  QMetaObject::addGuard((QObject **)(this + 0x1c));
+  *(this + 0x20) = 0;
+  QMetaObject::addGuard((QObject **)(this + 0x20));
+  *(this + 0x24) = 0;
+  QMetaObject::addGuard((QObject **)(this + 0x24));
+  *(this + 0x28) = 0;
+  QMetaObject::addGuard((QObject **)(this + 0x28));
+  *(this + 0x2c) = 0;
+  QMetaObject::addGuard((QObject **)(this + 0x2c));
+  local_2c = (Data *)QString::fromAscii_helper(("virtual SimContainer::~SimContainer()" + 0x28),-1);
+  mDebugStream((QString *)&local_30);
+  iVar5 = *(int *)(local_30 + 0xc);
+  if (iVar5 + -1 == 0) {
+    this_00 = local_30;
+    if (local_30[0x15] != (QTextStream)0x0) {
+      uVar6 = *(local_30 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_38 != 1) || (piVar3 = (int *)local_38[3], piVar3 != local_38 + 4)) {
+        QByteArray::realloc((int)&local_38);
+        piVar3 = (int *)local_38[3];
+      }
+      qt_message_output(uVar6,piVar3);
+      this_00 = local_30;
+      if (iVar5 + -1 == 0) {
+        qFree(local_38);
+        this_00 = local_30;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar3 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  local_34 = QString("CommonContainerInverted");
+  MWidgetController::setStyleName((QString *)this);
+  pQVar4 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar4,2,this + 0x10);
+  fVar2 = @dynamic_31548;
+  *(QGraphicsLinearLayout **)(this + 0x30) = pQVar4;
+  QGraphicsLayout::setContentsMargins(fVar2,fVar2,fVar2,fVar2);
+  QGraphicsLinearLayout::setSpacing(@dynamic_31548);
+  return this;
+}
+
+// ===== 00010f34 SimContainer::showPinRequestItem(bool)
+
+/* SimContainer::showPinRequestItem(bool) */
+
+void __thiscall SimContainer::SimContainer__showPinRequestItem(SimContainer *this,bool param_1)
+
+{
+  
+  iVar6 = 0x20754 + 0x10f4c;
+  local_2c = (Data *)QString::fromAscii_helper(("virtual SimContainer::~SimContainer()" + 0x50),-1);
+  mDebugStream((QString *)&local_30);
+  if (param_1) {
+    iVar2 = "true";
+  }
+  else {
+    iVar2 = "false";
+  }
+  QTextStream::operator<<(local_30,(iVar6 + iVar2));
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  iVar2 = *(int *)(local_30 + 0xc);
+  if (iVar2 + -1 == 0) {
+    this_00 = local_30;
+    if (local_30[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_30 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_40 != 1) || (piVar5 = (int *)local_40[3], piVar5 != local_40 + 4)) {
+        QByteArray::realloc((int)&local_40);
+        piVar5 = (int *)local_40[3];
+      }
+      qt_message_output(uVar4,piVar5);
+      this_00 = local_30;
+      if (iVar2 + -1 == 0) {
+        qFree(local_40);
+        this_00 = local_30;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar5 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  if (param_1) {
+    if (*(int *)(this + 0x2c) == 0) {
+      pQVar3 = operator_new(0x40);
+      SettingsItem::SettingsItem__SettingsItem((SettingsItem *)pQVar3,4,this + 8);
+      if (*(QObject **)(this + 0x2c) != pQVar3) {
+        QMetaObject::changeGuard((QObject **)(this + 0x2c),pQVar3);
+        pQVar3 = *(QObject **)(this + 0x2c);
+      }
+      MWidget::setVisible(SUB41(pQVar3,0));
+      piVar5 = *(int **)(this + 0x2c);
+      pcVar7 = *(code **)(*piVar5 + 0xac);
+      local_34 = QString::fromAscii_helper("SimPinRequestItem",-1);
+      (*pcVar7)(piVar5,(QString *)&local_34);
+      QString::QString__D_QString((QString *)&local_34);
+      bVar1 = (bool)SettingsItem::SettingsItem__button(*(SettingsItem **)(this + 0x2c));
+      MButton::setCheckable(bVar1);
+      uVar4 = SettingsItem::SettingsItem__button(*(SettingsItem **)(this + 0x2c));
+      connect(uVar4,"2toggled(bool)",this,"2pinRequestToggled(bool)",0);
+    }
+    if (*(int *)(this + 0x28) == 0) {
+      pQVar3 = operator_new(0x20);
+      DrillDownListItem::DrillDownListItem__DrillDownListItem
+                ((DrillDownListItem *)pQVar3,0,this + 8);
+      if (*(QObject **)(this + 0x28) != pQVar3) {
+        QMetaObject::changeGuard((QObject **)(this + 0x28),pQVar3);
+        pQVar3 = *(QObject **)(this + 0x28);
+      }
+      MWidget::setVisible(SUB41(pQVar3,0));
+      piVar5 = *(int **)(this + 0x28);
+      pcVar7 = *(code **)(*piVar5 + 0xac);
+      local_38 = QString("SimPinChangeItem");
+      (*pcVar7)(piVar5,&local_38);
+      connect(*(this + 0x28),"2clicked()",this,"2changePinRequested()",0
+                      );
+    }
+    iVar6 = SimContainer__itemIndex((MWidget *)this);
+    if (iVar6 < 0) {
+      QGraphicsLinearLayout::insertItem(*(int *)(this + 0x30),(QGraphicsLayoutItem *)0xffffffff);
+    }
+    iVar6 = SimContainer__itemIndex((MWidget *)this);
+    if (iVar6 < 0) {
+      QGraphicsLinearLayout::insertItem(*(int *)(this + 0x30),(QGraphicsLayoutItem *)0xffffffff);
+    }
+    local_3c = 3;
+    QCoreApplication::processEvents(&local_3c,500);
+    MWidget::setVisible(SUB41(*(this + 0x2c),0));
+    SettingsItem::SettingsItem__showButton(*(SettingsItem **)(this + 0x2c));
+    (**(code **)(*(int *)this + 0xd0))(this);
+  }
+  else {
+    SimContainer__removeItem(this,*(MWidget **)(this + 0x2c));
+    SimContainer__removeItem(this,*(MWidget **)(this + 0x28));
+  }
+  return;
+}
+
+// ===== 0001142c SimContainer::showUnlockSimItem(bool)
+
+/* SimContainer::showUnlockSimItem(bool) */
+
+void __thiscall SimContainer::SimContainer__showUnlockSimItem(SimContainer *this,bool param_1)
+
+{
+  
+  iVar6 = 0x2025c + 0x11444;
+  local_2c = (Data *)QString::fromAscii_helper(("virtual SimContainer::~SimContainer()" + 0x7c),-1);
+  mDebugStream((QString *)&local_30);
+  if (param_1) {
+    iVar2 = "true";
+  }
+  else {
+    iVar2 = "false";
+  }
+  QTextStream::operator<<(local_30,(iVar6 + iVar2));
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  iVar2 = *(int *)(local_30 + 0xc);
+  if (iVar2 + -1 == 0) {
+    this_00 = local_30;
+    if (local_30[0x15] != (QTextStream)0x0) {
+      uVar5 = *(local_30 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_3c != 1) || (piVar4 = (int *)local_3c[3], piVar4 != local_3c + 4)) {
+        QByteArray::realloc((int)&local_3c);
+        piVar4 = (int *)local_3c[3];
+      }
+      qt_message_output(uVar5,piVar4);
+      this_00 = local_30;
+      if (iVar2 + -1 == 0) {
+        qFree(local_3c);
+        this_00 = local_30;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar4 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  if (param_1) {
+    if (*(int *)(this + 0x24) == 0) {
+      pQVar3 = operator_new(0x20);
+      DrillDownListItem::DrillDownListItem__DrillDownListItem
+                ((DrillDownListItem *)pQVar3,0,this + 8);
+      if (*(QObject **)(this + 0x24) != pQVar3) {
+        QMetaObject::changeGuard((QObject **)(this + 0x24),pQVar3);
+        pQVar3 = *(QObject **)(this + 0x24);
+      }
+      iVar2 = "SimUnlockSimItem";
+      MWidget::setVisible(SUB41(pQVar3,0));
+      piVar4 = *(int **)(this + 0x24);
+      pcVar7 = *(code **)(*piVar4 + 0xac);
+      local_34 = (Data *)QString::fromAscii_helper((iVar6 + iVar2),-1);
+      (*pcVar7)(piVar4,&local_34);
+      connect(*(this + 0x24),"2clicked()",this,"2unlockRequested()",0
+                      );
+    }
+    iVar6 = SimContainer__itemIndex((MWidget *)this);
+    if (iVar6 < 0) {
+      QGraphicsLinearLayout::insertItem(*(int *)(this + 0x30),(QGraphicsLayoutItem *)0x0);
+    }
+    local_38 = 3;
+    QCoreApplication::processEvents(&local_38,500);
+    MWidget::setVisible(SUB41(*(this + 0x24),0));
+    (**(code **)(*(int *)this + 0xd0))(this);
+  }
+  else {
+    SimContainer__removeItem(this,*(MWidget **)(this + 0x24));
+  }
+  return;
+}
+
+// ===== 00011800 SimContainer::showActivateSimItem(bool)
+
+/* SimContainer::showActivateSimItem(bool) */
+
+void __thiscall SimContainer::SimContainer__showActivateSimItem(SimContainer *this,bool param_1)
+
+{
+  
+  iVar6 = 0x1fe88 + 0x11818;
+  local_2c = (Data *)QString::fromAscii_helper(("virtual SimContainer::~SimContainer()" + 0xa8),-1);
+  mDebugStream((QString *)&local_30);
+  if (param_1) {
+    iVar2 = "true";
+  }
+  else {
+    iVar2 = "false";
+  }
+  QTextStream::operator<<(local_30,(iVar6 + iVar2));
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  iVar2 = *(int *)(local_30 + 0xc);
+  if (iVar2 + -1 == 0) {
+    this_00 = local_30;
+    if (local_30[0x15] != (QTextStream)0x0) {
+      uVar5 = *(local_30 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_40 != 1) || (piVar4 = (int *)local_40[3], piVar4 != local_40 + 4)) {
+        QByteArray::realloc((int)&local_40);
+        piVar4 = (int *)local_40[3];
+      }
+      qt_message_output(uVar5,piVar4);
+      this_00 = local_30;
+      if (iVar2 + -1 == 0) {
+        qFree(local_40);
+        this_00 = local_30;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar4 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  if (param_1) {
+    SimContainer__showUnlockSimItem(this,false);
+    SimContainer__showPinRequestItem(this,false);
+    SimContainer__removeItem(this,*(MWidget **)(this + 0x1c));
+    pQVar7 = *(QString **)(this + 0x1c);
+    if (pQVar7 != (QString *)0x0) {
+      local_34 = QString("");
+      MLabel::setText(pQVar7);
+    }
+    if (*(int *)(this + 0x20) == 0) {
+      pQVar3 = operator_new(0x20);
+      DrillDownListItem::DrillDownListItem__DrillDownListItem
+                ((DrillDownListItem *)pQVar3,0,this + 8);
+      if (*(QObject **)(this + 0x20) != pQVar3) {
+        QMetaObject::changeGuard((QObject **)(this + 0x20),pQVar3);
+        pQVar3 = *(QObject **)(this + 0x20);
+      }
+      pcVar8 = *(code **)(*(int *)pQVar3 + 0xac);
+      local_38 = QString::fromAscii_helper("SimActivateSimItem",-1);
+      (*pcVar8)(pQVar3,(QString *)&local_38);
+      QString::QString__D_QString((QString *)&local_38);
+      connect(*(this + 0x20),"2clicked()",this,"2activationRequested()",0
+                      );
+    }
+    iVar6 = SimContainer__itemIndex((MWidget *)this);
+    if (iVar6 < 0) {
+      QGraphicsLinearLayout::insertItem(*(int *)(this + 0x30),(QGraphicsLayoutItem *)0x0);
+    }
+    local_3c = 3;
+    QCoreApplication::processEvents(&local_3c,500);
+    MWidget::setVisible(SUB41(*(this + 0x20),0));
+    (**(code **)(*(int *)this + 0xd0))(this);
+  }
+  else {
+    SimContainer__removeItem(this,*(MWidget **)(this + 0x20));
+  }
+  return;
+}
+
+// ===== 00011c40 SimContainer::showErrorItem(QString const&)
+
+/* SimContainer::showErrorItem(QString const&) */
+
+void __thiscall SimContainer::SimContainer__showErrorItem(SimContainer *this,QString *param_1)
+
+{
+  
+  iVar8 = 0x1fa48 + 0x11c58;
+  local_2c = (Data *)QString::fromAscii_helper(("virtual SimContainer::~SimContainer()" + 0xd8),-1);
+  mDebugStream((QString *)&local_30);
+  pQVar2 = (QTextStream *)QTextStream::operator<<(local_30,'\"');
+  pQVar2 = (QTextStream *)QTextStream::operator<<(pQVar2,param_1);
+  QTextStream::operator<<(pQVar2,'\"');
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  iVar10 = *(int *)(local_30 + 0xc);
+  if (iVar10 + -1 == 0) {
+    pQVar2 = local_30;
+    if (local_30[0x15] != (QTextStream)0x0) {
+      uVar6 = *(local_30 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_48 != 1) || (piVar5 = (int *)local_48[3], piVar5 != local_48 + 4)) {
+        QByteArray::realloc((int)&local_48);
+        piVar5 = (int *)local_48[3];
+      }
+      qt_message_output(uVar6,piVar5);
+      pQVar2 = local_30;
+      if (iVar10 + -1 == 0) {
+        qFree(local_48);
+        pQVar2 = local_30;
+      }
+    }
+    if (pQVar2 != (QTextStream *)0x0) {
+      piVar5 = *(int **)(pQVar2 + 8);
+      QTextStream::~QTextStream(pQVar2);
+      operator_delete(pQVar2);
+    }
+  }
+  if (*(int *)(*(int *)param_1 + 8) == 0) {
+    SimContainer__removeItem(this,*(MWidget **)(this + 0x1c));
+    pQVar7 = *(QString **)(this + 0x1c);
+    if (pQVar7 != (QString *)0x0) {
+      local_34 = QString("");
+      MLabel::setText(pQVar7);
+    }
+  }
+  else {
+    SimContainer__showActivateSimItem(this,false);
+    SimContainer__showUnlockSimItem(this,false);
+    SimContainer__showPinRequestItem(this,false);
+    pQVar7 = *(QString **)(this + 0x1c);
+    if (pQVar7 == (QString *)0x0) {
+      this_00 = operator_new(0x1c);
+      MLabel::MLabel(this_00,(QGraphicsItem *)(this + 8),(MLabelModel *)0x0);
+      iVar10 = *(int *)@vtable for InfoWidget;
+      pcVar3 = "CommonBodyTextInverted";
+      *(int *)(this_00 + 0x10) = iVar10 + 0x1bc;
+      *(int *)this_00 = iVar10 + 8;
+      *(int *)(this_00 + 8) = iVar10 + 0x120;
+      local_40 = QString::fromAscii_helper(pcVar3,-1);
+      MWidgetController::setStyleName((QString *)this_00);
+      QString::QString__D_QString((QString *)&local_40);
+      local_44 = 1;
+      MLabel::setAlignment(this_00);
+      MLabel::setWordWrap(SUB41(this_00,0));
+      MLabel::setWrapMode(this_00,1);
+      pMVar4 = *(MLabel **)(this + 0x1c);
+      if (pMVar4 != this_00) {
+        QMetaObject::changeGuard((QObject **)(this + 0x1c),(QObject *)this_00);
+        pMVar4 = *(MLabel **)(this + 0x1c);
+      }
+      MWidget::setVisible(SUB41(pMVar4,0));
+      piVar5 = *(int **)(this + 0x1c);
+      pcVar9 = *(code **)(*piVar5 + 0xac);
+      local_38 = QString::fromAscii_helper("SimErrorItem",-1);
+      (*pcVar9)(piVar5,(QString *)&local_38);
+      QString::QString__D_QString((QString *)&local_38);
+      pQVar7 = *(QString **)(this + 0x1c);
+    }
+    MLabel::setText(pQVar7);
+    iVar8 = SimContainer__itemIndex((MWidget *)this);
+    if (iVar8 < 0) {
+      QGraphicsLinearLayout::insertItem(*(int *)(this + 0x30),(QGraphicsLayoutItem *)0xffffffff);
+      local_3c = 3;
+      QCoreApplication::processEvents(&local_3c,500);
+      MWidget::setVisible(SUB41(*(this + 0x1c),0));
+    }
+    else {
+      local_3c = 3;
+      QCoreApplication::processEvents(&local_3c,500);
+      MWidget::setVisible(SUB41(*(this + 0x1c),0));
+    }
+  }
+  return;
+}
+
+// ===== 0001210c QDebug::~QDebug()
+
+/* QDebug::~QDebug() */
+
+QDebug * __thiscall QDebug::QDebug__D_QDebug(QDebug *this)
+
+{
+  
+  this_00 = *(QTextStream **)this;
+  iVar2 = *(int *)(this_00 + 0xc);
+  if (iVar2 + -1 == 0) {
+    if (this_00[0x15] != (QTextStream)0x0) {
+      uVar4 = *(this_00 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_1c[0] != 1) || (piVar3 = (int *)local_1c[0][3], piVar3 != local_1c[0] + 4)) {
+        QByteArray::realloc((int)local_1c);
+        piVar3 = (int *)local_1c[0][3];
+      }
+      qt_message_output(uVar4,piVar3);
+      if (iVar2 + -1 == 0) {
+        qFree(local_1c[0]);
+        this_00 = *(QTextStream **)this;
+      }
+      else {
+        this_00 = *(QTextStream **)this;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar3 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  return this;
+}
+

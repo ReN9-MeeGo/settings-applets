@@ -1,0 +1,52 @@
+// ===== 0001c1bc AppDataList::Model::metaObject() const
+
+/* AppDataList::Model::metaObject() const */
+
+int __thiscall AppDataList::Model::AppDataList__Model__metaObject(Model *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(49724 + 0x1c1d4 + @AppDataList::Model::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0001c1fc AppDataList::Model::qt_metacall(QMetaObject::Call, int, void**)
+
+/* AppDataList::Model::qt_metacall(QMetaObject::Call, int, void**) */
+
+int AppDataList::Model::AppDataList__Model__qt_metacall(Model *param_1,int param_2)
+
+{
+  
+  iVar1 = MAbstractItemModel::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      AppDataList__Model__addToModel(param_1);
+    }
+    iVar1 = iVar1 + -1;
+  }
+  return iVar1;
+}
+
+// ===== 0001c23c AppDataList::Model::qt_metacast(char const*)
+
+/* AppDataList::Model::qt_metacast(char const*) */
+
+void __thiscall AppDataList::Model::AppDataList__Model__qt_metacast(Model *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(49596 + 0x1c254 + "AppDataList::Model"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00028580)(this,param_1);
+  return;
+}
+

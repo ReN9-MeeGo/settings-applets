@@ -1,0 +1,714 @@
+// ===== 0002d298 ForwardingSheet::numberChanged()
+
+/* ForwardingSheet::numberChanged() */
+
+void __thiscall ForwardingSheet::ForwardingSheet__numberChanged(ForwardingSheet *this)
+
+{
+  
+  iVar5 = 0x4266c + 0x2d2b4;
+  local_2c = QString("void ForwardingSheet::numberChanged()");
+  mDebugStream((QString *)&local_30);
+  iVar3 = *(int *)(local_30 + 0xc);
+  if (iVar3 + -1 == 0) {
+    this_00 = local_30;
+    if (local_30[0x15] != (QTextStream)0x0) {
+      uVar7 = *(local_30 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_44 != 1) || (piVar6 = (int *)local_44[3], piVar6 != local_44 + 4)) {
+        QByteArray::realloc((int)&local_44);
+        piVar6 = (int *)local_44[3];
+      }
+      qt_message_output(uVar7,piVar6);
+      this_00 = local_30;
+      if (iVar3 + -1 == 0) {
+        qFree(local_44);
+        this_00 = local_30;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar6 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  if (*(int *)(this + 0x1c) == 0) {
+    local_34 = QString("");
+  }
+  else {
+    MTextEdit::text();
+  }
+  QString::operator=((QString *)(this + 0x20),(QString *)&local_34);
+  iVar3 = "/keys";
+  iVar8 = *(int *)(*(int *)(this + 0x20) + 8);
+  iVar2 = MInputMethodState::instance();
+  pQVar4 = *(QString **)(this + 0x28);
+  local_38 = (Data *)QString::fromAscii_helper((iVar5 + iVar3),-1);
+  local_3c = QString("actionKey");
+  local_40 = QString("enabled");
+  QVariant::QVariant(aQStack_58,iVar8 != 0);
+  MInputMethodState::setExtendedAttribute
+            (iVar2,pQVar4,(QString *)&local_38,(QString *)&local_3c,(QVariant *)&local_40);
+  QVariant::~QVariant(aQStack_58);
+  MSheet::headerWidget();
+  iVar3 = QMetaObject::cast(*(QObject **)@MBasicSheetHeader::staticMetaObject);
+  if (iVar3 != 0) {
+    bVar1 = (bool)MBasicSheetHeader::positiveAction();
+    QAction::setEnabled(bVar1);
+  }
+  return;
+}
+
+// ===== 0002d6ac ForwardingSheet::setLayout()
+
+/* ForwardingSheet::setLayout() */
+
+void __thiscall ForwardingSheet::ForwardingSheet__setLayout(ForwardingSheet *this)
+
+{
+  
+  iVar11 = 0x4225c + 0x2d6c4;
+  local_2c = (Data *)QString::fromAscii_helper(("void ForwardingSheet::numberChanged()" + 0x28),-1);
+  mDebugStream((QString *)&local_30);
+  iVar12 = *(int *)(local_30 + 0xc);
+  if (iVar12 + -1 == 0) {
+    this_00 = local_30;
+    if (local_30[0x15] != (QTextStream)0x0) {
+      uVar8 = *(local_30 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_a8 != 1) || (piVar14 = (int *)local_a8[3], piVar14 != local_a8 + 4)) {
+        QByteArray::realloc((int)&local_a8);
+        piVar14 = (int *)local_a8[3];
+      }
+      qt_message_output(uVar8,piVar14);
+      this_00 = local_30;
+      if (iVar12 + -1 == 0) {
+        qFree(local_a8);
+        this_00 = local_30;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar14 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  this_01 = operator_new(0xc);
+  MLayout::MLayout(this_01,(QGraphicsLayoutItem *)0x0);
+  (**(code **)(*(int *)this_01 + 0x38))@dynamic_6f7b0,@dynamic_6f7b0,@dynamic_6f7b0,@dynamic_6f7b0;
+  this_02 = operator_new(8);
+  MGridLayoutPolicy::MGridLayoutPolicy(this_02,this_01);
+  MAbstractLayoutPolicy::setContentsMargins(@dynamic_6f7b0,@dynamic_6f7b0,@dynamic_6f7b0,@dynamic_6f7b0);
+  (**(code **)(*(int *)this_02 + 0x1c))@dynamic_6f7b0,this_02;
+  qtTrId(&local_34,**(int **)@DcpCall::EnterOrSelectNumber);
+  pMVar2 = operator_new(0x1c);
+  pQVar18 = (QGraphicsItem *)(this + 8);
+  MLabel::MLabel(pMVar2,(QString *)&local_34,pQVar18);
+  iVar12 = "CommonHeaderInverted";
+  MLabel::setWrapMode(pMVar2,1);
+  MLabel::setWordWrap(SUB41(pMVar2,0));
+  local_38 = (Data *)QString::fromAscii_helper((iVar11 + iVar12),-1);
+  MWidgetController::setStyleName((QString *)pMVar2);
+  if (pMVar2 == (MLabel *)0x0) {
+    pMVar2 = (MLabel *)0x0;
+  }
+  else {
+    pMVar2 = pMVar2 + 0x10;
+  }
+  local_3c = 0;
+  MGridLayoutPolicy::addItem(this_02,pMVar2,0,0,1,2,&local_3c);
+  qtTrId(&local_40,**(int **)@DcpCall::PhoneNumberText);
+  pMVar2 = operator_new(0x1c);
+  MLabel::MLabel(pMVar2,(QString *)&local_40,pQVar18);
+  local_44 = QString("CommonFieldLabelInverted");
+  MWidgetController::setStyleName((QString *)pMVar2);
+  MLocale::MLocale(aMStack_c4,(QObject *)0x0);
+  MLocale::localeScripts();
+  if (*(int *)local_48 != 1) {
+    pDVar13 = local_48 + *(int *)(local_48 + 8) * 4 + 0x14;
+    pDVar3 = (Data *)QListData::detach((int)&local_48);
+    iVar12 = *(int *)(local_48 + 8);
+    pDVar19 = local_48 + iVar12 * 4 + 0x14;
+    pDVar16 = local_48 + *(int *)(local_48 + 0xc) * 4 + 0x14;
+    if (pDVar19 != pDVar16) {
+      if (pDVar19 != (Data *)0x0) {
+        piVar14 = *(int **)pDVar13;
+        *(int **)pDVar19 = piVar14;
+      }
+      pDVar10 = local_48 + iVar12 * 4 + 0x18;
+      iVar12 = 4;
+      if (pDVar16 != pDVar10) {
+        if (-1 < (int)(pDVar16 + (-4 - (int)pDVar19)) * 0x20000000) goto LAB_0002dae4;
+        while( true ) {
+          if (pDVar10 != (Data *)0x0) {
+            piVar14 = *(int **)(pDVar13 + iVar12);
+            *(int **)(pDVar19 + iVar12) = piVar14;
+          }
+          pDVar10 = pDVar10 + 4;
+          iVar12 = iVar12 + 4;
+          if (pDVar16 == pDVar10) break;
+LAB_0002dae4:
+          if (pDVar10 != (Data *)0x0) {
+            piVar14 = *(int **)(pDVar13 + iVar12);
+            *(int **)(pDVar19 + iVar12) = piVar14;
+          }
+          pDVar10 = pDVar10 + 4;
+          iVar12 = iVar12 + 4;
+        }
+      }
+    }
+    if (iVar12 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_48,pDVar3);
+    }
+  }
+  iVar12 = @QString::codecForCStrings;
+  pQVar15 = (QString *)(local_48 + *(int *)(local_48 + 8) * 4 + 0x14);
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_b0 = "Arab";
+    iVar4 = QString::operator==(pQVar15,(QLatin1String *)&local_b0);
+  }
+  else {
+    QString::fromAscii(&local_ac,"Arab");
+    iVar4 = QString::operator==(pQVar15,(QString *)&local_ac);
+  }
+  if (iVar4 == 0) {
+    if (*(int *)local_48 != 1) {
+      pDVar16 = local_48 + *(int *)(local_48 + 8) * 4 + 0x14;
+      pDVar3 = (Data *)QListData::detach((int)&local_48);
+      iVar4 = *(int *)(local_48 + 8);
+      pDVar13 = local_48 + iVar4 * 4 + 0x14;
+      pDVar19 = local_48 + *(int *)(local_48 + 0xc) * 4 + 0x14;
+      if (pDVar13 != pDVar19) {
+        if (pDVar13 != (Data *)0x0) {
+          piVar14 = *(int **)pDVar16;
+          *(int **)pDVar13 = piVar14;
+        }
+        pDVar10 = local_48 + iVar4 * 4 + 0x18;
+        iVar4 = 4;
+        if (pDVar19 != pDVar10) {
+          if (-1 < (int)(pDVar19 + (-4 - (int)pDVar13)) * 0x20000000) goto LAB_0002e4a8;
+          while( true ) {
+            if (pDVar10 != (Data *)0x0) {
+              piVar14 = *(int **)(pDVar16 + iVar4);
+              *(int **)(pDVar13 + iVar4) = piVar14;
+            }
+            pDVar10 = pDVar10 + 4;
+            iVar4 = iVar4 + 4;
+            if (pDVar19 == pDVar10) break;
+LAB_0002e4a8:
+            if (pDVar10 != (Data *)0x0) {
+              piVar14 = *(int **)(pDVar16 + iVar4);
+              *(int **)(pDVar13 + iVar4) = piVar14;
+            }
+            pDVar10 = pDVar10 + 4;
+            iVar4 = iVar4 + 4;
+          }
+        }
+      }
+      if (iVar4 + -1 == 0) {
+        QList<QString>::QList_QString___free((QList<QString> *)&local_48,pDVar3);
+      }
+    }
+    pQVar15 = (QString *)(local_48 + *(int *)(local_48 + 8) * 4 + 0x14);
+    if (**(int **)(iVar11 + iVar12) == 0) {
+      local_b8 = "Hebr";
+      iVar12 = QString::operator==(pQVar15,(QLatin1String *)&local_b8);
+    }
+    else {
+      QString::fromAscii(&local_b4,"Hebr");
+      iVar12 = QString::operator==(pQVar15,(QString *)&local_b4);
+    }
+    if (iVar12 == 0) goto LAB_0002dbe4;
+  }
+  local_4c = 2;
+  MLabel::setAlignment(pMVar2);
+LAB_0002dbe4:
+  if (pMVar2 == (MLabel *)0x0) {
+    pMVar2 = (MLabel *)0x0;
+  }
+  else {
+    pMVar2 = pMVar2 + 0x10;
+  }
+  local_50 = 0;
+  MGridLayoutPolicy::addItem(this_02,pMVar2,1,0,1,1,&local_50);
+  pQVar15 = operator_new(0x1c);
+  MTextEdit::MTextEdit((MTextEdit *)pQVar15,0,this + 0x20,pQVar18);
+  iVar12 = "CommonSingleInputFieldLabeledInverted";
+  *(QString **)(this + 0x1c) = pQVar15;
+  local_54 = (Data *)QString::fromAscii_helper((iVar11 + iVar12),-1);
+  MWidgetController::setStyleName(pQVar15);
+  iVar12 = *(int *)(this + 0x1c);
+  local_58 = 0;
+  if (iVar12 != 0) {
+    iVar12 = iVar12 + 0x10;
+  }
+  MGridLayoutPolicy::addItem(this_02,iVar12,2,0,1,1,&local_58);
+  MTextEdit::setContentType(*(this + 0x1c),2);
+  this_03 = operator_new(0x1c);
+  MButton::MButton(this_03,pQVar18,(MButtonModel *)0x0);
+  pcVar17 = *(code **)(*(int *)this_03 + 0xac);
+  local_5c = QString("celluiAddContactButton");
+  (*pcVar17)(this_03,&local_5c);
+  local_60 = QString("CommonRightInputFieldButton");
+  MWidgetController::setStyleName((QString *)this_03);
+  local_64 = QString("icon-m-telephony-add-contact");
+  MButton::setIconID((QString *)this_03);
+  local_68 = 0x84;
+  MGridLayoutPolicy::addItem(this_02,this_03 + 0x10,2,1,1,1,&local_68);
+  MGridLayoutPolicy::setRowStretchFactor((int)this_02,3);
+  local_6c = 0;
+  pQVar6 = operator_new(0x18);
+  QGraphicsWidget::QGraphicsWidget((QGraphicsWidget *)pQVar6,pQVar18,&local_6c);
+  QGraphicsWidget::setLayout(pQVar6);
+  MSheet::setCentralWidget((QGraphicsWidget *)this);
+  this_04 = operator_new(0x20);
+  MBasicSheetHeader::MBasicSheetHeader(this_04,pQVar18);
+  local_70 = QString("Inverted");
+  MWidgetController::setStyleName((QString *)this_04);
+  iVar12 = @DcpCall::SaveText;
+  qtTrId(&local_74,**(int **)@DcpCall::SaveText);
+  pQVar7 = operator_new(8);
+  QAction::QAction(pQVar7,(QString *)&local_74,(QObject *)this_04);
+  MBasicSheetHeader::setPositiveAction((QAction *)this_04);
+  qtTrId(&local_78,**(int **)@DcpCall::CancelText);
+  pQVar7 = operator_new(8);
+  QAction::QAction(pQVar7,(QString *)&local_78,(QObject *)this_04);
+  MBasicSheetHeader::setNegativeAction((QAction *)this_04);
+  MSheet::setHeaderWidget((QGraphicsWidget *)this);
+  uVar8 = MBasicSheetHeader::positiveAction();
+  iVar5 = "2accepted()";
+  iVar4 = "2triggered()";
+  connect(uVar8,"2triggered()",this,"2accepted()",0);
+  uVar8 = MBasicSheetHeader::negativeAction();
+  connect(uVar8,iVar11 + iVar4,this,"2rejected()",0);
+  connect(this_03,"2clicked()",this,"2launchContentPicker()",0);
+  connect(*(this + 0x1c),"2textChanged()",this,"1numberChanged()",0);
+  connect(*(this + 0x1c),"2returnPressed()",this,iVar11 + iVar5,0);
+  pQVar15 = (QString *)MInputMethodState::instance();
+  local_7c = *(Data **)@QString::shared_null;
+  uVar8 = MInputMethodState::registerAttributeExtension(pQVar15);
+  *(this + 0x28) = uVar8;
+  MTextEdit::attachToolbar(*(int *)(this + 0x1c));
+  iVar9 = MInputMethodState::instance();
+  iVar4 = "/keys";
+  pQVar15 = *(QString **)(this + 0x28);
+  local_80 = QString("/keys");
+  iVar5 = "actionKey";
+  local_84 = QString("actionKey");
+  local_88 = QString("icon");
+  QVariant::QVariant(aQStack_d8,"");
+  MInputMethodState::setExtendedAttribute
+            (iVar9,pQVar15,(QString *)&local_80,(QString *)&local_84,(QVariant *)&local_88);
+  QVariant::~QVariant(aQStack_d8);
+  iVar9 = MInputMethodState::instance();
+  pQVar15 = *(QString **)(this + 0x28);
+  local_90 = (Data *)QString::fromAscii_helper((iVar11 + iVar4),-1);
+  local_94 = (Data *)QString::fromAscii_helper((iVar11 + iVar5),-1);
+  local_98 = QString("label");
+  qtTrId(&local_8c,**(int **)(iVar11 + iVar12));
+  QVariant::QVariant(aQStack_e8,(QString *)&local_8c);
+  MInputMethodState::setExtendedAttribute
+            (iVar9,pQVar15,(QString *)&local_90,(QString *)&local_94,(QVariant *)&local_98);
+  QVariant::~QVariant(aQStack_e8);
+  iVar12 = MInputMethodState::instance();
+  pQVar15 = *(QString **)(this + 0x28);
+  local_9c = (Data *)QString::fromAscii_helper((iVar11 + iVar4),-1);
+  local_a0 = (Data *)QString::fromAscii_helper((iVar11 + iVar5),-1);
+  local_a4 = QString("highlighted");
+  QVariant::QVariant(aQStack_f8,true);
+  MInputMethodState::setExtendedAttribute
+            (iVar12,pQVar15,(QString *)&local_9c,(QString *)&local_a0,(QVariant *)&local_a4);
+  QVariant::~QVariant(aQStack_f8);
+  ForwardingSheet__numberChanged(this);
+  connect(this,"2appearing()",this,"1focusEdit()",0);
+  if (local_48 != (Data *)0x0) {
+    if (iVar11 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_48,local_48);
+    }
+  }
+  MLocale::~MLocale(aMStack_c4);
+  return;
+}
+
+// ===== 0002ea8c ForwardingSheet::ForwardingSheet(QString const&, CellularAction::DivertType)
+
+/* ForwardingSheet::ForwardingSheet(QString const&, CellularAction::DivertType) */
+
+ForwardingSheet * __thiscall
+ForwardingSheet::ForwardingSheet__ForwardingSheet
+          (ForwardingSheet *this,undefined4 *param_1,undefined4 param_3)
+
+{
+  
+  iVar5 = 0x40e68;
+  MSheet::MSheet((MSheet *)this);
+  iVar4 = @vtable for ForwardingSheet;
+  piVar3 = (int *)*param_1;
+  *(this + 0x1c) = 0;
+  iVar4 = *(int *)(iVar5 + 0x2eab8 + iVar4);
+  *(int **)(this + 0x20) = piVar3;
+  *(int *)(this + 0x10) = iVar4 + 0x1cc;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 8) = iVar4 + 0x130;
+  iVar4 = "Inverted";
+  *(this + 0x24) = param_3;
+  pDVar2 = (Data *)QString::fromAscii_helper((iVar5 + 0x2eab8 + iVar4),-1);
+  MWidgetController::setStyleName((QString *)this);
+  ForwardingSheet__setLayout(this);
+  return this;
+}
+
+// ===== 0002eb94 ForwardingSheet::ForwardingSheet(QString const&, CellularAction::DivertType)
+
+/* ForwardingSheet::ForwardingSheet(QString const&, CellularAction::DivertType) */
+
+ForwardingSheet * __thiscall
+ForwardingSheet::ForwardingSheet__ForwardingSheet
+          (ForwardingSheet *this,undefined4 *param_1,undefined4 param_3)
+
+{
+  
+  iVar5 = 0x40d60;
+  MSheet::MSheet((MSheet *)this);
+  iVar4 = @vtable for ForwardingSheet;
+  piVar3 = (int *)*param_1;
+  *(this + 0x1c) = 0;
+  iVar4 = *(int *)(iVar5 + 0x2ebc0 + iVar4);
+  *(int **)(this + 0x20) = piVar3;
+  *(int *)(this + 0x10) = iVar4 + 0x1cc;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 8) = iVar4 + 0x130;
+  iVar4 = "Inverted";
+  *(this + 0x24) = param_3;
+  pDVar2 = (Data *)QString::fromAscii_helper((iVar5 + 0x2ebc0 + iVar4),-1);
+  MWidgetController::setStyleName((QString *)this);
+  ForwardingSheet__setLayout(this);
+  return this;
+}
+
+// ===== 0002ec9c non-virtual thunk to ForwardingSheet::~ForwardingSheet()
+
+/* non-virtual thunk to ForwardingSheet::~ForwardingSheet() */
+
+void __thiscall
+ForwardingSheet::non_virtual_thunk_to_ForwardingSheet__D_ForwardingSheet(ForwardingSheet *this)
+
+{
+  ForwardingSheet__D_ForwardingSheet(this + -0x10);
+  return;
+}
+
+// ===== 0002eca4 non-virtual thunk to ForwardingSheet::~ForwardingSheet()
+
+/* non-virtual thunk to ForwardingSheet::~ForwardingSheet() */
+
+void __thiscall
+ForwardingSheet::non_virtual_thunk_to_ForwardingSheet__D_ForwardingSheet(ForwardingSheet *this)
+
+{
+  ForwardingSheet__D_ForwardingSheet(this + -8);
+  return;
+}
+
+// ===== 0002ecac ForwardingSheet::~ForwardingSheet()
+
+/* ForwardingSheet::~ForwardingSheet() */
+
+ForwardingSheet * __thiscall
+ForwardingSheet::ForwardingSheet__D_ForwardingSheet(ForwardingSheet *this)
+
+{
+  
+  iVar3 = *(int *)(0x40c54 + 0x2eccc + @vtable for ForwardingSheet);
+  iVar5 = 0x40c54 + 0x2eccc + "void ForwardingSheet::numberChanged()";
+  *(int *)(this + 0x10) = iVar3 + 0x1cc;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x130;
+  local_1c = (Data *)QString::fromAscii_helper((iVar5 + 0x4c),-1);
+  mDebugStream((QString *)&local_20);
+  iVar3 = *(int *)(local_20 + 0xc);
+  if (iVar3 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar2 = (int *)local_24[3], piVar2 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar2 = (int *)local_24[3];
+      }
+      qt_message_output(uVar4,piVar2);
+      this_00 = local_20;
+      if (iVar3 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar2 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  piVar2 = *(int **)(this + 0x20);
+  MSheet::~MSheet((MSheet *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0002ef28 non-virtual thunk to ForwardingSheet::~ForwardingSheet()
+
+/* non-virtual thunk to ForwardingSheet::~ForwardingSheet() */
+
+void __thiscall
+ForwardingSheet::non_virtual_thunk_to_ForwardingSheet__D_ForwardingSheet(ForwardingSheet *this)
+
+{
+  ForwardingSheet__D_ForwardingSheet(this + -0x10);
+  return;
+}
+
+// ===== 0002ef30 non-virtual thunk to ForwardingSheet::~ForwardingSheet()
+
+/* non-virtual thunk to ForwardingSheet::~ForwardingSheet() */
+
+void __thiscall
+ForwardingSheet::non_virtual_thunk_to_ForwardingSheet__D_ForwardingSheet(ForwardingSheet *this)
+
+{
+  ForwardingSheet__D_ForwardingSheet(this + -8);
+  return;
+}
+
+// ===== 0002ef38 ForwardingSheet::~ForwardingSheet()
+
+/* ForwardingSheet::~ForwardingSheet() */
+
+ForwardingSheet * __thiscall
+ForwardingSheet::ForwardingSheet__D_ForwardingSheet(ForwardingSheet *this)
+
+{
+  
+  iVar3 = *(int *)(0x409c8 + 0x2ef58 + @vtable for ForwardingSheet);
+  iVar5 = 0x409c8 + 0x2ef58 + "void ForwardingSheet::numberChanged()";
+  *(int *)(this + 0x10) = iVar3 + 0x1cc;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x130;
+  local_1c = (Data *)QString::fromAscii_helper((iVar5 + 0x4c),-1);
+  mDebugStream((QString *)&local_20);
+  iVar3 = *(int *)(local_20 + 0xc);
+  if (iVar3 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar2 = (int *)local_24[3], piVar2 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar2 = (int *)local_24[3];
+      }
+      qt_message_output(uVar4,piVar2);
+      this_00 = local_20;
+      if (iVar3 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar2 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  piVar2 = *(int **)(this + 0x20);
+  MSheet::~MSheet((MSheet *)this);
+  return this;
+}
+
+// ===== 0002f1ac ForwardingSheet::~ForwardingSheet()
+
+/* ForwardingSheet::~ForwardingSheet() */
+
+ForwardingSheet * __thiscall
+ForwardingSheet::ForwardingSheet__D_ForwardingSheet(ForwardingSheet *this)
+
+{
+  
+  iVar3 = *(int *)(0x40754 + 0x2f1cc + @vtable for ForwardingSheet);
+  iVar5 = 0x40754 + 0x2f1cc + "void ForwardingSheet::numberChanged()";
+  *(int *)(this + 0x10) = iVar3 + 0x1cc;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x130;
+  local_1c = (Data *)QString::fromAscii_helper((iVar5 + 0x4c),-1);
+  mDebugStream((QString *)&local_20);
+  iVar3 = *(int *)(local_20 + 0xc);
+  if (iVar3 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar2 = (int *)local_24[3], piVar2 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar2 = (int *)local_24[3];
+      }
+      qt_message_output(uVar4,piVar2);
+      this_00 = local_20;
+      if (iVar3 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar2 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  piVar2 = *(int **)(this + 0x20);
+  MSheet::~MSheet((MSheet *)this);
+  return this;
+}
+
+// ===== 0002f420 ForwardingSheet::divertType()
+
+/* ForwardingSheet::divertType() */
+
+undefined4 __thiscall ForwardingSheet::ForwardingSheet__divertType(ForwardingSheet *this)
+
+{
+  
+  local_1c = (Data *)QString::fromAscii_helper((0x404e0 + "void ForwardingSheet::numberChanged()" + 0x2f4b8),-1);
+  mDebugStream((QString *)&local_20);
+  iVar4 = *(int *)(local_20 + 0xc);
+  if (iVar4 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar3 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar2 = (int *)local_24[3], piVar2 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar2 = (int *)local_24[3];
+      }
+      qt_message_output(uVar3,piVar2);
+      this_00 = local_20;
+      if (iVar4 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar2 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  return *(this + 0x24);
+}
+
+// ===== 0002f618 ForwardingSheet::number()
+
+/* ForwardingSheet::number() */
+
+void ForwardingSheet::ForwardingSheet__number(void)
+
+{
+  
+  local_24 = (Data *)QString::fromAscii_helper((0x402f8 + "void ForwardingSheet::numberChanged()" + 0x2f6dc),-1);
+  mDebugStream((QString *)&local_28);
+  iVar4 = *(int *)(local_28 + 0xc);
+  if (iVar4 + -1 == 0) {
+    this = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar3 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_2c != 1) || (piVar2 = (int *)local_2c[3], piVar2 != local_2c + 4)) {
+        QByteArray::realloc((int)&local_2c);
+        piVar2 = (int *)local_2c[3];
+      }
+      qt_message_output(uVar3,piVar2);
+      this = local_28;
+      if (iVar4 + -1 == 0) {
+        qFree(local_2c);
+        this = local_28;
+      }
+    }
+    if (this != (QTextStream *)0x0) {
+      piVar2 = *(int **)(this + 8);
+      QTextStream::~QTextStream(this);
+      operator_delete(this);
+    }
+  }
+  piVar2 = *(int **)(in_r1 + 0x20);
+  *in_r0 = piVar2;
+  return;
+}
+
+// ===== 0002f830 ForwardingSheet::focusEdit()
+
+/* ForwardingSheet::focusEdit() */
+
+void __thiscall ForwardingSheet::ForwardingSheet__focusEdit(ForwardingSheet *this)
+
+{
+  
+  local_1c = (Data *)QString::fromAscii_helper((0x400d0 + "void ForwardingSheet::numberChanged()" + 0x2f928),-1);
+  mDebugStream((QString *)&local_20);
+  iVar4 = *(int *)(local_20 + 0xc);
+  if (iVar4 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar3 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar2 = (int *)local_24[3], piVar2 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar2 = (int *)local_24[3];
+      }
+      qt_message_output(uVar3,piVar2);
+      this_00 = local_20;
+      if (iVar4 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar2 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  QGraphicsItem::setFocus(*(int *)(this + 0x1c) + 8,7);
+  return;
+}
+
+// ===== 0002fa34 QList<QString>::free(QListData::Data*)
+
+/* QList<QString>::free(QListData::Data*) */
+
+void __thiscall QList<QString>::QList_QString___free(QList<QString> *this,Data *param_1)
+
+{
+  
+  pDVar6 = param_1 + *(int *)(param_1 + 8) * 4 + 0x14;
+  pDVar4 = param_1 + *(int *)(param_1 + 0xc) * 4 + 0x14;
+  if (pDVar6 != pDVar4) {
+    piVar2 = *(int **)(pDVar4 + -4);
+    pDVar5 = pDVar4 + -4;
+    if (pDVar6 != pDVar5) {
+      if ((int)(pDVar4 + (-4 - (int)pDVar6)) * 0x20000000 < 0) {
+        piVar2 = *(int **)(pDVar4 + -8);
+        pDVar5 = pDVar4 + -8;
+        if (pDVar6 == pDVar5) goto LAB_0002fb38;
+      }
+      do {
+        piVar2 = *(int **)(pDVar5 + -4);
+        piVar2 = *(int **)(pDVar5 + -8);
+        pDVar5 = pDVar5 + -8;
+      } while (pDVar6 != pDVar5);
+    }
+  }
+LAB_0002fb38:
+  if (*(int *)param_1 == 0) {
+    qFree(param_1);
+    return;
+  }
+  return;
+}
+

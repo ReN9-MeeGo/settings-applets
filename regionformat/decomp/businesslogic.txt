@@ -1,0 +1,526 @@
+// ===== 00014a1c BusinessLogic::numberExample(double) const
+
+/* BusinessLogic::numberExample(double) const */
+
+void BusinessLogic::BusinessLogic__numberExample(double param_1)
+
+{
+  
+  MLocale::formatNumber(param_1,in_r0);
+  return;
+}
+
+// ===== 00014a3c BusinessLogic::dateExample() const
+
+/* BusinessLogic::dateExample() const */
+
+void BusinessLogic::BusinessLogic__dateExample(void)
+
+{
+  
+  QDateTime::currentDateTime();
+  MLocale::formatDateTime();
+  QDateTime::~QDateTime(aQStack_1c);
+  return;
+}
+
+// ===== 00014aa4 BusinessLogic::getLcMonetary() const
+
+/* BusinessLogic::getLcMonetary() const */
+
+BusinessLogic * __thiscall BusinessLogic::BusinessLogic__getLcMonetary(BusinessLogic *this)
+
+{
+  
+  MGConfItem::value();
+  QVariant::toString();
+  QVariant::~QVariant(aQStack_20);
+  return this;
+}
+
+// ===== 00014af8 BusinessLogic::getLcNumeric() const
+
+/* BusinessLogic::getLcNumeric() const */
+
+BusinessLogic * __thiscall BusinessLogic::BusinessLogic__getLcNumeric(BusinessLogic *this)
+
+{
+  
+  MGConfItem::value();
+  QVariant::toString();
+  QVariant::~QVariant(aQStack_20);
+  return this;
+}
+
+// ===== 00014b4c BusinessLogic::getLcCollate() const
+
+/* BusinessLogic::getLcCollate() const */
+
+BusinessLogic * __thiscall BusinessLogic::BusinessLogic__getLcCollate(BusinessLogic *this)
+
+{
+  
+  MGConfItem::value();
+  QVariant::toString();
+  QVariant::~QVariant(aQStack_20);
+  return this;
+}
+
+// ===== 00014ba0 BusinessLogic::getLcTime() const
+
+/* BusinessLogic::getLcTime() const */
+
+BusinessLogic * __thiscall BusinessLogic::BusinessLogic__getLcTime(BusinessLogic *this)
+
+{
+  
+  MGConfItem::value();
+  QVariant::toString();
+  QVariant::~QVariant(aQStack_20);
+  return this;
+}
+
+// ===== 00014bf4 BusinessLogic::getRegion() const
+
+/* BusinessLogic::getRegion() const */
+
+BusinessLogic * __thiscall BusinessLogic::BusinessLogic__getRegion(BusinessLogic *this)
+
+{
+  
+  MGConfItem::value();
+  QVariant::toString();
+  QVariant::~QVariant(aQStack_20);
+  return this;
+}
+
+// ===== 00014c5c BusinessLogic::setLcMonetary(QString const&)
+
+/* BusinessLogic::setLcMonetary(QString const&) */
+
+void __thiscall BusinessLogic::BusinessLogic__setLcMonetary(BusinessLogic *this,QString *param_1)
+
+{
+  
+  QVariant::QVariant(aQStack_20,param_1);
+  MGConfItem::set((QVariant *)(this + 0x6c));
+  QVariant::~QVariant(aQStack_20);
+  return;
+}
+
+// ===== 00014ca8 BusinessLogic::setLcCollate(QString const&)
+
+/* BusinessLogic::setLcCollate(QString const&) */
+
+void __thiscall BusinessLogic::BusinessLogic__setLcCollate(BusinessLogic *this,QString *param_1)
+
+{
+  
+  QVariant::QVariant(aQStack_20,param_1);
+  MGConfItem::set((QVariant *)(this + 0x54));
+  QVariant::~QVariant(aQStack_20);
+  return;
+}
+
+// ===== 00014cf4 BusinessLogic::setLcTime(QString const&)
+
+/* BusinessLogic::setLcTime(QString const&) */
+
+void __thiscall BusinessLogic::BusinessLogic__setLcTime(BusinessLogic *this,QString *param_1)
+
+{
+  
+  QVariant::QVariant(aQStack_20,param_1);
+  MGConfItem::set((QVariant *)(this + 0x48));
+  QVariant::~QVariant(aQStack_20);
+  return;
+}
+
+// ===== 00014d40 BusinessLogic::regionChangedSlot()
+
+/* BusinessLogic::regionChangedSlot() */
+
+void __thiscall BusinessLogic::BusinessLogic__regionChangedSlot(BusinessLogic *this)
+
+{
+  BusinessLogic__regionChanged(this);
+  return;
+}
+
+// ===== 00014d54 BusinessLogic::settingsChangedSlot()
+
+/* BusinessLogic::settingsChangedSlot() */
+
+void BusinessLogic::BusinessLogic__settingsChangedSlot(void)
+
+{
+  
+  (*(code *)PTR_start_0002c62c)(in_r0 + 0xc);
+  return;
+}
+
+// ===== 00014d6c BusinessLogic::timeoutSlot()
+
+/* BusinessLogic::timeoutSlot() */
+
+void __thiscall BusinessLogic::BusinessLogic__timeoutSlot(BusinessLogic *this)
+
+{
+  BusinessLogic__settingsChanged(this);
+  return;
+}
+
+// ===== 00014d80 BusinessLogic::~BusinessLogic()
+
+/* BusinessLogic::~BusinessLogic() */
+
+BusinessLogic * __thiscall BusinessLogic::BusinessLogic__D_BusinessLogic(BusinessLogic *this)
+
+{
+  *(int *)this = *(int *)(0x1780c + 0x14d9c + @vtable for BusinessLogic) + 8;
+  MLocale::disconnectSettings();
+  if (*(int **)(this + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 8) + 0x10))();
+  }
+  MGConfItem::~MGConfItem((MGConfItem *)(this + 0x6c));
+  MGConfItem::~MGConfItem((MGConfItem *)(this + 0x60));
+  MGConfItem::~MGConfItem((MGConfItem *)(this + 0x54));
+  MGConfItem::~MGConfItem((MGConfItem *)(this + 0x48));
+  MGConfItem::~MGConfItem((MGConfItem *)(this + 0x3c));
+  MGConfItem::~MGConfItem((MGConfItem *)(this + 0x30));
+  MGConfItem::~MGConfItem((MGConfItem *)(this + 0x24));
+  QTimer::~QTimer((QTimer *)(this + 0xc));
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 00014eb0 BusinessLogic::~BusinessLogic()
+
+/* BusinessLogic::~BusinessLogic() */
+
+BusinessLogic * __thiscall BusinessLogic::BusinessLogic__D_BusinessLogic(BusinessLogic *this)
+
+{
+  *(int *)this = *(int *)(0x176dc + 0x14ecc + @vtable for BusinessLogic) + 8;
+  MLocale::disconnectSettings();
+  if (*(int **)(this + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 8) + 0x10))();
+  }
+  MGConfItem::~MGConfItem((MGConfItem *)(this + 0x6c));
+  MGConfItem::~MGConfItem((MGConfItem *)(this + 0x60));
+  MGConfItem::~MGConfItem((MGConfItem *)(this + 0x54));
+  MGConfItem::~MGConfItem((MGConfItem *)(this + 0x48));
+  MGConfItem::~MGConfItem((MGConfItem *)(this + 0x3c));
+  MGConfItem::~MGConfItem((MGConfItem *)(this + 0x30));
+  MGConfItem::~MGConfItem((MGConfItem *)(this + 0x24));
+  QTimer::~QTimer((QTimer *)(this + 0xc));
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 00014fe0 BusinessLogic::~BusinessLogic()
+
+/* BusinessLogic::~BusinessLogic() */
+
+BusinessLogic * __thiscall BusinessLogic::BusinessLogic__D_BusinessLogic(BusinessLogic *this)
+
+{
+  *(int *)this = *(int *)(0x175ac + 0x14ffc + @vtable for BusinessLogic) + 8;
+  MLocale::disconnectSettings();
+  if (*(int **)(this + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 8) + 0x10))();
+  }
+  MGConfItem::~MGConfItem((MGConfItem *)(this + 0x6c));
+  MGConfItem::~MGConfItem((MGConfItem *)(this + 0x60));
+  MGConfItem::~MGConfItem((MGConfItem *)(this + 0x54));
+  MGConfItem::~MGConfItem((MGConfItem *)(this + 0x48));
+  MGConfItem::~MGConfItem((MGConfItem *)(this + 0x3c));
+  MGConfItem::~MGConfItem((MGConfItem *)(this + 0x30));
+  MGConfItem::~MGConfItem((MGConfItem *)(this + 0x24));
+  QTimer::~QTimer((QTimer *)(this + 0xc));
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00015118 FUN_00015118
+
+void FUN_00015118(void)
+
+{
+  
+  iVar5 = @QString::~QString();
+  iVar2 = 0x17478 + 0x15130;
+  uVar1 = QString::fromAscii_helper("en",-1);
+  uVar4 = *(iVar2 + iVar5);
+  uVar3 = *@data_2ce7c;
+  iVar5 = &bss_2ceac;
+  *&bss_2ceac = uVar1;
+  __aeabi_atexit(iVar5,uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("ar",-1);
+  *(iVar5 + 4) = uVar1;
+  __aeabi_atexit((iVar5 + 4),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("en_GB",-1);
+  *(iVar5 + 8) = uVar1;
+  __aeabi_atexit((iVar5 + 8),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("/meegotouch/i18n/region",-1);
+  *(iVar5 + 0xc) = uVar1;
+  __aeabi_atexit((iVar5 + 0xc),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("/meegotouch/i18n/userselectedregion",-1);
+  *(iVar5 + 0x10) = uVar1;
+  __aeabi_atexit((iVar5 + 0x10),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("/meegotouch/i18n/userselectednumberformat",-1);
+  *(iVar5 + 0x14) = uVar1;
+  __aeabi_atexit((iVar5 + 0x14),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("/meegotouch/i18n/lc_time",-1);
+  *(iVar5 + 0x18) = uVar1;
+  __aeabi_atexit((iVar5 + 0x18),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("/meegotouch/i18n/lc_collate",-1);
+  *(iVar5 + 0x1c) = uVar1;
+  __aeabi_atexit((iVar5 + 0x1c),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("/meegotouch/i18n/lc_numeric",-1);
+  *(iVar5 + 0x20) = uVar1;
+  __aeabi_atexit((iVar5 + 0x20),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("/meegotouch/i18n/lc_monetary",-1);
+  *(iVar5 + 0x24) = uVar1;
+  __aeabi_atexit((iVar5 + 0x24),uVar4,uVar3);
+  return;
+}
+
+// ===== 00015304 BusinessLogic::getNumberFormatEndonymList() const
+
+/* BusinessLogic::getNumberFormatEndonymList() const */
+
+BusinessLogic * __thiscall
+BusinessLogic::BusinessLogic__getNumberFormatEndonymList(BusinessLogic *this)
+
+{
+  
+  iVar3 = 0x17288 + 0x15320;
+  pQVar4 = (QString *)&bss_2ceac;
+  MLocale::MLocale(aMStack_34,pQVar4,(QObject *)0x0);
+  MLocale::MLocale(aMStack_40,pQVar4 + 4,(QObject *)0x0);
+  piVar2 = *(int **)@QListData::shared_null;
+  *(int **)this = piVar2;
+  MLocale::formatNumber((int)&local_24);
+  QList<QString>::QList_QString___append((QList<QString> *)this,(QString *)&local_24);
+  MLocale::formatNumber((int)&local_28);
+  QList<QString>::QList_QString___append((QList<QString> *)this,(QString *)&local_28);
+  MLocale::~MLocale(aMStack_40);
+  MLocale::~MLocale(aMStack_34);
+  return this;
+}
+
+// ===== 000154a4 BusinessLogic::setLcNumeric(QString const&)
+
+/* BusinessLogic::setLcNumeric(QString const&) */
+
+void __thiscall BusinessLogic::BusinessLogic__setLcNumeric(BusinessLogic *this,QString *param_1)
+
+{
+  
+  MGConfItem::unset();
+  local_1c[0] = *(Data **)param_1;
+  QVariant::QVariant(aQStack_30,(QString *)local_1c);
+  MGConfItem::set((QVariant *)(this + 0x60));
+  QVariant::~QVariant(aQStack_30);
+  return;
+}
+
+// ===== 0001555c BusinessLogic::setNumberFormat(BusinessLogic::NumberFormat)
+
+/* BusinessLogic::setNumberFormat(BusinessLogic::NumberFormat) */
+
+void __thiscall BusinessLogic::BusinessLogic__setNumberFormat(BusinessLogic *this,int param_2)
+
+{
+  
+  if (param_2 == 0) {
+    BusinessLogic__setLcNumeric(this,(QString *)(0x1702c + 0x1557c + &bss_2ceac));
+    QVariant::QVariant(aQStack_20,true);
+    MGConfItem::set((QVariant *)(this + 0x3c));
+    QVariant::~QVariant(aQStack_20);
+  }
+  else if (param_2 == 1) {
+    BusinessLogic__setLcNumeric(this,(QString *)(0x1702c + 0x1557c + &bss_2ceac + 4));
+    MGConfItem::unset();
+  }
+  return;
+}
+
+// ===== 000155f4 BusinessLogic::setRegion(QString const&)
+
+/* BusinessLogic::setRegion(QString const&) */
+
+void __thiscall BusinessLogic::BusinessLogic__setRegion(BusinessLogic *this,QString *param_1)
+
+{
+  
+  QVariant::QVariant(aQStack_28,param_1);
+  MGConfItem::set((QVariant *)(this + 0x24));
+  QVariant::~QVariant(aQStack_28);
+  QVariant::QVariant(aQStack_38,true);
+  MGConfItem::set((QVariant *)(this + 0x30));
+  QVariant::~QVariant(aQStack_38);
+  BusinessLogic__setLcTime(this,param_1);
+  BusinessLogic__setLcCollate(this,param_1);
+  BusinessLogic__setLcNumeric(this,param_1);
+  BusinessLogic__setLcMonetary(this,param_1);
+  return;
+}
+
+// ===== 000156ac BusinessLogic::BusinessLogic()
+
+/* BusinessLogic::BusinessLogic() */
+
+BusinessLogic * __thiscall BusinessLogic::BusinessLogic__BusinessLogic(BusinessLogic *this)
+
+{
+  
+  iVar3 = 0x16ed4;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar3 = iVar3 + 0x156d4;
+  this_01 = (QTimer *)(this + 0xc);
+  *(int *)this = *(int *)@vtable for BusinessLogic + 8;
+  QTimer::QTimer(this_01,(QObject *)0x0);
+  iVar2 = &bss_2ceac;
+  MGConfItem::MGConfItem
+            ((MGConfItem *)(this + 0x24),(QString *)&bss_2ceac + 0xc,(QObject *)0x0);
+  MGConfItem::MGConfItem
+            ((MGConfItem *)(this + 0x30),(QString *)(iVar3 + iVar2 + 0x10),(QObject *)0x0);
+  MGConfItem::MGConfItem
+            ((MGConfItem *)(this + 0x3c),(QString *)(iVar3 + iVar2 + 0x14),(QObject *)0x0);
+  MGConfItem::MGConfItem
+            ((MGConfItem *)(this + 0x48),(QString *)(iVar3 + iVar2 + 0x18),(QObject *)0x0);
+  MGConfItem::MGConfItem
+            ((MGConfItem *)(this + 0x54),(QString *)(iVar3 + iVar2 + 0x1c),(QObject *)0x0);
+  MGConfItem::MGConfItem
+            ((MGConfItem *)(this + 0x60),(QString *)(iVar3 + iVar2 + 0x20),(QObject *)0x0);
+  MGConfItem::MGConfItem
+            ((MGConfItem *)(this + 0x6c),(QString *)(iVar3 + iVar2 + 0x24),(QObject *)0x0);
+  BusinessLogic__getRegion((BusinessLogic *)local_2c);
+  iVar4 = *(int *)(local_2c[0] + 8);
+  if (iVar4 == 0) {
+    BusinessLogic__setRegion(this,(QString *)(iVar3 + iVar2 + 8));
+  }
+  this_00 = operator_new(0xc);
+  MLocale::MLocale(this_00,(QObject *)0x0);
+  *(MLocale **)(this + 8) = this_00;
+  MLocale::connectSettings();
+  connect(*(this + 8),"2settingsChanged()",this,"1settingsChangedSlot()",0);
+  connect(this_01,"2timeout()",this,"1timeoutSlot()",0);
+  QTimer::setInterval((int)this_01);
+  iVar2 = "1regionChangedSlot()";
+  iVar4 = "2valueChanged()";
+  this[0x20] = (BusinessLogic)((byte)this[0x20] | 1);
+  connect((MGConfItem *)(this + 0x24),iVar4,this,iVar3 + iVar2,0);
+  return this;
+}
+
+// ===== 00015978 BusinessLogic::instance()
+
+/* BusinessLogic::instance() */
+
+int BusinessLogic::BusinessLogic__instance(void)
+
+{
+  
+  iVar1 = &bss_2ceac;
+  iVar3 = 0x16c18 + 0x15990;
+  iVar4 = &bss_2ceac;
+  if (((*(uint *)(iVar4 + 0x28) & 1) == 0) &&
+     (iVar2 = __cxa_guard_acquire(iVar4 + 0x28), iVar2 != 0)) {
+    BusinessLogic__BusinessLogic((BusinessLogic *)(iVar4 + 0x2c));
+    __cxa_guard_release(iVar4 + 0x28);
+    __aeabi_atexit(iVar4 + 0x2c,*(@BusinessLogic::~BusinessLogic()),
+                   *@data_2ce7c);
+    return iVar3 + iVar1 + 0x2c;
+  }
+  return iVar3 + iVar1 + 0x2c;
+}
+
+// ===== 00015a14 BusinessLogic::BusinessLogic()
+
+/* BusinessLogic::BusinessLogic() */
+
+BusinessLogic * __thiscall BusinessLogic::BusinessLogic__BusinessLogic(BusinessLogic *this)
+
+{
+  
+  iVar3 = 0x16b6c;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar3 = iVar3 + 0x15a3c;
+  this_01 = (QTimer *)(this + 0xc);
+  *(int *)this = *(int *)@vtable for BusinessLogic + 8;
+  QTimer::QTimer(this_01,(QObject *)0x0);
+  iVar2 = &bss_2ceac;
+  MGConfItem::MGConfItem
+            ((MGConfItem *)(this + 0x24),(QString *)&bss_2ceac + 0xc,(QObject *)0x0);
+  MGConfItem::MGConfItem
+            ((MGConfItem *)(this + 0x30),(QString *)(iVar3 + iVar2 + 0x10),(QObject *)0x0);
+  MGConfItem::MGConfItem
+            ((MGConfItem *)(this + 0x3c),(QString *)(iVar3 + iVar2 + 0x14),(QObject *)0x0);
+  MGConfItem::MGConfItem
+            ((MGConfItem *)(this + 0x48),(QString *)(iVar3 + iVar2 + 0x18),(QObject *)0x0);
+  MGConfItem::MGConfItem
+            ((MGConfItem *)(this + 0x54),(QString *)(iVar3 + iVar2 + 0x1c),(QObject *)0x0);
+  MGConfItem::MGConfItem
+            ((MGConfItem *)(this + 0x60),(QString *)(iVar3 + iVar2 + 0x20),(QObject *)0x0);
+  MGConfItem::MGConfItem
+            ((MGConfItem *)(this + 0x6c),(QString *)(iVar3 + iVar2 + 0x24),(QObject *)0x0);
+  BusinessLogic__getRegion((BusinessLogic *)local_2c);
+  iVar4 = *(int *)(local_2c[0] + 8);
+  if (iVar4 == 0) {
+    BusinessLogic__setRegion(this,(QString *)(iVar3 + iVar2 + 8));
+  }
+  this_00 = operator_new(0xc);
+  MLocale::MLocale(this_00,(QObject *)0x0);
+  *(MLocale **)(this + 8) = this_00;
+  MLocale::connectSettings();
+  connect(*(this + 8),"2settingsChanged()",this,"1settingsChangedSlot()",0);
+  connect(this_01,"2timeout()",this,"1timeoutSlot()",0);
+  QTimer::setInterval((int)this_01);
+  iVar2 = "1regionChangedSlot()";
+  iVar4 = "2valueChanged()";
+  this[0x20] = (BusinessLogic)((byte)this[0x20] | 1);
+  connect((MGConfItem *)(this + 0x24),iVar4,this,iVar3 + iVar2,0);
+  return this;
+}
+
+// ===== 00015ce0 BusinessLogic::currencyExample(double) const
+
+/* BusinessLogic::currencyExample(double) const */
+
+void BusinessLogic::BusinessLogic__currencyExample(double param_1)
+
+{
+  
+  pDVar2 = (Data *)QString::fromAscii_helper((0x168a4 + 0x15d04 + ""),-1);
+  MLocale::formatCurrency(param_1,in_r0);
+  return;
+}
+
+// ===== 00015d84 BusinessLogic::timeExample() const
+
+/* BusinessLogic::timeExample() const */
+
+void BusinessLogic::BusinessLogic__timeExample(void)
+
+{
+  
+  QDateTime::currentDateTime();
+  iVar2 = 0x167e0 + 0x15dc8;
+  MLocale::formatDateTime();
+  QDateTime::~QDateTime(aQStack_24);
+  QString::fromAscii(&local_34,"; ");
+  QString::append(in_r0);
+  uVar3 = *(in_r1 + 8);
+  QDateTime::currentDateTime();
+  QDateTime::addSecs((int)aQStack_2c);
+  MLocale::formatDateTime(&local_30,uVar3,aQStack_2c,0,1,0);
+  QString::append(in_r0);
+  QDateTime::~QDateTime(aQStack_2c);
+  QDateTime::~QDateTime(aQStack_28);
+  return;
+}
+

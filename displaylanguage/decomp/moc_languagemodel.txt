@@ -1,0 +1,52 @@
+// ===== 0001f5f8 LanguageModel::metaObject() const
+
+/* LanguageModel::metaObject() const */
+
+int __thiscall LanguageModel::LanguageModel__metaObject(LanguageModel *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(50768 + 0x1f610 + @LanguageModel::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0001f638 LanguageModel::qt_metacall(QMetaObject::Call, int, void**)
+
+/* LanguageModel::qt_metacall(QMetaObject::Call, int, void**) */
+
+int LanguageModel::LanguageModel__qt_metacall(LanguageModel *param_1,int param_2)
+
+{
+  
+  iVar1 = MAbstractItemModel::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      LanguageModel__doRetranslateModel(param_1);
+    }
+    iVar1 = iVar1 + -1;
+  }
+  return iVar1;
+}
+
+// ===== 0001f678 LanguageModel::qt_metacast(char const*)
+
+/* LanguageModel::qt_metacast(char const*) */
+
+void __thiscall LanguageModel::LanguageModel__qt_metacast(LanguageModel *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(50640 + 0x1f690 + "LanguageModel"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_0002be60)(this,param_1);
+  return;
+}
+

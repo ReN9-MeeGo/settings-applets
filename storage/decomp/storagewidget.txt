@@ -1,0 +1,228 @@
+// ===== 00011f5c StorageWidget::storageData() const
+
+/* StorageWidget::storageData() const */
+
+undefined4 __thiscall StorageWidget::StorageWidget__storageData(StorageWidget *this)
+
+{
+  return *(*(int *)(this + 0x1c) + 4);
+}
+
+// ===== 00011f78 non-virtual thunk to StorageWidget::~StorageWidget()
+
+/* non-virtual thunk to StorageWidget::~StorageWidget() */
+
+void __thiscall
+StorageWidget::non_virtual_thunk_to_StorageWidget__D_StorageWidget(StorageWidget *this)
+
+{
+  StorageWidget__D_StorageWidget(this + -0x10);
+  return;
+}
+
+// ===== 00011f80 non-virtual thunk to StorageWidget::~StorageWidget()
+
+/* non-virtual thunk to StorageWidget::~StorageWidget() */
+
+void __thiscall
+StorageWidget::non_virtual_thunk_to_StorageWidget__D_StorageWidget(StorageWidget *this)
+
+{
+  StorageWidget__D_StorageWidget(this + -8);
+  return;
+}
+
+// ===== 00011f88 StorageWidget::~StorageWidget()
+
+/* StorageWidget::~StorageWidget() */
+
+StorageWidget * __thiscall StorageWidget::StorageWidget__D_StorageWidget(StorageWidget *this)
+
+{
+  
+  iVar1 = *(int *)(0x1646c + 0x11fa4 + @vtable for StorageWidget);
+  *(int *)(this + 0x10) = iVar1 + 0x1d4;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x138;
+  if (*(void **)(this + 0x1c) != (void *)0x0) {
+    operator_delete(*(void **)(this + 0x1c));
+    *(this + 0x1c) = 0;
+  }
+  MStylableWidget::~MStylableWidget((MStylableWidget *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00011ff4 non-virtual thunk to StorageWidget::~StorageWidget()
+
+/* non-virtual thunk to StorageWidget::~StorageWidget() */
+
+void __thiscall
+StorageWidget::non_virtual_thunk_to_StorageWidget__D_StorageWidget(StorageWidget *this)
+
+{
+  StorageWidget__D_StorageWidget(this + -0x10);
+  return;
+}
+
+// ===== 00011ffc non-virtual thunk to StorageWidget::~StorageWidget()
+
+/* non-virtual thunk to StorageWidget::~StorageWidget() */
+
+void __thiscall
+StorageWidget::non_virtual_thunk_to_StorageWidget__D_StorageWidget(StorageWidget *this)
+
+{
+  StorageWidget__D_StorageWidget(this + -8);
+  return;
+}
+
+// ===== 00012004 StorageWidget::~StorageWidget()
+
+/* StorageWidget::~StorageWidget() */
+
+StorageWidget * __thiscall StorageWidget::StorageWidget__D_StorageWidget(StorageWidget *this)
+
+{
+  
+  iVar1 = *(int *)(0x163f0 + 0x12020 + @vtable for StorageWidget);
+  *(int *)(this + 0x10) = iVar1 + 0x1d4;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x138;
+  if (*(void **)(this + 0x1c) != (void *)0x0) {
+    operator_delete(*(void **)(this + 0x1c));
+    *(this + 0x1c) = 0;
+  }
+  MStylableWidget::~MStylableWidget((MStylableWidget *)this);
+  return this;
+}
+
+// ===== 00012068 StorageWidget::~StorageWidget()
+
+/* StorageWidget::~StorageWidget() */
+
+StorageWidget * __thiscall StorageWidget::StorageWidget__D_StorageWidget(StorageWidget *this)
+
+{
+  
+  iVar1 = *(int *)(0x1638c + 0x12084 + @vtable for StorageWidget);
+  *(int *)(this + 0x10) = iVar1 + 0x1d4;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x138;
+  if (*(void **)(this + 0x1c) != (void *)0x0) {
+    operator_delete(*(void **)(this + 0x1c));
+    *(this + 0x1c) = 0;
+  }
+  MStylableWidget::~MStylableWidget((MStylableWidget *)this);
+  return this;
+}
+
+// ===== 000120cc StorageWidget::StorageWidget(char const*, QString, QGraphicsItem*)
+
+/* StorageWidget::StorageWidget(char const*, QString, QGraphicsItem*) */
+
+StorageWidget * __thiscall
+StorageWidget::StorageWidget__StorageWidget
+          (StorageWidget *this,char *param_1,QString *param_3,QGraphicsItem *param_4)
+
+{
+  
+  iVar5 = 0x16314;
+  MStylableWidget::MStylableWidget((MStylableWidget *)this,param_4);
+  iVar4 = @vtable for StorageWidget;
+  iVar5 = iVar5 + 0x120fc;
+  *(this + 0x1c) = 0;
+  iVar4 = *(int *)(iVar5 + iVar4);
+  *(int *)(this + 0x10) = iVar4 + 0x1d4;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 8) = iVar4 + 0x138;
+  pvVar2 = operator_new(8);
+  *(void **)(this + 0x1c) = pvVar2;
+  this_00 = operator_new(0x1c);
+  MLabel::MLabel(this_00,param_3,(QGraphicsItem *)0x0);
+  iVar4 = "CommonTitleInverted";
+  **(undefined4 **)(this + 0x1c) = this_00;
+  local_24 = (Data *)QString::fromAscii_helper((iVar5 + iVar4),-1);
+  MWidgetController::setStyleName((QString *)this_00);
+  this_01 = operator_new(0xc);
+  StorageData::StorageData__StorageData(this_01,param_1,(QObject *)this);
+  *(StorageData **)(*(int *)(this + 0x1c) + 4) = this_01;
+  uVar3 = StorageData::StorageData__storageLayout(this_01);
+  iVar4 = **(int **)(this + 0x1c);
+  local_2c = 0;
+  if (iVar4 != 0) {
+    iVar4 = iVar4 + 0x10;
+  }
+  QGraphicsGridLayout::addItem(uVar3,iVar4,0,0,1,1,&local_2c);
+  local_28 = QString("CommonLargePanelInverted");
+  MWidgetController::setStyleName((QString *)this);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  return this;
+}
+
+// ===== 000122f8 StorageWidget::StorageWidget(char const*, QString, QGraphicsItem*)
+
+/* StorageWidget::StorageWidget(char const*, QString, QGraphicsItem*) */
+
+StorageWidget * __thiscall
+StorageWidget::StorageWidget__StorageWidget
+          (StorageWidget *this,char *param_1,QString *param_3,QGraphicsItem *param_4)
+
+{
+  
+  iVar5 = 0x160e8;
+  MStylableWidget::MStylableWidget((MStylableWidget *)this,param_4);
+  iVar4 = @vtable for StorageWidget;
+  iVar5 = iVar5 + 0x12328;
+  *(this + 0x1c) = 0;
+  iVar4 = *(int *)(iVar5 + iVar4);
+  *(int *)(this + 0x10) = iVar4 + 0x1d4;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 8) = iVar4 + 0x138;
+  pvVar2 = operator_new(8);
+  *(void **)(this + 0x1c) = pvVar2;
+  this_00 = operator_new(0x1c);
+  MLabel::MLabel(this_00,param_3,(QGraphicsItem *)0x0);
+  iVar4 = "CommonTitleInverted";
+  **(undefined4 **)(this + 0x1c) = this_00;
+  local_24 = (Data *)QString::fromAscii_helper((iVar5 + iVar4),-1);
+  MWidgetController::setStyleName((QString *)this_00);
+  this_01 = operator_new(0xc);
+  StorageData::StorageData__StorageData(this_01,param_1,(QObject *)this);
+  *(StorageData **)(*(int *)(this + 0x1c) + 4) = this_01;
+  uVar3 = StorageData::StorageData__storageLayout(this_01);
+  iVar4 = **(int **)(this + 0x1c);
+  local_2c = 0;
+  if (iVar4 != 0) {
+    iVar4 = iVar4 + 0x10;
+  }
+  QGraphicsGridLayout::addItem(uVar3,iVar4,0,0,1,1,&local_2c);
+  local_28 = QString("CommonLargePanelInverted");
+  MWidgetController::setStyleName((QString *)this);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  return this;
+}
+
+// ===== 00012524 MStylableWidget::styleType() const
+
+/* MStylableWidget::styleType() const */
+
+int MStylableWidget::MStylableWidget__styleType(void)
+
+{
+  return 0x15edc + 0x12534 + "MWidgetStyle";
+}
+
+// ===== 00012550 MStylableWidget::createStyleContainer() const
+
+/* MStylableWidget::createStyleContainer() const */
+
+MWidgetStyleContainer * MStylableWidget::MStylableWidget__createStyleContainer(void)
+
+{
+  
+  this = operator_new(8);
+  MWidgetStyleContainer::MWidgetStyleContainer(this);
+  return this;
+}
+

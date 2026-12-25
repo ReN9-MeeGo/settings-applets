@@ -1,0 +1,45 @@
+// ===== 0001ede0 InfoItem::metaObject() const
+
+/* InfoItem::metaObject() const */
+
+int __thiscall InfoItem::InfoItem__metaObject(InfoItem *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(55216 + 0x1edf8 + @InfoItem::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0001ee20 InfoItem::qt_metacall(QMetaObject::Call, int, void**)
+
+/* InfoItem::qt_metacall(QMetaObject::Call, int, void**) */
+
+void InfoItem::InfoItem__qt_metacall(void)
+
+{
+  (*(code *)PTR_qt_metacall_0002ccf4)();
+  return;
+}
+
+// ===== 0001ee34 InfoItem::qt_metacast(char const*)
+
+/* InfoItem::qt_metacast(char const*) */
+
+void __thiscall InfoItem::InfoItem__qt_metacast(InfoItem *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(55132 + 0x1ee4c + "InfoItem"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_0002caec)(this,param_1);
+  return;
+}
+

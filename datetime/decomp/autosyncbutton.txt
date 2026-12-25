@@ -1,0 +1,433 @@
+// ===== 0001e108 AutoSyncButton::datetimeSettingsChangedSlot()
+
+/* AutoSyncButton::datetimeSettingsChangedSlot() */
+
+void __thiscall AutoSyncButton::AutoSyncButton__datetimeSettingsChangedSlot(AutoSyncButton *this)
+
+{
+  uVar1 = *(this + 0x20);
+  Settings::Settings__instance();
+  Settings::Settings__getAutoSync();
+  MButton::setChecked(SUB41(uVar1,0));
+  return;
+}
+
+// ===== 0001e148 AutoSyncButton::setLayoutMaxWidth(M::Orientation)
+
+/* AutoSyncButton::setLayoutMaxWidth(M::Orientation) */
+
+void __thiscall AutoSyncButton::AutoSyncButton__setLayoutMaxWidth(AutoSyncButton *this,int param_2)
+
+{
+  
+  iVar1 = MDeviceProfile::instance();
+  if (iVar1 == 0) {
+    return;
+  }
+  MDeviceProfile::resolution();
+  if (param_2 == 0) {
+    if (local_14 <= local_18) {
+      local_18 = local_14;
+    }
+  }
+  else if (local_18 < local_14) {
+    local_18 = local_14;
+  }
+  uVar2 = VectorSignedToFloat(local_18,(byte)(in_fpscr >> 0x16) & 3);
+  (*(code *)PTR_setMaximumWidth_0003b2ac)(uVar2,*(this + 0x24));
+  return;
+}
+
+// ===== 0001e1b4 AutoSyncButton::finishWidget()
+
+/* AutoSyncButton::finishWidget() */
+
+void __thiscall AutoSyncButton::AutoSyncButton__finishWidget(AutoSyncButton *this)
+
+{
+  
+  iVar4 = 0x1ccb4;
+  iVar2 = MWidget::sceneManager();
+  iVar4 = iVar4 + 0x1e1d4;
+  if (iVar2 != 0) {
+    MWidget::sceneManager();
+    uVar3 = MSceneManager::orientation();
+    AutoSyncButton__setLayoutMaxWidth(this,uVar3);
+  }
+  uVar3 = *(this + 0x20);
+  Settings::Settings__instance();
+  Settings::Settings__getAutoSync();
+  iVar2 = "2toggled(bool)";
+  MButton::setChecked(SUB41(uVar3,0));
+  iVar1 = "1toggledSlot(bool)";
+  iVar2 = iVar4 + iVar2;
+  connect(*(this + 0x20),iVar2,this,iVar4 + iVar1,0);
+  connect(*(this + 0x20),iVar2,this,iVar2,0);
+  uVar3 = Settings::Settings__instance();
+  connect(uVar3,"2datetimeSettingsChanged()",this,"1datetimeSettingsChangedSlot()",0);
+  (**(code **)(*(int *)this + 0xd0))(this);
+  return;
+}
+
+// ===== 0001e2ac AutoSyncButton::orientationChangeEvent(MOrientationChangeEvent*)
+
+/* AutoSyncButton::orientationChangeEvent(MOrientationChangeEvent*) */
+
+void __thiscall
+AutoSyncButton::AutoSyncButton__orientationChangeEvent
+          (AutoSyncButton *this,MOrientationChangeEvent *param_1)
+
+{
+  
+  if (param_1 == (MOrientationChangeEvent *)0x0) {
+    return;
+  }
+  uVar1 = MOrientationChangeEvent::orientation();
+  AutoSyncButton__setLayoutMaxWidth(this,uVar1);
+  return;
+}
+
+// ===== 0001e2d8 non-virtual thunk to AutoSyncButton::~AutoSyncButton()
+
+/* non-virtual thunk to AutoSyncButton::~AutoSyncButton() */
+
+void __thiscall
+AutoSyncButton::non_virtual_thunk_to_AutoSyncButton__D_AutoSyncButton(AutoSyncButton *this)
+
+{
+  AutoSyncButton__D_AutoSyncButton(this + -0x10);
+  return;
+}
+
+// ===== 0001e2e0 non-virtual thunk to AutoSyncButton::~AutoSyncButton()
+
+/* non-virtual thunk to AutoSyncButton::~AutoSyncButton() */
+
+void __thiscall
+AutoSyncButton::non_virtual_thunk_to_AutoSyncButton__D_AutoSyncButton(AutoSyncButton *this)
+
+{
+  AutoSyncButton__D_AutoSyncButton(this + -8);
+  return;
+}
+
+// ===== 0001e2e8 AutoSyncButton::~AutoSyncButton()
+
+/* AutoSyncButton::~AutoSyncButton() */
+
+AutoSyncButton * __thiscall AutoSyncButton::AutoSyncButton__D_AutoSyncButton(AutoSyncButton *this)
+
+{
+  
+  iVar1 = *(int *)(0x1cb88 + 0x1e300 + @vtable for AutoSyncButton);
+  *(int *)(this + 0x10) = iVar1 + 0x1d4;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x138;
+  MStylableWidget::~MStylableWidget((MStylableWidget *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0001e338 non-virtual thunk to AutoSyncButton::~AutoSyncButton()
+
+/* non-virtual thunk to AutoSyncButton::~AutoSyncButton() */
+
+void __thiscall
+AutoSyncButton::non_virtual_thunk_to_AutoSyncButton__D_AutoSyncButton(AutoSyncButton *this)
+
+{
+  AutoSyncButton__D_AutoSyncButton(this + -0x10);
+  return;
+}
+
+// ===== 0001e340 non-virtual thunk to AutoSyncButton::~AutoSyncButton()
+
+/* non-virtual thunk to AutoSyncButton::~AutoSyncButton() */
+
+void __thiscall
+AutoSyncButton::non_virtual_thunk_to_AutoSyncButton__D_AutoSyncButton(AutoSyncButton *this)
+
+{
+  AutoSyncButton__D_AutoSyncButton(this + -8);
+  return;
+}
+
+// ===== 0001e348 AutoSyncButton::~AutoSyncButton()
+
+/* AutoSyncButton::~AutoSyncButton() */
+
+AutoSyncButton * __thiscall AutoSyncButton::AutoSyncButton__D_AutoSyncButton(AutoSyncButton *this)
+
+{
+  
+  iVar1 = *(int *)(0x1cb28 + 0x1e360 + @vtable for AutoSyncButton);
+  *(int *)(this + 0x10) = iVar1 + 0x1d4;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x138;
+  MStylableWidget::~MStylableWidget((MStylableWidget *)this);
+  return this;
+}
+
+// ===== 0001e390 AutoSyncButton::~AutoSyncButton()
+
+/* AutoSyncButton::~AutoSyncButton() */
+
+AutoSyncButton * __thiscall AutoSyncButton::AutoSyncButton__D_AutoSyncButton(AutoSyncButton *this)
+
+{
+  
+  iVar1 = *(int *)(0x1cae0 + 0x1e3a8 + @vtable for AutoSyncButton);
+  *(int *)(this + 0x10) = iVar1 + 0x1d4;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x138;
+  MStylableWidget::~MStylableWidget((MStylableWidget *)this);
+  return this;
+}
+
+// ===== 0001e3d8 FUN_0001e3d8
+
+void FUN_0001e3d8(void)
+
+{
+  
+  iVar5 = @QString::~QString();
+  iVar2 = 0x1ca98 + 0x1e3f0;
+  uVar1 = QString::fromAscii_helper("FullEventBanner",-1);
+  uVar4 = *(iVar2 + iVar5);
+  uVar3 = *@data_3ba50;
+  iVar5 = &bss_3bb5c;
+  *&bss_3bb5c = uVar1;
+  __aeabi_atexit(iVar5,uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("ShortEventBanner",-1);
+  *(iVar5 + 4) = uVar1;
+  __aeabi_atexit((iVar5 + 4),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("PrivateEventBanner",-1);
+  *(iVar5 + 8) = uVar1;
+  __aeabi_atexit((iVar5 + 8),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("InformationBanner",-1);
+  *(iVar5 + 0xc) = uVar1;
+  __aeabi_atexit((iVar5 + 0xc),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("LockScreenEventBanner",-1);
+  *(iVar5 + 0x10) = uVar1;
+  __aeabi_atexit((iVar5 + 0x10),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("SystemBanner",-1);
+  *(iVar5 + 0x14) = uVar1;
+  __aeabi_atexit((iVar5 + 0x14),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("GenericBanner",-1);
+  *(iVar5 + 0x18) = uVar1;
+  __aeabi_atexit((iVar5 + 0x18),uVar4,uVar3);
+  return;
+}
+
+// ===== 0001e540 AutoSyncButton::initWidget()
+
+/* AutoSyncButton::initWidget() */
+
+void __thiscall AutoSyncButton::AutoSyncButton__initWidget(AutoSyncButton *this)
+
+{
+  
+  this_00 = operator_new(0x1c);
+  iVar7 = 0x1c91c + 0x1e56c;
+  MLabel::MLabel(this_00,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  iVar5 = "AutoSyncLabel";
+  iVar6 = *(int *)this_00;
+  *(MLabel **)(this + 0x1c) = this_00;
+  pcVar9 = *(code **)(iVar6 + 0xac);
+  local_24[0] = (Data *)QString::fromAscii_helper((iVar7 + iVar5),-1);
+  (*pcVar9)(this_00,local_24);
+  pQVar8 = *(QString **)(this + 0x1c);
+  local_28 = QString("CommonSingleTitleInverted");
+  MWidgetController::setStyleName(pQVar8);
+  MLabel::setTextElide(SUB41(*(this + 0x1c),0));
+  this_01 = operator_new(0x1c);
+  MButton::MButton(this_01,(QGraphicsItem *)0x0,(MButtonModel *)0x0);
+  iVar5 = "AutoSyncToggleButton";
+  iVar6 = *(int *)this_01;
+  *(MButton **)(this + 0x20) = this_01;
+  pcVar9 = *(code **)(iVar6 + 0xac);
+  local_2c = (Data *)QString::fromAscii_helper((iVar7 + iVar5),-1);
+  (*pcVar9)(this_01,&local_2c);
+  MButton::setCheckable(SUB41(*(this + 0x20),0));
+  pQVar8 = *(QString **)(this + 0x20);
+  pDVar3 = QString("CommonRightSwitchInverted");
+  MWidgetController::setStyleName(pQVar8);
+  MWidgetController::setViewType(*(QString **)(this + 0x20));
+  pQVar4 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar4,1,0);
+  fVar2 = @dynamic_3ad28;
+  *(QGraphicsLinearLayout **)(this + 0x24) = pQVar4;
+  QGraphicsLayout::setContentsMargins(fVar2,fVar2,20.0,fVar2);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  QGraphicsLinearLayout::insertItem(*(int *)(this + 0x24),(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem(*(int *)(this + 0x24),(QGraphicsLayoutItem *)0xffffffff);
+  iVar5 = *(int *)(this + 0x1c);
+  if (iVar5 != 0) {
+    iVar5 = iVar5 + 0x10;
+  }
+  QGraphicsLinearLayout::setAlignment(*(this + 0x24),iVar5);
+  iVar5 = *(int *)(this + 0x20);
+  if (iVar5 != 0) {
+    iVar5 = iVar5 + 0x10;
+  }
+  QGraphicsLinearLayout::setAlignment(*(this + 0x24),iVar5);
+  return;
+}
+
+// ===== 0001e850 AutoSyncButton::AutoSyncButton(MWidget*)
+
+/* AutoSyncButton::AutoSyncButton(MWidget*) */
+
+AutoSyncButton * __thiscall
+AutoSyncButton::AutoSyncButton__AutoSyncButton(AutoSyncButton *this,MWidget *param_1)
+
+{
+  
+  iVar4 = 0x1c60c;
+  if (param_1 != (MWidget *)0x0) {
+    param_1 = param_1 + 8;
+  }
+  MStylableWidget::MStylableWidget((MStylableWidget *)this,(QGraphicsItem *)param_1);
+  iVar4 = iVar4 + 0x1e87c;
+  iVar5 = *(int *)@vtable for AutoSyncButton;
+  pcVar2 = "AutoSyncButton";
+  *(int *)(this + 0x10) = iVar5 + 0x1d4;
+  *(int *)this = iVar5 + 8;
+  *(int *)(this + 8) = iVar5 + 0x138;
+  pDVar3 = (Data *)QString::fromAscii_helper(pcVar2,-1);
+  MWidgetController::setObjectName((QString *)this);
+  pDVar3 = QString("CommonPanelInverted");
+  MWidgetController::setStyleName((QString *)this);
+  *(this + 0x28) = 0;
+  AutoSyncButton__initWidget(this);
+  QTimer::singleShot(0,(QObject *)this,"1finishWidget()");
+  return this;
+}
+
+// ===== 0001e9ac AutoSyncButton::retranslateUi()
+
+/* AutoSyncButton::retranslateUi() */
+
+void __thiscall AutoSyncButton::AutoSyncButton__retranslateUi(AutoSyncButton *this)
+
+{
+  
+  pQVar3 = *(QString **)(this + 0x1c);
+  qtTrId(&local_14,**(int **)(0x1c4c0 + 0x1e9c8 + @QtnDateAutomaticUpdate));
+  MLabel::setText(pQVar3);
+  return;
+}
+
+// ===== 0001ea38 AutoSyncButton::AutoSyncButton(MWidget*)
+
+/* AutoSyncButton::AutoSyncButton(MWidget*) */
+
+AutoSyncButton * __thiscall
+AutoSyncButton::AutoSyncButton__AutoSyncButton(AutoSyncButton *this,MWidget *param_1)
+
+{
+  
+  iVar4 = 0x1c424;
+  if (param_1 != (MWidget *)0x0) {
+    param_1 = param_1 + 8;
+  }
+  MStylableWidget::MStylableWidget((MStylableWidget *)this,(QGraphicsItem *)param_1);
+  iVar4 = iVar4 + 0x1ea64;
+  iVar5 = *(int *)@vtable for AutoSyncButton;
+  pcVar2 = "AutoSyncButton";
+  *(int *)(this + 0x10) = iVar5 + 0x1d4;
+  *(int *)this = iVar5 + 8;
+  *(int *)(this + 8) = iVar5 + 0x138;
+  pDVar3 = (Data *)QString::fromAscii_helper(pcVar2,-1);
+  MWidgetController::setObjectName((QString *)this);
+  pDVar3 = QString("CommonPanelInverted");
+  MWidgetController::setStyleName((QString *)this);
+  *(this + 0x28) = 0;
+  AutoSyncButton__initWidget(this);
+  QTimer::singleShot(0,(QObject *)this,"1finishWidget()");
+  return this;
+}
+
+// ===== 0001eb94 AutoSyncButton::toggledSlot(bool)
+
+/* AutoSyncButton::toggledSlot(bool) */
+
+void __thiscall AutoSyncButton::AutoSyncButton__toggledSlot(AutoSyncButton *this,bool param_1)
+
+{
+  
+  this_00 = (Settings *)Settings::Settings__instance();
+  iVar3 = 0x1c2c8 + 0x1ebc0;
+  if (*(int *)(this + 0x28) == 0) {
+    iVar2 = Settings::Settings__setAutoSync(this_00,param_1);
+    if ((iVar2 == 0) && (param_1)) {
+      iVar2 = Settings::Settings__isSimInserted(this_00);
+      if (iVar2 == 0) {
+        this_02 = operator_new(0x1c);
+        MBanner::MBanner(this_02);
+        qtTrId(aQStack_24,**(int **)@QtnDateNoSim);
+        MBanner::setTitle((QString *)this_02);
+        QString::QString__D_QString(aQStack_24);
+        local_28 = QString::fromAscii_helper("InformationBanner",-1);
+        this_03 = (QString *)&local_28;
+        MWidgetController::setStyleName((QString *)this_02);
+      }
+      else {
+        this_02 = operator_new(0x1c);
+        MBanner::MBanner(this_02);
+        qtTrId(aQStack_2c,**(int **)@QtnDateTryLater);
+        MBanner::setTitle((QString *)this_02);
+        QString::QString__D_QString(aQStack_2c);
+        local_30 = QString::fromAscii_helper("InformationBanner",-1);
+        this_03 = (QString *)&local_30;
+        MWidgetController::setStyleName((QString *)this_02);
+      }
+      QString::QString__D_QString(this_03);
+      (**(code **)(*(int *)this_02 + 0x114))(this_02,1);
+      MButton::setChecked(SUB41(*(this + 0x20),0));
+    }
+    this_01 = operator_new(0x18);
+    local_34 = 2;
+    QTextStream::QTextStream(this_01,this_01 + 8);
+    piVar5 = *(int **)@QString::shared_null;
+    *(int **)(this_01 + 8) = piVar5;
+    iVar2 = "toggled";
+    this_01[0x15] = (QTextStream)0x1;
+    *(this_01 + 0x10) = 0;
+    *(this_01 + 0xc) = 1;
+    this_01[0x14] = (QTextStream)0x1;
+    QString::fromAscii(&local_38,iVar3 + iVar2);
+    QTextStream::operator<<(this_01,(QString *)&local_38);
+    if (this_01[0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(this_01,' ');
+    }
+    if (param_1) {
+      iVar2 = "on";
+    }
+    else {
+      iVar2 = "off";
+    }
+    QString::fromAscii(&local_3c,iVar3 + iVar2);
+    QTextStream::operator<<(this_01,(QString *)&local_3c);
+    if (this_01[0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(this_01,' ');
+    }
+    iVar3 = *(int *)(this_01 + 0xc);
+    if (iVar3 + -1 == 0) {
+      if (this_01[0x15] != (QTextStream)0x0) {
+        uVar4 = *(this_01 + 0x10);
+        QString::toLocal8Bit();
+        if ((*local_44[0] != 1) || (piVar5 = (int *)local_44[0][3], piVar5 != local_44[0] + 4)) {
+          QByteArray::realloc((int)local_44);
+          piVar5 = (int *)local_44[0][3];
+        }
+        qt_message_output(uVar4,piVar5);
+      }
+      piVar5 = *(int **)(this_01 + 8);
+      QTextStream::~QTextStream(this_01);
+      operator_delete(this_01);
+    }
+  }
+  return;
+}
+

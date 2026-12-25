@@ -1,0 +1,78 @@
+// ===== 4890b1ec DateTimePanelView::metaObject() const
+
+/* DateTimePanelView::metaObject() const */
+
+int __thiscall DateTimePanelView::DateTimePanelView__metaObject(DateTimePanelView *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(60732 + 0x4890b204 + @DateTimePanelView::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4890b22c DateTimePanelView::qt_metacall(QMetaObject::Call, int, void**)
+
+/* DateTimePanelView::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+DateTimePanelView::DateTimePanelView__qt_metacall
+          (DateTimePanelView *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = MWidgetView::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      (**(code **)(*(int *)this + 0x9c))(this,*(param_4 + 4));
+    }
+    else if (iVar1 == 1) {
+      DateTimePanelView__updateDateTime(this);
+      return -1;
+    }
+    iVar1 = iVar1 + -2;
+  }
+  return iVar1;
+}
+
+// ===== 4890b294 DateTimePanelView::qt_metacast(char const*)
+
+/* DateTimePanelView::qt_metacast(char const*) */
+
+void __thiscall
+DateTimePanelView::DateTimePanelView__qt_metacast(DateTimePanelView *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(60564 + 0x4890b2ac + "DateTimePanelView"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4891a8b8)(this,param_1);
+  return;
+}
+
+// ===== 4890b2e0 DateTimePanelView::styleType() const
+
+int DateTimePanelView__styleType(void)
+
+{
+  return 60496 + 0x4890b2f0 + "MWidgetStyle";
+}
+
+// ===== 4890b30c DateTimePanelView::createStyleContainer() const
+
+MWidgetStyleContainer * DateTimePanelView__createStyleContainer(void)
+
+{
+  
+  this = operator_new(8);
+  MWidgetStyleContainer::MWidgetStyleContainer(this);
+  return this;
+}
+

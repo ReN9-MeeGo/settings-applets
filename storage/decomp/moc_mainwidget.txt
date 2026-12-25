@@ -1,0 +1,66 @@
+// ===== 0001bb74 MainWidget::metaObject() const
+
+/* MainWidget::metaObject() const */
+
+int __thiscall MainWidget::MainWidget__metaObject(MainWidget *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(51332 + 0x1bb8c + @MainWidget::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0001bbb4 MainWidget::qt_metacall(QMetaObject::Call, int, void**)
+
+/* MainWidget::qt_metacall(QMetaObject::Call, int, void**) */
+
+int MainWidget::MainWidget__qt_metacall(MainWidget *param_1,int param_2)
+
+{
+  
+  iVar1 = DcpWidget::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -4;
+      MainWidget__invokePkgDamager(param_1);
+      break;
+    case 1:
+      iVar1 = iVar1 + -4;
+      MainWidget__displayAppDataPage(param_1);
+      break;
+    case 2:
+      iVar1 = iVar1 + -4;
+      MainWidget__displayLuserDataPage(param_1);
+      break;
+    case 3:
+      MainWidget__usbModeChanged(param_1);
+    default:
+      iVar1 = iVar1 + -4;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 0001bc38 MainWidget::qt_metacast(char const*)
+
+/* MainWidget::qt_metacast(char const*) */
+
+void __thiscall MainWidget::MainWidget__qt_metacast(MainWidget *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(51136 + 0x1bc50 + "MainWidget"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00028554)(this,param_1);
+  return;
+}
+

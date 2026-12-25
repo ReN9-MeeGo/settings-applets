@@ -1,0 +1,121 @@
+// ===== 000502e8 NetworkWidget::metaObject() const
+
+/* NetworkWidget::metaObject() const */
+
+int __thiscall NetworkWidget::NetworkWidget__metaObject(NetworkWidget *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x192c0 + 0x50300 + @NetworkWidget::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00050328 NetworkWidget::disableChanges(bool)
+
+/* NetworkWidget::disableChanges(bool) */
+
+void __thiscall NetworkWidget::NetworkWidget__disableChanges(NetworkWidget *this,bool param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_11;
+  local_11 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x19278 + 0x50348 + @NetworkWidget::staticMetaObject),1,&local_10);
+  return;
+}
+
+// ===== 00050374 NetworkWidget::updateDone()
+
+/* NetworkWidget::updateDone() */
+
+void __thiscall NetworkWidget::NetworkWidget__updateDone(NetworkWidget *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x19234 + 0x5038c + @NetworkWidget::staticMetaObject),0,(void **)0x0
+            );
+  return;
+}
+
+// ===== 000503a8 NetworkWidget::qt_metacall(QMetaObject::Call, int, void**)
+
+/* NetworkWidget::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+NetworkWidget::NetworkWidget__qt_metacall
+          (NetworkWidget *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = DcpWidget::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -10;
+      NetworkWidget__updateDone(this);
+      break;
+    case 1:
+      iVar1 = iVar1 + -10;
+      NetworkWidget__disableChanges(this,*(bool *)*(param_4 + 4));
+      break;
+    case 2:
+      iVar1 = iVar1 + -10;
+      NetworkWidget__dataCounterButtonReleased(this);
+      break;
+    case 3:
+      iVar1 = iVar1 + -10;
+      NetworkWidget__selectionButtonReleased(this);
+      break;
+    case 4:
+      iVar1 = iVar1 + -10;
+      NetworkWidget__updateContainers(this,**(undefined4 **)(param_4 + 4));
+      break;
+    case 5:
+      iVar1 = iVar1 + -10;
+      NetworkWidget__networkStateChanged(this,*(bool *)*(param_4 + 4));
+      break;
+    case 6:
+      iVar1 = iVar1 + -10;
+      NetworkWidget__callingChanged(this,*(bool *)*(param_4 + 4));
+      break;
+    case 7:
+      iVar1 = iVar1 + -10;
+      NetworkWidget__setSpinner(this,*(bool *)*(param_4 + 4));
+      break;
+    case 8:
+      iVar1 = iVar1 + -10;
+      NetworkWidget__pinQueryDone(this,*(bool *)*(param_4 + 4));
+      break;
+    case 9:
+      NetworkWidget__activateSimPressed(this);
+    default:
+      iVar1 = iVar1 + -10;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 000504d8 NetworkWidget::qt_metacast(char const*)
+
+/* NetworkWidget::qt_metacast(char const*) */
+
+void __thiscall NetworkWidget::NetworkWidget__qt_metacast(NetworkWidget *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x190d0 + 0x504f0 + "NetworkWidget"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00069830)(this,param_1);
+  return;
+}
+

@@ -1,0 +1,97 @@
+// ===== 00052b84 ForwardingItem::metaObject() const
+
+/* ForwardingItem::metaObject() const */
+
+int __thiscall ForwardingItem::ForwardingItem__metaObject(ForwardingItem *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x1cd84 + 0x52b9c + @ForwardingItem::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00052bc4 ForwardingItem::numberContentItemClicked()
+
+/* ForwardingItem::numberContentItemClicked() */
+
+void __thiscall ForwardingItem::ForwardingItem__numberContentItemClicked(ForwardingItem *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1cd44 + 0x52bdc + @ForwardingItem::staticMetaObject),1,(void **)0x0
+            );
+  return;
+}
+
+// ===== 00052bf8 ForwardingItem::widgetToggled(bool)
+
+/* ForwardingItem::widgetToggled(bool) */
+
+void __thiscall ForwardingItem::ForwardingItem__widgetToggled(ForwardingItem *this,bool param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_11;
+  local_11 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1cd08 + 0x52c18 + @ForwardingItem::staticMetaObject),0,&local_10);
+  return;
+}
+
+// ===== 00052c44 ForwardingItem::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ForwardingItem::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ForwardingItem::ForwardingItem__qt_metacall
+          (ForwardingItem *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = MWidget::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -4;
+      ForwardingItem__widgetToggled(this,*(bool *)*(param_4 + 4));
+      break;
+    case 1:
+      iVar1 = iVar1 + -4;
+      ForwardingItem__numberContentItemClicked(this);
+      break;
+    case 2:
+      iVar1 = iVar1 + -4;
+      ForwardingItem__onWidgetToggled(this,*(bool *)*(param_4 + 4));
+      break;
+    case 3:
+      ForwardingItem__onNumberContentItemClicked(this);
+    default:
+      iVar1 = iVar1 + -4;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 00052cdc ForwardingItem::qt_metacast(char const*)
+
+/* ForwardingItem::qt_metacast(char const*) */
+
+void __thiscall ForwardingItem::ForwardingItem__qt_metacast(ForwardingItem *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x1cc2c + 0x52cf4 + "ForwardingItem"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_0006fa84)(this,param_1);
+  return;
+}
+

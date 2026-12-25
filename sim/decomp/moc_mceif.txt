@@ -1,0 +1,123 @@
+// ===== 00022ab0 MceIf::metaObject() const
+
+/* MceIf::metaObject() const */
+
+int __thiscall MceIf::MceIf__metaObject(MceIf *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(60376 + 0x22ac8 + @MceIf::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00022af0 MceIf::callingChanged(bool)
+
+/* MceIf::callingChanged(bool) */
+
+void __thiscall MceIf::MceIf__callingChanged(MceIf *this,bool param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_11;
+  local_11 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(60304 + 0x22b10 + @MceIf::staticMetaObject),1,&local_10);
+  return;
+}
+
+// ===== 00022b3c MceIf::offlineChanged(bool)
+
+/* MceIf::offlineChanged(bool) */
+
+void __thiscall MceIf::MceIf__offlineChanged(MceIf *this,bool param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_11;
+  local_11 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(60228 + 0x22b5c + @MceIf::staticMetaObject),0,&local_10);
+  return;
+}
+
+// ===== 00022b88 MceIf::qt_metacall(QMetaObject::Call, int, void**)
+
+/* MceIf::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall MceIf::MceIf__qt_metacall(MceIf *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -4;
+      MceIf__offlineChanged(this,*(bool *)*(param_4 + 4));
+      break;
+    case 1:
+      iVar1 = iVar1 + -4;
+      MceIf__callingChanged(this,*(bool *)*(param_4 + 4));
+      break;
+    case 2:
+      iVar1 = iVar1 + -4;
+      MceIf__doOfflineChanged(this,**(uint **)(param_4 + 4));
+      break;
+    case 3:
+      MceIf__doCallingChanged(this,*(QString **)(param_4 + 4),*(QString **)(param_4 + 8));
+    default:
+      iVar1 = iVar1 + -4;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 00022c2c MceIf::qt_metacast(char const*)
+
+/* MceIf::qt_metacast(char const*) */
+
+void __thiscall MceIf::MceIf__qt_metacast(MceIf *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(59996 + 0x22c44 + "MceIf"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00031b0c)(this,param_1);
+  return;
+}
+
+// ===== 00022c78 MceIf::~MceIf()
+
+/* MceIf::~MceIf() */
+
+MceIf * __thiscall MceIf::MceIf__D_MceIf(MceIf *this)
+
+{
+  *(int *)this = *(int *)(59924 + 0x22c8c + @vtable for MceIf) + 8;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 00022cb0 MceIf::~MceIf()
+
+/* MceIf::~MceIf() */
+
+MceIf * __thiscall MceIf::MceIf__D_MceIf(MceIf *this)
+
+{
+  *(int *)this = *(int *)(59868 + 0x22cc4 + @vtable for MceIf) + 8;
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+

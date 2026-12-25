@@ -1,0 +1,235 @@
+// ===== 00020e24 HeaderWidget::setText(QString const&)
+
+/* HeaderWidget::setText(QString const&) */
+
+void HeaderWidget::HeaderWidget__setText(QString *param_1)
+
+{
+  MLabel::setText(*(QString **)(param_1 + 0x18));
+  return;
+}
+
+// ===== 00020e3c HeaderWidget::HeaderWidget(QGraphicsItem*)
+
+/* HeaderWidget::HeaderWidget(QGraphicsItem*) */
+
+HeaderWidget * __thiscall
+HeaderWidget::HeaderWidget__HeaderWidget(HeaderWidget *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar5 = @vtable for HeaderWidget;
+  iVar6 = 0x10844 + 0x20e5c;
+  local_2c = 0;
+  QGraphicsWidget::QGraphicsWidget();
+  iVar5 = *(int *)(iVar6 + iVar5);
+  *(this + 0x1c) = 0;
+  *(this + 0x18) = 0;
+  *(int *)(this + 0x10) = iVar5 + 0x158;
+  *(int *)this = iVar5 + 8;
+  *(int *)(this + 8) = iVar5 + 0xbc;
+  pQVar2 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar2,1,this + 0x10);
+  QGraphicsLayout::setContentsMargins(@dynamic_31548,@dynamic_31548,@dynamic_31548,@dynamic_31548);
+  QGraphicsLinearLayout::setSpacing(@dynamic_31548);
+  local_30 = QString("headerLabel");
+  this_00 = operator_new(0x1c);
+  MLabel::MLabel(this_00,(QGraphicsItem *)(this + 8),(MLabelModel *)0x0);
+  pDVar3 = QString("CommonHeaderInverted");
+  MWidgetController::setStyleName((QString *)this_00);
+  (**(code **)(*(int *)this_00 + 0xac))(this_00,&local_30);
+  uVar4 = QGraphicsLayoutItem::sizePolicy();
+  QGraphicsLayoutItem::setSizePolicy(this_00 + 0x10,uVar4 & 0xf,0,1);
+  if (*(MLabel **)(this + 0x18) != this_00) {
+    QMetaObject::changeGuard((QObject **)(this + 0x18),(QObject *)this_00);
+  }
+  this_01 = operator_new(0x1c);
+  MProgressIndicator::MProgressIndicator
+            (this_01,(QGraphicsItem *)(this + 8),*(QString **)@MProgressIndicator::spinnerType);
+  if (*(MProgressIndicator **)(this + 0x1c) != this_01) {
+    QMetaObject::changeGuard((QObject **)(this + 0x1c),(QObject *)this_01);
+    this_01 = *(MProgressIndicator **)(this + 0x1c);
+  }
+  pDVar3 = QString("CommonListItemSpinnerInverted");
+  MWidgetController::setStyleName((QString *)this_01);
+  MProgressIndicator::setUnknownDuration(SUB41(*(this + 0x1c),0));
+  MWidget::setVisible(SUB41(*(this + 0x1c),0));
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  iVar5 = *(int *)(this + 0x18);
+  if (iVar5 != 0) {
+    iVar5 = iVar5 + 0x10;
+  }
+  QGraphicsLinearLayout::setAlignment(pQVar2,iVar5);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  iVar5 = *(int *)(this + 0x1c);
+  if (iVar5 != 0) {
+    iVar5 = iVar5 + 0x10;
+  }
+  QGraphicsLinearLayout::setAlignment(pQVar2,iVar5);
+  return this;
+}
+
+// ===== 00021208 HeaderWidget::HeaderWidget(QGraphicsItem*)
+
+/* HeaderWidget::HeaderWidget(QGraphicsItem*) */
+
+HeaderWidget * __thiscall
+HeaderWidget::HeaderWidget__HeaderWidget(HeaderWidget *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar5 = @vtable for HeaderWidget;
+  iVar6 = 0x10478 + 0x21228;
+  local_2c = 0;
+  QGraphicsWidget::QGraphicsWidget();
+  iVar5 = *(int *)(iVar6 + iVar5);
+  *(this + 0x1c) = 0;
+  *(this + 0x18) = 0;
+  *(int *)(this + 0x10) = iVar5 + 0x158;
+  *(int *)this = iVar5 + 8;
+  *(int *)(this + 8) = iVar5 + 0xbc;
+  pQVar2 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar2,1,this + 0x10);
+  QGraphicsLayout::setContentsMargins(@dynamic_31548,@dynamic_31548,@dynamic_31548,@dynamic_31548);
+  QGraphicsLinearLayout::setSpacing(@dynamic_31548);
+  local_30 = QString("headerLabel");
+  this_00 = operator_new(0x1c);
+  MLabel::MLabel(this_00,(QGraphicsItem *)(this + 8),(MLabelModel *)0x0);
+  pDVar3 = QString("CommonHeaderInverted");
+  MWidgetController::setStyleName((QString *)this_00);
+  (**(code **)(*(int *)this_00 + 0xac))(this_00,&local_30);
+  uVar4 = QGraphicsLayoutItem::sizePolicy();
+  QGraphicsLayoutItem::setSizePolicy(this_00 + 0x10,uVar4 & 0xf,0,1);
+  if (*(MLabel **)(this + 0x18) != this_00) {
+    QMetaObject::changeGuard((QObject **)(this + 0x18),(QObject *)this_00);
+  }
+  this_01 = operator_new(0x1c);
+  MProgressIndicator::MProgressIndicator
+            (this_01,(QGraphicsItem *)(this + 8),*(QString **)@MProgressIndicator::spinnerType);
+  if (*(MProgressIndicator **)(this + 0x1c) != this_01) {
+    QMetaObject::changeGuard((QObject **)(this + 0x1c),(QObject *)this_01);
+    this_01 = *(MProgressIndicator **)(this + 0x1c);
+  }
+  pDVar3 = QString("CommonListItemSpinnerInverted");
+  MWidgetController::setStyleName((QString *)this_01);
+  MProgressIndicator::setUnknownDuration(SUB41(*(this + 0x1c),0));
+  MWidget::setVisible(SUB41(*(this + 0x1c),0));
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  iVar5 = *(int *)(this + 0x18);
+  if (iVar5 != 0) {
+    iVar5 = iVar5 + 0x10;
+  }
+  QGraphicsLinearLayout::setAlignment(pQVar2,iVar5);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  iVar5 = *(int *)(this + 0x1c);
+  if (iVar5 != 0) {
+    iVar5 = iVar5 + 0x10;
+  }
+  QGraphicsLinearLayout::setAlignment(pQVar2,iVar5);
+  return this;
+}
+
+// ===== 000215d4 HeaderWidget::setProgressIndicatorVisible(bool)
+
+/* HeaderWidget::setProgressIndicatorVisible(bool) */
+
+void __thiscall
+HeaderWidget::HeaderWidget__setProgressIndicatorVisible(HeaderWidget *this,bool param_1)
+
+{
+  
+  iVar5 = 0x100b0 + 0x215f0;
+  local_30 = QString("void HeaderWidget::setProgressIndicatorVisible(bool)");
+  pQVar3 = operator_new(0x18);
+  local_3c = 2;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  piVar7 = *(int **)@QString::shared_null;
+  *(int **)(pQVar3 + 8) = piVar7;
+  iVar4 = "%1:";
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0xc) = 1;
+  pQVar3[0x14] = (QTextStream)0x1;
+  *(pQVar3 + 0x10) = 0;
+  local_4c = pQVar3;
+  local_40 = (Data *)QString::fromAscii_helper((iVar5 + iVar4),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_44,(int)&local_40,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar3 = local_4c;
+  QString::fromAscii(&local_38,local_48[3]);
+  QTextStream::operator<<(pQVar3,(QString *)&local_38);
+  if (iVar4 + -1 == 0) {
+    QString::free(local_38);
+    QVar1 = local_4c[0x14];
+  }
+  else {
+    QVar1 = local_4c[0x14];
+  }
+  if (QVar1 != (QTextStream)0x0) {
+    QTextStream::operator<<(local_4c,' ');
+  }
+  *local_48 = iVar4 + -1;
+  local_34 = local_4c;
+  iVar4 = *(int *)(local_4c + 0xc);
+  if (iVar4 + -1 == 0) {
+    pQVar3 = local_4c;
+    if (local_4c[0x15] != (QTextStream)0x0) {
+      uVar6 = *(local_4c + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_50 != 1) || (piVar7 = (int *)local_50[3], piVar7 != local_50 + 4)) {
+        QByteArray::realloc((int)&local_50);
+        piVar7 = (int *)local_50[3];
+      }
+      qt_message_output(uVar6,piVar7);
+      pQVar3 = local_4c;
+      if (iVar4 + -1 == 0) {
+        qFree(local_50);
+        pQVar3 = local_4c;
+      }
+    }
+    local_4c = pQVar3;
+    if (pQVar3 != (QTextStream *)0x0) {
+      piVar7 = *(int **)(pQVar3 + 8);
+      QTextStream::~QTextStream(pQVar3);
+      operator_delete(pQVar3);
+    }
+  }
+  if (param_1) {
+    iVar4 = "true";
+  }
+  else {
+    iVar4 = "false";
+  }
+  QTextStream::operator<<(local_34,(iVar5 + iVar4));
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  iVar5 = *(int *)(local_34 + 0xc);
+  if (iVar5 + -1 == 0) {
+    pQVar3 = local_34;
+    if (local_34[0x15] != (QTextStream)0x0) {
+      uVar6 = *(local_34 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_54 != 1) || (piVar7 = (int *)local_54[3], piVar7 != local_54 + 4)) {
+        QByteArray::realloc((int)&local_54);
+        piVar7 = (int *)local_54[3];
+      }
+      qt_message_output(uVar6,piVar7);
+      pQVar3 = local_34;
+      if (iVar5 + -1 == 0) {
+        qFree(local_54);
+        pQVar3 = local_34;
+      }
+    }
+    local_34 = pQVar3;
+    if (pQVar3 != (QTextStream *)0x0) {
+      piVar7 = *(int **)(pQVar3 + 8);
+      QTextStream::~QTextStream(pQVar3);
+      operator_delete(pQVar3);
+    }
+  }
+  MWidget::setVisible(SUB41(*(this + 0x1c),0));
+  MProgressIndicator::setUnknownDuration(SUB41(*(this + 0x1c),0));
+  return;
+}
+

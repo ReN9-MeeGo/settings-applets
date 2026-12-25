@@ -1,0 +1,598 @@
+// ===== 00031418 OperatorItem::removeFromLayout(QGraphicsLayoutItem*)
+
+/* OperatorItem::removeFromLayout(QGraphicsLayoutItem*) */
+
+undefined4 OperatorItem::OperatorItem__removeFromLayout(QGraphicsLayoutItem *param_1)
+
+{
+  
+  if (in_r1 != 0) {
+    for (iVar2 = 0; iVar1 = (**(code **)(**(int **)(param_1 + 0x1c) + 0x20))(), iVar2 < iVar1;
+        iVar2 = iVar2 + 1) {
+      iVar1 = (**(code **)(**(int **)(param_1 + 0x1c) + 0x24))(*(int **)(param_1 + 0x1c),iVar2);
+      if (in_r1 == iVar1) {
+        (**(code **)(**(int **)(param_1 + 0x1c) + 0x28))(*(int **)(param_1 + 0x1c),iVar2);
+        return 1;
+      }
+    }
+  }
+  return 0;
+}
+
+// ===== 00031490 OperatorItem::showIcon()
+
+/* OperatorItem::showIcon() */
+
+void __thiscall OperatorItem::OperatorItem__showIcon(OperatorItem *this)
+
+{
+  if (*(int *)(this + 0x24) == 0) {
+    return;
+  }
+  MWidget::setVisible(SUB41(*(int *)(this + 0x24),0));
+  if (*(int *)(this + 0x28) == 0) {
+    return;
+  }
+  MWidget::setVisible(SUB41(*(int *)(this + 0x28),0));
+  return;
+}
+
+// ===== 000314c8 OperatorItem::showSpinner()
+
+/* OperatorItem::showSpinner() */
+
+void __thiscall OperatorItem::OperatorItem__showSpinner(OperatorItem *this)
+
+{
+  if (*(int *)(this + 0x28) == 0) {
+    return;
+  }
+  MWidget::setVisible(SUB41(*(int *)(this + 0x28),0));
+  MProgressIndicator::setUnknownDuration(SUB41(*(this + 0x28),0));
+  if (*(int *)(this + 0x24) == 0) {
+    return;
+  }
+  MWidget::setVisible(SUB41(*(int *)(this + 0x24),0));
+  return;
+}
+
+// ===== 0003150c OperatorItem::iconId()
+
+/* OperatorItem::iconId() */
+
+void OperatorItem::OperatorItem__iconId(void)
+
+{
+  
+  if (*(int *)(in_r1 + 0x24) == 0) {
+    uVar1 = QString::fromAscii_helper((0x38094 + 0x3152c + ""),-1);
+    *in_r0 = uVar1;
+    return;
+  }
+  MImageWidget::imageId();
+  return;
+}
+
+// ===== 0003155c OperatorItem::title()
+
+/* OperatorItem::title() */
+
+void OperatorItem::OperatorItem__title(void)
+
+{
+  
+  if (*(int *)(in_r1 + 0x20) == 0) {
+    uVar1 = QString::fromAscii_helper((0x38044 + 0x3157c + ""),-1);
+    *in_r0 = uVar1;
+    return;
+  }
+  MLabel::text();
+  return;
+}
+
+// ===== 000315ac non-virtual thunk to OperatorItem::~OperatorItem()
+
+/* non-virtual thunk to OperatorItem::~OperatorItem() */
+
+void __thiscall OperatorItem::non_virtual_thunk_to_OperatorItem__D_OperatorItem(OperatorItem *this)
+
+{
+  OperatorItem__D_OperatorItem(this + -0x10);
+  return;
+}
+
+// ===== 000315b4 non-virtual thunk to OperatorItem::~OperatorItem()
+
+/* non-virtual thunk to OperatorItem::~OperatorItem() */
+
+void __thiscall OperatorItem::non_virtual_thunk_to_OperatorItem__D_OperatorItem(OperatorItem *this)
+
+{
+  OperatorItem__D_OperatorItem(this + -8);
+  return;
+}
+
+// ===== 000315bc OperatorItem::~OperatorItem()
+
+/* OperatorItem::~OperatorItem() */
+
+OperatorItem * __thiscall OperatorItem::OperatorItem__D_OperatorItem(OperatorItem *this)
+
+{
+  
+  iVar1 = *(int *)(0x37fe8 + 0x315d8 + @vtable for OperatorItem);
+  *(int *)(this + 0x10) = iVar1 + 0x1bc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x120;
+  if (*(int **)(this + 0x24) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x24) + 0x10))();
+  }
+  if (*(int **)(this + 0x28) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x28) + 0x10))();
+  }
+  MListItem::~MListItem((MListItem *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00031654 non-virtual thunk to OperatorItem::~OperatorItem()
+
+/* non-virtual thunk to OperatorItem::~OperatorItem() */
+
+void __thiscall OperatorItem::non_virtual_thunk_to_OperatorItem__D_OperatorItem(OperatorItem *this)
+
+{
+  OperatorItem__D_OperatorItem(this + -0x10);
+  return;
+}
+
+// ===== 0003165c non-virtual thunk to OperatorItem::~OperatorItem()
+
+/* non-virtual thunk to OperatorItem::~OperatorItem() */
+
+void __thiscall OperatorItem::non_virtual_thunk_to_OperatorItem__D_OperatorItem(OperatorItem *this)
+
+{
+  OperatorItem__D_OperatorItem(this + -8);
+  return;
+}
+
+// ===== 00031664 OperatorItem::~OperatorItem()
+
+/* OperatorItem::~OperatorItem() */
+
+OperatorItem * __thiscall OperatorItem::OperatorItem__D_OperatorItem(OperatorItem *this)
+
+{
+  
+  iVar1 = *(int *)(0x37f40 + 0x31680 + @vtable for OperatorItem);
+  *(int *)(this + 0x10) = iVar1 + 0x1bc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x120;
+  if (*(int **)(this + 0x24) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x24) + 0x10))();
+  }
+  if (*(int **)(this + 0x28) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x28) + 0x10))();
+  }
+  MListItem::~MListItem((MListItem *)this);
+  return this;
+}
+
+// ===== 000316f4 OperatorItem::~OperatorItem()
+
+/* OperatorItem::~OperatorItem() */
+
+OperatorItem * __thiscall OperatorItem::OperatorItem__D_OperatorItem(OperatorItem *this)
+
+{
+  
+  iVar1 = *(int *)(0x37eb0 + 0x31710 + @vtable for OperatorItem);
+  *(int *)(this + 0x10) = iVar1 + 0x1bc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x120;
+  if (*(int **)(this + 0x24) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x24) + 0x10))();
+  }
+  if (*(int **)(this + 0x28) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x28) + 0x10))();
+  }
+  MListItem::~MListItem((MListItem *)this);
+  return this;
+}
+
+// ===== 00031784 OperatorItem::iconWidget()
+
+/* OperatorItem::iconWidget() */
+
+int __thiscall OperatorItem::OperatorItem__iconWidget(OperatorItem *this)
+
+{
+  
+  iVar3 = 0x37e20 + 0x317a0;
+  iVar4 = *(int *)(this + 0x24);
+  if (iVar4 == 0) {
+    this_00 = operator_new(0x1c);
+    MImageWidget::MImageWidget(this_00,(QGraphicsItem *)0x0);
+    iVar4 = "CommonRightIcon";
+    *(MImageWidget **)(this + 0x24) = this_00;
+    pDVar2 = (Data *)QString::fromAscii_helper((iVar3 + iVar4),-1);
+    MWidgetController::setStyleName((QString *)this_00);
+    if (iVar3 + -1 == 0) {
+      QString::free(pDVar2);
+      iVar4 = *(int *)(this + 0x24);
+    }
+    else {
+      iVar4 = *(int *)(this + 0x24);
+    }
+  }
+  return iVar4;
+}
+
+// ===== 00031854 OperatorItem::titleWidget()
+
+/* OperatorItem::titleWidget() */
+
+int __thiscall OperatorItem::OperatorItem__titleWidget(OperatorItem *this)
+
+{
+  
+  iVar3 = 0x37d50 + 0x31870;
+  iVar4 = *(int *)(this + 0x20);
+  if (iVar4 == 0) {
+    this_00 = operator_new(0x1c);
+    MLabel::MLabel(this_00,(QGraphicsItem *)(this + 8),(MLabelModel *)0x0);
+    iVar4 = "CommonSingleTitleInverted";
+    *(MLabel **)(this + 0x20) = this_00;
+    pDVar2 = (Data *)QString::fromAscii_helper((iVar3 + iVar4),-1);
+    MWidgetController::setStyleName((QString *)this_00);
+    MLabel::setTextElide(SUB41(*(this + 0x20),0));
+    iVar4 = *(int *)(this + 0x20);
+  }
+  return iVar4;
+}
+
+// ===== 00031930 OperatorItem::createLayout()
+
+/* OperatorItem::createLayout() */
+
+int __thiscall OperatorItem::OperatorItem__createLayout(OperatorItem *this)
+
+{
+  
+  iVar1 = *(int *)(this + 0x1c);
+  if (iVar1 == 0) {
+    this_00 = operator_new(8);
+    QGraphicsGridLayout::QGraphicsGridLayout(this_00,(QGraphicsLayoutItem *)(this + 0x10));
+    *(QGraphicsGridLayout **)(this + 0x1c) = this_00;
+    QGraphicsLayoutItem::setSizePolicy(this_00,7,7,1);
+    QGraphicsLayout::setContentsMargins(@dynamic_69470,@dynamic_69470,@dynamic_69470,@dynamic_69470);
+    QGraphicsGridLayout::setSpacing(@dynamic_69470);
+    uVar2 = *(this + 0x1c);
+    iVar1 = OperatorItem__titleWidget(this);
+    if (iVar1 != 0) {
+      iVar1 = iVar1 + 0x10;
+    }
+    local_14 = 0x81;
+    QGraphicsGridLayout::addItem(uVar2,iVar1,0,0,1,1,&local_14);
+    uVar2 = *(this + 0x1c);
+    iVar1 = OperatorItem__iconWidget(this);
+    if (iVar1 != 0) {
+      iVar1 = iVar1 + 0x10;
+    }
+    local_18 = 0x81;
+    QGraphicsGridLayout::addItem(uVar2,iVar1,0,1,1,1,&local_18);
+    iVar1 = *(int *)(this + 0x1c);
+  }
+  return iVar1;
+}
+
+// ===== 00031a40 OperatorItem::OperatorItem(QGraphicsItem*)
+
+/* OperatorItem::OperatorItem(QGraphicsItem*) */
+
+OperatorItem * __thiscall
+OperatorItem::OperatorItem__OperatorItem(OperatorItem *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar5 = 0x37b64 + 0x31a5c;
+  MListItem::MListItem((MListItem *)this,param_1);
+  iVar2 = "CommonPanelInverted";
+  iVar4 = @vtable for OperatorItem;
+  this[0x2c] = (OperatorItem)0x0;
+  iVar4 = *(int *)(iVar5 + iVar4);
+  *(this + 0x1c) = 0;
+  *(int *)(this + 0x10) = iVar4 + 0x1bc;
+  *(this + 0x20) = 0;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 8) = iVar4 + 0x120;
+  *(this + 0x24) = 0;
+  *(this + 0x28) = 0;
+  pDVar3 = (Data *)QString::fromAscii_helper((iVar5 + iVar2),-1);
+  MWidgetController::setStyleName((QString *)this);
+  OperatorItem__createLayout(this);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  return this;
+}
+
+// ===== 00031b34 OperatorItem::OperatorItem(QGraphicsItem*)
+
+/* OperatorItem::OperatorItem(QGraphicsItem*) */
+
+OperatorItem * __thiscall
+OperatorItem::OperatorItem__OperatorItem(OperatorItem *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar5 = 0x37a70 + 0x31b50;
+  MListItem::MListItem((MListItem *)this,param_1);
+  iVar2 = "CommonPanelInverted";
+  iVar4 = @vtable for OperatorItem;
+  this[0x2c] = (OperatorItem)0x0;
+  iVar4 = *(int *)(iVar5 + iVar4);
+  *(this + 0x1c) = 0;
+  *(int *)(this + 0x10) = iVar4 + 0x1bc;
+  *(this + 0x20) = 0;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 8) = iVar4 + 0x120;
+  *(this + 0x24) = 0;
+  *(this + 0x28) = 0;
+  pDVar3 = (Data *)QString::fromAscii_helper((iVar5 + iVar2),-1);
+  MWidgetController::setStyleName((QString *)this);
+  OperatorItem__createLayout(this);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  return this;
+}
+
+// ===== 00031c28 OperatorItem::setTitle(QString const&)
+
+/* OperatorItem::setTitle(QString const&) */
+
+void OperatorItem::OperatorItem__setTitle(QString *param_1)
+
+{
+  
+  pQVar1 = (QString *)OperatorItem__titleWidget((OperatorItem *)param_1);
+  MLabel::setText(pQVar1);
+  return;
+}
+
+// ===== 00031c44 OperatorItem::setIconId(QString const&)
+
+/* OperatorItem::setIconId(QString const&) */
+
+void __thiscall OperatorItem::OperatorItem__setIconId(OperatorItem *this,QString *param_1)
+
+{
+  
+  iVar7 = 0x37960 + 0x31c60;
+  local_30 = QString("void OperatorItem::setIconId(const QString&)");
+  pQVar4 = operator_new(0x18);
+  local_38 = 2;
+  QTextStream::QTextStream(pQVar4,pQVar4 + 8);
+  piVar8 = *(int **)@QString::shared_null;
+  *(int **)(pQVar4 + 8) = piVar8;
+  iVar3 = "%1:";
+  pQVar4[0x15] = (QTextStream)0x1;
+  *(pQVar4 + 0xc) = 1;
+  pQVar4[0x14] = (QTextStream)0x1;
+  *(pQVar4 + 0x10) = 0;
+  local_48 = pQVar4;
+  local_3c = (Data *)QString::fromAscii_helper((iVar7 + iVar3),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_40,(int)&local_3c,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar4 = local_48;
+  QString::fromAscii(&local_34,local_44[3]);
+  QTextStream::operator<<(pQVar4,(QString *)&local_34);
+  if (iVar7 + -1 == 0) {
+    QString::free(local_34);
+    QVar1 = local_48[0x14];
+  }
+  else {
+    QVar1 = local_48[0x14];
+  }
+  if (QVar1 != (QTextStream)0x0) {
+    QTextStream::operator<<(local_48,' ');
+  }
+  pQVar4 = local_48;
+  *local_44 = iVar7 + -1;
+  iVar7 = *(int *)(local_48 + 0xc);
+  if (iVar7 + -1 == 0) {
+    this_00 = local_48;
+    if (local_48[0x15] != (QTextStream)0x0) {
+      uVar9 = *(local_48 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_4c != 1) || (piVar8 = (int *)local_4c[3], piVar8 != local_4c + 4)) {
+        QByteArray::realloc((int)&local_4c);
+        piVar8 = (int *)local_4c[3];
+      }
+      qt_message_output(uVar9,piVar8);
+      this_00 = local_48;
+      if (iVar7 + -1 == 0) {
+        qFree(local_4c);
+        this_00 = local_48;
+      }
+    }
+    local_48 = this_00;
+    if (this_00 != (QTextStream *)0x0) {
+      piVar8 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  iVar7 = *(int *)(pQVar4 + 0xc);
+  if (iVar7 + -1 == 0) {
+    if (pQVar4[0x15] != (QTextStream)0x0) {
+      uVar9 = *(pQVar4 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_50 != 1) || (piVar8 = (int *)local_50[3], piVar8 != local_50 + 4)) {
+        QByteArray::realloc((int)&local_50);
+        piVar8 = (int *)local_50[3];
+      }
+      qt_message_output(uVar9,piVar8);
+    }
+    piVar8 = *(int **)(pQVar4 + 8);
+    QTextStream::~QTextStream(pQVar4);
+    operator_delete(pQVar4);
+  }
+  if (*(int *)(*(int *)param_1 + 8) == 0) {
+    pQVar5 = (QImage *)OperatorItem__iconWidget(this);
+    QImage::QImage(aQStack_5c);
+    MImageWidget::setImage(pQVar5);
+    QImage::~QImage(aQStack_5c);
+  }
+  else {
+    pQVar6 = (QString *)OperatorItem__iconWidget(this);
+    MImageWidget::setImage(pQVar6);
+  }
+  return;
+}
+
+// ===== 00032218 OperatorItem::setSpinner(bool const&)
+
+/* OperatorItem::setSpinner(bool const&) */
+
+void __thiscall OperatorItem::OperatorItem__setSpinner(OperatorItem *this,bool *param_1)
+
+{
+  
+  iVar5 = 0x37390 + 0x32230;
+  local_30 = (Data *)QString::fromAscii_helper(("void OperatorItem::setIconId(const QString&)" + 0x30),-1);
+  pQVar3 = operator_new(0x18);
+  local_48 = 2;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  piVar6 = *(int **)@QString::shared_null;
+  *(int **)(pQVar3 + 8) = piVar6;
+  iVar4 = "%1:";
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0xc) = 1;
+  pQVar3[0x14] = (QTextStream)0x1;
+  *(pQVar3 + 0x10) = 0;
+  local_58 = pQVar3;
+  local_4c = (Data *)QString::fromAscii_helper((iVar5 + iVar4),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_50,(int)&local_4c,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar3 = local_58;
+  QString::fromAscii(&local_44,local_54[3]);
+  QTextStream::operator<<(pQVar3,(QString *)&local_44);
+  if (iVar4 + -1 == 0) {
+    QString::free(local_44);
+    QVar1 = local_58[0x14];
+  }
+  else {
+    QVar1 = local_58[0x14];
+  }
+  if (QVar1 != (QTextStream)0x0) {
+    QTextStream::operator<<(local_58,' ');
+  }
+  *local_54 = iVar4 + -1;
+  local_34 = local_58;
+  iVar4 = *(int *)(local_58 + 0xc);
+  if (iVar4 + -1 == 0) {
+    pQVar3 = local_58;
+    if (local_58[0x15] != (QTextStream)0x0) {
+      uVar7 = *(local_58 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_5c != 1) || (piVar6 = (int *)local_5c[3], piVar6 != local_5c + 4)) {
+        QByteArray::realloc((int)&local_5c);
+        piVar6 = (int *)local_5c[3];
+      }
+      qt_message_output(uVar7,piVar6);
+      pQVar3 = local_58;
+      if (iVar4 + -1 == 0) {
+        qFree(local_5c);
+        pQVar3 = local_58;
+      }
+    }
+    local_58 = pQVar3;
+    if (pQVar3 != (QTextStream *)0x0) {
+      piVar6 = *(int **)(pQVar3 + 8);
+      QTextStream::~QTextStream(pQVar3);
+      operator_delete(pQVar3);
+    }
+  }
+  if (*param_1 == false) {
+    iVar4 = "false";
+  }
+  else {
+    iVar4 = "true";
+  }
+  QTextStream::operator<<(local_34,(iVar5 + iVar4));
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  iVar4 = *(int *)(local_34 + 0xc);
+  if (iVar4 + -1 == 0) {
+    pQVar3 = local_34;
+    if (local_34[0x15] != (QTextStream)0x0) {
+      uVar7 = *(local_34 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_60 != 1) || (piVar6 = (int *)local_60[3], piVar6 != local_60 + 4)) {
+        QByteArray::realloc((int)&local_60);
+        piVar6 = (int *)local_60[3];
+      }
+      qt_message_output(uVar7,piVar6);
+      pQVar3 = local_34;
+      if (iVar4 + -1 == 0) {
+        qFree(local_60);
+        pQVar3 = local_34;
+      }
+    }
+    local_34 = pQVar3;
+    if (pQVar3 != (QTextStream *)0x0) {
+      piVar6 = *(int **)(pQVar3 + 8);
+      QTextStream::~QTextStream(pQVar3);
+      operator_delete(pQVar3);
+    }
+  }
+  if (this[0x2c] != (OperatorItem)*param_1) {
+    this[0x2c] = (OperatorItem)*param_1;
+    if (*param_1 == false) {
+      OperatorItem__removeFromLayout((QGraphicsLayoutItem *)this);
+      if (*(int **)(this + 0x28) != (int *)0x0) {
+        (**(code **)(**(int **)(this + 0x28) + 0x10))();
+      }
+      *(this + 0x28) = 0;
+      bVar2 = (bool)OperatorItem__iconWidget(this);
+      MWidget::setVisible(bVar2);
+      iVar4 = *(int *)(this + 0x24);
+      if (iVar4 != 0) {
+        iVar4 = iVar4 + 0x10;
+      }
+      local_40 = 0x84;
+      QGraphicsGridLayout::addItem(*(this + 0x1c),iVar4,0,1,1,1,&local_40);
+      QTimer::singleShot(0x19,(QObject *)this,"1showIcon()");
+    }
+    else {
+      iVar4 = *(int *)(this + 0x28);
+      if (iVar4 == 0) {
+        this_00 = operator_new(0x1c);
+        MProgressIndicator::MProgressIndicator
+                  (this_00,(QGraphicsItem *)0x0,*(QString **)@MProgressIndicator::spinnerType);
+        iVar4 = "CommonListItemSpinnerInverted";
+        *(MProgressIndicator **)(this + 0x28) = this_00;
+        local_38 = QString::fromAscii_helper((iVar5 + iVar4),-1);
+        MWidgetController::setStyleName((QString *)this_00);
+        QString::QString__D_QString((QString *)&local_38);
+        iVar4 = *(int *)(this + 0x28);
+      }
+      MWidget::setVisible(SUB41(iVar4,0));
+      OperatorItem__iconWidget(this);
+      OperatorItem__removeFromLayout((QGraphicsLayoutItem *)this);
+      bVar2 = (bool)OperatorItem__iconWidget(this);
+      MWidget::setVisible(bVar2);
+      iVar4 = *(int *)(this + 0x28);
+      if (iVar4 != 0) {
+        iVar4 = iVar4 + 0x10;
+      }
+      local_3c = 0x84;
+      QGraphicsGridLayout::addItem(*(this + 0x1c),iVar4,0,1,1,1,&local_3c);
+      QTimer::singleShot(0x19,(QObject *)this,"1showSpinner()");
+    }
+  }
+  return;
+}
+

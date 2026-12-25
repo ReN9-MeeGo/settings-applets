@@ -1,0 +1,100 @@
+// ===== 00051278 SelectionModeWidget::metaObject() const
+
+/* SelectionModeWidget::metaObject() const */
+
+int __thiscall SelectionModeWidget::SelectionModeWidget__metaObject(SelectionModeWidget *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x18330 + 0x51290 + @SelectionModeWidget::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 000512b8 SelectionModeWidget::automaticSelected()
+
+/* SelectionModeWidget::automaticSelected() */
+
+void __thiscall
+SelectionModeWidget::SelectionModeWidget__automaticSelected(SelectionModeWidget *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x182f0 + 0x512d0 + @SelectionModeWidget::staticMetaObject),1,(void **)0x0
+            );
+  return;
+}
+
+// ===== 000512ec SelectionModeWidget::manualSelected()
+
+/* SelectionModeWidget::manualSelected() */
+
+void __thiscall SelectionModeWidget::SelectionModeWidget__manualSelected(SelectionModeWidget *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x182bc + 0x51304 + @SelectionModeWidget::staticMetaObject),0,(void **)0x0
+            );
+  return;
+}
+
+// ===== 00051320 SelectionModeWidget::qt_metacall(QMetaObject::Call, int, void**)
+
+/* SelectionModeWidget::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+SelectionModeWidget::SelectionModeWidget__qt_metacall
+          (SelectionModeWidget *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = MWidgetController::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -5;
+      SelectionModeWidget__manualSelected(this);
+      break;
+    case 1:
+      iVar1 = iVar1 + -5;
+      SelectionModeWidget__automaticSelected(this);
+      break;
+    case 2:
+      iVar1 = iVar1 + -5;
+      SelectionModeWidget__disableManualSelection(this,*(bool *)*(param_4 + 4));
+      break;
+    case 3:
+      iVar1 = iVar1 + -5;
+      SelectionModeWidget__doButtonSelected(this,(MButton *)**(undefined4 **)(param_4 + 4));
+      break;
+    case 4:
+      SelectionModeWidget__doModeChanged(this,**(int **)(param_4 + 4));
+    default:
+      iVar1 = iVar1 + -5;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 000513d4 SelectionModeWidget::qt_metacast(char const*)
+
+/* SelectionModeWidget::qt_metacast(char const*) */
+
+void __thiscall
+SelectionModeWidget::SelectionModeWidget__qt_metacast(SelectionModeWidget *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x181d4 + 0x513ec + "SelectionModeWidget"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00069a94)(this,param_1);
+  return;
+}
+

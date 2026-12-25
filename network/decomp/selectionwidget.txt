@@ -1,0 +1,629 @@
+// ===== 00028c6c SelectionWidget::retranslateUi()
+
+/* SelectionWidget::retranslateUi() */
+
+void __thiscall SelectionWidget::SelectionWidget__retranslateUi(SelectionWidget *this)
+
+{
+  
+  pQVar3 = *(QString **)(this + 0x2c);
+  qtTrId(&local_14,**(int **)(0x40938 + 0x28c88 + @DcpNetwork::NetworkSelectionText));
+  HeaderWidget::HeaderWidget__setText(pQVar3);
+  return;
+}
+
+// ===== 00028cf8 SelectionWidget::back()
+
+/* SelectionWidget::back() */
+
+void SelectionWidget::SelectionWidget__back(void)
+
+{
+  
+  local_1c = (Data *)QString::fromAscii_helper((0x408a8 + 0x28d18 + "virtual bool SelectionWidget::back()"),-1);
+  mDebugStream((QString *)&local_20);
+  iVar2 = *(int *)(local_20 + 0xc);
+  if (iVar2 + -1 == 0) {
+    this = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar3 = (int *)local_24[3], piVar3 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar3 = (int *)local_24[3];
+      }
+      qt_message_output(uVar4,piVar3);
+      this = local_20;
+      if (iVar2 + -1 == 0) {
+        qFree(local_24);
+        this = local_20;
+      }
+    }
+    if (this != (QTextStream *)0x0) {
+      piVar3 = *(int **)(this + 8);
+      QTextStream::~QTextStream(this);
+      operator_delete(this);
+    }
+  }
+  iVar2 = SelectionModeWidget::SelectionModeWidget__manualMode();
+  if (iVar2 != 0) {
+    OperatorContainer::OperatorContainer__reset();
+  }
+  DcpWidget::back();
+  return;
+}
+
+// ===== 00028f08 SelectionWidget::setSpinner(bool)
+
+/* SelectionWidget::setSpinner(bool) */
+
+void __thiscall SelectionWidget::SelectionWidget__setSpinner(SelectionWidget *this,bool param_1)
+
+{
+  
+  iVar4 = 0x406a0 + 0x28f20;
+  local_24 = (Data *)QString::fromAscii_helper(("virtual bool SelectionWidget::back()" + 0x28),-1);
+  mDebugStream((QString *)&local_28);
+  if (param_1) {
+    iVar2 = "true";
+  }
+  else {
+    iVar2 = "false";
+  }
+  QTextStream::operator<<(local_28,(iVar4 + iVar2));
+  if (local_28[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_28,' ');
+  }
+  iVar4 = *(int *)(local_28 + 0xc);
+  if (iVar4 + -1 == 0) {
+    this_00 = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar5 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_2c != 1) || (piVar3 = (int *)local_2c[3], piVar3 != local_2c + 4)) {
+        QByteArray::realloc((int)&local_2c);
+        piVar3 = (int *)local_2c[3];
+      }
+      qt_message_output(uVar5,piVar3);
+      this_00 = local_28;
+      if (iVar4 + -1 == 0) {
+        qFree(local_2c);
+        this_00 = local_28;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar3 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  HeaderWidget::HeaderWidget__setProgressIndicatorVisible(*(HeaderWidget **)(this + 0x2c),param_1);
+  return;
+}
+
+// ===== 0002916c SelectionWidget::showOperatorContainer(bool)
+
+/* SelectionWidget::showOperatorContainer(bool) */
+
+void __thiscall
+SelectionWidget::SelectionWidget__showOperatorContainer(SelectionWidget *this,bool param_1)
+
+{
+  
+  iVar4 = 0x4043c + 0x29184;
+  local_24 = (Data *)QString::fromAscii_helper(("virtual bool SelectionWidget::back()" + 0x50),-1);
+  mDebugStream((QString *)&local_28);
+  if (param_1) {
+    iVar2 = "true";
+  }
+  else {
+    iVar2 = "false";
+  }
+  QTextStream::operator<<(local_28,(iVar4 + iVar2));
+  if (local_28[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_28,' ');
+  }
+  iVar4 = *(int *)(local_28 + 0xc);
+  if (iVar4 + -1 == 0) {
+    this_00 = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar5 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_2c != 1) || (piVar3 = (int *)local_2c[3], piVar3 != local_2c + 4)) {
+        QByteArray::realloc((int)&local_2c);
+        piVar3 = (int *)local_2c[3];
+      }
+      qt_message_output(uVar5,piVar3);
+      this_00 = local_28;
+      if (iVar4 + -1 == 0) {
+        qFree(local_2c);
+        this_00 = local_28;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar3 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  if (param_1) {
+    iVar4 = MAbstractLayoutPolicy::indexOf(*(QGraphicsLayoutItem **)(this + 0x20));
+    if (iVar4 == -1) {
+      iVar4 = *(int *)(this + 0x28);
+      if (iVar4 != 0) {
+        iVar4 = iVar4 + 0x10;
+      }
+      (**(code **)(**(int **)(this + 0x20) + 0x34))(*(int **)(this + 0x20),iVar4);
+    }
+  }
+  else {
+    SelectionWidget__setSpinner(this,param_1);
+    MAbstractLayoutPolicy::removeItem(*(QGraphicsLayoutItem **)(this + 0x20));
+  }
+  MWidget::setVisible(SUB41(*(this + 0x28),0));
+  return;
+}
+
+// ===== 0002943c SelectionWidget::initWidget()
+
+/* SelectionWidget::initWidget() */
+
+void __thiscall SelectionWidget::SelectionWidget__initWidget(SelectionWidget *this)
+
+{
+  
+  iVar7 = 0x4016c + 0x29454;
+  local_2c = (Data *)QString::fromAscii_helper(("virtual bool SelectionWidget::back()" + 0x84),-1);
+  mDebugStream((QString *)&local_30);
+  iVar5 = *(int *)(local_30 + 0xc);
+  if (iVar5 + -1 == 0) {
+    this_00 = local_30;
+    if (local_30[0x15] != (QTextStream)0x0) {
+      uVar9 = *(local_30 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_34 != 1) || (piVar6 = (int *)local_34[3], piVar6 != local_34 + 4)) {
+        QByteArray::realloc((int)&local_34);
+        piVar6 = (int *)local_34[3];
+      }
+      qt_message_output(uVar9,piVar6);
+      this_00 = local_30;
+      if (iVar5 + -1 == 0) {
+        qFree(local_34);
+        this_00 = local_30;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar6 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  pQVar8 = (QGraphicsItem *)(this + 8);
+  this_01 = operator_new(0x20);
+  HeaderWidget::HeaderWidget__HeaderWidget(this_01,pQVar8);
+  *(HeaderWidget **)(this + 0x2c) = this_01;
+  this_02 = operator_new(0x2c);
+  SelectionModeWidget::SelectionModeWidget__SelectionModeWidget(this_02,pQVar8);
+  *(SelectionModeWidget **)(this + 0x24) = this_02;
+  this_03 = operator_new(0x2c);
+  OperatorContainer::OperatorContainer__OperatorContainer(this_03,pQVar8);
+  *(OperatorContainer **)(this + 0x28) = this_03;
+  this_04 = operator_new(0xc);
+  MLayout::MLayout(this_04,(QGraphicsLayoutItem *)(this + 0x10));
+  (**(code **)(*(int *)this_04 + 0x38))@dynamic_69470,@dynamic_69470,@dynamic_69470,@dynamic_69470,this_04
+  ;
+  pMVar2 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar2,this_04,2);
+  iVar5 = *(int *)(this + 0x2c);
+  iVar11 = *(int *)pMVar2;
+  *(MLinearLayoutPolicy **)(this + 0x20) = pMVar2;
+  if (iVar5 != 0) {
+    iVar5 = iVar5 + 0x10;
+  }
+  (**(code **)(iVar11 + 0x34))(pMVar2,iVar5);
+  piVar6 = *(int **)(this + 0x20);
+  pcVar10 = *(code **)(*piVar6 + 0x34);
+  pMVar3 = operator_new(0x1c);
+  MLabel::MLabel(pMVar3,pQVar8,(MLabelModel *)0x0);
+  iVar5 = "CommonSpacer";
+  pDVar4 = QString("CommonSpacer");
+  MWidgetController::setStyleName((QString *)pMVar3);
+  if (pMVar3 == (MLabel *)0x0) {
+    pMVar3 = (MLabel *)0x0;
+  }
+  else {
+    pMVar3 = pMVar3 + 0x10;
+  }
+  (*pcVar10)(piVar6,pMVar3);
+  iVar11 = *(int *)(this + 0x24);
+  if (iVar11 != 0) {
+    iVar11 = iVar11 + 0x10;
+  }
+  (**(code **)(**(int **)(this + 0x20) + 0x34))(*(int **)(this + 0x20),iVar11);
+  piVar6 = *(int **)(this + 0x20);
+  pcVar10 = *(code **)(*piVar6 + 0x34);
+  pMVar3 = operator_new(0x1c);
+  MLabel::MLabel(pMVar3,pQVar8,(MLabelModel *)0x0);
+  pDVar4 = (Data *)QString::fromAscii_helper((iVar7 + iVar5),-1);
+  MWidgetController::setStyleName((QString *)pMVar3);
+  if (pMVar3 == (MLabel *)0x0) {
+    pMVar3 = (MLabel *)0x0;
+  }
+  else {
+    pMVar3 = pMVar3 + 0x10;
+  }
+  (*pcVar10)(piVar6,pMVar3);
+  iVar5 = SelectionModeWidget::SelectionModeWidget__manualMode();
+  if (iVar5 != 0) {
+    SelectionWidget__showOperatorContainer(this,true);
+    SelectionWidget__setSpinner(this,true);
+  }
+  connect(*(this + 0x24),"2manualSelected()",this,"1manualSelected()",0);
+  iVar5 = "2searchingOperators(bool)";
+  connect(*(this + 0x24),"2automaticSelected()",this,"1automaticSelected()",0);
+  connect(*(this + 0x28),iVar5,this,"1setSpinner(bool)",0);
+  connect(*(this + 0x28),iVar5,*(this + 0x24),
+                   "1disableManualSelection(bool)",0);
+  (**(code **)(*(int *)this + 0xd0))(this);
+  return;
+}
+
+// ===== 00029954 SelectionWidget::SelectionWidget(QGraphicsWidget*)
+
+/* SelectionWidget::SelectionWidget(QGraphicsWidget*) */
+
+SelectionWidget * __thiscall
+SelectionWidget::SelectionWidget__SelectionWidget(SelectionWidget *this,QGraphicsWidget *param_1)
+
+{
+  
+  iVar3 = 0x3fc50 + 0x29970;
+  DcpWidget::DcpWidget((DcpWidget *)this,param_1);
+  iVar2 = "virtual bool SelectionWidget::back()";
+  iVar5 = @vtable for SelectionWidget;
+  *(this + 0x2c) = 0;
+  iVar5 = *(int *)(iVar3 + iVar5);
+  *(this + 0x20) = 0;
+  *(int *)(this + 0x10) = iVar5 + 0x1a8;
+  *(this + 0x24) = 0;
+  *(int *)this = iVar5 + 8;
+  *(int *)(this + 8) = iVar5 + 0x10c;
+  *(this + 0x28) = 0;
+  local_1c = (Data *)QString::fromAscii_helper((iVar3 + iVar2 + 0xa8),-1);
+  mDebugStream((QString *)&local_20);
+  iVar5 = *(int *)(local_20 + 0xc);
+  if (iVar5 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar6 = (int *)local_24[3], piVar6 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar6 = (int *)local_24[3];
+      }
+      qt_message_output(uVar4,piVar6);
+      this_00 = local_20;
+      if (iVar5 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar6 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  SelectionWidget__initWidget(this);
+  return this;
+}
+
+// ===== 00029ba4 SelectionWidget::SelectionWidget(QGraphicsWidget*)
+
+/* SelectionWidget::SelectionWidget(QGraphicsWidget*) */
+
+SelectionWidget * __thiscall
+SelectionWidget::SelectionWidget__SelectionWidget(SelectionWidget *this,QGraphicsWidget *param_1)
+
+{
+  
+  iVar3 = 0x3fa00 + 0x29bc0;
+  DcpWidget::DcpWidget((DcpWidget *)this,param_1);
+  iVar2 = "virtual bool SelectionWidget::back()";
+  iVar5 = @vtable for SelectionWidget;
+  *(this + 0x2c) = 0;
+  iVar5 = *(int *)(iVar3 + iVar5);
+  *(this + 0x20) = 0;
+  *(int *)(this + 0x10) = iVar5 + 0x1a8;
+  *(this + 0x24) = 0;
+  *(int *)this = iVar5 + 8;
+  *(int *)(this + 8) = iVar5 + 0x10c;
+  *(this + 0x28) = 0;
+  local_1c = (Data *)QString::fromAscii_helper((iVar3 + iVar2 + 0xa8),-1);
+  mDebugStream((QString *)&local_20);
+  iVar5 = *(int *)(local_20 + 0xc);
+  if (iVar5 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar6 = (int *)local_24[3], piVar6 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar6 = (int *)local_24[3];
+      }
+      qt_message_output(uVar4,piVar6);
+      this_00 = local_20;
+      if (iVar5 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar6 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  SelectionWidget__initWidget(this);
+  return this;
+}
+
+// ===== 00029df4 non-virtual thunk to SelectionWidget::~SelectionWidget()
+
+/* non-virtual thunk to SelectionWidget::~SelectionWidget() */
+
+void __thiscall
+SelectionWidget::non_virtual_thunk_to_SelectionWidget__D_SelectionWidget(SelectionWidget *this)
+
+{
+  SelectionWidget__D_SelectionWidget(this + -0x10);
+  return;
+}
+
+// ===== 00029dfc non-virtual thunk to SelectionWidget::~SelectionWidget()
+
+/* non-virtual thunk to SelectionWidget::~SelectionWidget() */
+
+void __thiscall
+SelectionWidget::non_virtual_thunk_to_SelectionWidget__D_SelectionWidget(SelectionWidget *this)
+
+{
+  SelectionWidget__D_SelectionWidget(this + -8);
+  return;
+}
+
+// ===== 00029e04 SelectionWidget::~SelectionWidget()
+
+/* SelectionWidget::~SelectionWidget() */
+
+SelectionWidget * __thiscall
+SelectionWidget::SelectionWidget__D_SelectionWidget(SelectionWidget *this)
+
+{
+  
+  iVar3 = *(int *)(0x3f79c + 0x29e24 + @vtable for SelectionWidget);
+  iVar5 = 0x3f79c + 0x29e24 + "virtual bool SelectionWidget::back()";
+  *(int *)(this + 0x10) = iVar3 + 0x1a8;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x10c;
+  local_1c = (Data *)QString::fromAscii_helper((iVar5 + 0xdc),-1);
+  mDebugStream((QString *)&local_20);
+  iVar3 = *(int *)(local_20 + 0xc);
+  if (iVar3 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar2 = (int *)local_24[3], piVar2 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar2 = (int *)local_24[3];
+      }
+      qt_message_output(uVar4,piVar2);
+      this_00 = local_20;
+      if (iVar3 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar2 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  SelectionWidget__showOperatorContainer(this,true);
+  DcpWidget::~DcpWidget((DcpWidget *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0002a050 non-virtual thunk to SelectionWidget::~SelectionWidget()
+
+/* non-virtual thunk to SelectionWidget::~SelectionWidget() */
+
+void __thiscall
+SelectionWidget::non_virtual_thunk_to_SelectionWidget__D_SelectionWidget(SelectionWidget *this)
+
+{
+  SelectionWidget__D_SelectionWidget(this + -0x10);
+  return;
+}
+
+// ===== 0002a058 non-virtual thunk to SelectionWidget::~SelectionWidget()
+
+/* non-virtual thunk to SelectionWidget::~SelectionWidget() */
+
+void __thiscall
+SelectionWidget::non_virtual_thunk_to_SelectionWidget__D_SelectionWidget(SelectionWidget *this)
+
+{
+  SelectionWidget__D_SelectionWidget(this + -8);
+  return;
+}
+
+// ===== 0002a060 SelectionWidget::~SelectionWidget()
+
+/* SelectionWidget::~SelectionWidget() */
+
+SelectionWidget * __thiscall
+SelectionWidget::SelectionWidget__D_SelectionWidget(SelectionWidget *this)
+
+{
+  
+  iVar3 = *(int *)(0x3f540 + 0x2a080 + @vtable for SelectionWidget);
+  iVar5 = 0x3f540 + 0x2a080 + "virtual bool SelectionWidget::back()";
+  *(int *)(this + 0x10) = iVar3 + 0x1a8;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x10c;
+  local_1c = (Data *)QString::fromAscii_helper((iVar5 + 0xdc),-1);
+  mDebugStream((QString *)&local_20);
+  iVar3 = *(int *)(local_20 + 0xc);
+  if (iVar3 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar2 = (int *)local_24[3], piVar2 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar2 = (int *)local_24[3];
+      }
+      qt_message_output(uVar4,piVar2);
+      this_00 = local_20;
+      if (iVar3 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar2 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  SelectionWidget__showOperatorContainer(this,true);
+  DcpWidget::~DcpWidget((DcpWidget *)this);
+  return this;
+}
+
+// ===== 0002a2a4 SelectionWidget::~SelectionWidget()
+
+/* SelectionWidget::~SelectionWidget() */
+
+SelectionWidget * __thiscall
+SelectionWidget::SelectionWidget__D_SelectionWidget(SelectionWidget *this)
+
+{
+  
+  iVar3 = *(int *)(0x3f2fc + 0x2a2c4 + @vtable for SelectionWidget);
+  iVar5 = 0x3f2fc + 0x2a2c4 + "virtual bool SelectionWidget::back()";
+  *(int *)(this + 0x10) = iVar3 + 0x1a8;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x10c;
+  local_1c = (Data *)QString::fromAscii_helper((iVar5 + 0xdc),-1);
+  mDebugStream((QString *)&local_20);
+  iVar3 = *(int *)(local_20 + 0xc);
+  if (iVar3 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar2 = (int *)local_24[3], piVar2 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar2 = (int *)local_24[3];
+      }
+      qt_message_output(uVar4,piVar2);
+      this_00 = local_20;
+      if (iVar3 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar2 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  SelectionWidget__showOperatorContainer(this,true);
+  DcpWidget::~DcpWidget((DcpWidget *)this);
+  return this;
+}
+
+// ===== 0002a4e8 SelectionWidget::automaticSelected()
+
+/* SelectionWidget::automaticSelected() */
+
+void __thiscall SelectionWidget::SelectionWidget__automaticSelected(SelectionWidget *this)
+
+{
+  
+  local_1c = (Data *)QString::fromAscii_helper((0x3f0b8 + "virtual bool SelectionWidget::back()" + 0x2a610),-1);
+  mDebugStream((QString *)&local_20);
+  iVar4 = *(int *)(local_20 + 0xc);
+  if (iVar4 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar3 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar2 = (int *)local_24[3], piVar2 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar2 = (int *)local_24[3];
+      }
+      qt_message_output(uVar3,piVar2);
+      this_00 = local_20;
+      if (iVar4 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar2 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  SelectionWidget__showOperatorContainer(this,false);
+  OperatorContainer::OperatorContainer__automaticSelectionActivated
+            (*(OperatorContainer **)(this + 0x28));
+  return;
+}
+
+// ===== 0002a6f0 SelectionWidget::manualSelected()
+
+/* SelectionWidget::manualSelected() */
+
+void __thiscall SelectionWidget::SelectionWidget__manualSelected(SelectionWidget *this)
+
+{
+  
+  local_1c = (Data *)QString::fromAscii_helper((0x3eeb0 + "virtual bool SelectionWidget::back()" + 0x2a844),-1);
+  mDebugStream((QString *)&local_20);
+  iVar4 = *(int *)(local_20 + 0xc);
+  if (iVar4 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar3 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar2 = (int *)local_24[3], piVar2 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar2 = (int *)local_24[3];
+      }
+      qt_message_output(uVar3,piVar2);
+      this_00 = local_20;
+      if (iVar4 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar2 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  SelectionWidget__showOperatorContainer(this,true);
+  OperatorContainer::OperatorContainer__manualSelectionActivated
+            (*(OperatorContainer **)(this + 0x28));
+  return;
+}
+

@@ -1,0 +1,184 @@
+// ===== 00009c24 non-virtual thunk to DevModeMain::~DevModeMain()
+
+/* non-virtual thunk to DevModeMain::~DevModeMain() */
+
+void __thiscall DevModeMain::non_virtual_thunk_to_DevModeMain__D_DevModeMain(DevModeMain *this)
+
+{
+  DevModeMain__D_DevModeMain(this + -0x10);
+  return;
+}
+
+// ===== 00009c2c non-virtual thunk to DevModeMain::~DevModeMain()
+
+/* non-virtual thunk to DevModeMain::~DevModeMain() */
+
+void __thiscall DevModeMain::non_virtual_thunk_to_DevModeMain__D_DevModeMain(DevModeMain *this)
+
+{
+  DevModeMain__D_DevModeMain(this + -8);
+  return;
+}
+
+// ===== 00009c34 DevModeMain::~DevModeMain()
+
+/* DevModeMain::~DevModeMain() */
+
+DevModeMain * __thiscall DevModeMain::DevModeMain__D_DevModeMain(DevModeMain *this)
+
+{
+  
+  iVar1 = *(int *)(0x10ca4 + 0x9c4c + @vtable for DevModeMain);
+  *(int *)(this + 0x10) = iVar1 + 0x1a8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x10c;
+  DcpWidget::~DcpWidget((DcpWidget *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00009c84 non-virtual thunk to DevModeMain::~DevModeMain()
+
+/* non-virtual thunk to DevModeMain::~DevModeMain() */
+
+void __thiscall DevModeMain::non_virtual_thunk_to_DevModeMain__D_DevModeMain(DevModeMain *this)
+
+{
+  DevModeMain__D_DevModeMain(this + -0x10);
+  return;
+}
+
+// ===== 00009c8c non-virtual thunk to DevModeMain::~DevModeMain()
+
+/* non-virtual thunk to DevModeMain::~DevModeMain() */
+
+void __thiscall DevModeMain::non_virtual_thunk_to_DevModeMain__D_DevModeMain(DevModeMain *this)
+
+{
+  DevModeMain__D_DevModeMain(this + -8);
+  return;
+}
+
+// ===== 00009c94 DevModeMain::~DevModeMain()
+
+/* DevModeMain::~DevModeMain() */
+
+DevModeMain * __thiscall DevModeMain::DevModeMain__D_DevModeMain(DevModeMain *this)
+
+{
+  
+  iVar1 = *(int *)(0x10c44 + 0x9cac + @vtable for DevModeMain);
+  *(int *)(this + 0x10) = iVar1 + 0x1a8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x10c;
+  DcpWidget::~DcpWidget((DcpWidget *)this);
+  return this;
+}
+
+// ===== 00009cdc DevModeMain::~DevModeMain()
+
+/* DevModeMain::~DevModeMain() */
+
+DevModeMain * __thiscall DevModeMain::DevModeMain__D_DevModeMain(DevModeMain *this)
+
+{
+  
+  iVar1 = *(int *)(0x10bfc + 0x9cf4 + @vtable for DevModeMain);
+  *(int *)(this + 0x10) = iVar1 + 0x1a8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x10c;
+  DcpWidget::~DcpWidget((DcpWidget *)this);
+  return this;
+}
+
+// ===== 00009d24 DevModeMain::initMain()
+
+/* DevModeMain::initMain() */
+
+void __thiscall DevModeMain::DevModeMain__initMain(DevModeMain *this)
+
+{
+  
+  iVar6 = 0x10bac + 0x9d44;
+  QByteArray::QByteArray((QByteArray *)&local_24,"UTF-8");
+  uVar2 = QTextCodec::codecForName((QByteArray *)&local_24);
+  **(undefined4 **)@QString::codecForCStrings = uVar2;
+  this_00 = operator_new(0x1c);
+  MLabel::MLabel(this_00,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  iVar5 = "CommonHeaderInverted";
+  *(MLabel **)(this + 0x28) = this_00;
+  local_1c = (Data *)QString::fromAscii_helper((iVar6 + iVar5),-1);
+  MWidgetController::setStyleName((QString *)this_00);
+  pQVar3 = operator_new(0x1c);
+  MSeparator::MSeparator((MSeparator *)pQVar3,0,1);
+  local_20 = QString("CommonHeaderDividerInverted");
+  MWidgetController::setStyleName(pQVar3);
+  this_01 = operator_new(0x48);
+  DevModeWidget::DevModeWidget__DevModeWidget(this_01,this,(QGraphicsWidget *)0x0);
+  *(DevModeWidget **)(this + 0x20) = this_01;
+  pQVar4 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar4,2,0);
+  QGraphicsLayout::setContentsMargins(@dynamic_1a7b8,@dynamic_1a7b8,@dynamic_1a7b8,@dynamic_1a7b8);
+  QGraphicsLinearLayout::setSpacing(@dynamic_1a7b8);
+  QGraphicsLinearLayout::insertItem((int)pQVar4,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem((int)pQVar4,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::setItemSpacing((int)pQVar4,18.0);
+  QGraphicsLinearLayout::insertItem((int)pQVar4,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertStretch((int)pQVar4,-1);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  (**(code **)(*(int *)this + 0xd0))(this);
+  return;
+}
+
+// ===== 0000a024 DevModeMain::DevModeMain(QGraphicsWidget*)
+
+/* DevModeMain::DevModeMain(QGraphicsWidget*) */
+
+DevModeMain * __thiscall
+DevModeMain::DevModeMain__DevModeMain(DevModeMain *this,QGraphicsWidget *param_1)
+
+{
+  
+  iVar1 = 0x108ac;
+  DcpWidget::DcpWidget((DcpWidget *)this,param_1);
+  iVar1 = *(int *)(iVar1 + 0xa044 + @vtable for DevModeMain);
+  *(int *)(this + 0x10) = iVar1 + 0x1a8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x10c;
+  DevModeMain__initMain(this);
+  return this;
+}
+
+// ===== 0000a088 DevModeMain::DevModeMain(QGraphicsWidget*)
+
+/* DevModeMain::DevModeMain(QGraphicsWidget*) */
+
+DevModeMain * __thiscall
+DevModeMain::DevModeMain__DevModeMain(DevModeMain *this,QGraphicsWidget *param_1)
+
+{
+  
+  iVar1 = 0x10848;
+  DcpWidget::DcpWidget((DcpWidget *)this,param_1);
+  iVar1 = *(int *)(iVar1 + 0xa0a8 + @vtable for DevModeMain);
+  *(int *)(this + 0x10) = iVar1 + 0x1a8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x10c;
+  DevModeMain__initMain(this);
+  return this;
+}
+
+// ===== 0000a0ec DevModeMain::retranslateUi()
+
+/* DevModeMain::retranslateUi() */
+
+void __thiscall DevModeMain::DevModeMain__retranslateUi(DevModeMain *this)
+
+{
+  
+  pQVar2 = *(QString **)(this + 0x28);
+  qtTrId(&local_14,0x107e4 + 0xa10c + "qtn_devmode_appname");
+  MLabel::setText(pQVar2);
+  return;
+}
+

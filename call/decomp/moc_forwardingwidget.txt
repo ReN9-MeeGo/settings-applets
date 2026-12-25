@@ -1,0 +1,226 @@
+// ===== 00051fb8 ForwardingWidget::metaObject() const
+
+/* ForwardingWidget::metaObject() const */
+
+int __thiscall ForwardingWidget::ForwardingWidget__metaObject(ForwardingWidget *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x1d950 + 0x51fd0 + @ForwardingWidget::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00051ff8 ForwardingWidget::initContainer()
+
+/* ForwardingWidget::initContainer() */
+
+void __thiscall ForwardingWidget::ForwardingWidget__initContainer(ForwardingWidget *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1d910 + 0x52010 + @ForwardingWidget::staticMetaObject),1,(void **)0x0
+            );
+  return;
+}
+
+// ===== 0005202c ForwardingWidget::initFinished()
+
+/* ForwardingWidget::initFinished() */
+
+void __thiscall ForwardingWidget::ForwardingWidget__initFinished(ForwardingWidget *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1d8dc + 0x52044 + @ForwardingWidget::staticMetaObject),0,(void **)0x0
+            );
+  return;
+}
+
+// ===== 00052060 ForwardingWidget::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ForwardingWidget::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ForwardingWidget::ForwardingWidget__qt_metacall
+          (ForwardingWidget *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar3 = DcpWidget::qt_metacall();
+  if (iVar3 < 0) {
+    return iVar3;
+  }
+  if (param_2 != 0) {
+    return iVar3;
+  }
+  switch(iVar3) {
+  case 0:
+    ForwardingWidget__initFinished(this);
+    break;
+  case 1:
+    ForwardingWidget__initContainer(this);
+    break;
+  case 2:
+    ForwardingWidget__doCheckCompleted
+              (this,**(undefined4 **)(param_4 + 4),**(undefined1 **)(param_4 + 8),
+               *(param_4 + 0xc),**(undefined4 **)(param_4 + 0x10),
+               **(undefined1 **)(param_4 + 0x14));
+    break;
+  case 3:
+    puVar4 = *(undefined4 **)(param_4 + 8);
+    local_2c = *puVar4;
+    local_28 = puVar4[1];
+    local_24 = puVar4[2];
+    local_20 = (Data *)puVar4[3];
+    uVar1 = **(undefined1 **)(param_4 + 4);
+    local_1c = puVar4[4];
+    ForwardingWidget__doActivateCompleted(this,uVar1,&local_2c);
+  default:
+switchD_00052090_default:
+    break;
+  case 4:
+    puVar4 = *(undefined4 **)(param_4 + 8);
+    local_40 = *puVar4;
+    local_3c = puVar4[1];
+    local_38 = puVar4[2];
+    local_34 = (Data *)puVar4[3];
+    uVar1 = **(undefined1 **)(param_4 + 4);
+    local_30 = puVar4[4];
+    ForwardingWidget__doCancelCompleted(this,uVar1,&local_40);
+    if (iVar5 + -1 == 0) {
+      QString::free(local_34);
+      return iVar3 + -0xc;
+    }
+    goto switchD_00052090_default;
+  case 5:
+    ForwardingWidget__doDeactivateDivert(this,**(undefined4 **)(param_4 + 4));
+    break;
+  case 6:
+    ForwardingWidget__doActivateDivert
+              (this,**(undefined4 **)(param_4 + 4),*(param_4 + 8),
+               **(undefined4 **)(param_4 + 0xc));
+    break;
+  case 7:
+    ForwardingWidget__doInitStarted(this);
+    break;
+  case 8:
+    ForwardingWidget__doInitFinished(this);
+    break;
+  case 9:
+    ForwardingWidget__checkConditionalDivertStates(this);
+    break;
+  case 10:
+    ForwardingWidget__checkUnconditionalDivertState(this);
+    break;
+  case 0xb:
+    ForwardingWidget__initActions(this);
+  }
+  return iVar3 + -0xc;
+}
+
+// ===== 0005231c ForwardingWidget::qt_metacast(char const*)
+
+/* ForwardingWidget::qt_metacast(char const*) */
+
+void __thiscall
+ForwardingWidget::ForwardingWidget__qt_metacast(ForwardingWidget *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x1d5ec + 0x52334 + "ForwardingWidget"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_0006ff08)(this,param_1);
+  return;
+}
+
+// ===== 00052368 non-virtual thunk to ForwardingWidget::~ForwardingWidget()
+
+/* non-virtual thunk to ForwardingWidget::~ForwardingWidget() */
+
+void __thiscall
+ForwardingWidget::non_virtual_thunk_to_ForwardingWidget__D_ForwardingWidget(ForwardingWidget *this)
+
+{
+  ForwardingWidget__D_ForwardingWidget(this + -0x10);
+  return;
+}
+
+// ===== 00052370 non-virtual thunk to ForwardingWidget::~ForwardingWidget()
+
+/* non-virtual thunk to ForwardingWidget::~ForwardingWidget() */
+
+void __thiscall
+ForwardingWidget::non_virtual_thunk_to_ForwardingWidget__D_ForwardingWidget(ForwardingWidget *this)
+
+{
+  ForwardingWidget__D_ForwardingWidget(this + -8);
+  return;
+}
+
+// ===== 00052378 ForwardingWidget::~ForwardingWidget()
+
+/* ForwardingWidget::~ForwardingWidget() */
+
+ForwardingWidget * __thiscall
+ForwardingWidget::ForwardingWidget__D_ForwardingWidget(ForwardingWidget *this)
+
+{
+  
+  iVar1 = *(int *)(0x1d590 + 0x52390 + @vtable for ForwardingWidget);
+  *(int *)(this + 0x10) = iVar1 + 0x1a8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x10c;
+  DcpWidget::~DcpWidget((DcpWidget *)this);
+  return this;
+}
+
+// ===== 000523c0 non-virtual thunk to ForwardingWidget::~ForwardingWidget()
+
+/* non-virtual thunk to ForwardingWidget::~ForwardingWidget() */
+
+void __thiscall
+ForwardingWidget::non_virtual_thunk_to_ForwardingWidget__D_ForwardingWidget(ForwardingWidget *this)
+
+{
+  ForwardingWidget__D_ForwardingWidget(this + -0x10);
+  return;
+}
+
+// ===== 000523c8 non-virtual thunk to ForwardingWidget::~ForwardingWidget()
+
+/* non-virtual thunk to ForwardingWidget::~ForwardingWidget() */
+
+void __thiscall
+ForwardingWidget::non_virtual_thunk_to_ForwardingWidget__D_ForwardingWidget(ForwardingWidget *this)
+
+{
+  ForwardingWidget__D_ForwardingWidget(this + -8);
+  return;
+}
+
+// ===== 000523d0 ForwardingWidget::~ForwardingWidget()
+
+/* ForwardingWidget::~ForwardingWidget() */
+
+ForwardingWidget * __thiscall
+ForwardingWidget::ForwardingWidget__D_ForwardingWidget(ForwardingWidget *this)
+
+{
+  
+  iVar1 = *(int *)(0x1d538 + 0x523e8 + @vtable for ForwardingWidget);
+  *(int *)(this + 0x10) = iVar1 + 0x1a8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x10c;
+  DcpWidget::~DcpWidget((DcpWidget *)this);
+  operator_delete(this);
+  return this;
+}
+

@@ -1,0 +1,1235 @@
+// ===== 0001234c FUN_0001234c
+
+void FUN_0001234c(void)
+
+{
+  
+  iVar5 = @QString::~QString();
+  iVar2 = 0x1f33c + 0x12364;
+  uVar1 = QString::fromAscii_helper("FullEventBanner",-1);
+  uVar4 = *(iVar2 + iVar5);
+  uVar3 = *@data_31d88;
+  iVar5 = &bss_31dc0;
+  *&bss_31dc0 = uVar1;
+  __aeabi_atexit(iVar5,uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("ShortEventBanner",-1);
+  *(iVar5 + 4) = uVar1;
+  __aeabi_atexit((iVar5 + 4),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("PrivateEventBanner",-1);
+  *(iVar5 + 8) = uVar1;
+  __aeabi_atexit((iVar5 + 8),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("InformationBanner",-1);
+  *(iVar5 + 0xc) = uVar1;
+  __aeabi_atexit((iVar5 + 0xc),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("LockScreenEventBanner",-1);
+  *(iVar5 + 0x10) = uVar1;
+  __aeabi_atexit((iVar5 + 0x10),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("SystemBanner",-1);
+  *(iVar5 + 0x14) = uVar1;
+  __aeabi_atexit((iVar5 + 0x14),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("GenericBanner",-1);
+  *(iVar5 + 0x18) = uVar1;
+  __aeabi_atexit((iVar5 + 0x18),uVar4,uVar3);
+  return;
+}
+
+// ===== 000124b4 SimLogic::~SimLogic()
+
+/* SimLogic::~SimLogic() */
+
+SimLogic * __thiscall SimLogic::SimLogic__D_SimLogic(SimLogic *this)
+
+{
+  
+  iVar2 = 0x1f1cc + 0x124d4 + "void PinQueryInterface::ChangePinCode()";
+  *(int *)this = *(int *)(0x1f1cc + 0x124d4 + @vtable for SimLogic) + 8;
+  local_1c = (Data *)QString::fromAscii_helper((iVar2 + 0x80),-1);
+  mDebugStream(aQStack_20);
+  QDebug::QDebug__D_QDebug((QDebug *)aQStack_20);
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00012588 SimLogic::~SimLogic()
+
+/* SimLogic::~SimLogic() */
+
+SimLogic * __thiscall SimLogic::SimLogic__D_SimLogic(SimLogic *this)
+
+{
+  
+  iVar2 = 0x1f0f8 + 0x125a8 + "void PinQueryInterface::ChangePinCode()";
+  *(int *)this = *(int *)(0x1f0f8 + 0x125a8 + @vtable for SimLogic) + 8;
+  local_1c = (Data *)QString::fromAscii_helper((iVar2 + 0x80),-1);
+  mDebugStream(aQStack_20);
+  QDebug::QDebug__D_QDebug((QDebug *)aQStack_20);
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 00012654 SimLogic::~SimLogic()
+
+/* SimLogic::~SimLogic() */
+
+SimLogic * __thiscall SimLogic::SimLogic__D_SimLogic(SimLogic *this)
+
+{
+  
+  iVar2 = 0x1f02c + 0x12674 + "void PinQueryInterface::ChangePinCode()";
+  *(int *)this = *(int *)(0x1f02c + 0x12674 + @vtable for SimLogic) + 8;
+  local_1c = (Data *)QString::fromAscii_helper((iVar2 + 0x80),-1);
+  mDebugStream(aQStack_20);
+  QDebug::QDebug__D_QDebug((QDebug *)aQStack_20);
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 00012720 SimLogic::onSimSecurityStatusComplete(Cellular::SIM::SIMSecurity::PINQuery, Cellular::SIM::SIMError)
+
+/* SimLogic::onSimSecurityStatusComplete(Cellular::SIM::SIMSecurity::PINQuery,
+   Cellular::SIM::SIMError) */
+
+void __thiscall
+SimLogic::SimLogic__onSimSecurityStatusComplete(SimLogic *this,int param_2,int param_3)
+
+{
+  
+  iVar2 = 0x1ef68 + 0x12738;
+  local_2c = (Data *)QString::fromAscii_helper(("void PinQueryInterface::ChangePinCode()" + 0xa0),-1);
+  mDebugStream((QString *)&local_30);
+  QTextStream::operator<<(local_30,param_2);
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  QTextStream::operator<<(local_30,param_3);
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  this_00 = local_30;
+  QString::fromAscii(&local_40,"is locked:");
+  QTextStream::operator<<(this_00,(QString *)&local_40);
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  if (this[0x20] == (SimLogic)0x0) {
+    iVar4 = "false";
+  }
+  else {
+    iVar4 = "true";
+  }
+  QTextStream::operator<<(local_30,(iVar2 + iVar4));
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_30);
+  if (param_3 == 0) {
+    pSVar3 = *(SimContainer **)(this + 8);
+    local_38 = QString("");
+    SimContainer::SimContainer__showErrorItem(pSVar3,(QString *)&local_38);
+    if (param_2 == 0) {
+      SimContainer::SimContainer__showPinRequestItem(*(SimContainer **)(this + 8),true);
+      SimContainer::SimContainer__setPinRequestState(SUB41(*(this + 8),0));
+    }
+    else if (param_2 == 1) {
+      SimContainer::SimContainer__showPinRequestItem(*(SimContainer **)(this + 8),true);
+      SimContainer::SimContainer__setPinRequestState(SUB41(*(this + 8),0));
+    }
+    else {
+      pSVar3 = *(SimContainer **)(this + 8);
+      qtTrId(aQStack_3c,**(int **)@DcpSim::SimErrorText);
+      SimContainer::SimContainer__showErrorItem(pSVar3,aQStack_3c);
+      QString::QString__D_QString(aQStack_3c);
+    }
+  }
+  else if ((this[0x20] == (SimLogic)0x0) || (param_3 != 5)) {
+    pSVar3 = *(SimContainer **)(this + 8);
+    qtTrId(&local_34,**(int **)@DcpSim::SimErrorText);
+    SimContainer::SimContainer__showErrorItem(pSVar3,(QString *)&local_34);
+  }
+  return;
+}
+
+// ===== 00012a8c SimLogic::onChangePinRequested()
+
+/* SimLogic::onChangePinRequested() */
+
+void __thiscall SimLogic::SimLogic__onChangePinRequested(SimLogic *this)
+
+{
+  
+  iVar7 = "void PinQueryInterface::ChangePinCode()";
+  iVar6 = 0x1ebfc + 0x12aa4;
+  local_24 = (Data *)QString::fromAscii_helper(("void PinQueryInterface::ChangePinCode()" + 0x10c),-1);
+  mDebugStream(aQStack_28);
+  QDebug::QDebug__D_QDebug((QDebug *)aQStack_28);
+  local_34 = (Data *)QString::fromAscii_helper((iVar6 + iVar7 + 0x134),-1);
+  mDebugStream((QString *)&local_38);
+  iVar5 = QDBusAbstractInterface::isValid();
+  if (iVar5 == 0) {
+    iVar5 = "false";
+  }
+  else {
+    iVar5 = "true";
+  }
+  QTextStream::operator<<(local_38,(iVar6 + iVar5));
+  if (local_38[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_38,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_38);
+  iVar5 = QDBusAbstractInterface::isValid();
+  if (iVar5 == 0) {
+    pQVar3 = operator_new(0x18);
+    local_3c = 2;
+    QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+    piVar4 = *(int **)@QString::shared_null;
+    *(int **)(pQVar3 + 8) = piVar4;
+    pQVar3[0x15] = (QTextStream)0x1;
+    *(pQVar3 + 0xc) = 1;
+    *(pQVar3 + 0x10) = 1;
+    pQVar3[0x14] = (QTextStream)0x1;
+    local_30 = pQVar3;
+    QString::fromAscii(&local_40,iVar6 + iVar7 + 0x10c);
+    QTextStream::operator<<(pQVar3,(QString *)&local_40);
+    if (iVar7 + -1 == 0) {
+      QString::free(local_40);
+      QVar1 = local_30[0x14];
+    }
+    else {
+      QVar1 = local_30[0x14];
+    }
+    if (QVar1 != (QTextStream)0x0) {
+      QTextStream::operator<<(local_30,' ');
+    }
+    pQVar3 = local_30;
+    QString::fromAscii(&local_44,"No interface to PIN query!");
+    QTextStream::operator<<(pQVar3,(QString *)&local_44);
+    if (iVar7 + -1 == 0) {
+      QString::free(local_44);
+      QVar1 = local_30[0x14];
+    }
+    else {
+      QVar1 = local_30[0x14];
+    }
+    if (QVar1 == (QTextStream)0x0) {
+      QDebug::QDebug__D_QDebug((QDebug *)&local_30);
+    }
+    else {
+      QTextStream::operator<<(local_30,' ');
+      QDebug::QDebug__D_QDebug((QDebug *)&local_30);
+    }
+  }
+  else {
+    this_00 = *(PinQueryInterface **)(this + 0x18);
+    local_2c = QString("ChangePinCode");
+    PinQueryInterface::PinQueryInterface__ChangePinCode(this_00);
+  }
+  return;
+}
+
+// ===== 00012e20 SimLogic::onUnlockRequested()
+
+/* SimLogic::onUnlockRequested() */
+
+void __thiscall SimLogic::SimLogic__onUnlockRequested(SimLogic *this)
+
+{
+  
+  iVar7 = "void PinQueryInterface::ChangePinCode()";
+  iVar6 = 0x1e868 + 0x12e38;
+  local_24 = (Data *)QString::fromAscii_helper(("void PinQueryInterface::ChangePinCode()" + 0x158),-1);
+  mDebugStream(aQStack_28);
+  QDebug::QDebug__D_QDebug((QDebug *)aQStack_28);
+  local_34 = (Data *)QString::fromAscii_helper((iVar6 + iVar7 + 0x134),-1);
+  mDebugStream((QString *)&local_38);
+  iVar5 = QDBusAbstractInterface::isValid();
+  if (iVar5 == 0) {
+    iVar5 = "false";
+  }
+  else {
+    iVar5 = "true";
+  }
+  QTextStream::operator<<(local_38,(iVar6 + iVar5));
+  if (local_38[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_38,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_38);
+  iVar5 = QDBusAbstractInterface::isValid();
+  if (iVar5 == 0) {
+    pQVar3 = operator_new(0x18);
+    local_3c = 2;
+    QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+    piVar4 = *(int **)@QString::shared_null;
+    *(int **)(pQVar3 + 8) = piVar4;
+    pQVar3[0x15] = (QTextStream)0x1;
+    *(pQVar3 + 0xc) = 1;
+    *(pQVar3 + 0x10) = 1;
+    pQVar3[0x14] = (QTextStream)0x1;
+    local_30 = pQVar3;
+    QString::fromAscii(&local_40,iVar6 + iVar7 + 0x158);
+    QTextStream::operator<<(pQVar3,(QString *)&local_40);
+    if (iVar7 + -1 == 0) {
+      QString::free(local_40);
+      QVar1 = local_30[0x14];
+    }
+    else {
+      QVar1 = local_30[0x14];
+    }
+    if (QVar1 != (QTextStream)0x0) {
+      QTextStream::operator<<(local_30,' ');
+    }
+    pQVar3 = local_30;
+    QString::fromAscii(&local_44,"No interface to PIN query!");
+    QTextStream::operator<<(pQVar3,(QString *)&local_44);
+    if (iVar7 + -1 == 0) {
+      QString::free(local_44);
+      QVar1 = local_30[0x14];
+    }
+    else {
+      QVar1 = local_30[0x14];
+    }
+    if (QVar1 == (QTextStream)0x0) {
+      QDebug::QDebug__D_QDebug((QDebug *)&local_30);
+    }
+    else {
+      QTextStream::operator<<(local_30,' ');
+      QDebug::QDebug__D_QDebug((QDebug *)&local_30);
+    }
+  }
+  else {
+    this_00 = *(PinQueryInterface **)(this + 0x18);
+    local_2c = QString("SimLockUnlock");
+    PinQueryInterface::PinQueryInterface__SimLockUnlock(this_00);
+  }
+  return;
+}
+
+// ===== 000131b4 SimLogic::onEnablePinRequested(bool)
+
+/* SimLogic::onEnablePinRequested(bool) */
+
+void __thiscall SimLogic::SimLogic__onEnablePinRequested(SimLogic *this,bool param_1)
+
+{
+  
+  iVar7 = "void PinQueryInterface::ChangePinCode()";
+  iVar5 = 0x1e4d4 + 0x131cc;
+  local_2c = (Data *)QString::fromAscii_helper(("void PinQueryInterface::ChangePinCode()" + 0x17c),-1);
+  mDebugStream((QString *)&local_30);
+  if (param_1) {
+    iVar6 = "true";
+  }
+  else {
+    iVar6 = "false";
+  }
+  QTextStream::operator<<(local_30,(iVar5 + iVar6));
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_30);
+  local_3c = (Data *)QString::fromAscii_helper((iVar5 + iVar7 + 0x134),-1);
+  mDebugStream((QString *)&local_40);
+  iVar6 = QDBusAbstractInterface::isValid();
+  if (iVar6 == 0) {
+    iVar6 = "false";
+  }
+  else {
+    iVar6 = "true";
+  }
+  QTextStream::operator<<(local_40,(iVar5 + iVar6));
+  if (local_40[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_40,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_40);
+  iVar6 = QDBusAbstractInterface::isValid();
+  if (iVar6 == 0) {
+    pQVar3 = operator_new(0x18);
+    local_44 = 2;
+    QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+    piVar4 = *(int **)@QString::shared_null;
+    *(int **)(pQVar3 + 8) = piVar4;
+    pQVar3[0x15] = (QTextStream)0x1;
+    *(pQVar3 + 0xc) = 1;
+    *(pQVar3 + 0x10) = 1;
+    pQVar3[0x14] = (QTextStream)0x1;
+    local_38 = pQVar3;
+    QString::fromAscii(&local_48,iVar5 + iVar7 + 0x17c);
+    QTextStream::operator<<(pQVar3,(QString *)&local_48);
+    if (iVar7 + -1 == 0) {
+      QString::free(local_48);
+      QVar1 = local_38[0x14];
+    }
+    else {
+      QVar1 = local_38[0x14];
+    }
+    if (QVar1 != (QTextStream)0x0) {
+      QTextStream::operator<<(local_38,' ');
+    }
+    pQVar3 = local_38;
+    QString::fromAscii(&local_4c,"No interface to PIN query!");
+    QTextStream::operator<<(pQVar3,(QString *)&local_4c);
+    if (iVar7 + -1 == 0) {
+      QString::free(local_4c);
+      QVar1 = local_38[0x14];
+    }
+    else {
+      QVar1 = local_38[0x14];
+    }
+    if (QVar1 == (QTextStream)0x0) {
+      QDebug::QDebug__D_QDebug((QDebug *)&local_38);
+    }
+    else {
+      QTextStream::operator<<(local_38,' ');
+      QDebug::QDebug__D_QDebug((QDebug *)&local_38);
+    }
+  }
+  else {
+    this_00 = *(PinQueryInterface **)(this + 0x18);
+    local_34 = QString("EnablePinQuery");
+    PinQueryInterface::PinQueryInterface__EnablePinQuery(this_00,param_1);
+  }
+  return;
+}
+
+// ===== 000135a0 SimLogic::onActivationRequested()
+
+/* SimLogic::onActivationRequested() */
+
+void SimLogic::SimLogic__onActivationRequested(void)
+
+{
+  
+  iVar6 = "void PinQueryInterface::ChangePinCode()";
+  iVar5 = 0x1e0e8 + 0x135b8;
+  local_2c = (Data *)QString::fromAscii_helper(("void PinQueryInterface::ChangePinCode()" + 0x1a8),-1);
+  mDebugStream(aQStack_30);
+  QDebug::QDebug__D_QDebug((QDebug *)aQStack_30);
+  iVar4 = "/com/nokia/cellui/pin";
+  local_38 = QString("com.nokia.cellui.pin");
+  local_3c = (Data *)QString::fromAscii_helper((iVar5 + iVar4),-1);
+  local_40 = QString("com.nokia.cellui.pin.PinCodeQuery");
+  QDBusConnection::systemBus();
+  QDBusInterface::QDBusInterface
+            (aQStack_64,(QString *)&local_38,(QString *)&local_3c,(QString *)&local_40,aQStack_34,
+             (QObject *)0x0);
+  QDBusConnection::~QDBusConnection(aQStack_34);
+  iVar4 = QDBusAbstractInterface::isValid();
+  if (iVar4 == 0) {
+    pQVar3 = operator_new(0x18);
+    local_54 = 2;
+    QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+    piVar7 = *(int **)@QString::shared_null;
+    *(int **)(pQVar3 + 8) = piVar7;
+    pQVar3[0x15] = (QTextStream)0x1;
+    *(pQVar3 + 0xc) = 1;
+    *(pQVar3 + 0x10) = 1;
+    pQVar3[0x14] = (QTextStream)0x1;
+    local_50 = pQVar3;
+    QString::fromAscii(&local_58,iVar5 + iVar6 + 0x1a8);
+    QTextStream::operator<<(pQVar3,(QString *)&local_58);
+    if (iVar6 + -1 == 0) {
+      QString::free(local_58);
+      QVar1 = local_50[0x14];
+    }
+    else {
+      QVar1 = local_50[0x14];
+    }
+    if (QVar1 != (QTextStream)0x0) {
+      QTextStream::operator<<(local_50,' ');
+    }
+    pQVar3 = local_50;
+    QString::fromAscii(&local_5c,"No interface to PIN query!");
+    QTextStream::operator<<(pQVar3,(QString *)&local_5c);
+    if (iVar6 + -1 == 0) {
+      QString::free(local_5c);
+      QVar1 = local_50[0x14];
+    }
+    else {
+      QVar1 = local_50[0x14];
+    }
+    if (QVar1 == (QTextStream)0x0) {
+      QDebug::QDebug__D_QDebug((QDebug *)&local_50);
+    }
+    else {
+      QTextStream::operator<<(local_50,' ');
+      QDebug::QDebug__D_QDebug((QDebug *)&local_50);
+    }
+  }
+  else {
+    local_44 = QString("LaunchPinQuery");
+    local_48 = QString("PIN");
+    QVariant::QVariant(aQStack_78,(QString *)&local_48);
+    local_80 = 0x80000000;
+    local_90 = 0x80000000;
+    local_e8[0] = 0;
+    local_a0 = 0x80000000;
+    local_d0 = 0x80000000;
+    local_b0 = 0x80000000;
+    local_e0 = 0x80000000;
+    local_88[0] = 0;
+    local_98[0] = 0;
+    local_a8[0] = 0;
+    local_b8[0] = 0;
+    local_c8[0] = 0;
+    local_d8[0] = 0;
+    local_c0 = 0x80000000;
+    QDBusAbstractInterface::call
+              (aQStack_4c,(QVariant *)aQStack_64,(QVariant *)&local_44,aQStack_78,
+               (QVariant *)local_88,(QVariant *)local_98,(QVariant *)local_a8,(QVariant *)local_b8,
+               (QVariant *)local_c8);
+    QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_4c);
+    QVariant::~QVariant((QVariant *)local_e8);
+    QVariant::~QVariant((QVariant *)local_d8);
+    QVariant::~QVariant((QVariant *)local_c8);
+    QVariant::~QVariant((QVariant *)local_b8);
+    QVariant::~QVariant((QVariant *)local_a8);
+    QVariant::~QVariant((QVariant *)local_98);
+    QVariant::~QVariant((QVariant *)local_88);
+    QVariant::~QVariant(aQStack_78);
+  }
+  QDBusInterface::~QDBusInterface(aQStack_64);
+  return;
+}
+
+// ===== 00013cd0 SimLogic::onSimLockStatusComplete(simlock::SIMLock::SIMLockStatus, simlock::SIMLock::SIMLockError)
+
+/* SimLogic::onSimLockStatusComplete(simlock::SIMLock::SIMLockStatus,
+   simlock::SIMLock::SIMLockError) */
+
+void __thiscall SimLogic::SimLogic__onSimLockStatusComplete(SimLogic *this,uint param_2,int param_3)
+
+{
+  
+  iVar2 = "void PinQueryInterface::ChangePinCode()";
+  iVar4 = 0x1d9b8 + 0x13ce8;
+  local_2c = (Data *)QString::fromAscii_helper(("void PinQueryInterface::ChangePinCode()" + 0x1d0),-1);
+  mDebugStream((QString *)&local_30);
+  QTextStream::operator<<(local_30,param_2);
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  QTextStream::operator<<(local_30,param_3);
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_30);
+  if (*(int *)(this + 0x1c) == 1) {
+    local_34 = (Data *)QString::fromAscii_helper((iVar4 + iVar2 + 0x1d0),-1);
+    mDebugStream((QString *)&local_38);
+    this_00 = local_38;
+    QString::fromAscii(&local_40,"Don't show the unlock button because SIM is not activated -> celluid won't allow it");
+    QTextStream::operator<<(this_00,(QString *)&local_40);
+    if (local_38[0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(local_38,' ');
+    }
+    QDebug::QDebug__D_QDebug((QDebug *)&local_38);
+  }
+  else if (param_3 == 0) {
+    this[0x20] = (SimLogic)(1 < param_2);
+    SimContainer::SimContainer__showUnlockSimItem(*(SimContainer **)(this + 8),1 < param_2);
+    if (*(int *)(this + 0x1c) - 2U < 2) {
+      Cellular::SIM::SIMSecurity::pinQueryState(*(this + 0x10),0);
+    }
+  }
+  else {
+    this_01 = *(SimContainer **)(this + 8);
+    qtTrId(&local_3c,**(int **)@DcpSim::SimErrorText);
+    SimContainer::SimContainer__showErrorItem(this_01,(QString *)&local_3c);
+  }
+  return;
+}
+
+// ===== 00013f90 SimLogic::errorText(SimChecker::Status)
+
+/* SimLogic::errorText(SimChecker::Status) */
+
+QString * SimLogic::SimLogic__errorText(QString *param_1,undefined4 param_2,int param_3)
+
+{
+  
+  iVar5 = 0x1d6f8 + 0x13fa8;
+  local_30 = (Data *)QString::fromAscii_helper(("void PinQueryInterface::ChangePinCode()" + 0x238),-1);
+  pQVar2 = operator_new(0x18);
+  local_54 = 2;
+  QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+  piVar6 = *(int **)@QString::shared_null;
+  *(int **)(pQVar2 + 8) = piVar6;
+  iVar3 = "%1:";
+  pQVar2[0x15] = (QTextStream)0x1;
+  *(pQVar2 + 0xc) = 1;
+  pQVar2[0x14] = (QTextStream)0x1;
+  *(pQVar2 + 0x10) = 0;
+  local_44 = pQVar2;
+  local_50 = (Data *)QString::fromAscii_helper((iVar5 + iVar3),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_4c,(int)&local_50,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar2 = local_44;
+  QString::fromAscii(&local_58,local_48[3]);
+  QTextStream::operator<<(pQVar2,(QString *)&local_58);
+  if (local_44[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_44,' ');
+  }
+  *local_48 = iVar3 + -1;
+  local_34 = local_44;
+  QDebug::QDebug__D_QDebug((QDebug *)&local_44);
+  QTextStream::operator<<(local_34,param_3);
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_34);
+  uVar4 = QString::fromAscii_helper("",-1);
+  *param_1 = uVar4;
+  switch(param_3) {
+  case 0:
+    qtTrId(&local_3c,**(int **)@DcpSim::SimNotAvailableText);
+    QString::operator=(param_1,(QString *)&local_3c);
+    break;
+  case 1:
+    break;
+  case 2:
+    break;
+  case 3:
+    break;
+  case 4:
+    goto LAB_00014294;
+  case 5:
+LAB_00014294:
+    qtTrId(&local_38,**(int **)@DcpSim::SimErrorText);
+    QString::operator=(param_1,(QString *)&local_38);
+    break;
+  case 6:
+    qtTrId(&local_40,**(int **)@DcpSim::FlightModeText);
+    QString::operator=(param_1,(QString *)&local_40);
+    break;
+  case -1:
+    goto LAB_00014294;
+  }
+  return param_1;
+}
+
+// ===== 00014434 SimLogic::onSimCheckerStatusChanged(SimChecker::Status)
+
+/* SimLogic::onSimCheckerStatusChanged(SimChecker::Status) */
+
+void __thiscall SimLogic::SimLogic__onSimCheckerStatusChanged(SimLogic *this,int param_2)
+
+{
+  
+  iVar6 = "void PinQueryInterface::ChangePinCode()";
+  iVar4 = 0x1d254 + 0x1444c;
+  local_2c = (Data *)QString::fromAscii_helper(("void PinQueryInterface::ChangePinCode()" + 0x268),-1);
+  mDebugStream((QString *)&local_30);
+  QTextStream::operator<<(local_30,param_2);
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_30);
+  *(int *)(this + 0x1c) = param_2;
+  if (param_2 == 1) {
+    SimContainer::SimContainer__showActivateSimItem(*(SimContainer **)(this + 8),true);
+    return;
+  }
+  SimContainer::SimContainer__showActivateSimItem(*(SimContainer **)(this + 8),false);
+  switch(param_2) {
+  case 0:
+    break;
+  case 1:
+    SimContainer::SimContainer__showPinRequestItem(*(SimContainer **)(this + 8),false);
+    SVar1 = this[0x21];
+    goto joined_r0x000146c8;
+  case 2:
+    goto switchD_000144e8_default;
+  case 3:
+    pSVar5 = *(SimContainer **)(this + 8);
+    local_40 = QString("");
+    SimContainer::SimContainer__showErrorItem(pSVar5,(QString *)&local_40);
+    SimContainer::SimContainer__showUnlockSimItem(*(SimContainer **)(this + 8),true);
+    SVar1 = this[0x21];
+    goto joined_r0x000146c8;
+  case 4:
+    goto LAB_000145e0;
+  case 5:
+    break;
+  case 6:
+    goto LAB_000145e0;
+  case -1:
+    break;
+  default:
+    goto switchD_000144e8_default;
+  }
+  if (this[0x21] == (SimLogic)0x0) {
+LAB_000145e0:
+    pSVar5 = *(SimContainer **)(this + 8);
+    SimLogic__errorText((QString *)&local_3c,this,param_2);
+    SimContainer::SimContainer__showErrorItem(pSVar5,(QString *)&local_3c);
+    if (iVar6 + -1 == 0) {
+      QString::free(local_3c);
+      SVar1 = this[0x21];
+      goto joined_r0x000146c8;
+    }
+  }
+  else {
+    local_34 = QString::fromAscii_helper((iVar4 + iVar6 + 0x268),-1);
+    mDebugStream((QString *)&local_38);
+    this_00 = local_38;
+    QString::fromAscii(&local_44,"ignore init errors while opening");
+    QTextStream::operator<<(this_00,(QString *)&local_44);
+    if (local_38[0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(local_38,' ');
+    }
+    QDebug::QDebug__D_QDebug((QDebug *)&local_38);
+    QString::QString__D_QString((QString *)&local_34);
+  }
+switchD_000144e8_default:
+  SVar1 = this[0x21];
+joined_r0x000146c8:
+  if ((SVar1 != (SimLogic)0x0) && (param_2 != 5)) {
+    this[0x21] = (SimLogic)0x0;
+    SimLogic__setSpinner(this,false);
+  }
+  simlock::SIMLock::simLockStatus();
+  return;
+}
+
+// ===== 00014784 SimLogic::onSimLockUnlockComplete(bool)
+
+/* SimLogic::onSimLockUnlockComplete(bool) */
+
+void __thiscall SimLogic::SimLogic__onSimLockUnlockComplete(SimLogic *this,bool param_1)
+
+{
+  
+  iVar4 = 0x1cf04 + 0x1479c;
+  local_30 = (Data *)QString::fromAscii_helper(("void PinQueryInterface::ChangePinCode()" + 0x2a8),-1);
+  pQVar2 = operator_new(0x18);
+  local_48 = 2;
+  QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+  piVar5 = *(int **)@QString::shared_null;
+  *(int **)(pQVar2 + 8) = piVar5;
+  iVar3 = "%1:";
+  pQVar2[0x15] = (QTextStream)0x1;
+  *(pQVar2 + 0xc) = 1;
+  pQVar2[0x14] = (QTextStream)0x1;
+  *(pQVar2 + 0x10) = 0;
+  local_38 = pQVar2;
+  local_44 = (Data *)QString::fromAscii_helper((iVar4 + iVar3),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_40,(int)&local_44,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar2 = local_38;
+  QString::fromAscii(&local_4c,local_3c[3]);
+  QTextStream::operator<<(pQVar2,(QString *)&local_4c);
+  if (local_38[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_38,' ');
+  }
+  *local_3c = iVar3 + -1;
+  local_34 = local_38;
+  QDebug::QDebug__D_QDebug((QDebug *)&local_38);
+  if (param_1) {
+    iVar3 = "true";
+  }
+  else {
+    iVar3 = "false";
+  }
+  QTextStream::operator<<(local_34,(iVar4 + iVar3));
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_34);
+  this[0x21] = (SimLogic)param_1;
+  if (param_1) {
+    simlock::SIMLock::simLockStatus();
+    param_1 = *(bool *)(this + 0x21);
+  }
+  SimLogic__setSpinner(this,param_1);
+  return;
+}
+
+// ===== 00014ad8 SimLogic::onPinQueryEnabled(int)
+
+/* SimLogic::onPinQueryEnabled(int) */
+
+void __thiscall SimLogic::SimLogic__onPinQueryEnabled(SimLogic *this,int param_1)
+
+{
+  
+  iVar6 = "void PinQueryInterface::ChangePinCode()";
+  iVar8 = 0x1cbac + 0x14af4;
+  local_30 = (Data *)QString::fromAscii_helper(("void PinQueryInterface::ChangePinCode()" + 0x2d8),-1);
+  pQVar3 = operator_new(0x18);
+  local_50 = 2;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  piVar9 = *(int **)@QString::shared_null;
+  *(int **)(pQVar3 + 8) = piVar9;
+  iVar4 = "%1:";
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0xc) = 1;
+  pQVar3[0x14] = (QTextStream)0x1;
+  *(pQVar3 + 0x10) = 0;
+  local_40 = pQVar3;
+  local_4c = (Data *)QString::fromAscii_helper((iVar8 + iVar4),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_48,(int)&local_4c,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar3 = local_40;
+  QString::fromAscii(&local_54,local_44[3]);
+  QTextStream::operator<<(pQVar3,(QString *)&local_54);
+  if (local_40[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_40,' ');
+  }
+  *local_44 = iVar4 + -1;
+  local_34 = local_40;
+  QDebug::QDebug__D_QDebug((QDebug *)&local_40);
+  QTextStream::operator<<(local_34,param_1);
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_34);
+  if (param_1 == -1) {
+    local_38 = (Data *)QString::fromAscii_helper((iVar8 + iVar6 + 0x2d8),-1);
+    mDebugStream((QString *)&local_3c);
+    pQVar3 = local_3c;
+    QString::fromAscii(&local_58,"state unknown, setting to");
+    QTextStream::operator<<(pQVar3,(QString *)&local_58);
+    if (iVar6 + -1 == 0) {
+      QString::free(local_58);
+      QVar1 = local_3c[0x14];
+    }
+    else {
+      QVar1 = local_3c[0x14];
+    }
+    if (QVar1 != (QTextStream)0x0) {
+      QTextStream::operator<<(local_3c,' ');
+    }
+    uVar5 = SimContainer::SimContainer__pinSwitchState(*(SimContainer **)(this + 8));
+    QTextStream::operator<<(local_3c,(uVar5 ^ 1) & 0xff);
+    if (local_3c[0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(local_3c,' ');
+    }
+    QDebug::QDebug__D_QDebug((QDebug *)&local_3c);
+    if (iVar6 + -1 == 0) {
+      QString::free(local_38);
+      pSVar7 = *(SimContainer **)(this + 8);
+      SimContainer::SimContainer__pinSwitchState(pSVar7);
+      SimContainer::SimContainer__setPinRequestState(SUB41(pSVar7,0));
+    }
+    else {
+      pSVar7 = *(SimContainer **)(this + 8);
+      SimContainer::SimContainer__pinSwitchState(pSVar7);
+      SimContainer::SimContainer__setPinRequestState(SUB41(pSVar7,0));
+    }
+  }
+  else {
+    SimContainer::SimContainer__setPinRequestState(SUB41(*(this + 8),0));
+  }
+  return;
+}
+
+// ===== 00014f94 SimLogic::SimLogic(SimContainer*, QObject*)
+
+/* SimLogic::SimLogic(SimContainer*, QObject*) */
+
+SimLogic * __thiscall
+SimLogic::SimLogic__SimLogic(SimLogic *this,SimContainer *param_1,QObject *param_2)
+
+{
+  
+  iVar3 = 0x1c6e0;
+  QObject::QObject((QObject *)this,param_2);
+  iVar2 = "void PinQueryInterface::ChangePinCode()";
+  iVar4 = @vtable for SimLogic;
+  iVar3 = iVar3 + 0x14fc0;
+  *(SimContainer **)(this + 8) = param_1;
+  iVar4 = *(int *)(iVar3 + iVar4);
+  this[0x21] = (SimLogic)0x0;
+  *(int *)this = iVar4 + 8;
+  *(this + 0xc) = 0;
+  *(this + 0x10) = 0;
+  *(this + 0x14) = 0;
+  *(this + 0x18) = 0;
+  *(this + 0x1c) = 0xffffffff;
+  this[0x20] = (SimLogic)0x0;
+  local_1c = (Data *)QString::fromAscii_helper((iVar3 + iVar2 + 0x340),-1);
+  mDebugStream(aQStack_20);
+  QDebug::QDebug__D_QDebug((QDebug *)aQStack_20);
+  connect(*(this + 8),"2activationRequested()",this,"1onActivationRequested()",0);
+  connect(*(this + 8),"2unlockRequested()",this,"1onUnlockRequested()",0);
+  connect(*(this + 8),"2pinRequestToggled(bool)",this,"1onEnablePinRequested(bool)",0);
+  connect(*(this + 8),"2changePinRequested()",this,"1onChangePinRequested()",0);
+  this_00 = operator_new(0x10);
+  SimChecker::SimChecker__SimChecker(this_00,(QObject *)this);
+  iVar2 = "1onSimCheckerStatusChanged(SimChecker::Status)";
+  iVar4 = "2statusChange(SimChecker::Status)";
+  *(SimChecker **)(this + 0xc) = this_00;
+  connect(this_00,iVar3 + iVar4,this,iVar3 + iVar2,0x80);
+  this_01 = operator_new(0xc);
+  simlock::SIMLock::SIMLock(this_01,(QObject *)this);
+  iVar2 = "1onSimLockStatusComplete(SIMLock::SIMLockStatus,SIMLock::SIMLockError)";
+  iVar4 = "2simLockStatusComplete(SIMLock::SIMLockStatus, SIMLock::SIMLockError)";
+  *(SIMLock **)(this + 0x14) = this_01;
+  connect(this_01,iVar3 + iVar4,this,iVar3 + iVar2,2);
+  this_02 = operator_new(0xc);
+  Cellular::SIM::SIMSecurity::SIMSecurity(this_02,(QObject *)this);
+  iVar2 = "1onSimSecurityStatusComplete(SIMSecurity::PINQuery, SIMError)";
+  iVar4 = "2pinQueryStateComplete(SIMSecurity::PINQuery, SIMError)";
+  *(SIMSecurity **)(this + 0x10) = this_02;
+  connect(this_02,iVar3 + iVar4,this,iVar3 + iVar2,2);
+  local_24 = QString("com.nokia.cellui.settings");
+  this_03 = operator_new(0xc);
+  PinQueryInterface::PinQueryInterface__PinQueryInterface
+            (this_03,(QString *)&local_24,(QObject *)this);
+  *(PinQueryInterface **)(this + 0x18) = this_03;
+  connect(*(this + 0x18),"2PinQueryEnabled(int)",this,"1onPinQueryEnabled(int)",0x80)
+  ;
+  connect(*(this + 0x18),"2SimLockUnlockComplete(bool)",this,"1onSimLockUnlockComplete(bool)",0);
+  return this;
+}
+
+// ===== 00015300 SimLogic::SimLogic(SimContainer*, QObject*)
+
+/* SimLogic::SimLogic(SimContainer*, QObject*) */
+
+SimLogic * __thiscall
+SimLogic::SimLogic__SimLogic(SimLogic *this,SimContainer *param_1,QObject *param_2)
+
+{
+  
+  iVar3 = "void PinQueryInterface::ChangePinCode()";
+  iVar6 = @vtable for SimLogic;
+  iVar5 = 0x1c388 + 0x15318;
+  QObject::QObject((QObject *)this,param_2);
+  iVar6 = *(int *)(iVar5 + iVar6);
+  *(SimContainer **)(this + 8) = param_1;
+  this[0x21] = (SimLogic)0x0;
+  *(int *)this = iVar6 + 8;
+  *(this + 0xc) = 0;
+  *(this + 0x10) = 0;
+  *(this + 0x14) = 0;
+  *(this + 0x18) = 0;
+  *(this + 0x1c) = 0xffffffff;
+  this[0x20] = (SimLogic)0x0;
+  local_30 = (Data *)QString::fromAscii_helper((iVar5 + iVar3 + 0x340),-1);
+  pQVar4 = operator_new(0x18);
+  local_4c = 2;
+  QTextStream::QTextStream(pQVar4,pQVar4 + 8);
+  piVar7 = *(int **)@QString::shared_null;
+  *(int **)(pQVar4 + 8) = piVar7;
+  iVar6 = "%1:";
+  pQVar4[0x15] = (QTextStream)0x1;
+  *(pQVar4 + 0x10) = 0;
+  *(pQVar4 + 0xc) = 1;
+  pQVar4[0x14] = (QTextStream)0x1;
+  local_3c = pQVar4;
+  local_48 = (Data *)QString::fromAscii_helper((iVar5 + iVar6),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_44,(int)&local_48,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar4 = local_3c;
+  QString::fromAscii(&local_50,local_40[3]);
+  QTextStream::operator<<(pQVar4,(QString *)&local_50);
+  if (iVar6 + -1 == 0) {
+    QString::free(local_50);
+    QVar1 = local_3c[0x14];
+  }
+  else {
+    QVar1 = local_3c[0x14];
+  }
+  if (QVar1 != (QTextStream)0x0) {
+    QTextStream::operator<<(local_3c,' ');
+  }
+  *local_40 = iVar6 + -1;
+  local_34 = local_3c;
+  QDebug::QDebug__D_QDebug((QDebug *)&local_3c);
+  QDebug::QDebug__D_QDebug((QDebug *)&local_34);
+  connect(*(this + 8),"2activationRequested()",this,"1onActivationRequested()",0);
+  connect(*(this + 8),"2unlockRequested()",this,"1onUnlockRequested()",0);
+  connect(*(this + 8),"2pinRequestToggled(bool)",this,"1onEnablePinRequested(bool)",0);
+  connect(*(this + 8),"2changePinRequested()",this,"1onChangePinRequested()",0);
+  this_00 = operator_new(0x10);
+  SimChecker::SimChecker__SimChecker(this_00,(QObject *)this);
+  iVar3 = "1onSimCheckerStatusChanged(SimChecker::Status)";
+  iVar6 = "2statusChange(SimChecker::Status)";
+  *(SimChecker **)(this + 0xc) = this_00;
+  connect(this_00,iVar5 + iVar6,this,iVar5 + iVar3,0x80);
+  this_01 = operator_new(0xc);
+  simlock::SIMLock::SIMLock(this_01,(QObject *)this);
+  iVar3 = "1onSimLockStatusComplete(SIMLock::SIMLockStatus,SIMLock::SIMLockError)";
+  iVar6 = "2simLockStatusComplete(SIMLock::SIMLockStatus, SIMLock::SIMLockError)";
+  *(SIMLock **)(this + 0x14) = this_01;
+  connect(this_01,iVar5 + iVar6,this,iVar5 + iVar3,2);
+  this_02 = operator_new(0xc);
+  Cellular::SIM::SIMSecurity::SIMSecurity(this_02,(QObject *)this);
+  iVar3 = "1onSimSecurityStatusComplete(SIMSecurity::PINQuery, SIMError)";
+  iVar6 = "2pinQueryStateComplete(SIMSecurity::PINQuery, SIMError)";
+  *(SIMSecurity **)(this + 0x10) = this_02;
+  connect(this_02,iVar5 + iVar6,this,iVar5 + iVar3,2);
+  local_38 = QString("com.nokia.cellui.settings");
+  this_03 = operator_new(0xc);
+  PinQueryInterface::PinQueryInterface__PinQueryInterface
+            (this_03,(QString *)&local_38,(QObject *)this);
+  *(PinQueryInterface **)(this + 0x18) = this_03;
+  connect(*(this + 0x18),"2PinQueryEnabled(int)",this,"1onPinQueryEnabled(int)",0x80)
+  ;
+  connect(*(this + 0x18),"2SimLockUnlockComplete(bool)",this,"1onSimLockUnlockComplete(bool)",0);
+  return this;
+}
+
+// ===== 000158b0 PinQueryInterface::ChangePinCode()
+
+/* PinQueryInterface::ChangePinCode() */
+
+void __thiscall PinQueryInterface::PinQueryInterface__ChangePinCode(PinQueryInterface *this)
+
+{
+  
+  iVar3 = 0x1bdd4 + 0x158cc;
+  local_2c = QString("void PinQueryInterface::ChangePinCode()");
+  mDebugStream(aQStack_30);
+  QDebug::QDebug__D_QDebug((QDebug *)aQStack_30);
+  pQVar4 = *(QVariant **)(this + 8);
+  local_34 = QString("ChangePinCode");
+  local_40 = 0x80000000;
+  local_50 = 0x80000000;
+  local_b8[0] = 0;
+  local_60 = 0x80000000;
+  local_70 = 0x80000000;
+  local_90 = 0x80000000;
+  local_48[0] = 0;
+  local_58[0] = 0;
+  local_68[0] = 0;
+  local_78[0] = 0;
+  local_88[0] = 0;
+  local_98[0] = 0;
+  local_a8[0] = 0;
+  local_80 = 0x80000000;
+  local_b0 = 0x80000000;
+  local_a0 = 0x80000000;
+  QDBusAbstractInterface::call
+            (aQStack_38,pQVar4,(QVariant *)&local_34,(QVariant *)local_48,(QVariant *)local_58,
+             (QVariant *)local_68,(QVariant *)local_78,(QVariant *)local_88,(QVariant *)local_98);
+  QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_38);
+  QVariant::~QVariant((QVariant *)local_b8);
+  QVariant::~QVariant((QVariant *)local_a8);
+  QVariant::~QVariant((QVariant *)local_98);
+  QVariant::~QVariant((QVariant *)local_88);
+  QVariant::~QVariant((QVariant *)local_78);
+  QVariant::~QVariant((QVariant *)local_68);
+  QVariant::~QVariant((QVariant *)local_58);
+  QVariant::~QVariant((QVariant *)local_48);
+  return;
+}
+
+// ===== 00015c24 PinQueryInterface::SimLockUnlock()
+
+/* PinQueryInterface::SimLockUnlock() */
+
+void __thiscall PinQueryInterface::PinQueryInterface__SimLockUnlock(PinQueryInterface *this)
+
+{
+  
+  iVar2 = 0x1ba64 + 0x15c3c;
+  local_2c = (Data *)QString::fromAscii_helper(("void PinQueryInterface::ChangePinCode()" + 0x28),-1);
+  mDebugStream(aQStack_30);
+  QDebug::QDebug__D_QDebug((QDebug *)aQStack_30);
+  pQVar4 = *(QVariant **)(this + 8);
+  local_34 = QString("SimLockUnlock");
+  local_40 = 0x80000000;
+  local_50 = 0x80000000;
+  local_b8[0] = 0;
+  local_60 = 0x80000000;
+  local_70 = 0x80000000;
+  local_90 = 0x80000000;
+  local_48[0] = 0;
+  local_58[0] = 0;
+  local_68[0] = 0;
+  local_78[0] = 0;
+  local_88[0] = 0;
+  local_98[0] = 0;
+  local_a8[0] = 0;
+  local_80 = 0x80000000;
+  local_a0 = 0x80000000;
+  local_b0 = 0x80000000;
+  QDBusAbstractInterface::call
+            (aQStack_38,pQVar4,(QVariant *)&local_34,(QVariant *)local_48,(QVariant *)local_58,
+             (QVariant *)local_68,(QVariant *)local_78,(QVariant *)local_88,(QVariant *)local_98);
+  QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_38);
+  QVariant::~QVariant((QVariant *)local_b8);
+  QVariant::~QVariant((QVariant *)local_a8);
+  QVariant::~QVariant((QVariant *)local_98);
+  QVariant::~QVariant((QVariant *)local_88);
+  QVariant::~QVariant((QVariant *)local_78);
+  QVariant::~QVariant((QVariant *)local_68);
+  QVariant::~QVariant((QVariant *)local_58);
+  QVariant::~QVariant((QVariant *)local_48);
+  return;
+}
+
+// ===== 00015f9c PinQueryInterface::EnablePinQuery(bool)
+
+/* PinQueryInterface::EnablePinQuery(bool) */
+
+void __thiscall
+PinQueryInterface::PinQueryInterface__EnablePinQuery(PinQueryInterface *this,bool param_1)
+
+{
+  
+  iVar2 = 0x1b6ec + 0x15fb4;
+  local_2c = (Data *)QString::fromAscii_helper(("void PinQueryInterface::ChangePinCode()" + 0x50),-1);
+  mDebugStream((QString *)&local_30);
+  if (param_1) {
+    iVar3 = "true";
+  }
+  else {
+    iVar3 = "false";
+  }
+  QTextStream::operator<<(local_30,(iVar2 + iVar3));
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_30);
+  pQVar4 = *(QVariant **)(this + 8);
+  local_34 = QString("EnablePinQuery");
+  QVariant::QVariant(aQStack_48,param_1);
+  local_50 = 0x80000000;
+  local_60 = 0x80000000;
+  local_b8[0] = 0;
+  local_70 = 0x80000000;
+  local_58[0] = 0;
+  local_b0 = 0x80000000;
+  local_68[0] = 0;
+  local_78[0] = 0;
+  local_88[0] = 0;
+  local_98[0] = 0;
+  local_a8[0] = 0;
+  local_80 = 0x80000000;
+  local_90 = 0x80000000;
+  local_a0 = 0x80000000;
+  QDBusAbstractInterface::call
+            (aQStack_38,pQVar4,(QVariant *)&local_34,aQStack_48,(QVariant *)local_58,
+             (QVariant *)local_68,(QVariant *)local_78,(QVariant *)local_88,(QVariant *)local_98);
+  QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_38);
+  QVariant::~QVariant((QVariant *)local_b8);
+  QVariant::~QVariant((QVariant *)local_a8);
+  QVariant::~QVariant((QVariant *)local_98);
+  QVariant::~QVariant((QVariant *)local_88);
+  QVariant::~QVariant((QVariant *)local_78);
+  QVariant::~QVariant((QVariant *)local_68);
+  QVariant::~QVariant((QVariant *)local_58);
+  QVariant::~QVariant(aQStack_48);
+  return;
+}
+
+// ===== 00016348 PinQueryInterface::PinQueryInterface(QString const&, QObject*)
+
+/* PinQueryInterface::PinQueryInterface(QString const&, QObject*) */
+
+PinQueryInterface * __thiscall
+PinQueryInterface::PinQueryInterface__PinQueryInterface
+          (PinQueryInterface *this,QString *param_1,QObject *param_2)
+
+{
+  
+  iVar3 = "void PinQueryInterface::ChangePinCode()";
+  iVar5 = @vtable for PinQueryInterface;
+  iVar6 = 0x1b340 + 0x16360;
+  QObject::QObject((QObject *)this,param_2);
+  *(int *)this = *(int *)(iVar6 + iVar5) + 8;
+  local_30 = (Data *)QString::fromAscii_helper((iVar6 + iVar3 + 0x300),-1);
+  pQVar4 = operator_new(0x18);
+  local_58 = 2;
+  QTextStream::QTextStream(pQVar4,pQVar4 + 8);
+  piVar7 = *(int **)@QString::shared_null;
+  *(int **)(pQVar4 + 8) = piVar7;
+  iVar5 = "%1:";
+  pQVar4[0x15] = (QTextStream)0x1;
+  *(pQVar4 + 0x10) = 0;
+  *(pQVar4 + 0xc) = 1;
+  pQVar4[0x14] = (QTextStream)0x1;
+  local_48 = pQVar4;
+  local_54 = (Data *)QString::fromAscii_helper((iVar6 + iVar5),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_50,(int)&local_54,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar4 = local_48;
+  QString::fromAscii(&local_5c,local_4c[3]);
+  QTextStream::operator<<(pQVar4,(QString *)&local_5c);
+  if (iVar5 + -1 == 0) {
+    QString::free(local_5c);
+    QVar1 = local_48[0x14];
+  }
+  else {
+    QVar1 = local_48[0x14];
+  }
+  if (QVar1 != (QTextStream)0x0) {
+    QTextStream::operator<<(local_48,' ');
+  }
+  *local_4c = iVar5 + -1;
+  local_34 = local_48;
+  QDebug::QDebug__D_QDebug((QDebug *)&local_48);
+  QDebug::QDebug__D_QDebug((QDebug *)&local_34);
+  local_38 = QString("com.nokia.cellui.pin");
+  local_3c = QString("/com/nokia/cellui/pin");
+  local_40 = QString("com.nokia.cellui.pin.PinCodeQuery");
+  QDBusConnection::systemBus();
+  this_00 = operator_new(8);
+  QDBusInterface::QDBusInterface
+            (this_00,(QString *)&local_38,(QString *)&local_3c,(QString *)&local_40,aQStack_44,
+             (QObject *)this);
+  *(QDBusInterface **)(this + 8) = this_00;
+  QDBusConnection::~QDBusConnection(aQStack_44);
+  connect(*(this + 8),"2PinQueryEnabled(int)",this,"2PinQueryEnabled(int)",0);
+  connect(*(this + 8),"2SimLockUnlockComplete(bool)",this,"2SimLockUnlockComplete(bool)",0);
+  return this;
+}
+
+// ===== 00016814 PinQueryInterface::isValid()
+
+/* PinQueryInterface::isValid() */
+
+void PinQueryInterface::PinQueryInterface__isValid(void)
+
+{
+  
+  iVar4 = 0x1ae74 + 0x1682c;
+  local_30 = (Data *)QString::fromAscii_helper(("void PinQueryInterface::ChangePinCode()" + 0x134),-1);
+  pQVar2 = operator_new(0x18);
+  local_48 = 2;
+  QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+  piVar5 = *(int **)@QString::shared_null;
+  *(int **)(pQVar2 + 8) = piVar5;
+  iVar3 = "%1:";
+  pQVar2[0x15] = (QTextStream)0x1;
+  *(pQVar2 + 0xc) = 1;
+  pQVar2[0x14] = (QTextStream)0x1;
+  *(pQVar2 + 0x10) = 0;
+  local_38 = pQVar2;
+  local_44 = (Data *)QString::fromAscii_helper((iVar4 + iVar3),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_40,(int)&local_44,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar2 = local_38;
+  QString::fromAscii(&local_4c,local_3c[3]);
+  QTextStream::operator<<(pQVar2,(QString *)&local_4c);
+  if (local_38[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_38,' ');
+  }
+  *local_3c = iVar3 + -1;
+  local_34 = local_38;
+  QDebug::QDebug__D_QDebug((QDebug *)&local_38);
+  iVar3 = QDBusAbstractInterface::isValid();
+  if (iVar3 == 0) {
+    iVar3 = "false";
+  }
+  else {
+    iVar3 = "true";
+  }
+  QTextStream::operator<<(local_34,(iVar4 + iVar3));
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_34);
+  QDBusAbstractInterface::isValid();
+  return;
+}
+

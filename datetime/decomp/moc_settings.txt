@@ -1,0 +1,176 @@
+// ===== 0002b160 Settings::metaObject() const
+
+/* Settings::metaObject() const */
+
+int __thiscall Settings::Settings__metaObject(Settings *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(64784 + 0x2b178 + @Settings::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0002b1a0 Settings::localeChanged()
+
+/* Settings::localeChanged() */
+
+void __thiscall Settings::Settings__localeChanged(Settings *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(64720 + 0x2b1b8 + @Settings::staticMetaObject),5,(void **)0x0
+            );
+  return;
+}
+
+// ===== 0002b1d4 Settings::networkAvailabilityChanged(bool)
+
+/* Settings::networkAvailabilityChanged(bool) */
+
+void __thiscall Settings::Settings__networkAvailabilityChanged(Settings *this,bool param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_11;
+  local_11 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(64660 + 0x2b1f4 + @Settings::staticMetaObject),4,&local_10);
+  return;
+}
+
+// ===== 0002b220 Settings::dateChanged()
+
+/* Settings::dateChanged() */
+
+void __thiscall Settings::Settings__dateChanged(Settings *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(64592 + 0x2b238 + @Settings::staticMetaObject),3,(void **)0x0
+            );
+  return;
+}
+
+// ===== 0002b254 Settings::timeChanged()
+
+/* Settings::timeChanged() */
+
+void __thiscall Settings::Settings__timeChanged(Settings *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(64540 + 0x2b26c + @Settings::staticMetaObject),2,(void **)0x0
+            );
+  return;
+}
+
+// ===== 0002b288 Settings::datetimeChanged()
+
+/* Settings::datetimeChanged() */
+
+void __thiscall Settings::Settings__datetimeChanged(Settings *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(64488 + 0x2b2a0 + @Settings::staticMetaObject),1,(void **)0x0
+            );
+  return;
+}
+
+// ===== 0002b2bc Settings::datetimeSettingsChanged()
+
+/* Settings::datetimeSettingsChanged() */
+
+void __thiscall Settings::Settings__datetimeSettingsChanged(Settings *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(64436 + 0x2b2d4 + @Settings::staticMetaObject),0,(void **)0x0
+            );
+  return;
+}
+
+// ===== 0002b2f0 Settings::qt_metacall(QMetaObject::Call, int, void**)
+
+/* Settings::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+Settings::Settings__qt_metacall(Settings *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -0xb;
+      Settings__datetimeSettingsChanged(this);
+      break;
+    case 1:
+      iVar1 = iVar1 + -0xb;
+      Settings__datetimeChanged(this);
+      break;
+    case 2:
+      iVar1 = iVar1 + -0xb;
+      Settings__timeChanged(this);
+      break;
+    case 3:
+      iVar1 = iVar1 + -0xb;
+      Settings__dateChanged(this);
+      break;
+    case 4:
+      iVar1 = iVar1 + -0xb;
+      Settings__networkAvailabilityChanged(this,*(bool *)*(param_4 + 4));
+      break;
+    case 5:
+      iVar1 = iVar1 + -0xb;
+      Settings__localeChanged(this);
+      break;
+    case 6:
+      iVar1 = iVar1 + -0xb;
+      Settings__timeOrSettingsChangedSlot(this,**(undefined4 **)(param_4 + 4));
+      break;
+    case 7:
+      iVar1 = iVar1 + -0xb;
+      Settings__timerTimeoutSlot(this);
+      break;
+    case 8:
+      iVar1 = iVar1 + -0xb;
+      Settings__displayStateChangedSlot(this,**(undefined4 **)(param_4 + 4));
+      break;
+    case 9:
+      iVar1 = iVar1 + -0xb;
+      Settings__onSimStatusChanged(this,**(undefined4 **)(param_4 + 4));
+      break;
+    case 10:
+      Settings__localeChangedSlot(this);
+    default:
+      iVar1 = iVar1 + -0xb;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 0002b424 Settings::qt_metacast(char const*)
+
+/* Settings::qt_metacast(char const*) */
+
+void __thiscall Settings::Settings__qt_metacast(Settings *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(64076 + 0x2b43c + "Settings"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_0003b620)(this,param_1);
+  return;
+}
+

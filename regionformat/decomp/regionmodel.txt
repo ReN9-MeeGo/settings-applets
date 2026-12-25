@@ -1,0 +1,615 @@
+// ===== 00013694 RegionModel::disableRetranslate(bool)
+
+/* RegionModel::disableRetranslate(bool) */
+
+void __thiscall RegionModel::RegionModel__disableRetranslate(RegionModel *this,bool param_1)
+
+{
+  this[0x18] = (RegionModel)param_1;
+  return;
+}
+
+// ===== 000136ac RegionModel::updateData(QModelIndex const&, QModelIndex const&)
+
+/* RegionModel::updateData(QModelIndex const&, QModelIndex const&) */
+
+void RegionModel::RegionModel__updateData(QModelIndex *param_1,QModelIndex *param_2)
+
+{
+  (*(code *)PTR_dataChanged_0002c8b8)(param_1);
+  return;
+}
+
+// ===== 000136c0 RegionModel::groupTitle(int) const
+
+/* RegionModel::groupTitle(int) const */
+
+int RegionModel::RegionModel__groupTitle(int param_1)
+
+{
+  MLocaleBuckets::bucketName(param_1);
+  return param_1;
+}
+
+// ===== 000136dc RegionModel::rowCountInGroup(int) const
+
+/* RegionModel::rowCountInGroup(int) const */
+
+int __thiscall RegionModel::RegionModel__rowCountInGroup(RegionModel *this,int param_1)
+
+{
+  
+  if (param_1 == -1) {
+    return *(int *)(*(int *)(this + 0xc) + 0xc) - *(int *)(*(int *)(this + 0xc) + 8);
+  }
+  iVar1 = (*(code *)PTR_bucketSize_0002cae8)(*(this + 0x14));
+  return iVar1;
+}
+
+// ===== 00013718 RegionModel::groupCount() const
+
+/* RegionModel::groupCount() const */
+
+void RegionModel::RegionModel__groupCount(void)
+
+{
+  
+  (*(code *)PTR_bucketCount_0002c640)(*(in_r0 + 0x14));
+  return;
+}
+
+// ===== 00013730 FUN_00013730
+
+int FUN_00013730(int *param_1,QString *param_2)
+
+{
+  
+  iVar1 = *param_1;
+  if (*(int *)(iVar1 + 0xc) - *(int *)(iVar1 + 8) < 1) {
+    return -1;
+  }
+  this = (QString *)(iVar1 + *(int *)(iVar1 + 8) * 4 + 0x10);
+  pQVar2 = (QString *)(iVar1 + *(int *)(iVar1 + 0xc) * 4 + 0x14);
+  if (((int)pQVar2 - (int)this & 4U) == 0) goto LAB_000137a0;
+  do {
+    this = this + 4;
+    if (pQVar2 == this) {
+      return -1;
+    }
+    iVar1 = QString::operator==(this,param_2);
+    if (iVar1 != 0) break;
+LAB_000137a0:
+    this = this + 4;
+    iVar1 = QString::operator==(this,param_2);
+  } while (iVar1 == 0);
+  return (int)this - (*param_1 + *(int *)(*param_1 + 8) * 4 + 0x14) >> 2;
+}
+
+// ===== 000137d0 RegionModel::getRegionName(QString const&) const
+
+/* RegionModel::getRegionName(QString const&) const */
+
+QString * RegionModel::RegionModel__getRegionName(QString *param_1)
+
+{
+  
+  iVar2 = FUN_00013730(in_r1 + 0x10);
+  if (iVar2 == -1) {
+    uVar3 = QString::fromAscii_helper((0x18db0 + 0x137f8 + ""),-1);
+    *param_1 = uVar3;
+  }
+  else {
+    piVar4 = *(int **)(*(int *)(in_r1 + 0xc) + (iVar2 + *(int *)(*(int *)(in_r1 + 0xc) + 8)) * 4 +
+                      0x14);
+    *(int **)param_1 = piVar4;
+  }
+  return param_1;
+}
+
+// ===== 00013850 RegionModel::~RegionModel()
+
+/* RegionModel::~RegionModel() */
+
+RegionModel * __thiscall RegionModel::RegionModel__D_RegionModel(RegionModel *this)
+
+{
+  
+  *(int *)this = *(int *)(0x18d3c + 0x1386c + @vtable for RegionModel) + 8;
+  if (*(int **)(this + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x14) + 4))();
+  }
+  piVar3 = *(int **)(this + 0x10);
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)(this + 0x10),*(Data **)(this + 0x10));
+    }
+  }
+  piVar3 = *(int **)(this + 0xc);
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)(this + 0xc),*(Data **)(this + 0xc));
+    }
+  }
+  MAbstractItemModel::~MAbstractItemModel((MAbstractItemModel *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0001394c RegionModel::~RegionModel()
+
+/* RegionModel::~RegionModel() */
+
+RegionModel * __thiscall RegionModel::RegionModel__D_RegionModel(RegionModel *this)
+
+{
+  
+  *(int *)this = *(int *)(0x18c40 + 0x13968 + @vtable for RegionModel) + 8;
+  if (*(int **)(this + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x14) + 4))();
+  }
+  piVar3 = *(int **)(this + 0x10);
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)(this + 0x10),*(Data **)(this + 0x10));
+    }
+  }
+  piVar3 = *(int **)(this + 0xc);
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)(this + 0xc),*(Data **)(this + 0xc));
+    }
+  }
+  MAbstractItemModel::~MAbstractItemModel((MAbstractItemModel *)this);
+  return this;
+}
+
+// ===== 00013a40 RegionModel::~RegionModel()
+
+/* RegionModel::~RegionModel() */
+
+RegionModel * __thiscall RegionModel::RegionModel__D_RegionModel(RegionModel *this)
+
+{
+  
+  *(int *)this = *(int *)(0x18b4c + 0x13a5c + @vtable for RegionModel) + 8;
+  if (*(int **)(this + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x14) + 4))();
+  }
+  piVar3 = *(int **)(this + 0x10);
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)(this + 0x10),*(Data **)(this + 0x10));
+    }
+  }
+  piVar3 = *(int **)(this + 0xc);
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)(this + 0xc),*(Data **)(this + 0xc));
+    }
+  }
+  MAbstractItemModel::~MAbstractItemModel((MAbstractItemModel *)this);
+  return this;
+}
+
+// ===== 00013b34 RegionModel::getIndex(QString const&) const
+
+/* RegionModel::getIndex(QString const&) const */
+
+QString * RegionModel::RegionModel__getIndex(QString *param_1)
+
+{
+  
+  iVar2 = FUN_00013730(in_r1 + 4);
+  if (iVar2 == -1) {
+    *(param_1 + 4) = 0xffffffff;
+    *(param_1 + 0xc) = 0;
+    *param_1 = 0xffffffff;
+    *(param_1 + 8) = 0;
+  }
+  else {
+    pQVar4 = (QString *)in_r1[5];
+    MLocaleBuckets::bucketName((QString *)&local_24);
+    MLocaleBuckets::bucketIndex(pQVar4);
+    local_44 = 0xffffffff;
+    local_48 = 0xffffffff;
+    local_40 = 0;
+    local_3c = 0;
+    (**(code **)(*in_r1 + 0x30))(auStack_38);
+    local_3c = 0;
+    local_40 = 0;
+    MLocaleBuckets::bucketContent((int)&local_28);
+    pcVar5 = *(code **)(*in_r1 + 0x30);
+    FUN_00013730((QList<QString> *)&local_28,in_r1[3] + (iVar2 + *(int *)(in_r1[3] + 8)) * 4 + 0x14)
+    ;
+    (*pcVar5)&local_58;
+    *(param_1 + 8) = local_50;
+    *(param_1 + 0xc) = local_4c;
+    *param_1 = local_58;
+    *(param_1 + 4) = local_54;
+    local_4c = 0;
+    local_50 = 0;
+    if (local_28 != (Data *)0x0) {
+      if (iVar2 + -1 == 0) {
+        QList<QString>::QList_QString___free((QList<QString> *)&local_28,local_28);
+      }
+    }
+  }
+  return param_1;
+}
+
+// ===== 00013d10 RegionModel::itemData(int, int, int) const
+
+/* RegionModel::itemData(int, int, int) const */
+
+int RegionModel::RegionModel__itemData(int param_1,int param_2,int param_3)
+
+{
+  
+  iVar3 = 0x18874 + 0x13d34;
+  if (-1 < in_r3 && -1 < param_3) {
+    param_3 = MLocaleBuckets::origItemIndex(*(int *)(param_2 + 0x14),in_r3);
+  }
+  iVar2 = *(int *)(param_2 + 0xc);
+  if (param_3 < *(int *)(iVar2 + 0xc) - *(int *)(iVar2 + 8)) {
+    if (in_stack_00000000 == 0x21 || in_stack_00000000 == 1) {
+      local_24[0] = *(Data **)(iVar2 + (param_3 + *(int *)(iVar2 + 8)) * 4 + 0x14);
+      QVariant::QVariant((QVariant *)param_1,(QString *)local_24);
+      if (iVar3 + -1 == 0) {
+        QString::free(local_24[0]);
+        return param_1;
+      }
+      return param_1;
+    }
+    if (in_stack_00000000 == 0) {
+      local_28 = *(Data **)@QListData::shared_null;
+      QList<QString>::QList_QString___append
+                ((QList<QString> *)&local_28,
+                 (QString *)
+                 (*(int *)(param_2 + 0xc) + (param_3 + *(int *)(*(int *)(param_2 + 0xc) + 8)) * 4 +
+                 0x14));
+      QList<QString>::QList_QString___append
+                ((QList<QString> *)&local_28,
+                 (QString *)
+                 (*(int *)(param_2 + 0x10) + (param_3 + *(int *)(*(int *)(param_2 + 0x10) + 8)) * 4
+                 + 0x14));
+      QVariant::QVariant((QVariant *)param_1,(QStringList *)&local_28);
+      if (local_28 == (Data *)0x0) {
+        return param_1;
+      }
+      if (iVar3 + -1 == 0) {
+        QList<QString>::QList_QString___free((QList<QString> *)&local_28,local_28);
+        return param_1;
+      }
+      return param_1;
+    }
+  }
+  *param_1 = 0;
+  *(uint *)(param_1 + 8) = *(uint *)(param_1 + 8) & 0xc0000000;
+  *(undefined1 *)(param_1 + 0xb) = 0x80;
+  return param_1;
+}
+
+// ===== 00013edc RegionModel::populateModel()
+
+/* RegionModel::populateModel() */
+
+void __thiscall RegionModel::RegionModel__populateModel(RegionModel *this)
+
+{
+  
+  RegionConf::RegionConf__RegionConf(aRStack_34);
+  RegionConf::RegionConf__getAvailableRegions();
+  local_4c = local_2c[0];
+  if (((byte)local_2c[0][0xc] & 1) == 0) {
+    QVector<QPair<QString,QString>>::QVector_QPair_QString__QString_____realloc
+              ((QVector<QPair<QString,QString>> *)&local_4c,*(int *)(local_2c[0] + 8),
+               *(int *)(local_2c[0] + 4));
+  }
+  local_48 = 0;
+  local_44 = local_4c + 0x10;
+  local_40 = local_4c + (*(int *)(local_4c + 8) + 2) * 8;
+  if (local_44 != local_40) {
+    do {
+      local_48 = 0;
+      local_3c = *(Data **)local_44;
+      local_38 = *(Data **)(local_44 + 4);
+      QList<QString>::QList_QString___append((QList<QString> *)(this + 0xc),(QString *)&local_3c);
+      QList<QString>::QList_QString___append((QList<QString> *)(this + 0x10),(QString *)&local_38);
+      local_48 = local_48 + -1;
+      local_48 = local_48 + 1;
+      local_44 = local_44 + 8;
+    } while ((local_48 == 0) && (local_40 != local_44));
+  }
+  if (local_4c != (QVectorTypedData *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QVector<QPair<QString,QString>>::QVector_QPair_QString__QString_____free
+                ((QVector<QPair<QString,QString>> *)&local_4c,local_4c);
+    }
+  }
+  MLocaleBuckets::setItems(*(this + 0x14),this + 0xc,0);
+  if (local_2c[0] != (QVectorTypedData *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QVector<QPair<QString,QString>>::QVector_QPair_QString__QString_____free
+                ((QVector<QPair<QString,QString>> *)local_2c,local_2c[0]);
+    }
+  }
+  RegionConf::RegionConf__D_RegionConf(aRStack_34);
+  return;
+}
+
+// ===== 00014200 RegionModel::retranslateList()
+
+/* RegionModel::retranslateList() */
+
+void __thiscall RegionModel::RegionModel__retranslateList(RegionModel *this)
+
+{
+  
+  if (this[0x18] != (RegionModel)0x0) {
+    return;
+  }
+  QList<QString>::QList_QString___clear((QList<QString> *)(this + 0xc));
+  QList<QString>::QList_QString___clear((QList<QString> *)(this + 0x10));
+  if (*(int **)(this + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x14) + 4))();
+  }
+  this_00 = operator_new(8);
+  MLocaleBuckets::MLocaleBuckets(this_00);
+  *(MLocaleBuckets **)(this + 0x14) = this_00;
+  RegionModel__populateModel(this);
+  (*(code *)PTR_reset_0002c7cc)(this);
+  return;
+}
+
+// ===== 0001427c RegionModel::RegionModel(QObject*)
+
+/* RegionModel::RegionModel(QObject*) */
+
+RegionModel * __thiscall RegionModel::RegionModel__RegionModel(RegionModel *this,QObject *param_1)
+
+{
+  
+  iVar2 = @QListData::shared_null;
+  iVar5 = 0x1830c + 0x1429c;
+  MAbstractItemModel::MAbstractItemModel((MAbstractItemModel *)this,param_1);
+  piVar4 = *(int **)(iVar5 + iVar2);
+  iVar2 = *(int *)@vtable for RegionModel;
+  *(int **)(this + 0xc) = piVar4;
+  *(int *)this = iVar2 + 8;
+  *(int **)(this + 0x10) = piVar4;
+  this_00 = operator_new(8);
+  MLocaleBuckets::MLocaleBuckets(this_00);
+  *(MLocaleBuckets **)(this + 0x14) = this_00;
+  this[0x18] = (RegionModel)0x0;
+  uVar3 = BusinessLogic::BusinessLogic__instance();
+  connect(uVar3,"2settingsChanged()",this,"1retranslateList()",0);
+  RegionModel__populateModel(this);
+  return this;
+}
+
+// ===== 0001437c RegionModel::instance()
+
+/* RegionModel::instance() */
+
+RegionModel * RegionModel::RegionModel__instance(void)
+
+{
+  
+  iVar1 = &bss_2cea8;
+  iVar3 = 0x18214 + 0x14394;
+  pRVar2 = *(RegionModel **)&bss_2cea8;
+  if (pRVar2 == (RegionModel *)0x0) {
+    pRVar2 = operator_new(0x1c);
+    RegionModel__RegionModel(pRVar2,(QObject *)0x0);
+    *(RegionModel **)(iVar3 + iVar1) = pRVar2;
+    return pRVar2;
+  }
+  return pRVar2;
+}
+
+// ===== 000143e4 RegionModel::RegionModel(QObject*)
+
+/* RegionModel::RegionModel(QObject*) */
+
+RegionModel * __thiscall RegionModel::RegionModel__RegionModel(RegionModel *this,QObject *param_1)
+
+{
+  
+  iVar2 = @QListData::shared_null;
+  iVar5 = 0x181a4 + 0x14404;
+  MAbstractItemModel::MAbstractItemModel((MAbstractItemModel *)this,param_1);
+  piVar4 = *(int **)(iVar5 + iVar2);
+  iVar2 = *(int *)@vtable for RegionModel;
+  *(int **)(this + 0xc) = piVar4;
+  *(int *)this = iVar2 + 8;
+  *(int **)(this + 0x10) = piVar4;
+  this_00 = operator_new(8);
+  MLocaleBuckets::MLocaleBuckets(this_00);
+  *(MLocaleBuckets **)(this + 0x14) = this_00;
+  this[0x18] = (RegionModel)0x0;
+  uVar3 = BusinessLogic::BusinessLogic__instance();
+  connect(uVar3,"2settingsChanged()",this,"1retranslateList()",0);
+  RegionModel__populateModel(this);
+  return this;
+}
+
+// ===== 000144e4 QStringList::~QStringList()
+
+/* QStringList::~QStringList() */
+
+QStringList * __thiscall QStringList::QStringList__D_QStringList(QStringList *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)this,*(Data **)this);
+    }
+  }
+  return this;
+}
+
+// ===== 00014528 QList<QString>::append(QString const&)
+
+/* QList<QString>::append(QString const&) */
+
+void __thiscall QList<QString>::QList_QString___append(QList<QString> *this,QString *param_1)
+
+{
+  
+  piVar6 = *(int **)this;
+  if (*piVar6 == 1) {
+    local_24 = *(int **)param_1;
+    puVar12 = QListData::append();
+    *puVar12 = local_24;
+  }
+  else {
+    local_28 = 0x7fffffff;
+    iVar10 = piVar6[2];
+    pDVar2 = (Data *)QListData::detach_grow((int *)this,(int)&local_28);
+    iVar7 = *(int *)this;
+    piVar6 = piVar6 + iVar10 + 5;
+    iVar10 = local_28 * 4;
+    iVar13 = *(int *)(iVar7 + 8) + 4;
+    iVar3 = iVar7 + iVar13 * 4;
+    piVar4 = (int *)(iVar3 + 4);
+    piVar11 = piVar4 + local_28;
+    if (piVar4 != piVar11) {
+      if (piVar4 != (int *)0x0) {
+        piVar15 = (int *)*piVar6;
+        *piVar4 = (int)piVar15;
+      }
+      piVar15 = (int *)(iVar3 + 8);
+      iVar10 = 4;
+      if (piVar11 != piVar15) {
+        if (-1 < ((int)piVar11 + (-4 - (int)piVar4)) * 0x20000000) goto LAB_000145e8;
+        while( true ) {
+          if (piVar15 != (int *)0x0) {
+            piVar8 = *(int **)((int)piVar6 + iVar10);
+            *(int **)((int)piVar4 + iVar10) = piVar8;
+          }
+          piVar15 = piVar15 + 1;
+          iVar10 = iVar10 + 4;
+          if (piVar11 == piVar15) break;
+LAB_000145e8:
+          if (piVar15 != (int *)0x0) {
+            piVar8 = *(int **)((int)piVar6 + iVar10);
+            *(int **)((int)piVar4 + iVar10) = piVar8;
+          }
+          piVar15 = piVar15 + 1;
+          iVar10 = iVar10 + 4;
+        }
+      }
+      iVar7 = *(int *)this;
+      iVar10 = local_28 << 2;
+      iVar13 = *(int *)(iVar7 + 8) + 4;
+    }
+    iVar3 = iVar7 + iVar13 * 4 + local_28 * 4;
+    puVar14 = (iVar3 + 8);
+    puVar12 = (iVar7 + *(int *)(iVar7 + 0xc) * 4 + 0x14);
+    if (puVar14 != puVar12) {
+      puVar9 = ((int)piVar6 + iVar10);
+      if (puVar14 != 0x0) {
+        piVar6 = (int *)*puVar9;
+        *puVar14 = piVar6;
+      }
+      puVar5 = (iVar3 + 0xc);
+      iVar10 = 4;
+      if (puVar12 != puVar5) {
+        if (-1 < ((int)puVar12 + (-4 - (int)puVar14)) * 0x20000000) goto LAB_000146d0;
+        while( true ) {
+          if (puVar5 != 0x0) {
+            piVar6 = *(int **)((int)puVar9 + iVar10);
+            *(int **)((int)puVar14 + iVar10) = piVar6;
+          }
+          puVar5 = puVar5 + 1;
+          iVar10 = iVar10 + 4;
+          if (puVar12 == puVar5) break;
+LAB_000146d0:
+          if (puVar5 != 0x0) {
+            piVar6 = *(int **)((int)puVar9 + iVar10);
+            *(int **)((int)puVar14 + iVar10) = piVar6;
+          }
+          puVar5 = puVar5 + 1;
+          iVar10 = iVar10 + 4;
+        }
+      }
+    }
+    if (iVar10 + -1 == 0) {
+      QList_QString___free(this,pDVar2);
+    }
+    iVar10 = *(int *)this + *(int *)(*(int *)this + 8) * 4 + 0x14;
+    if (iVar10 + local_28 * 4 != 0) {
+      piVar6 = *(int **)param_1;
+      *(int **)(iVar10 + local_28 * 4) = piVar6;
+    }
+  }
+  return;
+}
+
+// ===== 000147e8 QList<QString>::clear()
+
+/* QList<QString>::clear() */
+
+void __thiscall QList<QString>::QList_QString___clear(QList<QString> *this)
+
+{
+  
+  pDVar4 = *(Data **)(0x17da4 + 0x14804 + @QListData::shared_null);
+  pDVar2 = *(Data **)this;
+  local_24[0] = pDVar4;
+  if (*(Data **)this != pDVar4) {
+    piVar5 = *(int **)this;
+    if (iVar8 + -1 == 0) {
+      QList_QString___free(this,*(Data **)this);
+    }
+    *(Data **)this = pDVar4;
+    if (((byte)pDVar4[0x10] & 1) == 0) {
+      pDVar4 = pDVar4 + *(int *)(pDVar4 + 8) * 4 + 0x14;
+      pDVar2 = (Data *)QListData::detach((int)this);
+      iVar6 = *(int *)this;
+      iVar8 = iVar6 + *(int *)(iVar6 + 8) * 4;
+      puVar9 = (iVar8 + 0x14);
+      puVar7 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14);
+      if (puVar9 != puVar7) {
+        if (puVar9 != 0x0) {
+          piVar5 = *(int **)pDVar4;
+          *puVar9 = piVar5;
+        }
+        puVar3 = (iVar8 + 0x18);
+        iVar8 = 4;
+        if (puVar7 != puVar3) {
+          if (-1 < ((int)puVar7 + (-4 - (int)puVar9)) * 0x20000000) goto LAB_00014944;
+          while( true ) {
+            if (puVar3 != 0x0) {
+              piVar5 = *(int **)(pDVar4 + iVar8);
+              *(int **)((int)puVar9 + iVar8) = piVar5;
+            }
+            puVar3 = puVar3 + 1;
+            iVar8 = iVar8 + 4;
+            if (puVar7 == puVar3) break;
+LAB_00014944:
+            if (puVar3 != 0x0) {
+              piVar5 = *(int **)(pDVar4 + iVar8);
+              *(int **)((int)puVar9 + iVar8) = piVar5;
+            }
+            puVar3 = puVar3 + 1;
+            iVar8 = iVar8 + 4;
+          }
+        }
+      }
+      if (iVar8 + -1 == 0) {
+        QList_QString___free(this,pDVar2);
+      }
+    }
+    pDVar2 = local_24[0];
+  }
+  if (pDVar2 != (Data *)0x0) {
+    if (iVar8 + -1 == 0) {
+      QList_QString___free((QList<QString> *)local_24,local_24[0]);
+    }
+  }
+  return;
+}
+

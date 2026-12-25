@@ -1,0 +1,895 @@
+// ===== 000225e8 CallTimersContainer::resetWidget()
+
+/* CallTimersContainer::resetWidget() */
+
+MWidgetController * __thiscall
+CallTimersContainer::CallTimersContainer__resetWidget(CallTimersContainer *this)
+
+{
+  
+  iVar6 = 0x13a04 + 0x22604;
+  pDVar2 = QString("CommonLargePanelInverted");
+  this_00 = operator_new(0x1c);
+  MWidgetController::MWidgetController(this_00,(QGraphicsItem *)0x0);
+  pDVar3 = QString("background");
+  MWidgetController::setViewType((QString *)this_00);
+  MWidgetController::setStyleName((QString *)this_00);
+  this_01 = operator_new(0xc);
+  if (this_00 == (MWidgetController *)0x0) {
+    pQVar5 = (QGraphicsLayoutItem *)0x0;
+  }
+  else {
+    pQVar5 = (QGraphicsLayoutItem *)(this_00 + 0x10);
+  }
+  MLayout::MLayout(this_01,pQVar5);
+  (**(code **)(*(int *)this_01 + 0x38))@dynamic_35ec0,@dynamic_35ec0,@dynamic_35ec0,@dynamic_35ec0,this_01
+  ;
+  pMVar4 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar4,this_01,1);
+  iVar6 = *(int *)(this + 0x2c);
+  if (iVar6 != 0) {
+    iVar6 = iVar6 + 0x10;
+  }
+  MLinearLayoutPolicy::addItem(pMVar4,iVar6);
+  iVar6 = *(int *)(this + 0x30);
+  if (iVar6 != 0) {
+    iVar6 = iVar6 + 0x10;
+  }
+  MLinearLayoutPolicy::addItem(pMVar4,iVar6);
+  return this_00;
+}
+
+// ===== 000227d4 CallTimersContainer::createContent()
+
+/* CallTimersContainer::createContent() */
+
+void __thiscall CallTimersContainer::CallTimersContainer__createContent(CallTimersContainer *this)
+
+{
+  
+  iVar7 = 0x13814;
+  pQVar2 = (QGraphicsLayoutItem *)MContainer::centralWidget();
+  iVar7 = iVar7 + 0x227f4;
+  if (pQVar2 != (QGraphicsLayoutItem *)0x0) {
+    pQVar2 = pQVar2 + 0x10;
+  }
+  this_00 = operator_new(0xc);
+  MLayout::MLayout(this_00,pQVar2);
+  (**(code **)(*(int *)this_00 + 0x38))@dynamic_35ec0,@dynamic_35ec0,@dynamic_35ec0,@dynamic_35ec0,this_00
+  ;
+  pMVar3 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar3,this_00,2);
+  (**(code **)(*(int *)pMVar3 + 0x1c))@dynamic_35ec0,pMVar3;
+  iVar4 = MContainer::centralWidget();
+  if (iVar4 != 0) {
+    iVar4 = iVar4 + 8;
+  }
+  pSVar5 = operator_new(0x40);
+  SettingsItem::SettingsItem__SettingsItem(pSVar5,1,iVar4);
+  iVar4 = "timersDialed";
+  iVar10 = *(int *)pSVar5;
+  *(SettingsItem **)(this + 0x20) = pSVar5;
+  pcVar9 = *(code **)(iVar10 + 0xac);
+  local_24 = (Data *)QString::fromAscii_helper((iVar7 + iVar4),-1);
+  (*pcVar9)(pSVar5,&local_24);
+  iVar4 = MContainer::centralWidget();
+  if (iVar4 != 0) {
+    iVar4 = iVar4 + 8;
+  }
+  pSVar5 = operator_new(0x40);
+  SettingsItem::SettingsItem__SettingsItem(pSVar5,1,iVar4);
+  iVar4 = "timersReceived";
+  iVar10 = *(int *)pSVar5;
+  *(SettingsItem **)(this + 0x24) = pSVar5;
+  pcVar9 = *(code **)(iVar10 + 0xac);
+  local_28 = (Data *)QString::fromAscii_helper((iVar7 + iVar4),-1);
+  (*pcVar9)(pSVar5,&local_28);
+  iVar4 = MContainer::centralWidget();
+  if (iVar4 != 0) {
+    iVar4 = iVar4 + 8;
+  }
+  pSVar5 = operator_new(0x40);
+  SettingsItem::SettingsItem__SettingsItem(pSVar5,1,iVar4);
+  iVar4 = "timersAll";
+  iVar10 = *(int *)pSVar5;
+  *(SettingsItem **)(this + 0x28) = pSVar5;
+  pcVar9 = *(code **)(iVar10 + 0xac);
+  local_2c = (Data *)QString::fromAscii_helper((iVar7 + iVar4),-1);
+  (*pcVar9)(pSVar5,&local_2c);
+  iVar4 = MContainer::centralWidget();
+  if (iVar4 != 0) {
+    iVar4 = iVar4 + 8;
+  }
+  pSVar5 = operator_new(0x40);
+  SettingsItem::SettingsItem__SettingsItem(pSVar5,1,iVar4);
+  iVar4 = "timersResetDate";
+  iVar10 = *(int *)pSVar5;
+  *(SettingsItem **)(this + 0x2c) = pSVar5;
+  pcVar9 = *(code **)(iVar10 + 0xac);
+  local_30 = (Data *)QString::fromAscii_helper((iVar7 + iVar4),-1);
+  (*pcVar9)(pSVar5,&local_30);
+  pQVar6 = (QGraphicsItem *)MContainer::centralWidget();
+  if (pQVar6 != (QGraphicsItem *)0x0) {
+    pQVar6 = pQVar6 + 8;
+  }
+  this_01 = operator_new(0x1c);
+  MButton::MButton(this_01,pQVar6,(MButtonModel *)0x0);
+  iVar4 = "CommonListButtonInverted";
+  *(MButton **)(this + 0x30) = this_01;
+  local_34 = (Data *)QString::fromAscii_helper((iVar7 + iVar4),-1);
+  MWidgetController::setStyleName((QString *)this_01);
+  piVar8 = *(int **)(this + 0x30);
+  pcVar9 = *(code **)(*piVar8 + 0xac);
+  local_38 = QString("timersResetBtn");
+  (*pcVar9)(piVar8,&local_38);
+  connect(*(this + 0x30),"2clicked()",this,"1clearTimers()",0);
+  iVar7 = *(int *)(this + 0x20);
+  if (iVar7 != 0) {
+    iVar7 = iVar7 + 0x10;
+  }
+  (**(code **)(*(int *)pMVar3 + 0x34))(pMVar3,iVar7);
+  iVar7 = *(int *)(this + 0x24);
+  if (iVar7 != 0) {
+    iVar7 = iVar7 + 0x10;
+  }
+  (**(code **)(*(int *)pMVar3 + 0x34))(pMVar3,iVar7);
+  iVar7 = *(int *)(this + 0x28);
+  if (iVar7 != 0) {
+    iVar7 = iVar7 + 0x10;
+  }
+  (**(code **)(*(int *)pMVar3 + 0x34))(pMVar3,iVar7);
+  pcVar9 = *(code **)(*(int *)pMVar3 + 0x34);
+  iVar7 = (**(code **)(*(int *)this + 0x110))(this);
+  if (iVar7 != 0) {
+    iVar7 = iVar7 + 0x10;
+  }
+  (*pcVar9)(pMVar3,iVar7);
+  return;
+}
+
+// ===== 00022cc0 CallTimersContainer::clearTimersAccepted()
+
+/* CallTimersContainer::clearTimersAccepted() */
+
+void __thiscall
+CallTimersContainer::CallTimersContainer__clearTimersAccepted(CallTimersContainer *this)
+
+{
+  
+  iVar3 = 0x13328 + 0x22ce0;
+  iVar2 = Cellular::CallTimers::isValid();
+  if (iVar2 != 0) {
+    Cellular::CallTimers::clearTimers();
+    pQVar4 = *(QVariant **)(this + 0x38);
+    QDateTime::currentDateTime();
+    local_28 = (Data *)QString::fromAscii_helper(**(undefined4 **)@FORMAT,-1)
+    ;
+    QDateTime::toString((QString *)&local_2c);
+    QVariant::QVariant(aQStack_40,(QString *)&local_2c);
+    MGConfItem::set(pQVar4);
+    QVariant::~QVariant(aQStack_40);
+    QDateTime::~QDateTime(aQStack_24);
+  }
+  return;
+}
+
+// ===== 00022e0c CallTimersContainer::updateTimers(Cellular::CallTimers::CallTimersInfo)
+
+/* CallTimersContainer::updateTimers(Cellular::CallTimers::CallTimersInfo) */
+
+void CallTimersContainer::CallTimersContainer__updateTimers
+               (int param_1,undefined4 param_2,uint param_3,uint param_4,uint param_5)
+
+{
+  
+  iVar5 = 0x131d0 + 0x22e38;
+  local_64 = QString("void CallTimersContainer::updateTimers(Cellular::CallTimers::CallTimersInfo)");
+  pQVar3 = operator_new(0x18);
+  local_b0 = 2;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  piVar8 = *(int **)@QString::shared_null;
+  *(int **)(pQVar3 + 8) = piVar8;
+  iVar4 = "%1:";
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0xc) = 1;
+  pQVar3[0x14] = (QTextStream)0x1;
+  *(pQVar3 + 0x10) = 0;
+  local_c0 = pQVar3;
+  local_b4 = (Data *)QString::fromAscii_helper((iVar5 + iVar4),-1);
+  local_60 = 0x20;
+  QString::arg((QString *)&local_b8,(int)&local_b4,(QChar *)&local_64);
+  QString::toLocal8Bit();
+  pQVar3 = local_c0;
+  QString::fromAscii(&local_ac,local_bc[3]);
+  QTextStream::operator<<(pQVar3,(QString *)&local_ac);
+  if (iVar4 + -1 == 0) {
+    QString::free(local_ac);
+    QVar1 = local_c0[0x14];
+  }
+  else {
+    QVar1 = local_c0[0x14];
+  }
+  if (QVar1 != (QTextStream)0x0) {
+    QTextStream::operator<<(local_c0,' ');
+  }
+  *local_bc = iVar4 + -1;
+  local_68 = local_c0;
+  iVar4 = *(int *)(local_c0 + 0xc);
+  if (iVar4 + -1 == 0) {
+    pQVar3 = local_c0;
+    if (local_c0[0x15] != (QTextStream)0x0) {
+      uVar7 = *(local_c0 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_c4 != 1) || (piVar8 = (int *)local_c4[3], piVar8 != local_c4 + 4)) {
+        QByteArray::realloc((int)&local_c4);
+        piVar8 = (int *)local_c4[3];
+      }
+      qt_message_output(uVar7,piVar8);
+      pQVar3 = local_c0;
+      if (iVar4 + -1 == 0) {
+        qFree(local_c4);
+        pQVar3 = local_c0;
+      }
+    }
+    local_c0 = pQVar3;
+    if (pQVar3 != (QTextStream *)0x0) {
+      piVar8 = *(int **)(pQVar3 + 8);
+      QTextStream::~QTextStream(pQVar3);
+      operator_delete(pQVar3);
+    }
+  }
+  operator<<(&local_6c,&local_68,*(param_1 + 0x34));
+  iVar4 = *(int *)(local_6c + 0xc);
+  if (iVar4 + -1 == 0) {
+    pQVar3 = local_6c;
+    if (local_6c[0x15] != (QTextStream)0x0) {
+      uVar7 = *(local_6c + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_c8 != 1) || (piVar8 = (int *)local_c8[3], piVar8 != local_c8 + 4)) {
+        QByteArray::realloc((int)&local_c8);
+        piVar8 = (int *)local_c8[3];
+      }
+      qt_message_output(uVar7,piVar8);
+      pQVar3 = local_6c;
+      if (iVar4 + -1 == 0) {
+        qFree(local_c8);
+        pQVar3 = local_6c;
+      }
+    }
+    if (pQVar3 != (QTextStream *)0x0) {
+      piVar8 = *(int **)(pQVar3 + 8);
+      QTextStream::~QTextStream(pQVar3);
+      operator_delete(pQVar3);
+    }
+  }
+  iVar4 = *(int *)(local_68 + 0xc);
+  if (iVar4 + -1 == 0) {
+    pQVar3 = local_68;
+    if (local_68[0x15] != (QTextStream)0x0) {
+      uVar7 = *(local_68 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_cc != 1) || (piVar8 = (int *)local_cc[3], piVar8 != local_cc + 4)) {
+        QByteArray::realloc((int)&local_cc);
+        piVar8 = (int *)local_cc[3];
+      }
+      qt_message_output(uVar7,piVar8);
+      pQVar3 = local_68;
+      if (iVar4 + -1 == 0) {
+        qFree(local_cc);
+        pQVar3 = local_68;
+      }
+    }
+    local_68 = pQVar3;
+    if (pQVar3 != (QTextStream *)0x0) {
+      piVar8 = *(int **)(pQVar3 + 8);
+      QTextStream::~QTextStream(pQVar3);
+      operator_delete(pQVar3);
+    }
+  }
+  iVar4 = "%1:%2:%3";
+  pQVar9 = *(QString **)(param_1 + 0x20);
+  MLocale::MLocale(aMStack_d8,(QObject *)0x0);
+  local_70 = (Data *)QString::fromAscii_helper((iVar5 + iVar4),-1);
+  local_3c = 0x30;
+  QString::arg(CONCAT44(&local_70,&local_74),param_3 / 0xe10,0,
+               (QChar *)(Elf32_Ehdr_00000000.e_ident_magic_str + 1));
+  local_40 = 0x30;
+  QString::arg(CONCAT44(&local_74,&local_78),(param_3 % 0xe10) / 0x3c,0,
+               (QChar *)(Elf32_Ehdr_00000000.e_ident_magic_str + 1));
+  local_44 = 0x30;
+  QString::arg(CONCAT44(&local_78,&local_7c),param_3 % 0x3c,0,
+               (QChar *)(Elf32_Ehdr_00000000.e_ident_magic_str + 1));
+  MLocale::toLocalizedNumbers((QString *)&local_80);
+  SettingsItem::SettingsItem__setSubtitle(pQVar9);
+  MLocale::~MLocale(aMStack_d8);
+  pQVar9 = *(QString **)(param_1 + 0x24);
+  MLocale::MLocale(aMStack_e4,(QObject *)0x0);
+  local_84 = (Data *)QString::fromAscii_helper((iVar5 + iVar4),-1);
+  local_48 = 0x30;
+  QString::arg(CONCAT44(&local_84,&local_88),param_4 / 0xe10,0,
+               (QChar *)(Elf32_Ehdr_00000000.e_ident_magic_str + 1));
+  local_4c = 0x30;
+  QString::arg(CONCAT44(&local_88,&local_8c),(param_4 % 0xe10) / 0x3c,0,
+               (QChar *)(Elf32_Ehdr_00000000.e_ident_magic_str + 1));
+  local_50 = 0x30;
+  QString::arg(CONCAT44(&local_8c,&local_90),param_4 % 0x3c,0,
+               (QChar *)(Elf32_Ehdr_00000000.e_ident_magic_str + 1));
+  MLocale::toLocalizedNumbers((QString *)&local_94);
+  SettingsItem::SettingsItem__setSubtitle(pQVar9);
+  MLocale::~MLocale(aMStack_e4);
+  pQVar9 = *(QString **)(param_1 + 0x28);
+  MLocale::MLocale(aMStack_f0,(QObject *)0x0);
+  local_98 = (Data *)QString::fromAscii_helper((iVar5 + iVar4),-1);
+  local_54 = 0x30;
+  QString::arg(CONCAT44(&local_98,&local_9c),param_5 / 0xe10,0,
+               (QChar *)(Elf32_Ehdr_00000000.e_ident_magic_str + 1));
+  local_58 = 0x30;
+  QString::arg(CONCAT44(&local_9c,&local_a0),(param_5 % 0xe10) / 0x3c,0,
+               (QChar *)(Elf32_Ehdr_00000000.e_ident_magic_str + 1));
+  local_5c = 0x30;
+  QString::arg(CONCAT44(&local_a0,&local_a4),param_5 % 0x3c,0,
+               (QChar *)(Elf32_Ehdr_00000000.e_ident_magic_str + 1));
+  MLocale::toLocalizedNumbers((QString *)&local_a8);
+  SettingsItem::SettingsItem__setSubtitle(pQVar9);
+  MLocale::~MLocale(aMStack_f0);
+  return;
+}
+
+// ===== 00023d14 CallTimersContainer::updateTimers()
+
+/* CallTimersContainer::updateTimers() */
+
+void __thiscall CallTimersContainer::CallTimersContainer__updateTimers(CallTimersContainer *this)
+
+{
+  
+  iVar4 = 0x122d4 + 0x23d34;
+  iVar2 = Cellular::CallTimers::isValid();
+  iVar6 = "";
+  if (iVar2 == 0) {
+    pQVar5 = *(QString **)(this + 0x20);
+    pDVar3 = QString("");
+    SettingsItem::SettingsItem__setSubtitle(pQVar5);
+    pQVar5 = *(QString **)(this + 0x24);
+    pDVar3 = (Data *)QString::fromAscii_helper((iVar4 + iVar6),-1);
+    SettingsItem::SettingsItem__setSubtitle(pQVar5);
+    pQVar5 = *(QString **)(this + 0x28);
+    pDVar3 = (Data *)QString::fromAscii_helper((iVar4 + iVar6),-1);
+    SettingsItem::SettingsItem__setSubtitle(pQVar5);
+  }
+  else {
+    Cellular::CallTimers::timers();
+    CallTimersContainer__updateTimers(this,local_3c,uStack_38,uStack_34,local_30);
+  }
+  return;
+}
+
+// ===== 00023ea4 CallTimersContainer::retranslateUi()
+
+/* CallTimersContainer::retranslateUi() */
+
+void __thiscall CallTimersContainer::CallTimersContainer__retranslateUi(CallTimersContainer *this)
+
+{
+  
+  iVar3 = 0x12148 + 0x23ec0;
+  qtTrId(&local_1c,**(int **)@DataCounters::CallTimersTitle);
+  MContainer::setTitle((QString *)this);
+  pQVar4 = *(QString **)(this + 0x20);
+  qtTrId(&local_20,**(int **)@DataCounters::CallTimersDialled);
+  SettingsItem::SettingsItem__setTitle(pQVar4);
+  pQVar4 = *(QString **)(this + 0x24);
+  qtTrId(&local_24,**(int **)@DataCounters::CallTimersReceived);
+  SettingsItem::SettingsItem__setTitle(pQVar4);
+  pQVar4 = *(QString **)(this + 0x28);
+  qtTrId(&local_28,**(int **)@DataCounters::CallTimersAll);
+  SettingsItem::SettingsItem__setTitle(pQVar4);
+  pQVar4 = *(QString **)(this + 0x2c);
+  qtTrId(&local_2c,**(int **)@DataCounters::LastResetText);
+  SettingsItem::SettingsItem__setTitle(pQVar4);
+  pQVar4 = *(QString **)(this + 0x30);
+  qtTrId(&local_30,**(int **)@DataCounters::ResetText);
+  MButton::setText(pQVar4);
+  iVar2 = QDateTime::isValid();
+  if (iVar2 == 0) {
+    pQVar4 = *(QString **)(this + 0x2c);
+    qtTrId(&local_38,**(int **)@DataCounters::DefaultResetDate);
+    SettingsItem::SettingsItem__setSubtitle(pQVar4);
+  }
+  else {
+    MLocale::MLocale(aMStack_44,(QObject *)0x0);
+    MLocale::formatDateTime(&local_34,aMStack_44,this + 0x3c,2,0,0);
+    SettingsItem::SettingsItem__setSubtitle(*(QString **)(this + 0x2c));
+    MLocale::~MLocale(aMStack_44);
+  }
+  CallTimersContainer__updateTimers(this);
+  return;
+}
+
+// ===== 00024270 CallTimersContainer::resetDateChanged()
+
+/* CallTimersContainer::resetDateChanged() */
+
+void __thiscall
+CallTimersContainer::CallTimersContainer__resetDateChanged(CallTimersContainer *this)
+
+{
+  
+  iVar6 = 0x11d80 + 0x24288;
+  local_30 = (Data *)QString::fromAscii_helper(("void CallTimersContainer::updateTimers(Cellular::CallTimers::CallTimersInfo)" + 0x50),-1);
+  pQVar3 = operator_new(0x18);
+  local_50 = 2;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  piVar7 = *(int **)@QString::shared_null;
+  *(int **)(pQVar3 + 8) = piVar7;
+  iVar4 = "%1:";
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0xc) = 1;
+  pQVar3[0x14] = (QTextStream)0x1;
+  *(pQVar3 + 0x10) = 0;
+  local_60 = pQVar3;
+  local_54 = (Data *)QString::fromAscii_helper((iVar6 + iVar4),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_58,(int)&local_54,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar3 = local_60;
+  QString::fromAscii(&local_4c,local_5c[3]);
+  QTextStream::operator<<(pQVar3,(QString *)&local_4c);
+  if (iVar4 + -1 == 0) {
+    QString::free(local_4c);
+    QVar1 = local_60[0x14];
+  }
+  else {
+    QVar1 = local_60[0x14];
+  }
+  if (QVar1 != (QTextStream)0x0) {
+    QTextStream::operator<<(local_60,' ');
+  }
+  *local_5c = iVar4 + -1;
+  local_34 = local_60;
+  iVar4 = *(int *)(local_60 + 0xc);
+  if (iVar4 + -1 == 0) {
+    pQVar3 = local_60;
+    if (local_60[0x15] != (QTextStream)0x0) {
+      uVar5 = *(local_60 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_64 != 1) || (piVar7 = (int *)local_64[3], piVar7 != local_64 + 4)) {
+        QByteArray::realloc((int)&local_64);
+        piVar7 = (int *)local_64[3];
+      }
+      qt_message_output(uVar5,piVar7);
+      pQVar3 = local_60;
+      if (iVar4 + -1 == 0) {
+        qFree(local_64);
+        pQVar3 = local_60;
+      }
+    }
+    local_60 = pQVar3;
+    if (pQVar3 != (QTextStream *)0x0) {
+      piVar7 = *(int **)(pQVar3 + 8);
+      QTextStream::~QTextStream(pQVar3);
+      operator_delete(pQVar3);
+    }
+  }
+  MGConfItem::value();
+  operator<<&local_38,&local_34,aQStack_80;
+  iVar4 = *(int *)(local_38 + 0xc);
+  if (iVar4 + -1 == 0) {
+    pQVar3 = local_38;
+    if (local_38[0x15] != (QTextStream)0x0) {
+      uVar5 = *(local_38 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_68 != 1) || (piVar7 = (int *)local_68[3], piVar7 != local_68 + 4)) {
+        QByteArray::realloc((int)&local_68);
+        piVar7 = (int *)local_68[3];
+      }
+      qt_message_output(uVar5,piVar7);
+      pQVar3 = local_38;
+      if (iVar4 + -1 == 0) {
+        qFree(local_68);
+        pQVar3 = local_38;
+      }
+    }
+    if (pQVar3 != (QTextStream *)0x0) {
+      piVar7 = *(int **)(pQVar3 + 8);
+      QTextStream::~QTextStream(pQVar3);
+      operator_delete(pQVar3);
+    }
+  }
+  QVariant::~QVariant(aQStack_80);
+  iVar4 = *(int *)(local_34 + 0xc);
+  if (iVar4 + -1 == 0) {
+    pQVar3 = local_34;
+    if (local_34[0x15] != (QTextStream)0x0) {
+      uVar5 = *(local_34 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_6c != 1) || (piVar7 = (int *)local_6c[3], piVar7 != local_6c + 4)) {
+        QByteArray::realloc((int)&local_6c);
+        piVar7 = (int *)local_6c[3];
+      }
+      qt_message_output(uVar5,piVar7);
+      pQVar3 = local_34;
+      if (iVar4 + -1 == 0) {
+        qFree(local_6c);
+        pQVar3 = local_34;
+      }
+    }
+    local_34 = pQVar3;
+    if (pQVar3 != (QTextStream *)0x0) {
+      piVar7 = *(int **)(pQVar3 + 8);
+      QTextStream::~QTextStream(pQVar3);
+      operator_delete(pQVar3);
+    }
+  }
+  MGConfItem::value();
+  iVar4 = QVariant::isNull();
+  QVariant::~QVariant(aQStack_90);
+  if (iVar4 == 0) {
+    MGConfItem::value();
+    QVariant::toString();
+    local_44 = (Data *)QString::fromAscii_helper(**(undefined4 **)@FORMAT,-1)
+    ;
+    QDateTime::fromString(aQStack_48,(QString *)&local_40);
+    QDateTime::operator=((QDateTime *)(this + 0x3c),(QDateTime *)aQStack_48);
+    QDateTime::~QDateTime((QDateTime *)aQStack_48);
+    if (iVar6 + -1 == 0) {
+      QString::free(local_40);
+      QVariant::~QVariant(aQStack_a0);
+    }
+    else {
+      QVariant::~QVariant(aQStack_a0);
+    }
+  }
+  else {
+    QDateTime::QDateTime(aQStack_3c);
+    QDateTime::operator=((QDateTime *)(this + 0x3c),aQStack_3c);
+    QDateTime::~QDateTime(aQStack_3c);
+  }
+  (**(code **)(*(int *)this + 0xd0))(this);
+  return;
+}
+
+// ===== 00024b60 CallTimersContainer::CallTimersContainer(QGraphicsItem*)
+
+/* CallTimersContainer::CallTimersContainer(QGraphicsItem*) */
+
+CallTimersContainer * __thiscall
+CallTimersContainer::CallTimersContainer__CallTimersContainer
+          (CallTimersContainer *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar4 = @vtable for CallTimersContainer;
+  iVar5 = 0x11490 + 0x24b78;
+  MContainer::MContainer((MContainer *)this,param_1);
+  iVar4 = *(int *)(iVar5 + iVar4);
+  *(int *)(this + 0x10) = iVar4 + 0x1c0;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 8) = iVar4 + 0x124;
+  QDateTime::QDateTime((QDateTime *)(this + 0x3c));
+  local_30 = (Data *)QString::fromAscii_helper(("void CallTimersContainer::updateTimers(Cellular::CallTimers::CallTimersInfo)" + 0x80),-1);
+  pQVar3 = operator_new(0x18);
+  local_44 = 2;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  piVar6 = *(int **)@QString::shared_null;
+  *(int **)(pQVar3 + 8) = piVar6;
+  iVar4 = "%1:";
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0x10) = 0;
+  *(pQVar3 + 0xc) = 1;
+  pQVar3[0x14] = (QTextStream)0x1;
+  local_54 = pQVar3;
+  local_48 = (Data *)QString::fromAscii_helper((iVar5 + iVar4),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_4c,(int)&local_48,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar3 = local_54;
+  QString::fromAscii(&local_40,local_50[3]);
+  QTextStream::operator<<(pQVar3,(QString *)&local_40);
+  if (iVar4 + -1 == 0) {
+    QString::free(local_40);
+    QVar1 = local_54[0x14];
+  }
+  else {
+    QVar1 = local_54[0x14];
+  }
+  if (QVar1 != (QTextStream)0x0) {
+    QTextStream::operator<<(local_54,' ');
+  }
+  pQVar3 = local_54;
+  *local_50 = iVar4 + -1;
+  iVar4 = *(int *)(local_54 + 0xc);
+  if (iVar4 + -1 == 0) {
+    this_00 = local_54;
+    if (local_54[0x15] != (QTextStream)0x0) {
+      uVar7 = *(local_54 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_58 != 1) || (piVar6 = (int *)local_58[3], piVar6 != local_58 + 4)) {
+        QByteArray::realloc((int)&local_58);
+        piVar6 = (int *)local_58[3];
+      }
+      qt_message_output(uVar7,piVar6);
+      this_00 = local_54;
+      if (iVar4 + -1 == 0) {
+        qFree(local_58);
+        this_00 = local_54;
+      }
+    }
+    local_54 = this_00;
+    if (this_00 != (QTextStream *)0x0) {
+      piVar6 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  iVar4 = *(int *)(pQVar3 + 0xc);
+  if (iVar4 + -1 == 0) {
+    if (pQVar3[0x15] != (QTextStream)0x0) {
+      uVar7 = *(pQVar3 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_5c != 1) || (piVar6 = (int *)local_5c[3], piVar6 != local_5c + 4)) {
+        QByteArray::realloc((int)&local_5c);
+        piVar6 = (int *)local_5c[3];
+      }
+      qt_message_output(uVar7,piVar6);
+    }
+    piVar6 = *(int **)(pQVar3 + 8);
+    QTextStream::~QTextStream(pQVar3);
+    operator_delete(pQVar3);
+  }
+  local_34 = QString("CommonContainerInverted");
+  MWidgetController::setStyleName((QString *)this);
+  local_38 = QString("CallTimersContainer");
+  MWidgetController::setObjectName((QString *)this);
+  CallTimersContainer__createContent(this);
+  this_01 = operator_new(0xc);
+  Cellular::CallTimers::CallTimers(this_01,(QObject *)this);
+  *(CallTimers **)(this + 0x34) = this_01;
+  iVar4 = Cellular::CallTimers::isValid();
+  if ((iVar4 != 0) && (iVar4 = Cellular::CallTimers::callUpdateTime(), iVar4 != 1)) {
+    Cellular::CallTimers::setCallUpdateTime(*(uint *)(this + 0x34));
+  }
+  connect(*(this + 0x34),"2timersUpdated(CallTimers::CallTimersInfo)",this,"1updateTimers(CallTimers::CallTimersInfo)",0);
+  local_3c = QString("/cellui/settings/calltimers/reset_date");
+  this_02 = operator_new(0xc);
+  MGConfItem::MGConfItem(this_02,(QString *)&local_3c,(QObject *)this);
+  *(MGConfItem **)(this + 0x38) = this_02;
+  connect(*(this + 0x38),"2valueChanged()",this,"1resetDateChanged()",0);
+  CallTimersContainer__resetDateChanged(this);
+  return this;
+}
+
+// ===== 00025340 CallTimersContainer::CallTimersContainer(QGraphicsItem*)
+
+/* CallTimersContainer::CallTimersContainer(QGraphicsItem*) */
+
+CallTimersContainer * __thiscall
+CallTimersContainer::CallTimersContainer__CallTimersContainer
+          (CallTimersContainer *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar4 = @vtable for CallTimersContainer;
+  iVar5 = 0x10cb0 + 0x25358;
+  MContainer::MContainer((MContainer *)this,param_1);
+  iVar4 = *(int *)(iVar5 + iVar4);
+  *(int *)(this + 0x10) = iVar4 + 0x1c0;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 8) = iVar4 + 0x124;
+  QDateTime::QDateTime((QDateTime *)(this + 0x3c));
+  local_30 = (Data *)QString::fromAscii_helper(("void CallTimersContainer::updateTimers(Cellular::CallTimers::CallTimersInfo)" + 0x80),-1);
+  pQVar3 = operator_new(0x18);
+  local_44 = 2;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  piVar6 = *(int **)@QString::shared_null;
+  *(int **)(pQVar3 + 8) = piVar6;
+  iVar4 = "%1:";
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0x10) = 0;
+  *(pQVar3 + 0xc) = 1;
+  pQVar3[0x14] = (QTextStream)0x1;
+  local_54 = pQVar3;
+  local_48 = (Data *)QString::fromAscii_helper((iVar5 + iVar4),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_4c,(int)&local_48,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar3 = local_54;
+  QString::fromAscii(&local_40,local_50[3]);
+  QTextStream::operator<<(pQVar3,(QString *)&local_40);
+  if (iVar4 + -1 == 0) {
+    QString::free(local_40);
+    QVar1 = local_54[0x14];
+  }
+  else {
+    QVar1 = local_54[0x14];
+  }
+  if (QVar1 != (QTextStream)0x0) {
+    QTextStream::operator<<(local_54,' ');
+  }
+  pQVar3 = local_54;
+  *local_50 = iVar4 + -1;
+  iVar4 = *(int *)(local_54 + 0xc);
+  if (iVar4 + -1 == 0) {
+    this_00 = local_54;
+    if (local_54[0x15] != (QTextStream)0x0) {
+      uVar7 = *(local_54 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_58 != 1) || (piVar6 = (int *)local_58[3], piVar6 != local_58 + 4)) {
+        QByteArray::realloc((int)&local_58);
+        piVar6 = (int *)local_58[3];
+      }
+      qt_message_output(uVar7,piVar6);
+      this_00 = local_54;
+      if (iVar4 + -1 == 0) {
+        qFree(local_58);
+        this_00 = local_54;
+      }
+    }
+    local_54 = this_00;
+    if (this_00 != (QTextStream *)0x0) {
+      piVar6 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  iVar4 = *(int *)(pQVar3 + 0xc);
+  if (iVar4 + -1 == 0) {
+    if (pQVar3[0x15] != (QTextStream)0x0) {
+      uVar7 = *(pQVar3 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_5c != 1) || (piVar6 = (int *)local_5c[3], piVar6 != local_5c + 4)) {
+        QByteArray::realloc((int)&local_5c);
+        piVar6 = (int *)local_5c[3];
+      }
+      qt_message_output(uVar7,piVar6);
+    }
+    piVar6 = *(int **)(pQVar3 + 8);
+    QTextStream::~QTextStream(pQVar3);
+    operator_delete(pQVar3);
+  }
+  local_34 = QString("CommonContainerInverted");
+  MWidgetController::setStyleName((QString *)this);
+  local_38 = QString("CallTimersContainer");
+  MWidgetController::setObjectName((QString *)this);
+  CallTimersContainer__createContent(this);
+  this_01 = operator_new(0xc);
+  Cellular::CallTimers::CallTimers(this_01,(QObject *)this);
+  *(CallTimers **)(this + 0x34) = this_01;
+  iVar4 = Cellular::CallTimers::isValid();
+  if ((iVar4 != 0) && (iVar4 = Cellular::CallTimers::callUpdateTime(), iVar4 != 1)) {
+    Cellular::CallTimers::setCallUpdateTime(*(uint *)(this + 0x34));
+  }
+  connect(*(this + 0x34),"2timersUpdated(CallTimers::CallTimersInfo)",this,"1updateTimers(CallTimers::CallTimersInfo)",0);
+  local_3c = QString("/cellui/settings/calltimers/reset_date");
+  this_02 = operator_new(0xc);
+  MGConfItem::MGConfItem(this_02,(QString *)&local_3c,(QObject *)this);
+  *(MGConfItem **)(this + 0x38) = this_02;
+  connect(*(this + 0x38),"2valueChanged()",this,"1resetDateChanged()",0);
+  CallTimersContainer__resetDateChanged(this);
+  return this;
+}
+
+// ===== 00025b20 CallTimersContainer::clearTimers()
+
+/* CallTimersContainer::clearTimers() */
+
+void __thiscall CallTimersContainer::CallTimersContainer__clearTimers(CallTimersContainer *this)
+
+{
+  
+  iVar6 = 0x104d0 + 0x25b38;
+  local_30 = (Data *)QString::fromAscii_helper(("void CallTimersContainer::updateTimers(Cellular::CallTimers::CallTimersInfo)" + 0xbc),-1);
+  pQVar3 = operator_new(0x18);
+  local_4c = 2;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  piVar8 = *(int **)@QString::shared_null;
+  *(int **)(pQVar3 + 8) = piVar8;
+  iVar4 = "%1:";
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0xc) = 1;
+  pQVar3[0x14] = (QTextStream)0x1;
+  *(pQVar3 + 0x10) = 0;
+  local_5c = pQVar3;
+  local_50 = (Data *)QString::fromAscii_helper((iVar6 + iVar4),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_54,(int)&local_50,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar3 = local_5c;
+  QString::fromAscii(&local_48,local_58[3]);
+  QTextStream::operator<<(pQVar3,(QString *)&local_48);
+  if (iVar4 + -1 == 0) {
+    QString::free(local_48);
+    QVar1 = local_5c[0x14];
+  }
+  else {
+    QVar1 = local_5c[0x14];
+  }
+  if (QVar1 != (QTextStream)0x0) {
+    QTextStream::operator<<(local_5c,' ');
+  }
+  *local_58 = iVar4 + -1;
+  local_34 = local_5c;
+  iVar4 = *(int *)(local_5c + 0xc);
+  if (iVar4 + -1 == 0) {
+    pQVar3 = local_5c;
+    if (local_5c[0x15] != (QTextStream)0x0) {
+      uVar7 = *(local_5c + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_60 != 1) || (piVar8 = (int *)local_60[3], piVar8 != local_60 + 4)) {
+        QByteArray::realloc((int)&local_60);
+        piVar8 = (int *)local_60[3];
+      }
+      qt_message_output(uVar7,piVar8);
+      pQVar3 = local_5c;
+      if (iVar4 + -1 == 0) {
+        qFree(local_60);
+        pQVar3 = local_5c;
+      }
+    }
+    local_5c = pQVar3;
+    if (pQVar3 != (QTextStream *)0x0) {
+      piVar8 = *(int **)(pQVar3 + 8);
+      QTextStream::~QTextStream(pQVar3);
+      operator_delete(pQVar3);
+    }
+  }
+  MGConfItem::value();
+  operator<<&local_38,&local_34,aQStack_78;
+  iVar4 = *(int *)(local_38 + 0xc);
+  if (iVar4 + -1 == 0) {
+    pQVar3 = local_38;
+    if (local_38[0x15] != (QTextStream)0x0) {
+      uVar7 = *(local_38 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_64 != 1) || (piVar8 = (int *)local_64[3], piVar8 != local_64 + 4)) {
+        QByteArray::realloc((int)&local_64);
+        piVar8 = (int *)local_64[3];
+      }
+      qt_message_output(uVar7,piVar8);
+      pQVar3 = local_38;
+      if (iVar4 + -1 == 0) {
+        qFree(local_64);
+        pQVar3 = local_38;
+      }
+    }
+    if (pQVar3 != (QTextStream *)0x0) {
+      piVar8 = *(int **)(pQVar3 + 8);
+      QTextStream::~QTextStream(pQVar3);
+      operator_delete(pQVar3);
+    }
+  }
+  QVariant::~QVariant(aQStack_78);
+  iVar4 = *(int *)(local_34 + 0xc);
+  if (iVar4 + -1 == 0) {
+    pQVar3 = local_34;
+    if (local_34[0x15] != (QTextStream)0x0) {
+      uVar7 = *(local_34 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_68 != 1) || (piVar8 = (int *)local_68[3], piVar8 != local_68 + 4)) {
+        QByteArray::realloc((int)&local_68);
+        piVar8 = (int *)local_68[3];
+      }
+      qt_message_output(uVar7,piVar8);
+      pQVar3 = local_34;
+      if (iVar4 + -1 == 0) {
+        qFree(local_68);
+        pQVar3 = local_34;
+      }
+    }
+    local_34 = pQVar3;
+    if (pQVar3 != (QTextStream *)0x0) {
+      piVar8 = *(int **)(pQVar3 + 8);
+      QTextStream::~QTextStream(pQVar3);
+      operator_delete(pQVar3);
+    }
+  }
+  qtTrId(&local_3c,**(int **)@DataCounters::Reset);
+  qtTrId(&local_40,**(int **)@DataCounters::CallTimersConfirm);
+  local_44 = 0x14000;
+  pMVar5 = operator_new(0x1c);
+  MMessageBox::MMessageBox(pMVar5,&local_3c,&local_40,&local_44);
+  connect(pMVar5,"2accepted()",this,"1clearTimersAccepted()",0);
+  (**(code **)(*(int *)pMVar5 + 0x114))(pMVar5,1);
+  return;
+}
+

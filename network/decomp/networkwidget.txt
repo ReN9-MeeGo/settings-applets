@@ -1,0 +1,1410 @@
+// ===== 00018f5c NetworkWidget::callingChanged(bool)
+
+/* NetworkWidget::callingChanged(bool) */
+
+void __thiscall NetworkWidget::NetworkWidget__callingChanged(NetworkWidget *this,bool param_1)
+
+{
+  if (param_1) {
+    DcpWidget::changeWidget((int)this);
+    return;
+  }
+  return;
+}
+
+// ===== 00018f88 FUN_00018f88
+
+void FUN_00018f88(void)
+
+{
+  
+  iVar5 = @QString::~QString();
+  iVar2 = 0x50620 + 0x18fa0;
+  uVar1 = QString::fromAscii_helper("/system/osso/connectivity/network_type/GPRS/gprs_roaming_permission",-1);
+  uVar4 = *(iVar2 + iVar5);
+  uVar3 = *@data_6a1dc;
+  iVar5 = &bss_6a258;
+  *&bss_6a258 = uVar1;
+  __aeabi_atexit(iVar5,uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("/system/osso/connectivity/network_type/restricted_mode",-1);
+  *(iVar5 + 4) = uVar1;
+  __aeabi_atexit((iVar5 + 4),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("/system/osso/connectivity/network_type/restricted_mode_roaming",-1);
+  *(iVar5 + 8) = uVar1;
+  __aeabi_atexit((iVar5 + 8),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("/cellui/settings/datacounter/transfer/",-1);
+  pcVar7 = (iVar5 + 0xc);
+  *pcVar7 = uVar1;
+  __aeabi_atexit(pcVar7,uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("/cellui/settings/datacounter/general/",-1);
+  pcVar6 = (iVar5 + 0x10);
+  *pcVar6 = uVar1;
+  __aeabi_atexit(pcVar6,uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x14),pcVar7);
+  __aeabi_atexit((QString *)(iVar5 + 0x14),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x18),pcVar7);
+  __aeabi_atexit((QString *)(iVar5 + 0x18),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x1c),pcVar7);
+  __aeabi_atexit((QString *)(iVar5 + 0x1c),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x20),pcVar7);
+  __aeabi_atexit((QString *)(iVar5 + 0x20),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x24),pcVar6);
+  __aeabi_atexit((QString *)(iVar5 + 0x24),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x28),pcVar6);
+  __aeabi_atexit((QString *)(iVar5 + 0x28),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x2c),pcVar6);
+  __aeabi_atexit((QString *)(iVar5 + 0x2c),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x30),pcVar6);
+  __aeabi_atexit((QString *)(iVar5 + 0x30),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x34),pcVar6);
+  __aeabi_atexit((QString *)(iVar5 + 0x34),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x38),pcVar6);
+  __aeabi_atexit((QString *)(iVar5 + 0x38),uVar4,uVar3);
+  return;
+}
+
+// ===== 0001927c NetworkWidget::infoText()
+
+/* NetworkWidget::infoText() */
+
+void NetworkWidget::NetworkWidget__infoText(void)
+
+{
+  
+  iVar4 = 0x50328 + 0x19298;
+  uVar2 = QString::fromAscii_helper("",-1);
+  uVar3 = *(in_r1 + 0x3c);
+  *in_r0 = uVar2;
+  switch(uVar3) {
+  case 0:
+    qtTrId(&local_20,**(int **)@DcpNetwork::NoSimInfo);
+    QString::operator=(in_r0,(QString *)&local_20);
+    break;
+  case 1:
+    break;
+  case 2:
+    break;
+  case 3:
+    break;
+  case 4:
+    goto LAB_00019388;
+  case 5:
+LAB_00019388:
+    qtTrId(local_1c,**(int **)@DcpNetwork::SimErrorText);
+    QString::operator=(in_r0,(QString *)local_1c);
+    break;
+  case 6:
+    qtTrId(&local_24,**(int **)@DcpNetwork::FlightModeText);
+    QString::operator=(in_r0,(QString *)&local_24);
+  }
+  return;
+}
+
+// ===== 00019434 NetworkWidget::retranslateUi()
+
+/* NetworkWidget::retranslateUi() */
+
+void __thiscall NetworkWidget::NetworkWidget__retranslateUi(NetworkWidget *this)
+
+{
+  
+  iVar3 = 0x50170 + 0x19450;
+  pQVar4 = *(QString **)(this + 0x38);
+  qtTrId(&local_1c,**(int **)@DcpNetwork::PhoneNetworkText);
+  HeaderWidget::HeaderWidget__setText(pQVar4);
+  pQVar4 = *(QString **)(this + 0x48);
+  if (pQVar4 != (QString *)0x0) {
+    qtTrId(&local_20,**(int **)@DcpNetwork::ActivateSimText);
+    MBasicListItem::setTitle(pQVar4);
+  }
+  pQVar4 = *(QString **)(this + 0x44);
+  if (pQVar4 != (QString *)0x0) {
+    NetworkWidget__infoText();
+    MLabel::setText(pQVar4);
+  }
+  return;
+}
+
+// ===== 000195a4 NetworkWidget::initDataContainer()
+
+/* NetworkWidget::initDataContainer() */
+
+void __thiscall NetworkWidget::NetworkWidget__initDataContainer(NetworkWidget *this)
+
+{
+  
+  iVar3 = 0x50000 + 0x195c0;
+  if (*(int *)(this + 0x34) == 0) {
+    local_24 = QString("void NetworkWidget::initDataContainer()");
+    mDebugStream(aQStack_28);
+    QDebug::QDebug__D_QDebug((QDebug *)aQStack_28);
+    this_00 = operator_new(0x34);
+    NetworkDataContainer::NetworkDataContainer__NetworkDataContainer(this_00,(MWidget *)this);
+    iVar2 = "DataContainer";
+    iVar5 = *(int *)this_00;
+    *(NetworkDataContainer **)(this + 0x34) = this_00;
+    pcVar4 = *(code **)(iVar5 + 0xac);
+    local_2c = (Data *)QString::fromAscii_helper((iVar3 + iVar2),-1);
+    (*pcVar4)(this_00,&local_2c);
+    connect(*(this + 0x34),"2countersButtonReleased()",this,"1dataCounterButtonReleased()",0);
+    iVar3 = *(int *)(this + 0x34);
+    if (iVar3 != 0) {
+      iVar3 = iVar3 + 0x10;
+    }
+    (**(code **)(**(int **)(this + 0x28) + 0x30))(*(int **)(this + 0x28),1,iVar3);
+  }
+  return;
+}
+
+// ===== 0001972c NetworkWidget::back()
+
+/* NetworkWidget::back() */
+
+void NetworkWidget::NetworkWidget__back(void)
+
+{
+  
+  local_1c = (Data *)QString::fromAscii_helper((0x4fe74 + "void NetworkWidget::initDataContainer()" + 0x19774),-1);
+  mDebugStream(aQStack_20);
+  QDebug::QDebug__D_QDebug((QDebug *)aQStack_20);
+  DcpWidget::back();
+  return;
+}
+
+// ===== 000197cc non-virtual thunk to NetworkWidget::~NetworkWidget()
+
+/* non-virtual thunk to NetworkWidget::~NetworkWidget() */
+
+void __thiscall
+NetworkWidget::non_virtual_thunk_to_NetworkWidget__D_NetworkWidget(NetworkWidget *this)
+
+{
+  NetworkWidget__D_NetworkWidget(this + -0x10);
+  return;
+}
+
+// ===== 000197d4 non-virtual thunk to NetworkWidget::~NetworkWidget()
+
+/* non-virtual thunk to NetworkWidget::~NetworkWidget() */
+
+void __thiscall
+NetworkWidget::non_virtual_thunk_to_NetworkWidget__D_NetworkWidget(NetworkWidget *this)
+
+{
+  NetworkWidget__D_NetworkWidget(this + -8);
+  return;
+}
+
+// ===== 000197dc NetworkWidget::~NetworkWidget()
+
+/* NetworkWidget::~NetworkWidget() */
+
+NetworkWidget * __thiscall NetworkWidget::NetworkWidget__D_NetworkWidget(NetworkWidget *this)
+
+{
+  
+  iVar2 = *(int *)(0x4fdc4 + 0x197fc + @vtable for NetworkWidget);
+  iVar3 = 0x4fdc4 + 0x197fc + "void NetworkWidget::initDataContainer()";
+  *(int *)(this + 0x10) = iVar2 + 0x1a8;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x10c;
+  local_1c = (Data *)QString::fromAscii_helper((iVar3 + 0x4c),-1);
+  mDebugStream(aQStack_20);
+  QDebug::QDebug__D_QDebug((QDebug *)aQStack_20);
+  if (*(int **)(this + 0x30) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x30) + 0x10))();
+  }
+  DcpWidget::~DcpWidget((DcpWidget *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 000198d8 non-virtual thunk to NetworkWidget::~NetworkWidget()
+
+/* non-virtual thunk to NetworkWidget::~NetworkWidget() */
+
+void __thiscall
+NetworkWidget::non_virtual_thunk_to_NetworkWidget__D_NetworkWidget(NetworkWidget *this)
+
+{
+  NetworkWidget__D_NetworkWidget(this + -0x10);
+  return;
+}
+
+// ===== 000198e0 non-virtual thunk to NetworkWidget::~NetworkWidget()
+
+/* non-virtual thunk to NetworkWidget::~NetworkWidget() */
+
+void __thiscall
+NetworkWidget::non_virtual_thunk_to_NetworkWidget__D_NetworkWidget(NetworkWidget *this)
+
+{
+  NetworkWidget__D_NetworkWidget(this + -8);
+  return;
+}
+
+// ===== 000198e8 NetworkWidget::~NetworkWidget()
+
+/* NetworkWidget::~NetworkWidget() */
+
+NetworkWidget * __thiscall NetworkWidget::NetworkWidget__D_NetworkWidget(NetworkWidget *this)
+
+{
+  
+  iVar2 = *(int *)(0x4fcb8 + 0x19908 + @vtable for NetworkWidget);
+  iVar3 = 0x4fcb8 + 0x19908 + "void NetworkWidget::initDataContainer()";
+  *(int *)(this + 0x10) = iVar2 + 0x1a8;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x10c;
+  local_1c = (Data *)QString::fromAscii_helper((iVar3 + 0x4c),-1);
+  mDebugStream(aQStack_20);
+  QDebug::QDebug__D_QDebug((QDebug *)aQStack_20);
+  if (*(int **)(this + 0x30) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x30) + 0x10))();
+  }
+  DcpWidget::~DcpWidget((DcpWidget *)this);
+  return this;
+}
+
+// ===== 000199dc NetworkWidget::~NetworkWidget()
+
+/* NetworkWidget::~NetworkWidget() */
+
+NetworkWidget * __thiscall NetworkWidget::NetworkWidget__D_NetworkWidget(NetworkWidget *this)
+
+{
+  
+  iVar2 = *(int *)(0x4fbc4 + 0x199fc + @vtable for NetworkWidget);
+  iVar3 = 0x4fbc4 + 0x199fc + "void NetworkWidget::initDataContainer()";
+  *(int *)(this + 0x10) = iVar2 + 0x1a8;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x10c;
+  local_1c = (Data *)QString::fromAscii_helper((iVar3 + 0x4c),-1);
+  mDebugStream(aQStack_20);
+  QDebug::QDebug__D_QDebug((QDebug *)aQStack_20);
+  if (*(int **)(this + 0x30) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x30) + 0x10))();
+  }
+  DcpWidget::~DcpWidget((DcpWidget *)this);
+  return this;
+}
+
+// ===== 00019ad0 NetworkWidget::pinQueryDone(bool)
+
+/* NetworkWidget::pinQueryDone(bool) */
+
+void __thiscall NetworkWidget::NetworkWidget__pinQueryDone(NetworkWidget *this,bool param_1)
+
+{
+  
+  iVar4 = 0x4fad8 + 0x19ae8;
+  local_30 = (Data *)QString::fromAscii_helper(("void NetworkWidget::initDataContainer()" + 0x74),-1);
+  pQVar2 = operator_new(0x18);
+  local_48 = 2;
+  QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+  piVar5 = *(int **)@QString::shared_null;
+  *(int **)(pQVar2 + 8) = piVar5;
+  iVar3 = "%1:";
+  pQVar2[0x15] = (QTextStream)0x1;
+  *(pQVar2 + 0xc) = 1;
+  pQVar2[0x14] = (QTextStream)0x1;
+  *(pQVar2 + 0x10) = 0;
+  local_38 = pQVar2;
+  local_44 = (Data *)QString::fromAscii_helper((iVar4 + iVar3),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_40,(int)&local_44,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar2 = local_38;
+  QString::fromAscii(&local_4c,local_3c[3]);
+  QTextStream::operator<<(pQVar2,(QString *)&local_4c);
+  if (local_38[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_38,' ');
+  }
+  *local_3c = iVar3 + -1;
+  local_34 = local_38;
+  QDebug::QDebug__D_QDebug((QDebug *)&local_38);
+  if (param_1) {
+    iVar3 = "true";
+  }
+  else {
+    iVar3 = "false";
+  }
+  QTextStream::operator<<(local_34,(iVar4 + iVar3));
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_34);
+  return;
+}
+
+// ===== 00019df8 NetworkWidget::showDivider(bool)
+
+/* NetworkWidget::showDivider(bool) */
+
+void __thiscall NetworkWidget::NetworkWidget__showDivider(NetworkWidget *this,bool param_1)
+
+{
+  
+  iVar6 = 0x4f7b0 + 0x19e10;
+  local_30 = (Data *)QString::fromAscii_helper(("void NetworkWidget::initDataContainer()" + 0x9c),-1);
+  pQVar2 = operator_new(0x18);
+  local_50 = 2;
+  QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+  piVar7 = *(int **)@QString::shared_null;
+  *(int **)(pQVar2 + 8) = piVar7;
+  iVar3 = "%1:";
+  pQVar2[0x15] = (QTextStream)0x1;
+  *(pQVar2 + 0xc) = 1;
+  pQVar2[0x14] = (QTextStream)0x1;
+  *(pQVar2 + 0x10) = 0;
+  local_40 = pQVar2;
+  local_4c = (Data *)QString::fromAscii_helper((iVar6 + iVar3),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_48,(int)&local_4c,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar2 = local_40;
+  QString::fromAscii(&local_54,local_44[3]);
+  QTextStream::operator<<(pQVar2,(QString *)&local_54);
+  if (local_40[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_40,' ');
+  }
+  *local_44 = iVar3 + -1;
+  local_34 = local_40;
+  QDebug::QDebug__D_QDebug((QDebug *)&local_40);
+  if (param_1) {
+    iVar3 = "true";
+  }
+  else {
+    iVar3 = "false";
+  }
+  QTextStream::operator<<(local_34,(iVar6 + iVar3));
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QTextStream::operator<<(local_34,*(int *)(this + 0x4c));
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_34);
+  if (param_1) {
+    if (*(int *)(this + 0x4c) == 0) {
+      pQVar5 = operator_new(0x1c);
+      MSeparator::MSeparator((MSeparator *)pQVar5,this + 8,1);
+      local_3c = QString::fromAscii_helper("CommonHeaderDividerInverted",-1);
+      MWidgetController::setStyleName(pQVar5);
+      QString::QString__D_QString((QString *)&local_3c);
+      iVar3 = "TitleDivider";
+      *(QString **)(this + 0x4c) = pQVar5;
+      local_38 = QString::fromAscii_helper((iVar6 + iVar3),-1);
+      QObject::setObjectName(pQVar5);
+      QString::QString__D_QString((QString *)&local_38);
+      pQVar4 = *(QGraphicsLayoutItem **)(this + 0x28);
+    }
+    else {
+      pQVar4 = *(QGraphicsLayoutItem **)(this + 0x28);
+    }
+    iVar6 = MAbstractLayoutPolicy::indexOf(pQVar4);
+    if (iVar6 == -1) {
+      iVar6 = *(int *)(this + 0x4c);
+      if (iVar6 != 0) {
+        iVar6 = iVar6 + 0x10;
+      }
+      (**(code **)(**(int **)(this + 0x28) + 0x30))(*(int **)(this + 0x28),1,iVar6);
+    }
+    QGraphicsItem::setVisible((bool)((char)*(this + 0x4c) + '\b'));
+  }
+  else if (*(int **)(this + 0x4c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x4c) + 0x10))();
+    *(this + 0x4c) = 0;
+  }
+  return;
+}
+
+// ===== 0001a298 NetworkWidget::showInfoWidget(bool)
+
+/* NetworkWidget::showInfoWidget(bool) */
+
+void __thiscall NetworkWidget::NetworkWidget__showInfoWidget(NetworkWidget *this,bool param_1)
+
+{
+  
+  iVar6 = 0x4f310 + 0x1a2b0;
+  local_30 = (Data *)QString::fromAscii_helper(("void NetworkWidget::initDataContainer()" + 0xc4),-1);
+  pQVar2 = operator_new(0x18);
+  local_54 = 2;
+  QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+  piVar8 = *(int **)@QString::shared_null;
+  *(int **)(pQVar2 + 8) = piVar8;
+  iVar3 = "%1:";
+  pQVar2[0x15] = (QTextStream)0x1;
+  *(pQVar2 + 0xc) = 1;
+  pQVar2[0x14] = (QTextStream)0x1;
+  *(pQVar2 + 0x10) = 0;
+  local_44 = pQVar2;
+  local_50 = (Data *)QString::fromAscii_helper((iVar6 + iVar3),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_4c,(int)&local_50,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar2 = local_44;
+  QString::fromAscii(&local_58,local_48[3]);
+  QTextStream::operator<<(pQVar2,(QString *)&local_58);
+  if (local_44[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_44,' ');
+  }
+  *local_48 = iVar3 + -1;
+  local_34 = local_44;
+  QDebug::QDebug__D_QDebug((QDebug *)&local_44);
+  if (param_1) {
+    iVar3 = "true";
+  }
+  else {
+    iVar3 = "false";
+  }
+  QTextStream::operator<<(local_34,(iVar6 + iVar3));
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QTextStream::operator<<(local_34,*(int *)(this + 0x44));
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_34);
+  if (param_1) {
+    if (*(int *)(this + 0x44) == 0) {
+      this_00 = operator_new(0x1c);
+      MLabel::MLabel(this_00,(QGraphicsItem *)(this + 8),(MLabelModel *)0x0);
+      iVar3 = *(int *)@vtable for InfoWidget;
+      pcVar5 = "CommonBodyTextInverted";
+      *(int *)(this_00 + 0x10) = iVar3 + 0x1bc;
+      *(int *)this_00 = iVar3 + 8;
+      *(int *)(this_00 + 8) = iVar3 + 0x120;
+      local_3c = QString::fromAscii_helper(pcVar5,-1);
+      MWidgetController::setStyleName((QString *)this_00);
+      QString::QString__D_QString((QString *)&local_3c);
+      local_40 = 1;
+      MLabel::setAlignment(this_00);
+      MLabel::setWordWrap(SUB41(this_00,0));
+      MLabel::setWrapMode(this_00,1);
+      iVar3 = "PhoneInfoWidget";
+      iVar9 = *(int *)this_00;
+      *(MLabel **)(this + 0x44) = this_00;
+      pcVar7 = *(code **)(iVar9 + 0xac);
+      local_38 = QString::fromAscii_helper((iVar6 + iVar3),-1);
+      (*pcVar7)(this_00,(QString *)&local_38);
+      QString::QString__D_QString((QString *)&local_38);
+      pQVar4 = *(QGraphicsLayoutItem **)(this + 0x28);
+    }
+    else {
+      pQVar4 = *(QGraphicsLayoutItem **)(this + 0x28);
+    }
+    iVar6 = MAbstractLayoutPolicy::indexOf(pQVar4);
+    if (iVar6 == -1) {
+      iVar6 = *(int *)(this + 0x44);
+      if (iVar6 != 0) {
+        iVar6 = iVar6 + 0x10;
+      }
+      (**(code **)(**(int **)(this + 0x28) + 0x30))(*(int **)(this + 0x28),2,iVar6);
+    }
+    MWidget::setVisible(SUB41(*(this + 0x44),0));
+  }
+  else if (*(int *)(this + 0x44) != 0) {
+    MAbstractLayoutPolicy::removeItem(*(QGraphicsLayoutItem **)(this + 0x28));
+    if (*(int *)(this + 0x44) != 0) {
+      MWidget::setVisible(SUB41(*(int *)(this + 0x44),0));
+    }
+  }
+  return;
+}
+
+// ===== 0001a7ac NetworkWidget::activateSimPressed()
+
+/* NetworkWidget::activateSimPressed() */
+
+void __thiscall NetworkWidget::NetworkWidget__activateSimPressed(NetworkWidget *this)
+
+{
+  
+  iVar10 = "void NetworkWidget::initDataContainer()";
+  iVar7 = 0x4edfc + 0x1a7c4;
+  local_30 = (Data *)QString::fromAscii_helper(("void NetworkWidget::initDataContainer()" + 0xf0),-1);
+  pQVar4 = operator_new(0x18);
+  local_68 = 2;
+  QTextStream::QTextStream(pQVar4,pQVar4 + 8);
+  iVar3 = @QString::shared_null;
+  piVar8 = *(int **)@QString::shared_null;
+  *(int **)(pQVar4 + 8) = piVar8;
+  iVar5 = "%1:";
+  pQVar4[0x15] = (QTextStream)0x1;
+  *(pQVar4 + 0xc) = 1;
+  pQVar4[0x14] = (QTextStream)0x1;
+  *(pQVar4 + 0x10) = 0;
+  local_58 = pQVar4;
+  local_64 = (Data *)QString::fromAscii_helper((iVar7 + iVar5),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_60,(int)&local_64,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar4 = local_58;
+  QString::fromAscii(&local_6c,local_5c[3]);
+  QTextStream::operator<<(pQVar4,(QString *)&local_6c);
+  if (local_58[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_58,' ');
+  }
+  *local_5c = iVar5 + -1;
+  local_34 = local_58;
+  QDebug::QDebug__D_QDebug((QDebug *)&local_58);
+  QDebug::QDebug__D_QDebug((QDebug *)&local_34);
+  iVar5 = "/com/nokia/cellui/pin";
+  if (*(int *)(this + 0x40) == 0) {
+    local_3c = QString("com.nokia.cellui.pin");
+    local_40 = (Data *)QString::fromAscii_helper((iVar7 + iVar5),-1);
+    local_44 = QString("com.nokia.cellui.pin.PinCodeQuery");
+    QDBusConnection::systemBus();
+    this_00 = operator_new(8);
+    QDBusInterface::QDBusInterface
+              (this_00,(QString *)&local_3c,(QString *)&local_40,(QString *)&local_44,aQStack_38,
+               (QObject *)this);
+    *(QDBusInterface **)(this + 0x40) = this_00;
+    QDBusConnection::~QDBusConnection(aQStack_38);
+    connect(*(this + 0x40),"2PinQueryDone(bool)",this,"1pinQueryDone(bool)",0);
+  }
+  iVar6 = QDBusAbstractInterface::isValid();
+  iVar5 = "PIN";
+  if (iVar6 == 0) {
+    pQVar4 = operator_new(0x18);
+    local_70 = 2;
+    QTextStream::QTextStream(pQVar4,pQVar4 + 8);
+    piVar8 = *(int **)(iVar7 + iVar3);
+    *(int **)(pQVar4 + 8) = piVar8;
+    pQVar4[0x15] = (QTextStream)0x1;
+    *(pQVar4 + 0xc) = 1;
+    *(pQVar4 + 0x10) = 1;
+    pQVar4[0x14] = (QTextStream)0x1;
+    local_54 = pQVar4;
+    QString::fromAscii(&local_74,iVar7 + iVar10 + 0xf0);
+    QTextStream::operator<<(pQVar4,(QString *)&local_74);
+    if (iVar10 + -1 == 0) {
+      QString::free(local_74);
+      QVar1 = local_54[0x14];
+    }
+    else {
+      QVar1 = local_54[0x14];
+    }
+    if (QVar1 != (QTextStream)0x0) {
+      QTextStream::operator<<(local_54,' ');
+    }
+    pQVar4 = local_54;
+    QString::fromAscii(&local_78,"No interface to PIN query!");
+    QTextStream::operator<<(pQVar4,(QString *)&local_78);
+    if (iVar10 + -1 == 0) {
+      QString::free(local_78);
+      QVar1 = local_54[0x14];
+    }
+    else {
+      QVar1 = local_54[0x14];
+    }
+    if (QVar1 == (QTextStream)0x0) {
+      QDebug::QDebug__D_QDebug((QDebug *)&local_54);
+    }
+    else {
+      QTextStream::operator<<(local_54,' ');
+      QDebug::QDebug__D_QDebug((QDebug *)&local_54);
+    }
+  }
+  else {
+    pQVar9 = *(QVariant **)(this + 0x40);
+    local_48 = QString("LaunchPinQuery");
+    local_4c = (Data *)QString::fromAscii_helper((iVar7 + iVar5),-1);
+    QVariant::QVariant(aQStack_88,(QString *)&local_4c);
+    local_90 = 0x80000000;
+    local_a0 = 0x80000000;
+    local_f8[0] = 0;
+    local_b0 = 0x80000000;
+    local_98[0] = 0;
+    local_f0 = 0x80000000;
+    local_a8[0] = 0;
+    local_b8[0] = 0;
+    local_c8[0] = 0;
+    local_d8[0] = 0;
+    local_e8[0] = 0;
+    local_c0 = 0x80000000;
+    local_d0 = 0x80000000;
+    local_e0 = 0x80000000;
+    QDBusAbstractInterface::call
+              (aQStack_50,pQVar9,(QVariant *)&local_48,aQStack_88,(QVariant *)local_98,
+               (QVariant *)local_a8,(QVariant *)local_b8,(QVariant *)local_c8,(QVariant *)local_d8);
+    QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_50);
+    QVariant::~QVariant((QVariant *)local_f8);
+    QVariant::~QVariant((QVariant *)local_e8);
+    QVariant::~QVariant((QVariant *)local_d8);
+    QVariant::~QVariant((QVariant *)local_c8);
+    QVariant::~QVariant((QVariant *)local_b8);
+    QVariant::~QVariant((QVariant *)local_a8);
+    QVariant::~QVariant((QVariant *)local_98);
+    QVariant::~QVariant(aQStack_88);
+  }
+  return;
+}
+
+// ===== 0001b128 NetworkWidget::dataCounterButtonReleased()
+
+/* NetworkWidget::dataCounterButtonReleased() */
+
+void __thiscall NetworkWidget::NetworkWidget__dataCounterButtonReleased(NetworkWidget *this)
+
+{
+  
+  iVar4 = 0x4e480 + 0x1b140;
+  local_28 = (Data *)QString::fromAscii_helper(("void NetworkWidget::initDataContainer()" + 0x11c),-1);
+  pQVar3 = operator_new(0x18);
+  local_40 = 2;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  piVar5 = *(int **)@QString::shared_null;
+  *(int **)(pQVar3 + 8) = piVar5;
+  iVar2 = "%1:";
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0x10) = 0;
+  *(pQVar3 + 0xc) = 1;
+  pQVar3[0x14] = (QTextStream)0x1;
+  local_30 = pQVar3;
+  local_3c = (Data *)QString::fromAscii_helper((iVar4 + iVar2),-1);
+  local_24 = 0x20;
+  QString::arg((QString *)&local_38,(int)&local_3c,(QChar *)&local_28);
+  QString::toLocal8Bit();
+  pQVar3 = local_30;
+  QString::fromAscii(&local_44,local_34[3]);
+  QTextStream::operator<<(pQVar3,(QString *)&local_44);
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  *local_34 = iVar4 + -1;
+  local_2c = local_30;
+  QDebug::QDebug__D_QDebug((QDebug *)&local_30);
+  QDebug::QDebug__D_QDebug((QDebug *)&local_2c);
+  DcpWidget::changeWidget((int)this);
+  return;
+}
+
+// ===== 0001b404 NetworkWidget::selectionButtonReleased()
+
+/* NetworkWidget::selectionButtonReleased() */
+
+void __thiscall NetworkWidget::NetworkWidget__selectionButtonReleased(NetworkWidget *this)
+
+{
+  
+  iVar4 = 0x4e1a4 + 0x1b41c;
+  local_30 = (Data *)QString::fromAscii_helper(("void NetworkWidget::initDataContainer()" + 0x14c),-1);
+  pQVar2 = operator_new(0x18);
+  local_48 = 2;
+  QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+  piVar5 = *(int **)@QString::shared_null;
+  *(int **)(pQVar2 + 8) = piVar5;
+  iVar3 = "%1:";
+  pQVar2[0x15] = (QTextStream)0x1;
+  *(pQVar2 + 0xc) = 1;
+  pQVar2[0x14] = (QTextStream)0x1;
+  *(pQVar2 + 0x10) = 0;
+  local_38 = pQVar2;
+  local_44 = (Data *)QString::fromAscii_helper((iVar4 + iVar3),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_40,(int)&local_44,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar2 = local_38;
+  QString::fromAscii(&local_4c,local_3c[3]);
+  QTextStream::operator<<(pQVar2,(QString *)&local_4c);
+  if (local_38[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_38,' ');
+  }
+  *local_3c = iVar3 + -1;
+  local_34 = local_38;
+  QDebug::QDebug__D_QDebug((QDebug *)&local_38);
+  pQVar2 = local_34;
+  QString::fromAscii(&local_50,"calling:");
+  QTextStream::operator<<(pQVar2,(QString *)&local_50);
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  iVar3 = SimChecker::SimChecker__isCalling();
+  if (iVar3 == 0) {
+    iVar3 = "false";
+  }
+  else {
+    iVar3 = "true";
+  }
+  QTextStream::operator<<(local_34,(iVar4 + iVar3));
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_34);
+  iVar4 = SimChecker::SimChecker__isCalling();
+  if (iVar4 == 0) {
+    DcpWidget::changeWidget((int)this);
+  }
+  return;
+}
+
+// ===== 0001b7d4 NetworkWidget::showSimItem(bool)
+
+/* NetworkWidget::showSimItem(bool) */
+
+void __thiscall NetworkWidget::NetworkWidget__showSimItem(NetworkWidget *this,bool param_1)
+
+{
+  
+  iVar7 = 0x4ddd4 + 0x1b7ec;
+  local_30 = (Data *)QString::fromAscii_helper(("void NetworkWidget::initDataContainer()" + 0x17c),-1);
+  pQVar2 = operator_new(0x18);
+  local_4c = 2;
+  QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+  piVar9 = *(int **)@QString::shared_null;
+  *(int **)(pQVar2 + 8) = piVar9;
+  iVar3 = "%1:";
+  pQVar2[0x15] = (QTextStream)0x1;
+  *(pQVar2 + 0xc) = 1;
+  pQVar2[0x14] = (QTextStream)0x1;
+  *(pQVar2 + 0x10) = 0;
+  local_3c = pQVar2;
+  local_48 = (Data *)QString::fromAscii_helper((iVar7 + iVar3),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_44,(int)&local_48,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar2 = local_3c;
+  QString::fromAscii(&local_50,local_40[3]);
+  QTextStream::operator<<(pQVar2,(QString *)&local_50);
+  if (local_3c[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_3c,' ');
+  }
+  *local_40 = iVar3 + -1;
+  local_34 = local_3c;
+  QDebug::QDebug__D_QDebug((QDebug *)&local_3c);
+  if (param_1) {
+    iVar3 = "true";
+  }
+  else {
+    iVar3 = "false";
+  }
+  QTextStream::operator<<(local_34,(iVar7 + iVar3));
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QTextStream::operator<<(local_34,*(int *)(this + 0x48));
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_34);
+  if (param_1) {
+    if (*(int *)(this + 0x48) == 0) {
+      pDVar5 = operator_new(0x20);
+      DrillDownListItem::DrillDownListItem__DrillDownListItem(pDVar5,0,this + 8);
+      iVar3 = "PhoneSimItem";
+      iVar6 = *(int *)pDVar5;
+      *(DrillDownListItem **)(this + 0x48) = pDVar5;
+      pcVar8 = *(code **)(iVar6 + 0xac);
+      local_38 = QString::fromAscii_helper((iVar7 + iVar3),-1);
+      (*pcVar8)(pDVar5,(QString *)&local_38);
+      QString::QString__D_QString((QString *)&local_38);
+      connect(*(this + 0x48),"2clicked()",this,"1activateSimPressed()",0
+                      );
+      pQVar4 = *(QGraphicsLayoutItem **)(this + 0x28);
+    }
+    else {
+      pQVar4 = *(QGraphicsLayoutItem **)(this + 0x28);
+    }
+    iVar7 = MAbstractLayoutPolicy::indexOf(pQVar4);
+    if (iVar7 == -1) {
+      iVar7 = *(int *)(this + 0x48);
+      if (iVar7 != 0) {
+        iVar7 = iVar7 + 0x10;
+      }
+      (**(code **)(**(int **)(this + 0x28) + 0x30))(*(int **)(this + 0x28),2,iVar7);
+    }
+    MWidget::setVisible(SUB41(*(this + 0x48),0));
+  }
+  else if (*(int *)(this + 0x48) != 0) {
+    MAbstractLayoutPolicy::removeItem(*(QGraphicsLayoutItem **)(this + 0x28));
+    if (*(int *)(this + 0x48) != 0) {
+      MWidget::setVisible(SUB41(*(int *)(this + 0x48),0));
+    }
+  }
+  return;
+}
+
+// ===== 0001bc74 NetworkWidget::networkStateChanged(bool)
+
+/* NetworkWidget::networkStateChanged(bool) */
+
+void __thiscall NetworkWidget::NetworkWidget__networkStateChanged(NetworkWidget *this,bool param_1)
+
+{
+  
+  iVar4 = 0x4d930 + 0x1bc90;
+  local_30 = (Data *)QString::fromAscii_helper(("void NetworkWidget::initDataContainer()" + 0x1a4),-1);
+  pQVar2 = operator_new(0x18);
+  local_48 = 2;
+  QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+  piVar5 = *(int **)@QString::shared_null;
+  *(int **)(pQVar2 + 8) = piVar5;
+  iVar3 = "%1:";
+  pQVar2[0x15] = (QTextStream)0x1;
+  *(pQVar2 + 0xc) = 1;
+  pQVar2[0x14] = (QTextStream)0x1;
+  *(pQVar2 + 0x10) = 0;
+  local_38 = pQVar2;
+  local_44 = (Data *)QString::fromAscii_helper((iVar4 + iVar3),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_40,(int)&local_44,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar2 = local_38;
+  QString::fromAscii(&local_4c,local_3c[3]);
+  QTextStream::operator<<(pQVar2,(QString *)&local_4c);
+  if (local_38[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_38,' ');
+  }
+  *local_3c = iVar3 + -1;
+  local_34 = local_38;
+  QDebug::QDebug__D_QDebug((QDebug *)&local_38);
+  pQVar2 = local_34;
+  QString::fromAscii(&local_50,"****");
+  QTextStream::operator<<(pQVar2,(QString *)&local_50);
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  if (param_1) {
+    iVar3 = "true";
+  }
+  else {
+    iVar3 = "false";
+  }
+  QTextStream::operator<<(local_34,(iVar4 + iVar3));
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_34);
+  if (*(NetworkContainer **)(this + 0x30) != (NetworkContainer *)0x0) {
+    NetworkContainer::NetworkContainer__refresh(*(NetworkContainer **)(this + 0x30));
+  }
+  return;
+}
+
+// ===== 0001c038 NetworkWidget::showNetworkContainer(bool)
+
+/* NetworkWidget::showNetworkContainer(bool) */
+
+void __thiscall NetworkWidget::NetworkWidget__showNetworkContainer(NetworkWidget *this,bool param_1)
+
+{
+  
+  iVar5 = "void NetworkWidget::initDataContainer()";
+  iVar6 = 0x4d570 + 0x1c050;
+  local_30 = (Data *)QString::fromAscii_helper(("void NetworkWidget::initDataContainer()" + 0x1d4),-1);
+  pQVar2 = operator_new(0x18);
+  local_54 = 2;
+  QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+  piVar8 = *(int **)@QString::shared_null;
+  *(int **)(pQVar2 + 8) = piVar8;
+  iVar3 = "%1:";
+  pQVar2[0x15] = (QTextStream)0x1;
+  *(pQVar2 + 0xc) = 1;
+  pQVar2[0x14] = (QTextStream)0x1;
+  *(pQVar2 + 0x10) = 0;
+  local_44 = pQVar2;
+  local_50 = (Data *)QString::fromAscii_helper((iVar6 + iVar3),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_4c,(int)&local_50,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar2 = local_44;
+  QString::fromAscii(&local_58,local_48[3]);
+  QTextStream::operator<<(pQVar2,(QString *)&local_58);
+  if (local_44[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_44,' ');
+  }
+  *local_48 = iVar3 + -1;
+  local_34 = local_44;
+  QDebug::QDebug__D_QDebug((QDebug *)&local_44);
+  if (param_1) {
+    iVar3 = "true";
+  }
+  else {
+    iVar3 = "false";
+  }
+  QTextStream::operator<<(local_34,(iVar6 + iVar3));
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  pQVar2 = local_34;
+  QString::fromAscii(&local_5c,"sim:");
+  QTextStream::operator<<(pQVar2,(QString *)&local_5c);
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QTextStream::operator<<(local_34,*(int *)(this + 0x3c));
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  pQVar2 = local_34;
+  QString::fromAscii(&local_60,"count:");
+  QTextStream::operator<<(pQVar2,(QString *)&local_60);
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  iVar3 = (**(code **)(**(int **)(this + 0x28) + 0x20))();
+  QTextStream::operator<<(local_34,iVar3);
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_34);
+  if (param_1) {
+    if (*(int *)(this + 0x30) == 0) {
+      this_00 = operator_new(0x30);
+      NetworkContainer::NetworkContainer__NetworkContainer(this_00,(MWidget *)this);
+      iVar5 = "GeneralContainer";
+      iVar3 = *(int *)this_00;
+      *(NetworkContainer **)(this + 0x30) = this_00;
+      pcVar7 = *(code **)(iVar3 + 0xac);
+      local_40 = QString::fromAscii_helper((iVar6 + iVar5),-1);
+      (*pcVar7)(this_00,(QString *)&local_40);
+      QString::QString__D_QString((QString *)&local_40);
+      connect(*(this + 0x30),"2selectionButtonReleased()",this,"1selectionButtonReleased()",0
+                      );
+      connect(this,"2disableChanges(bool)",*(this + 0x30),"2disableChanges(bool)",0
+                      );
+      bVar1 = (bool)SimChecker::SimChecker__isCalling();
+      NetworkWidget__disableChanges(this,bVar1);
+      pQVar4 = *(QGraphicsLayoutItem **)(this + 0x28);
+    }
+    else {
+      pQVar4 = *(QGraphicsLayoutItem **)(this + 0x28);
+    }
+    iVar5 = MAbstractLayoutPolicy::indexOf(pQVar4);
+    if (iVar5 == -1) {
+      iVar5 = *(int *)(this + 0x30);
+      if (iVar5 != 0) {
+        iVar5 = iVar5 + 0x10;
+      }
+      (**(code **)(**(int **)(this + 0x28) + 0x30))(*(int **)(this + 0x28),1,iVar5);
+    }
+    NetworkContainer::NetworkContainer__refresh(*(NetworkContainer **)(this + 0x30));
+  }
+  else {
+    if (*(int *)(this + 0x30) == 0) {
+      local_38 = QString::fromAscii_helper((iVar6 + iVar5 + 0x1d4),-1);
+      mDebugStream(aQStack_3c);
+      QDebug::QDebug__operator___char_const__((QDebug *)aQStack_3c,"nothing to hide");
+      QDebug::QDebug__D_QDebug((QDebug *)aQStack_3c);
+      QString::QString__D_QString((QString *)&local_38);
+      return;
+    }
+    MAbstractLayoutPolicy::removeItem(*(QGraphicsLayoutItem **)(this + 0x28));
+  }
+  NetworkContainer::NetworkContainer__setVisible(*(NetworkContainer **)(this + 0x30),param_1);
+  return;
+}
+
+// ===== 0001c6b8 NetworkWidget::setSpinner(bool)
+
+/* NetworkWidget::setSpinner(bool) */
+
+void __thiscall NetworkWidget::NetworkWidget__setSpinner(NetworkWidget *this,bool param_1)
+
+{
+  
+  iVar4 = 0x4ceec + 0x1c6d4;
+  local_30 = (Data *)QString::fromAscii_helper(("void NetworkWidget::initDataContainer()" + 0x204),-1);
+  pQVar2 = operator_new(0x18);
+  local_48 = 2;
+  QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+  piVar5 = *(int **)@QString::shared_null;
+  *(int **)(pQVar2 + 8) = piVar5;
+  iVar3 = "%1:";
+  pQVar2[0x15] = (QTextStream)0x1;
+  *(pQVar2 + 0xc) = 1;
+  pQVar2[0x14] = (QTextStream)0x1;
+  *(pQVar2 + 0x10) = 0;
+  local_38 = pQVar2;
+  local_44 = (Data *)QString::fromAscii_helper((iVar4 + iVar3),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_40,(int)&local_44,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar2 = local_38;
+  QString::fromAscii(&local_4c,local_3c[3]);
+  QTextStream::operator<<(pQVar2,(QString *)&local_4c);
+  if (local_38[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_38,' ');
+  }
+  *local_3c = iVar3 + -1;
+  local_34 = local_38;
+  QDebug::QDebug__D_QDebug((QDebug *)&local_38);
+  if (param_1) {
+    iVar3 = "true";
+  }
+  else {
+    iVar3 = "false";
+  }
+  QTextStream::operator<<(local_34,(iVar4 + iVar3));
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_34);
+  HeaderWidget::HeaderWidget__setProgressIndicatorVisible(*(HeaderWidget **)(this + 0x38),param_1);
+  return;
+}
+
+// ===== 0001c9f4 NetworkWidget::updateContainers(SimChecker::Status)
+
+/* NetworkWidget::updateContainers(SimChecker::Status) */
+
+void __thiscall NetworkWidget::NetworkWidget__updateContainers(NetworkWidget *this,int param_2)
+
+{
+  
+  iVar5 = 0x4cbb4 + 0x1ca0c;
+  local_30 = (Data *)QString::fromAscii_helper(("void NetworkWidget::initDataContainer()" + 0x22c),-1);
+  pQVar3 = operator_new(0x18);
+  local_48 = 2;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  piVar6 = *(int **)@QString::shared_null;
+  *(int **)(pQVar3 + 8) = piVar6;
+  iVar4 = "%1:";
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0xc) = 1;
+  pQVar3[0x14] = (QTextStream)0x1;
+  *(pQVar3 + 0x10) = 0;
+  local_38 = pQVar3;
+  local_44 = (Data *)QString::fromAscii_helper((iVar5 + iVar4),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_40,(int)&local_44,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar3 = local_38;
+  QString::fromAscii(&local_4c,local_3c[3]);
+  QTextStream::operator<<(pQVar3,(QString *)&local_4c);
+  if (local_38[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_38,' ');
+  }
+  *local_3c = iVar4 + -1;
+  local_34 = local_38;
+  QDebug::QDebug__D_QDebug((QDebug *)&local_38);
+  pQVar3 = local_34;
+  QString::fromAscii(&local_50,"New status:");
+  QTextStream::operator<<(pQVar3,(QString *)&local_50);
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QTextStream::operator<<(local_34,param_2);
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  pQVar3 = local_34;
+  QString::fromAscii(&local_54,"old:");
+  QTextStream::operator<<(pQVar3,(QString *)&local_54);
+  if (iVar5 + -1 == 0) {
+    QString::free(local_54);
+    QVar1 = local_34[0x14];
+  }
+  else {
+    QVar1 = local_34[0x14];
+  }
+  if (QVar1 != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QTextStream::operator<<(local_34,*(int *)(this + 0x3c));
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_34);
+  NetworkWidget__setSpinner(this,false);
+  NetworkWidget__initDataContainer(this);
+  if (param_2 != *(int *)(this + 0x3c)) {
+    *(int *)(this + 0x3c) = param_2;
+    if (param_2 == 2) {
+      NetworkWidget__showSimItem(this,false);
+      NetworkWidget__showInfoWidget(this,false);
+      NetworkWidget__showDivider(this,false);
+      NetworkWidget__showNetworkContainer(this,true);
+    }
+    else {
+      NetworkWidget__showNetworkContainer(this,false);
+      NetworkWidget__showDivider(this,true);
+      NetworkWidget__showSimItem(this,param_2 == 1 || param_2 == 3);
+      NetworkWidget__showInfoWidget(this,param_2 != 1 && param_2 != 3);
+      DcpWidget::changeWidget((int)this);
+    }
+    (**(code **)(*(int *)this + 0xd0))(this);
+    NetworkWidget__updateDone(this);
+  }
+  return;
+}
+
+// ===== 0001cf08 NetworkWidget::initWidget()
+
+/* NetworkWidget::initWidget() */
+
+void __thiscall NetworkWidget::NetworkWidget__initWidget(NetworkWidget *this)
+
+{
+  
+  iVar5 = 0x4c6a0 + 0x1cf20;
+  local_30 = (Data *)QString::fromAscii_helper(("void NetworkWidget::initDataContainer()" + 0x268),-1);
+  pQVar2 = operator_new(0x18);
+  local_4c = 2;
+  QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+  piVar6 = *(int **)@QString::shared_null;
+  *(int **)(pQVar2 + 8) = piVar6;
+  iVar3 = "%1:";
+  pQVar2[0x15] = (QTextStream)0x1;
+  *(pQVar2 + 0xc) = 1;
+  pQVar2[0x14] = (QTextStream)0x1;
+  *(pQVar2 + 0x10) = 0;
+  local_3c = pQVar2;
+  local_48 = (Data *)QString::fromAscii_helper((iVar5 + iVar3),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_44,(int)&local_48,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar2 = local_3c;
+  QString::fromAscii(&local_50,local_40[3]);
+  QTextStream::operator<<(pQVar2,(QString *)&local_50);
+  if (local_3c[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_3c,' ');
+  }
+  *local_40 = iVar3 + -1;
+  local_34 = local_3c;
+  QDebug::QDebug__D_QDebug((QDebug *)&local_3c);
+  QDebug::QDebug__D_QDebug((QDebug *)&local_34);
+  this_00 = operator_new(0x20);
+  HeaderWidget::HeaderWidget__HeaderWidget(this_00,(QGraphicsItem *)(this + 8));
+  iVar3 = "NetworkHeader";
+  *(HeaderWidget **)(this + 0x38) = this_00;
+  local_38 = (Data *)QString::fromAscii_helper((iVar5 + iVar3),-1);
+  QObject::setObjectName((QString *)this_00);
+  this_01 = operator_new(0xc);
+  MLayout::MLayout(this_01,(QGraphicsLayoutItem *)(this + 0x10));
+  (**(code **)(*(int *)this_01 + 0x38))@dynamic_69470,@dynamic_69470,@dynamic_69470,@dynamic_69470,this_01
+  ;
+  pMVar4 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar4,this_01,2);
+  iVar7 = *(int *)pMVar4;
+  iVar3 = *(int *)(this + 0x38);
+  *(MLinearLayoutPolicy **)(this + 0x28) = pMVar4;
+  if (iVar3 != 0) {
+    iVar3 = iVar3 + 0x10;
+  }
+  (**(code **)(iVar7 + 0x34))(pMVar4,iVar3);
+  MLinearLayoutPolicy::insertStretch(*(int *)(this + 0x28),-1);
+  (**(code **)(*(int *)this + 0xd0))(this);
+  NetworkWidget__setSpinner(this,true);
+  this_02 = operator_new(0x10);
+  NetworkChecker::NetworkChecker__NetworkChecker(this_02,(QObject *)this);
+  iVar3 = "1networkStateChanged(bool)";
+  iVar7 = "2networkStatus(bool)";
+  *(NetworkChecker **)(this + 0x20) = this_02;
+  connect(this_02,iVar7,this,iVar5 + iVar3,0);
+  this_03 = operator_new(0x10);
+  SimChecker::SimChecker__SimChecker(this_03,(QObject *)this);
+  iVar3 = "2statusChange(SimChecker::Status)";
+  *(SimChecker **)(this + 0x24) = this_03;
+  iVar7 = "2callingChanged(bool)";
+  connect(this_03,iVar5 + iVar3,this,"1updateContainers(SimChecker::Status)",0);
+  connect(*(this + 0x24),iVar7,this,"2disableChanges(bool)",0);
+  connect(*(this + 0x24),iVar7,this,"1callingChanged(bool)",0);
+  return;
+}
+
+// ===== 0001d3f8 NetworkWidget::NetworkWidget(QGraphicsWidget*)
+
+/* NetworkWidget::NetworkWidget(QGraphicsWidget*) */
+
+NetworkWidget * __thiscall
+NetworkWidget::NetworkWidget__NetworkWidget(NetworkWidget *this,QGraphicsWidget *param_1)
+
+{
+  
+  iVar4 = 0x4c1a4;
+  DcpWidget::DcpWidget((DcpWidget *)this,param_1);
+  iVar2 = "void NetworkWidget::initDataContainer()";
+  iVar5 = @vtable for NetworkWidget;
+  iVar4 = iVar4 + 0x1d41c;
+  *(this + 0x3c) = 0xffffffff;
+  iVar5 = *(int *)(iVar4 + iVar5);
+  *(this + 0x4c) = 0;
+  *(int *)(this + 0x10) = iVar5 + 0x1a8;
+  *(this + 0x20) = 0;
+  *(int *)this = iVar5 + 8;
+  *(int *)(this + 8) = iVar5 + 0x10c;
+  *(this + 0x24) = 0;
+  *(this + 0x28) = 0;
+  *(this + 0x30) = 0;
+  *(this + 0x34) = 0;
+  *(this + 0x38) = 0;
+  *(this + 0x40) = 0;
+  *(this + 0x44) = 0;
+  *(this + 0x48) = 0;
+  local_1c = (Data *)QString::fromAscii_helper((iVar4 + iVar2 + 0x28c),-1);
+  mDebugStream(aQStack_20);
+  QDebug::QDebug__D_QDebug((QDebug *)aQStack_20);
+  pDVar3 = QString("NetworkWidget");
+  MWidget::setObjectName((QString *)this);
+  NetworkWidget__initWidget(this);
+  return this;
+}
+
+// ===== 0001d570 NetworkWidget::NetworkWidget(QGraphicsWidget*)
+
+/* NetworkWidget::NetworkWidget(QGraphicsWidget*) */
+
+NetworkWidget * __thiscall
+NetworkWidget::NetworkWidget__NetworkWidget(NetworkWidget *this,QGraphicsWidget *param_1)
+
+{
+  
+  iVar4 = 0x4c02c;
+  DcpWidget::DcpWidget((DcpWidget *)this,param_1);
+  iVar2 = "void NetworkWidget::initDataContainer()";
+  iVar5 = @vtable for NetworkWidget;
+  iVar4 = iVar4 + 0x1d594;
+  *(this + 0x3c) = 0xffffffff;
+  iVar5 = *(int *)(iVar4 + iVar5);
+  *(this + 0x4c) = 0;
+  *(int *)(this + 0x10) = iVar5 + 0x1a8;
+  *(this + 0x20) = 0;
+  *(int *)this = iVar5 + 8;
+  *(int *)(this + 8) = iVar5 + 0x10c;
+  *(this + 0x24) = 0;
+  *(this + 0x28) = 0;
+  *(this + 0x30) = 0;
+  *(this + 0x34) = 0;
+  *(this + 0x38) = 0;
+  *(this + 0x40) = 0;
+  *(this + 0x44) = 0;
+  *(this + 0x48) = 0;
+  local_1c = (Data *)QString::fromAscii_helper((iVar4 + iVar2 + 0x28c),-1);
+  mDebugStream(aQStack_20);
+  QDebug::QDebug__D_QDebug((QDebug *)aQStack_20);
+  pDVar3 = QString("NetworkWidget");
+  MWidget::setObjectName((QString *)this);
+  NetworkWidget__initWidget(this);
+  return this;
+}
+
+// ===== 0001d6e8 QString::~QString()
+
+/* QString::~QString() */
+
+QString * __thiscall QString::QString__D_QString(QString *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  return this;
+}
+
+// ===== 0001d724 operator+(QString const&, char const*)
+
+/* TEMPNAMEPLACEHOLDERVALUE(QString const&, char const*) */
+
+QString * operator__QString_const___char_const__(QString *param_1,char *param_2)
+
+{
+  
+  piVar3 = *(int **)param_2;
+  *(int **)param_1 = piVar3;
+  QString::fromAscii(local_1c,in_r2);
+  QString::append(param_1);
+  return param_1;
+}
+
+// ===== 0001d7cc QDebug::operator<<(char const*)
+
+/* QDebug::TEMPNAMEPLACEHOLDERVALUE(char const*) */
+
+QDebug * __thiscall QDebug::QDebug__operator___char_const__(QDebug *this,char *param_1)
+
+{
+  
+  this_00 = *(QTextStream **)this;
+  QString::fromAscii(local_1c,(int)param_1);
+  QTextStream::operator<<(this_00,(QString *)local_1c);
+  if ((*(QTextStream **)this)[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(*(QTextStream **)this,' ');
+  }
+  return this;
+}
+
+// ===== 0001d85c QDebug::~QDebug()
+
+/* QDebug::~QDebug() */
+
+QDebug * __thiscall QDebug::QDebug__D_QDebug(QDebug *this)
+
+{
+  
+  this_00 = *(QTextStream **)this;
+  iVar2 = *(int *)(this_00 + 0xc);
+  if (iVar2 + -1 == 0) {
+    if (this_00[0x15] != (QTextStream)0x0) {
+      uVar4 = *(this_00 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_1c[0] != 1) || (piVar3 = (int *)local_1c[0][3], piVar3 != local_1c[0] + 4)) {
+        QByteArray::realloc((int)local_1c);
+        piVar3 = (int *)local_1c[0][3];
+      }
+      qt_message_output(uVar4,piVar3);
+      if (iVar2 + -1 == 0) {
+        qFree(local_1c[0]);
+        this_00 = *(QTextStream **)this;
+      }
+      else {
+        this_00 = *(QTextStream **)this;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar3 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  return this;
+}
+
+// ===== 0001d9ec mDebugStream(QString const&)
+
+/* mDebugStream(QString const&) */
+
+QString * mDebugStream(QString *param_1)
+
+{
+  
+  pQVar4 = operator_new(0x18);
+  local_38 = 2;
+  iVar5 = 0x4bba0 + 0x1da20;
+  QTextStream::QTextStream(pQVar4,pQVar4 + 8);
+  piVar6 = *(int **)@QString::shared_null;
+  *(int **)(pQVar4 + 8) = piVar6;
+  iVar3 = "%1:";
+  pQVar4[0x15] = (QTextStream)0x1;
+  *(pQVar4 + 0x10) = 0;
+  *(pQVar4 + 0xc) = 1;
+  pQVar4[0x14] = (QTextStream)0x1;
+  local_28 = pQVar4;
+  local_2c = (Data *)QString::fromAscii_helper((iVar5 + iVar3),-1);
+  local_24 = 0x20;
+  QString::arg((QString *)&local_30,(int)&local_2c,in_r1);
+  QString::toLocal8Bit();
+  pQVar4 = local_28;
+  QString::fromAscii(&local_3c,local_34[3]);
+  QTextStream::operator<<(pQVar4,(QString *)&local_3c);
+  if (iVar5 + -1 == 0) {
+    QString::free(local_3c);
+    QVar1 = local_28[0x14];
+  }
+  else {
+    QVar1 = local_28[0x14];
+  }
+  if (QVar1 != (QTextStream)0x0) {
+    QTextStream::operator<<(local_28,' ');
+  }
+  iVar5 = *(int *)(local_28 + 0xc);
+  *(QTextStream **)param_1 = local_28;
+  *local_34 = iVar5 + -1;
+  QDebug::QDebug__D_QDebug((QDebug *)&local_28);
+  return param_1;
+}
+

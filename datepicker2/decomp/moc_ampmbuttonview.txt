@@ -1,0 +1,58 @@
+// ===== 48909d8c AMPMButtonView::metaObject() const
+
+int AMPMButtonView__metaObject(int param_1)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(param_1 + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = 0x1019c + 0x48909da4 + &AMPMButtonView::staticMetaObject;
+  }
+  return iVar1;
+}
+
+// ===== 48909dcc AMPMButtonView::qt_metacall(QMetaObject::Call, int, void**)
+
+void AMPMButtonView__qt_metacall(void)
+
+{
+  MButtonView::qt_metacall();
+  return;
+}
+
+// ===== 48909de0 AMPMButtonView::qt_metacast(char const*)
+
+void AMPMButtonView__qt_metacast(char *param_1,char *param_2)
+
+{
+  
+  if (param_2 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,(0x10148 + 0x48909df8 + "AMPMButtonView"));
+  if (iVar1 == 0) {
+    return;
+  }
+  MButtonView::qt_metacast(param_1);
+  return;
+}
+
+// ===== 48909e2c AMPMButtonView::styleType() const
+
+int AMPMButtonView__styleType(void)
+
+{
+  return 0x10104 + 0x48909e3c + "AMPMButtonStyle";
+}
+
+// ===== 48909e58 AMPMButtonView::createStyleContainer() const
+
+AMPMButtonStyleContainer * AMPMButtonView__createStyleContainer(void)
+
+{
+  
+  this = operator_new(0x10);
+  AMPMButtonStyleContainer::AMPMButtonStyleContainer__AMPMButtonStyleContainer(this);
+  return this;
+}
+

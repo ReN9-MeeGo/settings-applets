@@ -1,0 +1,288 @@
+// ===== 0002285c SwitchItem::button() const
+
+/* SwitchItem::button() const */
+
+undefined4 __thiscall SwitchItem::SwitchItem__button(SwitchItem *this)
+
+{
+  return *(this + 0x24);
+}
+
+// ===== 00022874 SwitchItem::showButtons()
+
+/* SwitchItem::showButtons() */
+
+void __thiscall SwitchItem::SwitchItem__showButtons(SwitchItem *this)
+
+{
+  MWidget::setVisible(SUB41(*(this + 0x24),0));
+  if (*(int *)(this + 0x28) == 0) {
+    return;
+  }
+  MWidget::setVisible(SUB41(*(int *)(this + 0x28),0));
+  return;
+}
+
+// ===== 000228a4 SwitchItem::setHelpPageID(QString const&)
+
+/* SwitchItem::setHelpPageID(QString const&) */
+
+void __thiscall SwitchItem::SwitchItem__setHelpPageID(SwitchItem *this,QString *param_1)
+
+{
+  
+  iVar3 = 0x46cf8 + 0x228c8;
+  piVar2 = *(int **)(this + 0x28);
+  if (*(int *)(*(int *)param_1 + 8) == 0) {
+    if (piVar2 != (int *)0x0) {
+      (**(code **)(*piVar2 + 0x10))();
+    }
+  }
+  else {
+    if (piVar2 == (int *)0x0) {
+      local_24 = QString::fromAscii_helper("",-1);
+      this_00 = operator_new(0x1c);
+      MHelpButton::MHelpButton(this_00,(QString *)&local_24,(QGraphicsItem *)(this + 8));
+      if (*(MHelpButton **)(this + 0x28) != this_00) {
+        QMetaObject::changeGuard((QObject **)(this + 0x28),(QObject *)this_00);
+      }
+      iVar1 = "helpButton";
+      QString::QString__D_QString((QString *)&local_24);
+      piVar2 = *(int **)(this + 0x28);
+      pcVar5 = *(code **)(*piVar2 + 0xac);
+      local_28 = QString::fromAscii_helper((iVar3 + iVar1),-1);
+      (*pcVar5)(piVar2,(QString *)&local_28);
+      QString::QString__D_QString((QString *)&local_28);
+      MWidgetController::setViewType(*(QString **)(this + 0x28));
+      pQVar4 = *(QString **)(this + 0x28);
+      local_2c = QString::fromAscii_helper("icon-s-description-inverse",-1);
+      MButton::setIconID(pQVar4);
+      QString::QString__D_QString((QString *)&local_2c);
+      iVar3 = *(int *)(this + 0x28);
+      if (iVar3 != 0) {
+        iVar3 = iVar3 + 0x10;
+      }
+      local_30 = 0x84;
+      QGraphicsGridLayout::addItem(*(this + 0x2c),iVar3,0,1,2,1,&local_30);
+      MWidget::setVisible(SUB41(*(this + 0x28),0));
+    }
+    else {
+      MWidget::setVisible(SUB41(piVar2,0));
+    }
+    MHelpButton::setPageID(*(QString **)(this + 0x28));
+  }
+  return;
+}
+
+// ===== 00022a88 SwitchItem::setSubtitle(QString const&)
+
+/* SwitchItem::setSubtitle(QString const&) */
+
+void SwitchItem::SwitchItem__setSubtitle(QString *param_1)
+
+{
+  MLabel::setText(*(QString **)(param_1 + 0x20));
+  return;
+}
+
+// ===== 00022aa0 SwitchItem::setTitle(QString const&)
+
+/* SwitchItem::setTitle(QString const&) */
+
+void SwitchItem::SwitchItem__setTitle(QString *param_1)
+
+{
+  MLabel::setText(*(QString **)(param_1 + 0x1c));
+  return;
+}
+
+// ===== 00022ab8 SwitchItem::SwitchItem(QGraphicsItem*)
+
+/* SwitchItem::SwitchItem(QGraphicsItem*) */
+
+SwitchItem * __thiscall SwitchItem::SwitchItem__SwitchItem(SwitchItem *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar5 = 0x46adc;
+  MWidgetController::MWidgetController((MWidgetController *)this,param_1);
+  iVar5 = iVar5 + 0x22ae4;
+  iVar6 = *(int *)@vtable for SwitchItem;
+  pcVar3 = "CommonLargePanelInverted";
+  *(this + 0x2c) = 0;
+  *(this + 0x1c) = 0;
+  *(int *)(this + 0x10) = iVar6 + 0x1bc;
+  *(this + 0x20) = 0;
+  *(int *)this = iVar6 + 8;
+  *(int *)(this + 8) = iVar6 + 0x120;
+  *(this + 0x24) = 0;
+  *(this + 0x28) = 0;
+  local_2c = (Data *)QString::fromAscii_helper(pcVar3,-1);
+  MWidgetController::setStyleName((QString *)this);
+  this_00 = operator_new(8);
+  QGraphicsGridLayout::QGraphicsGridLayout(this_00,(QGraphicsLayoutItem *)(this + 0x10));
+  fVar2 = @dynamic_69470;
+  *(QGraphicsGridLayout **)(this + 0x2c) = this_00;
+  QGraphicsLayout::setContentsMargins(fVar2,fVar2,fVar2,fVar2);
+  QGraphicsGridLayout::setSpacing(@dynamic_69470);
+  pMVar4 = operator_new(0x1c);
+  pQVar8 = (QGraphicsItem *)(this + 8);
+  MLabel::MLabel(pMVar4,pQVar8,(MLabelModel *)0x0);
+  if (*(MLabel **)(this + 0x1c) != pMVar4) {
+    QMetaObject::changeGuard((QObject **)(this + 0x1c),(QObject *)pMVar4);
+    pMVar4 = *(MLabel **)(this + 0x1c);
+  }
+  local_30 = QString("CommonSingleTitleInverted");
+  MWidgetController::setStyleName((QString *)pMVar4);
+  local_34 = 0x41;
+  MLabel::setAlignment(*(this + 0x1c));
+  MLabel::setTextElide(SUB41(*(this + 0x1c),0));
+  MLabel::setWordWrap(SUB41(*(this + 0x1c),0));
+  MLabel::setWrapMode(*(this + 0x1c),1);
+  pMVar4 = operator_new(0x1c);
+  MLabel::MLabel(pMVar4,pQVar8,(MLabelModel *)0x0);
+  if (*(MLabel **)(this + 0x20) != pMVar4) {
+    QMetaObject::changeGuard((QObject **)(this + 0x20),(QObject *)pMVar4);
+    pMVar4 = *(MLabel **)(this + 0x20);
+  }
+  local_38 = QString("CommonSubTextInverted");
+  MWidgetController::setStyleName((QString *)pMVar4);
+  local_3c = 0x21;
+  MLabel::setAlignment(*(this + 0x20));
+  MLabel::setTextElide(SUB41(*(this + 0x20),0));
+  MLabel::setWordWrap(SUB41(*(this + 0x20),0));
+  MLabel::setWrapMode(*(this + 0x20),1);
+  this_01 = operator_new(0x1c);
+  MButton::MButton(this_01,pQVar8,(MButtonModel *)0x0);
+  if (*(MButton **)(this + 0x24) != this_01) {
+    QMetaObject::changeGuard((QObject **)(this + 0x24),(QObject *)this_01);
+    this_01 = *(MButton **)(this + 0x24);
+  }
+  MWidget::setVisible(SUB41(this_01,0));
+  MWidgetController::setViewType(*(QString **)(this + 0x24));
+  MButton::setCheckable(SUB41(*(this + 0x24),0));
+  piVar9 = *(int **)(this + 0x24);
+  pcVar7 = *(code **)(*piVar9 + 0xac);
+  local_40 = QString("CommonSwitch");
+  (*pcVar7)(piVar9,&local_40);
+  pQVar10 = *(QString **)(this + 0x24);
+  local_44 = QString("CommonRightSwitchInverted");
+  MWidgetController::setStyleName(pQVar10);
+  iVar5 = *(int *)(this + 0x1c);
+  if (iVar5 != 0) {
+    iVar5 = iVar5 + 0x10;
+  }
+  local_4c = 0x81;
+  QGraphicsGridLayout::addItem(*(this + 0x2c),iVar5,0,0,1,1,&local_4c);
+  iVar5 = *(int *)(this + 0x20);
+  if (iVar5 != 0) {
+    iVar5 = iVar5 + 0x10;
+  }
+  local_50 = 0x81;
+  QGraphicsGridLayout::addItem(*(this + 0x2c),iVar5,1,0,1,1,&local_50);
+  iVar5 = *(int *)(this + 0x24);
+  if (iVar5 != 0) {
+    iVar5 = iVar5 + 0x10;
+  }
+  local_48 = 0x84;
+  QGraphicsGridLayout::addItem(*(this + 0x2c),iVar5,0,2,2,1,&local_48);
+  QGraphicsGridLayout::setColumnStretchFactor(*(int *)(this + 0x2c),0);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  return this;
+}
+
+// ===== 00023124 SwitchItem::SwitchItem(QGraphicsItem*)
+
+/* SwitchItem::SwitchItem(QGraphicsItem*) */
+
+SwitchItem * __thiscall SwitchItem::SwitchItem__SwitchItem(SwitchItem *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar5 = 0x46470;
+  MWidgetController::MWidgetController((MWidgetController *)this,param_1);
+  iVar5 = iVar5 + 0x23150;
+  iVar6 = *(int *)@vtable for SwitchItem;
+  pcVar3 = "CommonLargePanelInverted";
+  *(this + 0x2c) = 0;
+  *(this + 0x1c) = 0;
+  *(int *)(this + 0x10) = iVar6 + 0x1bc;
+  *(this + 0x20) = 0;
+  *(int *)this = iVar6 + 8;
+  *(int *)(this + 8) = iVar6 + 0x120;
+  *(this + 0x24) = 0;
+  *(this + 0x28) = 0;
+  local_2c = (Data *)QString::fromAscii_helper(pcVar3,-1);
+  MWidgetController::setStyleName((QString *)this);
+  this_00 = operator_new(8);
+  QGraphicsGridLayout::QGraphicsGridLayout(this_00,(QGraphicsLayoutItem *)(this + 0x10));
+  fVar2 = @dynamic_69470;
+  *(QGraphicsGridLayout **)(this + 0x2c) = this_00;
+  QGraphicsLayout::setContentsMargins(fVar2,fVar2,fVar2,fVar2);
+  QGraphicsGridLayout::setSpacing(@dynamic_69470);
+  pMVar4 = operator_new(0x1c);
+  pQVar8 = (QGraphicsItem *)(this + 8);
+  MLabel::MLabel(pMVar4,pQVar8,(MLabelModel *)0x0);
+  if (*(MLabel **)(this + 0x1c) != pMVar4) {
+    QMetaObject::changeGuard((QObject **)(this + 0x1c),(QObject *)pMVar4);
+    pMVar4 = *(MLabel **)(this + 0x1c);
+  }
+  local_30 = QString("CommonSingleTitleInverted");
+  MWidgetController::setStyleName((QString *)pMVar4);
+  local_34 = 0x41;
+  MLabel::setAlignment(*(this + 0x1c));
+  MLabel::setTextElide(SUB41(*(this + 0x1c),0));
+  MLabel::setWordWrap(SUB41(*(this + 0x1c),0));
+  MLabel::setWrapMode(*(this + 0x1c),1);
+  pMVar4 = operator_new(0x1c);
+  MLabel::MLabel(pMVar4,pQVar8,(MLabelModel *)0x0);
+  if (*(MLabel **)(this + 0x20) != pMVar4) {
+    QMetaObject::changeGuard((QObject **)(this + 0x20),(QObject *)pMVar4);
+    pMVar4 = *(MLabel **)(this + 0x20);
+  }
+  local_38 = QString("CommonSubTextInverted");
+  MWidgetController::setStyleName((QString *)pMVar4);
+  local_3c = 0x21;
+  MLabel::setAlignment(*(this + 0x20));
+  MLabel::setTextElide(SUB41(*(this + 0x20),0));
+  MLabel::setWordWrap(SUB41(*(this + 0x20),0));
+  MLabel::setWrapMode(*(this + 0x20),1);
+  this_01 = operator_new(0x1c);
+  MButton::MButton(this_01,pQVar8,(MButtonModel *)0x0);
+  if (*(MButton **)(this + 0x24) != this_01) {
+    QMetaObject::changeGuard((QObject **)(this + 0x24),(QObject *)this_01);
+    this_01 = *(MButton **)(this + 0x24);
+  }
+  MWidget::setVisible(SUB41(this_01,0));
+  MWidgetController::setViewType(*(QString **)(this + 0x24));
+  MButton::setCheckable(SUB41(*(this + 0x24),0));
+  piVar9 = *(int **)(this + 0x24);
+  pcVar7 = *(code **)(*piVar9 + 0xac);
+  local_40 = QString("CommonSwitch");
+  (*pcVar7)(piVar9,&local_40);
+  pQVar10 = *(QString **)(this + 0x24);
+  local_44 = QString("CommonRightSwitchInverted");
+  MWidgetController::setStyleName(pQVar10);
+  iVar5 = *(int *)(this + 0x1c);
+  if (iVar5 != 0) {
+    iVar5 = iVar5 + 0x10;
+  }
+  local_4c = 0x81;
+  QGraphicsGridLayout::addItem(*(this + 0x2c),iVar5,0,0,1,1,&local_4c);
+  iVar5 = *(int *)(this + 0x20);
+  if (iVar5 != 0) {
+    iVar5 = iVar5 + 0x10;
+  }
+  local_50 = 0x81;
+  QGraphicsGridLayout::addItem(*(this + 0x2c),iVar5,1,0,1,1,&local_50);
+  iVar5 = *(int *)(this + 0x24);
+  if (iVar5 != 0) {
+    iVar5 = iVar5 + 0x10;
+  }
+  local_48 = 0x84;
+  QGraphicsGridLayout::addItem(*(this + 0x2c),iVar5,0,2,2,1,&local_48);
+  QGraphicsGridLayout::setColumnStretchFactor(*(int *)(this + 0x2c),0);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  return this;
+}
+

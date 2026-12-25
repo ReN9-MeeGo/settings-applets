@@ -1,0 +1,49 @@
+// ===== 000085c8 MyNokiaApplet::metaObject() const
+
+/* MyNokiaApplet::metaObject() const */
+
+int __thiscall MyNokiaApplet::MyNokiaApplet__metaObject(MyNokiaApplet *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(40984 + 0x85e0 + @MyNokiaApplet::staticMetaObject);
+  }
+}
+
+// ===== 00008608 MyNokiaApplet::qt_metacall(QMetaObject::Call, int, void**)
+
+/* MyNokiaApplet::qt_metacall(QMetaObject::Call, int, void**) */
+
+void MyNokiaApplet::MyNokiaApplet__qt_metacall(void)
+
+{
+  QObject::qt_metacall();
+  return;
+}
+
+// ===== 0000861c MyNokiaApplet::qt_metacast(char const*)
+
+/* MyNokiaApplet::qt_metacast(char const*) */
+
+MyNokiaApplet * __thiscall
+MyNokiaApplet::MyNokiaApplet__qt_metacast(MyNokiaApplet *this,char *param_1)
+
+{
+  
+  iVar3 = 40892 + 0x863c;
+  if (param_1 == 0x0) {
+    return (MyNokiaApplet *)0x0;
+  }
+  iVar2 = strcmp(param_1,"MyNokiaApplet");
+  if (iVar2 == 0) {
+    return this;
+  }
+  iVar2 = strcmp(param_1,"DcpAppletIf");
+  if ((iVar2 == 0) || (iVar3 = strcmp(param_1,"com.nokia.m.core.DcpAppletIf/1.0"), iVar3 == 0)) {
+    return this + 8;
+  }
+  pMVar1 = (MyNokiaApplet *)(*(code *)PTR_qt_metacast_00012824)(this,param_1);
+}
+

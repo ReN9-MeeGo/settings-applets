@@ -1,0 +1,1408 @@
+// ===== 4890375c LinearPanningEngine::endPos()
+
+/* LinearPanningEngine::endPos() */
+
+undefined8 __thiscall LinearPanningEngine::LinearPanningEngine__endPos(LinearPanningEngine *this)
+
+{
+  return *(undefined8 *)(this + 0x10);
+}
+
+// ===== 4890378c ScrollCanvas::setPanningDirection(ScrollCanvas::PanningDirection)
+
+/* ScrollCanvas::setPanningDirection(ScrollCanvas::PanningDirection) */
+
+void __thiscall
+ScrollCanvas::ScrollCanvas__setPanningDirection(ScrollCanvas *this,undefined4 param_2)
+
+{
+  *(*(int *)(this + 0x1c) + 0x30) = param_2;
+  return;
+}
+
+// ===== 489037a8 ScrollCanvas::scroll(QPointF)
+
+/* ScrollCanvas::scroll(QPointF) */
+
+void ScrollCanvas::ScrollCanvas__scroll(void)
+
+{
+  return;
+}
+
+// ===== 489037c0 FUN_489037c0
+
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+int FUN_489037c0(int param_1)
+
+{
+  
+  fVar3 = (float)QGraphicsWidget::size();
+  fVar3 = fVar3 * 0.5;
+  QGraphicsWidget::size();
+  if (0 < *(int *)(*(int *)(param_1 + 0xc) + 8)) {
+    iVar2 = 1;
+    do {
+      fVar4 = (float)QGraphicsItem::pos();
+      if (fVar4 <= fVar3) {
+        fVar4 = (float)QGraphicsWidget::size();
+        fVar5 = (float)QGraphicsItem::pos();
+        if (fVar3 <= fVar4 + fVar5) {
+          return iVar2 + -1;
+        }
+        fVar4 = (float)QGraphicsItem::pos();
+        if (fVar3 < fVar4) {
+          return iVar2 + -1;
+        }
+      }
+      bVar1 = iVar2 < *(int *)(*(int *)(param_1 + 0xc) + 8);
+      iVar2 = iVar2 + 1;
+    } while (bVar1);
+  }
+  return -1;
+}
+
+// ===== 48903944 non-virtual thunk to ScrollCanvas::mouseMoveEvent(QGraphicsSceneMouseEvent*)
+
+/* non-virtual thunk to ScrollCanvas::mouseMoveEvent(QGraphicsSceneMouseEvent*) */
+
+void __thiscall
+ScrollCanvas::non_virtual_thunk_to_ScrollCanvas__mouseMoveEvent
+          (ScrollCanvas *this,QGraphicsSceneMouseEvent *param_1)
+
+{
+  ScrollCanvas__mouseMoveEvent(this + -8,param_1);
+  return;
+}
+
+// ===== 4890394c ScrollCanvas::mouseMoveEvent(QGraphicsSceneMouseEvent*)
+
+/* ScrollCanvas::mouseMoveEvent(QGraphicsSceneMouseEvent*) */
+
+void __thiscall
+ScrollCanvas::ScrollCanvas__mouseMoveEvent(ScrollCanvas *this,QGraphicsSceneMouseEvent *param_1)
+
+{
+  ScrollCanvas__mouseMoved(this,param_1);
+  return;
+}
+
+// ===== 48903960 non-virtual thunk to ScrollCanvas::sizeHint(Qt::SizeHint, QSizeF const&) const
+
+/* non-virtual thunk to ScrollCanvas::sizeHint(Qt::SizeHint, QSizeF const&) const */
+
+void __thiscall ScrollCanvas::non_virtual_thunk_to_ScrollCanvas__sizeHint(ScrollCanvas *this)
+
+{
+  ScrollCanvas__sizeHint(this + -0x10);
+  return;
+}
+
+// ===== 48903968 ScrollCanvas::sizeHint(Qt::SizeHint, QSizeF const&) const
+
+/* ScrollCanvas::sizeHint(Qt::SizeHint, QSizeF const&) const */
+
+undefined8 ScrollCanvas::ScrollCanvas__sizeHint(void)
+
+{
+  
+  uVar1 = QGraphicsLayoutItem::preferredSize();
+  return uVar1;
+}
+
+// ===== 489039b0 ScrollCanvas::event(QEvent*)
+
+/* ScrollCanvas::event(QEvent*) */
+
+undefined4 __thiscall ScrollCanvas::ScrollCanvas__event(ScrollCanvas *this,QEvent *param_1)
+
+{
+  
+  if (*(short *)(param_1 + 8) == 0xc2) {
+    param_1[10] = (QEvent)((byte)param_1[10] | 4);
+    return 1;
+  }
+  uVar1 = (*(code *)PTR_event_4891a640)(this);
+  return uVar1;
+}
+
+// ===== 489039f0 ScrollCanvas::panGestureEvent(QGestureEvent*, QPanGesture*)
+
+/* ScrollCanvas::panGestureEvent(QGestureEvent*, QPanGesture*) */
+
+void ScrollCanvas::ScrollCanvas__panGestureEvent(QGestureEvent *param_1,QPanGesture *param_2)
+
+{
+  
+  iVar4 = *(int *)(param_1 + 0x1c);
+  *(iVar4 + 0x24) = 0;
+  *(iVar4 + 0x28) = 0;
+  QGesture::hotSpot();
+  QPanGesture::offset();
+  QGestureEvent::mapToGraphicsScene(param_2);
+  uVar7 = QGraphicsItem::mapFromScene(param_1 + 8);
+  fVar5 = (float)uVar7;
+  QGesture::hotSpot();
+  QPanGesture::lastOffset();
+  QGestureEvent::mapToGraphicsScene(param_2);
+  uVar8 = QGraphicsItem::mapFromScene(param_1 + 8);
+  fVar6 = (float)uVar8;
+  iVar2 = QGesture::state();
+  if (iVar2 == 1) {
+    uVar9 = (uint)((float)((ulonglong)uVar7 >> 0x20) - (float)((ulonglong)uVar8 >> 0x20));
+    uVar10 = (int)(fVar5 - fVar6) >> 0x1f;
+    uVar1 = (int)uVar9 >> 0x1f;
+    if ((int)(((int)(fVar5 - fVar6) ^ uVar10) - uVar10) <= (int)((uVar9 ^ uVar1) - uVar1)) {
+      *(iVar4 + 0x34) = 2;
+      goto LAB_48903c94;
+    }
+    *(iVar4 + 0x34) = 1;
+  }
+  else if (*(int *)(iVar4 + 0x34) == 2) goto LAB_48903c94;
+  QGestureEvent::accept((QGesture *)param_2);
+  iVar2 = QGesture::state();
+  if (iVar2 == 1) {
+    if (*(iVar4 + 0x1c) != '\0') {
+      return;
+    }
+    *(iVar4 + 0x20) = 1;
+    *(undefined1 *)(iVar4 + 0x1c) = 1;
+    uVar10 = (uint)(fVar5 - fVar6);
+    iVar3 = (uVar10 ^ (int)uVar10 >> 0x1f) - ((int)uVar10 >> 0x1f);
+    iVar2 = 1;
+  }
+  else {
+    iVar2 = QGesture::state();
+    if (iVar2 == 3) {
+      if (*(iVar4 + 0x1c) == '\0') {
+LAB_48903c94:
+        MPannableWidget::panGestureEvent(param_1,param_2);
+        return;
+      }
+      iVar2 = *(int *)(iVar4 + 0x20);
+      *(undefined1 *)(iVar4 + 0x1c) = 0;
+    }
+    else {
+      iVar2 = *(int *)(iVar4 + 0x20);
+    }
+    uVar10 = (uint)(fVar5 - fVar6);
+    iVar3 = (uVar10 ^ (int)uVar10 >> 0x1f) - ((int)uVar10 >> 0x1f);
+  }
+  if (iVar3 < 0xb) {
+    iVar2 = *(int *)(iVar4 + 0x20);
+  }
+  else {
+    if (iVar2 < 1) {
+      *(iVar4 + 0x20) = 1;
+    }
+    else {
+      iVar3 = __aeabi_idiv(uVar10,iVar2);
+      if (iVar3 < 0) {
+        iVar3 = -iVar3;
+      }
+      if (iVar3 < 0xb) goto LAB_48903c00;
+    }
+    if ((int)uVar10 < 0) {
+      (**(code **)(*(int *)param_1 + 0x130))(param_1,0,1);
+      iVar2 = *(int *)(iVar4 + 0x20);
+    }
+    else {
+      (**(code **)(*(int *)param_1 + 0x130))(param_1,1,1);
+      iVar2 = *(int *)(iVar4 + 0x20);
+    }
+  }
+LAB_48903c00:
+  return;
+}
+
+// ===== 48903d08 non-virtual thunk to ScrollCanvas::updateGeometry()
+
+/* non-virtual thunk to ScrollCanvas::updateGeometry() */
+
+void __thiscall ScrollCanvas::non_virtual_thunk_to_ScrollCanvas__updateGeometry(ScrollCanvas *this)
+
+{
+  ScrollCanvas__updateGeometry();
+  return;
+}
+
+// ===== 48903d10 ScrollCanvas::updateGeometry()
+
+/* ScrollCanvas::updateGeometry() */
+
+void ScrollCanvas::ScrollCanvas__updateGeometry(void)
+
+{
+  (*(code *)PTR_updateGeometry_4891a738)();
+  return;
+}
+
+// ===== 48903d24 ScrollCanvas::setPanningEnabled(bool)
+
+/* ScrollCanvas::setPanningEnabled(bool) */
+
+void __thiscall ScrollCanvas::ScrollCanvas__setPanningEnabled(ScrollCanvas *this,bool param_1)
+
+{
+  *(bool *)(*(int *)(this + 0x1c) + 0x2d) = param_1;
+  if (param_1) {
+    QGraphicsObject::grabGesture(this,3);
+  }
+  else {
+    QGraphicsObject::ungrabGesture(this,3);
+  }
+  return;
+}
+
+// ===== 48903d68 ScrollCanvas::setInitialScrollPosition(int)
+
+/* ScrollCanvas::setInitialScrollPosition(int) */
+
+void __thiscall ScrollCanvas::ScrollCanvas__setInitialScrollPosition(ScrollCanvas *this,int param_1)
+
+{
+  
+  iVar2 = *(int *)this;
+  *(int *)(*(int *)(this + 0x1c) + 0x18) = param_1;
+  pcVar1 = *(code **)(iVar2 + 0x30);
+  QGraphicsLayoutItem::geometry();
+  local_20 = extraout_s0;
+  uStack_1c = extraout_s1;
+  uStack_18 = extraout_s2;
+  uStack_14 = extraout_s3;
+  (*pcVar1)(this,&local_20);
+  return;
+}
+
+// ===== 48903dc0 ScrollCanvas::setVerticalOffset(int)
+
+/* ScrollCanvas::setVerticalOffset(int) */
+
+void __thiscall ScrollCanvas::ScrollCanvas__setVerticalOffset(ScrollCanvas *this,int param_1)
+
+{
+  
+  iVar2 = *(int *)this;
+  *(int *)(*(int *)(this + 0x1c) + 0x14) = param_1;
+  pcVar1 = *(code **)(iVar2 + 0x30);
+  QGraphicsLayoutItem::geometry();
+  local_20 = extraout_s0;
+  uStack_1c = extraout_s1;
+  uStack_18 = extraout_s2;
+  uStack_14 = extraout_s3;
+  (*pcVar1)(this,&local_20);
+  return;
+}
+
+// ===== 48903e18 ScrollCanvas::parentViewport()
+
+/* ScrollCanvas::parentViewport() */
+
+uint ScrollCanvas::ScrollCanvas__parentViewport(void)
+
+{
+  
+  iVar3 = 0x1610c;
+  iVar1 = QGraphicsItem::parentWidget();
+  uVar2 = 0;
+  if (iVar1 != 0) {
+    pQVar4 = *(QObject **)(iVar3 + 0x48903e34 + @MPannableViewport::staticMetaObject);
+    do {
+      uVar2 = QMetaObject::cast(pQVar4);
+      iVar3 = QGraphicsItem::parentWidget();
+      iVar1 = 1 - uVar2;
+      if (1 < uVar2) {
+        iVar1 = 0;
+      }
+      if (iVar3 == 0) {
+        iVar1 = 0;
+      }
+    } while (iVar1 != 0);
+  }
+  return uVar2;
+}
+
+// ===== 48903e90 non-virtual thunk to ScrollCanvas::~ScrollCanvas()
+
+/* non-virtual thunk to ScrollCanvas::~ScrollCanvas() */
+
+void __thiscall ScrollCanvas::non_virtual_thunk_to_ScrollCanvas__D_ScrollCanvas(ScrollCanvas *this)
+
+{
+  ScrollCanvas__D_ScrollCanvas(this + -0x10);
+  return;
+}
+
+// ===== 48903e98 non-virtual thunk to ScrollCanvas::~ScrollCanvas()
+
+/* non-virtual thunk to ScrollCanvas::~ScrollCanvas() */
+
+void __thiscall ScrollCanvas::non_virtual_thunk_to_ScrollCanvas__D_ScrollCanvas(ScrollCanvas *this)
+
+{
+  ScrollCanvas__D_ScrollCanvas(this + -8);
+  return;
+}
+
+// ===== 48903ea0 ScrollCanvas::~ScrollCanvas()
+
+/* ScrollCanvas::~ScrollCanvas() */
+
+ScrollCanvas * __thiscall ScrollCanvas::ScrollCanvas__D_ScrollCanvas(ScrollCanvas *this)
+
+{
+  
+  iVar1 = *(int *)(0x16084 + 0x48903ebc + @vtable for ScrollCanvas);
+  *(int *)(this + 0x10) = iVar1 + 0x1ec;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x150;
+  if (*(int **)(this + 0x1c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x1c) + 4))();
+  }
+  *(this + 0x1c) = 0;
+  MPannableWidget::~MPannableWidget((MPannableWidget *)this);
+  return this;
+}
+
+// ===== 48903f20 ScrollCanvas::~ScrollCanvas()
+
+/* ScrollCanvas::~ScrollCanvas() */
+
+ScrollCanvas * __thiscall ScrollCanvas::ScrollCanvas__D_ScrollCanvas(ScrollCanvas *this)
+
+{
+  
+  iVar1 = *(int *)(0x16004 + 0x48903f3c + @vtable for ScrollCanvas);
+  *(int *)(this + 0x10) = iVar1 + 0x1ec;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x150;
+  if (*(int **)(this + 0x1c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x1c) + 4))();
+  }
+  *(this + 0x1c) = 0;
+  MPannableWidget::~MPannableWidget((MPannableWidget *)this);
+  return this;
+}
+
+// ===== 48903fa0 non-virtual thunk to ScrollCanvas::~ScrollCanvas()
+
+/* non-virtual thunk to ScrollCanvas::~ScrollCanvas() */
+
+void __thiscall ScrollCanvas::non_virtual_thunk_to_ScrollCanvas__D_ScrollCanvas(ScrollCanvas *this)
+
+{
+  ScrollCanvas__D_ScrollCanvas(this + -0x10);
+  return;
+}
+
+// ===== 48903fa8 non-virtual thunk to ScrollCanvas::~ScrollCanvas()
+
+/* non-virtual thunk to ScrollCanvas::~ScrollCanvas() */
+
+void __thiscall ScrollCanvas::non_virtual_thunk_to_ScrollCanvas__D_ScrollCanvas(ScrollCanvas *this)
+
+{
+  ScrollCanvas__D_ScrollCanvas(this + -8);
+  return;
+}
+
+// ===== 48903fb0 ScrollCanvas::~ScrollCanvas()
+
+/* ScrollCanvas::~ScrollCanvas() */
+
+ScrollCanvas * __thiscall ScrollCanvas::ScrollCanvas__D_ScrollCanvas(ScrollCanvas *this)
+
+{
+  
+  iVar1 = *(int *)(0x15f74 + 0x48903fcc + @vtable for ScrollCanvas);
+  *(int *)(this + 0x10) = iVar1 + 0x1ec;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x150;
+  if (*(int **)(this + 0x1c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x1c) + 4))();
+  }
+  *(this + 0x1c) = 0;
+  MPannableWidget::~MPannableWidget((MPannableWidget *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 48904038 LinearPanningEngine::stateChanged(QTimeLine::State)
+
+/* LinearPanningEngine::stateChanged(QTimeLine::State) */
+
+void __thiscall
+LinearPanningEngine::LinearPanningEngine__stateChanged(LinearPanningEngine *this,int param_2)
+
+{
+  if (param_2 == 0) {
+    LinearPanningEngine__scrollingStopped(this);
+    return;
+  }
+  return;
+}
+
+// ===== 48904060 LinearPanningEngine::scrollingInProgress()
+
+/* LinearPanningEngine::scrollingInProgress() */
+
+bool LinearPanningEngine::LinearPanningEngine__scrollingInProgress(void)
+
+{
+  
+  iVar1 = QTimeLine::state();
+  return iVar1 == 2;
+}
+
+// ===== 48904080 LinearPanningEngine::cancel()
+
+/* LinearPanningEngine::cancel() */
+
+void __thiscall LinearPanningEngine::LinearPanningEngine__cancel(LinearPanningEngine *this)
+
+{
+  
+  iVar1 = LinearPanningEngine__scrollingInProgress();
+  QTimeLine::stop();
+  if (iVar1 == 0) {
+    return;
+  }
+  LinearPanningEngine__scrollingStopped(this);
+  return;
+}
+
+// ===== 489040b0 LinearPanningEngine::start(QPointF const&, QPointF const&)
+
+/* LinearPanningEngine::start(QPointF const&, QPointF const&) */
+
+void __thiscall
+LinearPanningEngine::LinearPanningEngine__start
+          (LinearPanningEngine *this,QPointF *param_1,QPointF *param_2)
+
+{
+  
+  uVar1 = *(param_1 + 4);
+  *(this + 8) = *param_1;
+  *(this + 0xc) = uVar1;
+  uVar1 = *(param_2 + 4);
+  *(this + 0x10) = *param_2;
+  *(this + 0x14) = uVar1;
+  QTimeLine::setDuration(*(int *)(this + 0x18));
+  pQVar2 = *(QEasingCurve **)(this + 0x18);
+  QEasingCurve::QEasingCurve(aQStack_1c,0xe);
+  QTimeLine::setEasingCurve(pQVar2);
+  QEasingCurve::~QEasingCurve(aQStack_1c);
+  QTimeLine::start();
+  return;
+}
+
+// ===== 48904130 ScrollCanvas::scrollHorizontally(bool, bool)
+
+/* ScrollCanvas::scrollHorizontally(bool, bool) */
+
+void __thiscall
+ScrollCanvas::ScrollCanvas__scrollHorizontally(ScrollCanvas *this,bool param_1,bool param_2)
+
+{
+  
+  iVar4 = *(int *)(this + 0x1c);
+  ScrollCanvas__panGestureRecognized(this);
+  iVar2 = LinearPanningEngine::LinearPanningEngine__scrollingInProgress();
+  if (iVar2 == 0) {
+    if (param_1) {
+      uVar1 = *(uint *)(iVar4 + 0x30) & 1;
+    }
+    else {
+      uVar1 = *(uint *)(iVar4 + 0x30) & 2;
+    }
+    if (uVar1 != 0) {
+      piVar3 = *(int **)(iVar4 + 0xc);
+      if (*piVar3 != 1) {
+        FUN_488fe5a8(iVar4 + 0xc,piVar3[2],piVar3[1]);
+      }
+      local_28 = QGraphicsWidget::size();
+      iVar2 = (int)(float)local_28;
+      if (param_1) {
+        iVar2 = -iVar2;
+      }
+      ScrollCanvas__scrollingStarted(this,param_1);
+      fStack_30 = (float)VectorSignedToFloat(iVar2,(byte)(in_fpscr >> 0x16) & 3);
+      uStack_2c = *(iVar4 + 8);
+      fStack_30 = fStack_30 + *(float *)(iVar4 + 4);
+      LinearPanningEngine::LinearPanningEngine__start
+                (*(LinearPanningEngine **)(iVar4 + 0x10),(QPointF *)(iVar4 + 4),
+                 (QPointF *)&fStack_30);
+      *(bool *)(iVar4 + 0x2c) = param_2;
+    }
+  }
+  return;
+}
+
+// ===== 48904224 LinearPanningEngine::~LinearPanningEngine()
+
+/* LinearPanningEngine::~LinearPanningEngine() */
+
+LinearPanningEngine * __thiscall
+LinearPanningEngine::LinearPanningEngine__D_LinearPanningEngine(LinearPanningEngine *this)
+
+{
+  *(int *)this = *(int *)(0x15d00 + 0x48904240 + @vtable for LinearPanningEngine) + 8;
+  if (*(int **)(this + 0x18) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x18) + 0x10))();
+  }
+  *(this + 0x18) = 0;
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4890429c LinearPanningEngine::~LinearPanningEngine()
+
+/* LinearPanningEngine::~LinearPanningEngine() */
+
+LinearPanningEngine * __thiscall
+LinearPanningEngine::LinearPanningEngine__D_LinearPanningEngine(LinearPanningEngine *this)
+
+{
+  *(int *)this = *(int *)(0x15c88 + 0x489042b8 + @vtable for LinearPanningEngine) + 8;
+  if (*(int **)(this + 0x18) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x18) + 0x10))();
+  }
+  *(this + 0x18) = 0;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4890430c LinearPanningEngine::~LinearPanningEngine()
+
+/* LinearPanningEngine::~LinearPanningEngine() */
+
+LinearPanningEngine * __thiscall
+LinearPanningEngine::LinearPanningEngine__D_LinearPanningEngine(LinearPanningEngine *this)
+
+{
+  *(int *)this = *(int *)(0x15c18 + 0x48904328 + @vtable for LinearPanningEngine) + 8;
+  if (*(int **)(this + 0x18) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x18) + 0x10))();
+  }
+  *(this + 0x18) = 0;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4890437c LinearPanningEngine::LinearPanningEngine()
+
+/* LinearPanningEngine::LinearPanningEngine() */
+
+LinearPanningEngine * __thiscall
+LinearPanningEngine::LinearPanningEngine__LinearPanningEngine(LinearPanningEngine *this)
+
+{
+  
+  iVar3 = 0x15b9c;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar2 = @vtable for LinearPanningEngine;
+  uVar1 = @dynamic_48919e18;
+  iVar3 = iVar3 + 0x489043a4;
+  *(this + 0x14) = @dynamic_48919e18;
+  *(this + 8) = uVar1;
+  *(this + 0xc) = uVar1;
+  iVar2 = *(int *)(iVar3 + iVar2);
+  *(this + 0x10) = uVar1;
+  *(int *)this = iVar2 + 8;
+  this_00 = operator_new(8);
+  QTimeLine::QTimeLine(this_00,1000,(QObject *)0x0);
+  *(QTimeLine **)(this + 0x18) = this_00;
+  QTimeLine::setUpdateInterval((int)this_00);
+  connect(*(this + 0x18),"2valueChanged(qreal)",this,"1valueChanged(qreal)",0);
+  connect(*(this + 0x18),"2stateChanged(QTimeLine::State)",this,"1stateChanged(QTimeLine::State)",0);
+  return this;
+}
+
+// ===== 4890447c FUN_4890447c
+
+int * FUN_4890447c(int *param_1,int param_2)
+
+{
+  
+  iVar3 = 0x15aa8;
+  iVar2 = @dynamic_48919e18;
+  param_1[2] = @dynamic_48919e18;
+  piVar4 = *(int **)(iVar3 + 0x48904498 + @QVectorData::shared_null);
+  iVar3 = iVar3 + 0x48904498 + &data_rel_ro_48919170;
+  param_1[1] = iVar2;
+  *param_1 = iVar3 + 8;
+  param_1[3] = (int)piVar4;
+  this = operator_new(0x1c);
+  LinearPanningEngine::LinearPanningEngine__LinearPanningEngine(this);
+  param_1[4] = (int)this;
+  param_1[0xe] = param_2;
+  param_1[0xd] = 0;
+  *(undefined1 *)((int)param_1 + 0x2d) = 1;
+  param_1[0xc] = 3;
+  param_1[5] = 0;
+  param_1[6] = 0;
+  *(undefined1 *)(param_1 + 7) = 0;
+  param_1[8] = 1;
+  param_1[9] = 0;
+  param_1[10] = 0;
+  *(undefined1 *)(param_1 + 0xb) = 1;
+  return param_1;
+}
+
+// ===== 48904558 FUN_48904558
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * FUN_48904558(undefined4 *param_1,undefined4 param_2)
+
+{
+  
+  iVar2 = _UNK_48904628;
+  uVar3 = _UNK_48904624;
+  param_1[2] = _UNK_48904624;
+  piVar4 = *(int **)&0xe59f10b4 + _UNK_4890462c + iVar2;
+  iVar2 = _UNK_48904630 + iVar2;
+  param_1[1] = uVar3;
+  *param_1 = &0xe59f10b4 + iVar2 + 8;
+  param_1[3] = piVar4;
+  this = operator_new(0x1c);
+  LinearPanningEngine::LinearPanningEngine__LinearPanningEngine(this);
+  param_1[4] = this;
+  param_1[0xe] = param_2;
+  param_1[0xd] = 0;
+  *(undefined1 *)((int)param_1 + 0x2d) = 1;
+  param_1[0xc] = 3;
+  param_1[5] = 0;
+  param_1[6] = 0;
+  *(undefined1 *)(param_1 + 7) = 0;
+  param_1[8] = 1;
+  param_1[9] = 0;
+  param_1[10] = 0;
+  *(undefined1 *)(param_1 + 0xb) = 1;
+  return param_1;
+}
+
+// ===== 48904634 LinearPanningEngine::LinearPanningEngine()
+
+/* LinearPanningEngine::LinearPanningEngine() */
+
+LinearPanningEngine * __thiscall
+LinearPanningEngine::LinearPanningEngine__LinearPanningEngine(LinearPanningEngine *this)
+
+{
+  
+  iVar3 = 0x158e4;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar2 = @vtable for LinearPanningEngine;
+  uVar1 = @dynamic_48919e18;
+  iVar3 = iVar3 + 0x4890465c;
+  *(this + 0x14) = @dynamic_48919e18;
+  *(this + 8) = uVar1;
+  *(this + 0xc) = uVar1;
+  iVar2 = *(int *)(iVar3 + iVar2);
+  *(this + 0x10) = uVar1;
+  *(int *)this = iVar2 + 8;
+  this_00 = operator_new(8);
+  QTimeLine::QTimeLine(this_00,1000,(QObject *)0x0);
+  *(QTimeLine **)(this + 0x18) = this_00;
+  QTimeLine::setUpdateInterval((int)this_00);
+  connect(*(this + 0x18),"2valueChanged(qreal)",this,"1valueChanged(qreal)",0);
+  connect(*(this + 0x18),"2stateChanged(QTimeLine::State)",this,"1stateChanged(QTimeLine::State)",0);
+  return this;
+}
+
+// ===== 48904734 ScrollCanvas::ScrollCanvas(QVector<QGraphicsWidget*> const&, int, ScrollCanvasPrivate*, QGraphicsItem*)
+
+/* ScrollCanvas::ScrollCanvas(QVector<QGraphicsWidget*> const&, int, ScrollCanvasPrivate*,
+   QGraphicsItem*) */
+
+ScrollCanvas * __thiscall
+ScrollCanvas::ScrollCanvas__ScrollCanvas
+          (ScrollCanvas *this,QVector *param_1,int param_2,ScrollCanvasPrivate *param_3,
+          QGraphicsItem *param_4)
+
+{
+  
+  iVar1 = @vtable for ScrollCanvas;
+  iVar4 = 0x157e8 + 0x48904758;
+  MPannableWidget::MPannableWidget((MPannableWidget *)this,param_4);
+  *(ScrollCanvasPrivate **)(this + 0x1c) = param_3;
+  iVar1 = *(int *)(iVar4 + iVar1);
+  *(int *)(this + 0x10) = iVar1 + 0x1ec;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x150;
+  if (param_3 == (ScrollCanvasPrivate *)0x0) {
+    param_3 = operator_new(0x3c);
+    FUN_4890447c(param_3,this);
+    *(ScrollCanvasPrivate **)(this + 0x1c) = param_3;
+  }
+  pSVar3 = param_3 + 0xc;
+  FUN_48905ac8(pSVar3,param_1);
+  if (0 < *(int *)(*(int *)param_1 + 8)) {
+    iVar1 = 0;
+    do {
+      piVar2 = *(int **)(param_3 + 0xc);
+      if (*piVar2 != 1) {
+        FUN_488fe5a8(pSVar3,piVar2[2],piVar2[1]);
+      }
+      QGraphicsItem::setParentItem
+                ((QGraphicsItem *)(*(int *)(*(int *)(param_3 + 0xc) + (iVar1 + 4) * 4) + 8));
+      piVar2 = *(int **)(param_3 + 0xc);
+      if (*piVar2 != 1) {
+        FUN_488fe5a8(pSVar3,piVar2[2],piVar2[1]);
+      }
+      QGraphicsItem::setZValue(@dynamic_48919e18);
+      iVar1 = iVar1 + 1;
+    } while (iVar1 < *(int *)(*(int *)param_1 + 8));
+  }
+  QGraphicsItem::setFlags(this + 8);
+  connect(*(param_3 + 0x10),"2scrollingStopped()",this,"2scrollingStopped()",0)
+  ;
+  connect(*(param_3 + 0x10),"2updatePosition(const QPointF&)",this,"1updatePosition2(const QPointF&)",0)
+  ;
+  ScrollCanvas__setVerticalOffset(this,param_2);
+  MPannableWidget::setPanDirection(this);
+  QGraphicsObject::grabGesture(this,3);
+  return this;
+}
+
+// ===== 4890493c ScrollCanvas::ScrollCanvas(QVector<QGraphicsWidget*> const&, int, ScrollCanvasPrivate*, QGraphicsItem*)
+
+/* ScrollCanvas::ScrollCanvas(QVector<QGraphicsWidget*> const&, int, ScrollCanvasPrivate*,
+   QGraphicsItem*) */
+
+ScrollCanvas * __thiscall
+ScrollCanvas::ScrollCanvas__ScrollCanvas
+          (ScrollCanvas *this,QVector *param_1,int param_2,ScrollCanvasPrivate *param_3,
+          QGraphicsItem *param_4)
+
+{
+  
+  iVar1 = @vtable for ScrollCanvas;
+  iVar4 = 0x155e0 + 0x48904960;
+  MPannableWidget::MPannableWidget((MPannableWidget *)this,param_4);
+  *(ScrollCanvasPrivate **)(this + 0x1c) = param_3;
+  iVar1 = *(int *)(iVar4 + iVar1);
+  *(int *)(this + 0x10) = iVar1 + 0x1ec;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x150;
+  if (param_3 == (ScrollCanvasPrivate *)0x0) {
+    param_3 = operator_new(0x3c);
+    FUN_4890447c(param_3,this);
+    *(ScrollCanvasPrivate **)(this + 0x1c) = param_3;
+  }
+  pSVar3 = param_3 + 0xc;
+  FUN_48905ac8(pSVar3,param_1);
+  if (0 < *(int *)(*(int *)param_1 + 8)) {
+    iVar1 = 0;
+    do {
+      piVar2 = *(int **)(param_3 + 0xc);
+      if (*piVar2 != 1) {
+        FUN_488fe5a8(pSVar3,piVar2[2],piVar2[1]);
+      }
+      QGraphicsItem::setParentItem
+                ((QGraphicsItem *)(*(int *)(*(int *)(param_3 + 0xc) + (iVar1 + 4) * 4) + 8));
+      piVar2 = *(int **)(param_3 + 0xc);
+      if (*piVar2 != 1) {
+        FUN_488fe5a8(pSVar3,piVar2[2],piVar2[1]);
+      }
+      QGraphicsItem::setZValue(@dynamic_48919e18);
+      iVar1 = iVar1 + 1;
+    } while (iVar1 < *(int *)(*(int *)param_1 + 8));
+  }
+  QGraphicsItem::setFlags(this + 8);
+  connect(*(param_3 + 0x10),"2scrollingStopped()",this,"2scrollingStopped()",0)
+  ;
+  connect(*(param_3 + 0x10),"2updatePosition(const QPointF&)",this,"1updatePosition2(const QPointF&)",0)
+  ;
+  ScrollCanvas__setVerticalOffset(this,param_2);
+  MPannableWidget::setPanDirection(this);
+  QGraphicsObject::grabGesture(this,3);
+  return this;
+}
+
+// ===== 48904b44 ScrollCanvas::scrollWidget(int, QPointF)
+
+/* ScrollCanvas::scrollWidget(int, QPointF) */
+
+void ScrollCanvas::ScrollCanvas__scrollWidget
+               (undefined4 param_1_00,undefined4 param_2,int param_1,int param_4)
+
+{
+  
+  iVar2 = *(int *)(param_1 + 0x1c);
+  piVar1 = *(int **)(iVar2 + 0xc);
+  if (*piVar1 != 1) {
+    FUN_488fe5a8(iVar2 + 0xc,piVar1[2],piVar1[1],piVar1,param_1_00,param_2);
+  }
+  QGraphicsItem::setPos((QPointF *)(*(int *)(*(int *)(iVar2 + 0xc) + (param_4 + 4) * 4) + 8));
+  return;
+}
+
+// ===== 48904ba0 ScrollCanvas::centerItem()
+
+/* ScrollCanvas::centerItem() */
+
+undefined4 __thiscall ScrollCanvas::ScrollCanvas__centerItem(ScrollCanvas *this)
+
+{
+  
+  iVar3 = *(int *)(this + 0x1c);
+  iVar1 = FUN_489037c0(iVar3);
+  piVar2 = *(int **)(iVar3 + 0xc);
+  if (*piVar2 != 1) {
+    FUN_488fe5a8(iVar3 + 0xc,piVar2[2],piVar2[1]);
+  }
+  return *(*(int *)(iVar3 + 0xc) + (iVar1 + 4) * 4);
+}
+
+// ===== 48904be8 non-virtual thunk to ScrollCanvas::mouseReleaseEvent(QGraphicsSceneMouseEvent*)
+
+/* non-virtual thunk to ScrollCanvas::mouseReleaseEvent(QGraphicsSceneMouseEvent*) */
+
+void __thiscall
+ScrollCanvas::non_virtual_thunk_to_ScrollCanvas__mouseReleaseEvent
+          (ScrollCanvas *this,QGraphicsSceneMouseEvent *param_1)
+
+{
+  ScrollCanvas__mouseReleaseEvent(this + -8,param_1);
+  return;
+}
+
+// ===== 48904bf0 ScrollCanvas::mouseReleaseEvent(QGraphicsSceneMouseEvent*)
+
+/* ScrollCanvas::mouseReleaseEvent(QGraphicsSceneMouseEvent*) */
+
+void __thiscall
+ScrollCanvas::ScrollCanvas__mouseReleaseEvent(ScrollCanvas *this,QGraphicsSceneMouseEvent *param_1)
+
+{
+  
+  iVar3 = *(int *)(this + 0x1c);
+  if ((*(int *)(iVar3 + 0x24) != 0) || (*(int *)(iVar3 + 0x28) != 0)) {
+    MPannableWidget::physics();
+    iVar2 = MPhysics2DPanning::inMotion();
+    if (iVar2 == 0) {
+      iVar2 = ScrollCanvas__centerItem(this);
+      VectorSignedToFloat(*(iVar3 + 0x24),(byte)(in_fpscr >> 0x16) & 3);
+      VectorSignedToFloat(*(iVar3 + 0x28),(byte)(in_fpscr >> 0x16) & 3);
+      uVar4 = QGraphicsItem::mapFromScene((QPointF *)(iVar2 + 8));
+      fVar5 = (float)((ulonglong)uVar4 >> 0x20);
+      fVar6 = (float)uVar4;
+      uVar1 = in_fpscr & 0xfffffff | (uint)(fVar6 < 0.0) << 0x1f;
+      if (SUB41(uVar1 >> 0x1f,0) == NAN(fVar6)) {
+        iVar2 = (int)(fVar6 + 0.5);
+      }
+      else {
+        fVar7 = (float)VectorSignedToFloat((int)(fVar6 - 1.0),(byte)(uVar1 >> 0x16) & 3);
+        iVar2 = (int)((fVar6 - fVar7) + 0.5) + (int)(fVar6 - 1.0);
+      }
+      uVar1 = in_fpscr & 0xfffffff | (uint)(fVar5 < 0.0) << 0x1f;
+      if (SUB41(uVar1 >> 0x1f,0) == NAN(fVar5)) {
+        iVar8 = (int)(fVar5 + 0.5);
+      }
+      else {
+        fVar6 = (float)VectorSignedToFloat((int)(fVar5 - 1.0),(byte)(uVar1 >> 0x16) & 3);
+        iVar8 = (int)((fVar5 - fVar6) + 0.5) + (int)(fVar5 - 1.0);
+      }
+      ScrollCanvas__tapped(this,iVar2,iVar8);
+    }
+    *(iVar3 + 0x24) = 0;
+    *(iVar3 + 0x28) = 0;
+  }
+  ScrollCanvas__mouseReleased(this,param_1);
+  return;
+}
+
+// ===== 48904d54 ScrollCanvas::updatePosition2(QPointF const&)
+
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+/* ScrollCanvas::updatePosition2(QPointF const&) */
+
+void __thiscall ScrollCanvas::ScrollCanvas__updatePosition2(ScrollCanvas *this,QPointF *param_1)
+
+{
+  
+  fVar16 = *(float *)param_1;
+  fVar17 = *(float *)(param_1 + 4);
+  iVar6 = *(int *)(this + 0x1c);
+  uVar4 = *(param_1 + 4);
+  fVar19 = *(float *)(iVar6 + 4);
+  iVar12 = *(int *)this;
+  fVar20 = *(float *)(iVar6 + 8);
+  *(iVar6 + 4) = *param_1;
+  *(iVar6 + 8) = uVar4;
+  fVar19 = fVar19 - fVar16;
+  fVar20 = fVar20 - fVar17;
+  fVar16 = (float)(**(code **)(iVar12 + 0x134))(this);
+  piVar5 = *(int **)(iVar6 + 0xc);
+  iVar12 = piVar5[2];
+  if (iVar12 < 1) {
+LAB_489052f0:
+    (**(code **)(*(int *)this + 0x13c))(fVar19,fVar20,this);
+    ScrollCanvas__scrollingInProgress(this);
+    return;
+  }
+  iVar8 = -1;
+  iVar11 = iVar6 + 0xc;
+  in_fpscr = in_fpscr & 0xfffffff;
+  iVar7 = 0;
+  do {
+    if (*piVar5 != 1) {
+      FUN_488fe5a8(iVar11,iVar12,piVar5[1]);
+    }
+    pQVar9 = *(QGraphicsWidget **)(*(int *)(iVar6 + 0xc) + (iVar7 + 4) * 4);
+    uVar15 = QGraphicsItem::pos();
+    fVar17 = fVar19 + (float)uVar15;
+    iVar10 = iVar7 + 1;
+    iVar12 = *(int *)(*(int *)(iVar6 + 0xc) + 8);
+    local_e8 = iVar8;
+    if (iVar8 == -1) {
+      local_e8 = iVar12 + -1;
+    }
+    if (fVar19 < 0.0) {
+      fVar14 = (float)QGraphicsWidget::size();
+      uVar1 = in_fpscr & 0xfffffff | (uint)(fVar16 < fVar17 + fVar14) << 0x1f;
+      in_fpscr = uVar1 | (uint)(NAN(fVar16) || NAN(fVar17 + fVar14)) << 0x1c;
+      if ((byte)(uVar1 >> 0x1f) != ((byte)(in_fpscr >> 0x1c) & 1)) goto LAB_48904f0c;
+      piVar5 = *(int **)(iVar6 + 0xc);
+      if (*piVar5 != 1) {
+        FUN_488fe5a8(iVar11,piVar5[2],piVar5[1]);
+      }
+      fVar17 = (float)QGraphicsItem::pos();
+      piVar5 = *(int **)(iVar6 + 0xc);
+      if (*piVar5 != 1) {
+        FUN_488fe5a8(iVar11,piVar5[2],piVar5[1]);
+      }
+      fVar14 = (float)QGraphicsWidget::size();
+      fVar17 = fVar17 + fVar14;
+      if (iVar7 < local_e8) {
+        fVar17 = fVar17 + fVar19;
+      }
+    }
+    else {
+LAB_48904f0c:
+      uVar1 = in_fpscr & 0xfffffff | (uint)(fVar19 < 0.0) << 0x1f | (uint)(fVar19 == 0.0) << 0x1e;
+      in_fpscr = uVar1 | (uint)NAN(fVar19) << 0x1c;
+      bVar2 = (byte)(uVar1 >> 0x18);
+      if (!(bool)(bVar2 >> 6 & 1) && bVar2 >> 7 == ((byte)(in_fpscr >> 0x1c) & 1)) {
+        fVar14 = (float)QGraphicsWidget::size();
+        uVar1 = in_fpscr & 0xfffffff | (uint)(fVar14 == fVar17) << 0x1e;
+        in_fpscr = uVar1 | (uint)(fVar17 <= fVar14) << 0x1d;
+        if (!(bool)((byte)(in_fpscr >> 0x1d) & 1) || SUB41(uVar1 >> 0x1e,0)) {
+          piVar5 = *(int **)(iVar6 + 0xc);
+          if (*piVar5 != 1) {
+            FUN_488fe5a8(iVar11,piVar5[2],piVar5[1]);
+          }
+          __aeabi_idivmod(iVar10,iVar12);
+          fVar17 = (float)QGraphicsItem::pos();
+          fVar14 = (float)QGraphicsWidget::size();
+          fVar17 = fVar17 - fVar14;
+          if (iVar7 < extraout_r1) {
+            fVar17 = fVar17 + fVar19;
+          }
+        }
+      }
+    }
+    fVar14 = (float)QGraphicsItem::pos();
+    uVar1 = in_fpscr & 0xfffffff | (uint)(fVar14 < 0.0) << 0x1f;
+    in_fpscr = uVar1 | (uint)NAN(fVar14) << 0x1c;
+    if ((byte)(uVar1 >> 0x1f) == ((byte)(in_fpscr >> 0x1c) & 1)) {
+      iVar12 = (int)(fVar14 + 0.5);
+    }
+    else {
+      fVar18 = (float)VectorSignedToFloat((int)(fVar14 - 1.0),(byte)(in_fpscr >> 0x16) & 3);
+      iVar12 = (int)((fVar14 - fVar18) + 0.5) + (int)(fVar14 - 1.0);
+    }
+    fVar14 = (float)QGraphicsWidget::size();
+    in_fpscr = in_fpscr & 0xfffffff;
+    uVar1 = in_fpscr | (uint)(fVar14 < 0.0) << 0x1f;
+    uVar13 = uVar1 | (uint)NAN(fVar14) << 0x1c;
+    if ((byte)(uVar1 >> 0x1f) == ((byte)(uVar13 >> 0x1c) & 1)) {
+      iVar21 = (int)(fVar14 + 0.5);
+    }
+    else {
+      fVar18 = (float)VectorSignedToFloat((int)(fVar14 - 1.0),(byte)(uVar13 >> 0x16) & 3);
+      iVar21 = (int)((fVar14 - fVar18) + 0.5) + (int)(fVar14 - 1.0);
+    }
+    fVar14 = (float)VectorSignedToFloat(iVar21 + iVar12,(byte)(uVar13 >> 0x16) & 3);
+    if (fVar16 < fVar14) {
+      fVar14 = (float)QGraphicsWidget::size();
+      fVar18 = (float)VectorSignedToFloat(iVar12,(byte)(in_fpscr >> 0x16) & 3);
+      in_fpscr = in_fpscr & 0xfffffff;
+      if (fVar14 <= fVar18) goto LAB_48904fb0;
+      bVar3 = true;
+      fVar14 = (float)VectorSignedToFloat(iVar21,(byte)(in_fpscr >> 0x16) & 3);
+      fVar14 = (float)VectorSignedToFloat((int)(fVar17 + fVar14),(byte)(in_fpscr >> 0x16) & 3);
+    }
+    else {
+LAB_48904fb0:
+      fVar14 = (float)VectorSignedToFloat(iVar21,(byte)(in_fpscr >> 0x16) & 3);
+      bVar3 = false;
+      fVar14 = (float)VectorSignedToFloat((int)(fVar17 + fVar14),(byte)(in_fpscr >> 0x16) & 3);
+    }
+    if (fVar16 < fVar14) {
+      fVar14 = (float)QGraphicsWidget::size();
+      in_fpscr = in_fpscr & 0xfffffff;
+      if (((fVar17 < fVar14) && (!bVar3)) && (*(iVar6 + 0x2c) != '\0')) {
+        uVar1 = in_fpscr | (uint)(fVar19 < 0.0) << 0x1f | (uint)(fVar19 == 0.0) << 0x1e;
+        in_fpscr = uVar1 | (uint)NAN(fVar19) << 0x1c;
+        bVar2 = (byte)(uVar1 >> 0x18);
+        ScrollCanvas__itemAboutToReappear
+                  (this,pQVar9,
+                   !(bool)(bVar2 >> 6 & 1) && bVar2 >> 7 == ((byte)(in_fpscr >> 0x1c) & 1));
+      }
+    }
+    iVar8 = iVar8 + 1;
+    (**(code **)(*(int *)this + 0x138))
+              (fVar17,fVar20 + (float)((ulonglong)uVar15 >> 0x20),this,iVar7);
+    piVar5 = *(int **)(iVar6 + 0xc);
+    iVar12 = piVar5[2];
+    if (iVar12 <= iVar10) goto LAB_489052f0;
+    iVar7 = iVar10;
+  } while( true );
+}
+
+// ===== 48905324 ScrollCanvas::updatePosition(QPointF const&)
+
+/* ScrollCanvas::updatePosition(QPointF const&) */
+
+void __thiscall ScrollCanvas::ScrollCanvas__updatePosition(ScrollCanvas *this,QPointF *param_1)
+
+{
+  
+  uStack_c = *(param_1 + 4);
+  local_10 = *(float *)param_1 + *(float *)(*(int *)(this + 0x1c) + 4);
+  ScrollCanvas__updatePosition2(this,(QPointF *)&local_10);
+  return;
+}
+
+// ===== 48905368 LinearPanningEngine::valueChanged(float)
+
+/* LinearPanningEngine::valueChanged(float) */
+
+void __thiscall
+LinearPanningEngine::LinearPanningEngine__valueChanged(LinearPanningEngine *this,float param_1)
+
+{
+  
+  fVar6 = *(float *)(this + 8) + param_1 * (*(float *)(this + 0x10) - *(float *)(this + 8));
+  fVar5 = *(float *)(this + 0xc) + param_1 * (*(float *)(this + 0x14) - *(float *)(this + 0xc));
+  uVar2 = in_fpscr & 0xfffffff;
+  uVar1 = uVar2 | (uint)(fVar6 < 0.0) << 0x1f;
+  if (SUB41(uVar1 >> 0x1f,0) == NAN(fVar6)) {
+    uVar2 = uVar2 | (uint)(fVar5 < 0.0) << 0x1f;
+    iVar7 = (int)(fVar6 + 0.5);
+    if (SUB41(uVar2 >> 0x1f,0) != NAN(fVar5)) {
+LAB_48905424:
+      fVar6 = (float)VectorSignedToFloat((int)(fVar5 - 1.0),(byte)(uVar2 >> 0x16) & 3);
+      iVar3 = (int)((fVar5 - fVar6) + 0.5) + (int)(fVar5 - 1.0);
+      goto LAB_489053c8;
+    }
+  }
+  else {
+    fVar4 = (float)VectorSignedToFloat((int)(fVar6 - 1.0),(byte)(uVar1 >> 0x16) & 3);
+    uVar2 = uVar2 | (uint)(fVar5 < 0.0) << 0x1f;
+    iVar7 = (int)((fVar6 - fVar4) + 0.5) + (int)(fVar6 - 1.0);
+    if (SUB41(uVar2 >> 0x1f,0) != NAN(fVar5)) goto LAB_48905424;
+  }
+  iVar3 = (int)(fVar5 + 0.5);
+LAB_489053c8:
+  uStack_10 = VectorSignedToFloat(iVar7,(byte)(uVar2 >> 0x16) & 3);
+  uStack_c = VectorSignedToFloat(iVar3,(byte)(uVar2 >> 0x16) & 3);
+  LinearPanningEngine__updatePosition(this,(QPointF *)&uStack_10);
+  return;
+}
+
+// ===== 48905458 ScrollCanvasPrivate::~ScrollCanvasPrivate()
+
+int * ScrollCanvasPrivate__D_ScrollCanvasPrivate(int *param_1)
+
+{
+  
+  *param_1 = 0x14acc + &data_rel_ro_48919170 + 0x4890547c;
+  if ((int *)param_1[4] != (int *)0x0) {
+    (**(code **)(*(int *)param_1[4] + 0x10))();
+  }
+  piVar3 = (int *)param_1[3];
+  param_1[4] = 0;
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QVectorData::free((QVectorData *)param_1[3],4);
+    }
+  }
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 489054fc ScrollCanvasPrivate::~ScrollCanvasPrivate()
+
+int * ScrollCanvasPrivate__D_ScrollCanvasPrivate(int *param_1)
+
+{
+  
+  *param_1 = 0x14a28 + &data_rel_ro_48919170 + 0x48905520;
+  if ((int *)param_1[4] != (int *)0x0) {
+    (**(code **)(*(int *)param_1[4] + 0x10))();
+  }
+  piVar3 = (int *)param_1[3];
+  param_1[4] = 0;
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QVectorData::free((QVectorData *)param_1[3],4);
+    }
+  }
+  return param_1;
+}
+
+// ===== 48905598 FUN_48905598
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * FUN_48905598(undefined4 *param_1)
+
+{
+  
+  *param_1 = &0xe2813008 + _UNK_4890562c + _UNK_48905630;
+  if ((int *)param_1[4] != (int *)0x0) {
+    (**(code **)(*(int *)param_1[4] + 0x10))();
+  }
+  piVar3 = (int *)param_1[3];
+  param_1[4] = 0;
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QVectorData::free((QVectorData *)param_1[3],4);
+    }
+  }
+  return param_1;
+}
+
+// ===== 48905634 non-virtual thunk to ScrollCanvas::mousePressEvent(QGraphicsSceneMouseEvent*)
+
+/* non-virtual thunk to ScrollCanvas::mousePressEvent(QGraphicsSceneMouseEvent*) */
+
+void __thiscall
+ScrollCanvas::non_virtual_thunk_to_ScrollCanvas__mousePressEvent
+          (ScrollCanvas *this,QGraphicsSceneMouseEvent *param_1)
+
+{
+  ScrollCanvas__mousePressEvent(this + -8,param_1);
+  return;
+}
+
+// ===== 4890563c ScrollCanvas::mousePressEvent(QGraphicsSceneMouseEvent*)
+
+/* ScrollCanvas::mousePressEvent(QGraphicsSceneMouseEvent*) */
+
+void __thiscall
+ScrollCanvas::ScrollCanvas__mousePressEvent(ScrollCanvas *this,QGraphicsSceneMouseEvent *param_1)
+
+{
+  
+  iVar3 = *(int *)(this + 0x1c);
+  MPannableWidget::physics();
+  iVar2 = MPhysics2DPanning::inMotion();
+  if (iVar2 != 0) {
+    MPannableWidget::physics();
+    (*(code *)PTR_stop_4891a2ec)();
+    return;
+  }
+  uVar4 = QGraphicsSceneMouseEvent::scenePos();
+  fVar5 = (float)((ulonglong)uVar4 >> 0x20);
+  fVar6 = (float)uVar4;
+  in_fpscr = in_fpscr & 0xfffffff;
+  uVar1 = in_fpscr | (uint)(fVar6 < 0.0) << 0x1f;
+  if (SUB41(uVar1 >> 0x1f,0) == NAN(fVar6)) {
+    iVar2 = (int)(fVar6 + 0.5);
+    in_fpscr = in_fpscr | (uint)(fVar5 < 0.0) << 0x1f;
+    if (SUB41(in_fpscr >> 0x1f,0) != NAN(fVar5)) goto LAB_4890571c;
+  }
+  else {
+    fVar7 = (float)VectorSignedToFloat((int)(fVar6 - 1.0),(byte)(uVar1 >> 0x16) & 3);
+    in_fpscr = in_fpscr | (uint)(fVar5 < 0.0) << 0x1f;
+    iVar2 = (int)((fVar6 - fVar7) + 0.5) + (int)(fVar6 - 1.0);
+    if (SUB41(in_fpscr >> 0x1f,0) != NAN(fVar5)) {
+LAB_4890571c:
+      fVar6 = (float)VectorSignedToFloat((int)(fVar5 - 1.0),(byte)(in_fpscr >> 0x16) & 3);
+      iVar8 = (int)((fVar5 - fVar6) + 0.5) + (int)(fVar5 - 1.0);
+      goto LAB_489056e0;
+    }
+  }
+  iVar8 = (int)(fVar5 + 0.5);
+LAB_489056e0:
+  *(int *)(iVar3 + 0x24) = iVar2;
+  *(int *)(iVar3 + 0x28) = iVar8;
+  ScrollCanvas__mousePressed(this,param_1);
+  return;
+}
+
+// ===== 48905760 non-virtual thunk to ScrollCanvas::setGeometry(QRectF const&)
+
+/* non-virtual thunk to ScrollCanvas::setGeometry(QRectF const&) */
+
+void __thiscall
+ScrollCanvas::non_virtual_thunk_to_ScrollCanvas__setGeometry(ScrollCanvas *this,QRectF *param_1)
+
+{
+  ScrollCanvas__setGeometry(this + -0x10,param_1);
+  return;
+}
+
+// ===== 48905768 ScrollCanvas::setGeometry(QRectF const&)
+
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+/* ScrollCanvas::setGeometry(QRectF const&) */
+
+void __thiscall ScrollCanvas::ScrollCanvas__setGeometry(ScrollCanvas *this,QRectF *param_1)
+
+{
+  
+  QGraphicsLayoutItem::geometry();
+  fVar14 = *(float *)param_1;
+  fVar12 = fVar14 - extraout_s0;
+  in_fpscr = in_fpscr & 0xfffffff;
+  if (NAN(fVar12)) {
+    fVar12 = -fVar12;
+  }
+  if (NAN(fVar14)) {
+    fVar14 = -fVar14;
+  }
+  fVar13 = extraout_s0;
+  if (NAN(extraout_s0)) {
+    fVar13 = -extraout_s0;
+  }
+  if (fVar13 <= fVar14) {
+    fVar14 = fVar13;
+  }
+  uVar1 = in_fpscr | (uint)(fVar14 * 0x3727c5ac < fVar12) << 0x1f;
+  uVar9 = uVar1 | (uint)(NAN(fVar14 * 0x3727c5ac) || NAN(fVar12)) << 0x1c;
+  if ((byte)(uVar1 >> 0x1f) == ((byte)(uVar9 >> 0x1c) & 1)) {
+    fVar12 = *(float *)(param_1 + 4);
+    fVar14 = fVar12 - extraout_s1;
+    if (NAN(fVar14)) {
+      fVar14 = -fVar14;
+    }
+    if (NAN(fVar12)) {
+      fVar12 = -fVar12;
+    }
+    fVar13 = extraout_s1;
+    if (NAN(extraout_s1)) {
+      fVar13 = -extraout_s1;
+    }
+    if (fVar12 < fVar13) {
+      fVar13 = fVar12;
+    }
+    uVar1 = in_fpscr | (uint)(fVar13 * 0x3727c5ac < fVar14) << 0x1f;
+    uVar9 = uVar1 | (uint)(NAN(fVar13 * 0x3727c5ac) || NAN(fVar14)) << 0x1c;
+    if ((byte)(uVar1 >> 0x1f) == ((byte)(uVar9 >> 0x1c) & 1)) {
+      fVar12 = *(float *)(param_1 + 8);
+      fVar14 = fVar12 - extraout_s2;
+      if (NAN(fVar14)) {
+        fVar14 = -fVar14;
+      }
+      if (NAN(fVar12)) {
+        fVar12 = -fVar12;
+      }
+      fVar13 = extraout_s2;
+      if (NAN(extraout_s2)) {
+        fVar13 = -extraout_s2;
+      }
+      if (fVar12 < fVar13) {
+        fVar13 = fVar12;
+      }
+      uVar1 = in_fpscr | (uint)(fVar13 * 0x3727c5ac < fVar14) << 0x1f;
+      uVar9 = uVar1 | (uint)(NAN(fVar13 * 0x3727c5ac) || NAN(fVar14)) << 0x1c;
+      if ((byte)(uVar1 >> 0x1f) == ((byte)(uVar9 >> 0x1c) & 1)) {
+        fVar12 = *(float *)(param_1 + 0xc);
+        fVar14 = fVar12 - extraout_s3;
+        if (NAN(fVar14)) {
+          fVar14 = -fVar14;
+        }
+        if (NAN(fVar12)) {
+          fVar12 = -fVar12;
+        }
+        fVar13 = extraout_s3;
+        if (NAN(extraout_s3)) {
+          fVar13 = -extraout_s3;
+        }
+        if (fVar12 < fVar13) {
+          fVar13 = fVar12;
+        }
+        in_fpscr = in_fpscr | (uint)(fVar13 * 0x3727c5ac < fVar14) << 0x1f;
+        uVar9 = in_fpscr | (uint)(NAN(fVar13 * 0x3727c5ac) || NAN(fVar14)) << 0x1c;
+        if ((byte)(in_fpscr >> 0x1f) == ((byte)(uVar9 >> 0x1c) & 1)) {
+          return;
+        }
+      }
+    }
+  }
+  iVar3 = *(int *)(this + 0x1c);
+  local_68 = extraout_s0;
+  fStack_64 = extraout_s1;
+  fStack_60 = extraout_s2;
+  fStack_5c = extraout_s3;
+  local_40 = (**(code **)(*(int *)this + 0x134))(this);
+  fVar14 = (float)local_40;
+  iVar10 = (int)(*(float *)(param_1 + 8) - fVar14);
+  iVar2 = LinearPanningEngine::LinearPanningEngine__scrollingInProgress();
+  if (iVar2 != 0) {
+    LinearPanningEngine::LinearPanningEngine__cancel(*(LinearPanningEngine **)(iVar3 + 0x10));
+    local_48 = LinearPanningEngine::LinearPanningEngine__endPos
+                         (*(LinearPanningEngine **)(iVar3 + 0x10));
+    ScrollCanvas__updatePosition2(this,(QPointF *)&local_48);
+  }
+  iVar2 = FUN_489037c0(iVar3);
+  if (iVar2 == -1) {
+    iVar2 = 0;
+  }
+  if (0 < *(int *)(*(int *)(iVar3 + 0xc) + 8)) {
+    local_9c = 0;
+    iVar4 = 0;
+    uVar15 = VectorSignedToFloat(iVar10,(byte)(uVar9 >> 0x16) & 3);
+    while( true ) {
+      fVar12 = *(float *)(param_1 + 0xc);
+      piVar5 = *(int **)(*(int *)(iVar3 + 0xc) + (iVar2 + 4) * 4);
+      iVar4 = iVar4 + 1;
+      iVar8 = *(int *)(iVar3 + 0x14);
+      iVar7 = *(int *)(iVar3 + 0x18);
+      pcVar6 = *(code **)(*piVar5 + 0x30);
+      uStack_50 = 0xbf800000;
+      uStack_4c = 0xbf800000;
+      uVar11 = QGraphicsLayoutItem::effectiveSizeHint(piVar5 + 4,1,&uStack_50);
+      local_58 = (undefined4)uVar11;
+      fStack_78 = (float)VectorSignedToFloat(local_9c,(byte)(uVar9 >> 0x16) & 3);
+      local_9c = local_9c + iVar10;
+      fStack_78 = fVar14 + fStack_78;
+      uStack_74 = VectorSignedToFloat(iVar8 - iVar7,(byte)(uVar9 >> 0x16) & 3);
+      fStack_6c = fVar12 - (float)((ulonglong)uVar11 >> 0x20);
+      uStack_70 = uVar15;
+      (*pcVar6)(piVar5,&fStack_78);
+      if (*(int *)(*(int *)(iVar3 + 0xc) + 8) <= iVar4) break;
+      __aeabi_idivmod(iVar2 + 1);
+      iVar2 = extraout_r1;
+    }
+  }
+  MWidgetController::setGeometry((QRectF *)this);
+  return;
+}
+
+// ===== 48905ac8 FUN_48905ac8
+
+undefined4 * FUN_48905ac8(undefined4 *param_1,undefined4 *param_2)
+
+{
+  
+  piVar4 = (int *)*param_2;
+  piVar3 = (int *)*param_1;
+  if (iVar2 + -1 == 0) {
+    QVectorData::free((QVectorData *)*param_1,4);
+  }
+  *param_1 = piVar4;
+  if ((*(byte *)(piVar4 + 3) & 1) == 0) {
+    FUN_488fe5a8(param_1,piVar4[2],piVar4[1]);
+  }
+  return param_1;
+}
+

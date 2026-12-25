@@ -1,0 +1,45 @@
+// ===== 0001c07c AppDataPage::metaObject() const
+
+/* AppDataPage::metaObject() const */
+
+int __thiscall AppDataPage::AppDataPage__metaObject(AppDataPage *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(50044 + 0x1c094 + @AppDataPage::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0001c0bc AppDataPage::qt_metacall(QMetaObject::Call, int, void**)
+
+/* AppDataPage::qt_metacall(QMetaObject::Call, int, void**) */
+
+void AppDataPage::AppDataPage__qt_metacall(void)
+
+{
+  DcpWidget::qt_metacall();
+  return;
+}
+
+// ===== 0001c0d0 AppDataPage::qt_metacast(char const*)
+
+/* AppDataPage::qt_metacast(char const*) */
+
+void __thiscall AppDataPage::AppDataPage__qt_metacast(AppDataPage *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(49960 + 0x1c0e8 + "AppDataPage"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00028554)(this,param_1);
+  return;
+}
+

@@ -1,0 +1,45 @@
+// ===== 0001c11c ListItem::metaObject() const
+
+/* ListItem::metaObject() const */
+
+int __thiscall ListItem::ListItem__metaObject(ListItem *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(49884 + 0x1c134 + @ListItem::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0001c15c ListItem::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ListItem::qt_metacall(QMetaObject::Call, int, void**) */
+
+void ListItem::ListItem__qt_metacall(void)
+
+{
+  (*(code *)PTR_qt_metacall_000284b0)();
+  return;
+}
+
+// ===== 0001c170 ListItem::qt_metacast(char const*)
+
+/* ListItem::qt_metacast(char const*) */
+
+void __thiscall ListItem::ListItem__qt_metacast(ListItem *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(49800 + 0x1c188 + "ListItem"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_000288e0)(this,param_1);
+  return;
+}
+

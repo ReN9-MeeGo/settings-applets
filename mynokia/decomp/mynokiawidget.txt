@@ -1,0 +1,482 @@
+// ===== 00006e2c MyNokiaWidget::smsSendingNo()
+
+void MyNokiaWidget__smsSendingNo(int param_1)
+
+{
+  
+  FUN_00005564(0,47032 + 0x6e40 + "void MyNokiaWidget::smsSendingNo()",47032 + 0x6e40 + "");
+  QObject::blockSignals(SUB41(*(param_1 + 0x30),0));
+  uVar1 = *(param_1 + 0x30);
+  FUN_00005730(*(param_1 + 0x24));
+  MButton::setChecked(SUB41(uVar1,0));
+  QObject::blockSignals(SUB41(*(param_1 + 0x30),0));
+  return;
+}
+
+// ===== 00006e98 FUN_00006e98
+
+void FUN_00006e98(int param_1,int param_2)
+
+{
+  
+  if (param_2 != 0) {
+    piVar1 = *(int **)(param_1 + 0x38);
+    if (piVar1 == (int *)0x0) {
+      piVar1 = operator_new(0x1c);
+      FUN_00006a54(piVar1,0);
+      *(int **)(param_1 + 0x38) = piVar1;
+    }
+    (**(code **)(*piVar1 + 0xac))(piVar1);
+    QGraphicsItem::setEnabled((bool)((char)*(param_1 + 0x30) + '\b'));
+    QGraphicsItem::setEnabled((bool)((char)*(param_1 + 0x34) + '\b'));
+    return;
+  }
+  QGraphicsItem::setEnabled((bool)((char)*(param_1 + 0x34) + '\b'));
+  QGraphicsItem::setEnabled((bool)((char)*(param_1 + 0x30) + '\b'));
+  if (*(int **)(param_1 + 0x38) == (int *)0x0) {
+    return;
+  }
+  (**(code **)(**(int **)(param_1 + 0x38) + 0xb0))();
+  if (*(int **)(param_1 + 0x38) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x38) + 0x10))();
+  }
+  *(param_1 + 0x38) = 0;
+  return;
+}
+
+// ===== 00006f7c MyNokiaWidget::smsSent(bool)
+
+void MyNokiaWidget__smsSent(int param_1,int param_2)
+
+{
+  
+  iVar2 = 46696 + 0x6f90;
+  if (param_2 == 0) {
+    iVar1 = rodata_8b6c;
+  }
+  else {
+    iVar1 = rodata_8b80;
+  }
+  FUN_00005564(0,"void MyNokiaWidget::smsSendingNo()" + 0x24,"success = %s",iVar2 + iVar1);
+  QObject::blockSignals(SUB41(*(param_1 + 0x30),0));
+  uVar3 = *(param_1 + 0x30);
+  FUN_00005730(*(param_1 + 0x24));
+  MButton::setChecked(SUB41(uVar3,0));
+  QObject::blockSignals(SUB41(*(param_1 + 0x30),0));
+  FUN_00006e98(param_1,0);
+  return;
+}
+
+// ===== 0000701c MyNokiaWidget::smsSendingYes()
+
+void MyNokiaWidget__smsSendingYes(int param_1)
+
+{
+  
+  FUN_00005564(0,46540 + 0x702c + "void MyNokiaWidget::smsSendingNo()" + 0x48,46540 + 0x702c + "");
+  FUN_00006e98(param_1,1);
+  uVar2 = *(param_1 + 0x24);
+  uVar1 = MButton::isChecked();
+  MyNokiaBusinessLogic__setSubscribed(uVar2,uVar1);
+  return;
+}
+
+// ===== 00007080 non-virtual thunk to MyNokiaWidget::~MyNokiaWidget()
+
+void non_virtual_thunk_to_MyNokiaWidget__D_MyNokiaWidget(int param_1)
+
+{
+  MyNokiaWidget__D_MyNokiaWidget(param_1 + -0x10);
+  return;
+}
+
+// ===== 00007088 non-virtual thunk to MyNokiaWidget::~MyNokiaWidget()
+
+void non_virtual_thunk_to_MyNokiaWidget__D_MyNokiaWidget(int param_1)
+
+{
+  MyNokiaWidget__D_MyNokiaWidget(param_1 + -8);
+  return;
+}
+
+// ===== 00007090 MyNokiaWidget::~MyNokiaWidget()
+
+DcpWidget * MyNokiaWidget__D_MyNokiaWidget(DcpWidget *param_1)
+
+{
+  
+  iVar1 = *(int *)(46412 + 0x70ac + @data_rel_ro_12300);
+  *(int *)(param_1 + 0x10) = iVar1 + 0x1a8;
+  *(int *)param_1 = iVar1 + 8;
+  *(int *)(param_1 + 8) = iVar1 + 0x10c;
+  if (*(int **)(param_1 + 0x24) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x24) + 0x10))();
+  }
+  *(param_1 + 0x24) = 0;
+  DcpWidget::~DcpWidget(param_1);
+  operator_delete(param_1);
+}
+
+// ===== 00007118 non-virtual thunk to MyNokiaWidget::~MyNokiaWidget()
+
+void non_virtual_thunk_to_MyNokiaWidget__D_MyNokiaWidget(int param_1)
+
+{
+  MyNokiaWidget__D_MyNokiaWidget(param_1 + -0x10);
+  return;
+}
+
+// ===== 00007120 non-virtual thunk to MyNokiaWidget::~MyNokiaWidget()
+
+void non_virtual_thunk_to_MyNokiaWidget__D_MyNokiaWidget(int param_1)
+
+{
+  MyNokiaWidget__D_MyNokiaWidget(param_1 + -8);
+  return;
+}
+
+// ===== 00007128 MyNokiaWidget::~MyNokiaWidget()
+
+DcpWidget * MyNokiaWidget__D_MyNokiaWidget(DcpWidget *param_1)
+
+{
+  
+  iVar1 = *(int *)(46260 + 0x7144 + @data_rel_ro_12300);
+  *(int *)(param_1 + 0x10) = iVar1 + 0x1a8;
+  *(int *)param_1 = iVar1 + 8;
+  *(int *)(param_1 + 8) = iVar1 + 0x10c;
+  if (*(int **)(param_1 + 0x24) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x24) + 0x10))();
+  }
+  *(param_1 + 0x24) = 0;
+  DcpWidget::~DcpWidget(param_1);
+}
+
+// ===== 000071a8 FUN_000071a8
+
+DcpWidget * FUN_000071a8(DcpWidget *param_1)
+
+{
+  
+  iVar1 = *(int *)(46132 + 0x71c4 + @data_rel_ro_12300);
+  *(int *)(param_1 + 0x10) = iVar1 + 0x1a8;
+  *(int *)param_1 = iVar1 + 8;
+  *(int *)(param_1 + 8) = iVar1 + 0x10c;
+  if (*(int **)(param_1 + 0x24) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x24) + 0x10))();
+  }
+  *(param_1 + 0x24) = 0;
+  DcpWidget::~DcpWidget(param_1);
+}
+
+// ===== 00007228 MyNokiaWidget::conditionsActivated()
+
+void MyNokiaWidget__conditionsActivated(void)
+
+{
+  
+  iVar4 = 46008 + 0x7240;
+  FUN_00005564(0,"void MyNokiaWidget::smsSendingNo()" + 0x6c,"");
+  qtTrId&local_1c,"qtn_myno_terms_label";
+  qtTrId&local_20,"qtn_myno_terms_text";
+  local_24 = 0x200000;
+  pMVar2 = operator_new(0x1c);
+  MMessageBox::MMessageBox(pMVar2,&local_1c,&local_20,&local_24);
+  pcVar5 = *(code **)(*(int *)pMVar2 + 0x110);
+  MApplication::instance();
+  uVar3 = MApplication::activeWindow();
+  (*pcVar5)(pMVar2,uVar3,1);
+  return;
+}
+
+// ===== 00007370 MyNokiaWidget::subscribeButtonToggled(bool)
+
+void MyNokiaWidget__subscribeButtonToggled(undefined4 param_1,int param_2)
+
+{
+  
+  iVar7 = "qtn_myno_opt_title";
+  iVar5 = 45672 + 0x7390;
+  if (param_2 == 0) {
+    iVar2 = rodata_8b6c;
+  }
+  else {
+    iVar2 = rodata_8b80;
+  }
+  FUN_00005564(0,"void MyNokiaWidget::smsSendingNo()" + 0x98,"Button toggled: %s",iVar5 + iVar2);
+  qtTrId(local_24,iVar5 + iVar7);
+  qtTrId&local_28,"qtn_myno_opt_text";
+  local_2c = 0x14000;
+  pMVar3 = operator_new(0x1c);
+  MMessageBox::MMessageBox(pMVar3,local_24,&local_28,&local_2c);
+  connect(pMVar3,"2accepted ()",param_1,"1smsSendingYes ()",0);
+  connect(pMVar3,"2rejected ()",param_1,"1smsSendingNo ()",0);
+  pcVar6 = *(code **)(*(int *)pMVar3 + 0x110);
+  MApplication::instance();
+  uVar4 = MApplication::activeWindow();
+  (*pcVar6)(pMVar3,uVar4,1);
+  return;
+}
+
+// ===== 00007534 FUN_00007534
+
+MLabel * FUN_00007534(undefined4 param_1,int *param_2,char *param_3,char *param_4)
+
+{
+  
+  this = operator_new(0x1c);
+  MLabel::MLabel(this,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  pDVar2 = (Data *)QString::fromAscii_helper(param_4,-1);
+  MWidgetController::setStyleName((QString *)this);
+  if (param_3 == 0x0) {
+    if (this == (MLabel *)0x0) {
+      pMVar4 = (MLabel *)0x0;
+    }
+    else {
+      pMVar4 = this + 0x10;
+    }
+    pcVar6 = *(code **)(*param_2 + 0x34);
+  }
+  else {
+    this_00 = operator_new(0x1c);
+    MWidgetController::MWidgetController(this_00,(QGraphicsItem *)0x0);
+    pDVar2 = (Data *)QString::fromAscii_helper(param_3,-1);
+    MWidgetController::setStyleName((QString *)this_00);
+    QGraphicsWidget::setContentsMargins@dynamic_124d0,@dynamic_124d0,@dynamic_124d0,@dynamic_124d0;
+    pQVar3 = operator_new(8);
+    QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar3,1,0);
+    QGraphicsLayout::setContentsMargins@dynamic_124d0,@dynamic_124d0,@dynamic_124d0,@dynamic_124d0;
+    QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
+    QGraphicsWidget::setLayout((QGraphicsLayout *)this_00);
+    pcVar6 = *(code **)(*param_2 + 0x34);
+    if (this_00 == (MWidgetController *)0x0) {
+      pMVar4 = (MLabel *)0x0;
+    }
+    else {
+      pMVar4 = (MLabel *)(this_00 + 0x10);
+    }
+  }
+  (*pcVar6)(param_2,pMVar4);
+}
+
+// ===== 00007728 FUN_00007728
+
+void FUN_00007728(QGraphicsLayout *param_1)
+
+{
+  
+  this = operator_new(0xc);
+  iVar11 = 44712 + 0x7750;
+  MLayout::MLayout(this,(QGraphicsLayoutItem *)0x0);
+  fVar2 = @dynamic_124d0;
+  iVar10 = *(int *)this;
+  *(MLayout **)(param_1 + 0x3c) = this;
+  (**(code **)(iVar10 + 0x38))(fVar2,fVar2,fVar2,fVar2,this);
+  pMVar3 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar3,*(param_1 + 0x3c),2);
+  MAbstractLayoutPolicy::setContentsMargins@dynamic_124d0,@dynamic_124d0,@dynamic_124d0,@dynamic_124d0;
+  (**(code **)(*(int *)pMVar3 + 0x1c))@dynamic_124d0,pMVar3;
+  uVar4 = FUN_00007534(param_1,pMVar3,0,"CommonHeaderInverted");
+  *(param_1 + 0x20) = uVar4;
+  pQVar5 = operator_new(0x1c);
+  MSeparator::MSeparator((MSeparator *)pQVar5,0,1);
+  local_2c = QString("CommonHeaderDividerInverted");
+  MWidgetController::setStyleName(pQVar5);
+  iVar10 = "CommonBodyTextInverted";
+  if (pQVar5 == (QString *)0x0) {
+    pQVar5 = (QString *)0x0;
+  }
+  else {
+    pQVar5 = pQVar5 + 0x10;
+  }
+  (**(code **)(*(int *)pMVar3 + 0x34))(pMVar3,pQVar5);
+  uVar4 = FUN_00007534(param_1,pMVar3,"CommonTextFrameInverted",iVar11 + iVar10);
+  *(param_1 + 0x28) = uVar4;
+  MLabel::setWordWrap(SUB41(uVar4,0));
+  pMVar6 = operator_new(0x1c);
+  MWidgetController::MWidgetController(pMVar6,(QGraphicsItem *)0x0);
+  QGraphicsWidget::setContentsMargins@dynamic_124d0,@dynamic_124d0,@dynamic_124d0,@dynamic_124d0;
+  local_30 = QString("CommonPanelInverted");
+  MWidgetController::setStyleName((QString *)pMVar6);
+  pQVar7 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar7,1,0);
+  QGraphicsLayout::setContentsMargins@dynamic_124d0,@dynamic_124d0,@dynamic_124d0,@dynamic_124d0;
+  this_00 = operator_new(0x1c);
+  MLabel::MLabel(this_00,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  iVar10 = "CommonSingleTitleInverted";
+  *(MLabel **)(param_1 + 0x2c) = this_00;
+  local_34 = (Data *)QString::fromAscii_helper((iVar11 + iVar10),-1);
+  MWidgetController::setStyleName((QString *)this_00);
+  QGraphicsLinearLayout::insertItem((int)pQVar7,(QGraphicsLayoutItem *)0xffffffff);
+  pMVar8 = operator_new(0x1c);
+  MButton::MButton(pMVar8,(QGraphicsItem *)0x0,(MButtonModel *)0x0);
+  iVar10 = "CommonRightSwitchInverted";
+  *(MButton **)(param_1 + 0x30) = pMVar8;
+  local_38 = (Data *)QString::fromAscii_helper((iVar11 + iVar10),-1);
+  MWidgetController::setStyleName((QString *)pMVar8);
+  piVar13 = *(int **)(param_1 + 0x30);
+  pcVar14 = *(code **)(*piVar13 + 0xac);
+  local_3c = QString("SubscribeButton");
+  (*pcVar14)(piVar13,&local_3c);
+  MButton::setCheckable(SUB41(*(param_1 + 0x30),0));
+  uVar4 = *(param_1 + 0x30);
+  FUN_00005730(*(param_1 + 0x24));
+  MButton::setChecked(SUB41(uVar4,0));
+  MWidgetController::setViewType(*(QString **)(param_1 + 0x30));
+  QGraphicsLinearLayout::insertItem((int)pQVar7,(QGraphicsLayoutItem *)0xffffffff);
+  iVar10 = *(int *)(param_1 + 0x30);
+  if (iVar10 != 0) {
+    iVar10 = iVar10 + 0x10;
+  }
+  local_40 = 0x80;
+  QGraphicsLinearLayout::setAlignment(pQVar7,iVar10);
+  connect(*(param_1 + 0x30),"2toggled (bool)",param_1,
+                   "1subscribeButtonToggled (bool)",0);
+  connect(*(param_1 + 0x24),"2networkModeChanged (bool)",param_1,
+                   "1enableToggleButton (bool)",0);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)pMVar6);
+  if (pMVar6 == (MWidgetController *)0x0) {
+    pMVar6 = (MWidgetController *)0x0;
+  }
+  else {
+    pMVar6 = pMVar6 + 0x10;
+  }
+  (**(code **)(*(int *)pMVar3 + 0x34))(pMVar3,pMVar6);
+  pMVar8 = operator_new(0x1c);
+  MButton::MButton(pMVar8,(QGraphicsItem *)0x0,(MButtonModel *)0x0);
+  iVar10 = "TermsButton";
+  iVar12 = *(int *)pMVar8;
+  *(MButton **)(param_1 + 0x34) = pMVar8;
+  pcVar14 = *(code **)(iVar12 + 0xac);
+  local_44 = (Data *)QString::fromAscii_helper((iVar11 + iVar10),-1);
+  (*pcVar14)(pMVar8,&local_44);
+  pQVar5 = *(QString **)(param_1 + 0x34);
+  pDVar9 = QString("CommonSingleButtonInverted");
+  MWidgetController::setStyleName(pQVar5);
+  connect(*(param_1 + 0x34),"2clicked ()",param_1,
+                   "1conditionsActivated ()",0);
+  iVar10 = *(int *)(param_1 + 0x34);
+  if (iVar10 != 0) {
+    iVar10 = iVar10 + 0x10;
+  }
+  (**(code **)(*(int *)pMVar3 + 0x34))(pMVar3,iVar10);
+  iVar10 = *(int *)(param_1 + 0x34);
+  if (iVar10 != 0) {
+    iVar10 = iVar10 + 0x10;
+  }
+  MLinearLayoutPolicy::setAlignment(pMVar3,iVar10);
+  MLinearLayoutPolicy::insertStretch((int)pMVar3,-1);
+  QGraphicsWidget::setLayout(param_1);
+  param_1[0x40] = (QGraphicsLayout)0x1;
+  (**(code **)(*(int *)param_1 + 0xd0))(param_1);
+  connect(*(param_1 + 0x24),"2smsSentFinished (bool)",param_1,
+                   "1smsSent (bool)",2);
+  return;
+}
+
+// ===== 00007e0c FUN_00007e0c
+
+DcpWidget * FUN_00007e0c(DcpWidget *param_1,QGraphicsWidget *param_2)
+
+{
+  
+  iVar3 = 42964 + 0x7e24;
+  DcpWidget::DcpWidget(param_1,param_2);
+  iVar2 = @data_rel_ro_12300;
+  *(param_1 + 0x20) = 0;
+  iVar2 = *(int *)(iVar3 + iVar2);
+  *(int *)(param_1 + 0x10) = iVar2 + 0x1a8;
+  *(int *)param_1 = iVar2 + 8;
+  *(int *)(param_1 + 8) = iVar2 + 0x10c;
+  pvVar1 = operator_new(0x18);
+  FUN_0000596c();
+  *(void **)(param_1 + 0x24) = pvVar1;
+  param_1[0x40] = (DcpWidget)0x0;
+  *(param_1 + 0x28) = 0;
+  *(param_1 + 0x2c) = 0;
+  *(param_1 + 0x30) = 0;
+  *(param_1 + 0x34) = 0;
+  *(param_1 + 0x38) = 0;
+  FUN_00007728(param_1);
+}
+
+// ===== 00007eb8 FUN_00007eb8
+
+DcpWidget * FUN_00007eb8(DcpWidget *param_1,QGraphicsWidget *param_2)
+
+{
+  
+  iVar3 = 42792 + 0x7ed0;
+  DcpWidget::DcpWidget(param_1,param_2);
+  iVar2 = @data_rel_ro_12300;
+  *(param_1 + 0x20) = 0;
+  iVar2 = *(int *)(iVar3 + iVar2);
+  *(int *)(param_1 + 0x10) = iVar2 + 0x1a8;
+  *(int *)param_1 = iVar2 + 8;
+  *(int *)(param_1 + 8) = iVar2 + 0x10c;
+  pvVar1 = operator_new(0x18);
+  FUN_0000596c();
+  *(void **)(param_1 + 0x24) = pvVar1;
+  param_1[0x40] = (DcpWidget)0x0;
+  *(param_1 + 0x28) = 0;
+  *(param_1 + 0x2c) = 0;
+  *(param_1 + 0x30) = 0;
+  *(param_1 + 0x34) = 0;
+  *(param_1 + 0x38) = 0;
+  FUN_00007728(param_1);
+}
+
+// ===== 00007f64 MyNokiaWidget::enableToggleButton(bool)
+
+void MyNokiaWidget__enableToggleButton(int param_1,int param_2)
+
+{
+  
+  iVar3 = 42604;
+  iVar2 = FUN_000056d0(*(param_1 + 0x24));
+  iVar3 = iVar3 + 0x7f8c;
+  if (iVar2 == 0) {
+    pQVar4 = *(QString **)(param_1 + 0x28);
+    qtTrId&local_1c,"qtn_myno_notavailable";
+    MLabel::setText(pQVar4);
+    QGraphicsItem::setEnabled((bool)((char)*(param_1 + 0x30) + '\b'));
+  }
+  else {
+    QGraphicsItem::setEnabled((bool)((char)*(param_1 + 0x30) + '\b'));
+    if (param_2 == 0) {
+      pQVar4 = *(QString **)(param_1 + 0x28);
+      qtTrId&local_24,"qtn_myno_offline";
+      MLabel::setText(pQVar4);
+    }
+    else {
+      pQVar4 = *(QString **)(param_1 + 0x28);
+      qtTrId&local_20,"qtn_myno_description";
+      MLabel::setText(pQVar4);
+    }
+  }
+  return;
+}
+
+// ===== 00008108 MyNokiaWidget::retranslateUi()
+
+void MyNokiaWidget__retranslateUi(int param_1)
+
+{
+  
+  iVar4 = 42196 + 0x8124;
+  if (*(param_1 + 0x40) != '\0') {
+    uVar2 = MyNokiaBusinessLogic__smsSent(*(param_1 + 0x24));
+    MyNokiaWidget__enableToggleButton(param_1,uVar2);
+    pQVar5 = *(QString **)(param_1 + 0x20);
+    qtTrId&local_1c,"qtn_myno_title";
+    MLabel::setText(pQVar5);
+    pQVar5 = *(QString **)(param_1 + 0x2c);
+    qtTrId&local_20,"qtn_myno_subscribe";
+    MLabel::setText(pQVar5);
+    pQVar5 = *(QString **)(param_1 + 0x34);
+    qtTrId&local_24,"qtn_myno_terms_label";
+    MButton::setText(pQVar5);
+  }
+  return;
+}
+

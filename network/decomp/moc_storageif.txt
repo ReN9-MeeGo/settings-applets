@@ -1,0 +1,129 @@
+// ===== 00051aa0 StorageIf::metaObject() const
+
+/* StorageIf::metaObject() const */
+
+int __thiscall StorageIf::StorageIf__metaObject(StorageIf *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x17b08 + 0x51ab8 + @StorageIf::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00051ae0 StorageIf::valueChanged(int, QVariant)
+
+/* StorageIf::valueChanged(int, QVariant) */
+
+void __thiscall
+StorageIf::StorageIf__valueChanged(StorageIf *this,undefined4 param_1,undefined4 param_3)
+
+{
+  
+  local_10 = local_1c;
+  local_14 = (void *)0x0;
+  local_1c[0] = param_1;
+  local_c = param_3;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x17ac0 + 0x51b00 + @StorageIf::staticMetaObject),0,&local_14);
+  return;
+}
+
+// ===== 00051b30 StorageIf::qt_metacall(QMetaObject::Call, int, void**)
+
+/* StorageIf::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+StorageIf::StorageIf__qt_metacall(StorageIf *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      uVar2 = **(undefined4 **)(param_4 + 4);
+      QVariant::QVariant(aQStack_28,*(QVariant **)(param_4 + 8));
+      StorageIf__valueChanged(this,uVar2,aQStack_28);
+      QVariant::~QVariant(aQStack_28);
+    }
+    else if (iVar1 == 1) {
+      StorageIf__keyValueChanged(this);
+      return -1;
+    }
+    iVar1 = iVar1 + -2;
+  }
+  return iVar1;
+}
+
+// ===== 00051bd0 StorageIf::qt_metacast(char const*)
+
+/* StorageIf::qt_metacast(char const*) */
+
+void __thiscall StorageIf::StorageIf__qt_metacast(StorageIf *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x179d8 + 0x51be8 + "StorageIf"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00069d88)(this,param_1);
+  return;
+}
+
+// ===== 00051c1c FUN_00051c1c
+
+void FUN_00051c1c(void)
+
+{
+  
+  iVar5 = @QString::~QString();
+  iVar2 = 0x1798c + 0x51c34;
+  uVar1 = QString::fromAscii_helper("/system/osso/connectivity/network_type/GPRS/gprs_roaming_permission",-1);
+  uVar4 = *(iVar2 + iVar5);
+  uVar3 = *@data_6a1dc;
+  iVar5 = &bss_6a3fc;
+  *&bss_6a3fc = uVar1;
+  __aeabi_atexit(iVar5,uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("/system/osso/connectivity/network_type/restricted_mode",-1);
+  *(iVar5 + 4) = uVar1;
+  __aeabi_atexit((iVar5 + 4),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("/system/osso/connectivity/network_type/restricted_mode_roaming",-1);
+  *(iVar5 + 8) = uVar1;
+  __aeabi_atexit((iVar5 + 8),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("/cellui/settings/datacounter/transfer/",-1);
+  pcVar7 = (iVar5 + 0xc);
+  *pcVar7 = uVar1;
+  __aeabi_atexit(pcVar7,uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("/cellui/settings/datacounter/general/",-1);
+  pcVar6 = (iVar5 + 0x10);
+  *pcVar6 = uVar1;
+  __aeabi_atexit(pcVar6,uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x14),pcVar7);
+  __aeabi_atexit((QString *)(iVar5 + 0x14),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x18),pcVar7);
+  __aeabi_atexit((QString *)(iVar5 + 0x18),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x1c),pcVar7);
+  __aeabi_atexit((QString *)(iVar5 + 0x1c),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x20),pcVar7);
+  __aeabi_atexit((QString *)(iVar5 + 0x20),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x24),pcVar6);
+  __aeabi_atexit((QString *)(iVar5 + 0x24),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x28),pcVar6);
+  __aeabi_atexit((QString *)(iVar5 + 0x28),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x2c),pcVar6);
+  __aeabi_atexit((QString *)(iVar5 + 0x2c),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x30),pcVar6);
+  __aeabi_atexit((QString *)(iVar5 + 0x30),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x34),pcVar6);
+  __aeabi_atexit((QString *)(iVar5 + 0x34),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x38),pcVar6);
+  __aeabi_atexit((QString *)(iVar5 + 0x38),uVar4,uVar3);
+  return;
+}
+

@@ -1,0 +1,102 @@
+// ===== 00027110 SettingsItem::metaObject() const
+
+/* SettingsItem::metaObject() const */
+
+int __thiscall SettingsItem::SettingsItem__metaObject(SettingsItem *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(61152 + 0x27128 + @SettingsItem::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00027150 SettingsItem::qt_metacall(QMetaObject::Call, int, void**)
+
+/* SettingsItem::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+SettingsItem::SettingsItem__qt_metacall
+          (SettingsItem *this,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar2 = MWidgetController::qt_metacall();
+  if (-1 < iVar2) {
+    if (param_2 == 0) {
+      if (iVar2 == 1) {
+        iVar2 = -2;
+        SettingsItem__showButton(this);
+      }
+      else if (iVar2 == 2) {
+        iVar2 = -1;
+        SettingsItem__startSpinning(this);
+      }
+      else {
+        if (iVar2 == 0) {
+          (**(code **)(*(int *)this + 0x11c))(this,*(undefined1 *)param_4[1]);
+        }
+        iVar2 = iVar2 + -3;
+      }
+    }
+    else {
+      if (param_2 == 1) {
+        this_00 = (QString *)*param_4;
+        if (iVar2 == 0) {
+          SettingsItem__title();
+          QString::operator=(this_00,(QString *)&local_1c);
+          if (iVar3 + -1 == 0) {
+            QString::free(local_1c);
+            return -2;
+          }
+        }
+        else if (iVar2 == 1) {
+          SettingsItem__subtitle();
+          QString::operator=(this_00,(QString *)&local_20);
+          if (iVar3 + -1 == 0) {
+            QString::free(local_20);
+            return -1;
+          }
+        }
+      }
+      else if (param_2 == 2) {
+        if (iVar2 == 0) {
+          SettingsItem__setTitle((QString *)this);
+          return -2;
+        }
+        if (iVar2 == 1) {
+          SettingsItem__setSubtitle((QString *)this);
+          return -1;
+        }
+      }
+      else if ((((param_2 != 3) && (param_2 != 4)) && (param_2 != 5)) &&
+              (((param_2 != 6 && (param_2 != 7)) && (param_2 != 8)))) {
+        return iVar2;
+      }
+      iVar2 = iVar2 + -2;
+    }
+  }
+  return iVar2;
+}
+
+// ===== 00027368 SettingsItem::qt_metacast(char const*)
+
+/* SettingsItem::qt_metacast(char const*) */
+
+void __thiscall SettingsItem::SettingsItem__qt_metacast(SettingsItem *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(60552 + 0x27380 + "SettingsItem"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00036330)(this,param_1);
+  return;
+}
+

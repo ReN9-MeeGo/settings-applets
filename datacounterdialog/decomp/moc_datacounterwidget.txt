@@ -1,0 +1,110 @@
+// ===== 00026440 DataCounterWidget::metaObject() const
+
+/* DataCounterWidget::metaObject() const */
+
+int __thiscall DataCounterWidget::DataCounterWidget__metaObject(DataCounterWidget *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(64432 + 0x26458 + @DataCounterWidget::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00026480 DataCounterWidget::startInit()
+
+/* DataCounterWidget::startInit() */
+
+void __thiscall DataCounterWidget::DataCounterWidget__startInit(DataCounterWidget *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(64368 + 0x26498 + @DataCounterWidget::staticMetaObject),1,(void **)0x0
+            );
+  return;
+}
+
+// ===== 000264b4 DataCounterWidget::checkValidity()
+
+/* DataCounterWidget::checkValidity() */
+
+void __thiscall DataCounterWidget::DataCounterWidget__checkValidity(DataCounterWidget *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(64316 + 0x264cc + @DataCounterWidget::staticMetaObject),0,(void **)0x0
+            );
+  return;
+}
+
+// ===== 000264e8 DataCounterWidget::qt_metacall(QMetaObject::Call, int, void**)
+
+/* DataCounterWidget::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+DataCounterWidget::DataCounterWidget__qt_metacall
+          (DataCounterWidget *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = DcpWidget::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -7;
+      DataCounterWidget__checkValidity(this);
+      break;
+    case 1:
+      iVar1 = iVar1 + -7;
+      DataCounterWidget__startInit(this);
+      break;
+    case 2:
+      iVar1 = iVar1 + -7;
+      DataCounterWidget__initWidget(this);
+      break;
+    case 3:
+      iVar1 = iVar1 + -7;
+      DataCounterWidget__resetDataAmounts(this);
+      break;
+    case 4:
+      DataCounterWidget__warningPeriodChanged(this,*(QString **)(param_4 + 4));
+      iVar1 = iVar1 + -7;
+      break;
+    case 5:
+      iVar1 = iVar1 + -7;
+      DataCounterWidget__warningSwitchToggled(this,*(bool *)*(param_4 + 4));
+      break;
+    case 6:
+      uVar2 = **(undefined4 **)(param_4 + 4);
+      QVariant::QVariant(aQStack_28,*(QVariant **)(param_4 + 8));
+      DataCounterWidget__valueChanged(this,uVar2,aQStack_28);
+      QVariant::~QVariant(aQStack_28);
+    default:
+      iVar1 = iVar1 + -7;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 000265fc DataCounterWidget::qt_metacast(char const*)
+
+/* DataCounterWidget::qt_metacast(char const*) */
+
+void __thiscall
+DataCounterWidget::DataCounterWidget__qt_metacast(DataCounterWidget *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(63988 + 0x26614 + "DataCounterWidget"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_000361c0)(this,param_1);
+  return;
+}
+

@@ -1,0 +1,410 @@
+// ===== 00048b80 qt_plugin_query_verification_data
+
+int qt_plugin_query_verification_data(void)
+
+{
+  return 0x26d90 + 0x48b90 + "pattern=QT_PLUGIN_VERIFICATION_DATA\nversion=4.7.4\ndebug=false\nbuildkey=armv6 linux g++-4 full-config";
+}
+
+// ===== 00048bac qt_plugin_instance
+
+QObject * qt_plugin_instance(void)
+
+{
+  
+  iVar4 = &bss_70730;
+  iVar3 = 0x26d5c + 0x48bc4;
+  iVar5 = &bss_70730;
+  if (((*(uint *)&bss_70730 & 1) == 0) &&
+     (iVar1 = __cxa_guard_acquire(iVar5), iVar1 != 0)) {
+    *(iVar5 + 4) = 0;
+    __cxa_guard_release(iVar5);
+    __aeabi_atexit(iVar5 + 4,*(@QPointer<QObject>::~QPointer()),
+                   *@data_70624);
+    this = *(QObject **)(iVar3 + iVar4 + 4);
+  }
+  else {
+    this = *(QObject **)(iVar3 + iVar4 + 4);
+  }
+  if (this == (QObject *)0x0) {
+    this = operator_new(0x18);
+    QObject::QObject(this,(QObject *)0x0);
+    iVar5 = @vtable for CallApplet;
+    iVar4 = iVar3 + iVar4;
+    *(this + 0x10) = 0;
+    *(this + 0xc) = 0;
+    pQVar2 = *(QObject **)(iVar4 + 4);
+    iVar3 = *(int *)(iVar3 + iVar5);
+    *(int *)(this + 8) = iVar3 + 0x54;
+    *(int *)this = iVar3 + 8;
+    if (this != pQVar2) {
+      QMetaObject::changeGuard((QObject **)(iVar4 + 4),this);
+      this = *(QObject **)(iVar4 + 4);
+    }
+  }
+  return this;
+}
+
+// ===== 00048cb4 FUN_00048cb4
+
+void FUN_00048cb4(void)
+
+{
+  
+  iVar1 = &bss_70730;
+  iVar2 = 0x26c54 + 0x48ccc;
+  local_1c[0] = QString::fromAscii_helper("libcallapplet",-1);
+  MLibrary::MLibrary((MLibrary *)(iVar2 + iVar1 + 8),(QString *)local_1c);
+  QString::QString__D_QString((QString *)local_1c);
+  __aeabi_atexit(iVar2 + iVar1 + 8,*(@MLibrary::~MLibrary()),
+                 *@data_70624);
+  return;
+}
+
+// ===== 00048d48 non-virtual thunk to CallApplet::constructBrief(int)
+
+/* non-virtual thunk to CallApplet::constructBrief(int) */
+
+void __thiscall
+CallApplet::non_virtual_thunk_to_CallApplet__constructBrief(CallApplet *this,int param_1)
+
+{
+  CallApplet__constructBrief((int)(this + -8));
+  return;
+}
+
+// ===== 00048d50 CallApplet::constructBrief(int)
+
+/* CallApplet::constructBrief(int) */
+
+CallBrief * CallApplet::CallApplet__constructBrief(int param_1)
+
+{
+  
+  local_1c = (Data *)QString::fromAscii_helper((0x26bb0 + "pattern=QT_PLUGIN_VERIFICATION_DATA\nversion=4.7.4\ndebug=false\nbuildkey=armv6 linux g++-4 full-config" + 0x48dd8),-1);
+  mDebugStream((QString *)&local_20);
+  iVar4 = *(int *)(local_20 + 0xc);
+  if (iVar4 + -1 == 0) {
+    this = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar3 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar2 = (int *)local_24[3], piVar2 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar2 = (int *)local_24[3];
+      }
+      qt_message_output(uVar3,piVar2);
+      this = local_20;
+      if (iVar4 + -1 == 0) {
+        qFree(local_24);
+        this = local_20;
+      }
+    }
+    if (this != (QTextStream *)0x0) {
+      piVar2 = *(int **)(this + 8);
+      QTextStream::~QTextStream(this);
+      operator_delete(this);
+    }
+  }
+  this_00 = *(CallBrief **)(param_1 + 0x14);
+  if (this_00 == (CallBrief *)0x0) {
+    this_00 = operator_new(8);
+    CallBrief::CallBrief__CallBrief(this_00);
+    *(CallBrief **)(param_1 + 0x14) = this_00;
+  }
+  return this_00;
+}
+
+// ===== 00048f80 non-virtual thunk to CallApplet::constructWidget(int)
+
+/* non-virtual thunk to CallApplet::constructWidget(int) */
+
+void __thiscall
+CallApplet::non_virtual_thunk_to_CallApplet__constructWidget(CallApplet *this,int param_1)
+
+{
+  CallApplet__constructWidget(this + -8,param_1);
+  return;
+}
+
+// ===== 00048f88 CallApplet::constructWidget(int)
+
+/* CallApplet::constructWidget(int) */
+
+ForwardingWidget * __thiscall CallApplet::CallApplet__constructWidget(CallApplet *this,int param_1)
+
+{
+  
+  local_24 = (Data *)QString::fromAscii_helper((0x26988 + "pattern=QT_PLUGIN_VERIFICATION_DATA\nversion=4.7.4\ndebug=false\nbuildkey=armv6 linux g++-4 full-config" + 0x49034),-1);
+  mDebugStream((QString *)&local_28);
+  QTextStream::operator<<(local_28,param_1);
+  if (local_28[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_28,' ');
+  }
+  iVar4 = *(int *)(local_28 + 0xc);
+  if (iVar4 + -1 == 0) {
+    this_00 = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar3 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_2c != 1) || (piVar2 = (int *)local_2c[3], piVar2 != local_2c + 4)) {
+        QByteArray::realloc((int)&local_2c);
+        piVar2 = (int *)local_2c[3];
+      }
+      qt_message_output(uVar3,piVar2);
+      this_00 = local_28;
+      if (iVar4 + -1 == 0) {
+        qFree(local_2c);
+        this_00 = local_28;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar2 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  if (param_1 == 1) {
+    this_01 = *(CallWidget **)(this + 0x10);
+    uVar3 = 1;
+    if (this_01 == (CallWidget *)0x0) {
+      this_01 = operator_new(0x38);
+      ForwardingWidget::ForwardingWidget__ForwardingWidget
+                ((ForwardingWidget *)this_01,(QGraphicsWidget *)0x0);
+      if (*(ForwardingWidget **)(this + 0x10) != (ForwardingWidget *)this_01) {
+        QMetaObject::changeGuard((QObject **)(this + 0x10),(QObject *)this_01);
+        this_01 = *(CallWidget **)(this + 0x10);
+      }
+    }
+  }
+  else {
+    this_01 = *(CallWidget **)(this + 0xc);
+    if (this_01 == (CallWidget *)0x0) {
+      this_01 = operator_new(0x48);
+      CallWidget::CallWidget__CallWidget(this_01,(QGraphicsWidget *)0x0);
+      if (*(CallWidget **)(this + 0xc) != this_01) {
+        QMetaObject::changeGuard((QObject **)(this + 0xc),(QObject *)this_01);
+        this_01 = *(CallWidget **)(this + 0xc);
+      }
+    }
+    uVar3 = 0;
+  }
+  (**(code **)(*(int *)this_01 + 0xec))(this_01,uVar3);
+  return (ForwardingWidget *)this_01;
+}
+
+// ===== 0004927c non-virtual thunk to CallApplet::init()
+
+/* non-virtual thunk to CallApplet::init() */
+
+void __thiscall CallApplet::non_virtual_thunk_to_CallApplet__init(CallApplet *this)
+
+{
+  CallApplet__init(this + -8);
+  return;
+}
+
+// ===== 00049284 CallApplet::init()
+
+/* CallApplet::init() */
+
+void __thiscall CallApplet::CallApplet__init(CallApplet *this)
+
+{
+  
+  local_1c = (Data *)QString::fromAscii_helper((0x2667c + "pattern=QT_PLUGIN_VERIFICATION_DATA\nversion=4.7.4\ndebug=false\nbuildkey=armv6 linux g++-4 full-config" + 0x49374),-1);
+  mDebugStream((QString *)&local_20);
+  iVar4 = *(int *)(local_20 + 0xc);
+  if (iVar4 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar3 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar2 = (int *)local_24[3], piVar2 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar2 = (int *)local_24[3];
+      }
+      qt_message_output(uVar3,piVar2);
+      this_00 = local_20;
+      if (iVar4 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar2 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  *(this + 0x14) = 0;
+  return;
+}
+
+// ===== 00049480 non-virtual thunk to CallApplet::title() const
+
+/* non-virtual thunk to CallApplet::title() const */
+
+void __thiscall CallApplet::non_virtual_thunk_to_CallApplet__title(CallApplet *this)
+
+{
+  CallApplet__title(this);
+  return;
+}
+
+// ===== 00049488 CallApplet::title() const
+
+/* CallApplet::title() const */
+
+CallApplet * __thiscall CallApplet::CallApplet__title(CallApplet *this)
+
+{
+  
+  iVar5 = 0x26480 + 0x494a0;
+  local_24 = (Data *)QString::fromAscii_helper(("pattern=QT_PLUGIN_VERIFICATION_DATA\nversion=4.7.4\ndebug=false\nbuildkey=armv6 linux g++-4 full-config" + 0xf0),-1);
+  mDebugStream((QString *)&local_28);
+  iVar2 = *(int *)(local_28 + 0xc);
+  if (iVar2 + -1 == 0) {
+    this_00 = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_2c != 1) || (piVar3 = (int *)local_2c[3], piVar3 != local_2c + 4)) {
+        QByteArray::realloc((int)&local_2c);
+        piVar3 = (int *)local_2c[3];
+      }
+      qt_message_output(uVar4,piVar3);
+      this_00 = local_28;
+      if (iVar2 + -1 == 0) {
+        qFree(local_2c);
+        this_00 = local_28;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar3 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  qtTrId(this,**(int **)@DcpCall::CallText);
+  return this;
+}
+
+// ===== 0004969c DcpAppletIf::~DcpAppletIf()
+
+/* DcpAppletIf::~DcpAppletIf() */
+
+void __thiscall DcpAppletIf::DcpAppletIf__D_DcpAppletIf(DcpAppletIf *this)
+
+{
+  *(int *)this = *(int *)(0x26274 + 0x496ac + @vtable for DcpAppletIf) + 8;
+  return;
+}
+
+// ===== 000496d0 DcpAppletIf::init()
+
+/* DcpAppletIf::init() */
+
+void DcpAppletIf::DcpAppletIf__init(void)
+
+{
+  return;
+}
+
+// ===== 000496e4 DcpAppletIf::constructWidget(int)
+
+/* DcpAppletIf::constructWidget(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructWidget(int param_1)
+
+{
+  return 0;
+}
+
+// ===== 000496fc DcpAppletIf::title() const
+
+/* DcpAppletIf::title() const */
+
+void __thiscall DcpAppletIf::DcpAppletIf__title(DcpAppletIf *this)
+
+{
+  
+  piVar2 = *(int **)(0x26214 + 0x4970c + @QString::shared_null);
+  *(int **)this = piVar2;
+  return;
+}
+
+// ===== 00049740 DcpAppletIf::constructBrief(int)
+
+/* DcpAppletIf::constructBrief(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructBrief(int param_1)
+
+{
+  return 0;
+}
+
+// ===== 00049758 DcpAppletIf::partID(QString const&)
+
+/* DcpAppletIf::partID(QString const&) */
+
+undefined4 DcpAppletIf::DcpAppletIf__partID(QString *param_1)
+
+{
+  return 0;
+}
+
+// ===== 00049770 DcpAppletIf::interfaceVersion()
+
+/* DcpAppletIf::interfaceVersion() */
+
+undefined4 DcpAppletIf::DcpAppletIf__interfaceVersion(void)
+
+{
+  return 10;
+}
+
+// ===== 00049788 DcpAppletIf::constructStylableWidget(int)
+
+/* DcpAppletIf::constructStylableWidget(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructStylableWidget(int param_1)
+
+{
+  return 0;
+}
+
+// ===== 000497a0 DcpAppletIf::constructSheet(int)
+
+/* DcpAppletIf::constructSheet(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructSheet(int param_1)
+
+{
+  return 0;
+}
+
+// ===== 000497b8 DcpAppletIf::~DcpAppletIf()
+
+/* DcpAppletIf::~DcpAppletIf() */
+
+DcpAppletIf * __thiscall DcpAppletIf::DcpAppletIf__D_DcpAppletIf(DcpAppletIf *this)
+
+{
+  *(int *)this = *(int *)(0x26154 + 0x497cc + @vtable for DcpAppletIf) + 8;
+  operator_delete(this);
+  return this;
+}
+
+// ===== 000497f0 QPointer<QObject>::~QPointer()
+
+/* QPointer<QObject>::~QPointer() */
+
+QPointer<QObject> * __thiscall
+QPointer<QObject>::QPointer_QObject___D_QPointer(QPointer<QObject> *this)
+
+{
+  QMetaObject::removeGuard((QObject **)this);
+  return this;
+}
+

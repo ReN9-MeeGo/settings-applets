@@ -1,0 +1,124 @@
+// ===== 00050524 NetworkContainer::metaObject() const
+
+/* NetworkContainer::metaObject() const */
+
+int __thiscall NetworkContainer::NetworkContainer__metaObject(NetworkContainer *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x19084 + 0x5053c + @NetworkContainer::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00050564 NetworkContainer::disableChanges(bool)
+
+/* NetworkContainer::disableChanges(bool) */
+
+void __thiscall
+NetworkContainer::NetworkContainer__disableChanges(NetworkContainer *this,bool param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_11;
+  local_11 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1903c + 0x50584 + @NetworkContainer::staticMetaObject),2,&local_10);
+  return;
+}
+
+// ===== 000505b0 NetworkContainer::manualSelected()
+
+/* NetworkContainer::manualSelected() */
+
+void __thiscall NetworkContainer::NetworkContainer__manualSelected(NetworkContainer *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x18ff8 + 0x505c8 + @NetworkContainer::staticMetaObject),1,(void **)0x0
+            );
+  return;
+}
+
+// ===== 000505e4 NetworkContainer::selectionButtonReleased()
+
+/* NetworkContainer::selectionButtonReleased() */
+
+void __thiscall NetworkContainer::NetworkContainer__selectionButtonReleased(NetworkContainer *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x18fc4 + 0x505fc + @NetworkContainer::staticMetaObject),0,(void **)0x0
+            );
+  return;
+}
+
+// ===== 00050618 NetworkContainer::qt_metacall(QMetaObject::Call, int, void**)
+
+/* NetworkContainer::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+NetworkContainer::NetworkContainer__qt_metacall
+          (NetworkContainer *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = MContainer::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -7;
+      NetworkContainer__selectionButtonReleased(this);
+      break;
+    case 1:
+      iVar1 = iVar1 + -7;
+      NetworkContainer__manualSelected(this);
+      break;
+    case 2:
+      iVar1 = iVar1 + -7;
+      NetworkContainer__disableChanges(this,*(bool *)*(param_4 + 4));
+      break;
+    case 3:
+      iVar1 = iVar1 + -7;
+      NetworkContainer__showModeWidget(this);
+      break;
+    case 4:
+      iVar1 = iVar1 + -7;
+      NetworkContainer__updateSelectionWidget(this);
+      break;
+    case 5:
+      iVar1 = iVar1 + -7;
+      NetworkContainer__selectionChanged(this,**(int **)(param_4 + 4));
+      break;
+    case 6:
+      NetworkContainer__doDisableChanges(SUB41(this,0));
+    default:
+      iVar1 = iVar1 + -7;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 000506f4 NetworkContainer::qt_metacast(char const*)
+
+/* NetworkContainer::qt_metacast(char const*) */
+
+void __thiscall
+NetworkContainer::NetworkContainer__qt_metacast(NetworkContainer *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x18eb4 + 0x5070c + "NetworkContainer"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00069e64)(this,param_1);
+  return;
+}
+

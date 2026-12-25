@@ -1,0 +1,173 @@
+// ===== 00056204 Anonymity::metaObject() const
+
+/* Anonymity::metaObject() const */
+
+int __thiscall Anonymity::Anonymity__metaObject(Anonymity *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x19704 + 0x5621c + @Anonymity::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00056244 Anonymity::callerIdSendingResult(Anonymity::AnonymityMode)
+
+/* Anonymity::callerIdSendingResult(Anonymity::AnonymityMode) */
+
+void __thiscall Anonymity::Anonymity__callerIdSendingResult(Anonymity *this,undefined4 param_2)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_14;
+  local_14 = param_2;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x196bc + 0x56264 + @Anonymity::staticMetaObject),0,&local_10);
+  return;
+}
+
+// ===== 00056290 Anonymity::qt_metacall(QMetaObject::Call, int, void**)
+
+/* Anonymity::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+Anonymity::Anonymity__qt_metacall(Anonymity *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -4;
+      Anonymity__callerIdSendingResult(this,**(undefined4 **)(param_4 + 4));
+      break;
+    case 1:
+      iVar1 = iVar1 + -4;
+      Anonymity__onAMReady((PendingOperation *)this);
+      break;
+    case 2:
+      iVar1 = iVar1 + -4;
+      Anonymity__onUpdateParametersFinished((PendingOperation *)this);
+      break;
+    case 3:
+      Anonymity__checkCallerIdSending((PendingOperation *)this);
+    default:
+      iVar1 = iVar1 + -4;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 00056338 Anonymity::qt_metacast(char const*)
+
+/* Anonymity::qt_metacast(char const*) */
+
+void __thiscall Anonymity::Anonymity__qt_metacast(Anonymity *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x195d0 + 0x56350 + "Anonymity"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00070058)(this,param_1);
+  return;
+}
+
+// ===== 00056384 Tp::SharedPtr<Tp::AccountManager>::~SharedPtr()
+
+/* Tp::SharedPtr<Tp::AccountManager>::~SharedPtr() */
+
+SharedPtr<Tp::AccountManager> * __thiscall
+Tp::SharedPtr<Tp::AccountManager>::Tp__SharedPtr_Tp__AccountManager___D_SharedPtr
+          (SharedPtr<Tp::AccountManager> *this)
+
+{
+  
+  if (*(int *)this != 0) {
+    piVar3 = (int *)(*(int *)this + 0xc);
+    if (iVar2 + -1 == 0) {
+      piVar3 = *(int **)this;
+      *this = 0;
+      if (piVar3 != (int *)0x0) {
+        (**(code **)(*piVar3 + 0x10))();
+      }
+    }
+  }
+  return this;
+}
+
+// ===== 000563e4 Anonymity::~Anonymity()
+
+/* Anonymity::~Anonymity() */
+
+Anonymity * __thiscall Anonymity::Anonymity__D_Anonymity(Anonymity *this)
+
+{
+  
+  *(int *)this = *(int *)(0x1952c + 0x563f4 + @vtable for Anonymity) + 8;
+  if (*(int *)(this + 0xc) != 0) {
+    piVar3 = (int *)(*(int *)(this + 0xc) + 0xc);
+    if (iVar2 + -1 == 0) {
+      piVar3 = *(int **)(this + 0xc);
+      *(this + 0xc) = 0;
+      if (piVar3 != (int *)0x0) {
+        (**(code **)(*piVar3 + 0x10))();
+      }
+    }
+  }
+  if (*(int *)(this + 8) != 0) {
+    piVar3 = (int *)(*(int *)(this + 8) + 0xc);
+    if (iVar2 + -1 == 0) {
+      piVar3 = *(int **)(this + 8);
+      *(this + 8) = 0;
+      if (piVar3 != (int *)0x0) {
+        (**(code **)(*piVar3 + 0x10))();
+      }
+    }
+  }
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 000564dc Anonymity::~Anonymity()
+
+/* Anonymity::~Anonymity() */
+
+Anonymity * __thiscall Anonymity::Anonymity__D_Anonymity(Anonymity *this)
+
+{
+  
+  *(int *)this = *(int *)(0x19434 + 0x564ec + @vtable for Anonymity) + 8;
+  if (*(int *)(this + 0xc) != 0) {
+    piVar3 = (int *)(*(int *)(this + 0xc) + 0xc);
+    if (iVar2 + -1 == 0) {
+      piVar3 = *(int **)(this + 0xc);
+      *(this + 0xc) = 0;
+      if (piVar3 != (int *)0x0) {
+        (**(code **)(*piVar3 + 0x10))();
+      }
+    }
+  }
+  if (*(int *)(this + 8) != 0) {
+    piVar3 = (int *)(*(int *)(this + 8) + 0xc);
+    if (iVar2 + -1 == 0) {
+      piVar3 = *(int **)(this + 8);
+      *(this + 8) = 0;
+      if (piVar3 != (int *)0x0) {
+        (**(code **)(*piVar3 + 0x10))();
+      }
+    }
+  }
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+

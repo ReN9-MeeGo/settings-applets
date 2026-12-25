@@ -1,0 +1,70 @@
+// ===== 00022188 SimBrief::metaObject() const
+
+/* SimBrief::metaObject() const */
+
+int __thiscall SimBrief::SimBrief__metaObject(SimBrief *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(62720 + 0x221a0 + @SimBrief::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 000221c8 SimBrief::qt_metacall(QMetaObject::Call, int, void**)
+
+/* SimBrief::qt_metacall(QMetaObject::Call, int, void**) */
+
+void SimBrief::SimBrief__qt_metacall(void)
+
+{
+  (*(code *)PTR_qt_metacall_000318b4)();
+  return;
+}
+
+// ===== 000221dc SimBrief::qt_metacast(char const*)
+
+/* SimBrief::qt_metacast(char const*) */
+
+void __thiscall SimBrief::SimBrief__qt_metacast(SimBrief *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(62636 + 0x221f4 + "SimBrief"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_000317e8)(this,param_1);
+  return;
+}
+
+// ===== 00022228 SimBrief::~SimBrief()
+
+/* SimBrief::~SimBrief() */
+
+SimBrief * __thiscall SimBrief::SimBrief__D_SimBrief(SimBrief *this)
+
+{
+  *(int *)this = *(int *)(62564 + 0x2223c + @vtable for SimBrief) + 8;
+  DcpBrief::~DcpBrief((DcpBrief *)this);
+  return this;
+}
+
+// ===== 00022260 SimBrief::~SimBrief()
+
+/* SimBrief::~SimBrief() */
+
+SimBrief * __thiscall SimBrief::SimBrief__D_SimBrief(SimBrief *this)
+
+{
+  *(int *)this = *(int *)(62508 + 0x22274 + @vtable for SimBrief) + 8;
+  DcpBrief::~DcpBrief((DcpBrief *)this);
+  operator_delete(this);
+  return this;
+}
+

@@ -1,0 +1,297 @@
+// ===== 00052420 ForwardingContainer::metaObject() const
+
+/* ForwardingContainer::metaObject() const */
+
+int __thiscall ForwardingContainer::ForwardingContainer__metaObject(ForwardingContainer *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x1d4e8 + 0x52438 + @ForwardingContainer::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00052460 ForwardingContainer::initFailed()
+
+/* ForwardingContainer::initFailed() */
+
+void __thiscall ForwardingContainer::ForwardingContainer__initFailed(ForwardingContainer *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1d4a8 + 0x52478 + @ForwardingContainer::staticMetaObject),4,(void **)0x0
+            );
+  return;
+}
+
+// ===== 00052494 ForwardingContainer::checkUnconditionalDivertState()
+
+/* ForwardingContainer::checkUnconditionalDivertState() */
+
+void __thiscall
+ForwardingContainer::ForwardingContainer__checkUnconditionalDivertState(ForwardingContainer *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1d474 + 0x524ac + @ForwardingContainer::staticMetaObject),3,(void **)0x0
+            );
+  return;
+}
+
+// ===== 000524c8 ForwardingContainer::checkConditionalDivertStates()
+
+/* ForwardingContainer::checkConditionalDivertStates() */
+
+void __thiscall
+ForwardingContainer::ForwardingContainer__checkConditionalDivertStates(ForwardingContainer *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1d440 + 0x524e0 + @ForwardingContainer::staticMetaObject),2,(void **)0x0
+            );
+  return;
+}
+
+// ===== 000524fc ForwardingContainer::itemActivated(CellularAction::DivertType, QString, int)
+
+/* ForwardingContainer::itemActivated(CellularAction::DivertType, QString, int) */
+
+void __thiscall
+ForwardingContainer::ForwardingContainer__itemActivated
+          (ForwardingContainer *this,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  
+  local_14 = &local_1c;
+  local_18 = (void *)0x0;
+  local_c = &local_20;
+  local_20 = param_4;
+  local_1c = param_2;
+  local_10 = param_3;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1d404 + 0x5251c + @ForwardingContainer::staticMetaObject),1,&local_18);
+  return;
+}
+
+// ===== 00052558 ForwardingContainer::itemDeactivated(CellularAction::DivertType)
+
+/* ForwardingContainer::itemDeactivated(CellularAction::DivertType) */
+
+void __thiscall
+ForwardingContainer::ForwardingContainer__itemDeactivated
+          (ForwardingContainer *this,undefined4 param_2)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_14;
+  local_14 = param_2;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1d3a8 + 0x52578 + @ForwardingContainer::staticMetaObject),0,&local_10);
+  return;
+}
+
+// ===== 000525a4 ForwardingContainer::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ForwardingContainer::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ForwardingContainer::ForwardingContainer__qt_metacall
+          (ForwardingContainer *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar2 = MWidgetController::qt_metacall();
+  if (iVar2 < 0) {
+    return iVar2;
+  }
+  if (param_2 != 0) {
+    return iVar2;
+  }
+  switch(iVar2) {
+  case 0:
+    ForwardingContainer__itemDeactivated(this,**(undefined4 **)(param_4 + 4));
+    break;
+  case 1:
+    local_24[0] = (int *)**(undefined4 **)(param_4 + 8);
+    uVar4 = **(undefined4 **)(param_4 + 4);
+    this_00 = (QString *)local_24;
+    ForwardingContainer__itemActivated(this,uVar4,this_00,**(undefined4 **)(param_4 + 0xc));
+    goto LAB_00052718;
+  case 2:
+    ForwardingContainer__checkConditionalDivertStates(this);
+    break;
+  case 3:
+    ForwardingContainer__checkUnconditionalDivertState(this);
+    break;
+  case 4:
+    ForwardingContainer__initFailed(this);
+    break;
+  case 5:
+    ForwardingContainer__hideConditionalItems(this,*(bool *)*(param_4 + 4));
+    break;
+  case 6:
+    ForwardingContainer__checkConditionalDiverts(this);
+    break;
+  case 7:
+    ForwardingContainer__checkUnconditionalDivert(this);
+    break;
+  case 8:
+    ForwardingContainer__widgetToggled(this,*(bool *)*(param_4 + 4));
+    break;
+  case 9:
+    local_28 = (int *)**(undefined4 **)(param_4 + 8);
+    uVar4 = **(undefined4 **)(param_4 + 4);
+    this_00 = (QString *)&local_28;
+    ForwardingContainer__launchNumberSheet(this,uVar4,this_00);
+    goto LAB_00052718;
+  case 10:
+    local_2c = *(int **)(0x1d354 + 0x525cc + @QString::shared_null);
+    uVar4 = **(undefined4 **)(param_4 + 4);
+    this_00 = (QString *)&local_2c;
+    ForwardingContainer__launchNumberSheet(this,uVar4,this_00);
+    goto LAB_00052718;
+  case 0xb:
+    local_30 = *(int **)(0x1d354 + 0x525cc + @QString::shared_null);
+    this_00 = (QString *)&local_30;
+    ForwardingContainer__launchNumberSheet(this,0,this_00);
+LAB_00052718:
+    QString::QString__D_QString(this_00);
+    break;
+  case 0xc:
+    local_34 = (Data *)**(undefined4 **)(param_4 + 4);
+    if (((byte)local_34[0x10] & 1) == 0) {
+      QList<QtMobility::QContactId>::QList_QtMobility__QContactId___detach_helper((int)&local_34);
+    }
+    ForwardingContainer__ppDone(this,(QList<QtMobility::QContactId> *)&local_34);
+    if (local_34 != (Data *)0x0) {
+      if (iVar3 + -1 == 0) {
+        QList<QtMobility::QContactId>::QList_QtMobility__QContactId___free
+                  ((QList<QtMobility::QContactId> *)&local_34,local_34);
+      }
+    }
+  default:
+    break;
+  case 0xd:
+    ForwardingContainer__ppDetailDone(this,*(QList **)(param_4 + 4));
+    break;
+  case 0xe:
+    ForwardingContainer__ppDetailDisappear(this,**(int **)(param_4 + 4));
+    break;
+  case 0xf:
+    ForwardingContainer__sheetAccepted(this);
+    break;
+  case 0x10:
+    ForwardingContainer__sheetRejected(this);
+    break;
+  case 0x11:
+    ForwardingContainer__launchContentPicker(this);
+  }
+  return iVar2 + -0x12;
+}
+
+// ===== 0005294c ForwardingContainer::qt_metacast(char const*)
+
+/* ForwardingContainer::qt_metacast(char const*) */
+
+void __thiscall
+ForwardingContainer::ForwardingContainer__qt_metacast(ForwardingContainer *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x1cfbc + 0x52964 + "ForwardingContainer"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_0006fb18)(this,param_1);
+  return;
+}
+
+// ===== 00052998 QList<QtMobility::QContactId>::free(QListData::Data*)
+
+/* QList<QtMobility::QContactId>::free(QListData::Data*) */
+
+QList<QtMobility::QContactId> * __thiscall
+QList<QtMobility::QContactId>::QList_QtMobility__QContactId___free
+          (QList<QtMobility::QContactId> *this,Data *param_1)
+
+{
+  QList<QtMobility::QContactId> *pQVar1;
+  
+  pDVar2 = param_1 + *(int *)(param_1 + 8) * 4 + 0x14;
+  pDVar3 = param_1 + *(int *)(param_1 + 0xc) * 4 + 0x14;
+  if (pDVar2 != pDVar3) {
+    this_01 = (QContactId *)(pDVar3 + -4);
+    this = (QList<QtMobility::QContactId> *)QtMobility::QContactId::~QContactId(this_01);
+    if (pDVar2 != (Data *)this_01) {
+      if ((int)(pDVar3 + (-4 - (int)pDVar2)) * 0x20000000 < 0) {
+        this_01 = (QContactId *)(pDVar3 + -8);
+        this = (QList<QtMobility::QContactId> *)QtMobility::QContactId::~QContactId(this_01);
+        if (pDVar2 == (Data *)this_01) goto LAB_00052a18;
+      }
+      do {
+        this_00 = this_01 + -4;
+        this_01 = this_01 + -8;
+        QtMobility::QContactId::~QContactId(this_00);
+        this = (QList<QtMobility::QContactId> *)QtMobility::QContactId::~QContactId(this_01);
+      } while (pDVar2 != (Data *)this_01);
+    }
+  }
+LAB_00052a18:
+  if (*(int *)param_1 == 0) {
+    pQVar1 = (QList<QtMobility::QContactId> *)qFree(param_1);
+    return pQVar1;
+  }
+  return this;
+}
+
+// ===== 00052a30 QList<QtMobility::QContactId>::detach_helper(int)
+
+/* QList<QtMobility::QContactId>::detach_helper(int) */
+
+void QList<QtMobility::QContactId>::QList_QtMobility__QContactId___detach_helper(int param_1)
+
+{
+  
+  iVar4 = *(int *)param_1;
+  iVar5 = *(int *)(iVar4 + 8);
+  pDVar2 = (Data *)QListData::detach(param_1);
+  iVar3 = *(int *)param_1;
+  iVar8 = iVar3 + *(int *)(iVar3 + 8) * 4;
+  pQVar7 = (QContactId *)(iVar3 + *(int *)(iVar3 + 0xc) * 4 + 0x14);
+  this_00 = (QContactId *)(iVar8 + 0x14);
+  if (this_00 != pQVar7) {
+    iVar4 = iVar4 + iVar5 * 4;
+    pQVar6 = (QContactId *)(iVar4 + 0x14);
+    if (((int)pQVar7 - (int)this_00 & 4U) == 0) {
+      if (this_00 != (QContactId *)0x0) {
+        QtMobility::QContactId::QContactId(this_00,pQVar6);
+      }
+      this_00 = (QContactId *)(iVar8 + 0x18);
+      pQVar6 = (QContactId *)(iVar4 + 0x18);
+    }
+    while( true ) {
+      if (this_00 != (QContactId *)0x0) {
+        QtMobility::QContactId::QContactId(this_00,pQVar6);
+      }
+      this = this_00 + 4;
+      if (pQVar7 == this) break;
+      if (this != (QContactId *)0x0) {
+        QtMobility::QContactId::QContactId(this,pQVar6 + 4);
+      }
+      this_00 = this_00 + 8;
+      pQVar6 = pQVar6 + 8;
+    }
+  }
+  if (iVar3 + -1 == 0) {
+    QList_QtMobility__QContactId___free((QList<QtMobility::QContactId> *)param_1,pDVar2);
+    return;
+  }
+  return;
+}
+

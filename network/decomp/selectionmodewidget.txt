@@ -1,0 +1,632 @@
+// ===== 0002f5bc SelectionModeWidget::forcedMode(int)
+
+/* SelectionModeWidget::forcedMode(int) */
+
+bool __thiscall
+SelectionModeWidget::SelectionModeWidget__forcedMode(SelectionModeWidget *this,int param_1)
+
+{
+  return param_1 == -1 || param_1 == 2;
+}
+
+// ===== 0002f5e0 SelectionModeWidget::forcedMode()
+
+/* SelectionModeWidget::forcedMode() */
+
+void __thiscall SelectionModeWidget::SelectionModeWidget__forcedMode(SelectionModeWidget *this)
+
+{
+  
+  iVar1 = Cellular::NetworkRegistration::mode();
+  SelectionModeWidget__forcedMode(this,iVar1);
+  return;
+}
+
+// ===== 0002f604 SelectionModeWidget::manualMode()
+
+/* SelectionModeWidget::manualMode() */
+
+int SelectionModeWidget::SelectionModeWidget__manualMode(void)
+
+{
+  
+  uVar1 = Cellular::NetworkRegistration::mode();
+  iVar2 = 1 - uVar1;
+  if (1 < uVar1) {
+    iVar2 = 0;
+  }
+  return iVar2;
+}
+
+// ===== 0002f620 SelectionModeWidget::retranslateUi()
+
+/* SelectionModeWidget::retranslateUi() */
+
+void __thiscall SelectionModeWidget::SelectionModeWidget__retranslateUi(SelectionModeWidget *this)
+
+{
+  
+  iVar3 = 0x39f84 + 0x2f63c;
+  pQVar4 = *(QString **)(this + 0x20);
+  qtTrId(&local_1c,**(int **)@DcpNetwork::AutomaticText);
+  MButton::setText(pQVar4);
+  pQVar4 = *(QString **)(this + 0x24);
+  qtTrId(&local_20,**(int **)@DcpNetwork::ManualText);
+  MButton::setText(pQVar4);
+  return;
+}
+
+// ===== 0002f71c SelectionModeWidget::doButtonSelected(MButton*)
+
+/* SelectionModeWidget::doButtonSelected(MButton*) */
+
+void __thiscall
+SelectionModeWidget::SelectionModeWidget__doButtonSelected
+          (SelectionModeWidget *this,MButton *param_1)
+
+{
+  
+  local_24 = (Data *)QString::fromAscii_helper((0x39e88 + 0x2f738 + "void SelectionModeWidget::doButtonSelected(MButton*)"),-1);
+  mDebugStream((QString *)&local_28);
+  QObject::objectName();
+  pQVar2 = (QTextStream *)QTextStream::operator<<(local_28,'\"');
+  pQVar2 = (QTextStream *)QTextStream::operator<<(pQVar2,(QString *)&local_2c);
+  QTextStream::operator<<(pQVar2,'\"');
+  if (local_28[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_28,' ');
+  }
+  iVar3 = *(int *)(local_28 + 0xc);
+  if (iVar3 + -1 == 0) {
+    pQVar2 = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar5 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_30 != 1) || (piVar4 = (int *)local_30[3], piVar4 != local_30 + 4)) {
+        QByteArray::realloc((int)&local_30);
+        piVar4 = (int *)local_30[3];
+      }
+      qt_message_output(uVar5,piVar4);
+      pQVar2 = local_28;
+      if (iVar3 + -1 == 0) {
+        qFree(local_30);
+        pQVar2 = local_28;
+      }
+    }
+    if (pQVar2 != (QTextStream *)0x0) {
+      piVar4 = *(int **)(pQVar2 + 8);
+      QTextStream::~QTextStream(pQVar2);
+      operator_delete(pQVar2);
+    }
+  }
+  if ((*(MButton **)(this + 0x24) == param_1) &&
+     (iVar3 = SelectionModeWidget__forcedMode(this), iVar3 == 0)) {
+    if (this[0x28] == (SelectionModeWidget)0x0) {
+      SelectionModeWidget__manualSelected(this);
+    }
+  }
+  else {
+    SelectionModeWidget__automaticSelected(this);
+  }
+  return;
+}
+
+// ===== 0002f9dc non-virtual thunk to SelectionModeWidget::~SelectionModeWidget()
+
+/* non-virtual thunk to SelectionModeWidget::~SelectionModeWidget() */
+
+void __thiscall
+SelectionModeWidget::non_virtual_thunk_to_SelectionModeWidget__D_SelectionModeWidget
+          (SelectionModeWidget *this)
+
+{
+  SelectionModeWidget__D_SelectionModeWidget(this + -0x10);
+  return;
+}
+
+// ===== 0002f9e4 non-virtual thunk to SelectionModeWidget::~SelectionModeWidget()
+
+/* non-virtual thunk to SelectionModeWidget::~SelectionModeWidget() */
+
+void __thiscall
+SelectionModeWidget::non_virtual_thunk_to_SelectionModeWidget__D_SelectionModeWidget
+          (SelectionModeWidget *this)
+
+{
+  SelectionModeWidget__D_SelectionModeWidget(this + -8);
+  return;
+}
+
+// ===== 0002f9ec SelectionModeWidget::~SelectionModeWidget()
+
+/* SelectionModeWidget::~SelectionModeWidget() */
+
+SelectionModeWidget * __thiscall
+SelectionModeWidget::SelectionModeWidget__D_SelectionModeWidget(SelectionModeWidget *this)
+
+{
+  
+  iVar3 = *(int *)(0x39bb4 + 0x2fa0c + @vtable for SelectionModeWidget);
+  iVar5 = 0x39bb4 + 0x2fa0c + "void SelectionModeWidget::doButtonSelected(MButton*)";
+  *(int *)(this + 0x10) = iVar3 + 0x1bc;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x120;
+  local_1c = (Data *)QString::fromAscii_helper((iVar5 + 0x38),-1);
+  mDebugStream((QString *)&local_20);
+  iVar3 = *(int *)(local_20 + 0xc);
+  if (iVar3 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar2 = (int *)local_24[3], piVar2 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar2 = (int *)local_24[3];
+      }
+      qt_message_output(uVar4,piVar2);
+      this_00 = local_20;
+      if (iVar3 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar2 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  MWidgetController::~MWidgetController((MWidgetController *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0002fc2c non-virtual thunk to SelectionModeWidget::~SelectionModeWidget()
+
+/* non-virtual thunk to SelectionModeWidget::~SelectionModeWidget() */
+
+void __thiscall
+SelectionModeWidget::non_virtual_thunk_to_SelectionModeWidget__D_SelectionModeWidget
+          (SelectionModeWidget *this)
+
+{
+  SelectionModeWidget__D_SelectionModeWidget(this + -0x10);
+  return;
+}
+
+// ===== 0002fc34 non-virtual thunk to SelectionModeWidget::~SelectionModeWidget()
+
+/* non-virtual thunk to SelectionModeWidget::~SelectionModeWidget() */
+
+void __thiscall
+SelectionModeWidget::non_virtual_thunk_to_SelectionModeWidget__D_SelectionModeWidget
+          (SelectionModeWidget *this)
+
+{
+  SelectionModeWidget__D_SelectionModeWidget(this + -8);
+  return;
+}
+
+// ===== 0002fc3c SelectionModeWidget::~SelectionModeWidget()
+
+/* SelectionModeWidget::~SelectionModeWidget() */
+
+SelectionModeWidget * __thiscall
+SelectionModeWidget::SelectionModeWidget__D_SelectionModeWidget(SelectionModeWidget *this)
+
+{
+  
+  iVar3 = *(int *)(0x39964 + 0x2fc5c + @vtable for SelectionModeWidget);
+  iVar5 = 0x39964 + 0x2fc5c + "void SelectionModeWidget::doButtonSelected(MButton*)";
+  *(int *)(this + 0x10) = iVar3 + 0x1bc;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x120;
+  local_1c = (Data *)QString::fromAscii_helper((iVar5 + 0x38),-1);
+  mDebugStream((QString *)&local_20);
+  iVar3 = *(int *)(local_20 + 0xc);
+  if (iVar3 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar2 = (int *)local_24[3], piVar2 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar2 = (int *)local_24[3];
+      }
+      qt_message_output(uVar4,piVar2);
+      this_00 = local_20;
+      if (iVar3 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar2 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  MWidgetController::~MWidgetController((MWidgetController *)this);
+  return this;
+}
+
+// ===== 0002fe74 SelectionModeWidget::~SelectionModeWidget()
+
+/* SelectionModeWidget::~SelectionModeWidget() */
+
+SelectionModeWidget * __thiscall
+SelectionModeWidget::SelectionModeWidget__D_SelectionModeWidget(SelectionModeWidget *this)
+
+{
+  
+  iVar3 = *(int *)(0x3972c + 0x2fe94 + @vtable for SelectionModeWidget);
+  iVar5 = 0x3972c + 0x2fe94 + "void SelectionModeWidget::doButtonSelected(MButton*)";
+  *(int *)(this + 0x10) = iVar3 + 0x1bc;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x120;
+  local_1c = (Data *)QString::fromAscii_helper((iVar5 + 0x38),-1);
+  mDebugStream((QString *)&local_20);
+  iVar3 = *(int *)(local_20 + 0xc);
+  if (iVar3 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar2 = (int *)local_24[3], piVar2 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar2 = (int *)local_24[3];
+      }
+      qt_message_output(uVar4,piVar2);
+      this_00 = local_20;
+      if (iVar3 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar2 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  MWidgetController::~MWidgetController((MWidgetController *)this);
+  return this;
+}
+
+// ===== 000300ac SelectionModeWidget::doModeChanged(int)
+
+/* SelectionModeWidget::doModeChanged(int) */
+
+void __thiscall
+SelectionModeWidget::SelectionModeWidget__doModeChanged(SelectionModeWidget *this,int param_1)
+
+{
+  
+  local_24 = (Data *)QString::fromAscii_helper((0x39504 + "void SelectionModeWidget::doButtonSelected(MButton*)" + 0x30128),-1);
+  mDebugStream((QString *)&local_28);
+  QTextStream::operator<<(local_28,param_1);
+  if (local_28[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_28,' ');
+  }
+  iVar5 = *(int *)(local_28 + 0xc);
+  if (iVar5 + -1 == 0) {
+    this_00 = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_2c != 1) || (piVar3 = (int *)local_2c[3], piVar3 != local_2c + 4)) {
+        QByteArray::realloc((int)&local_2c);
+        piVar3 = (int *)local_2c[3];
+      }
+      qt_message_output(uVar4,piVar3);
+      this_00 = local_28;
+      if (iVar5 + -1 == 0) {
+        qFree(local_2c);
+        this_00 = local_28;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar3 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  if (param_1 == 0) {
+    uVar2 = (undefined1)*(this + 0x24);
+  }
+  else {
+    uVar2 = (undefined1)*(this + 0x20);
+  }
+  MButton::setChecked((bool)uVar2);
+  iVar5 = SelectionModeWidget__forcedMode(this,param_1);
+  MButton::setCheckable(SUB41(*(this + 0x24),0));
+  if (iVar5 != 0) {
+    SelectionModeWidget__automaticSelected(this);
+  }
+  return;
+}
+
+// ===== 00030328 SelectionModeWidget::refresh()
+
+/* SelectionModeWidget::refresh() */
+
+void __thiscall SelectionModeWidget::SelectionModeWidget__refresh(SelectionModeWidget *this)
+
+{
+  
+  local_24 = (Data *)QString::fromAscii_helper((0x39278 + "void SelectionModeWidget::doButtonSelected(MButton*)" + 0x303e4),-1);
+  mDebugStream((QString *)&local_28);
+  iVar2 = Cellular::NetworkRegistration::mode();
+  QTextStream::operator<<(local_28,iVar2);
+  if (local_28[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_28,' ');
+  }
+  iVar2 = *(int *)(local_28 + 0xc);
+  if (iVar2 + -1 == 0) {
+    this_00 = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar3 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_2c != 1) || (piVar4 = (int *)local_2c[3], piVar4 != local_2c + 4)) {
+        QByteArray::realloc((int)&local_2c);
+        piVar4 = (int *)local_2c[3];
+      }
+      qt_message_output(uVar3,piVar4);
+      this_00 = local_28;
+      if (iVar2 + -1 == 0) {
+        qFree(local_2c);
+        this_00 = local_28;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar4 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  iVar2 = Cellular::NetworkRegistration::mode();
+  SelectionModeWidget__doModeChanged(this,iVar2);
+  return;
+}
+
+// ===== 00030578 SelectionModeWidget::SelectionModeWidget(QGraphicsItem*)
+
+/* SelectionModeWidget::SelectionModeWidget(QGraphicsItem*) */
+
+SelectionModeWidget * __thiscall
+SelectionModeWidget::SelectionModeWidget__SelectionModeWidget
+          (SelectionModeWidget *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar2 = "void SelectionModeWidget::doButtonSelected(MButton*)";
+  iVar6 = @vtable for SelectionModeWidget;
+  iVar5 = 0x39030 + 0x30590;
+  MWidgetController::MWidgetController((MWidgetController *)this,param_1);
+  iVar6 = *(int *)(iVar5 + iVar6);
+  this[0x28] = (SelectionModeWidget)0x0;
+  *(this + 0x1c) = 0;
+  *(int *)(this + 0x10) = iVar6 + 0x1bc;
+  *(this + 0x20) = 0;
+  *(int *)this = iVar6 + 8;
+  *(int *)(this + 8) = iVar6 + 0x120;
+  *(this + 0x24) = 0;
+  local_24 = (Data *)QString::fromAscii_helper((iVar5 + iVar2 + 0xc0),-1);
+  mDebugStream((QString *)&local_28);
+  iVar6 = *(int *)(local_28 + 0xc);
+  if (iVar6 + -1 == 0) {
+    this_00 = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar7 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_40 != 1) || (piVar9 = (int *)local_40[3], piVar9 != local_40 + 4)) {
+        QByteArray::realloc((int)&local_40);
+        piVar9 = (int *)local_40[3];
+      }
+      qt_message_output(uVar7,piVar9);
+      this_00 = local_28;
+      if (iVar6 + -1 == 0) {
+        qFree(local_40);
+        this_00 = local_28;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar9 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  local_2c = QString("NetworkSelectionWidget");
+  MWidgetController::setObjectName((QString *)this);
+  pMVar3 = operator_new(0x1c);
+  MButton::MButton(pMVar3,(QGraphicsItem *)(this + 8),(MButtonModel *)0x0);
+  iVar6 = "CommonLeftSplitButtonInverted";
+  *(MButton **)(this + 0x20) = pMVar3;
+  local_30 = (Data *)QString::fromAscii_helper((iVar5 + iVar6),-1);
+  MWidgetController::setStyleName((QString *)pMVar3);
+  piVar9 = *(int **)(this + 0x20);
+  pcVar8 = *(code **)(*piVar9 + 0xac);
+  local_34 = QString("AutomaticButton");
+  (*pcVar8)(piVar9,&local_34);
+  MButton::setCheckable(SUB41(*(this + 0x20),0));
+  pMVar3 = operator_new(0x1c);
+  MButton::MButton(pMVar3,(QGraphicsItem *)(this + 8),(MButtonModel *)0x0);
+  iVar6 = "CommonRightSplitButtonInverted";
+  *(MButton **)(this + 0x24) = pMVar3;
+  local_38 = (Data *)QString::fromAscii_helper((iVar5 + iVar6),-1);
+  MWidgetController::setStyleName((QString *)pMVar3);
+  piVar9 = *(int **)(this + 0x24);
+  pcVar8 = *(code **)(*piVar9 + 0xac);
+  local_3c = QString("ManualButton");
+  (*pcVar8)(piVar9,&local_3c);
+  MButton::setCheckable(SUB41(*(this + 0x24),0));
+  this_01 = operator_new(0xc);
+  MButtonGroup::MButtonGroup(this_01,(QObject *)this);
+  MButtonGroup::addButton((MButton *)this_01);
+  MButtonGroup::addButton((MButton *)this_01);
+  MButtonGroup::setExclusive(SUB41(this_01,0));
+  connect(this_01,"2buttonClicked(MButton*)",this,"1doButtonSelected(MButton*)",0);
+  pQVar4 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar4,1,this + 0x10);
+  QGraphicsLayout::setContentsMargins(@dynamic_69470,@dynamic_69470,@dynamic_69470,@dynamic_69470);
+  QGraphicsLinearLayout::setSpacing(@dynamic_69470);
+  QGraphicsLinearLayout::insertStretch((int)pQVar4,-1);
+  QGraphicsLinearLayout::insertItem((int)pQVar4,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem((int)pQVar4,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertStretch((int)pQVar4,-1);
+  this_02 = operator_new(0xc);
+  Cellular::NetworkRegistration::NetworkRegistration(this_02,(QObject *)this);
+  iVar2 = "1doModeChanged(int)";
+  iVar6 = "2modeChanged(int)";
+  *(NetworkRegistration **)(this + 0x1c) = this_02;
+  connect(this_02,iVar5 + iVar6,this,iVar5 + iVar2,0);
+  SelectionModeWidget__refresh(this);
+  SelectionModeWidget__retranslateUi(this);
+  return this;
+}
+
+// ===== 00030b9c SelectionModeWidget::SelectionModeWidget(QGraphicsItem*)
+
+/* SelectionModeWidget::SelectionModeWidget(QGraphicsItem*) */
+
+SelectionModeWidget * __thiscall
+SelectionModeWidget::SelectionModeWidget__SelectionModeWidget
+          (SelectionModeWidget *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar2 = "void SelectionModeWidget::doButtonSelected(MButton*)";
+  iVar6 = @vtable for SelectionModeWidget;
+  iVar5 = 0x38a0c + 0x30bb4;
+  MWidgetController::MWidgetController((MWidgetController *)this,param_1);
+  iVar6 = *(int *)(iVar5 + iVar6);
+  this[0x28] = (SelectionModeWidget)0x0;
+  *(this + 0x1c) = 0;
+  *(int *)(this + 0x10) = iVar6 + 0x1bc;
+  *(this + 0x20) = 0;
+  *(int *)this = iVar6 + 8;
+  *(int *)(this + 8) = iVar6 + 0x120;
+  *(this + 0x24) = 0;
+  local_24 = (Data *)QString::fromAscii_helper((iVar5 + iVar2 + 0xc0),-1);
+  mDebugStream((QString *)&local_28);
+  iVar6 = *(int *)(local_28 + 0xc);
+  if (iVar6 + -1 == 0) {
+    this_00 = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar7 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_40 != 1) || (piVar9 = (int *)local_40[3], piVar9 != local_40 + 4)) {
+        QByteArray::realloc((int)&local_40);
+        piVar9 = (int *)local_40[3];
+      }
+      qt_message_output(uVar7,piVar9);
+      this_00 = local_28;
+      if (iVar6 + -1 == 0) {
+        qFree(local_40);
+        this_00 = local_28;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar9 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  local_2c = QString("NetworkSelectionWidget");
+  MWidgetController::setObjectName((QString *)this);
+  pMVar3 = operator_new(0x1c);
+  MButton::MButton(pMVar3,(QGraphicsItem *)(this + 8),(MButtonModel *)0x0);
+  iVar6 = "CommonLeftSplitButtonInverted";
+  *(MButton **)(this + 0x20) = pMVar3;
+  local_30 = (Data *)QString::fromAscii_helper((iVar5 + iVar6),-1);
+  MWidgetController::setStyleName((QString *)pMVar3);
+  piVar9 = *(int **)(this + 0x20);
+  pcVar8 = *(code **)(*piVar9 + 0xac);
+  local_34 = QString("AutomaticButton");
+  (*pcVar8)(piVar9,&local_34);
+  MButton::setCheckable(SUB41(*(this + 0x20),0));
+  pMVar3 = operator_new(0x1c);
+  MButton::MButton(pMVar3,(QGraphicsItem *)(this + 8),(MButtonModel *)0x0);
+  iVar6 = "CommonRightSplitButtonInverted";
+  *(MButton **)(this + 0x24) = pMVar3;
+  local_38 = (Data *)QString::fromAscii_helper((iVar5 + iVar6),-1);
+  MWidgetController::setStyleName((QString *)pMVar3);
+  piVar9 = *(int **)(this + 0x24);
+  pcVar8 = *(code **)(*piVar9 + 0xac);
+  local_3c = QString("ManualButton");
+  (*pcVar8)(piVar9,&local_3c);
+  MButton::setCheckable(SUB41(*(this + 0x24),0));
+  this_01 = operator_new(0xc);
+  MButtonGroup::MButtonGroup(this_01,(QObject *)this);
+  MButtonGroup::addButton((MButton *)this_01);
+  MButtonGroup::addButton((MButton *)this_01);
+  MButtonGroup::setExclusive(SUB41(this_01,0));
+  connect(this_01,"2buttonClicked(MButton*)",this,"1doButtonSelected(MButton*)",0);
+  pQVar4 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar4,1,this + 0x10);
+  QGraphicsLayout::setContentsMargins(@dynamic_69470,@dynamic_69470,@dynamic_69470,@dynamic_69470);
+  QGraphicsLinearLayout::setSpacing(@dynamic_69470);
+  QGraphicsLinearLayout::insertStretch((int)pQVar4,-1);
+  QGraphicsLinearLayout::insertItem((int)pQVar4,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem((int)pQVar4,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertStretch((int)pQVar4,-1);
+  this_02 = operator_new(0xc);
+  Cellular::NetworkRegistration::NetworkRegistration(this_02,(QObject *)this);
+  iVar2 = "1doModeChanged(int)";
+  iVar6 = "2modeChanged(int)";
+  *(NetworkRegistration **)(this + 0x1c) = this_02;
+  connect(this_02,iVar5 + iVar6,this,iVar5 + iVar2,0);
+  SelectionModeWidget__refresh(this);
+  SelectionModeWidget__retranslateUi(this);
+  return this;
+}
+
+// ===== 000311c0 SelectionModeWidget::disableManualSelection(bool)
+
+/* SelectionModeWidget::disableManualSelection(bool) */
+
+void __thiscall
+SelectionModeWidget::SelectionModeWidget__disableManualSelection
+          (SelectionModeWidget *this,bool param_1)
+
+{
+  
+  iVar4 = 0x383e8 + 0x311d8;
+  local_24 = (Data *)QString::fromAscii_helper(("void SelectionModeWidget::doButtonSelected(MButton*)" + 0xfc),-1);
+  mDebugStream((QString *)&local_28);
+  if (param_1) {
+    iVar2 = "true";
+  }
+  else {
+    iVar2 = "false";
+  }
+  QTextStream::operator<<(local_28,(iVar4 + iVar2));
+  if (local_28[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_28,' ');
+  }
+  iVar4 = *(int *)(local_28 + 0xc);
+  if (iVar4 + -1 == 0) {
+    this_00 = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar5 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_2c != 1) || (piVar3 = (int *)local_2c[3], piVar3 != local_2c + 4)) {
+        QByteArray::realloc((int)&local_2c);
+        piVar3 = (int *)local_2c[3];
+      }
+      qt_message_output(uVar5,piVar3);
+      this_00 = local_28;
+      if (iVar4 + -1 == 0) {
+        qFree(local_2c);
+        this_00 = local_28;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar3 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  this[0x28] = (SelectionModeWidget)param_1;
+  return;
+}
+

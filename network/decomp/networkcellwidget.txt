@@ -1,0 +1,417 @@
+// ===== 00027a24 NetworkCellWidget::retranslateUi()
+
+/* NetworkCellWidget::retranslateUi() */
+
+void __thiscall NetworkCellWidget::NetworkCellWidget__retranslateUi(NetworkCellWidget *this)
+
+{
+  
+  qtTrId(&local_14,**(int **)(0x41b7c + 0x27a44 + @DcpNetwork::NetworkCellText));
+  SettingsItem::SettingsItem__setTitle((QString *)this);
+  return;
+}
+
+// ===== 00027ab0 NetworkCellWidget::NetworkCellWidget(QGraphicsItem*)
+
+/* NetworkCellWidget::NetworkCellWidget(QGraphicsItem*) */
+
+NetworkCellWidget * __thiscall
+NetworkCellWidget::NetworkCellWidget__NetworkCellWidget
+          (NetworkCellWidget *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar5 = 0x41ae4;
+  SettingsItem::SettingsItem__SettingsItem((SettingsItem *)this,4,param_1);
+  iVar5 = iVar5 + 0x27adc;
+  iVar4 = *(int *)@vtable for NetworkCellWidget;
+  pcVar2 = "NetworkCellWidget::NetworkCellWidget(QGraphicsItem*)";
+  *(int *)(this + 0x10) = iVar4 + 0x1e0;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 8) = iVar4 + 0x144;
+  local_24 = (Data *)QString::fromAscii_helper(pcVar2,-1);
+  mDebugStream((QString *)&local_28);
+  iVar4 = *(int *)(local_28 + 0xc);
+  if (iVar4 + -1 == 0) {
+    this_00 = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar3 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_2c != 1) || (piVar6 = (int *)local_2c[3], piVar6 != local_2c + 4)) {
+        QByteArray::realloc((int)&local_2c);
+        piVar6 = (int *)local_2c[3];
+      }
+      qt_message_output(uVar3,piVar6);
+      this_00 = local_28;
+      if (iVar4 + -1 == 0) {
+        qFree(local_2c);
+        this_00 = local_28;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar6 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  this_01 = operator_new(0xc);
+  Cellular::NetworkCell::NetworkCell(this_01,(QObject *)this);
+  *(NetworkCell **)(this + 0x40) = this_01;
+  bVar1 = (bool)SettingsItem::SettingsItem__button((SettingsItem *)this);
+  Cellular::NetworkCell::nameDisplayEnabled();
+  MButton::setChecked(bVar1);
+  SettingsItem::SettingsItem__showButton((SettingsItem *)this);
+  uVar3 = SettingsItem::SettingsItem__button((SettingsItem *)this);
+  connect(uVar3,"2toggled(bool)",this,"1switchStateChanged(bool)",0);
+  connect(*(this + 0x40),"2cellNameDisplayEnabledChanged(bool)",this,"1setSwitchState(bool)",0);
+  NetworkCellWidget__retranslateUi(this);
+  return this;
+}
+
+// ===== 00027d9c NetworkCellWidget::setSwitchState(bool)
+
+/* NetworkCellWidget::setSwitchState(bool) */
+
+void __thiscall
+NetworkCellWidget::NetworkCellWidget__setSwitchState(NetworkCellWidget *this,bool param_1)
+
+{
+  
+  iVar5 = 0x4180c + 0x27db4;
+  local_24 = (Data *)QString::fromAscii_helper(("NetworkCellWidget::NetworkCellWidget(QGraphicsItem*)" + 0x38),-1);
+  mDebugStream((QString *)&local_28);
+  if (param_1 == 0) {
+    iVar1 = "false";
+  }
+  else {
+    iVar1 = "true";
+  }
+  QTextStream::operator<<(local_28,(iVar5 + iVar1));
+  if (local_28[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_28,' ');
+  }
+  iVar5 = *(int *)(local_28 + 0xc);
+  if (iVar5 + -1 == 0) {
+    this_00 = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar6 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_2c != 1) || (piVar4 = (int *)local_2c[3], piVar4 != local_2c + 4)) {
+        QByteArray::realloc((int)&local_2c);
+        piVar4 = (int *)local_2c[3];
+      }
+      qt_message_output(uVar6,piVar4);
+      this_00 = local_28;
+      if (iVar5 + -1 == 0) {
+        qFree(local_2c);
+        this_00 = local_28;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar4 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  SettingsItem::SettingsItem__button((SettingsItem *)this);
+  uVar3 = MButton::isChecked();
+  if (param_1 != uVar3) {
+    bVar2 = (bool)SettingsItem::SettingsItem__button((SettingsItem *)this);
+    QObject::blockSignals(bVar2);
+    bVar2 = (bool)SettingsItem::SettingsItem__button((SettingsItem *)this);
+    MButton::setChecked(bVar2);
+    bVar2 = (bool)SettingsItem::SettingsItem__button((SettingsItem *)this);
+    QObject::blockSignals(bVar2);
+  }
+  (**(code **)(*(int *)this + 0x11c))(this,0);
+  return;
+}
+
+// ===== 0002804c NetworkCellWidget::~NetworkCellWidget()
+
+/* NetworkCellWidget::~NetworkCellWidget() */
+
+NetworkCellWidget * __thiscall
+NetworkCellWidget::NetworkCellWidget__D_NetworkCellWidget(NetworkCellWidget *this)
+
+{
+  
+  iVar3 = *(int *)(0x41554 + 0x2806c + @vtable for NetworkCellWidget);
+  iVar5 = 0x41554 + 0x2806c + "NetworkCellWidget::NetworkCellWidget(QGraphicsItem*)";
+  *(int *)(this + 0x10) = iVar3 + 0x1e0;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x144;
+  local_1c = (Data *)QString::fromAscii_helper((iVar5 + 0x68),-1);
+  mDebugStream((QString *)&local_20);
+  iVar3 = *(int *)(local_20 + 0xc);
+  if (iVar3 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar2 = (int *)local_24[3], piVar2 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar2 = (int *)local_24[3];
+      }
+      qt_message_output(uVar4,piVar2);
+      this_00 = local_20;
+      if (iVar3 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar2 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  SettingsItem::SettingsItem__D_SettingsItem((SettingsItem *)this);
+  return this;
+}
+
+// ===== 00028284 NetworkCellWidget::NetworkCellWidget(QGraphicsItem*)
+
+/* NetworkCellWidget::NetworkCellWidget(QGraphicsItem*) */
+
+NetworkCellWidget * __thiscall
+NetworkCellWidget::NetworkCellWidget__NetworkCellWidget
+          (NetworkCellWidget *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar5 = 0x41310;
+  SettingsItem::SettingsItem__SettingsItem((SettingsItem *)this,4,param_1);
+  iVar5 = iVar5 + 0x282b0;
+  iVar4 = *(int *)@vtable for NetworkCellWidget;
+  pcVar2 = "NetworkCellWidget::NetworkCellWidget(QGraphicsItem*)";
+  *(int *)(this + 0x10) = iVar4 + 0x1e0;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 8) = iVar4 + 0x144;
+  local_24 = (Data *)QString::fromAscii_helper(pcVar2,-1);
+  mDebugStream((QString *)&local_28);
+  iVar4 = *(int *)(local_28 + 0xc);
+  if (iVar4 + -1 == 0) {
+    this_00 = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar3 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_2c != 1) || (piVar6 = (int *)local_2c[3], piVar6 != local_2c + 4)) {
+        QByteArray::realloc((int)&local_2c);
+        piVar6 = (int *)local_2c[3];
+      }
+      qt_message_output(uVar3,piVar6);
+      this_00 = local_28;
+      if (iVar4 + -1 == 0) {
+        qFree(local_2c);
+        this_00 = local_28;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar6 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  this_01 = operator_new(0xc);
+  Cellular::NetworkCell::NetworkCell(this_01,(QObject *)this);
+  *(NetworkCell **)(this + 0x40) = this_01;
+  bVar1 = (bool)SettingsItem::SettingsItem__button((SettingsItem *)this);
+  Cellular::NetworkCell::nameDisplayEnabled();
+  MButton::setChecked(bVar1);
+  SettingsItem::SettingsItem__showButton((SettingsItem *)this);
+  uVar3 = SettingsItem::SettingsItem__button((SettingsItem *)this);
+  connect(uVar3,"2toggled(bool)",this,"1switchStateChanged(bool)",0);
+  connect(*(this + 0x40),"2cellNameDisplayEnabledChanged(bool)",this,"1setSwitchState(bool)",0);
+  NetworkCellWidget__retranslateUi(this);
+  return this;
+}
+
+// ===== 00028570 NetworkCellWidget::switchStateChanged(bool)
+
+/* NetworkCellWidget::switchStateChanged(bool) */
+
+void __thiscall
+NetworkCellWidget::NetworkCellWidget__switchStateChanged(NetworkCellWidget *this,bool param_1)
+
+{
+  
+  iVar4 = 0x41038 + 0x28588;
+  local_24 = (Data *)QString::fromAscii_helper(("NetworkCellWidget::NetworkCellWidget(QGraphicsItem*)" + 0x98),-1);
+  mDebugStream((QString *)&local_28);
+  if (param_1) {
+    iVar2 = "true";
+  }
+  else {
+    iVar2 = "false";
+  }
+  QTextStream::operator<<(local_28,(iVar4 + iVar2));
+  if (local_28[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_28,' ');
+  }
+  iVar4 = *(int *)(local_28 + 0xc);
+  if (iVar4 + -1 == 0) {
+    this_00 = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar5 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_2c != 1) || (piVar3 = (int *)local_2c[3], piVar3 != local_2c + 4)) {
+        QByteArray::realloc((int)&local_2c);
+        piVar3 = (int *)local_2c[3];
+      }
+      qt_message_output(uVar5,piVar3);
+      this_00 = local_28;
+      if (iVar4 + -1 == 0) {
+        qFree(local_2c);
+        this_00 = local_28;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar3 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  Cellular::NetworkCell::setNameDisplayEnabled(SUB41(*(this + 0x40),0));
+  return;
+}
+
+// ===== 000287d4 non-virtual thunk to NetworkCellWidget::~NetworkCellWidget()
+
+/* non-virtual thunk to NetworkCellWidget::~NetworkCellWidget() */
+
+void __thiscall
+NetworkCellWidget::non_virtual_thunk_to_NetworkCellWidget__D_NetworkCellWidget
+          (NetworkCellWidget *this)
+
+{
+  NetworkCellWidget__D_NetworkCellWidget(this + -0x10);
+  return;
+}
+
+// ===== 000287dc non-virtual thunk to NetworkCellWidget::~NetworkCellWidget()
+
+/* non-virtual thunk to NetworkCellWidget::~NetworkCellWidget() */
+
+void __thiscall
+NetworkCellWidget::non_virtual_thunk_to_NetworkCellWidget__D_NetworkCellWidget
+          (NetworkCellWidget *this)
+
+{
+  NetworkCellWidget__D_NetworkCellWidget(this + -8);
+  return;
+}
+
+// ===== 000287e4 NetworkCellWidget::~NetworkCellWidget()
+
+/* NetworkCellWidget::~NetworkCellWidget() */
+
+NetworkCellWidget * __thiscall
+NetworkCellWidget::NetworkCellWidget__D_NetworkCellWidget(NetworkCellWidget *this)
+
+{
+  
+  iVar3 = *(int *)(0x40dbc + 0x28804 + @vtable for NetworkCellWidget);
+  iVar5 = 0x40dbc + 0x28804 + "NetworkCellWidget::NetworkCellWidget(QGraphicsItem*)";
+  *(int *)(this + 0x10) = iVar3 + 0x1e0;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x144;
+  local_1c = (Data *)QString::fromAscii_helper((iVar5 + 0x68),-1);
+  mDebugStream((QString *)&local_20);
+  iVar3 = *(int *)(local_20 + 0xc);
+  if (iVar3 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar2 = (int *)local_24[3], piVar2 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar2 = (int *)local_24[3];
+      }
+      qt_message_output(uVar4,piVar2);
+      this_00 = local_20;
+      if (iVar3 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar2 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  SettingsItem::SettingsItem__D_SettingsItem((SettingsItem *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00028a24 non-virtual thunk to NetworkCellWidget::~NetworkCellWidget()
+
+/* non-virtual thunk to NetworkCellWidget::~NetworkCellWidget() */
+
+void __thiscall
+NetworkCellWidget::non_virtual_thunk_to_NetworkCellWidget__D_NetworkCellWidget
+          (NetworkCellWidget *this)
+
+{
+  NetworkCellWidget__D_NetworkCellWidget(this + -0x10);
+  return;
+}
+
+// ===== 00028a2c non-virtual thunk to NetworkCellWidget::~NetworkCellWidget()
+
+/* non-virtual thunk to NetworkCellWidget::~NetworkCellWidget() */
+
+void __thiscall
+NetworkCellWidget::non_virtual_thunk_to_NetworkCellWidget__D_NetworkCellWidget
+          (NetworkCellWidget *this)
+
+{
+  NetworkCellWidget__D_NetworkCellWidget(this + -8);
+  return;
+}
+
+// ===== 00028a34 NetworkCellWidget::~NetworkCellWidget()
+
+/* NetworkCellWidget::~NetworkCellWidget() */
+
+NetworkCellWidget * __thiscall
+NetworkCellWidget::NetworkCellWidget__D_NetworkCellWidget(NetworkCellWidget *this)
+
+{
+  
+  iVar3 = *(int *)(0x40b6c + 0x28a54 + @vtable for NetworkCellWidget);
+  iVar5 = 0x40b6c + 0x28a54 + "NetworkCellWidget::NetworkCellWidget(QGraphicsItem*)";
+  *(int *)(this + 0x10) = iVar3 + 0x1e0;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x144;
+  local_1c = (Data *)QString::fromAscii_helper((iVar5 + 0x68),-1);
+  mDebugStream((QString *)&local_20);
+  iVar3 = *(int *)(local_20 + 0xc);
+  if (iVar3 + -1 == 0) {
+    this_00 = local_20;
+    if (local_20[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_20 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_24 != 1) || (piVar2 = (int *)local_24[3], piVar2 != local_24 + 4)) {
+        QByteArray::realloc((int)&local_24);
+        piVar2 = (int *)local_24[3];
+      }
+      qt_message_output(uVar4,piVar2);
+      this_00 = local_20;
+      if (iVar3 + -1 == 0) {
+        qFree(local_24);
+        this_00 = local_20;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar2 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  SettingsItem::SettingsItem__D_SettingsItem((SettingsItem *)this);
+  return this;
+}
+

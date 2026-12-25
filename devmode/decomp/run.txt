@@ -1,0 +1,86 @@
+// ===== 0000f120 FUN_0000f120
+
+void FUN_0000f120(char *param_1,int param_2)
+
+{
+  
+  iVar1 = 0;
+  iVar2 = 1;
+  do {
+    iVar3 = iVar2;
+    if (*(int *)(param_2 + iVar1) == 0) break;
+    aiStack_19c[iVar2 + -1] = *(int *)(param_2 + iVar1);
+    iVar5 = *(int *)(param_2 + iVar1 + 4);
+    iVar3 = iVar2 + 1;
+    if (iVar5 == 0) break;
+    aiStack_19c[iVar2] = iVar5;
+    iVar2 = iVar2 + 2;
+    iVar1 = iVar1 + 8;
+    iVar3 = iVar2;
+  } while (iVar2 != 99);
+  puVar4 = *(undefined4 **)(47020 + 0xf144 + @environ);
+  aiStack_19c[iVar3 + -1] = 0;
+  local_1a0 = param_1;
+  execve(param_1,&local_1a0,(char **)*puVar4);
+                    /* WARNING: Subroutine does not return */
+  exit(1);
+}
+
+// ===== 0000f1b0 vrunBg(char const*, std::__va_list)
+
+/* vrunBg(char const*, std::__va_list) */
+
+void vrunBg(undefined4 param_1,undefined4 param_2)
+
+{
+  
+  _Var1 = fork();
+  if (_Var1 != -1) {
+    if (_Var1 != 0) {
+      wait((void *)0x0);
+      return;
+    }
+    setsid();
+    _Var1 = fork();
+    if (_Var1 != -1) {
+      if (_Var1 == 0) {
+        FUN_0000f120(param_1,param_2);
+      }
+                    /* WARNING: Subroutine does not return */
+      _exit(0);
+    }
+  }
+                    /* WARNING: Subroutine does not return */
+  exit(1);
+}
+
+// ===== 0000f214 runFg(char const*, ...)
+
+/* runFg(char const*, ...) */
+
+int runFg(char *param_1,...)
+
+{
+  
+  uStack_c = in_r1;
+  uStack_8 = in_r2;
+  uStack_4 = in_r3;
+  pipe(&local_2c);
+  _Var1 = fork();
+  if (_Var1 == -1) {
+                    /* WARNING: Subroutine does not return */
+    exit(1);
+  }
+  if (_Var1 == 0) {
+    dup2(local_28,1);
+    close(local_2c);
+    close(local_28);
+    local_24 = &uStack_c;
+    FUN_0000f120(param_1);
+                    /* WARNING: Subroutine does not return */
+    _exit(0);
+  }
+  close(local_28);
+  return local_2c;
+}
+

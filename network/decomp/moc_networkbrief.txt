@@ -1,0 +1,45 @@
+// ===== 00052cb0 NetworkBrief::metaObject() const
+
+/* NetworkBrief::metaObject() const */
+
+int __thiscall NetworkBrief::NetworkBrief__metaObject(NetworkBrief *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x168f8 + 0x52cc8 + @NetworkBrief::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00052cf0 NetworkBrief::qt_metacall(QMetaObject::Call, int, void**)
+
+/* NetworkBrief::qt_metacall(QMetaObject::Call, int, void**) */
+
+void NetworkBrief::NetworkBrief__qt_metacall(void)
+
+{
+  (*(code *)PTR_qt_metacall_00069994)();
+  return;
+}
+
+// ===== 00052d04 NetworkBrief::qt_metacast(char const*)
+
+/* NetworkBrief::qt_metacast(char const*) */
+
+void __thiscall NetworkBrief::NetworkBrief__qt_metacast(NetworkBrief *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x168a4 + 0x52d1c + "NetworkBrief"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00069800)(this,param_1);
+  return;
+}
+

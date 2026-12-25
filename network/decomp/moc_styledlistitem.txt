@@ -1,0 +1,45 @@
+// ===== 00052254 StyledListItem::metaObject() const
+
+/* StyledListItem::metaObject() const */
+
+int __thiscall StyledListItem::StyledListItem__metaObject(StyledListItem *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x17354 + 0x5226c + @StyledListItem::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00052294 StyledListItem::qt_metacall(QMetaObject::Call, int, void**)
+
+/* StyledListItem::qt_metacall(QMetaObject::Call, int, void**) */
+
+void StyledListItem::StyledListItem__qt_metacall(void)
+
+{
+  (*(code *)PTR_qt_metacall_00069adc)();
+  return;
+}
+
+// ===== 000522a8 StyledListItem::qt_metacast(char const*)
+
+/* StyledListItem::qt_metacast(char const*) */
+
+void __thiscall StyledListItem::StyledListItem__qt_metacast(StyledListItem *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x17300 + 0x522c0 + "StyledListItem"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_0006994c)(this,param_1);
+  return;
+}
+

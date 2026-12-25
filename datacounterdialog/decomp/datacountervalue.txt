@@ -1,0 +1,180 @@
+// ===== 0000d940 DataCounterValue::operator=(DataCounterValue const&)
+
+/* DataCounterValue::TEMPNAMEPLACEHOLDERVALUE(DataCounterValue const&) */
+
+void __thiscall
+DataCounterValue::DataCounterValue__operator__DataCounterValue_const__
+          (DataCounterValue *this,DataCounterValue *param_1)
+
+{
+  if (this != param_1) {
+    *(undefined8 *)this = *(undefined8 *)param_1;
+  }
+  return;
+}
+
+// ===== 0000d960 DataCounterValue::operator=(unsigned long long const&)
+
+/* DataCounterValue::TEMPNAMEPLACEHOLDERVALUE(unsigned long long const&) */
+
+void __thiscall
+DataCounterValue::DataCounterValue__operator__unsigned_long_long_const__
+          (DataCounterValue *this,ulonglong *param_1)
+
+{
+  *(ulonglong *)this = *param_1;
+  return;
+}
+
+// ===== 0000d97c DataCounterValue::operator=(QVariant const&)
+
+/* DataCounterValue::TEMPNAMEPLACEHOLDERVALUE(QVariant const&) */
+
+DataCounterValue * __thiscall
+DataCounterValue::DataCounterValue__operator__QVariant_const__
+          (DataCounterValue *this,QVariant *param_1)
+
+{
+  
+  iVar1 = QVariant::isNull();
+  if ((iVar1 == 0) && (QVariant::toLongLong((bool *)param_1), -1 < extraout_r1)) {
+    uVar2 = QVariant::toULongLong((bool *)param_1);
+    *(undefined8 *)this = uVar2;
+    return this;
+  }
+  *(undefined8 *)this = @dynamic_35ec0;
+  return this;
+}
+
+// ===== 0000d9e8 DataCounterValue::toUiMegas() const
+
+/* DataCounterValue::toUiMegas() const */
+
+void DataCounterValue::DataCounterValue__toUiMegas(void)
+
+{
+  
+  iVar3 = 0x28600 + 0xda08;
+  uVar5 = *in_r1;
+  local_1c[0] = *(Data **)@QString::shared_null;
+  iVar3 = "%.1f";
+  __aeabi_uldivmod((int)uVar5,(int)((ulonglong)uVar5 >> 0x20),1000,0);
+  dVar6 = (double)__aeabi_ul2d();
+  puVar2 = 
+           QString::sprintf(local_1c,iVar3,SUB84(dVar6 * 0xd2f1a9fc,0),
+                            (int)((ulonglong)(dVar6 * 0xd2f1a9fc) >> 0x20));
+  piVar4 = (int *)*puVar2;
+  *in_r0 = piVar4;
+  *(int *)local_1c[0] = iVar3 + -1;
+  return;
+}
+
+// ===== 0000dadc DataCounterValue::fromUiMegas(QString const&)
+
+/* DataCounterValue::fromUiMegas(QString const&) */
+
+void DataCounterValue::DataCounterValue__fromUiMegas(QString *param_1)
+
+{
+  
+  iVar5 = 0x284f8;
+  QString::trimmed();
+  MLocale::MLocale(aMStack_50,(QObject *)0x0);
+  MLocale::decimalPoint();
+  QString::fromAscii(&local_3c,iVar5 + 0xdb10 + "[\\.|\\,|\\");
+  QString::append((QString *)&local_3c);
+  local_40 = local_3c;
+  QString::fromAscii(&local_44,iVar5 + 0xdb10 + "]");
+  QString::append((QString *)&local_40);
+  QRegExp::QRegExp(aQStack_34,(QString *)&local_40,0,0);
+  MLocale::~MLocale(aMStack_50);
+  iVar5 = QString::indexOf((QRegExp *)&local_30,(int)aQStack_34);
+  if (iVar5 < 0) {
+    uVar9 = QString::toULongLong((bool *)&local_30,0);
+    QString::toLongLong((bool *)&local_30,0);
+    uVar3 = (uVar9 & 0xffffffff) * 1000000;
+    uVar1 = -(~(extraout_r1 >> 0x1f) >> 0x1f);
+    *(int *)param_1 = (int)((ulonglong)uVar1 * (uVar3 & 0xffffffff));
+    *(uint *)(param_1 + 4) = uVar1 * ((int)(uVar9 >> 0x20) * 1000000 + (int)(uVar3 >> 0x20));
+  }
+  else {
+    QChar::QChar((QChar *)local_2c,'.');
+    pbVar4 = (bool *)QString::replace((QRegExp *)&local_30,iVar5,1,local_2c[0]);
+    uVar6 = QString::toDouble(pbVar4);
+    dVar7 = (double)CONCAT44(extraout_s1,uVar6) * 10.0;
+    if (dVar7 < 0.0) {
+      lVar8 = 0;
+    }
+    else {
+      dVar7 = dVar7 + 0.5;
+      lVar8 = __aeabi_d2ulz(SUB84(dVar7,0),(int)((ulonglong)dVar7 >> 0x20));
+      lVar8 = lVar8 * 100000;
+    }
+    *(longlong *)param_1 = lVar8;
+  }
+  QRegExp::~QRegExp(aQStack_34);
+  return;
+}
+
+// ===== 0000de40 DataCounterValue::DataCounterValue(QString const&, bool)
+
+/* DataCounterValue::DataCounterValue(QString const&, bool) */
+
+DataCounterValue * __thiscall
+DataCounterValue::DataCounterValue__DataCounterValue
+          (DataCounterValue *this,QString *param_1,bool param_2)
+
+{
+  
+  if (param_2) {
+    QString::toLongLong((bool *)param_1,0);
+    if (extraout_r1 < 0) {
+      uVar1 = @dynamic_35ec0;
+    }
+    else {
+      uVar1 = QString::toULongLong((bool *)param_1,0);
+    }
+    *(undefined8 *)this = uVar1;
+    return this;
+  }
+  DataCounterValue__fromUiMegas((QString *)this);
+  return this;
+}
+
+// ===== 0000deb0 DataCounterValue::DataCounterValue(QString const&, bool)
+
+/* DataCounterValue::DataCounterValue(QString const&, bool) */
+
+DataCounterValue * __thiscall
+DataCounterValue::DataCounterValue__DataCounterValue
+          (DataCounterValue *this,QString *param_1,bool param_2)
+
+{
+  
+  if (param_2) {
+    QString::toLongLong((bool *)param_1,0);
+    if (extraout_r1 < 0) {
+      uVar1 = @dynamic_35ec0;
+    }
+    else {
+      uVar1 = QString::toULongLong((bool *)param_1,0);
+    }
+    *(undefined8 *)this = uVar1;
+    return this;
+  }
+  DataCounterValue__fromUiMegas((QString *)this);
+  return this;
+}
+
+// ===== 0000df20 QString::~QString()
+
+/* QString::~QString() */
+
+QString * __thiscall QString::QString__D_QString(QString *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  return this;
+}
+

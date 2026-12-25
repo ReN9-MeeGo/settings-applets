@@ -1,0 +1,247 @@
+// ===== 00012584 ActiveStorageWidget::storageData() const
+
+/* ActiveStorageWidget::storageData() const */
+
+undefined4 __thiscall
+ActiveStorageWidget::ActiveStorageWidget__storageData(ActiveStorageWidget *this)
+
+{
+  return *(*(int *)(this + 0x20) + 8);
+}
+
+// ===== 000125a0 ActiveStorageWidget::~ActiveStorageWidget()
+
+/* ActiveStorageWidget::~ActiveStorageWidget() */
+
+ActiveStorageWidget * __thiscall
+ActiveStorageWidget::ActiveStorageWidget__D_ActiveStorageWidget(ActiveStorageWidget *this)
+
+{
+  
+  puVar4 = *(undefined4 **)(this + 0x20);
+  iVar2 = *(int *)(0x15e58 + 0x125b8 + @vtable for ActiveStorageWidget);
+  *(int *)(this + 0x10) = iVar2 + 0x1c4;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x128;
+  if (puVar4 != 0x0) {
+    piVar3 = (int *)*puVar4;
+    operator_delete(puVar4);
+    *(this + 0x20) = 0;
+  }
+  MBasicListItem::~MBasicListItem((MBasicListItem *)this);
+  return this;
+}
+
+// ===== 00012648 non-virtual thunk to ActiveStorageWidget::~ActiveStorageWidget()
+
+/* non-virtual thunk to ActiveStorageWidget::~ActiveStorageWidget() */
+
+void __thiscall
+ActiveStorageWidget::non_virtual_thunk_to_ActiveStorageWidget__D_ActiveStorageWidget
+          (ActiveStorageWidget *this)
+
+{
+  ActiveStorageWidget__D_ActiveStorageWidget(this + -0x10);
+  return;
+}
+
+// ===== 00012650 non-virtual thunk to ActiveStorageWidget::~ActiveStorageWidget()
+
+/* non-virtual thunk to ActiveStorageWidget::~ActiveStorageWidget() */
+
+void __thiscall
+ActiveStorageWidget::non_virtual_thunk_to_ActiveStorageWidget__D_ActiveStorageWidget
+          (ActiveStorageWidget *this)
+
+{
+  ActiveStorageWidget__D_ActiveStorageWidget(this + -8);
+  return;
+}
+
+// ===== 00012658 ActiveStorageWidget::~ActiveStorageWidget()
+
+/* ActiveStorageWidget::~ActiveStorageWidget() */
+
+ActiveStorageWidget * __thiscall
+ActiveStorageWidget::ActiveStorageWidget__D_ActiveStorageWidget(ActiveStorageWidget *this)
+
+{
+  
+  puVar4 = *(undefined4 **)(this + 0x20);
+  iVar2 = *(int *)(0x15da0 + 0x12670 + @vtable for ActiveStorageWidget);
+  *(int *)(this + 0x10) = iVar2 + 0x1c4;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x128;
+  if (puVar4 != 0x0) {
+    piVar3 = (int *)*puVar4;
+    operator_delete(puVar4);
+    *(this + 0x20) = 0;
+  }
+  MBasicListItem::~MBasicListItem((MBasicListItem *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00012708 non-virtual thunk to ActiveStorageWidget::~ActiveStorageWidget()
+
+/* non-virtual thunk to ActiveStorageWidget::~ActiveStorageWidget() */
+
+void __thiscall
+ActiveStorageWidget::non_virtual_thunk_to_ActiveStorageWidget__D_ActiveStorageWidget
+          (ActiveStorageWidget *this)
+
+{
+  ActiveStorageWidget__D_ActiveStorageWidget(this + -0x10);
+  return;
+}
+
+// ===== 00012710 non-virtual thunk to ActiveStorageWidget::~ActiveStorageWidget()
+
+/* non-virtual thunk to ActiveStorageWidget::~ActiveStorageWidget() */
+
+void __thiscall
+ActiveStorageWidget::non_virtual_thunk_to_ActiveStorageWidget__D_ActiveStorageWidget
+          (ActiveStorageWidget *this)
+
+{
+  ActiveStorageWidget__D_ActiveStorageWidget(this + -8);
+  return;
+}
+
+// ===== 00012718 ActiveStorageWidget::~ActiveStorageWidget()
+
+/* ActiveStorageWidget::~ActiveStorageWidget() */
+
+ActiveStorageWidget * __thiscall
+ActiveStorageWidget::ActiveStorageWidget__D_ActiveStorageWidget(ActiveStorageWidget *this)
+
+{
+  
+  puVar4 = *(undefined4 **)(this + 0x20);
+  iVar2 = *(int *)(0x15ce0 + 0x12730 + @vtable for ActiveStorageWidget);
+  *(int *)(this + 0x10) = iVar2 + 0x1c4;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x128;
+  if (puVar4 != 0x0) {
+    piVar3 = (int *)*puVar4;
+    operator_delete(puVar4);
+    *(this + 0x20) = 0;
+  }
+  MBasicListItem::~MBasicListItem((MBasicListItem *)this);
+  return this;
+}
+
+// ===== 000127c0 ActiveStorageWidget::ActiveStorageWidget(char const*, QString, QGraphicsItem*)
+
+/* ActiveStorageWidget::ActiveStorageWidget(char const*, QString, QGraphicsItem*) */
+
+ActiveStorageWidget * __thiscall
+ActiveStorageWidget::ActiveStorageWidget__ActiveStorageWidget
+          (ActiveStorageWidget *this,char *param_1,QString *param_3,undefined4 param_4)
+
+{
+  
+  iVar5 = 0x15c1c;
+  MBasicListItem::MBasicListItem((MBasicListItem *)this,0,param_4);
+  iVar4 = @vtable for ActiveStorageWidget;
+  iVar5 = iVar5 + 0x127f4;
+  *(this + 0x20) = 0;
+  iVar4 = *(int *)(iVar5 + iVar4);
+  *(int *)(this + 0x10) = iVar4 + 0x1c4;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 8) = iVar4 + 0x128;
+  puVar2 = operator_new(0xc);
+  piVar6 = *(int **)@QString::shared_null;
+  *puVar2 = piVar6;
+  *(undefined4 **)(this + 0x20) = puVar2;
+  this_00 = operator_new(0xc);
+  StorageData::StorageData__StorageData(this_00,param_1,(QObject *)this);
+  this_01 = *(QString **)(this + 0x20);
+  *(StorageData **)(this_01 + 8) = this_00;
+  QString::operator=(this_01,param_3);
+  pDVar3 = QString("CommonLargePanelInverted");
+  MWidgetController::setStyleName((QString *)this);
+  return this;
+}
+
+// ===== 00012924 ActiveStorageWidget::ActiveStorageWidget(char const*, QString, QGraphicsItem*)
+
+/* ActiveStorageWidget::ActiveStorageWidget(char const*, QString, QGraphicsItem*) */
+
+ActiveStorageWidget * __thiscall
+ActiveStorageWidget::ActiveStorageWidget__ActiveStorageWidget
+          (ActiveStorageWidget *this,char *param_1,QString *param_3,undefined4 param_4)
+
+{
+  
+  iVar5 = 0x15ab8;
+  MBasicListItem::MBasicListItem((MBasicListItem *)this,0,param_4);
+  iVar4 = @vtable for ActiveStorageWidget;
+  iVar5 = iVar5 + 0x12958;
+  *(this + 0x20) = 0;
+  iVar4 = *(int *)(iVar5 + iVar4);
+  *(int *)(this + 0x10) = iVar4 + 0x1c4;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 8) = iVar4 + 0x128;
+  puVar2 = operator_new(0xc);
+  piVar6 = *(int **)@QString::shared_null;
+  *puVar2 = piVar6;
+  *(undefined4 **)(this + 0x20) = puVar2;
+  this_00 = operator_new(0xc);
+  StorageData::StorageData__StorageData(this_00,param_1,(QObject *)this);
+  this_01 = *(QString **)(this + 0x20);
+  *(StorageData **)(this_01 + 8) = this_00;
+  QString::operator=(this_01,param_3);
+  pDVar3 = QString("CommonLargePanelInverted");
+  MWidgetController::setStyleName((QString *)this);
+  return this;
+}
+
+// ===== 00012a88 ActiveStorageWidget::createLayout()
+
+/* ActiveStorageWidget::createLayout() */
+
+undefined4 __thiscall
+ActiveStorageWidget::ActiveStorageWidget__createLayout(ActiveStorageWidget *this)
+
+{
+  
+  this_00 = operator_new(0x1c);
+  iVar6 = 0x1595c + 0x12ab4;
+  MLabel::MLabel(this_00,*(QString **)(this + 0x20),(QGraphicsItem *)0x0);
+  iVar7 = "CommonTitleInverted";
+  *(MLabel **)(*(int *)(this + 0x20) + 4) = this_00;
+  local_1c = (Data *)QString::fromAscii_helper((iVar6 + iVar7),-1);
+  MWidgetController::setStyleName((QString *)this_00);
+  uVar2 = StorageData::StorageData__storageLayout(*(StorageData **)(*(int *)(this + 0x20) + 8));
+  iVar7 = "icon-m-common-drilldown-arrow-inverse";
+  local_30 = 0;
+  iVar4 = *(int *)(*(int *)(this + 0x20) + 4);
+  if (iVar4 != 0) {
+    iVar4 = iVar4 + 0x10;
+  }
+  QGraphicsGridLayout::addItem(uVar2,iVar4,0,0,1,1,&local_30);
+  local_20 = (Data *)QString::fromAscii_helper((iVar6 + iVar7),-1);
+  pMVar3 = operator_new(0x1c);
+  MImageWidget::MImageWidget(pMVar3,(QString *)&local_20,(QGraphicsItem *)0x0);
+  local_24 = QString("CommonDrillDownIcon");
+  MWidgetController::setStyleName((QString *)pMVar3);
+  if (pMVar3 == (MImageWidget *)0x0) {
+    pMVar5 = (MImageWidget *)0x0;
+  }
+  else {
+    pMVar5 = pMVar3 + 0x10;
+  }
+  local_28 = 0;
+  QGraphicsGridLayout::addItem(uVar2,pMVar5,0,1,2,1,&local_28);
+  if (pMVar3 == (MImageWidget *)0x0) {
+    pMVar3 = (MImageWidget *)0x0;
+  }
+  else {
+    pMVar3 = pMVar3 + 0x10;
+  }
+  local_2c = 0x84;
+  QGraphicsGridLayout::setAlignment(uVar2,pMVar3);
+  return uVar2;
+}
+

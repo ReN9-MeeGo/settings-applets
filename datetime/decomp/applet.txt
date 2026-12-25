@@ -1,0 +1,661 @@
+// ===== 00029fd8 qt_plugin_query_verification_data
+
+int qt_plugin_query_verification_data(void)
+
+{
+  return 0x10ea0 + 0x29fe8 + "pattern=QT_PLUGIN_VERIFICATION_DATA\nversion=4.7.4\ndebug=false\nbuildkey=armv6 linux g++-4 full-config";
+}
+
+// ===== 0002a004 Applet::refererToChangeWidgetSlot(View::Id)
+
+/* Applet::refererToChangeWidgetSlot(View::Id) */
+
+void __thiscall Applet::Applet__refererToChangeWidgetSlot(Applet *this,undefined4 param_2)
+
+{
+  *(this + 0x10) = param_2;
+  return;
+}
+
+// ===== 0002a01c non-virtual thunk to Applet::viewMenuItems()
+
+/* non-virtual thunk to Applet::viewMenuItems() */
+
+void __thiscall Applet::non_virtual_thunk_to_Applet__viewMenuItems(Applet *this)
+
+{
+  Applet__viewMenuItems(this);
+  return;
+}
+
+// ===== 0002a024 Applet::viewMenuItems()
+
+/* Applet::viewMenuItems() */
+
+void __thiscall Applet::Applet__viewMenuItems(Applet *this)
+
+{
+  
+  piVar2 = *(int **)(0x10e54 + 0x2a034 + @QVectorData::shared_null);
+  *(int **)this = piVar2;
+  return;
+}
+
+// ===== 0002a068 non-virtual thunk to Applet::constructBrief(int)
+
+/* non-virtual thunk to Applet::constructBrief(int) */
+
+void __thiscall Applet::non_virtual_thunk_to_Applet__constructBrief(Applet *this,int param_1)
+
+{
+  Applet__constructBrief(this + -8,param_1);
+  return;
+}
+
+// ===== 0002a070 Applet::constructBrief(int)
+
+/* Applet::constructBrief(int) */
+
+Brief * __thiscall Applet::Applet__constructBrief(Applet *this,int param_1)
+
+{
+  
+  this_00 = operator_new(0xc);
+  Brief::Brief__Brief(this_00,param_1);
+  return this_00;
+}
+
+// ===== 0002a0ac non-virtual thunk to Applet::title() const
+
+/* non-virtual thunk to Applet::title() const */
+
+void __thiscall Applet::non_virtual_thunk_to_Applet__title(Applet *this)
+
+{
+  Applet__title();
+  return;
+}
+
+// ===== 0002a0b4 Applet::title() const
+
+/* Applet::title() const */
+
+void Applet::Applet__title(void)
+
+{
+  
+  iVar2 = *(int *)(in_r1 + 0xc);
+  iVar1 = 0x10db4 + 0x2a0d4;
+  if (iVar2 == 3) {
+    qtTrId(in_r0,**(int **)@QtnCommTimeTimepickerTitle);
+    return;
+  }
+  if (iVar2 == 4) {
+    qtTrId(in_r0,**(int **)@QtnCommSettingsTimeZone);
+    return;
+  }
+  if (iVar2 == 2) {
+    qtTrId(in_r0,**(int **)@QtnCommTimeDatepickerTitle);
+    return;
+  }
+  qtTrId(in_r0,**(int **)@QtnCommSettingsDate);
+  return;
+}
+
+// ===== 0002a178 non-virtual thunk to Applet::constructSheet(int)
+
+/* non-virtual thunk to Applet::constructSheet(int) */
+
+void __thiscall Applet::non_virtual_thunk_to_Applet__constructSheet(Applet *this,int param_1)
+
+{
+  Applet__constructSheet(this + -8,param_1);
+  return;
+}
+
+// ===== 0002a180 Applet::constructSheet(int)
+
+/* Applet::constructSheet(int) */
+
+DateView * __thiscall Applet::Applet__constructSheet(Applet *this,int param_1)
+
+{
+  
+  if (param_1 == 3) {
+    this_02 = operator_new(0x48);
+    TimeView::TimeView__TimeView(this_02);
+    *(this + 0xc) = 3;
+    return (DateView *)this_02;
+  }
+  if (param_1 == 4) {
+    this_01 = operator_new(0x30);
+    TimeZoneView::TimeZoneView__TimeZoneView(this_01);
+    *(this + 0xc) = 4;
+    return (DateView *)this_01;
+  }
+  if (param_1 == 2) {
+    this_00 = operator_new(0x38);
+    DateView::DateView__DateView(this_00);
+    *(this + 0xc) = 2;
+    return this_00;
+  }
+  return (DateView *)0x0;
+}
+
+// ===== 0002a224 non-virtual thunk to Applet::constructStylableWidget(int)
+
+/* non-virtual thunk to Applet::constructStylableWidget(int) */
+
+void __thiscall
+Applet::non_virtual_thunk_to_Applet__constructStylableWidget(Applet *this,int param_1)
+
+{
+  Applet__constructStylableWidget((int)(this + -8));
+  return;
+}
+
+// ===== 0002a22c Applet::constructStylableWidget(int)
+
+/* Applet::constructStylableWidget(int) */
+
+MainView * Applet::Applet__constructStylableWidget(int param_1)
+
+{
+  
+  this = operator_new(0x54);
+  iVar1 = 0x10c34 + 0x2a254;
+  MainView::MainView__MainView(this,(QGraphicsWidget *)0x0);
+  connect(this,"2refererToChangeWidget(View::Id)",param_1,"1refererToChangeWidgetSlot(View::Id)",0);
+  *(param_1 + 0xc) = 1;
+  return this;
+}
+
+// ===== 0002a2b0 qt_plugin_instance
+
+QObject * qt_plugin_instance(void)
+
+{
+  
+  iVar4 = &bss_3bbc4;
+  iVar3 = 0x10bc0 + 0x2a2c8;
+  iVar5 = &bss_3bbc4;
+  if (((*(uint *)&bss_3bbc4 & 1) == 0) &&
+     (iVar1 = __cxa_guard_acquire(iVar5), iVar1 != 0)) {
+    *(iVar5 + 4) = 0;
+    __cxa_guard_release(iVar5);
+    __aeabi_atexit(iVar5 + 4,*(@QPointer<QObject>::~QPointer()),
+                   *@data_3ba50);
+    this = *(QObject **)(iVar3 + iVar4 + 4);
+  }
+  else {
+    this = *(QObject **)(iVar3 + iVar4 + 4);
+  }
+  if (this == (QObject *)0x0) {
+    this = operator_new(0x14);
+    QObject::QObject(this,(QObject *)0x0);
+    iVar4 = iVar3 + iVar4;
+    pQVar2 = *(QObject **)(iVar4 + 4);
+    iVar3 = *(int *)@vtable for Applet;
+    *(int *)(this + 8) = iVar3 + 0x5c;
+    *(int *)this = iVar3 + 8;
+    if (this != pQVar2) {
+      QMetaObject::changeGuard((QObject **)(iVar4 + 4),this);
+      this = *(QObject **)(iVar4 + 4);
+    }
+  }
+  return this;
+}
+
+// ===== 0002a3ac FUN_0002a3ac
+
+void FUN_0002a3ac(void)
+
+{
+  
+  iVar1 = &bss_3bbc4;
+  iVar2 = 0x10ac4 + 0x2a3c4;
+  local_1c[0] = QString::fromAscii_helper("libdatetimeapplet",-1);
+  MLibrary::MLibrary((MLibrary *)(iVar2 + iVar1 + 8),(QString *)local_1c);
+  QString::QString__D_QString((QString *)local_1c);
+  __aeabi_atexit(iVar2 + iVar1 + 8,*(@MLibrary::~MLibrary()),
+                 *@data_3ba50);
+  return;
+}
+
+// ===== 0002a440 FUN_0002a440
+
+int FUN_0002a440(int param_1,QString *param_2)
+
+{
+  
+  iVar1 = &bss_3bbc4;
+  iVar2 = 0x10a28 + 0x2a460;
+  iVar10 = &bss_3bbc4;
+  iVar5 = *(int *)(iVar10 + 0x10);
+  iVar7 = *(int *)(iVar5 + 0x38);
+  if (iVar7 < 0) {
+    return iVar5;
+  }
+  iVar8 = iVar7 * 4;
+  iVar6 = iVar5;
+  piVar9 = (int *)(param_1 + iVar8);
+  do {
+    iVar3 = *(int *)(iVar8 + iVar6 + 4);
+    if (iVar3 != iVar5) {
+      do {
+        iVar4 = iVar3;
+        iVar5 = QString::operator<((QString *)(iVar4 + -8),param_2);
+        iVar3 = iVar4;
+        if (iVar5 == 0) break;
+        iVar3 = *(int *)(iVar8 + iVar4 + 4);
+        iVar6 = iVar4;
+      } while (iVar3 != *(int *)(iVar10 + 0x10));
+    }
+    iVar7 = iVar7 + -1;
+    iVar8 = iVar7 * 4;
+    *piVar9 = iVar6;
+    if (iVar7 < 0) {
+      iVar2 = iVar2 + iVar1;
+      if (*(int *)(iVar2 + 0x10) == iVar3) {
+        return iVar3;
+      }
+      iVar1 = QString::operator<(param_2,(QString *)(iVar3 + -8));
+      if (iVar1 == 0) {
+        return iVar3;
+      }
+      return *(int *)(iVar2 + 0x10);
+    }
+    iVar5 = *(int *)(iVar10 + 0x10);
+    piVar9 = piVar9 + -1;
+  } while( true );
+}
+
+// ===== 0002a528 FUN_0002a528
+
+void FUN_0002a528(void)
+
+{
+  
+  iVar8 = 0x1093c;
+  ppNVar3 = (Node **)QMapData::createData(4);
+  iVar2 = &bss_3bbc4;
+  iVar8 = iVar8 + 0x2a54c;
+  iVar7 = &bss_3bbc4;
+  iVar5 = *(int *)(iVar7 + 0x10);
+  if (*(int *)(iVar5 + 0x3c) != 0) {
+    *(byte *)(ppNVar3 + 0x11) = *(byte *)(ppNVar3 + 0x11) | 1;
+    iVar5 = *(int *)(iVar5 + 4);
+    local_58[0] = ppNVar3;
+    if (iVar5 != *(int *)(iVar7 + 0x10)) {
+      do {
+        iVar4 = QMapData::node_create(ppNVar3,(int)local_58,8);
+        if (iVar4 != 8) {
+          piVar6 = *(int **)(iVar5 + -8);
+          *(int **)(iVar4 + -8) = piVar6;
+        }
+        if (iVar4 != 4) {
+          *(iVar4 + -4) = *(iVar5 + -4);
+        }
+        iVar5 = *(int *)(iVar5 + 4);
+      } while (iVar5 != *(int *)(iVar7 + 0x10));
+    }
+    *(byte *)(ppNVar3 + 0x11) = *(byte *)(ppNVar3 + 0x11) & 0xfe;
+    iVar5 = *(int *)(iVar8 + iVar2 + 0x10);
+  }
+  piVar6 = (int *)(iVar5 + 0x34);
+  if (iVar5 + -1 == 0) {
+    QMap<QString,int>::QMap_QString__int___freeData
+              ((QMap<QString,int> *)(iVar8 + iVar2 + 0x10),*(QMapData **)(iVar8 + iVar2 + 0x10));
+  }
+  *(Node ***)(iVar8 + iVar2 + 0x10) = ppNVar3;
+  return;
+}
+
+// ===== 0002a660 non-virtual thunk to Applet::init()
+
+/* non-virtual thunk to Applet::init() */
+
+void __thiscall Applet::non_virtual_thunk_to_Applet__init(Applet *this)
+
+{
+  Applet__init(this + -8);
+  return;
+}
+
+// ===== 0002a668 Applet::init()
+
+/* Applet::init() */
+
+void __thiscall Applet::Applet__init(Applet *this)
+
+{
+  
+  iVar2 = @QCoreApplication::self;
+  iVar3 = 0x10804 + 0x2a684;
+  *(this + 0xc) = 0xffffffff;
+  *(this + 0x10) = 0xffffffff;
+  if (**(int **)(iVar3 + iVar2) != 0) {
+    QCoreApplication::applicationName();
+    if (**(int **)@QString::codecForCStrings == 0) {
+      local_24 = "Meego Startup Wizard";
+      iVar2 = QString::operator==((QString *)&local_1c,(QLatin1String *)&local_24);
+    }
+    else {
+      QString::fromAscii(&local_20,"Meego Startup Wizard");
+      iVar2 = QString::operator==((QString *)&local_1c,(QString *)&local_20);
+    }
+    if (iVar2 != 0) {
+      TimeZoneModel::TimeZoneModel__instance();
+    }
+  }
+  return;
+}
+
+// ===== 0002a7b0 non-virtual thunk to Applet::partID(QString const&)
+
+/* non-virtual thunk to Applet::partID(QString const&) */
+
+void __thiscall Applet::non_virtual_thunk_to_Applet__partID(Applet *this,QString *param_1)
+
+{
+  Applet__partID(this + -8,param_1);
+  return;
+}
+
+// ===== 0002a7b8 Applet::partID(QString const&)
+
+/* Applet::partID(QString const&) */
+
+int __thiscall Applet::Applet__partID(Applet *this,QString *param_1)
+
+{
+  
+  iVar3 = &bss_3bbc4;
+  iVar5 = 0x106b8 + 0x2a7d0;
+  iVar6 = &bss_3bbc4;
+  if ((*(uint *)(iVar6 + 0x14) & 1) == 0) {
+    iVar4 = __cxa_guard_acquire(iVar6 + 0x14);
+    this = (Applet *)0x0;
+    if (iVar4 != 0) {
+      piVar7 = (int *)(*(int *)@QMapData::shared_null + 0x34);
+      *(int *)(iVar6 + 0x10) = *(int *)@QMapData::shared_null;
+      iVar4 = @data_3ba50;
+      __cxa_guard_release(iVar6 + 0x14);
+      this = (Applet *)
+             __aeabi_atexit(iVar6 + 0x10,*(@QMap<QString, int>::~QMap()),
+                            *(iVar5 + iVar4));
+    }
+  }
+  iVar6 = *(int *)(iVar5 + iVar3 + 0x10);
+  if (*(int *)(iVar6 + 0x3c) == 0) {
+    local_24[0] = QString("Main");
+    local_28 = 1;
+    if (*(int *)(*(int *)(iVar5 + iVar3 + 0x10) + 0x34) != 1) {
+      FUN_0002a528();
+    }
+    pQVar2 = (QMapData *)FUN_0002a440(apNStack_78,(QString *)local_24);
+    if (pQVar2 == *(QMapData **)(iVar5 + iVar3 + 0x10)) {
+      QMap<QString,int>::QMap_QString__int___node_create
+                ((QMap<QString,int> *)(iVar5 + iVar3 + 0x10),pQVar2,apNStack_78,(QString *)local_24,
+                 &local_28);
+    }
+    else {
+      *(int *)(pQVar2 + -4) = local_28;
+    }
+    local_2c = QString("Date");
+    local_30 = 2;
+    if (*(int *)(*(int *)(iVar5 + iVar3 + 0x10) + 0x34) != 1) {
+      FUN_0002a528();
+    }
+    pQVar2 = (QMapData *)FUN_0002a440(apNStack_78,(QString *)&local_2c);
+    if (pQVar2 == *(QMapData **)(iVar5 + iVar3 + 0x10)) {
+      QMap<QString,int>::QMap_QString__int___node_create
+                ((QMap<QString,int> *)(iVar5 + iVar3 + 0x10),pQVar2,apNStack_78,(QString *)&local_2c
+                 ,&local_30);
+    }
+    else {
+      *(int *)(pQVar2 + -4) = local_30;
+    }
+    local_34 = QString("Time");
+    local_38 = 3;
+    if (*(int *)(*(int *)(iVar5 + iVar3 + 0x10) + 0x34) != 1) {
+      FUN_0002a528();
+    }
+    pQVar2 = (QMapData *)FUN_0002a440(apNStack_78,(QString *)&local_34);
+    if (pQVar2 == *(QMapData **)(iVar5 + iVar3 + 0x10)) {
+      QMap<QString,int>::QMap_QString__int___node_create
+                ((QMap<QString,int> *)(iVar5 + iVar3 + 0x10),pQVar2,apNStack_78,(QString *)&local_34
+                 ,&local_38);
+    }
+    else {
+      *(int *)(pQVar2 + -4) = local_38;
+    }
+    local_3c = QString("TimeZone");
+    local_40 = (Applet *)&Elf32_Ehdr_00000000.e_ident_class;
+    if (*(int *)(*(int *)(iVar5 + iVar3 + 0x10) + 0x34) != 1) {
+      FUN_0002a528();
+    }
+    pQVar2 = (QMapData *)FUN_0002a440(apNStack_78,(QString *)&local_3c);
+    if (pQVar2 == *(QMapData **)(iVar5 + iVar3 + 0x10)) {
+      this = (Applet *)
+             QMap<QString,int>::QMap_QString__int___node_create
+                       ((QMap<QString,int> *)(iVar5 + iVar3 + 0x10),pQVar2,apNStack_78,
+                        (QString *)&local_3c,(int *)&local_40);
+    }
+    else {
+      *(Applet **)(pQVar2 + -4) = local_40;
+      this = local_40;
+    }
+    if (iVar6 + -1 == 0) {
+      this = (Applet *)QString::free(local_3c);
+      iVar6 = *(int *)(iVar5 + iVar3 + 0x10);
+    }
+    else {
+      iVar6 = *(int *)(iVar5 + iVar3 + 0x10);
+    }
+  }
+  if (*(int *)(iVar6 + 0x34) != 1) {
+    FUN_0002a528(this);
+  }
+  pQVar2 = (QMapData *)FUN_0002a440(apNStack_78,param_1);
+  if (pQVar2 == *(QMapData **)(iVar5 + iVar3 + 0x10)) {
+    local_48 = 0;
+    pQVar2 = (QMapData *)
+             QMap<QString,int>::QMap_QString__int___node_create
+                       ((QMap<QString,int> *)(iVar5 + iVar3 + 0x10),pQVar2,apNStack_78,param_1,
+                        &local_48);
+  }
+  iVar3 = *(int *)(pQVar2 + -4);
+  if (iVar3 == 0) {
+    QString::toLocal8Bit();
+    qCritical("Requested part name '%s' is unknown and no partId belongs to it. Defaulting to main view.",local_44[3]);
+    if (iVar3 + -1 == 0) {
+      qFree(local_44);
+      iVar3 = 1;
+    }
+    else {
+      iVar3 = 1;
+    }
+  }
+  return iVar3;
+}
+
+// ===== 0002ac8c DcpAppletIf::~DcpAppletIf()
+
+/* DcpAppletIf::~DcpAppletIf() */
+
+void __thiscall DcpAppletIf::DcpAppletIf__D_DcpAppletIf(DcpAppletIf *this)
+
+{
+  *(int *)this = *(int *)(0x101ec + 0x2ac9c + @vtable for DcpAppletIf) + 8;
+  return;
+}
+
+// ===== 0002acc0 DcpAppletIf::init()
+
+/* DcpAppletIf::init() */
+
+void DcpAppletIf::DcpAppletIf__init(void)
+
+{
+  return;
+}
+
+// ===== 0002acd4 DcpAppletIf::constructWidget(int)
+
+/* DcpAppletIf::constructWidget(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructWidget(int param_1)
+
+{
+  return 0;
+}
+
+// ===== 0002acec DcpAppletIf::title() const
+
+/* DcpAppletIf::title() const */
+
+void __thiscall DcpAppletIf::DcpAppletIf__title(DcpAppletIf *this)
+
+{
+  
+  piVar2 = *(int **)(0x1018c + 0x2acfc + @QString::shared_null);
+  *(int **)this = piVar2;
+  return;
+}
+
+// ===== 0002ad30 DcpAppletIf::constructBrief(int)
+
+/* DcpAppletIf::constructBrief(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructBrief(int param_1)
+
+{
+  return 0;
+}
+
+// ===== 0002ad48 DcpAppletIf::partID(QString const&)
+
+/* DcpAppletIf::partID(QString const&) */
+
+undefined4 DcpAppletIf::DcpAppletIf__partID(QString *param_1)
+
+{
+  return 0;
+}
+
+// ===== 0002ad60 DcpAppletIf::interfaceVersion()
+
+/* DcpAppletIf::interfaceVersion() */
+
+undefined4 DcpAppletIf::DcpAppletIf__interfaceVersion(void)
+
+{
+  return 10;
+}
+
+// ===== 0002ad78 DcpAppletIf::constructStylableWidget(int)
+
+/* DcpAppletIf::constructStylableWidget(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructStylableWidget(int param_1)
+
+{
+  return 0;
+}
+
+// ===== 0002ad90 DcpAppletIf::constructSheet(int)
+
+/* DcpAppletIf::constructSheet(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructSheet(int param_1)
+
+{
+  return 0;
+}
+
+// ===== 0002ada8 QMap<QString, int>::node_create(QMapData*, QMapData::Node**, QString const&, int const&)
+
+/* QMap<QString, int>::node_create(QMapData*, QMapData::Node**, QString const&, int const&) */
+
+void __thiscall
+QMap<QString,int>::QMap_QString__int___node_create
+          (QMap<QString,int> *this,QMapData *param_1,Node **param_2,QString *param_3,int *param_4)
+
+{
+  
+  iVar2 = QMapData::node_create((Node **)param_1,(int)param_2,8);
+  if (iVar2 != 8) {
+    piVar3 = *(int **)param_3;
+    *(int **)(iVar2 + -8) = piVar3;
+  }
+  if (iVar2 != 4) {
+    *(int *)(iVar2 + -4) = *param_4;
+  }
+  return;
+}
+
+// ===== 0002ae00 DcpAppletIf::~DcpAppletIf()
+
+/* DcpAppletIf::~DcpAppletIf() */
+
+DcpAppletIf * __thiscall DcpAppletIf::DcpAppletIf__D_DcpAppletIf(DcpAppletIf *this)
+
+{
+  *(int *)this = *(int *)(0x10074 + 0x2ae14 + @vtable for DcpAppletIf) + 8;
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0002ae38 QPointer<QObject>::~QPointer()
+
+/* QPointer<QObject>::~QPointer() */
+
+QPointer<QObject> * __thiscall
+QPointer<QObject>::QPointer_QObject___D_QPointer(QPointer<QObject> *this)
+
+{
+  QMetaObject::removeGuard((QObject **)this);
+  return this;
+}
+
+// ===== 0002ae50 QMap<QString, int>::freeData(QMapData*)
+
+/* QMap<QString, int>::freeData(QMapData*) */
+
+void __thiscall
+QMap<QString,int>::QMap_QString__int___freeData(QMap<QString,int> *this,QMapData *param_1)
+
+{
+  
+  pQVar2 = *(QMapData **)(param_1 + 4);
+  if (param_1 != pQVar2) {
+    do {
+      pQVar5 = *(QMapData **)(pQVar2 + 4);
+      piVar4 = *(int **)(pQVar2 + -8);
+      pQVar2 = pQVar5;
+    } while (param_1 != pQVar5);
+    pQVar2 = param_1;
+  }
+  (*(code *)PTR_continueFreeData_0003b7ec)(pQVar2,8);
+  return;
+}
+
+// ===== 0002aeb0 QMap<QString, int>::~QMap()
+
+/* QMap<QString, int>::~QMap() */
+
+QMap<QString,int> * __thiscall
+QMap<QString,int>::QMap_QString__int___D_QMap(QMap<QString,int> *this)
+
+{
+  
+  if (*(int *)this != 0) {
+    piVar2 = (int *)(*(int *)this + 0x34);
+    if (iVar3 + -1 == 0) {
+      QMap_QString__int___freeData(this,*(QMapData **)this);
+    }
+  }
+  return this;
+}
+

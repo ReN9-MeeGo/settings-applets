@@ -1,0 +1,61 @@
+// ===== 00050e14 NetworkCellWidget::metaObject() const
+
+/* NetworkCellWidget::metaObject() const */
+
+int __thiscall NetworkCellWidget::NetworkCellWidget__metaObject(NetworkCellWidget *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x18794 + 0x50e2c + @NetworkCellWidget::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00050e54 NetworkCellWidget::qt_metacall(QMetaObject::Call, int, void**)
+
+/* NetworkCellWidget::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+NetworkCellWidget::NetworkCellWidget__qt_metacall
+          (NetworkCellWidget *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = SettingsItem::SettingsItem__qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      NetworkCellWidget__switchStateChanged(this,*(bool *)*(param_4 + 4));
+    }
+    else if (iVar1 == 1) {
+      NetworkCellWidget__setSwitchState(this,*(bool *)*(param_4 + 4));
+      return -1;
+    }
+    iVar1 = iVar1 + -2;
+  }
+  return iVar1;
+}
+
+// ===== 00050ec0 NetworkCellWidget::qt_metacast(char const*)
+
+/* NetworkCellWidget::qt_metacast(char const*) */
+
+void __thiscall
+NetworkCellWidget::NetworkCellWidget__qt_metacast(NetworkCellWidget *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x186e8 + 0x50ed8 + "NetworkCellWidget"));
+  if (iVar1 == 0) {
+    return;
+  }
+                    /* WARNING: Could not recover jumptable at 0x00018b48. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*(code *)PTR_SettingsItem__qt_metacast_00069f1c)(this,param_1);
+  return;
+}
+

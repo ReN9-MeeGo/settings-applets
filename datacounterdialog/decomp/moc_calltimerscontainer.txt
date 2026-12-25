@@ -1,0 +1,163 @@
+// ===== 0002750c CallTimersContainer::metaObject() const
+
+/* CallTimersContainer::metaObject() const */
+
+int __thiscall CallTimersContainer::CallTimersContainer__metaObject(CallTimersContainer *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(60132 + 0x27524 + @CallTimersContainer::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0002754c CallTimersContainer::qt_metacall(QMetaObject::Call, int, void**)
+
+/* CallTimersContainer::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+CallTimersContainer::CallTimersContainer__qt_metacall
+          (CallTimersContainer *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = MContainer::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -5;
+      CallTimersContainer__updateTimers(this);
+      break;
+    case 1:
+      puVar2 = *(undefined4 **)(param_4 + 4);
+      iVar1 = iVar1 + -5;
+      CallTimersContainer__updateTimers(this,*puVar2,puVar2[1],puVar2[2],puVar2[3]);
+      break;
+    case 2:
+      iVar1 = iVar1 + -5;
+      CallTimersContainer__clearTimers(this);
+      break;
+    case 3:
+      iVar1 = iVar1 + -5;
+      CallTimersContainer__clearTimersAccepted(this);
+      break;
+    case 4:
+      CallTimersContainer__resetDateChanged(this);
+    default:
+      iVar1 = iVar1 + -5;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 00027600 CallTimersContainer::qt_metacast(char const*)
+
+/* CallTimersContainer::qt_metacast(char const*) */
+
+void __thiscall
+CallTimersContainer::CallTimersContainer__qt_metacast(CallTimersContainer *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(59888 + 0x27618 + "CallTimersContainer"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00036574)(this,param_1);
+  return;
+}
+
+// ===== 0002764c non-virtual thunk to CallTimersContainer::~CallTimersContainer()
+
+/* non-virtual thunk to CallTimersContainer::~CallTimersContainer() */
+
+void __thiscall
+CallTimersContainer::non_virtual_thunk_to_CallTimersContainer__D_CallTimersContainer
+          (CallTimersContainer *this)
+
+{
+  CallTimersContainer__D_CallTimersContainer(this + -0x10);
+  return;
+}
+
+// ===== 00027654 non-virtual thunk to CallTimersContainer::~CallTimersContainer()
+
+/* non-virtual thunk to CallTimersContainer::~CallTimersContainer() */
+
+void __thiscall
+CallTimersContainer::non_virtual_thunk_to_CallTimersContainer__D_CallTimersContainer
+          (CallTimersContainer *this)
+
+{
+  CallTimersContainer__D_CallTimersContainer(this + -8);
+  return;
+}
+
+// ===== 0002765c CallTimersContainer::~CallTimersContainer()
+
+/* CallTimersContainer::~CallTimersContainer() */
+
+CallTimersContainer * __thiscall
+CallTimersContainer::CallTimersContainer__D_CallTimersContainer(CallTimersContainer *this)
+
+{
+  
+  iVar1 = *(int *)(59800 + 0x27670 + @vtable for CallTimersContainer);
+  *(int *)(this + 0x10) = iVar1 + 0x1c0;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x124;
+  QDateTime::~QDateTime((QDateTime *)(this + 0x3c));
+  MContainer::~MContainer((MContainer *)this);
+  return this;
+}
+
+// ===== 000276c4 non-virtual thunk to CallTimersContainer::~CallTimersContainer()
+
+/* non-virtual thunk to CallTimersContainer::~CallTimersContainer() */
+
+void __thiscall
+CallTimersContainer::non_virtual_thunk_to_CallTimersContainer__D_CallTimersContainer
+          (CallTimersContainer *this)
+
+{
+  CallTimersContainer__D_CallTimersContainer(this + -0x10);
+  return;
+}
+
+// ===== 000276cc non-virtual thunk to CallTimersContainer::~CallTimersContainer()
+
+/* non-virtual thunk to CallTimersContainer::~CallTimersContainer() */
+
+void __thiscall
+CallTimersContainer::non_virtual_thunk_to_CallTimersContainer__D_CallTimersContainer
+          (CallTimersContainer *this)
+
+{
+  CallTimersContainer__D_CallTimersContainer(this + -8);
+  return;
+}
+
+// ===== 000276d4 CallTimersContainer::~CallTimersContainer()
+
+/* CallTimersContainer::~CallTimersContainer() */
+
+CallTimersContainer * __thiscall
+CallTimersContainer::CallTimersContainer__D_CallTimersContainer(CallTimersContainer *this)
+
+{
+  
+  iVar1 = *(int *)(59680 + 0x276e8 + @vtable for CallTimersContainer);
+  *(int *)(this + 0x10) = iVar1 + 0x1c0;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x124;
+  QDateTime::~QDateTime((QDateTime *)(this + 0x3c));
+  MContainer::~MContainer((MContainer *)this);
+  operator_delete(this);
+  return this;
+}
+

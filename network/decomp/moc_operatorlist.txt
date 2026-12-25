@@ -1,0 +1,130 @@
+// ===== 000516b8 OperatorListModel::metaObject() const
+
+/* OperatorListModel::metaObject() const */
+
+int __thiscall OperatorListModel::OperatorListModel__metaObject(OperatorListModel *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x17ef0 + 0x516d0 + @OperatorListModel::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 000516f8 OperatorList::metaObject() const
+
+/* OperatorList::metaObject() const */
+
+int __thiscall OperatorList::OperatorList__metaObject(OperatorList *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x17eb0 + 0x51710 + @OperatorList::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00051738 OperatorList::operatorSelected(int)
+
+/* OperatorList::operatorSelected(int) */
+
+void __thiscall OperatorList::OperatorList__operatorSelected_int_(OperatorList *this,int param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_14;
+  local_14 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x17e68 + 0x51758 + @OperatorList::staticMetaObject),0,&local_10);
+  return;
+}
+
+// ===== 00051784 OperatorList::qt_metacall(QMetaObject::Call, int, void**)
+
+/* OperatorList::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+OperatorList::OperatorList__qt_metacall
+          (OperatorList *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = MList::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -4;
+      OperatorList__operatorSelected_int_(this,**(int **)(param_4 + 4));
+      break;
+    case 1:
+      iVar1 = iVar1 + -4;
+      OperatorList__removeSelection(this);
+      break;
+    case 2:
+      iVar1 = iVar1 + -4;
+      OperatorList__select(this,**(int **)(param_4 + 4));
+      break;
+    case 3:
+      OperatorList__operatorClicked_QModelIndex_const__(this,*(QModelIndex **)(param_4 + 4));
+    default:
+      iVar1 = iVar1 + -4;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 00051820 OperatorList::qt_metacast(char const*)
+
+/* OperatorList::qt_metacast(char const*) */
+
+void __thiscall OperatorList::OperatorList__qt_metacast(OperatorList *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x17d88 + 0x51838 + "OperatorList"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00069614)(this,param_1);
+  return;
+}
+
+// ===== 0005186c OperatorListModel::qt_metacall(QMetaObject::Call, int, void**)
+
+/* OperatorListModel::qt_metacall(QMetaObject::Call, int, void**) */
+
+void OperatorListModel::OperatorListModel__qt_metacall(void)
+
+{
+  (*(code *)PTR_qt_metacall_00069ac0)();
+  return;
+}
+
+// ===== 00051880 OperatorListModel::qt_metacast(char const*)
+
+/* OperatorListModel::qt_metacast(char const*) */
+
+void __thiscall
+OperatorListModel::OperatorListModel__qt_metacast(OperatorListModel *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x17d28 + "OperatorList" + 0x51900));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_000697fc)(this,param_1);
+  return;
+}
+

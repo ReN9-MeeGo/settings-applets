@@ -1,0 +1,117 @@
+// ===== 00008288 MyNokiaBusinessLogic::metaObject() const
+
+int MyNokiaBusinessLogic__metaObject(int param_1)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(param_1 + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = 41816 + 0x82a0 + &MyNokiaBusinessLogic::staticMetaObject;
+  }
+}
+
+// ===== 000082c8 MyNokiaBusinessLogic::networkModeChanged(bool)
+
+void MyNokiaBusinessLogic__networkModeChanged(QObject *param_1,undefined1 param_2)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_11;
+  local_11 = param_2;
+  QMetaObject::activate(param_1,(QMetaObject *)(41744 + 0x82e8 + &MyNokiaBusinessLogic::staticMetaObject),2,&local_10);
+  return;
+}
+
+// ===== 00008314 MyNokiaBusinessLogic::smsSentFinished(bool)
+
+void MyNokiaBusinessLogic__smsSentFinished(QObject *param_1,undefined1 param_2)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_11;
+  local_11 = param_2;
+  QMetaObject::activate(param_1,(QMetaObject *)(41668 + 0x8334 + &MyNokiaBusinessLogic::staticMetaObject),1,&local_10);
+  return;
+}
+
+// ===== 00008360 MyNokiaBusinessLogic::changed()
+
+void MyNokiaBusinessLogic__changed(QObject *param_1)
+
+{
+  QMetaObject::activate
+            (param_1,(QMetaObject *)(41600 + 0x8378 + &MyNokiaBusinessLogic::staticMetaObject),0,(void **)0x0);
+  return;
+}
+
+// ===== 00008394 MyNokiaBusinessLogic::qt_metacall(QMetaObject::Call, int, void**)
+
+int MyNokiaBusinessLogic__qt_metacall(undefined4 param_1,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar3 = QObject::qt_metacall();
+  if (iVar3 < 0) {
+    return iVar3;
+  }
+  if (param_2 != 0) {
+    return iVar3;
+  }
+  switch(iVar3) {
+  case 0:
+    MyNokiaBusinessLogic__changed(param_1);
+    break;
+  case 1:
+    MyNokiaBusinessLogic__smsSentFinished(param_1,**(undefined1 **)(param_4 + 4));
+    return iVar3 + -7;
+  case 2:
+    MyNokiaBusinessLogic__networkModeChanged(param_1,**(undefined1 **)(param_4 + 4));
+    return iVar3 + -7;
+  case 3:
+    MyNokiaBusinessLogic__setSubscribed(param_1,**(undefined1 **)(param_4 + 4));
+    return iVar3 + -7;
+  case 4:
+    pDVar5 = (Data *)**(undefined4 **)(param_4 + 8);
+    uVar1 = **(undefined1 **)(param_4 + 4);
+    MyNokiaBusinessLogic__smsSent(param_1,uVar1);
+    if (iVar4 + -1 == 0) {
+      QString::free(pDVar5);
+      return iVar3 + -7;
+    }
+    break;
+  case 5:
+    pDVar5 = (Data *)**(undefined4 **)(param_4 + 4);
+    MyNokiaBusinessLogic__networkModeChanged(param_1);
+    if (iVar4 + -1 == 0) {
+      QString::free(pDVar5);
+      return iVar3 + -7;
+    }
+    break;
+  case 6:
+    MyNokiaBusinessLogic__offlineStateChanged(param_1);
+    return iVar3 + -7;
+  }
+  return iVar3 + -7;
+}
+
+// ===== 0000857c MyNokiaBusinessLogic::qt_metacast(char const*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void MyNokiaBusinessLogic__qt_metacast(undefined4 param_1,char *param_2)
+
+{
+  
+  if (param_2 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,&0xe1a00004 + _UNK_000085c4 + _UNK_000085c0);
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00012824)(param_1,param_2);
+  return;
+}
+

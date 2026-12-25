@@ -1,0 +1,52 @@
+// ===== 0001bdf0 SumWidget::metaObject() const
+
+/* SumWidget::metaObject() const */
+
+int __thiscall SumWidget::SumWidget__metaObject(SumWidget *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(50696 + 0x1be08 + @SumWidget::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0001be30 SumWidget::qt_metacall(QMetaObject::Call, int, void**)
+
+/* SumWidget::qt_metacall(QMetaObject::Call, int, void**) */
+
+int SumWidget::SumWidget__qt_metacall(SumWidget *param_1,int param_2)
+
+{
+  
+  iVar1 = MStylableWidget::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      SumWidget__updateContent(param_1);
+    }
+    iVar1 = iVar1 + -1;
+  }
+  return iVar1;
+}
+
+// ===== 0001be70 SumWidget::qt_metacast(char const*)
+
+/* SumWidget::qt_metacast(char const*) */
+
+void __thiscall SumWidget::SumWidget__qt_metacast(SumWidget *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(50568 + 0x1be88 + "SumWidget"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00028860)(this,param_1);
+  return;
+}
+

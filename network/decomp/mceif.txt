@@ -1,0 +1,1002 @@
+// ===== 0004bf7c MceIf::offlineToBool()
+
+/* MceIf::offlineToBool() */
+
+bool __thiscall MceIf::MceIf__offlineToBool(MceIf *this)
+
+{
+  return *(int *)(this + 0xc) != 0;
+}
+
+// ===== 0004bf9c MceIf::callingToBool()
+
+/* MceIf::callingToBool() */
+
+bool __thiscall MceIf::MceIf__callingToBool(MceIf *this)
+
+{
+  return *(int *)(this + 0x10) != 0;
+}
+
+// ===== 0004bfbc MceIf::initIf()
+
+/* MceIf::initIf() */
+
+void __thiscall MceIf::MceIf__initIf(MceIf *this)
+
+{
+  
+  iVar6 = "void MceIf::initIf()";
+  iVar9 = 0x1d5ec + 0x4bfd4;
+  local_2c = QString("void MceIf::initIf()");
+  mDebugStream(aQStack_30);
+  QDebug::QDebug__D_QDebug((QDebug *)aQStack_30);
+  if (*(int *)(this + 8) != 0) {
+    iVar7 = QDBusAbstractInterface::isValid();
+    if (iVar7 != 0) {
+      return;
+    }
+    if (*(int **)(this + 8) != (int *)0x0) {
+      (**(code **)(**(int **)(this + 8) + 0x10))();
+    }
+    *(this + 8) = 0;
+  }
+  iVar10 = "/com/nokia/mce/request";
+  iVar7 = "com.nokia.mce";
+  local_38 = QString("com.nokia.mce");
+  local_3c = (Data *)QString::fromAscii_helper((iVar9 + iVar10),-1);
+  local_40 = QString("com.nokia.mce.request");
+  QDBusConnection::systemBus();
+  this_00 = operator_new(8);
+  QDBusInterface::QDBusInterface
+            (this_00,(QString *)&local_38,(QString *)&local_3c,(QString *)&local_40,aQStack_34,
+             (QObject *)this);
+  *(QDBusInterface **)(this + 8) = this_00;
+  QDBusConnection::~QDBusConnection(aQStack_34);
+  QDBusConnection::systemBus();
+  local_4c = (Data *)QString::fromAscii_helper((iVar9 + iVar7),-1);
+  iVar10 = "/com/nokia/mce/signal";
+  local_50 = QString("/com/nokia/mce/signal");
+  iVar3 = "com.nokia.mce.signal";
+  local_54 = QString("com.nokia.mce.signal");
+  local_58 = QString("radio_states_ind");
+  local_48 = QString("u");
+  iVar5 = QDBusConnection::connect
+                    (aQStack_44,(QString *)&local_4c,(QString *)&local_50,(QString *)&local_54,
+                     (QString *)&local_58,(QObject *)&local_48,this);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_44);
+  local_5c = (Data *)QString::fromAscii_helper((iVar9 + iVar6),-1);
+  mDebugStream((QString *)&local_60);
+  pQVar4 = local_60;
+  QString::fromAscii(&local_84,"Offline connected:");
+  QTextStream::operator<<(pQVar4,(QString *)&local_84);
+  if (iVar8 + -1 == 0) {
+    QString::free(local_84);
+    QVar1 = local_60[0x14];
+  }
+  else {
+    QVar1 = local_60[0x14];
+  }
+  if (QVar1 != (QTextStream)0x0) {
+    QTextStream::operator<<(local_60,' ');
+  }
+  if (iVar5 == 0) {
+    iVar5 = "false";
+  }
+  else {
+    iVar5 = "true";
+  }
+  QTextStream::operator<<(local_60,(iVar9 + iVar5));
+  if (local_60[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_60,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_60);
+  QDBusConnection::systemBus();
+  local_6c = (Data *)QString::fromAscii_helper((iVar9 + iVar7),-1);
+  local_70 = (Data *)QString::fromAscii_helper((iVar9 + iVar10),-1);
+  local_74 = (Data *)QString::fromAscii_helper((iVar9 + iVar3),-1);
+  local_78 = QString("sig_call_state_ind");
+  local_68 = QString("ss");
+  iVar7 = QDBusConnection::connect
+                    (aQStack_64,(QString *)&local_6c,(QString *)&local_70,(QString *)&local_74,
+                     (QString *)&local_78,(QObject *)&local_68,this);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_64);
+  local_7c = (Data *)QString::fromAscii_helper((iVar9 + iVar6),-1);
+  mDebugStream((QString *)&local_80);
+  pQVar4 = local_80;
+  QString::fromAscii(&local_88,"Calling connected:");
+  QTextStream::operator<<(pQVar4,(QString *)&local_88);
+  if (local_80[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_80,' ');
+  }
+  if (iVar7 == 0) {
+    iVar6 = "false";
+  }
+  else {
+    iVar6 = "true";
+  }
+  QTextStream::operator<<(local_80,(iVar9 + iVar6));
+  if (local_80[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_80,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_80);
+  return;
+}
+
+// ===== 0004c8dc MceIf::setOnline()
+
+/* MceIf::setOnline() */
+
+void __thiscall MceIf::MceIf__setOnline(MceIf *this)
+
+{
+  
+  iVar8 = "void MceIf::initIf()";
+  iVar7 = 0x1cccc + 0x4c8f4;
+  local_30 = (Data *)QString::fromAscii_helper(("void MceIf::initIf()" + 0x18),-1);
+  mDebugStream(aQStack_34);
+  QDebug::QDebug__D_QDebug((QDebug *)aQStack_34);
+  pQVar6 = *(QVariant **)(this + 8);
+  local_3c = QString("req_radio_states_change");
+  QVariant::QVariant(aQStack_90,1);
+  QVariant::QVariant(aQStack_a0,1);
+  local_a8 = 0x80000000;
+  local_b8 = 0x80000000;
+  local_100[0] = 0;
+  local_c8 = 0x80000000;
+  local_b0[0] = 0;
+  local_c0[0] = 0;
+  local_d0[0] = 0;
+  local_e0[0] = 0;
+  local_f0[0] = 0;
+  local_e8 = 0x80000000;
+  local_d8 = 0x80000000;
+  local_f8 = 0x80000000;
+  QDBusAbstractInterface::call
+            (aQStack_38,pQVar6,(QVariant *)&local_3c,aQStack_90,aQStack_a0,(QVariant *)local_b0,
+             (QVariant *)local_c0,(QVariant *)local_d0,(QVariant *)local_e0);
+  QVariant::~QVariant((QVariant *)local_100);
+  QVariant::~QVariant((QVariant *)local_f0);
+  QVariant::~QVariant((QVariant *)local_e0);
+  QVariant::~QVariant((QVariant *)local_d0);
+  QVariant::~QVariant((QVariant *)local_c0);
+  QVariant::~QVariant((QVariant *)local_b0);
+  QVariant::~QVariant(aQStack_a0);
+  QVariant::~QVariant(aQStack_90);
+  iVar5 = QDBusMessage::type();
+  if (iVar5 == 2) {
+    local_40 = (Data *)QString::fromAscii_helper((iVar7 + iVar8 + 0x18),-1);
+    mDebugStream((QString *)&local_44);
+    pQVar3 = local_44;
+    QString::fromAscii(&local_60,"Replied. Wait for status change.");
+    QTextStream::operator<<(pQVar3,(QString *)&local_60);
+    if (iVar8 + -1 == 0) {
+      QString::free(local_60);
+      QVar1 = local_44[0x14];
+    }
+    else {
+      QVar1 = local_44[0x14];
+    }
+    if (QVar1 != (QTextStream)0x0) {
+      QTextStream::operator<<(local_44,' ');
+    }
+    QDebug::QDebug__D_QDebug((QDebug *)&local_44);
+  }
+  else {
+    iVar5 = QDBusMessage::type();
+    if (iVar5 == 3) {
+      local_48 = (Data *)QString::fromAscii_helper((iVar7 + iVar8 + 0x18),-1);
+      pQVar3 = operator_new(0x18);
+      local_74 = 2;
+      QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+      piVar4 = *(int **)@QString::shared_null;
+      *(int **)(pQVar3 + 8) = piVar4;
+      iVar8 = "%1:";
+      pQVar3[0x15] = (QTextStream)0x1;
+      *(pQVar3 + 0xc) = 1;
+      *(pQVar3 + 0x10) = 1;
+      pQVar3[0x14] = (QTextStream)0x1;
+      local_70 = pQVar3;
+      local_64 = (Data *)QString::fromAscii_helper((iVar7 + iVar8),-1);
+      local_2c = 0x20;
+      QString::arg((QString *)&local_68,(int)&local_64,(QChar *)&local_48);
+      QString::toLocal8Bit();
+      pQVar3 = local_70;
+      QString::fromAscii(&local_78,local_6c[3]);
+      QTextStream::operator<<(pQVar3,(QString *)&local_78);
+      if (local_70[0x14] != (QTextStream)0x0) {
+        QTextStream::operator<<(local_70,' ');
+      }
+      *local_6c = iVar8 + -1;
+      local_4c = local_70;
+      QDebug::QDebug__D_QDebug((QDebug *)&local_70);
+      pQVar3 = local_4c;
+      QString::fromAscii(&local_7c,"Can't change offline status! Error:");
+      QTextStream::operator<<(pQVar3,(QString *)&local_7c);
+      if (local_4c[0x14] != (QTextStream)0x0) {
+        QTextStream::operator<<(local_4c,' ');
+      }
+      QDBusMessage::errorName();
+      pQVar3 = (QTextStream *)QTextStream::operator<<(local_4c,'\"');
+      pQVar3 = (QTextStream *)QTextStream::operator<<(pQVar3,(QString *)&local_50);
+      QTextStream::operator<<(pQVar3,'\"');
+      if (local_4c[0x14] != (QTextStream)0x0) {
+        QTextStream::operator<<(local_4c,' ');
+      }
+      QDBusMessage::errorMessage();
+      pQVar3 = (QTextStream *)QTextStream::operator<<(local_4c,'\"');
+      pQVar3 = (QTextStream *)QTextStream::operator<<(pQVar3,(QString *)&local_54);
+      QTextStream::operator<<(pQVar3,'\"');
+      if (local_4c[0x14] != (QTextStream)0x0) {
+        QTextStream::operator<<(local_4c,' ');
+      }
+      QDebug::QDebug__D_QDebug((QDebug *)&local_4c);
+    }
+    else {
+      local_58 = (Data *)QString::fromAscii_helper((iVar7 + iVar8 + 0x18),-1);
+      mDebugStream((QString *)&local_5c);
+      pQVar3 = local_5c;
+      QString::fromAscii(&local_80,"reply type:");
+      QTextStream::operator<<(pQVar3,(QString *)&local_80);
+      if (iVar8 + -1 == 0) {
+        QString::free(local_80);
+        QVar1 = local_5c[0x14];
+      }
+      else {
+        QVar1 = local_5c[0x14];
+      }
+      if (QVar1 != (QTextStream)0x0) {
+        QTextStream::operator<<(local_5c,' ');
+      }
+      iVar8 = QDBusMessage::type();
+      QTextStream::operator<<(local_5c,iVar8);
+      if (local_5c[0x14] != (QTextStream)0x0) {
+        QTextStream::operator<<(local_5c,' ');
+      }
+      QDebug::QDebug__D_QDebug((QDebug *)&local_5c);
+    }
+  }
+  QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_38);
+  return;
+}
+
+// ===== 0004d354 MceIf::checkCalling()
+
+/* MceIf::checkCalling() */
+
+void __thiscall MceIf::MceIf__checkCalling(MceIf *this)
+
+{
+  QList<QVariant> local_58 [4];
+  
+  iVar4 = "void MceIf::initIf()";
+  iVar6 = 0x1c254 + 0x4d36c;
+  local_30 = (Data *)QString::fromAscii_helper(("void MceIf::initIf()" + 0x30),-1);
+  mDebugStream(aQStack_34);
+  QDebug::QDebug__D_QDebug((QDebug *)aQStack_34);
+  MceIf__initIf(this);
+  pQVar9 = *(QVariant **)(this + 8);
+  local_3c = QString("get_call_state");
+  local_98 = 0x80000000;
+  local_a8 = 0x80000000;
+  local_110[0] = 0;
+  local_b8 = 0x80000000;
+  local_c8 = 0x80000000;
+  local_e8 = 0x80000000;
+  local_a0[0] = 0;
+  local_b0[0] = 0;
+  local_c0[0] = 0;
+  local_d0[0] = 0;
+  local_e0[0] = 0;
+  local_f0[0] = 0;
+  local_100[0] = 0;
+  local_d8 = 0x80000000;
+  local_108 = 0x80000000;
+  local_f8 = 0x80000000;
+  QDBusAbstractInterface::call
+            (aQStack_38,pQVar9,(QVariant *)&local_3c,(QVariant *)local_a0,(QVariant *)local_b0,
+             (QVariant *)local_c0,(QVariant *)local_d0,(QVariant *)local_e0,(QVariant *)local_f0);
+  QVariant::~QVariant((QVariant *)local_110);
+  QVariant::~QVariant((QVariant *)local_100);
+  QVariant::~QVariant((QVariant *)local_f0);
+  QVariant::~QVariant((QVariant *)local_e0);
+  QVariant::~QVariant((QVariant *)local_d0);
+  QVariant::~QVariant((QVariant *)local_c0);
+  QVariant::~QVariant((QVariant *)local_b0);
+  QVariant::~QVariant((QVariant *)local_a0);
+  local_40 = QString("active");
+  iVar7 = QDBusMessage::type();
+  if (iVar7 == 3) {
+    local_44 = (Data *)QString::fromAscii_helper((iVar6 + iVar4 + 0x30),-1);
+    pQVar3 = operator_new(0x18);
+    local_78 = 2;
+    QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+    piVar8 = *(int **)@QString::shared_null;
+    *(int **)(pQVar3 + 8) = piVar8;
+    iVar4 = "%1:";
+    pQVar3[0x15] = (QTextStream)0x1;
+    *(pQVar3 + 0xc) = 1;
+    *(pQVar3 + 0x10) = 1;
+    pQVar3[0x14] = (QTextStream)0x1;
+    local_74 = pQVar3;
+    local_68 = (Data *)QString::fromAscii_helper((iVar6 + iVar4),-1);
+    local_2c = 0x20;
+    QString::arg((QString *)&local_6c,(int)&local_68,(QChar *)&local_44);
+    QString::toLocal8Bit();
+    pQVar3 = local_74;
+    QString::fromAscii(&local_7c,local_70[3]);
+    QTextStream::operator<<(pQVar3,(QString *)&local_7c);
+    if (iVar4 + -1 == 0) {
+      QString::free(local_7c);
+      QVar1 = local_74[0x14];
+    }
+    else {
+      QVar1 = local_74[0x14];
+    }
+    if (QVar1 != (QTextStream)0x0) {
+      QTextStream::operator<<(local_74,' ');
+    }
+    *local_70 = iVar4 + -1;
+    local_48 = local_74;
+    QDebug::QDebug__D_QDebug((QDebug *)&local_74);
+    pQVar3 = local_48;
+    QString::fromAscii(&local_80,"Can't get call status! Error:");
+    QTextStream::operator<<(pQVar3,(QString *)&local_80);
+    if (iVar4 + -1 == 0) {
+      QString::free(local_80);
+      QVar1 = local_48[0x14];
+    }
+    else {
+      QVar1 = local_48[0x14];
+    }
+    if (QVar1 != (QTextStream)0x0) {
+      QTextStream::operator<<(local_48,' ');
+    }
+    QDBusMessage::errorName();
+    pQVar3 = (QTextStream *)QTextStream::operator<<(local_48,'\"');
+    pQVar3 = (QTextStream *)QTextStream::operator<<(pQVar3,(QString *)&local_4c);
+    QTextStream::operator<<(pQVar3,'\"');
+    if (local_48[0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(local_48,' ');
+    }
+    QDBusMessage::errorMessage();
+    pQVar3 = (QTextStream *)QTextStream::operator<<(local_48,'\"');
+    pQVar3 = (QTextStream *)QTextStream::operator<<(pQVar3,(QString *)&local_50);
+    QTextStream::operator<<(pQVar3,'\"');
+    if (local_48[0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(local_48,' ');
+    }
+    QDebug::QDebug__D_QDebug((QDebug *)&local_48);
+  }
+  else {
+    iVar7 = QDBusMessage::type();
+    if (iVar7 == 2) {
+      QDBusMessage::arguments();
+      iVar5 = *(int *)(local_54 + 8);
+      iVar7 = *(int *)(local_54 + 0xc);
+      QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)&local_54);
+      if (0 < iVar7 - iVar5) {
+        QDBusMessage::arguments();
+        QVariant::toString();
+        QString::operator=((QString *)&local_40,(QString *)&local_5c);
+        QList<QVariant>::QList_QVariant___D_QList(local_58);
+        goto LAB_0004d730;
+      }
+    }
+    local_60 = (Data *)QString::fromAscii_helper((iVar6 + iVar4 + 0x30),-1);
+    mDebugStream((QString *)&local_64);
+    pQVar3 = local_64;
+    QString::fromAscii(&local_84,"reply type:");
+    QTextStream::operator<<(pQVar3,(QString *)&local_84);
+    if (iVar4 + -1 == 0) {
+      QString::free(local_84);
+      QVar1 = local_64[0x14];
+    }
+    else {
+      QVar1 = local_64[0x14];
+    }
+    if (QVar1 != (QTextStream)0x0) {
+      QTextStream::operator<<(local_64,' ');
+    }
+    iVar4 = QDBusMessage::type();
+    QTextStream::operator<<(local_64,iVar4);
+    if (local_64[0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(local_64,' ');
+    }
+    QDebug::QDebug__D_QDebug((QDebug *)&local_64);
+  }
+LAB_0004d730:
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_88 = "none";
+    iVar4 = QString::operator==((QString *)&local_40,(QLatin1String *)&local_88);
+  }
+  else {
+    QString::fromAscii(&local_8c,"none");
+    iVar4 = QString::operator==((QString *)&local_40,(QString *)&local_8c);
+  }
+  if (iVar4 == 0) {
+    *(this + 0x10) = 1;
+  }
+  else {
+    *(this + 0x10) = 0;
+  }
+  QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_38);
+  return;
+}
+
+// ===== 0004df28 MceIf::doCallingChanged(QString const&, QString const&)
+
+/* MceIf::doCallingChanged(QString const&, QString const&) */
+
+void __thiscall MceIf::MceIf__doCallingChanged(MceIf *this,QString *param_1,QString *param_2)
+
+{
+  
+  iVar6 = 0x1b678 + 0x4df48;
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_38 = "none";
+    iVar3 = QString::operator==(param_1,(QLatin1String *)&local_38);
+  }
+  else {
+    QString::fromAscii(&local_3c,"none");
+    iVar3 = QString::operator==(param_1,(QString *)&local_3c);
+  }
+  iVar5 = "void MceIf::initIf()";
+  *(uint *)(this + 0x10) = (uint)(iVar3 == 0);
+  local_30 = (Data *)QString::fromAscii_helper((iVar5 + 0x4c),-1);
+  pQVar4 = operator_new(0x18);
+  local_50 = 2;
+  QTextStream::QTextStream(pQVar4,pQVar4 + 8);
+  piVar7 = *(int **)@QString::shared_null;
+  *(int **)(pQVar4 + 8) = piVar7;
+  iVar3 = "%1:";
+  pQVar4[0x15] = (QTextStream)0x1;
+  *(pQVar4 + 0x10) = 0;
+  *(pQVar4 + 0xc) = 1;
+  pQVar4[0x14] = (QTextStream)0x1;
+  local_40 = pQVar4;
+  local_4c = (Data *)QString::fromAscii_helper((iVar6 + iVar3),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_48,(int)&local_4c,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar4 = local_40;
+  QString::fromAscii(&local_54,local_44[3]);
+  QTextStream::operator<<(pQVar4,(QString *)&local_54);
+  if (local_40[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_40,' ');
+  }
+  *local_44 = iVar3 + -1;
+  local_34 = local_40;
+  QDebug::QDebug__D_QDebug((QDebug *)&local_40);
+  pQVar4 = (QTextStream *)QTextStream::operator<<(local_34,'\"');
+  pQVar4 = (QTextStream *)QTextStream::operator<<(pQVar4,param_1);
+  QTextStream::operator<<(pQVar4,'\"');
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  pQVar4 = (QTextStream *)QTextStream::operator<<(local_34,'\"');
+  pQVar4 = (QTextStream *)QTextStream::operator<<(pQVar4,param_2);
+  QTextStream::operator<<(pQVar4,'\"');
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  pQVar4 = local_34;
+  QString::fromAscii(&local_58,"m_calling:");
+  QTextStream::operator<<(pQVar4,(QString *)&local_58);
+  if (iVar6 + -1 == 0) {
+    QString::free(local_58);
+    QVar1 = local_34[0x14];
+  }
+  else {
+    QVar1 = local_34[0x14];
+  }
+  if (QVar1 != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QTextStream::operator<<(local_34,*(int *)(this + 0x10));
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_34);
+  bVar2 = (bool)MceIf__callingToBool(this);
+  MceIf__callingChanged(this,bVar2);
+  return;
+}
+
+// ===== 0004e40c MceIf::MceIf(QObject*)
+
+/* MceIf::MceIf(QObject*) */
+
+MceIf * __thiscall MceIf::MceIf__MceIf(MceIf *this,QObject *param_1)
+
+{
+  
+  iVar3 = "void MceIf::initIf()";
+  iVar6 = @vtable for MceIf;
+  iVar7 = 0x1b19c + 0x4e424;
+  QObject::QObject((QObject *)this,param_1);
+  iVar6 = *(int *)(iVar7 + iVar6);
+  *(this + 0xc) = 0xffffffff;
+  *(this + 8) = 0;
+  *(int *)this = iVar6 + 8;
+  *(this + 0x10) = 0xffffffff;
+  local_28 = (Data *)QString::fromAscii_helper((iVar7 + iVar3 + 0x8c),-1);
+  pQVar4 = operator_new(0x18);
+  local_40 = 2;
+  QTextStream::QTextStream(pQVar4,pQVar4 + 8);
+  piVar5 = *(int **)@QString::shared_null;
+  *(int **)(pQVar4 + 8) = piVar5;
+  iVar6 = "%1:";
+  pQVar4[0x15] = (QTextStream)0x1;
+  *(pQVar4 + 0x10) = 0;
+  *(pQVar4 + 0xc) = 1;
+  pQVar4[0x14] = (QTextStream)0x1;
+  local_30 = pQVar4;
+  local_3c = (Data *)QString::fromAscii_helper((iVar7 + iVar6),-1);
+  local_24 = 0x20;
+  QString::arg((QString *)&local_38,(int)&local_3c,(QChar *)&local_28);
+  QString::toLocal8Bit();
+  pQVar4 = local_30;
+  QString::fromAscii(&local_44,local_34[3]);
+  QTextStream::operator<<(pQVar4,(QString *)&local_44);
+  if (iVar6 + -1 == 0) {
+    QString::free(local_44);
+    QVar1 = local_30[0x14];
+  }
+  else {
+    QVar1 = local_30[0x14];
+  }
+  if (QVar1 != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  *local_34 = iVar6 + -1;
+  local_2c = local_30;
+  QDebug::QDebug__D_QDebug((QDebug *)&local_30);
+  QDebug::QDebug__D_QDebug((QDebug *)&local_2c);
+  MceIf__initIf(this);
+  return this;
+}
+
+// ===== 0004e738 MceIf::MceIf(QObject*)
+
+/* MceIf::MceIf(QObject*) */
+
+MceIf * __thiscall MceIf::MceIf__MceIf(MceIf *this,QObject *param_1)
+
+{
+  
+  iVar3 = "void MceIf::initIf()";
+  iVar6 = @vtable for MceIf;
+  iVar7 = 0x1ae70 + 0x4e750;
+  QObject::QObject((QObject *)this,param_1);
+  iVar6 = *(int *)(iVar7 + iVar6);
+  *(this + 0xc) = 0xffffffff;
+  *(this + 8) = 0;
+  *(int *)this = iVar6 + 8;
+  *(this + 0x10) = 0xffffffff;
+  local_28 = (Data *)QString::fromAscii_helper((iVar7 + iVar3 + 0x8c),-1);
+  pQVar4 = operator_new(0x18);
+  local_40 = 2;
+  QTextStream::QTextStream(pQVar4,pQVar4 + 8);
+  piVar5 = *(int **)@QString::shared_null;
+  *(int **)(pQVar4 + 8) = piVar5;
+  iVar6 = "%1:";
+  pQVar4[0x15] = (QTextStream)0x1;
+  *(pQVar4 + 0x10) = 0;
+  *(pQVar4 + 0xc) = 1;
+  pQVar4[0x14] = (QTextStream)0x1;
+  local_30 = pQVar4;
+  local_3c = (Data *)QString::fromAscii_helper((iVar7 + iVar6),-1);
+  local_24 = 0x20;
+  QString::arg((QString *)&local_38,(int)&local_3c,(QChar *)&local_28);
+  QString::toLocal8Bit();
+  pQVar4 = local_30;
+  QString::fromAscii(&local_44,local_34[3]);
+  QTextStream::operator<<(pQVar4,(QString *)&local_44);
+  if (iVar6 + -1 == 0) {
+    QString::free(local_44);
+    QVar1 = local_30[0x14];
+  }
+  else {
+    QVar1 = local_30[0x14];
+  }
+  if (QVar1 != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  *local_34 = iVar6 + -1;
+  local_2c = local_30;
+  QDebug::QDebug__D_QDebug((QDebug *)&local_30);
+  QDebug::QDebug__D_QDebug((QDebug *)&local_2c);
+  MceIf__initIf(this);
+  return this;
+}
+
+// ===== 0004ea64 MceIf::isCalling()
+
+/* MceIf::isCalling() */
+
+void __thiscall MceIf::MceIf__isCalling(MceIf *this)
+
+{
+  
+  iVar4 = 0x1ab40 + 0x4ea80;
+  if (*(int *)(this + 0x10) == -1) {
+    MceIf__checkCalling(this);
+  }
+  local_28 = (Data *)QString::fromAscii_helper(("void MceIf::initIf()" + 0xa4),-1);
+  pQVar3 = operator_new(0x18);
+  local_40 = 2;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  piVar5 = *(int **)@QString::shared_null;
+  *(int **)(pQVar3 + 8) = piVar5;
+  iVar2 = "%1:";
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0xc) = 1;
+  pQVar3[0x14] = (QTextStream)0x1;
+  *(pQVar3 + 0x10) = 0;
+  local_30 = pQVar3;
+  local_3c = (Data *)QString::fromAscii_helper((iVar4 + iVar2),-1);
+  local_24 = 0x20;
+  QString::arg((QString *)&local_38,(int)&local_3c,(QChar *)&local_28);
+  QString::toLocal8Bit();
+  pQVar3 = local_30;
+  QString::fromAscii(&local_44,local_34[3]);
+  QTextStream::operator<<(pQVar3,(QString *)&local_44);
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  *local_34 = iVar4 + -1;
+  local_2c = local_30;
+  QDebug::QDebug__D_QDebug((QDebug *)&local_30);
+  QTextStream::operator<<(local_2c,*(int *)(this + 0x10));
+  if (local_2c[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_2c,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_2c);
+  MceIf__callingToBool(this);
+  return;
+}
+
+// ===== 0004ed8c MceIf::checkOffline()
+
+/* MceIf::checkOffline() */
+
+void __thiscall MceIf::MceIf__checkOffline(MceIf *this)
+
+{
+  
+  iVar7 = "void MceIf::initIf()";
+  iVar8 = 0x1a810 + 0x4edb0;
+  local_34 = (Data *)QString::fromAscii_helper(("void MceIf::initIf()" + 0xbc),-1);
+  pQVar3 = operator_new(0x18);
+  local_74 = 2;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  iVar5 = @QString::shared_null;
+  piVar11 = *(int **)@QString::shared_null;
+  *(int **)(pQVar3 + 8) = piVar11;
+  iVar9 = "%1:";
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0x10) = 0;
+  *(pQVar3 + 0xc) = 1;
+  pQVar3[0x14] = (QTextStream)0x1;
+  local_64 = pQVar3;
+  local_70 = (Data *)QString::fromAscii_helper((iVar8 + iVar9),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_6c,(int)&local_70,(QChar *)&local_34);
+  QString::toLocal8Bit();
+  pQVar3 = local_64;
+  QString::fromAscii(&local_78,local_68[3]);
+  QTextStream::operator<<(pQVar3,(QString *)&local_78);
+  if (local_64[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_64,' ');
+  }
+  *local_68 = iVar4 + -1;
+  local_38 = local_64;
+  QDebug::QDebug__D_QDebug((QDebug *)&local_64);
+  QDebug::QDebug__D_QDebug((QDebug *)&local_38);
+  MceIf__initIf(this);
+  pQVar10 = *(QVariant **)(this + 8);
+  local_29 = 0;
+  local_40 = QString("get_radio_states");
+  local_a0 = 0x80000000;
+  local_b0 = 0x80000000;
+  local_118[0] = 0;
+  local_c0 = 0x80000000;
+  local_d0 = 0x80000000;
+  local_100 = 0x80000000;
+  local_e0 = 0x80000000;
+  local_a8[0] = 0;
+  local_110 = 0x80000000;
+  local_b8[0] = 0;
+  local_c8[0] = 0;
+  local_d8[0] = 0;
+  local_e8[0] = 0;
+  local_f8[0] = 0;
+  local_108[0] = 0;
+  local_f0 = 0x80000000;
+  QDBusAbstractInterface::call
+            (aQStack_3c,pQVar10,(QVariant *)&local_40,(QVariant *)local_a8,(QVariant *)local_b8,
+             (QVariant *)local_c8,(QVariant *)local_d8,(QVariant *)local_e8,(QVariant *)local_f8);
+  QVariant::~QVariant((QVariant *)local_118);
+  QVariant::~QVariant((QVariant *)local_108);
+  QVariant::~QVariant((QVariant *)local_f8);
+  QVariant::~QVariant((QVariant *)local_e8);
+  QVariant::~QVariant((QVariant *)local_d8);
+  QVariant::~QVariant((QVariant *)local_c8);
+  QVariant::~QVariant((QVariant *)local_b8);
+  QVariant::~QVariant((QVariant *)local_a8);
+  local_29 = 0;
+  iVar4 = QDBusMessage::type();
+  if (iVar4 == 3) {
+    local_44 = (Data *)QString::fromAscii_helper((iVar8 + iVar7 + 0xbc),-1);
+    pQVar3 = operator_new(0x18);
+    local_8c = 2;
+    QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+    piVar11 = *(int **)(iVar8 + iVar5);
+    *(int **)(pQVar3 + 8) = piVar11;
+    pQVar3[0x15] = (QTextStream)0x1;
+    *(pQVar3 + 0xc) = 1;
+    *(pQVar3 + 0x10) = 1;
+    pQVar3[0x14] = (QTextStream)0x1;
+    local_88 = pQVar3;
+    local_7c = (Data *)QString::fromAscii_helper((iVar8 + iVar9),-1);
+    local_30 = 0x20;
+    QString::arg((QString *)&local_80,(int)&local_7c,(QChar *)&local_44);
+    QString::toLocal8Bit();
+    pQVar3 = local_88;
+    QString::fromAscii(&local_90,local_84[3]);
+    QTextStream::operator<<(pQVar3,(QString *)&local_90);
+    if (iVar7 + -1 == 0) {
+      QString::free(local_90);
+      QVar1 = local_88[0x14];
+    }
+    else {
+      QVar1 = local_88[0x14];
+    }
+    if (QVar1 != (QTextStream)0x0) {
+      QTextStream::operator<<(local_88,' ');
+    }
+    *local_84 = iVar7 + -1;
+    local_48 = local_88;
+    QDebug::QDebug__D_QDebug((QDebug *)&local_88);
+    pQVar3 = local_48;
+    QString::fromAscii(&local_94,"Can't get offline status! Error:");
+    QTextStream::operator<<(pQVar3,(QString *)&local_94);
+    if (iVar7 + -1 == 0) {
+      QString::free(local_94);
+      QVar1 = local_48[0x14];
+    }
+    else {
+      QVar1 = local_48[0x14];
+    }
+    if (QVar1 != (QTextStream)0x0) {
+      QTextStream::operator<<(local_48,' ');
+    }
+    QDBusMessage::errorName();
+    pQVar3 = (QTextStream *)QTextStream::operator<<(local_48,'\"');
+    pQVar3 = (QTextStream *)QTextStream::operator<<(pQVar3,(QString *)&local_4c);
+    QTextStream::operator<<(pQVar3,'\"');
+    if (local_48[0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(local_48,' ');
+    }
+    QDBusMessage::errorMessage();
+    pQVar3 = (QTextStream *)QTextStream::operator<<(local_48,'\"');
+    pQVar3 = (QTextStream *)QTextStream::operator<<(pQVar3,(QString *)&local_50);
+    QTextStream::operator<<(pQVar3,'\"');
+    if (local_48[0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(local_48,' ');
+    }
+    QDebug::QDebug__D_QDebug((QDebug *)&local_48);
+  }
+  else {
+    iVar5 = QDBusMessage::type();
+    if (iVar5 == 2) {
+      QDBusMessage::arguments();
+      iVar5 = *(int *)(local_54 + 0xc);
+      iVar9 = *(int *)(local_54 + 8);
+      QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)&local_54);
+      if (0 < iVar5 - iVar9) {
+        QDBusMessage::arguments();
+        uVar6 = QVariant::toUInt(*(bool **)(local_58 + *(int *)(local_58 + 8) * 4 + 0x14));
+        QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)&local_58);
+        if ((uVar6 & 1) == 0) {
+          *(this + 0xc) = 1;
+          goto LAB_0004f2dc;
+        }
+        goto LAB_0004f2d0;
+      }
+    }
+    local_5c = (Data *)QString::fromAscii_helper((iVar8 + iVar7 + 0xbc),-1);
+    mDebugStream((QString *)&local_60);
+    pQVar3 = local_60;
+    QString::fromAscii(&local_98,"reply type:");
+    QTextStream::operator<<(pQVar3,(QString *)&local_98);
+    if (iVar7 + -1 == 0) {
+      QString::free(local_98);
+      QVar1 = local_60[0x14];
+    }
+    else {
+      QVar1 = local_60[0x14];
+    }
+    if (QVar1 != (QTextStream)0x0) {
+      QTextStream::operator<<(local_60,' ');
+    }
+    iVar7 = QDBusMessage::type();
+    QTextStream::operator<<(local_60,iVar7);
+    if (local_60[0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(local_60,' ');
+    }
+    QDebug::QDebug__D_QDebug((QDebug *)&local_60);
+  }
+LAB_0004f2d0:
+  *(this + 0xc) = 0;
+LAB_0004f2dc:
+  QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_3c);
+  return;
+}
+
+// ===== 0004fa40 MceIf::isOffline()
+
+/* MceIf::isOffline() */
+
+void __thiscall MceIf::MceIf__isOffline(MceIf *this)
+
+{
+  
+  iVar4 = 0x19b64 + 0x4fa5c;
+  if (*(int *)(this + 0xc) == -1) {
+    MceIf__checkOffline(this);
+  }
+  local_28 = (Data *)QString::fromAscii_helper(("void MceIf::initIf()" + 0xd8),-1);
+  pQVar3 = operator_new(0x18);
+  local_40 = 2;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  piVar5 = *(int **)@QString::shared_null;
+  *(int **)(pQVar3 + 8) = piVar5;
+  iVar2 = "%1:";
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0xc) = 1;
+  pQVar3[0x14] = (QTextStream)0x1;
+  *(pQVar3 + 0x10) = 0;
+  local_30 = pQVar3;
+  local_3c = (Data *)QString::fromAscii_helper((iVar4 + iVar2),-1);
+  local_24 = 0x20;
+  QString::arg((QString *)&local_38,(int)&local_3c,(QChar *)&local_28);
+  QString::toLocal8Bit();
+  pQVar3 = local_30;
+  QString::fromAscii(&local_44,local_34[3]);
+  QTextStream::operator<<(pQVar3,(QString *)&local_44);
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  *local_34 = iVar4 + -1;
+  local_2c = local_30;
+  QDebug::QDebug__D_QDebug((QDebug *)&local_30);
+  QTextStream::operator<<(local_2c,*(int *)(this + 0xc));
+  if (local_2c[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_2c,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_2c);
+  MceIf__offlineToBool(this);
+  return;
+}
+
+// ===== 0004fd68 MceIf::doOfflineChanged(unsigned int)
+
+/* MceIf::doOfflineChanged(unsigned int) */
+
+void __thiscall MceIf::MceIf__doOfflineChanged(MceIf *this,uint param_1)
+
+{
+  
+  iVar3 = "void MceIf::initIf()";
+  iVar4 = 0x1983c + 0x4fd84;
+  *(uint *)(this + 0xc) = (uint)((param_1 & 1) != 0);
+  local_30 = (Data *)QString::fromAscii_helper((iVar4 + iVar3 + 0xf0),-1);
+  pQVar2 = operator_new(0x18);
+  local_48 = 2;
+  QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+  piVar5 = *(int **)@QString::shared_null;
+  *(int **)(pQVar2 + 8) = piVar5;
+  iVar3 = "%1:";
+  pQVar2[0x15] = (QTextStream)0x1;
+  *(pQVar2 + 0xc) = 1;
+  pQVar2[0x14] = (QTextStream)0x1;
+  *(pQVar2 + 0x10) = 0;
+  local_38 = pQVar2;
+  local_44 = (Data *)QString::fromAscii_helper((iVar4 + iVar3),-1);
+  local_2c = 0x20;
+  QString::arg((QString *)&local_40,(int)&local_44,(QChar *)&local_30);
+  QString::toLocal8Bit();
+  pQVar2 = local_38;
+  QString::fromAscii(&local_4c,local_3c[3]);
+  QTextStream::operator<<(pQVar2,(QString *)&local_4c);
+  if (local_38[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_38,' ');
+  }
+  *local_3c = iVar3 + -1;
+  local_34 = local_38;
+  QDebug::QDebug__D_QDebug((QDebug *)&local_38);
+  pQVar2 = local_34;
+  QString::fromAscii(&local_50,"Bit mask:");
+  QTextStream::operator<<(pQVar2,(QString *)&local_50);
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QTextStream::operator<<(local_34,param_1);
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  pQVar2 = local_34;
+  QString::fromAscii(&local_54,"m_offline:");
+  QTextStream::operator<<(pQVar2,(QString *)&local_54);
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QTextStream::operator<<(local_34,*(int *)(this + 0xc));
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_34);
+  bVar1 = (bool)MceIf__offlineToBool(this);
+  MceIf__offlineChanged(this,bVar1);
+  return;
+}
+
+// ===== 000501cc QList<QVariant>::~QList()
+
+/* QList<QVariant>::~QList() */
+
+QList<QVariant> * __thiscall QList<QVariant>::QList_QVariant___D_QList(QList<QVariant> *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  if (piVar3 == (int *)0x0) {
+    return this;
+  }
+  if (iVar2 + -1 != 0) {
+    return this;
+  }
+  piVar7 = *(int **)this;
+  piVar6 = piVar7 + piVar7[2] + 5;
+  piVar3 = piVar7 + piVar7[3] + 5;
+  if (piVar6 != piVar3) {
+    pQVar5 = (QVariant *)piVar3[-1];
+    if (pQVar5 != (QVariant *)0x0) {
+      QVariant::~QVariant(pQVar5);
+      operator_delete(pQVar5);
+    }
+    piVar4 = piVar3 + -1;
+    if (piVar6 != piVar4) {
+      if (((int)piVar3 + (-4 - (int)piVar6)) * 0x20000000 < 0) {
+        pQVar5 = (QVariant *)piVar3[-2];
+        if (pQVar5 != (QVariant *)0x0) {
+          QVariant::~QVariant(pQVar5);
+          operator_delete(pQVar5);
+        }
+        piVar4 = piVar3 + -2;
+        if (piVar6 == piVar4) goto LAB_000502cc;
+      }
+      do {
+        pQVar5 = (QVariant *)piVar4[-1];
+        if (pQVar5 != (QVariant *)0x0) {
+          QVariant::~QVariant(pQVar5);
+          operator_delete(pQVar5);
+        }
+        pQVar5 = (QVariant *)piVar4[-2];
+        if (pQVar5 != (QVariant *)0x0) {
+          QVariant::~QVariant(pQVar5);
+          operator_delete(pQVar5);
+        }
+        piVar4 = piVar4 + -2;
+      } while (piVar6 != piVar4);
+    }
+  }
+LAB_000502cc:
+  if (*piVar7 == 0) {
+    qFree(piVar7);
+  }
+  return this;
+}
+

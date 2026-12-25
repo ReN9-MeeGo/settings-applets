@@ -1,0 +1,70 @@
+// ===== 000560ec CallBrief::metaObject() const
+
+/* CallBrief::metaObject() const */
+
+int __thiscall CallBrief::CallBrief__metaObject(CallBrief *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x1981c + 0x56104 + @CallBrief::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0005612c CallBrief::qt_metacall(QMetaObject::Call, int, void**)
+
+/* CallBrief::qt_metacall(QMetaObject::Call, int, void**) */
+
+void CallBrief::CallBrief__qt_metacall(void)
+
+{
+  (*(code *)PTR_qt_metacall_0006fc78)();
+  return;
+}
+
+// ===== 00056140 CallBrief::qt_metacast(char const*)
+
+/* CallBrief::qt_metacast(char const*) */
+
+void __thiscall CallBrief::CallBrief__qt_metacast(CallBrief *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x197c8 + 0x56158 + "CallBrief"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00070018)(this,param_1);
+  return;
+}
+
+// ===== 0005618c CallBrief::~CallBrief()
+
+/* CallBrief::~CallBrief() */
+
+CallBrief * __thiscall CallBrief::CallBrief__D_CallBrief(CallBrief *this)
+
+{
+  *(int *)this = *(int *)(0x19780 + 0x561a0 + @vtable for CallBrief) + 8;
+  DcpBrief::~DcpBrief((DcpBrief *)this);
+  return this;
+}
+
+// ===== 000561c4 CallBrief::~CallBrief()
+
+/* CallBrief::~CallBrief() */
+
+CallBrief * __thiscall CallBrief::CallBrief__D_CallBrief(CallBrief *this)
+
+{
+  *(int *)this = *(int *)(0x19748 + 0x561d8 + @vtable for CallBrief) + 8;
+  DcpBrief::~DcpBrief((DcpBrief *)this);
+  operator_delete(this);
+  return this;
+}
+

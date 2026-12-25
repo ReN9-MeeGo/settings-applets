@@ -1,0 +1,236 @@
+// ===== 0001b2dc FUN_0001b2dc
+
+void FUN_0001b2dc(void)
+
+{
+  
+  iVar5 = 53532 + 0x1b2f4;
+  uVar2 = QString::fromAscii_helper("/home/user/",-1);
+  iVar1 = &bss_28bb0;
+  uVar3 = *(@QString::~QString());
+  uVar4 = *@data_28b74;
+  *&bss_28bb0 = uVar2;
+  __aeabi_atexit(iVar5 + iVar1,uVar3,uVar4);
+  return;
+}
+
+// ===== 0001b334 StorageAppletUtils::getStorageUsage(QString const&, unsigned long long&, unsigned long long&)
+
+/* StorageAppletUtils::getStorageUsage(QString const&, unsigned long long&, unsigned long long&) */
+
+void StorageAppletUtils::StorageAppletUtils__getStorageUsage
+               (QString *param_1,ulonglong *param_2,ulonglong *param_3)
+
+{
+  
+  QString::toLocal8Bit();
+  iVar6 = 53412 + 0x1b36c;
+  statfs(local_24[3],&sStack_64);
+  iVar4 = "please panic here";
+  if ((sStack_64.f_bsize & 0x3ffU) != 0) {
+    piVar2 = (int *)__cxa_allocate_exception(4);
+    uVar3 = *@typeinfo for char const*;
+    *piVar2 = iVar6 + iVar4;
+                    /* WARNING: Subroutine does not return */
+    __cxa_throw(piVar2,uVar3,0);
+  }
+  uVar5 = (uint)((ulonglong)(uint)sStack_64.f_bsize * (ulonglong)sStack_64.f_blocks);
+  uVar7 = (uint)((ulonglong)(uint)sStack_64.f_bsize * (ulonglong)sStack_64.f_bavail);
+  iVar6 = sStack_64.f_blocks * (sStack_64.f_bsize >> 0x1f) +
+          (int)((ulonglong)(uint)sStack_64.f_bsize * (ulonglong)sStack_64.f_blocks >> 0x20);
+  *(uint *)param_2 = uVar5;
+  *(int *)((int)param_2 + 4) = iVar6;
+  *(uint *)param_3 = uVar5 - uVar7;
+  *(__fsblkcnt_t *)((int)param_3 + 4) =
+       iVar6 - (sStack_64.f_bavail * (sStack_64.f_bsize >> 0x1f) +
+                (int)((ulonglong)(uint)sStack_64.f_bsize * (ulonglong)sStack_64.f_bavail >> 0x20) +
+               (uint)(uVar5 < uVar7));
+  return;
+}
+
+// ===== 0001b410 FUN_0001b410
+
+void FUN_0001b410(undefined4 *param_1)
+
+{
+  
+  iVar7 = &bss_28bb0;
+  iVar9 = 53224 + 0x1b428;
+  iVar10 = &bss_28bb0;
+  piVar4 = *(int **)(iVar10 + 4);
+  if (*piVar4 == 1) {
+    piVar4 = (int *)*param_1;
+    puVar12 = QListData::append();
+    *puVar12 = piVar4;
+  }
+  else {
+    local_2c[0] = 0x7fffffff;
+    iVar16 = piVar4[2];
+    pDVar2 = (Data *)QListData::detach_grow((int *)(iVar10 + 4),(int)local_2c);
+    iVar5 = *(int *)(iVar10 + 4);
+    piVar4 = piVar4 + iVar16 + 5;
+    iVar10 = local_2c[0] * 4;
+    iVar16 = *(int *)(iVar5 + 8) + 4;
+    iVar13 = iVar5 + iVar16 * 4;
+    piVar14 = (int *)(iVar13 + 4);
+    piVar11 = piVar14 + local_2c[0];
+    if (piVar14 != piVar11) {
+      if (piVar14 != (int *)0x0) {
+        piVar6 = (int *)*piVar4;
+        *piVar14 = (int)piVar6;
+      }
+      piVar6 = (int *)(iVar13 + 8);
+      iVar10 = 4;
+      if (piVar11 != piVar6) {
+        if (-1 < ((int)piVar11 + (-4 - (int)piVar14)) * 0x20000000) goto LAB_0001b4e0;
+        while( true ) {
+          if (piVar6 != (int *)0x0) {
+            piVar17 = *(int **)((int)piVar4 + iVar10);
+            *(int **)((int)piVar14 + iVar10) = piVar17;
+          }
+          piVar6 = piVar6 + 1;
+          iVar10 = iVar10 + 4;
+          if (piVar11 == piVar6) break;
+LAB_0001b4e0:
+          if (piVar6 != (int *)0x0) {
+            piVar17 = *(int **)((int)piVar4 + iVar10);
+            *(int **)((int)piVar14 + iVar10) = piVar17;
+          }
+          piVar6 = piVar6 + 1;
+          iVar10 = iVar10 + 4;
+        }
+      }
+      iVar5 = *(int *)(iVar9 + iVar7 + 4);
+      iVar10 = local_2c[0] << 2;
+      iVar16 = *(int *)(iVar5 + 8) + 4;
+    }
+    iVar16 = iVar5 + iVar16 * 4 + local_2c[0] * 4;
+    puVar15 = (iVar16 + 8);
+    puVar12 = (iVar5 + *(int *)(iVar5 + 0xc) * 4 + 0x14);
+    if (puVar15 != puVar12) {
+      puVar8 = ((int)piVar4 + iVar10);
+      if (puVar15 != 0x0) {
+        piVar4 = (int *)*puVar8;
+        *puVar15 = piVar4;
+      }
+      puVar3 = (iVar16 + 0xc);
+      iVar10 = 4;
+      if (puVar12 != puVar3) {
+        if (-1 < ((int)puVar12 + (-4 - (int)puVar15)) * 0x20000000) goto LAB_0001b5cc;
+        while( true ) {
+          if (puVar3 != 0x0) {
+            piVar4 = *(int **)((int)puVar8 + iVar10);
+            *(int **)((int)puVar15 + iVar10) = piVar4;
+          }
+          puVar3 = puVar3 + 1;
+          iVar10 = iVar10 + 4;
+          if (puVar12 == puVar3) break;
+LAB_0001b5cc:
+          if (puVar3 != 0x0) {
+            piVar4 = *(int **)((int)puVar8 + iVar10);
+            *(int **)((int)puVar15 + iVar10) = piVar4;
+          }
+          puVar3 = puVar3 + 1;
+          iVar10 = iVar10 + 4;
+        }
+      }
+    }
+    if (iVar10 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)(iVar9 + iVar7 + 4),pDVar2);
+    }
+    iVar7 = *(int *)(iVar9 + iVar7 + 4);
+    iVar7 = iVar7 + *(int *)(iVar7 + 8) * 4 + 0x14;
+    if (iVar7 + local_2c[0] * 4 != 0) {
+      piVar4 = (int *)*param_1;
+      *(int **)(iVar7 + local_2c[0] * 4) = piVar4;
+    }
+  }
+  return;
+}
+
+// ===== 0001b6f8 StorageAppletUtils::dataContainerList()
+
+/* StorageAppletUtils::dataContainerList() */
+
+StorageAppletUtils * __thiscall
+StorageAppletUtils::StorageAppletUtils__dataContainerList(StorageAppletUtils *this)
+
+{
+  
+  iVar6 = &bss_28bb0;
+  iVar5 = 52480 + 0x1b710;
+  iVar8 = &bss_28bb0;
+  if ((*(uint *)(iVar8 + 8) & 1) == 0) {
+    iVar9 = __cxa_guard_acquire(iVar8 + 8);
+    if (iVar9 == 0) goto LAB_0001b724;
+    piVar4 = *(int **)@QListData::shared_null;
+    *(int **)(iVar8 + 4) = piVar4;
+    __cxa_guard_release(iVar8 + 8);
+    __aeabi_atexit(iVar8 + 4,*(@QStringList::~QStringList()),
+                   *@data_28b74);
+    iVar8 = *(int *)(iVar5 + iVar6 + 4);
+    if (*(int *)(iVar8 + 0xc) != *(int *)(iVar8 + 8)) goto LAB_0001b73c;
+  }
+  else {
+LAB_0001b724:
+    iVar8 = *(int *)(iVar5 + iVar6 + 4);
+    if (*(int *)(iVar8 + 0xc) != *(int *)(iVar8 + 8)) goto LAB_0001b73c;
+  }
+  local_2c[0] = *(Data **)(iVar5 + iVar6);
+  QString::fromAscii(&local_3c,".");
+  QString::append((QString *)local_2c);
+  FUN_0001b410((QString *)local_2c);
+  QDesktopServices::storageLocation(&local_30,9);
+  FUN_0001b410(&local_30);
+  QDesktopServices::storageLocation(&local_34,10);
+  FUN_0001b410(&local_34);
+  local_38 = *(Data **)(iVar5 + iVar6);
+  QString::fromAscii(&local_40,".config/");
+  QString::append((QString *)&local_38);
+  FUN_0001b410((QString *)&local_38);
+LAB_0001b73c:
+  piVar4 = *(int **)(iVar5 + iVar6 + 4);
+  *(int **)this = piVar4;
+  iVar6 = *(int *)this;
+  if ((*(byte *)(iVar6 + 0x10) & 1) == 0) {
+    iVar8 = *(int *)(iVar6 + 8);
+    pDVar2 = (Data *)QListData::detach((int)this);
+    iVar5 = *(int *)this;
+    iVar9 = iVar5 + *(int *)(iVar5 + 8) * 4;
+    puVar10 = (iVar9 + 0x14);
+    puVar11 = (iVar5 + *(int *)(iVar5 + 0xc) * 4 + 0x14);
+    if (puVar10 != puVar11) {
+      puVar7 = (iVar6 + iVar8 * 4 + 0x14);
+      if (puVar10 != 0x0) {
+        piVar4 = (int *)*puVar7;
+        *puVar10 = piVar4;
+      }
+      puVar3 = (iVar9 + 0x18);
+      iVar6 = 4;
+      if (puVar11 != puVar3) {
+        if (-1 < ((int)puVar11 + (-4 - (int)puVar10)) * 0x20000000) goto LAB_0001b808;
+        while( true ) {
+          if (puVar3 != 0x0) {
+            piVar4 = *(int **)((int)puVar7 + iVar6);
+            *(int **)((int)puVar10 + iVar6) = piVar4;
+          }
+          puVar3 = puVar3 + 1;
+          iVar6 = iVar6 + 4;
+          if (puVar11 == puVar3) break;
+LAB_0001b808:
+          if (puVar3 != 0x0) {
+            piVar4 = *(int **)((int)puVar7 + iVar6);
+            *(int **)((int)puVar10 + iVar6) = piVar4;
+          }
+          puVar3 = puVar3 + 1;
+          iVar6 = iVar6 + 4;
+        }
+      }
+    }
+    if (iVar6 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)this,pDVar2);
+    }
+  }
+  return this;
+}
+

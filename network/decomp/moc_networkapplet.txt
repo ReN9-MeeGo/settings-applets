@@ -1,0 +1,141 @@
+// ===== 00052a00 NetworkApplet::metaObject() const
+
+/* NetworkApplet::metaObject() const */
+
+int __thiscall NetworkApplet::NetworkApplet__metaObject(NetworkApplet *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x16ba8 + 0x52a18 + @NetworkApplet::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00052a40 NetworkApplet::qt_metacall(QMetaObject::Call, int, void**)
+
+/* NetworkApplet::qt_metacall(QMetaObject::Call, int, void**) */
+
+void NetworkApplet::NetworkApplet__qt_metacall(void)
+
+{
+  QObject::qt_metacall();
+  return;
+}
+
+// ===== 00052a54 NetworkApplet::qt_metacast(char const*)
+
+/* NetworkApplet::qt_metacast(char const*) */
+
+NetworkApplet * __thiscall
+NetworkApplet::NetworkApplet__qt_metacast(NetworkApplet *this,char *param_1)
+
+{
+  
+  iVar3 = 0x16b4c + 0x52a74;
+  if (param_1 == 0x0) {
+    return (NetworkApplet *)0x0;
+  }
+  iVar2 = strcmp(param_1,"NetworkApplet");
+  if (iVar2 == 0) {
+    return this;
+  }
+  iVar2 = strcmp(param_1,"DcpAppletIf");
+  if ((iVar2 == 0) || (iVar3 = strcmp(param_1,"com.nokia.m.core.DcpAppletIf/1.0"), iVar3 == 0)) {
+    return this + 8;
+  }
+  pNVar1 = (NetworkApplet *)(*(code *)PTR_qt_metacast_00069d88)(this,param_1);
+  return pNVar1;
+}
+
+// ===== 00052ae4 non-virtual thunk to NetworkApplet::viewMenuItems()
+
+/* non-virtual thunk to NetworkApplet::viewMenuItems() */
+
+void __thiscall
+NetworkApplet::non_virtual_thunk_to_NetworkApplet__viewMenuItems(NetworkApplet *this)
+
+{
+  NetworkApplet__viewMenuItems(this);
+  return;
+}
+
+// ===== 00052aec NetworkApplet::viewMenuItems()
+
+/* NetworkApplet::viewMenuItems() */
+
+void __thiscall NetworkApplet::NetworkApplet__viewMenuItems(NetworkApplet *this)
+
+{
+  
+  piVar2 = *(int **)(0x16ac4 + 0x52afc + @QVectorData::shared_null);
+  *(int **)this = piVar2;
+  return;
+}
+
+// ===== 00052b30 non-virtual thunk to NetworkApplet::~NetworkApplet()
+
+/* non-virtual thunk to NetworkApplet::~NetworkApplet() */
+
+void __thiscall
+NetworkApplet::non_virtual_thunk_to_NetworkApplet__D_NetworkApplet(NetworkApplet *this)
+
+{
+  NetworkApplet__D_NetworkApplet(this + -8);
+  return;
+}
+
+// ===== 00052b38 NetworkApplet::~NetworkApplet()
+
+/* NetworkApplet::~NetworkApplet() */
+
+NetworkApplet * __thiscall NetworkApplet::NetworkApplet__D_NetworkApplet(NetworkApplet *this)
+
+{
+  
+  iVar2 = 0x16a70 + 0x52b50;
+  iVar1 = *(int *)@vtable for NetworkApplet;
+  *(int *)(this + 8) = iVar1 + 0x54;
+  *(int *)this = iVar1 + 8;
+  QMetaObject::removeGuard((QObject **)(this + 0x14));
+  QMetaObject::removeGuard((QObject **)(this + 0x10));
+  QMetaObject::removeGuard((QObject **)(this + 0xc));
+  *(int *)(this + 8) = *(int *)@vtable for DcpAppletIf + 8;
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00052bf4 non-virtual thunk to NetworkApplet::~NetworkApplet()
+
+/* non-virtual thunk to NetworkApplet::~NetworkApplet() */
+
+void __thiscall
+NetworkApplet::non_virtual_thunk_to_NetworkApplet__D_NetworkApplet(NetworkApplet *this)
+
+{
+  NetworkApplet__D_NetworkApplet(this + -8);
+  return;
+}
+
+// ===== 00052bfc NetworkApplet::~NetworkApplet()
+
+/* NetworkApplet::~NetworkApplet() */
+
+NetworkApplet * __thiscall NetworkApplet::NetworkApplet__D_NetworkApplet(NetworkApplet *this)
+
+{
+  
+  iVar2 = 0x169ac + 0x52c14;
+  iVar1 = *(int *)@vtable for NetworkApplet;
+  *(int *)(this + 8) = iVar1 + 0x54;
+  *(int *)this = iVar1 + 8;
+  QMetaObject::removeGuard((QObject **)(this + 0x14));
+  QMetaObject::removeGuard((QObject **)(this + 0x10));
+  QMetaObject::removeGuard((QObject **)(this + 0xc));
+  *(int *)(this + 8) = *(int *)@vtable for DcpAppletIf + 8;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+

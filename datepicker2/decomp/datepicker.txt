@@ -1,0 +1,5248 @@
+// ===== 488f63fc DatePicker::firstDayOfWeek() const
+
+/* DatePicker::firstDayOfWeek() const */
+
+undefined4 __thiscall DatePicker::DatePicker__firstDayOfWeek(DatePicker *this)
+
+{
+  return *(*(int *)(this + 0x20) + 0x24);
+}
+
+// ===== 488f6418 DatePicker::workingDay(int) const
+
+/* DatePicker::workingDay(int) const */
+
+uint __thiscall DatePicker::DatePicker__workingDay(DatePicker *this,int param_1)
+
+{
+  return (int)(uint)*(byte *)(*(int *)(*(int *)(*(int *)(this + 0x20) + 0x4c) + 0xc) +
+                              (param_1 >> 3) + 1) >> (param_1 & 7U) & 1;
+}
+
+// ===== 488f644c DatePicker::selectedDay() const
+
+/* DatePicker::selectedDay() const */
+
+undefined4 __thiscall DatePicker::DatePicker__selectedDay(DatePicker *this)
+
+{
+  return *(*(int *)(this + 0x20) + 8);
+}
+
+// ===== 488f6468 DatePicker::weekDayNamesVisible()
+
+/* DatePicker::weekDayNamesVisible() */
+
+undefined1 __thiscall DatePicker::DatePicker__weekDayNamesVisible(DatePicker *this)
+
+{
+  return *(undefined1 *)(*(int *)(this + 0x20) + 0x28);
+}
+
+// ===== 488f6484 DatePicker::setWeekDayNamesVisible(bool)
+
+/* DatePicker::setWeekDayNamesVisible(bool) */
+
+void __thiscall DatePicker::DatePicker__setWeekDayNamesVisible(DatePicker *this,bool param_1)
+
+{
+  *(bool *)(*(int *)(this + 0x20) + 0x28) = param_1;
+  return;
+}
+
+// ===== 488f64a0 DatePicker::weekNumbersVisible()
+
+/* DatePicker::weekNumbersVisible() */
+
+undefined1 __thiscall DatePicker::DatePicker__weekNumbersVisible(DatePicker *this)
+
+{
+  return *(undefined1 *)(*(int *)(this + 0x20) + 0x29);
+}
+
+// ===== 488f64bc DatePicker::setWeekNumbersVisible(bool)
+
+/* DatePicker::setWeekNumbersVisible(bool) */
+
+void __thiscall DatePicker::DatePicker__setWeekNumbersVisible(DatePicker *this,bool param_1)
+
+{
+  *(bool *)(*(int *)(this + 0x20) + 0x29) = param_1;
+  return;
+}
+
+// ===== 488f64d8 DatePicker::hideMonthDialog()
+
+/* DatePicker::hideMonthDialog() */
+
+void __thiscall DatePicker::DatePicker__hideMonthDialog(DatePicker *this)
+
+{
+  if (*(int **)(*(int *)(this + 0x20) + 0x44) == (int *)0x0) {
+    return;
+  }
+  (**(code **)(**(int **)(*(int *)(this + 0x20) + 0x44) + 0x118))();
+  return;
+}
+
+// ===== 488f6500 DatePicker::prevMonth()
+
+/* DatePicker::prevMonth() */
+
+void __thiscall DatePicker::DatePicker__prevMonth(DatePicker *this)
+
+{
+  (**(code **)(**(int **)(*(int *)(this + 0x20) + 0x38) + 0x130))
+            (*(int **)(*(int *)(this + 0x20) + 0x38),1,1);
+  return;
+}
+
+// ===== 488f6528 DatePicker::nextMonth()
+
+/* DatePicker::nextMonth() */
+
+void __thiscall DatePicker::DatePicker__nextMonth(DatePicker *this)
+
+{
+  (**(code **)(**(int **)(*(int *)(this + 0x20) + 0x38) + 0x130))
+            (*(int **)(*(int *)(this + 0x20) + 0x38),0,1);
+  return;
+}
+
+// ===== 488f6550 MonthListItem::metaObject() const
+
+int MonthListItem__metaObject(int param_1)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(param_1 + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = 0x239d8 + 0x488f6568 + &MonthListItem::staticMetaObject;
+  }
+  return iVar1;
+}
+
+// ===== 488f6590 MonthListItem::qt_metacall(QMetaObject::Call, int, void**)
+
+void MonthListItem__qt_metacall(void)
+
+{
+  MBasicListItem::qt_metacall();
+  return;
+}
+
+// ===== 488f65a4 MonthListItem::qt_metacast(char const*)
+
+void MonthListItem__qt_metacast(char *param_1,char *param_2)
+
+{
+  
+  if (param_2 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,(0x23984 + 0x488f65bc + "MonthListItem"));
+  if (iVar1 == 0) {
+    return;
+  }
+  MBasicListItem::qt_metacast(param_1);
+  return;
+}
+
+// ===== 488f65f0 DatePicker::setHighlighter(DatePickerHighlighter*)
+
+/* DatePicker::setHighlighter(DatePickerHighlighter*) */
+
+void __thiscall
+DatePicker::DatePicker__setHighlighter(DatePicker *this,DatePickerHighlighter *param_1)
+
+{
+  
+  iVar1 = 0x2392c;
+  *(DatePickerHighlighter **)(*(int *)(this + 0x20) + 0x50) = param_1;
+  QTimer::singleShot(0,(QObject *)this,(iVar1 + 0x488f6614 + "1delayedNotifyHighlighter()"));
+  return;
+}
+
+// ===== 488f6630 DatePicker::currentMonth() const
+
+/* DatePicker::currentMonth() const */
+
+undefined4 DatePicker::DatePicker__currentMonth(void)
+
+{
+  
+  iVar1 = QDate::year();
+  iVar2 = QDate::month();
+  QDate::QDate((QDate *)&local_14,iVar1,iVar2,1);
+  return local_14;
+}
+
+// ===== 488f6678 FUN_488f6678
+
+void FUN_488f6678(int param_1)
+
+{
+  
+  iVar2 = 0x238b0 + 0x488f6690;
+  if (((*(ScrollCanvas **)(param_1 + 0x38) != (ScrollCanvas *)0x0) &&
+      (iVar1 = ScrollCanvas::ScrollCanvas__centerItem(*(ScrollCanvas **)(param_1 + 0x38)),
+      iVar1 != 0)) &&
+     (iVar2 = __dynamic_cast(iVar1,*@typeinfo for QGraphicsWidget,&MonthGridWidget::typeinfo,0),
+     iVar2 != 0)) {
+    iVar2 = *(int *)(iVar2 + 0x34);
+    QPixmap::QPixmap(aQStack_1c);
+    QPixmap::operator=((QPixmap *)(iVar2 + 0x24),aQStack_1c);
+    QPixmap::~QPixmap(aQStack_1c);
+    *(undefined1 *)(*(int *)(iVar2 + 0x1c) + 0x49) = 0;
+  }
+  return;
+}
+
+// ===== 488f671c DatePicker::delayedUpdate()
+
+/* DatePicker::delayedUpdate() */
+
+void __thiscall DatePicker::DatePicker__delayedUpdate(DatePicker *this)
+
+{
+  if (*(*(int *)(this + 0x20) + 0x49) != '\0') {
+    FUN_488f6678();
+    QGraphicsItem::update((QRectF *)(this + 8));
+  }
+  return;
+}
+
+// ===== 488f676c DatePicker::updateContent()
+
+/* DatePicker::updateContent() */
+
+void __thiscall DatePicker::DatePicker__updateContent(DatePicker *this)
+
+{
+  *(undefined1 *)(*(int *)(this + 0x20) + 0x49) = 1;
+  DatePicker__delayedUpdate(this);
+  return;
+}
+
+// ===== 488f678c DatePicker::resizeEvent(QGraphicsSceneResizeEvent*)
+
+/* DatePicker::resizeEvent(QGraphicsSceneResizeEvent*) */
+
+void DatePicker::DatePicker__resizeEvent(QGraphicsSceneResizeEvent *param_1)
+
+{
+  MWidgetController::resizeEvent(param_1);
+  DatePicker__updateContent((DatePicker *)param_1);
+  return;
+}
+
+// ===== 488f67a8 DatePicker::setFirstDayOfWeek(int)
+
+/* DatePicker::setFirstDayOfWeek(int) */
+
+void __thiscall DatePicker::DatePicker__setFirstDayOfWeek(DatePicker *this,int param_1)
+
+{
+  *(int *)(*(int *)(this + 0x20) + 0x24) = param_1;
+  DatePicker__updateContent(this);
+  return;
+}
+
+// ===== 488f67c4 DatePicker::monthDialog()
+
+/* DatePicker::monthDialog() */
+
+int __thiscall DatePicker::DatePicker__monthDialog(DatePicker *this)
+
+{
+  
+  iVar1 = *(int *)(this + 0x20);
+  if (*(int *)(iVar1 + 0x44) != 0) {
+    return *(int *)(iVar1 + 0x44);
+  }
+  this_00 = operator_new(0x1c);
+  MSheet::MSheet((MSheet *)this_00);
+  if (*(MSheet **)(iVar1 + 0x44) != (MSheet *)this_00) {
+    QMetaObject::changeGuard((QObject **)(iVar1 + 0x44),(QObject *)this_00);
+    this_00 = *(QGraphicsWidget **)(iVar1 + 0x44);
+  }
+  MSheet::setCentralWidget(this_00);
+  return *(int *)(iVar1 + 0x44);
+}
+
+// ===== 488f6830 DatePicker::monthSheetCanceled()
+
+/* DatePicker::monthSheetCanceled() */
+
+void __thiscall DatePicker::DatePicker__monthSheetCanceled(DatePicker *this)
+
+{
+  
+  piVar1 = (int *)DatePicker__monthDialog(this);
+  (**(code **)(*piVar1 + 0x118))();
+  return;
+}
+
+// ===== 488f684c DatePicker::setLatestAllowedDay(int, int, int)
+
+/* DatePicker::setLatestAllowedDay(int, int, int) */
+
+void __thiscall
+DatePicker::DatePicker__setLatestAllowedDay(DatePicker *this,int param_1,int param_2,int param_3)
+
+{
+  
+  iVar2 = *(int *)(this + 0x20);
+  QDate::QDate((QDate *)&local_14,param_1,param_2,param_3);
+  iVar1 = QDate::isValid();
+  if (iVar1 != 0) {
+    *(iVar2 + 0x10) = local_14;
+  }
+  return;
+}
+
+// ===== 488f6884 DatePicker::setEarliestAllowedDay(int, int, int)
+
+/* DatePicker::setEarliestAllowedDay(int, int, int) */
+
+void __thiscall
+DatePicker::DatePicker__setEarliestAllowedDay(DatePicker *this,int param_1,int param_2,int param_3)
+
+{
+  
+  iVar2 = *(int *)(this + 0x20);
+  QDate::QDate((QDate *)&local_14,param_1,param_2,param_3);
+  iVar1 = QDate::isValid();
+  if (iVar1 != 0) {
+    *(iVar2 + 0xc) = local_14;
+  }
+  return;
+}
+
+// ===== 488f68bc DatePicker::setSelectedDay(QDate const&)
+
+/* DatePicker::setSelectedDay(QDate const&) */
+
+void __thiscall DatePicker::DatePicker__setSelectedDay(DatePicker *this,QDate *param_1)
+
+{
+  
+  iVar2 = *(int *)(this + 0x20);
+  if (*(int *)(iVar2 + 8) == *(int *)param_1) {
+    return;
+  }
+  iVar1 = QDate::isValid();
+  if ((iVar1 != 0) && (*(uint *)param_1 < *(uint *)(iVar2 + 0xc))) {
+    return;
+  }
+  iVar1 = QDate::isValid();
+  if ((iVar1 == 0) || (*(uint *)param_1 <= *(uint *)(iVar2 + 0x10))) {
+    *(iVar2 + 8) = *param_1;
+    DatePicker__updateContent(this);
+    return;
+  }
+  return;
+}
+
+// ===== 488f6938 DatePicker::setSelectedDay(int, int, int)
+
+/* DatePicker::setSelectedDay(int, int, int) */
+
+void __thiscall
+DatePicker::DatePicker__setSelectedDay(DatePicker *this,int param_1,int param_2,int param_3)
+
+{
+  
+  QDate::QDate(aQStack_14,param_1,param_2,param_3);
+  DatePicker__setSelectedDay(this,aQStack_14);
+  return;
+}
+
+// ===== 488f6968 FUN_488f6968
+
+int FUN_488f6968(void)
+
+{
+  
+  iVar1 = QDate::isValid();
+  if ((iVar1 == 0) || (iVar1 = QDate::isValid(), iVar1 == 0)) {
+    return 0;
+  }
+  iVar1 = QDate::year();
+  iVar2 = QDate::year();
+  iVar3 = QDate::month();
+  iVar4 = QDate::month();
+  return (iVar3 - iVar4) + (iVar1 - iVar2) * 0xc;
+}
+
+// ===== 488f69dc non-virtual thunk to DatePicker::~DatePicker()
+
+/* non-virtual thunk to DatePicker::~DatePicker() */
+
+void __thiscall DatePicker::non_virtual_thunk_to_DatePicker__D_DatePicker(DatePicker *this)
+
+{
+  DatePicker__D_DatePicker(this + -0x10);
+  return;
+}
+
+// ===== 488f69e4 non-virtual thunk to DatePicker::~DatePicker()
+
+/* non-virtual thunk to DatePicker::~DatePicker() */
+
+void __thiscall DatePicker::non_virtual_thunk_to_DatePicker__D_DatePicker(DatePicker *this)
+
+{
+  DatePicker__D_DatePicker(this + -8);
+  return;
+}
+
+// ===== 488f69ec DatePicker::~DatePicker()
+
+/* DatePicker::~DatePicker() */
+
+DatePicker * __thiscall DatePicker::DatePicker__D_DatePicker(DatePicker *this)
+
+{
+  
+  iVar1 = *(int *)(0x23538 + 0x488f6a08 + @vtable for DatePicker);
+  *(int *)(this + 0x10) = iVar1 + 0x1d4;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x138;
+  if (*(int **)(this + 0x20) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x20) + 4))();
+  }
+  *(this + 0x20) = 0;
+  MStylableWidget::~MStylableWidget((MStylableWidget *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 488f6a74 non-virtual thunk to DatePicker::~DatePicker()
+
+/* non-virtual thunk to DatePicker::~DatePicker() */
+
+void __thiscall DatePicker::non_virtual_thunk_to_DatePicker__D_DatePicker(DatePicker *this)
+
+{
+  DatePicker__D_DatePicker(this + -0x10);
+  return;
+}
+
+// ===== 488f6a7c non-virtual thunk to DatePicker::~DatePicker()
+
+/* non-virtual thunk to DatePicker::~DatePicker() */
+
+void __thiscall DatePicker::non_virtual_thunk_to_DatePicker__D_DatePicker(DatePicker *this)
+
+{
+  DatePicker__D_DatePicker(this + -8);
+  return;
+}
+
+// ===== 488f6a84 DatePicker::~DatePicker()
+
+/* DatePicker::~DatePicker() */
+
+DatePicker * __thiscall DatePicker::DatePicker__D_DatePicker(DatePicker *this)
+
+{
+  
+  iVar1 = *(int *)(0x234a0 + 0x488f6aa0 + @vtable for DatePicker);
+  *(int *)(this + 0x10) = iVar1 + 0x1d4;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x138;
+  if (*(int **)(this + 0x20) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x20) + 4))();
+  }
+  *(this + 0x20) = 0;
+  MStylableWidget::~MStylableWidget((MStylableWidget *)this);
+  return this;
+}
+
+// ===== 488f6b04 DatePicker::~DatePicker()
+
+/* DatePicker::~DatePicker() */
+
+DatePicker * __thiscall DatePicker::DatePicker__D_DatePicker(DatePicker *this)
+
+{
+  
+  iVar1 = *(int *)(0x23420 + 0x488f6b20 + @vtable for DatePicker);
+  *(int *)(this + 0x10) = iVar1 + 0x1d4;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x138;
+  if (*(int **)(this + 0x20) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x20) + 4))();
+  }
+  *(this + 0x20) = 0;
+  MStylableWidget::~MStylableWidget((MStylableWidget *)this);
+  return this;
+}
+
+// ===== 488f6b84 FUN_488f6b84
+
+undefined4 FUN_488f6b84(void)
+
+{
+  
+  iVar2 = MApplication::activeApplicationWindow();
+  if (iVar2 != 0) {
+    MApplication::activeApplicationWindow();
+    iVar2 = MWindow::sceneManager();
+    if (iVar2 != 0) {
+      MApplication::activeApplicationWindow();
+      MWindow::sceneManager();
+      uVar1 = (*(code *)PTR_orientation_4891a41c)();
+      return uVar1;
+    }
+  }
+  return 0;
+}
+
+// ===== 488f6bc0 FUN_488f6bc0
+
+undefined4 FUN_488f6bc0(int param_1)
+
+{
+  
+  if (*(param_1 + 0x28) == '\0') {
+    return 0;
+  }
+  MWidgetController::style();
+  this = (DatePickerStyle *)MStyleContainer::currentStyle();
+  puVar1 = DatePickerStyle::DatePickerStyle__dayNameCellHeight(this);
+  return *puVar1;
+}
+
+// ===== 488f6bf0 FUN_488f6bf0
+
+undefined4 FUN_488f6bf0(int param_1)
+
+{
+  
+  if ((*(param_1 + 0x29) == '\0') || (iVar3 = FUN_488f6b84(), iVar3 != 1)) {
+    MWidgetController::style();
+    pDVar1 = (DatePickerStyle *)MStyleContainer::currentStyle();
+    puVar2 = DatePickerStyle::DatePickerStyle__leftOffset(pDVar1);
+    return *puVar2;
+  }
+  MWidgetController::style();
+  pDVar1 = (DatePickerStyle *)MStyleContainer::currentStyle();
+  puVar2 = DatePickerStyle::DatePickerStyle__weekNumberCellWidth(pDVar1);
+  return *puVar2;
+}
+
+// ===== 488f6c44 FUN_488f6c44
+
+bool FUN_488f6c44(int param_1,undefined4 *param_2)
+
+{
+  
+  iVar3 = ScrollCanvas::ScrollCanvas__centerItem(*(ScrollCanvas **)(param_1 + 0x38));
+  VectorSignedToFloat(param_2[1],(byte)(in_fpscr >> 0x16) & 3);
+  VectorSignedToFloat(*param_2,(byte)(in_fpscr >> 0x16) & 3);
+  if (iVar3 == 0) {
+    pQVar5 = (QPointF *)0x0;
+  }
+  else {
+    pQVar5 = (QPointF *)(iVar3 + 8);
+  }
+  uVar7 = QGraphicsItem::mapToItem((QGraphicsItem *)(*(int *)(param_1 + 0x38) + 8),pQVar5);
+  fVar8 = (float)((ulonglong)uVar7 >> 0x20);
+  fVar9 = (float)uVar7;
+  uVar4 = FUN_488f6bf0(param_1);
+  fVar10 = (float)VectorSignedToFloat(uVar4,(byte)(in_fpscr >> 0x16) & 3);
+  uVar1 = in_fpscr & 0xfffffff | (uint)(fVar10 < fVar9) << 0x1f | (uint)(fVar10 == fVar9) << 0x1e;
+  uVar6 = uVar1 | (uint)(NAN(fVar10) || NAN(fVar9)) << 0x1c;
+  bVar2 = (byte)(uVar1 >> 0x18);
+  if ((bool)(bVar2 >> 6 & 1) || bVar2 >> 7 != ((byte)(uVar6 >> 0x1c) & 1)) {
+    fVar10 = (float)QGraphicsWidget::size();
+    uVar1 = uVar6 & 0xfffffff | (uint)(fVar9 < fVar10) << 0x1f;
+    uVar6 = uVar1 | (uint)(NAN(fVar9) || NAN(fVar10)) << 0x1c;
+    if ((byte)(uVar1 >> 0x1f) != ((byte)(uVar6 >> 0x1c) & 1)) {
+      uVar4 = FUN_488f6bc0(param_1);
+      fVar9 = (float)VectorSignedToFloat(uVar4,(byte)(uVar6 >> 0x16) & 3);
+      if (fVar9 <= fVar8) {
+        QGraphicsWidget::size();
+        return fVar8 < extraout_s1;
+      }
+    }
+  }
+  return false;
+}
+
+// ===== 488f6d64 FUN_488f6d64
+
+undefined4 FUN_488f6d64(void)
+
+{
+  
+  MWidgetController::style();
+  this = (DatePickerStyle *)MStyleContainer::currentStyle();
+  puVar1 = DatePickerStyle::DatePickerStyle__cellHeight(this);
+  return *puVar1;
+}
+
+// ===== 488f6d84 FUN_488f6d84
+
+undefined4 FUN_488f6d84(void)
+
+{
+  
+  MWidgetController::style();
+  this = (DatePickerStyle *)MStyleContainer::currentStyle();
+  puVar1 = DatePickerStyle::DatePickerStyle__cellWidth(this);
+  return *puVar1;
+}
+
+// ===== 488f6da4 FUN_488f6da4
+
+void FUN_488f6da4(int param_1)
+
+{
+  
+  this = *(DatePicker **)(param_1 + 0xcc);
+  if (*(int **)(param_1 + 0x40) == (int *)0x0) {
+    return;
+  }
+  (**(code **)(**(int **)(param_1 + 0x40) + 0x10))();
+  DatePicker::DatePicker__updateContent(this);
+  ScrollCanvas::ScrollCanvas__setPanningEnabled(*(ScrollCanvas **)(param_1 + 0x38),true);
+  return;
+}
+
+// ===== 488f6de4 DatePicker::panGestureRecognized()
+
+/* DatePicker::panGestureRecognized() */
+
+void __thiscall DatePicker::DatePicker__panGestureRecognized(DatePicker *this)
+
+{
+  
+  uVar1 = *(this + 0x20);
+  QTimer::stop();
+  FUN_488f6da4(uVar1);
+  return;
+}
+
+// ===== 488f6e04 FUN_488f6e04
+
+void FUN_488f6e04(int param_1,undefined4 *param_2)
+
+{
+  
+  iVar6 = *(int *)(param_1 + 0xcc);
+  ScrollCanvas::ScrollCanvas__setPanningEnabled(*(ScrollCanvas **)(param_1 + 0x38),false);
+  pQVar1 = *(QString **)(param_1 + 0x40);
+  if (pQVar1 == (QString *)0x0) {
+    this = operator_new(0x1c);
+    if (iVar6 == 0) {
+      pQVar4 = (QGraphicsItem *)0x0;
+    }
+    else {
+      pQVar4 = (QGraphicsItem *)(iVar6 + 8);
+    }
+    MLabel::MLabel(this,pQVar4,(MLabelModel *)0x0);
+    if (*(MLabel **)(param_1 + 0x40) != this) {
+      QMetaObject::changeGuard((QObject **)(param_1 + 0x40),(QObject *)this);
+      this = *(MLabel **)(param_1 + 0x40);
+    }
+    MWidgetController::style();
+    this_00 = (DatePickerStyle *)MStyleContainer::currentStyle();
+    DatePickerStyle::DatePickerStyle__magnifierStyle(this_00);
+    MWidgetController::setStyleName((QString *)this);
+    MLabel::setAlignment(*(param_1 + 0x40));
+    pQVar1 = *(QString **)(param_1 + 0x40);
+  }
+  MLabel::setText(pQVar1);
+  uVar10 = *param_2;
+  fVar7 = (float)QGraphicsLayoutItem::preferredSize();
+  fVar11 = (float)VectorSignedToFloat(param_2[1],(byte)(in_fpscr >> 0x16) & 3);
+  QGraphicsLayoutItem::preferredSize();
+  iVar2 = FUN_488f6d64(param_1);
+  iVar5 = *(int *)(param_1 + 0x40);
+  pQVar3 = (QPointF *)ScrollCanvas::ScrollCanvas__centerItem(*(ScrollCanvas **)(param_1 + 0x38));
+  fVar8 = (float)VectorSignedToFloat(uVar10,(byte)(in_fpscr >> 0x16) & 3);
+  if (pQVar3 != (QPointF *)0x0) {
+    pQVar3 = pQVar3 + 8;
+  }
+  fVar9 = (float)VectorSignedToFloat(iVar2 / 2,(byte)(in_fpscr >> 0x16) & 3);
+  VectorSignedToFloat((int)(fVar8 + fVar7 * -0.5),(byte)(in_fpscr >> 0x16) & 3);
+  VectorSignedToFloat((int)((fVar11 - extraout_s1) - fVar9),(byte)(in_fpscr >> 0x16) & 3);
+  QGraphicsItem::mapFromItem((QGraphicsItem *)(iVar6 + 8),pQVar3);
+  QGraphicsItem::setPos((QPointF *)(iVar5 + 8));
+  return;
+}
+
+// ===== 488f6fbc DatePicker::magnifierTimerExpired()
+
+/* DatePicker::magnifierTimerExpired() */
+
+void __thiscall DatePicker::DatePicker__magnifierTimerExpired(DatePicker *this)
+
+{
+  
+  iVar1 = *(int *)(this + 0x20);
+  FUN_488f6e04(iVar1,iVar1 + 0xb8,iVar1 + 0xc0);
+  return;
+}
+
+// ===== 488f6fdc FUN_488f6fdc
+
+undefined4 FUN_488f6fdc(int param_1,undefined4 *param_2)
+
+{
+  
+  local_1c = *param_2;
+  iVar1 = QDate::year();
+  iVar2 = QDate::month();
+  QDate::setDate((int)&local_1c,iVar1,iVar2);
+  iVar1 = QDate::dayOfWeek();
+  if (iVar1 - *(int *)(param_1 + 0x24) < 1) {
+    MCalendar::daysInWeek();
+  }
+  local_1c = QDate::addMonths((int)&local_1c);
+  QDate::daysInMonth();
+  iVar1 = QDate::year();
+  iVar2 = QDate::month();
+  QDate::setDate((int)&local_1c,iVar1,iVar2);
+  return local_1c;
+}
+
+// ===== 488f709c DatePicker::firstVisibleDate() const
+
+/* DatePicker::firstVisibleDate() const */
+
+void __thiscall DatePicker::DatePicker__firstVisibleDate(DatePicker *this)
+
+{
+  FUN_488f6fdc(*(int *)(this + 0x20),*(int *)(this + 0x20) + 4);
+  return;
+}
+
+// ===== 488f70b4 FUN_488f70b4
+
+void FUN_488f70b4(int param_1)
+
+{
+  
+  if (*(int *)(param_1 + 0x50) != 0) {
+    local_14 = FUN_488f6fdc(param_1,param_1 + 4);
+    MCalendar::daysInWeek();
+    QDate::addDays((int)&local_14);
+    (**(code **)(**(int **)(param_1 + 0x50) + 4))(*(int **)(param_1 + 0x50),&local_14);
+  }
+  return;
+}
+
+// ===== 488f7120 DatePicker::delayedNotifyHighlighter()
+
+/* DatePicker::delayedNotifyHighlighter() */
+
+void __thiscall DatePicker::DatePicker__delayedNotifyHighlighter(DatePicker *this)
+
+{
+  FUN_488f70b4(*(this + 0x20));
+  DatePicker__updateContent(this);
+  return;
+}
+
+// ===== 488f7140 FUN_488f7140
+
+void FUN_488f7140(void)
+
+{
+  
+  iVar2 = 0x22de8 + 0x488f7158;
+  local_1c[0] = QString::fromAscii_helper("libdatepicker2",-1);
+  iVar1 = &bss_4891aa88;
+  MLibrary::MLibrary((MLibrary *)&bss_4891aa88,(QString *)local_1c);
+  FUN_488f5fbc((QString *)local_1c);
+  __aeabi_atexit(iVar2 + iVar1,*(@MLibrary::~MLibrary()),
+                 *@data_4891aa6c);
+  return;
+}
+
+// ===== 488f71cc FUN_488f71cc
+
+void FUN_488f71cc(int param_1,undefined4 *param_2)
+
+{
+  
+  *(param_1 + 4) = *param_2;
+  uVar1 = QDate::addMonths((int)param_2);
+  bVar5 = *(uint *)(param_1 + 0xc) <= uVar1;
+  uVar1 = QDate::addMonths((int)param_2);
+  if (uVar1 <= *(uint *)(param_1 + 0x10)) {
+    bVar5 = bVar5 | 2;
+  }
+  ScrollCanvas::ScrollCanvas__setPanningDirection(*(ScrollCanvas **)(param_1 + 0x38),bVar5);
+  piVar3 = *(int **)(param_1 + 0x3c);
+  iVar2 = piVar3[2];
+  if (iVar2 < 1) {
+    return;
+  }
+  iVar4 = 0;
+  do {
+    if (*piVar3 != 1) {
+      FUN_488fe5a8(param_1 + 0x3c,iVar2,piVar3[1]);
+    }
+    iVar2 = iVar4 + 4;
+    iVar4 = iVar4 + 1;
+    iVar2 = *(int *)(*(int *)(param_1 + 0x3c) + iVar2 * 4);
+    QGraphicsItem::setEnabled((bool)((char)*(iVar2 + 0x28) + '\b'));
+    QGraphicsItem::setEnabled((bool)((char)*(iVar2 + 0x2c) + '\b'));
+    piVar3 = *(int **)(param_1 + 0x3c);
+    iVar2 = piVar3[2];
+  } while (iVar4 < iVar2);
+  return;
+}
+
+// ===== 488f72a4 DatePicker::applyStyle()
+
+/* DatePicker::applyStyle() */
+
+void __thiscall DatePicker::DatePicker__applyStyle(DatePicker *this)
+
+{
+  
+  iVar5 = *(int *)(this + 0x20);
+  piVar2 = *(int **)(iVar5 + 0x3c);
+  iVar1 = piVar2[2];
+  if (0 < iVar1) {
+    iVar3 = 0;
+    do {
+      if (*piVar2 != 1) {
+        FUN_488fe5a8(iVar5 + 0x3c,iVar1,piVar2[1]);
+      }
+      iVar1 = iVar3 + 4;
+      iVar3 = iVar3 + 1;
+      (**(code **)(**(int **)(*(int *)(iVar5 + 0x3c) + iVar1 * 4) + 0x114))();
+      piVar2 = *(int **)(iVar5 + 0x3c);
+      iVar1 = piVar2[2];
+    } while (iVar3 < iVar1);
+  }
+  pQVar4 = *(QString **)(iVar5 + 0x40);
+  if (pQVar4 != (QString *)0x0) {
+    MWidgetController::style();
+    this_00 = (DatePickerStyle *)MStyleContainer::currentStyle();
+    DatePickerStyle::DatePickerStyle__magnifierStyle(this_00);
+    MWidgetController::setStyleName(pQVar4);
+  }
+  (*(code *)PTR_applyStyle_4891a4e0)(this);
+  return;
+}
+
+// ===== 488f7344 DatePicker::scrollingStopped()
+
+/* DatePicker::scrollingStopped() */
+
+void __thiscall DatePicker::DatePicker__scrollingStopped(DatePicker *this)
+
+{
+  
+  iVar4 = *(int *)(this + 0x20);
+  iVar3 = 0;
+  piVar2 = *(int **)(iVar4 + 0x3c);
+  iVar5 = 0x22bd8 + 0x488f7368;
+  *(undefined1 *)(iVar4 + 0x48) = 0;
+  iVar1 = piVar2[2];
+  if (0 < iVar1) {
+    do {
+      if (*piVar2 != 1) {
+        FUN_488fe5a8(iVar4 + 0x3c,iVar1,piVar2[1]);
+      }
+      iVar1 = iVar3 + 4;
+      iVar3 = iVar3 + 1;
+      QGraphicsItem::setEnabled
+                ((bool)((char)*(*(int *)(*(int *)(iVar4 + 0x3c) + iVar1 * 4) + 0x30) +
+                       '\b'));
+      piVar2 = *(int **)(iVar4 + 0x3c);
+      iVar1 = piVar2[2];
+    } while (iVar3 < iVar1);
+  }
+  iVar1 = QDate::year();
+  iVar3 = QDate::month();
+  DatePicker__monthChanged(this,iVar1,iVar3);
+  QTimer::singleShot(0,(QObject *)this,"1delayedNotifyHighlighter()");
+  return;
+}
+
+// ===== 488f7408 DatePicker::scrollingStarted()
+
+/* DatePicker::scrollingStarted() */
+
+void DatePicker::DatePicker__scrollingStarted(void)
+
+{
+  
+  iVar4 = *(int *)(in_r0 + 0x20);
+  *(undefined1 *)(iVar4 + 0x48) = 1;
+  QTimer::stop();
+  FUN_488f6da4(iVar4);
+  piVar2 = *(int **)(iVar4 + 0x3c);
+  iVar1 = piVar2[2];
+  if (iVar1 < 1) {
+    return;
+  }
+  iVar3 = 0;
+  do {
+    if (*piVar2 != 1) {
+      FUN_488fe5a8(iVar4 + 0x3c,iVar1,piVar2[1]);
+    }
+    iVar1 = iVar3 + 4;
+    iVar3 = iVar3 + 1;
+    QGraphicsItem::setEnabled
+              ((bool)((char)*(*(int *)(*(int *)(iVar4 + 0x3c) + iVar1 * 4) + 0x30) +
+                     '\b'));
+    piVar2 = *(int **)(iVar4 + 0x3c);
+    iVar1 = piVar2[2];
+  } while (iVar3 < iVar1);
+  return;
+}
+
+// ===== 488f7490 DatePicker::setWorkingDay(int, bool)
+
+/* DatePicker::setWorkingDay(int, bool) */
+
+void __thiscall DatePicker::DatePicker__setWorkingDay(DatePicker *this,int param_1,bool param_2)
+
+{
+  
+  iVar4 = *(int *)(this + 0x20);
+  piVar1 = *(int **)(iVar4 + 0x4c);
+  if (param_2) {
+    if ((*piVar1 != 1) || (piVar3 = (int *)piVar1[3], piVar3 != piVar1 + 4)) {
+      QByteArray::realloc(iVar4 + 0x4c);
+      piVar3 = *(int **)(*(int *)(iVar4 + 0x4c) + 0xc);
+    }
+    iVar2 = (param_1 >> 3) + 1;
+    *(byte *)((int)piVar3 + iVar2) = *(byte *)((int)piVar3 + iVar2) | (byte)(1 << (param_1 & 7U));
+  }
+  else {
+    if ((*piVar1 != 1) || (piVar3 = (int *)piVar1[3], piVar3 != piVar1 + 4)) {
+      QByteArray::realloc(iVar4 + 0x4c);
+      piVar3 = *(int **)(*(int *)(iVar4 + 0x4c) + 0xc);
+    }
+    iVar2 = (param_1 >> 3) + 1;
+    *(byte *)((int)piVar3 + iVar2) = *(byte *)((int)piVar3 + iVar2) & ~(byte)(1 << (param_1 & 7U));
+  }
+  *(undefined1 *)(iVar4 + 200) = 1;
+  DatePicker__updateContent(this);
+  return;
+}
+
+// ===== 488f7564 FUN_488f7564
+
+void FUN_488f7564(int param_1,int param_2)
+
+{
+  
+  iVar1 = MCalendar::daysInWeek();
+  uVar4 = 0;
+  if (0 < iVar1) {
+    do {
+      piVar2 = *(int **)(param_1 + 0x4c);
+      if ((param_2 >> (uVar4 & 0xff) & 1U) == 0) {
+        if ((*piVar2 != 1) || (piVar3 = (int *)piVar2[3], piVar3 != piVar2 + 4)) {
+          QByteArray::realloc(param_1 + 0x4c);
+          piVar3 = *(int **)(*(int *)(param_1 + 0x4c) + 0xc);
+        }
+        iVar1 = ((int)uVar4 >> 3) + 1;
+        *(byte *)((int)piVar3 + iVar1) = *(byte *)((int)piVar3 + iVar1) & ~(byte)(1 << (uVar4 & 7));
+      }
+      else {
+        if ((*piVar2 != 1) || (piVar3 = (int *)piVar2[3], piVar3 != piVar2 + 4)) {
+          QByteArray::realloc(param_1 + 0x4c);
+          piVar3 = *(int **)(*(int *)(param_1 + 0x4c) + 0xc);
+        }
+        iVar1 = ((int)uVar4 >> 3) + 1;
+        *(byte *)((int)piVar3 + iVar1) = *(byte *)((int)piVar3 + iVar1) | (byte)(1 << (uVar4 & 7));
+      }
+      uVar4 = uVar4 + 1;
+      iVar1 = MCalendar::daysInWeek();
+    } while ((int)uVar4 < iVar1);
+  }
+  return;
+}
+
+// ===== 488f7658 DatePicker::setWorkingDays(int)
+
+/* DatePicker::setWorkingDays(int) */
+
+void DatePicker::DatePicker__setWorkingDays(int param_1)
+
+{
+  
+  iVar1 = *(int *)(param_1 + 0x20);
+  FUN_488f7564(iVar1);
+  *(undefined1 *)(iVar1 + 200) = 1;
+  DatePicker__updateContent((DatePicker *)param_1);
+  return;
+}
+
+// ===== 488f7684 FUN_488f7684
+
+void FUN_488f7684(int param_1)
+
+{
+  
+  iVar2 = FUN_488f6bf0();
+  iVar3 = FUN_488f6d84(param_1);
+  iVar4 = MCalendar::daysInWeek();
+  iVar5 = FUN_488f6bc0(param_1);
+  iVar6 = FUN_488f6d64(param_1);
+  local_38 = *(QVectorData **)(param_1 + 0x3c);
+  uStack_28 = VectorSignedToFloat(iVar3 * iVar4 + iVar2,(byte)(in_fpscr >> 0x16) & 3);
+  uStack_24 = VectorSignedToFloat(iVar5 + iVar6 * 6,(byte)(in_fpscr >> 0x16) & 3);
+  if (((byte)local_38[0xc] & 1) == 0) {
+    FUN_488fe5a8(&local_38,*(int *)(local_38 + 8),*(int *)(local_38 + 4));
+  }
+  local_34 = 0;
+  local_30 = local_38 + 0x10;
+  local_2c = local_38 + (*(int *)(local_38 + 8) + 4) * 4;
+  if (local_30 != local_2c) {
+    do {
+      iVar2 = *(int *)local_30;
+      QGraphicsLayoutItem::setPreferredSize((QSizeF *)(*(int *)(iVar2 + 0x34) + 0x10));
+      QGraphicsLayoutItem::setMinimumSize((QSizeF *)(*(int *)(iVar2 + 0x34) + 0x10));
+      QGraphicsLayoutItem::setMaximumSize((QSizeF *)(*(int *)(iVar2 + 0x34) + 0x10));
+      local_30 = local_30 + 4;
+      if (local_34 != 0) break;
+    } while (local_2c != local_30);
+  }
+  if (local_38 != (QVectorData *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QVectorData::free(local_38,4);
+    }
+  }
+  piVar7 = *(int **)(param_1 + 0x3c);
+  if (0 < piVar7[2]) {
+    if (*piVar7 != 1) {
+      FUN_488fe5a8(param_1 + 0x3c,piVar7[2],piVar7[1]);
+    }
+    QGraphicsLayoutItem::preferredSize();
+  }
+  (**(code **)(**(int **)(param_1 + 0x38) + 0x54))();
+  return;
+}
+
+// ===== 488f7850 DatePicker::orientationChanged(M::Orientation const&)
+
+/* DatePicker::orientationChanged(M::Orientation const&) */
+
+void DatePicker::DatePicker__orientationChanged(Orientation *param_1)
+
+{
+  FUN_488f7684(*(param_1 + 0x20));
+  DatePicker__updateContent((DatePicker *)param_1);
+  return;
+}
+
+// ===== 488f7870 FUN_488f7870
+
+void FUN_488f7870(int param_1,uint param_2,int param_3)
+
+{
+  
+  piVar1 = *(int **)(param_1 + 0x4c);
+  if (param_3 == 0) {
+    if ((*piVar1 != 1) || (piVar3 = (int *)piVar1[3], piVar3 != piVar1 + 4)) {
+      QByteArray::realloc(param_1 + 0x4c);
+      piVar3 = *(int **)(*(int *)(param_1 + 0x4c) + 0xc);
+    }
+    iVar2 = ((int)param_2 >> 3) + 1;
+    *(byte *)((int)piVar3 + iVar2) = *(byte *)((int)piVar3 + iVar2) & ~(byte)(1 << (param_2 & 7));
+    return;
+  }
+  if ((*piVar1 != 1) || (piVar3 = (int *)piVar1[3], piVar3 != piVar1 + 4)) {
+    QByteArray::realloc(param_1 + 0x4c);
+    piVar3 = *(int **)(*(int *)(param_1 + 0x4c) + 0xc);
+  }
+  iVar2 = ((int)param_2 >> 3) + 1;
+  *(byte *)((int)piVar3 + iVar2) = *(byte *)((int)piVar3 + iVar2) | (byte)(1 << (param_2 & 7));
+  return;
+}
+
+// ===== 488f7930 FUN_488f7930
+
+void FUN_488f7930(int param_1)
+
+{
+  
+  local_24 = *(Data **)(0x225f0 + 0x488f7950 + @QString::shared_null);
+  this = *(DatePicker **)(param_1 + 0xcc);
+  MCalendar::MCalendar(aMStack_2c,(MLocale *)(param_1 + 0x2c),(QString *)&local_24);
+  iVar4 = MCalendar::firstDayOfWeek();
+  DatePicker::DatePicker__setFirstDayOfWeek(this,iVar4);
+  if (*(param_1 + 200) == '\0') {
+    iVar4 = 1;
+    uVar5 = 0;
+    while (iVar3 = MCalendar::daysInWeek(), iVar4 < iVar3 + 1) {
+      uVar1 = 1 << (iVar4 - 1U & 0xff);
+      iVar3 = MCalendar::getDayOfWeekType(aMStack_2c,iVar4);
+      iVar4 = iVar4 + 1;
+      if (iVar3 == 0) {
+        uVar5 = uVar5 | uVar1;
+      }
+      else {
+        uVar5 = uVar5 & ~uVar1;
+      }
+    }
+    FUN_488f7564(param_1,uVar5);
+  }
+  MCalendar::~MCalendar(aMStack_2c);
+  return;
+}
+
+// ===== 488f7a60 FUN_488f7a60
+
+undefined4 FUN_488f7a60(undefined4 param_1)
+
+{
+  
+  QDate::toString((QString *)&local_14,param_1,0);
+  uVar2 = qHash((QString *)&local_14);
+  return uVar2;
+}
+
+// ===== 488f7ad4 FUN_488f7ad4
+
+int * FUN_488f7ad4(int *param_1,int param_2,undefined4 *param_3)
+
+{
+  
+  iVar5 = 0x2243c;
+  iVar1 = ScrollCanvas::ScrollCanvas__centerItem(*(ScrollCanvas **)(param_2 + 0x38));
+  iVar5 = iVar5 + 0x488f7b04;
+  if (iVar1 == 0) {
+    iVar1 = 0;
+  }
+  else {
+    iVar1 = __dynamic_cast(iVar1,*@typeinfo for QGraphicsWidget,&MonthGridWidget::typeinfo,0);
+  }
+  if (*(int *)(iVar1 + 0x34) == 0) {
+    qWarning();
+    uVar2 = FUN_488ff668(auStack_2c,"MonthListItem" + 0x10);
+    FUN_488ff668(uVar2,"delegate is NULL. Row and Col are 0");
+    FUN_488ff948(auStack_2c);
+    iVar5 = 0;
+    iVar1 = 0;
+  }
+  else {
+    VectorSignedToFloat(param_3[1],(byte)(in_fpscr >> 0x16) & 3);
+    pQVar4 = *(QPointF **)(param_2 + 0x38);
+    if (pQVar4 != (QPointF *)0x0) {
+      pQVar4 = pQVar4 + 8;
+    }
+    VectorSignedToFloat(*param_3,(byte)(in_fpscr >> 0x16) & 3);
+    uVar6 = QGraphicsItem::mapFromItem((QGraphicsItem *)(*(int *)(iVar1 + 0x34) + 8),pQVar4);
+    uVar2 = FUN_488f6bc0(param_2);
+    uVar3 = FUN_488f6d64(param_2);
+    fVar8 = (float)VectorSignedToFloat(uVar2,(byte)(in_fpscr >> 0x16) & 3);
+    fVar7 = (float)VectorSignedToFloat(uVar3,(byte)(in_fpscr >> 0x16) & 3);
+    iVar1 = (int)(((float)((ulonglong)uVar6 >> 0x20) - fVar8) / fVar7);
+    uVar2 = FUN_488f6bf0(param_2);
+    uVar3 = FUN_488f6d84(param_2);
+    fVar8 = (float)VectorSignedToFloat(uVar2,(byte)(in_fpscr >> 0x16) & 3);
+    fVar7 = (float)VectorSignedToFloat(uVar3,(byte)(in_fpscr >> 0x16) & 3);
+    iVar5 = (int)(((float)uVar6 - fVar8) / fVar7);
+  }
+  *param_1 = iVar5;
+  param_1[1] = iVar1;
+  return param_1;
+}
+
+// ===== 488f7c60 FUN_488f7c60
+
+void FUN_488f7c60(int param_1,undefined4 param_2)
+
+{
+  
+  FUN_488f7ad4(local_24,param_1,param_2);
+  if (*(int *)(param_1 + 0xc4) == 1) {
+    MCalendar::daysInWeek();
+  }
+  MCalendar::daysInWeek();
+  local_1c = FUN_488f6fdc(param_1,param_1 + 4);
+  QDate::addDays((int)&local_1c);
+  return;
+}
+
+// ===== 488f7ce0 DatePicker::mouseReleased(QGraphicsSceneMouseEvent*)
+
+/* DatePicker::mouseReleased(QGraphicsSceneMouseEvent*) */
+
+void DatePicker::DatePicker__mouseReleased(QGraphicsSceneMouseEvent *param_1)
+
+{
+  
+  iVar3 = *(int *)(param_1 + 0x20);
+  QTimer::stop();
+  if (*(iVar3 + 0x48) != '\0') {
+    return;
+  }
+  FUN_488f6da4(iVar3);
+  local_2c = QGraphicsSceneMouseEvent::pos();
+  fVar6 = (float)((ulonglong)local_2c >> 0x20);
+  fVar8 = (float)local_2c;
+  in_fpscr = in_fpscr & 0xfffffff;
+  uVar5 = in_fpscr | (uint)(fVar8 < 0.0) << 0x1f;
+  uVar4 = uVar5 | (uint)NAN(fVar8) << 0x1c;
+  if ((byte)(uVar5 >> 0x1f) == ((byte)(uVar4 >> 0x1c) & 1)) {
+    local_34 = (int)(fVar8 + 0.5);
+    in_fpscr = in_fpscr | (uint)(fVar6 < 0.0) << 0x1f;
+    uVar5 = in_fpscr | (uint)NAN(fVar6) << 0x1c;
+    if ((byte)(in_fpscr >> 0x1f) == ((byte)(uVar5 >> 0x1c) & 1)) goto LAB_488f7d88;
+LAB_488f7f14:
+    fVar8 = (float)VectorSignedToFloat((int)(fVar6 - 1.0),(byte)(uVar5 >> 0x16) & 3);
+    local_30 = (int)((fVar6 - fVar8) + 0.5) + (int)(fVar6 - 1.0);
+  }
+  else {
+    fVar7 = (float)VectorSignedToFloat((int)(fVar8 - 1.0),(byte)(uVar4 >> 0x16) & 3);
+    in_fpscr = in_fpscr | (uint)(fVar6 < 0.0) << 0x1f;
+    uVar5 = in_fpscr | (uint)NAN(fVar6) << 0x1c;
+    local_34 = (int)((fVar8 - fVar7) + 0.5) + (int)(fVar8 - 1.0);
+    if ((byte)(in_fpscr >> 0x1f) != ((byte)(uVar5 >> 0x1c) & 1)) goto LAB_488f7f14;
+LAB_488f7d88:
+    local_30 = (int)(fVar6 + 0.5);
+  }
+  iVar1 = FUN_488f6c44(iVar3,&local_34);
+  if (iVar1 == 0) {
+    return;
+  }
+  local_3c = QGraphicsSceneMouseEvent::pos();
+  fVar6 = (float)((ulonglong)local_3c >> 0x20);
+  fVar8 = (float)local_3c;
+  uVar4 = uVar5 & 0xfffffff | (uint)(fVar8 < 0.0) << 0x1f;
+  if (SUB41(uVar4 >> 0x1f,0) == NAN(fVar8)) {
+    local_44 = (int)(fVar8 + 0.5);
+  }
+  else {
+    fVar7 = (float)VectorSignedToFloat((int)(fVar8 - 1.0),(byte)(uVar4 >> 0x16) & 3);
+    local_44 = (int)((fVar8 - fVar7) + 0.5) + (int)(fVar8 - 1.0);
+  }
+  uVar5 = uVar5 & 0xfffffff | (uint)(fVar6 < 0.0) << 0x1f;
+  if (SUB41(uVar5 >> 0x1f,0) == NAN(fVar6)) {
+    local_40 = (int)(fVar6 + 0.5);
+  }
+  else {
+    fVar8 = (float)VectorSignedToFloat((int)(fVar6 - 1.0),(byte)(uVar5 >> 0x16) & 3);
+    local_40 = (int)((fVar6 - fVar8) + 0.5) + (int)(fVar6 - 1.0);
+  }
+  local_24[0] = FUN_488f7c60(iVar3,&local_44);
+  DatePicker__setSelectedDay((DatePicker *)param_1,(QDate *)local_24);
+  if (*(int *)(iVar3 + 8) != local_24[0]) {
+    return;
+  }
+  iVar1 = QDate::month();
+  iVar2 = QDate::month();
+  if (iVar1 < iVar2) {
+    iVar1 = QDate::year();
+    iVar2 = QDate::year();
+    if (iVar1 != iVar2) goto LAB_488f7e84;
+LAB_488f7ea0:
+    if (*(int *)(iVar3 + 0xc4) == 1) {
+LAB_488f8004:
+      DatePicker__nextMonth((DatePicker *)param_1);
+      goto LAB_488f7eb4;
+    }
+  }
+  else {
+LAB_488f7e84:
+    iVar1 = QDate::year();
+    iVar2 = QDate::year();
+    if (iVar1 < iVar2) goto LAB_488f7ea0;
+    iVar1 = QDate::month();
+    iVar2 = QDate::month();
+    if (iVar2 < iVar1) {
+      iVar1 = QDate::year();
+      iVar2 = QDate::year();
+      if (iVar1 != iVar2) goto LAB_488f7fdc;
+    }
+    else {
+LAB_488f7fdc:
+      iVar1 = QDate::year();
+      iVar2 = QDate::year();
+      if (iVar1 <= iVar2) goto LAB_488f7eb4;
+    }
+    if (*(int *)(iVar3 + 0xc4) != 1) goto LAB_488f8004;
+  }
+  DatePicker__prevMonth((DatePicker *)param_1);
+LAB_488f7eb4:
+  DatePicker__updateContent((DatePicker *)param_1);
+  iVar3 = QDate::year();
+  iVar1 = QDate::month();
+  iVar2 = QDate::day();
+  DatePicker__daySelected((DatePicker *)param_1,iVar3,iVar1,iVar2);
+  return;
+}
+
+// ===== 488f8010 FUN_488f8010
+
+int * FUN_488f8010(int *param_1,int param_2,int *param_3)
+
+{
+  
+  iVar2 = FUN_488f6bf0(param_2);
+  iVar8 = *param_3;
+  iVar7 = 0x21f00 + 0x488f8040;
+  iVar3 = FUN_488f6d84(param_2);
+  iVar4 = FUN_488f6d84(param_2);
+  iVar5 = FUN_488f6bc0(param_2);
+  iVar2 = iVar8 * iVar3 + iVar4 / 2 + iVar2;
+  iVar9 = param_3[1];
+  iVar3 = FUN_488f6d64(param_2);
+  iVar4 = FUN_488f6d64(param_2);
+  iVar8 = ScrollCanvas::ScrollCanvas__centerItem(*(ScrollCanvas **)(param_2 + 0x38));
+  iVar5 = iVar9 * iVar3 + iVar4 / 2 + iVar5;
+  if (iVar8 == 0) {
+    iVar3 = 0;
+  }
+  else {
+    iVar3 = __dynamic_cast(iVar8,*@typeinfo for QGraphicsWidget,&MonthGridWidget::typeinfo,0);
+  }
+  if (*(int *)(iVar3 + 0x34) == 0) {
+    qWarning();
+    uVar6 = FUN_488ff668(auStack_2c,"MonthListItem" + 0x4c);
+    FUN_488ff668(uVar6,"delegate is NULL. Coordintes are returned without mapping");
+    FUN_488ff948(auStack_2c);
+    *param_1 = iVar2;
+    param_1[1] = iVar5;
+    return param_1;
+  }
+  VectorSignedToFloat(iVar2,(byte)(in_fpscr >> 0x16) & 3);
+  VectorSignedToFloat(iVar5,(byte)(in_fpscr >> 0x16) & 3);
+  uVar10 = QGraphicsItem::mapFromItem
+                     ((QGraphicsItem *)(*(int *)(param_2 + 0x38) + 8),
+                      (QPointF *)(*(int *)(iVar3 + 0x34) + 8));
+  fVar11 = (float)((ulonglong)uVar10 >> 0x20);
+  fVar12 = (float)uVar10;
+  in_fpscr = in_fpscr & 0xfffffff;
+  uVar1 = in_fpscr | (uint)(fVar12 < 0.0) << 0x1f;
+  if (SUB41(uVar1 >> 0x1f,0) == NAN(fVar12)) {
+    iVar2 = (int)(fVar12 + 0.5);
+    in_fpscr = in_fpscr | (uint)(fVar11 < 0.0) << 0x1f;
+    if (SUB41(in_fpscr >> 0x1f,0) != NAN(fVar11)) goto LAB_488f81a0;
+  }
+  else {
+    fVar13 = (float)VectorSignedToFloat((int)(fVar12 - 1.0),(byte)(uVar1 >> 0x16) & 3);
+    in_fpscr = in_fpscr | (uint)(fVar11 < 0.0) << 0x1f;
+    iVar2 = (int)((fVar12 - fVar13) + 0.5) + (int)(fVar12 - 1.0);
+    if (SUB41(in_fpscr >> 0x1f,0) != NAN(fVar11)) {
+LAB_488f81a0:
+      fVar12 = (float)VectorSignedToFloat((int)(fVar11 - 1.0),(byte)(in_fpscr >> 0x16) & 3);
+      iVar3 = (int)((fVar11 - fVar12) + 0.5) + (int)(fVar11 - 1.0);
+      goto LAB_488f8170;
+    }
+  }
+  iVar3 = (int)(fVar11 + 0.5);
+LAB_488f8170:
+  *param_1 = iVar2;
+  param_1[1] = iVar3;
+  return param_1;
+}
+
+// ===== 488f8234 DatePicker::monthButtonClicked()
+
+/* DatePicker::monthButtonClicked() */
+
+void __thiscall DatePicker::DatePicker__monthButtonClicked(DatePicker *this)
+
+{
+  
+  iVar10 = 0x21ce4;
+  iVar11 = *(int *)(this + 0x20);
+  DatePicker__monthDialog(this);
+  iVar2 = MSheet::centralWidget();
+  iVar10 = iVar10 + 0x488f825c;
+  if (iVar2 != 0) goto LAB_488f8260;
+  pQVar13 = *(QGraphicsItem **)(iVar11 + 0x44);
+  if (pQVar13 != (QGraphicsItem *)0x0) {
+    pQVar13 = pQVar13 + 8;
+  }
+  this_00 = operator_new(0x20);
+  MBasicSheetHeader::MBasicSheetHeader(this_00,pQVar13);
+  qtTrId(local_2c,"qtn_comm_cancel");
+  this_01 = operator_new(8);
+  QAction::QAction(this_01,(QString *)local_2c,(QObject *)this_00);
+  MBasicSheetHeader::setNegativeAction((QAction *)this_00);
+  iVar8 = "1monthSheetCanceled()";
+  iVar2 = "2triggered()";
+  uVar4 = MBasicSheetHeader::negativeAction();
+  connect(uVar4,iVar10 + iVar2,this,iVar10 + iVar8,0);
+  MSheet::setHeaderWidget(*(QGraphicsWidget **)(iVar11 + 0x44));
+  pQVar14 = *(QString **)(iVar11 + 0x44);
+  MWidgetController::style();
+  pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+  DatePickerStyle::DatePickerStyle__monthDialogSheetStyle(pDVar5);
+  MWidgetController::setStyleName(pQVar14);
+  MWidgetController::style();
+  pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+  DatePickerStyle::DatePickerStyle__monthDialogSheetHeaderStyle(pDVar5);
+  MWidgetController::setStyleName((QString *)this_00);
+  pQVar13 = (QGraphicsItem *)DatePicker__monthDialog(this);
+  if (pQVar13 != (QGraphicsItem *)0x0) {
+    pQVar13 = pQVar13 + 8;
+  }
+  this_02 = operator_new(0x1c);
+  MPannableViewport::MPannableViewport(this_02,pQVar13);
+  iVar2 = FUN_488f6968(iVar11 + 0xc,iVar11 + 0x10);
+  this_03 = operator_new(0x1c);
+  if (this_02 == (MPannableViewport *)0x0) {
+    pQVar13 = (QGraphicsItem *)0x0;
+  }
+  else {
+    pQVar13 = (QGraphicsItem *)(this_02 + 8);
+  }
+  MList::MList(this_03,pQVar13);
+  MWidgetController::style();
+  pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+  DatePickerStyle::DatePickerStyle__monthDialogListStyle(pDVar5);
+  MWidgetController::setStyleName((QString *)this_03);
+  this_04 = operator_new(0x28);
+  QAbstractListModel::QAbstractListModel(this_04,(QObject *)this_03);
+  iVar8 = &data_rel_ro_48918a50;
+  *(this_04 + 8) = *(iVar11 + 0xc);
+  *(int *)this_04 = iVar8 + 8;
+  iVar2 = QDate::month();
+  *(this_04 + 0x14) = 0;
+  *(this_04 + 0x18) = 0;
+  MLocale::MLocale((MLocale *)(this_04 + 0x1c),(QObject *)0x0);
+  iVar11 = *(int *)(this_04 + 0xc);
+  iVar2 = iVar11 / 0xc;
+  *(int *)(this_04 + 0x14) = iVar2;
+  if (*(int *)(this_04 + 0x10) < 1) {
+    if (0 < iVar11 % 0xc) goto LAB_488f85a8;
+  }
+  else {
+    if (iVar11 == iVar2 * 0xc) {
+      iVar2 = iVar2 + -1;
+      *(int *)(this_04 + 0x14) = iVar2;
+    }
+LAB_488f85a8:
+    iVar11 = *(int *)(this_04 + 0x10) + iVar11 + -0xc + iVar2 * -0xc;
+    if (iVar11 < 1) {
+      *(int *)(this_04 + 0x18) = iVar11 + 0xc;
+    }
+    else {
+      *(int *)(this_04 + 0x18) = iVar11;
+      *(int *)(this_04 + 0x14) = iVar2 + 2;
+    }
+  }
+  QObject::setParent((QObject *)this_04);
+  this_05 = operator_new(8);
+  QItemSelectionModel::QItemSelectionModel(this_05,(QAbstractItemModel *)this_04);
+  iVar2 = @QString::shared_null;
+  MList::setItemModel((QAbstractItemModel *)this_03);
+  MList::setSelectionModel((QItemSelectionModel *)this_03);
+  MList::setSelectionMode(this_03,1);
+  piVar3 = operator_new(0x1c);
+  iVar11 = &MCellCreator::typeinfo+8;
+  piVar9 = *(int **)(iVar10 + iVar2);
+  piVar3[6] = 0;
+  piVar3[4] = 0;
+  piVar3[5] = 0;
+  piVar3[3] = (int)piVar9;
+  piVar3[2] = -0x40800000;
+  *piVar3 = iVar10 + iVar11 + 8;
+  piVar3[1] = -0x40800000;
+  piVar3[4] = (int)piVar9;
+  pMVar6 = operator_new(0x20);
+  MBasicListItem::MBasicListItem(pMVar6,0,0);
+  iVar11 = &MonthListItem::staticMetaObject;
+  *(int *)pMVar6 = iVar11 + 0x18;
+  *(int *)(pMVar6 + 0x10) = iVar11 + 0x1d4;
+  *(int *)(pMVar6 + 8) = iVar11 + 0x138;
+  uStack_34 = 0xbf800000;
+  local_38 = 0xbf800000;
+  uVar15 = QGraphicsLayoutItem::effectiveSizeHint(pMVar6 + 0x10,1);
+  iVar11 = *(int *)pMVar6;
+  *(undefined8 *)(piVar3 + 1) = uVar15;
+  (**(code **)(iVar11 + 0x10))(pMVar6);
+  piVar9 = *(int **)(iVar10 + iVar2);
+  *piVar3 = &data_rel_ro_48918b08 + 8;
+  piVar3[5] = (int)piVar9;
+  piVar3[6] = (int)piVar9;
+  MWidgetController::style();
+  pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+  pQVar14 = (QString *)DatePickerStyle::DatePickerStyle__monthDialogListItemStyle(pDVar5);
+  QString::operator=((QString *)(piVar3 + 5),pQVar14);
+  MWidgetController::style();
+  pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+  pQVar14 = (QString *)DatePickerStyle::DatePickerStyle__monthDialogListItemTitleStyle(pDVar5);
+  QString::operator=((QString *)(piVar3 + 6),pQVar14);
+  MList::setCellCreator((MCellCreator *)this_03);
+  MList::setShowGroups(SUB41(this_03,0));
+  MList::setIndexDisplayMode(this_03,3);
+  connect(this_03,"2itemClicked(const QModelIndex&)",this,"1monthSelected(const QModelIndex&)",0);
+  MPannableViewport::setWidget((QGraphicsWidget *)this_02);
+  MPannableWidget::setAcceptGesturesFromAnyDirection(SUB41(this_02,0));
+  pQVar7 = (QGraphicsWidget *)DatePicker__monthDialog(this);
+  MSheet::setCentralWidget(pQVar7);
+LAB_488f8260:
+  piVar3 = (int *)DatePicker__monthDialog(this);
+  (**(code **)(*piVar3 + 0x114))(piVar3,0);
+  DatePicker__monthDialog(this);
+  MSheet::centralWidget();
+  iVar2 = QMetaObject::cast(*(QObject **)@MPannableViewport::staticMetaObject);
+  if (iVar2 != 0) {
+    MPannableViewport::widget();
+    iVar10 = QMetaObject::cast(*(QObject **)@MList::staticMetaObject);
+    if (iVar10 != 0) {
+      iVar2 = QDate::month();
+      uVar12 = iVar2 - 1;
+      iVar2 = QDate::year();
+      iVar11 = QDate::year();
+      iVar2 = iVar2 - iVar11;
+      if (iVar2 == 0) {
+        iVar11 = QDate::month();
+        uVar12 = uVar12 - iVar11;
+      }
+      else if (iVar2 < 0) {
+        iVar2 = 0;
+      }
+      piVar3 = (int *)MList::itemModel();
+      local_50 = 0;
+      local_4c = 0;
+      local_54 = 0xffffffff;
+      local_58 = 0xffffffff;
+      (**(code **)(*piVar3 + 0x30))(auStack_48,piVar3,iVar2,0,&local_58);
+      local_4c = 0;
+      local_50 = 0;
+      piVar3 = (int *)MList::itemModel();
+      (**(code **)(*piVar3 + 0x30))(auStack_68,piVar3,uVar12 & ~((int)uVar12 >> 0x1f),0,auStack_48);
+      MList::scrollTo(iVar10,auStack_68,3);
+      MList::selectionModel();
+      QItemSelectionModel::clearSelection();
+      piVar3 = (int *)MList::selectionModel();
+      local_30 = 2;
+      (**(code **)(*piVar3 + 0x30))(piVar3,auStack_68);
+    }
+  }
+  return;
+}
+
+// ===== 488f8944 FUN_488f8944
+
+undefined4 * FUN_488f8944(undefined4 *param_1,int param_2,undefined4 param_3)
+
+{
+  
+  iVar10 = param_2 + 0x8c;
+  local_34 = param_3;
+  piVar1 = (int *)FUN_488fe38c(iVar10,&local_34,0);
+  if (*piVar1 == *(int *)(param_2 + 0x8c)) {
+    MLocale::weekdayName(local_2c,param_2 + 0x2c,param_2 + 0x1c,local_34,0,0);
+    puVar5 = operator_new(4);
+    *puVar5 = local_2c[0];
+    if (*(int *)(*(int *)(param_2 + 0x8c) + 8) != 1) {
+      FUN_488fe83c(iVar10);
+    }
+    piVar1 = (int *)FUN_488fe38c(iVar10,&local_34,0);
+    iVar6 = *piVar1;
+    if (*(int *)(param_2 + 0x8c) != iVar6) {
+      iVar12 = *(int *)(iVar6 + 0x14);
+      iVar14 = iVar6 + 8;
+      if (iVar12 != 0) {
+        *(iVar12 + 0x10) = *(iVar6 + 0x18);
+      }
+      iVar13 = *(int *)(param_2 + 0x98);
+      if (*(int *)(iVar6 + 0x18) != 0) {
+        *(int *)(*(int *)(iVar6 + 0x18) + 0xc) = iVar12;
+      }
+      iVar8 = *(int *)(param_2 + 0x84);
+      iVar12 = *(int *)(iVar6 + 0x10);
+      if (iVar14 == *(int *)(param_2 + 0x88)) {
+        *(param_2 + 0x88) = *(iVar6 + 0x14);
+      }
+      bVar16 = iVar14 == iVar8;
+      if (bVar16) {
+        iVar8 = *(int *)(iVar6 + 0x18);
+      }
+      *(int *)(param_2 + 0x98) = iVar13 - iVar12;
+      if (bVar16) {
+        *(int *)(param_2 + 0x84) = iVar8;
+      }
+      uVar9 = *(iVar6 + 8);
+      puVar4 = *(undefined4 **)(iVar6 + 0xc);
+      if (*(int *)(*(int *)(param_2 + 0x8c) + 0xc) != 0) {
+        if (*(int *)(*(int *)(param_2 + 0x8c) + 8) != 1) {
+          FUN_488fe83c(iVar10);
+        }
+        piVar1 = (int *)FUN_488fe38c(iVar10,uVar9,0);
+        piVar2 = (int *)*piVar1;
+        if (piVar2 != *(int **)(param_2 + 0x8c)) {
+          while( true ) {
+            iVar6 = *piVar2;
+            if (iVar6 == *(int *)(param_2 + 0x8c)) {
+              bVar16 = false;
+            }
+            else if (*(int *)(iVar6 + 4) == piVar2[1]) {
+              bVar16 = true;
+            }
+            else {
+              bVar16 = false;
+            }
+            QHashData::freeNode(*(void **)(param_2 + 0x8c));
+            *piVar1 = iVar6;
+            *(int *)(*(int *)(param_2 + 0x8c) + 0xc) = *(int *)(*(int *)(param_2 + 0x8c) + 0xc) + -1
+            ;
+            if (!bVar16) break;
+            piVar2 = (int *)*piVar1;
+          }
+          iVar6 = *(int *)(param_2 + 0x8c);
+          if ((*(int *)(iVar6 + 0xc) <= *(int *)(iVar6 + 0x18) >> 3) &&
+             (*(short *)(iVar6 + 0x14) < *(short *)(iVar6 + 0x16))) {
+            QHashData::rehash(iVar6);
+          }
+        }
+      }
+      if (puVar4 != 0x0) {
+        piVar1 = (int *)*puVar4;
+        operator_delete(puVar4);
+      }
+    }
+    if (*(int *)(param_2 + 0x94) < 1) {
+      piVar1 = (int *)*puVar5;
+      operator_delete(puVar5);
+      FUN_488f5fbc(puVar5);
+      operator_delete(puVar5);
+    }
+    else {
+      if ((*(undefined4 **)(param_2 + 0x88) != 0x0) &&
+         (iVar6 = *(int *)(param_2 + 0x94) + -1, puVar4 = *(undefined4 **)(param_2 + 0x88),
+         iVar6 < *(int *)(param_2 + 0x98))) {
+        while( true ) {
+          puVar11 = puVar4[3];
+          if (**(int **)puVar4[1] == 1) {
+            if (puVar11 != 0x0) {
+              puVar11[4] = puVar4[4];
+            }
+            if (puVar4[4] != 0) {
+              *(undefined4 **)(puVar4[4] + 0xc) = puVar11;
+            }
+            if (puVar4 == *(undefined4 **)(param_2 + 0x88)) {
+              *(param_2 + 0x88) = puVar4[3];
+            }
+            if (puVar4 == *(undefined4 **)(param_2 + 0x84)) {
+              *(param_2 + 0x84) = puVar4[4];
+            }
+            *(int *)(param_2 + 0x98) = *(int *)(param_2 + 0x98) - puVar4[2];
+            puVar3 = puVar4[1];
+            uVar9 = *puVar4;
+            if (*(int *)(*(int *)(param_2 + 0x8c) + 0xc) != 0) {
+              if (*(int *)(*(int *)(param_2 + 0x8c) + 8) != 1) {
+                FUN_488fe83c(iVar10);
+              }
+              piVar1 = (int *)FUN_488fe38c(iVar10,uVar9,0);
+              piVar2 = (int *)*piVar1;
+              piVar7 = *(int **)(param_2 + 0x8c);
+              if (piVar2 != piVar7) {
+                while( true ) {
+                  piVar15 = (int *)*piVar2;
+                  if (piVar15 == piVar7) {
+                    bVar16 = false;
+                  }
+                  else if (piVar15[1] == piVar2[1]) {
+                    bVar16 = true;
+                  }
+                  else {
+                    bVar16 = false;
+                  }
+                  QHashData::freeNode(*(void **)(param_2 + 0x8c));
+                  *piVar1 = (int)piVar15;
+                  *(int *)(*(int *)(param_2 + 0x8c) + 0xc) =
+                       *(int *)(*(int *)(param_2 + 0x8c) + 0xc) + -1;
+                  if (!bVar16) break;
+                  piVar7 = *(int **)(param_2 + 0x8c);
+                  piVar2 = (int *)*piVar1;
+                }
+                iVar12 = *(int *)(param_2 + 0x8c);
+                if ((*(int *)(iVar12 + 0xc) <= *(int *)(iVar12 + 0x18) >> 3) &&
+                   (*(short *)(iVar12 + 0x14) < *(short *)(iVar12 + 0x16))) {
+                  QHashData::rehash(iVar12);
+                }
+              }
+            }
+            if (puVar3 != 0x0) {
+              piVar1 = (int *)*puVar3;
+              operator_delete(puVar3);
+            }
+          }
+          if ((puVar11 == 0x0) || (*(int *)(param_2 + 0x98) <= iVar6)) break;
+          puVar4 = puVar11;
+        }
+      }
+      if (*(int *)(*(int *)(param_2 + 0x8c) + 8) != 1) {
+        FUN_488fe83c(iVar10);
+      }
+      piVar1 = (int *)FUN_488fe38c(iVar10,&local_34,&local_30);
+      iVar6 = *piVar1;
+      if (iVar6 == *(int *)(param_2 + 0x8c)) {
+        if (*(int *)(iVar6 + 0x18) <= *(int *)(iVar6 + 0xc)) {
+          QHashData::rehash(iVar6);
+          piVar1 = (int *)FUN_488fe38c(iVar10,&local_34,&local_30);
+        }
+        piVar2 = (int *)QHashData::allocateNode(*(int *)(param_2 + 0x8c));
+        if (piVar2 != (int *)0x0) {
+          piVar2[2] = 0;
+          piVar2[4] = 1;
+          piVar2[3] = (int)puVar5;
+          piVar2[6] = 0;
+          piVar2[5] = 0;
+        }
+        piVar2[1] = local_30;
+        *piVar2 = *piVar1;
+        *piVar1 = (int)piVar2;
+      }
+      else {
+        *(iVar6 + 8) = 0;
+        *(iVar6 + 0x10) = 1;
+        *(undefined4 **)(iVar6 + 0xc) = puVar5;
+        *(iVar6 + 0x18) = 0;
+        *(iVar6 + 0x14) = 0;
+        piVar2 = (int *)*piVar1;
+      }
+      piVar1 = piVar2 + 2;
+      piVar2[2] = (int)(piVar2 + 1);
+      iVar10 = 0;
+      if (*(int *)(param_2 + 0x84) != 0) {
+        *(int **)(*(int *)(param_2 + 0x84) + 0xc) = piVar1;
+        iVar10 = *(int *)(param_2 + 0x84);
+      }
+      piVar2[6] = iVar10;
+      *(int **)(param_2 + 0x84) = piVar1;
+      if (*(int *)(param_2 + 0x88) == 0) {
+        *(int **)(param_2 + 0x88) = piVar1;
+      }
+    }
+    *param_1 = local_2c[0];
+    *(int *)local_2c[0] = iVar10 + -1;
+  }
+  else {
+    if (*(int *)(*(int *)(param_2 + 0x8c) + 8) != 1) {
+      FUN_488fe83c(iVar10);
+    }
+    piVar1 = (int *)FUN_488fe38c(iVar10,&local_34,0);
+    iVar10 = *piVar1;
+    if (*(int *)(param_2 + 0x8c) == iVar10) {
+      puVar5 = 0x0;
+    }
+    else {
+      iVar6 = iVar10 + 8;
+      if (iVar6 != *(int *)(param_2 + 0x84)) {
+        iVar12 = *(int *)(iVar10 + 0x14);
+        if (iVar12 != 0) {
+          *(iVar12 + 0x10) = *(iVar10 + 0x18);
+        }
+        if (*(int *)(iVar10 + 0x18) != 0) {
+          *(int *)(*(int *)(iVar10 + 0x18) + 0xc) = iVar12;
+        }
+        if (iVar6 == *(int *)(param_2 + 0x88)) {
+          *(param_2 + 0x88) = *(iVar10 + 0x14);
+        }
+        *(iVar10 + 0x14) = 0;
+        *(iVar10 + 0x18) = *(param_2 + 0x84);
+        *(int *)(*(int *)(param_2 + 0x84) + 0xc) = iVar6;
+        *(int *)(param_2 + 0x84) = iVar6;
+      }
+      puVar5 = *(undefined4 **)(iVar10 + 0xc);
+    }
+    piVar1 = (int *)*puVar5;
+    *param_1 = piVar1;
+  }
+  return param_1;
+}
+
+// ===== 488f903c FUN_488f903c
+
+void FUN_488f903c(int *param_1,int *param_2,undefined4 *param_3)
+
+{
+  
+  piVar10 = param_1 + 2;
+  if (*(int *)(param_1[2] + 8) != 1) {
+    FUN_488fe7b0(piVar10);
+  }
+  piVar1 = (int *)FUN_488ff8b8(piVar10,param_2,0);
+  iVar4 = *piVar1;
+  if (param_1[2] != iVar4) {
+    iVar9 = *(int *)(iVar4 + 0x18);
+    iVar2 = iVar4 + 0xc;
+    iVar11 = *(int *)(iVar4 + 0x14);
+    if (iVar9 != 0) {
+      *(iVar9 + 0x10) = *(iVar4 + 0x1c);
+    }
+    if (*(int *)(iVar4 + 0x1c) != 0) {
+      *(int *)(*(int *)(iVar4 + 0x1c) + 0xc) = iVar9;
+    }
+    iVar9 = param_1[1];
+    bVar12 = iVar2 == iVar9;
+    if (bVar12) {
+      iVar9 = *(int *)(iVar4 + 0x18);
+    }
+    param_1[5] = param_1[5] - iVar11;
+    puVar5 = *(undefined4 **)(iVar4 + 0x10);
+    if (bVar12) {
+      param_1[1] = iVar9;
+    }
+    if (iVar2 == *param_1) {
+      *param_1 = *(int *)(iVar4 + 0x1c);
+    }
+    uVar7 = *(iVar4 + 0xc);
+    if (*(int *)(param_1[2] + 0xc) != 0) {
+      if (*(int *)(param_1[2] + 8) != 1) {
+        FUN_488fe7b0(piVar10);
+      }
+      piVar1 = (int *)FUN_488ff8b8(piVar10,uVar7,0);
+      piVar3 = (int *)*piVar1;
+      if (piVar3 != (int *)param_1[2]) {
+        piVar8 = (int *)*piVar3;
+        if ((int *)param_1[2] != piVar8) {
+          do {
+            if (*(int *)((int)piVar8 + 8) != piVar3[2]) break;
+            QHashData::freeNode((void *)param_1[2]);
+            *piVar1 = (int)piVar8;
+            piVar3 = (int *)*piVar1;
+            piVar8 = (int *)*piVar3;
+          } while (piVar8 != (int *)param_1[2]);
+        }
+        QHashData::freeNode((void *)param_1[2]);
+        *piVar1 = (int)piVar8;
+        iVar4 = param_1[2];
+        if ((*(int *)(iVar4 + 0xc) <= *(int *)(iVar4 + 0x18) >> 3) &&
+           (*(short *)(iVar4 + 0x14) < *(short *)(iVar4 + 0x16))) {
+          QHashData::rehash(iVar4);
+        }
+      }
+    }
+    if (puVar5 != 0x0) {
+      piVar1 = (int *)*puVar5;
+      operator_delete(puVar5);
+    }
+  }
+  if (param_1[4] < 1) {
+    if (param_3 != 0x0) {
+      piVar10 = (int *)*param_3;
+      operator_delete(param_3);
+    }
+  }
+  else {
+    if (param_1[1] != 0x0) {
+      iVar4 = param_1[5];
+      iVar2 = param_1[4] + -1;
+      puVar5 = param_1[1];
+      if (iVar2 < iVar4) {
+        do {
+          puVar6 = puVar5[3];
+          if (**(int **)puVar5[1] == 1) {
+            if (puVar6 != 0x0) {
+              puVar6[4] = puVar5[4];
+            }
+            if (puVar5[4] != 0) {
+              *(undefined4 **)(puVar5[4] + 0xc) = puVar6;
+            }
+            if (puVar5 == param_1[1]) {
+              param_1[1] = puVar5[3];
+            }
+            if (puVar5 == *param_1) {
+              *param_1 = puVar5[4];
+            }
+            param_1[5] = iVar4 - puVar5[2];
+            uVar7 = *puVar5;
+            puVar5 = puVar5[1];
+            if (*(int *)(param_1[2] + 0xc) != 0) {
+              if (*(int *)(param_1[2] + 8) != 1) {
+                FUN_488fe7b0(piVar10);
+              }
+              piVar1 = (int *)FUN_488ff8b8(piVar10,uVar7,0);
+              piVar3 = (int *)*piVar1;
+              if (piVar3 != (int *)param_1[2]) {
+                piVar8 = (int *)*piVar3;
+                if ((int *)param_1[2] != piVar8) {
+                  do {
+                    if (*(int *)((int)piVar8 + 8) != piVar3[2]) break;
+                    QHashData::freeNode((void *)param_1[2]);
+                    *piVar1 = (int)piVar8;
+                    piVar3 = (int *)*piVar1;
+                    piVar8 = (int *)*piVar3;
+                  } while (piVar8 != (int *)param_1[2]);
+                }
+                QHashData::freeNode((void *)param_1[2]);
+                *piVar1 = (int)piVar8;
+                iVar4 = param_1[2];
+                if ((*(int *)(iVar4 + 0xc) <= *(int *)(iVar4 + 0x18) >> 3) &&
+                   (*(short *)(iVar4 + 0x14) < *(short *)(iVar4 + 0x16))) {
+                  QHashData::rehash(iVar4);
+                }
+              }
+            }
+            if (puVar5 != 0x0) {
+              piVar1 = (int *)*puVar5;
+              operator_delete(puVar5);
+            }
+          }
+          if ((puVar6 == 0x0) || (iVar4 = param_1[5], iVar4 <= iVar2)) break;
+          puVar5 = puVar6;
+        } while( true );
+      }
+    }
+    if (*(int *)(param_1[2] + 8) != 1) {
+      FUN_488fe7b0(piVar10);
+    }
+    piVar1 = (int *)FUN_488ff8b8(piVar10,param_2,local_2c);
+    iVar4 = *piVar1;
+    if (iVar4 == param_1[2]) {
+      if (*(int *)(iVar4 + 0x18) <= *(int *)(iVar4 + 0xc)) {
+        QHashData::rehash(iVar4);
+        piVar1 = (int *)FUN_488ff8b8(piVar10,param_2,local_2c);
+      }
+      piVar10 = (int *)QHashData::allocateNode(param_1[2]);
+      if (piVar10 != (int *)0x0) {
+        iVar4 = *param_2;
+        piVar10[4] = (int)param_3;
+        piVar10[3] = 0;
+        piVar10[2] = iVar4;
+        piVar10[5] = 1;
+        piVar10[7] = 0;
+        piVar10[6] = 0;
+      }
+      piVar10[1] = local_2c[0];
+      *piVar10 = *piVar1;
+      *piVar1 = (int)piVar10;
+    }
+    else {
+      *(iVar4 + 0xc) = 0;
+      *(iVar4 + 0x14) = 1;
+      *(undefined4 **)(iVar4 + 0x10) = param_3;
+      *(iVar4 + 0x1c) = 0;
+      *(iVar4 + 0x18) = 0;
+      piVar10 = (int *)*piVar1;
+    }
+    piVar1 = piVar10 + 3;
+    param_1[5] = param_1[5] + 1;
+    piVar10[3] = (int)(piVar10 + 2);
+    iVar4 = 0;
+    if (*param_1 != 0) {
+      *(int **)(*param_1 + 0xc) = piVar1;
+      iVar4 = *param_1;
+    }
+    piVar10[7] = iVar4;
+    *param_1 = (int)piVar1;
+    if (param_1[1] == 0) {
+      param_1[1] = (int)piVar1;
+    }
+  }
+  return;
+}
+
+// ===== 488f95a4 FUN_488f95a4
+
+undefined4 * FUN_488f95a4(undefined4 *param_1,int param_2,QDate *param_3)
+
+{
+  
+  iVar5 = 0x20960;
+  iVar7 = param_2 + 0x74;
+  piVar2 = (int *)FUN_488ff8b8(iVar7,param_3,0);
+  iVar4 = "w";
+  if (*piVar2 == *(int *)(param_2 + 0x74)) {
+    QDateTime::QDateTime(aQStack_30,param_3);
+    pDVar3 = (Data *)QString::fromAscii_helper((iVar5 + 0x488f95e0 + iVar4),-1);
+    MLocale::formatDateTimeICU((QDateTime *)local_2c,(QString *)(param_2 + 0x2c));
+    QDateTime::~QDateTime(aQStack_30);
+    puVar6 = operator_new(4);
+    *puVar6 = local_2c[0];
+    iVar5 = FUN_488f903c(param_2 + 0x6c,param_3,puVar6);
+    if (iVar5 == 0) {
+      FUN_488f5fbc(puVar6);
+      operator_delete(puVar6);
+    }
+    *param_1 = local_2c[0];
+    *(int *)local_2c[0] = iVar5 + -1;
+  }
+  else {
+    if (*(int *)(*(int *)(param_2 + 0x74) + 8) != 1) {
+      FUN_488fe7b0(iVar7);
+    }
+    piVar2 = (int *)FUN_488ff8b8(iVar7,param_3,0);
+    iVar5 = *piVar2;
+    if (*(int *)(param_2 + 0x74) == iVar5) {
+      puVar6 = 0x0;
+    }
+    else {
+      iVar4 = *(int *)(param_2 + 0x6c);
+      iVar7 = iVar5 + 0xc;
+      if (iVar7 != iVar4) {
+        iVar8 = *(int *)(iVar5 + 0x18);
+        if (iVar8 != 0) {
+          *(iVar8 + 0x10) = *(iVar5 + 0x1c);
+        }
+        if (*(int *)(iVar5 + 0x1c) != 0) {
+          *(int *)(*(int *)(iVar5 + 0x1c) + 0xc) = iVar8;
+        }
+        if (iVar7 == *(int *)(param_2 + 0x70)) {
+          iVar4 = *(int *)(param_2 + 0x6c);
+          *(param_2 + 0x70) = *(iVar5 + 0x18);
+        }
+        *(iVar5 + 0x18) = 0;
+        *(int *)(iVar5 + 0x1c) = iVar4;
+        *(int *)(iVar4 + 0xc) = iVar7;
+        *(int *)(param_2 + 0x6c) = iVar7;
+      }
+      puVar6 = *(undefined4 **)(iVar5 + 0x10);
+    }
+    piVar2 = (int *)*puVar6;
+    *param_1 = piVar2;
+  }
+  return param_1;
+}
+
+// ===== 488f9800 FUN_488f9800
+
+undefined4 * FUN_488f9800(undefined4 *param_1,int param_2,QDate *param_3)
+
+{
+  
+  iVar4 = 0x20704;
+  iVar7 = param_2 + 0x5c;
+  piVar2 = (int *)FUN_488ff8b8(iVar7,param_3,0);
+  if (*piVar2 == *(int *)(param_2 + 0x5c)) {
+    QDateTime::QDateTime(aQStack_2c,param_3);
+    MCalendar::setDateTime(param_2 + 0x1c,aQStack_2c);
+    QDateTime::~QDateTime(aQStack_2c);
+    pDVar3 = (Data *)QString::fromAscii_helper((iVar4 + 0x488f983c + "d"),-1);
+    MLocale::formatDateTimeICU((MCalendar *)&local_30,(QString *)(param_2 + 0x2c));
+    puVar5 = operator_new(4);
+    *puVar5 = local_30;
+    iVar4 = FUN_488f903c(param_2 + 0x54,param_3,puVar5);
+    if (iVar4 == 0) {
+      FUN_488f5fbc(puVar5);
+      operator_delete(puVar5);
+    }
+    *param_1 = local_30;
+    *(int *)local_30 = iVar4 + -1;
+  }
+  else {
+    if (*(int *)(*(int *)(param_2 + 0x5c) + 8) != 1) {
+      FUN_488fe7b0(iVar7);
+    }
+    piVar2 = (int *)FUN_488ff8b8(iVar7,param_3,0);
+    iVar4 = *piVar2;
+    if (*(int *)(param_2 + 0x5c) == iVar4) {
+      puVar5 = 0x0;
+    }
+    else {
+      iVar7 = *(int *)(param_2 + 0x54);
+      iVar6 = iVar4 + 0xc;
+      if (iVar6 != iVar7) {
+        iVar8 = *(int *)(iVar4 + 0x18);
+        if (iVar8 != 0) {
+          *(iVar8 + 0x10) = *(iVar4 + 0x1c);
+        }
+        if (*(int *)(iVar4 + 0x1c) != 0) {
+          *(int *)(*(int *)(iVar4 + 0x1c) + 0xc) = iVar8;
+        }
+        if (iVar6 == *(int *)(param_2 + 0x58)) {
+          iVar7 = *(int *)(param_2 + 0x54);
+          *(param_2 + 0x58) = *(iVar4 + 0x18);
+        }
+        *(iVar4 + 0x18) = 0;
+        *(int *)(iVar4 + 0x1c) = iVar7;
+        *(int *)(iVar7 + 0xc) = iVar6;
+        *(int *)(param_2 + 0x54) = iVar6;
+      }
+      puVar5 = *(undefined4 **)(iVar4 + 0x10);
+    }
+    piVar2 = (int *)*puVar5;
+    *param_1 = piVar2;
+  }
+  return param_1;
+}
+
+// ===== 488f9a5c DatePicker::mouseMoved(QGraphicsSceneMouseEvent*)
+
+/* DatePicker::mouseMoved(QGraphicsSceneMouseEvent*) */
+
+void DatePicker::DatePicker__mouseMoved(QGraphicsSceneMouseEvent *param_1)
+
+{
+  
+  iVar3 = *(int *)(param_1 + 0x20);
+  QTimer::stop();
+  local_28 = QGraphicsSceneMouseEvent::pos();
+  fVar7 = (float)((ulonglong)local_28 >> 0x20);
+  fVar9 = (float)local_28;
+  uVar5 = in_fpscr & 0xfffffff | (uint)(fVar9 < 0.0) << 0x1f;
+  uVar4 = uVar5 | (uint)NAN(fVar9) << 0x1c;
+  if ((byte)(uVar5 >> 0x1f) == ((byte)(uVar4 >> 0x1c) & 1)) {
+    local_30 = (int)(fVar9 + 0.5);
+  }
+  else {
+    fVar8 = (float)VectorSignedToFloat((int)(fVar9 - 1.0),(byte)(uVar4 >> 0x16) & 3);
+    local_30 = (int)((fVar9 - fVar8) + 0.5) + (int)(fVar9 - 1.0);
+  }
+  uVar4 = in_fpscr & 0xfffffff | (uint)(fVar7 < 0.0) << 0x1f;
+  uVar5 = uVar4 | (uint)NAN(fVar7) << 0x1c;
+  if ((byte)(uVar4 >> 0x1f) == ((byte)(uVar5 >> 0x1c) & 1)) {
+    local_2c = (int)(fVar7 + 0.5);
+    iVar2 = FUN_488f6c44(iVar3,&local_30);
+  }
+  else {
+    fVar9 = (float)VectorSignedToFloat((int)(fVar7 - 1.0),(byte)(uVar5 >> 0x16) & 3);
+    local_2c = (int)((fVar7 - fVar9) + 0.5) + (int)(fVar7 - 1.0);
+    iVar2 = FUN_488f6c44(iVar3,&local_30);
+  }
+  if (iVar2 == 0) {
+    FUN_488f6da4(iVar3);
+    return;
+  }
+  if (*(iVar3 + 0x48) != '\0') {
+    return;
+  }
+  if (*(int *)(iVar3 + 0x40) == 0) {
+    return;
+  }
+  local_38 = QGraphicsSceneMouseEvent::pos();
+  fVar7 = (float)((ulonglong)local_38 >> 0x20);
+  fVar9 = (float)local_38;
+  uVar5 = uVar5 & 0xfffffff;
+  uVar4 = uVar5 | (uint)(fVar9 < 0.0) << 0x1f;
+  uVar6 = uVar4 | (uint)NAN(fVar9) << 0x1c;
+  if ((byte)(uVar4 >> 0x1f) == ((byte)(uVar6 >> 0x1c) & 1)) {
+    local_40 = (int)(fVar9 + 0.5);
+    uVar5 = uVar5 | (uint)(fVar7 < 0.0) << 0x1f;
+    uVar4 = uVar5 | (uint)NAN(fVar7) << 0x1c;
+    if ((byte)(uVar5 >> 0x1f) == ((byte)(uVar4 >> 0x1c) & 1)) goto LAB_488f9b74;
+  }
+  else {
+    fVar8 = (float)VectorSignedToFloat((int)(fVar9 - 1.0),(byte)(uVar6 >> 0x16) & 3);
+    uVar5 = uVar5 | (uint)(fVar7 < 0.0) << 0x1f;
+    uVar4 = uVar5 | (uint)NAN(fVar7) << 0x1c;
+    local_40 = (int)((fVar9 - fVar8) + 0.5) + (int)(fVar9 - 1.0);
+    if ((byte)(uVar5 >> 0x1f) == ((byte)(uVar4 >> 0x1c) & 1)) {
+LAB_488f9b74:
+      local_3c = (int)(fVar7 + 0.5);
+      goto LAB_488f9b84;
+    }
+  }
+  fVar9 = (float)VectorSignedToFloat((int)(fVar7 - 1.0),(byte)(uVar4 >> 0x16) & 3);
+  local_3c = (int)((fVar7 - fVar9) + 0.5) + (int)(fVar7 - 1.0);
+LAB_488f9b84:
+  local_1c = FUN_488f7c60(iVar3,&local_40);
+  local_48 = QGraphicsSceneMouseEvent::pos();
+  fVar7 = (float)((ulonglong)local_48 >> 0x20);
+  fVar9 = (float)local_48;
+  uVar5 = uVar4 & 0xfffffff | (uint)(fVar9 < 0.0) << 0x1f;
+  if (SUB41(uVar5 >> 0x1f,0) == NAN(fVar9)) {
+    local_50 = (int)(fVar9 + 0.5);
+  }
+  else {
+    fVar8 = (float)VectorSignedToFloat((int)(fVar9 - 1.0),(byte)(uVar5 >> 0x16) & 3);
+    local_50 = (int)((fVar9 - fVar8) + 0.5) + (int)(fVar9 - 1.0);
+  }
+  uVar5 = uVar4 & 0xfffffff | (uint)(fVar7 < 0.0) << 0x1f;
+  if (SUB41(uVar5 >> 0x1f,0) == NAN(fVar7)) {
+    local_4c = (int)(fVar7 + 0.5);
+  }
+  else {
+    fVar9 = (float)VectorSignedToFloat((int)(fVar7 - 1.0),(byte)(uVar5 >> 0x16) & 3);
+    local_4c = (int)((fVar7 - fVar9) + 0.5) + (int)(fVar7 - 1.0);
+  }
+  FUN_488f7ad4(auStack_58,iVar3,&local_50);
+  FUN_488f8010(auStack_60,iVar3,auStack_58);
+  FUN_488f9800(&local_20,iVar3,&local_1c);
+  FUN_488f6e04(iVar3,auStack_60,&local_20);
+  return;
+}
+
+// ===== 488f9dc4 DatePicker::mousePressed(QGraphicsSceneMouseEvent*)
+
+/* DatePicker::mousePressed(QGraphicsSceneMouseEvent*) */
+
+void DatePicker::DatePicker__mousePressed(QGraphicsSceneMouseEvent *param_1)
+
+{
+  
+  iVar2 = *(int *)(param_1 + 0x20);
+  local_58 = QGraphicsSceneMouseEvent::pos();
+  fVar7 = (float)((ulonglong)local_58 >> 0x20);
+  fVar8 = (float)local_58;
+  iVar3 = 0x20148 + 0x488f9df8;
+  in_fpscr = in_fpscr & 0xfffffff;
+  uVar6 = in_fpscr | (uint)(fVar8 < 0.0) << 0x1f;
+  uVar5 = uVar6 | (uint)NAN(fVar8) << 0x1c;
+  if ((byte)(uVar6 >> 0x1f) == ((byte)(uVar5 >> 0x1c) & 1)) {
+    local_38 = (int)(fVar8 + 0.5);
+    in_fpscr = in_fpscr | (uint)(fVar7 < 0.0) << 0x1f;
+    uVar6 = in_fpscr | (uint)NAN(fVar7) << 0x1c;
+    if ((byte)(in_fpscr >> 0x1f) != ((byte)(uVar6 >> 0x1c) & 1)) {
+LAB_488f9fc0:
+      fVar8 = (float)VectorSignedToFloat((int)(fVar7 - 1.0),(byte)(uVar6 >> 0x16) & 3);
+      local_34 = (int)((fVar7 - fVar8) + 0.5) + (int)(fVar7 - 1.0);
+      goto LAB_488f9e44;
+    }
+  }
+  else {
+    fVar9 = (float)VectorSignedToFloat((int)(fVar8 - 1.0),(byte)(uVar5 >> 0x16) & 3);
+    in_fpscr = in_fpscr | (uint)(fVar7 < 0.0) << 0x1f;
+    uVar6 = in_fpscr | (uint)NAN(fVar7) << 0x1c;
+    local_38 = (int)((fVar8 - fVar9) + 0.5) + (int)(fVar8 - 1.0);
+    if ((byte)(in_fpscr >> 0x1f) != ((byte)(uVar6 >> 0x1c) & 1)) goto LAB_488f9fc0;
+  }
+  local_34 = (int)(fVar7 + 0.5);
+LAB_488f9e44:
+  local_30 = local_58;
+  local_24[0] = FUN_488f7c60(iVar2,&local_38);
+  local_40 = QGraphicsSceneMouseEvent::pos();
+  fVar7 = (float)((ulonglong)local_40 >> 0x20);
+  fVar8 = (float)local_40;
+  uVar5 = uVar6 & 0xfffffff | (uint)(fVar8 < 0.0) << 0x1f;
+  if (SUB41(uVar5 >> 0x1f,0) == NAN(fVar8)) {
+    local_48 = (int)(fVar8 + 0.5);
+  }
+  else {
+    fVar9 = (float)VectorSignedToFloat((int)(fVar8 - 1.0),(byte)(uVar5 >> 0x16) & 3);
+    local_48 = (int)((fVar8 - fVar9) + 0.5) + (int)(fVar8 - 1.0);
+  }
+  uVar6 = uVar6 & 0xfffffff | (uint)(fVar7 < 0.0) << 0x1f;
+  if (SUB41(uVar6 >> 0x1f,0) == NAN(fVar7)) {
+    local_44 = (int)(fVar7 + 0.5);
+  }
+  else {
+    fVar8 = (float)VectorSignedToFloat((int)(fVar7 - 1.0),(byte)(uVar6 >> 0x16) & 3);
+    local_44 = (int)((fVar7 - fVar8) + 0.5) + (int)(fVar7 - 1.0);
+  }
+  local_58 = local_40;
+  FUN_488f7ad4(auStack_50,iVar2,&local_48);
+  FUN_488f8010(&local_60,iVar2,auStack_50);
+  *(iVar2 + 0xb8) = local_60;
+  *(iVar2 + 0xbc) = uStack_5c;
+  FUN_488f9800((QString *)&local_28,iVar2,local_24);
+  QString::operator=((QString *)(iVar2 + 0xc0),(QString *)&local_28);
+  connect(iVar2 + 0xa0,"2timeout()",param_1,"1magnifierTimerExpired()",0x80);
+  *(byte *)(iVar2 + 0xb4) = *(byte *)(iVar2 + 0xb4) | 1;
+  QTimer::start(iVar2 + 0xa0);
+  return;
+}
+
+// ===== 488fa070 FUN_488fa070
+
+void FUN_488fa070(int param_1)
+
+{
+  
+  piVar6 = *(int **)(param_1 + 0x3c);
+  iVar4 = piVar6[2];
+  if (0 < iVar4) {
+    iVar8 = 0x1feb4 + 0x488fa08c + "fi";
+    iVar9 = 0;
+    do {
+      if (*piVar6 != 1) {
+        FUN_488fe5a8(param_1 + 0x3c,iVar4,piVar6[1]);
+      }
+      iVar7 = *(int *)(*(int *)(param_1 + 0x3c) + (iVar9 + 4) * 4);
+      iVar4 = *(int *)(iVar7 + 0x20);
+      local_3c = *(*(int *)(iVar7 + 0x34) + 0x20);
+      QDateTime::QDateTime(aQStack_40,(QDate *)&local_3c);
+      MCalendar::setDateTime(iVar4 + 0x1c,aQStack_40);
+      QDateTime::~QDateTime(aQStack_40);
+      MLocale::formatDateTime
+                (&local_30,*(int *)(iVar7 + 0x20) + 0x2c,*(int *)(iVar7 + 0x20) + 0x1c,5,3);
+      MLocale::language();
+      local_34 = iVar8;
+      iVar4 = QString::operator==((QString *)&local_38,(QLatin1String *)&local_34);
+      bVar2 = false;
+      if (iVar4 != 0) {
+        if (*(int *)(local_30 + 8) < 1) {
+          bVar2 = false;
+        }
+        else {
+          bVar2 = true;
+        }
+      }
+      if (bVar2) {
+        if (*(int *)(local_30 + 8) < 1) {
+          local_2c = 0;
+        }
+        else {
+          local_2c = **(undefined2 **)(local_30 + 0xc);
+        }
+        uVar3 = QChar::toLower();
+        if (*(int *)(local_30 + 8) < 1) {
+          QString::expand((int)&local_30);
+LAB_488fa208:
+          pDVar5 = *(Data **)(local_30 + 0xc);
+        }
+        else if ((*(int *)local_30 != 1) ||
+                (pDVar5 = *(Data **)(local_30 + 0xc), pDVar5 != local_30 + 0x12)) {
+          QString::realloc();
+          goto LAB_488fa208;
+        }
+        *(undefined2 *)pDVar5 = uVar3;
+      }
+      MButton::setText(*(QString **)(iVar7 + 0x30));
+      piVar6 = *(int **)(param_1 + 0x3c);
+      iVar9 = iVar9 + 1;
+      iVar4 = piVar6[2];
+    } while (iVar9 < iVar4);
+  }
+  return;
+}
+
+// ===== 488fa2dc FUN_488fa2dc
+
+int * FUN_488fa2dc(int *param_1,int param_2,undefined4 param_3,MCalendar *param_4,undefined1 param_5
+                  )
+
+{
+  
+  iVar4 = 0x1fc3c + 0x488fa304;
+  *param_1 = &MonthListItem::staticMetaObject + 0x1f8;
+  iVar2 = QDate::year();
+  iVar3 = QDate::month();
+  QDate::QDate((QDate *)(param_1 + 1),iVar2,iVar3,1);
+  param_1[2] = 0;
+  QDate::QDate((QDate *)(param_1 + 3),0x7a8,1,1);
+  QDate::QDate((QDate *)(param_1 + 4),0x7f8,0xc,0x1f);
+  MCalendar::MCalendar((MCalendar *)(param_1 + 5),param_4);
+  MCalendar::MCalendar((MCalendar *)(param_1 + 7),(MCalendar *)(param_1 + 5));
+  iVar2 = MCalendar::firstDayOfWeek();
+  param_1[9] = iVar2;
+  *(undefined1 *)((int)param_1 + 0x29) = 1;
+  *(undefined1 *)(param_1 + 10) = 1;
+  MLocale::MLocale((MLocale *)(param_1 + 0xb),(QObject *)0x0);
+  iVar2 = @QVectorData::shared_null;
+  param_1[0xe] = 0;
+  piVar5 = *(int **)(iVar4 + iVar2);
+  param_1[0xf] = (int)piVar5;
+  *(undefined1 *)((int)param_1 + 0x49) = 0;
+  param_1[0x10] = 0;
+  param_1[0x11] = 0;
+  *(undefined1 *)(param_1 + 0x12) = 0;
+  iVar2 = MCalendar::daysInWeek();
+  QBitArray::QBitArray((QBitArray *)(param_1 + 0x13),iVar2,false);
+  iVar2 = @QHashData::shared_null;
+  param_1[0x14] = 0;
+  param_1[0x15] = 0;
+  iVar2 = *(int *)(iVar4 + iVar2);
+  param_1[0x16] = 0;
+  piVar5 = (int *)(iVar2 + 8);
+  param_1[0x17] = iVar2;
+  param_1[0x18] = 0;
+  param_1[0x1a] = 0;
+  param_1[0x19] = 100;
+  param_1[0x1b] = 0;
+  param_1[0x1c] = 0;
+  param_1[0x1d] = iVar2;
+  param_1[0x1e] = 0;
+  param_1[0x1f] = 100;
+  param_1[0x20] = 0;
+  param_1[0x21] = 0;
+  param_1[0x22] = 0;
+  param_1[0x23] = iVar2;
+  param_1[0x24] = 0;
+  param_1[0x25] = 100;
+  param_1[0x26] = 0;
+  *(undefined1 *)(param_1 + 0x27) = param_5;
+  QTimer::QTimer((QTimer *)(param_1 + 0x28),(QObject *)0x0);
+  iVar2 = @QString::shared_null;
+  param_1[0x2f] = 0;
+  param_1[0x2e] = 0;
+  piVar5 = *(int **)(iVar4 + iVar2);
+  param_1[0x30] = (int)piVar5;
+  qtTrId(local_2c,"qtn_comm_appname_caln");
+  iVar2 = MLocale::directionForText((QString *)local_2c);
+  param_1[0x31] = iVar2;
+  *(undefined1 *)(param_1 + 0x32) = 0;
+  param_1[0x33] = param_2;
+  return param_1;
+}
+
+// ===== 488fa630 DatePicker::flushCache()
+
+/* DatePicker::flushCache() */
+
+void __thiscall DatePicker::DatePicker__flushCache(DatePicker *this)
+
+{
+  
+  iVar8 = 0x1f8f4 + 0x488fa64c;
+  iVar7 = *(int *)(this + 0x20);
+  if (iVar7 != 0) {
+    MLocale::MLocale(aMStack_2c,(QObject *)0x0);
+    MLocale::operator=((MLocale *)(iVar7 + 0x2c),aMStack_2c);
+    MLocale::~MLocale(aMStack_2c);
+    connect((MLocale *)(iVar7 + 0x2c),"2localeSettingsChanged ()",this,"1flushCache()",0x80);
+    FUN_488f7930(iVar7);
+    iVar6 = *(int *)(iVar7 + 0x54);
+    iVar3 = @QHashData::shared_null;
+    while @QHashData::shared_null = iVar3, iVar6 != 0 {
+      puVar9 = *(undefined4 **)(iVar6 + 4);
+      if (puVar9 != 0x0) {
+        piVar4 = (int *)*puVar9;
+        operator_delete(puVar9);
+      }
+      iVar6 = *(int *)(*(int *)(iVar7 + 0x54) + 0x10);
+      *(int *)(iVar7 + 0x54) = iVar6;
+      iVar3 = @QHashData::shared_null;
+    }
+    iVar6 = *(int *)(iVar8 + iVar3);
+    piVar4 = (int *)(iVar6 + 8);
+    if (*(int *)(iVar7 + 0x5c) != iVar6) {
+      piVar4 = (int *)(*(int *)(iVar7 + 0x5c) + 8);
+      if (iVar6 + -1 == 0) {
+        QHashData::free_helper(*(_func_void_Node_ptr **)(iVar7 + 0x5c));
+        iVar6 = *(int *)(iVar8 + iVar3);
+        *(int *)(iVar7 + 0x5c) = iVar6;
+        bVar1 = *(byte *)(iVar6 + 0x1c);
+      }
+      else {
+        iVar6 = *(int *)(iVar8 + iVar3);
+        *(int *)(iVar7 + 0x5c) = iVar6;
+        bVar1 = *(byte *)(iVar6 + 0x1c);
+      }
+      if ((bVar1 & 1) == 0) {
+        FUN_488fe7b0(iVar7 + 0x5c);
+      }
+    }
+    p_Var5 = *(_func_void_Node_ptr **)(iVar8 + iVar3);
+    pcVar10 = p_Var5 + 8;
+    iVar6 = *(int *)(iVar7 + 0x6c);
+    *(iVar7 + 0x68) = 0;
+    *(iVar7 + 0x58) = 0;
+    while (iVar6 != 0) {
+      puVar9 = *(undefined4 **)(iVar6 + 4);
+      if (puVar9 != 0x0) {
+        piVar4 = (int *)*puVar9;
+        operator_delete(puVar9);
+      }
+      iVar6 = *(int *)(*(int *)(iVar7 + 0x6c) + 0x10);
+      *(int *)(iVar7 + 0x6c) = iVar6;
+    }
+    iVar6 = *(int *)(iVar8 + iVar3);
+    piVar4 = (int *)(iVar6 + 8);
+    if (*(int *)(iVar7 + 0x74) != iVar6) {
+      piVar4 = (int *)(*(int *)(iVar7 + 0x74) + 8);
+      if (iVar6 + -1 == 0) {
+        QHashData::free_helper(*(_func_void_Node_ptr **)(iVar7 + 0x74));
+        iVar6 = *(int *)(iVar8 + iVar3);
+        *(int *)(iVar7 + 0x74) = iVar6;
+        bVar1 = *(byte *)(iVar6 + 0x1c);
+      }
+      else {
+        iVar6 = *(int *)(iVar8 + iVar3);
+        *(int *)(iVar7 + 0x74) = iVar6;
+        bVar1 = *(byte *)(iVar6 + 0x1c);
+      }
+      if ((bVar1 & 1) == 0) {
+        FUN_488fe7b0(iVar7 + 0x74);
+      }
+    }
+    p_Var5 = *(_func_void_Node_ptr **)(iVar8 + iVar3);
+    pcVar10 = p_Var5 + 8;
+    iVar6 = *(int *)(iVar7 + 0x84);
+    *(iVar7 + 0x80) = 0;
+    *(iVar7 + 0x70) = 0;
+    while (iVar6 != 0) {
+      puVar9 = *(undefined4 **)(iVar6 + 4);
+      if (puVar9 != 0x0) {
+        piVar4 = (int *)*puVar9;
+        operator_delete(puVar9);
+      }
+      iVar6 = *(int *)(*(int *)(iVar7 + 0x84) + 0x10);
+      *(int *)(iVar7 + 0x84) = iVar6;
+    }
+    iVar6 = *(int *)(iVar8 + iVar3);
+    piVar4 = (int *)(iVar6 + 8);
+    if (*(int *)(iVar7 + 0x8c) != iVar6) {
+      piVar4 = (int *)(*(int *)(iVar7 + 0x8c) + 8);
+      if (iVar6 + -1 == 0) {
+        QHashData::free_helper(*(_func_void_Node_ptr **)(iVar7 + 0x8c));
+        iVar6 = *(int *)(iVar8 + iVar3);
+        *(int *)(iVar7 + 0x8c) = iVar6;
+        bVar1 = *(byte *)(iVar6 + 0x1c);
+      }
+      else {
+        iVar6 = *(int *)(iVar8 + iVar3);
+        *(int *)(iVar7 + 0x8c) = iVar6;
+        bVar1 = *(byte *)(iVar6 + 0x1c);
+      }
+      if ((bVar1 & 1) == 0) {
+        FUN_488fe83c(iVar7 + 0x8c);
+      }
+    }
+    p_Var5 = *(_func_void_Node_ptr **)(iVar8 + iVar3);
+    pcVar10 = p_Var5 + 8;
+    *(iVar7 + 0x98) = 0;
+    *(iVar7 + 0x88) = 0;
+    FUN_488f63d8(iVar7);
+    FUN_488fa070(iVar7);
+  }
+  return;
+}
+
+// ===== 488fab78 DatePicker::retranslateUi()
+
+/* DatePicker::retranslateUi() */
+
+void __thiscall DatePicker::DatePicker__retranslateUi(DatePicker *this)
+
+{
+  if (*(int *)(this + 0x20) == 0) {
+    return;
+  }
+  DatePicker__flushCache(this);
+  DatePicker__updateContent(this);
+  return;
+}
+
+// ===== 488faba0 FUN_488faba0
+
+int * FUN_488faba0(int *param_1,int param_2,undefined4 param_3,MCalendar *param_4,undefined1 param_5
+                  )
+
+{
+  
+  iVar4 = 0x1f378 + 0x488fabc8;
+  *param_1 = &MonthListItem::staticMetaObject + 0x1f8;
+  iVar2 = QDate::year();
+  iVar3 = QDate::month();
+  QDate::QDate((QDate *)(param_1 + 1),iVar2,iVar3,1);
+  param_1[2] = 0;
+  QDate::QDate((QDate *)(param_1 + 3),0x7a8,1,1);
+  QDate::QDate((QDate *)(param_1 + 4),0x7f8,0xc,0x1f);
+  MCalendar::MCalendar((MCalendar *)(param_1 + 5),param_4);
+  MCalendar::MCalendar((MCalendar *)(param_1 + 7),(MCalendar *)(param_1 + 5));
+  iVar2 = MCalendar::firstDayOfWeek();
+  param_1[9] = iVar2;
+  *(undefined1 *)((int)param_1 + 0x29) = 1;
+  *(undefined1 *)(param_1 + 10) = 1;
+  MLocale::MLocale((MLocale *)(param_1 + 0xb),(QObject *)0x0);
+  iVar2 = @QVectorData::shared_null;
+  param_1[0xe] = 0;
+  piVar5 = *(int **)(iVar4 + iVar2);
+  param_1[0xf] = (int)piVar5;
+  *(undefined1 *)((int)param_1 + 0x49) = 0;
+  param_1[0x10] = 0;
+  param_1[0x11] = 0;
+  *(undefined1 *)(param_1 + 0x12) = 0;
+  iVar2 = MCalendar::daysInWeek();
+  QBitArray::QBitArray((QBitArray *)(param_1 + 0x13),iVar2,false);
+  iVar2 = @QHashData::shared_null;
+  param_1[0x14] = 0;
+  param_1[0x15] = 0;
+  iVar2 = *(int *)(iVar4 + iVar2);
+  param_1[0x16] = 0;
+  piVar5 = (int *)(iVar2 + 8);
+  param_1[0x17] = iVar2;
+  param_1[0x18] = 0;
+  param_1[0x1a] = 0;
+  param_1[0x19] = 100;
+  param_1[0x1b] = 0;
+  param_1[0x1c] = 0;
+  param_1[0x1d] = iVar2;
+  param_1[0x1e] = 0;
+  param_1[0x1f] = 100;
+  param_1[0x20] = 0;
+  param_1[0x21] = 0;
+  param_1[0x22] = 0;
+  param_1[0x23] = iVar2;
+  param_1[0x24] = 0;
+  param_1[0x25] = 100;
+  param_1[0x26] = 0;
+  *(undefined1 *)(param_1 + 0x27) = param_5;
+  QTimer::QTimer((QTimer *)(param_1 + 0x28),(QObject *)0x0);
+  iVar2 = @QString::shared_null;
+  param_1[0x2f] = 0;
+  param_1[0x2e] = 0;
+  piVar5 = *(int **)(iVar4 + iVar2);
+  param_1[0x30] = (int)piVar5;
+  qtTrId(local_2c,"qtn_comm_appname_caln");
+  iVar2 = MLocale::directionForText((QString *)local_2c);
+  param_1[0x31] = iVar2;
+  *(undefined1 *)(param_1 + 0x32) = 0;
+  param_1[0x33] = param_2;
+  return param_1;
+}
+
+// ===== 488faef4 DatePicker::scrollToDate(int, int, int)
+
+/* DatePicker::scrollToDate(int, int, int) */
+
+void __thiscall
+DatePicker::DatePicker__scrollToDate(DatePicker *this,int param_1,int param_2,int param_3)
+
+{
+  
+  iVar6 = 0x1f030 + 0x488faf10;
+  iVar5 = *(int *)(this + 0x20);
+  if (*(iVar5 + 0x48) != '\0') {
+    return;
+  }
+  QDate::QDate((QDate *)&local_30,param_1,param_2,param_3);
+  FUN_488f71cc(iVar5,(QDate *)&local_30);
+  iVar5 = ScrollCanvas::ScrollCanvas__centerItem(*(ScrollCanvas **)(iVar5 + 0x38));
+  if ((iVar5 == 0) ||
+     (iVar5 = __dynamic_cast(iVar5,*@typeinfo for QGraphicsWidget,&MonthGridWidget::typeinfo,0),
+     iVar5 == 0)) {
+    qWarning();
+    uVar4 = FUN_488ff668(auStack_34,"MonthListItem" + 0x90);
+    FUN_488ff668(uVar4,"monthGridWidget is NULL");
+    FUN_488ff948(auStack_34);
+    goto LAB_488fb0e4;
+  }
+  iVar7 = *(int *)(iVar5 + 0x34);
+  *(iVar7 + 0x20) = local_30;
+  QGraphicsItem::update((QRectF *)(iVar7 + 8));
+  iVar7 = *(int *)(iVar5 + 0x20);
+  local_44 = *(*(int *)(iVar5 + 0x34) + 0x20);
+  QDateTime::QDateTime(aQStack_48,(QDate *)&local_44);
+  MCalendar::setDateTime(iVar7 + 0x1c,aQStack_48);
+  QDateTime::~QDateTime(aQStack_48);
+  MLocale::formatDateTime(&local_38,*(int *)(iVar5 + 0x20) + 0x2c,*(int *)(iVar5 + 0x20) + 0x1c,5,3)
+  ;
+  MLocale::language();
+  local_3c = "fi";
+  iVar7 = QString::operator==((QString *)&local_40,(QLatin1String *)&local_3c);
+  bVar2 = false;
+  if (iVar7 != 0) {
+    bVar2 = 0 < *(int *)(local_38 + 8);
+  }
+  if (bVar2) {
+    if (*(int *)(local_38 + 8) < 1) {
+      local_2c = 0;
+    }
+    else {
+      local_2c = **(undefined2 **)(local_38 + 0xc);
+    }
+    uVar3 = QChar::toLower();
+    if (*(int *)(local_38 + 8) < 1) {
+      QString::expand((int)&local_38);
+    }
+    else {
+      if ((*(int *)local_38 == 1) && (*(Data **)(local_38 + 0xc) == local_38 + 0x12)) {
+        *(undefined2 *)*(Data **)(local_38 + 0xc) = uVar3;
+        goto LAB_488fb0b0;
+      }
+      QString::realloc();
+    }
+    **(undefined2 **)(local_38 + 0xc) = uVar3;
+  }
+LAB_488fb0b0:
+  MButton::setText(*(QString **)(iVar5 + 0x30));
+LAB_488fb0e4:
+  DatePicker__updateContent(this);
+  QTimer::singleShot(0,(QObject *)this,"1delayedNotifyHighlighter()");
+  iVar5 = QDate::year();
+  iVar6 = QDate::month();
+  DatePicker__monthChanged(this,iVar5,iVar6);
+  return;
+}
+
+// ===== 488fb224 DatePickerPrivate::~DatePickerPrivate()
+
+int * DatePickerPrivate__D_DatePickerPrivate(int *param_1)
+
+{
+  
+  iVar6 = 0x1ed04 + 0x488fb23c;
+  *param_1 = &MonthListItem::staticMetaObject + 0x1f8;
+  FUN_488f63d8();
+  operator_delete((void *)param_1[0x14]);
+  param_1[0x14] = 0;
+  if ((int *)param_1[0x10] != (int *)0x0) {
+    (**(code **)(*(int *)param_1[0x10] + 0x10))();
+  }
+  piVar8 = (int *)param_1[0x30];
+  QTimer::~QTimer((QTimer *)(param_1 + 0x28));
+  iVar3 = param_1[0x21];
+  iVar2 = @QHashData::shared_null;
+  while @QHashData::shared_null = iVar2, iVar3 != 0 {
+    puVar5 = *(undefined4 **)(iVar3 + 4);
+    if (puVar5 != 0x0) {
+      piVar8 = (int *)*puVar5;
+      operator_delete(puVar5);
+    }
+    iVar3 = *(int *)(param_1[0x21] + 0x10);
+    param_1[0x21] = iVar3;
+    iVar2 = @QHashData::shared_null;
+  }
+  iVar3 = *(int *)(iVar6 + iVar2);
+  piVar8 = (int *)(iVar3 + 8);
+  if (param_1[0x23] != iVar3) {
+    piVar8 = (int *)(param_1[0x23] + 8);
+    iVar3 = *(int *)(iVar6 + iVar2);
+    param_1[0x23] = iVar3;
+    if ((*(byte *)(iVar3 + 0x1c) & 1) == 0) {
+      FUN_488fe83c(param_1 + 0x23);
+    }
+  }
+  p_Var4 = *(_func_void_Node_ptr **)(iVar6 + iVar2);
+  pcVar7 = p_Var4 + 8;
+  param_1[0x26] = 0;
+  param_1[0x22] = 0;
+  piVar8 = (int *)(param_1[0x23] + 8);
+  iVar3 = param_1[0x1b];
+  while (iVar3 != 0) {
+    puVar5 = *(undefined4 **)(iVar3 + 4);
+    if (puVar5 != 0x0) {
+      piVar8 = (int *)*puVar5;
+      operator_delete(puVar5);
+    }
+    iVar3 = *(int *)(param_1[0x1b] + 0x10);
+    param_1[0x1b] = iVar3;
+  }
+  iVar3 = *(int *)(iVar6 + iVar2);
+  piVar8 = (int *)(iVar3 + 8);
+  if (param_1[0x1d] != iVar3) {
+    piVar8 = (int *)(param_1[0x1d] + 8);
+    iVar3 = *(int *)(iVar6 + iVar2);
+    param_1[0x1d] = iVar3;
+    if ((*(byte *)(iVar3 + 0x1c) & 1) == 0) {
+      FUN_488fe7b0(param_1 + 0x1d);
+    }
+  }
+  p_Var4 = *(_func_void_Node_ptr **)(iVar6 + iVar2);
+  pcVar7 = p_Var4 + 8;
+  param_1[0x20] = 0;
+  param_1[0x1c] = 0;
+  piVar8 = (int *)(param_1[0x1d] + 8);
+  iVar3 = param_1[0x15];
+  while (iVar3 != 0) {
+    puVar5 = *(undefined4 **)(iVar3 + 4);
+    if (puVar5 != 0x0) {
+      piVar8 = (int *)*puVar5;
+      operator_delete(puVar5);
+    }
+    iVar3 = *(int *)(param_1[0x15] + 0x10);
+    param_1[0x15] = iVar3;
+  }
+  iVar3 = *(int *)(iVar6 + iVar2);
+  piVar8 = (int *)(iVar3 + 8);
+  if (param_1[0x17] != iVar3) {
+    piVar8 = (int *)(param_1[0x17] + 8);
+    iVar3 = *(int *)(iVar6 + iVar2);
+    param_1[0x17] = iVar3;
+    if ((*(byte *)(iVar3 + 0x1c) & 1) == 0) {
+      FUN_488fe7b0(param_1 + 0x17);
+    }
+  }
+  p_Var4 = *(_func_void_Node_ptr **)(iVar6 + iVar2);
+  pcVar7 = p_Var4 + 8;
+  param_1[0x1a] = 0;
+  param_1[0x16] = 0;
+  piVar8 = (int *)(param_1[0x17] + 8);
+  piVar8 = (int *)param_1[0x13];
+  QMetaObject::removeGuard((QObject **)(param_1 + 0x11));
+  QMetaObject::removeGuard((QObject **)(param_1 + 0x10));
+  piVar8 = (int *)param_1[0xf];
+  if (piVar8 != (int *)0x0) {
+    if (iVar6 + -1 == 0) {
+      QVectorData::free((QVectorData *)param_1[0xf],4);
+    }
+  }
+  MLocale::~MLocale((MLocale *)(param_1 + 0xb));
+  MCalendar::~MCalendar((MCalendar *)(param_1 + 7));
+  MCalendar::~MCalendar((MCalendar *)(param_1 + 5));
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 488fba00 DatePickerPrivate::~DatePickerPrivate()
+
+int * DatePickerPrivate__D_DatePickerPrivate(int *param_1)
+
+{
+  
+  iVar6 = 0x1e528 + 0x488fba18;
+  *param_1 = &MonthListItem::staticMetaObject + 0x1f8;
+  FUN_488f63d8();
+  operator_delete((void *)param_1[0x14]);
+  param_1[0x14] = 0;
+  if ((int *)param_1[0x10] != (int *)0x0) {
+    (**(code **)(*(int *)param_1[0x10] + 0x10))();
+  }
+  piVar8 = (int *)param_1[0x30];
+  QTimer::~QTimer((QTimer *)(param_1 + 0x28));
+  iVar3 = param_1[0x21];
+  iVar2 = @QHashData::shared_null;
+  while @QHashData::shared_null = iVar2, iVar3 != 0 {
+    puVar5 = *(undefined4 **)(iVar3 + 4);
+    if (puVar5 != 0x0) {
+      piVar8 = (int *)*puVar5;
+      operator_delete(puVar5);
+    }
+    iVar3 = *(int *)(param_1[0x21] + 0x10);
+    param_1[0x21] = iVar3;
+    iVar2 = @QHashData::shared_null;
+  }
+  iVar3 = *(int *)(iVar6 + iVar2);
+  piVar8 = (int *)(iVar3 + 8);
+  if (param_1[0x23] != iVar3) {
+    piVar8 = (int *)(param_1[0x23] + 8);
+    iVar3 = *(int *)(iVar6 + iVar2);
+    param_1[0x23] = iVar3;
+    if ((*(byte *)(iVar3 + 0x1c) & 1) == 0) {
+      FUN_488fe83c(param_1 + 0x23);
+    }
+  }
+  p_Var4 = *(_func_void_Node_ptr **)(iVar6 + iVar2);
+  pcVar7 = p_Var4 + 8;
+  param_1[0x26] = 0;
+  param_1[0x22] = 0;
+  piVar8 = (int *)(param_1[0x23] + 8);
+  iVar3 = param_1[0x1b];
+  while (iVar3 != 0) {
+    puVar5 = *(undefined4 **)(iVar3 + 4);
+    if (puVar5 != 0x0) {
+      piVar8 = (int *)*puVar5;
+      operator_delete(puVar5);
+    }
+    iVar3 = *(int *)(param_1[0x1b] + 0x10);
+    param_1[0x1b] = iVar3;
+  }
+  iVar3 = *(int *)(iVar6 + iVar2);
+  piVar8 = (int *)(iVar3 + 8);
+  if (param_1[0x1d] != iVar3) {
+    piVar8 = (int *)(param_1[0x1d] + 8);
+    iVar3 = *(int *)(iVar6 + iVar2);
+    param_1[0x1d] = iVar3;
+    if ((*(byte *)(iVar3 + 0x1c) & 1) == 0) {
+      FUN_488fe7b0(param_1 + 0x1d);
+    }
+  }
+  p_Var4 = *(_func_void_Node_ptr **)(iVar6 + iVar2);
+  pcVar7 = p_Var4 + 8;
+  param_1[0x20] = 0;
+  param_1[0x1c] = 0;
+  piVar8 = (int *)(param_1[0x1d] + 8);
+  iVar3 = param_1[0x15];
+  while (iVar3 != 0) {
+    puVar5 = *(undefined4 **)(iVar3 + 4);
+    if (puVar5 != 0x0) {
+      piVar8 = (int *)*puVar5;
+      operator_delete(puVar5);
+    }
+    iVar3 = *(int *)(param_1[0x15] + 0x10);
+    param_1[0x15] = iVar3;
+  }
+  iVar3 = *(int *)(iVar6 + iVar2);
+  piVar8 = (int *)(iVar3 + 8);
+  if (param_1[0x17] != iVar3) {
+    piVar8 = (int *)(param_1[0x17] + 8);
+    iVar3 = *(int *)(iVar6 + iVar2);
+    param_1[0x17] = iVar3;
+    if ((*(byte *)(iVar3 + 0x1c) & 1) == 0) {
+      FUN_488fe7b0(param_1 + 0x17);
+    }
+  }
+  p_Var4 = *(_func_void_Node_ptr **)(iVar6 + iVar2);
+  pcVar7 = p_Var4 + 8;
+  param_1[0x1a] = 0;
+  param_1[0x16] = 0;
+  piVar8 = (int *)(param_1[0x17] + 8);
+  piVar8 = (int *)param_1[0x13];
+  QMetaObject::removeGuard((QObject **)(param_1 + 0x11));
+  QMetaObject::removeGuard((QObject **)(param_1 + 0x10));
+  piVar8 = (int *)param_1[0xf];
+  if (piVar8 != (int *)0x0) {
+    if (iVar6 + -1 == 0) {
+      QVectorData::free((QVectorData *)param_1[0xf],4);
+    }
+  }
+  MLocale::~MLocale((MLocale *)(param_1 + 0xb));
+  MCalendar::~MCalendar((MCalendar *)(param_1 + 7));
+  MCalendar::~MCalendar((MCalendar *)(param_1 + 5));
+  return param_1;
+}
+
+// ===== 488fc1d4 FUN_488fc1d4
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * FUN_488fc1d4(undefined4 *param_1)
+
+{
+  
+  iVar5 = _UNK_488fc994;
+  *param_1 = &0xe0871002 + _UNK_488fc998 + _UNK_488fc994 + 0x1f8;
+  FUN_488f63d8();
+  operator_delete((void *)param_1[0x14]);
+  param_1[0x14] = 0;
+  if ((int *)param_1[0x10] != (int *)0x0) {
+    (**(code **)(*(int *)param_1[0x10] + 0x10))();
+  }
+  piVar8 = (int *)param_1[0x30];
+  QTimer::~QTimer((QTimer *)(param_1 + 0x28));
+  iVar3 = param_1[0x21];
+  iVar2 = _UNK_488fc99c;
+  while (_UNK_488fc99c = iVar2, iVar3 != 0) {
+    puVar6 = *(undefined4 **)(iVar3 + 4);
+    if (puVar6 != 0x0) {
+      piVar8 = (int *)*puVar6;
+      operator_delete(puVar6);
+    }
+    iVar3 = *(int *)(param_1[0x21] + 0x10);
+    param_1[0x21] = iVar3;
+    iVar2 = _UNK_488fc99c;
+  }
+  iVar3 = *(int *)&0xe0871002 + iVar2 + iVar5;
+  piVar8 = (int *)(iVar3 + 8);
+  if (param_1[0x23] != iVar3) {
+    piVar8 = (int *)(param_1[0x23] + 8);
+    iVar3 = *(int *)&0xe0871002 + iVar2 + iVar5;
+    param_1[0x23] = iVar3;
+    if ((*(byte *)(iVar3 + 0x1c) & 1) == 0) {
+      FUN_488fe83c(param_1 + 0x23);
+    }
+  }
+  p_Var4 = *(_func_void_Node_ptr **)&0xe0871002 + iVar2 + iVar5;
+  pcVar7 = p_Var4 + 8;
+  param_1[0x26] = 0;
+  param_1[0x22] = 0;
+  piVar8 = (int *)(param_1[0x23] + 8);
+  iVar3 = param_1[0x1b];
+  while (iVar3 != 0) {
+    puVar6 = *(undefined4 **)(iVar3 + 4);
+    if (puVar6 != 0x0) {
+      piVar8 = (int *)*puVar6;
+      operator_delete(puVar6);
+    }
+    iVar3 = *(int *)(param_1[0x1b] + 0x10);
+    param_1[0x1b] = iVar3;
+  }
+  iVar3 = *(int *)&0xe0871002 + iVar2 + iVar5;
+  piVar8 = (int *)(iVar3 + 8);
+  if (param_1[0x1d] != iVar3) {
+    piVar8 = (int *)(param_1[0x1d] + 8);
+    iVar3 = *(int *)&0xe0871002 + iVar2 + iVar5;
+    param_1[0x1d] = iVar3;
+    if ((*(byte *)(iVar3 + 0x1c) & 1) == 0) {
+      FUN_488fe7b0(param_1 + 0x1d);
+    }
+  }
+  p_Var4 = *(_func_void_Node_ptr **)&0xe0871002 + iVar2 + iVar5;
+  pcVar7 = p_Var4 + 8;
+  param_1[0x20] = 0;
+  param_1[0x1c] = 0;
+  piVar8 = (int *)(param_1[0x1d] + 8);
+  iVar3 = param_1[0x15];
+  while (iVar3 != 0) {
+    puVar6 = *(undefined4 **)(iVar3 + 4);
+    if (puVar6 != 0x0) {
+      piVar8 = (int *)*puVar6;
+      operator_delete(puVar6);
+    }
+    iVar3 = *(int *)(param_1[0x15] + 0x10);
+    param_1[0x15] = iVar3;
+  }
+  iVar3 = *(int *)&0xe0871002 + iVar2 + iVar5;
+  piVar8 = (int *)(iVar3 + 8);
+  if (param_1[0x17] != iVar3) {
+    piVar8 = (int *)(param_1[0x17] + 8);
+    iVar3 = *(int *)&0xe0871002 + iVar2 + iVar5;
+    param_1[0x17] = iVar3;
+    if ((*(byte *)(iVar3 + 0x1c) & 1) == 0) {
+      FUN_488fe7b0(param_1 + 0x17);
+    }
+  }
+  p_Var4 = *(_func_void_Node_ptr **)&0xe0871002 + iVar2 + iVar5;
+  pcVar7 = p_Var4 + 8;
+  param_1[0x1a] = 0;
+  param_1[0x16] = 0;
+  piVar8 = (int *)(param_1[0x17] + 8);
+  piVar8 = (int *)param_1[0x13];
+  QMetaObject::removeGuard((QObject **)(param_1 + 0x11));
+  QMetaObject::removeGuard((QObject **)(param_1 + 0x10));
+  piVar8 = (int *)param_1[0xf];
+  if (piVar8 != (int *)0x0) {
+    if (iVar5 + -1 == 0) {
+      QVectorData::free((QVectorData *)param_1[0xf],4);
+    }
+  }
+  MLocale::~MLocale((MLocale *)(param_1 + 0xb));
+  MCalendar::~MCalendar((MCalendar *)(param_1 + 7));
+  MCalendar::~MCalendar((MCalendar *)(param_1 + 5));
+  return param_1;
+}
+
+// ===== 488fc9a8 DatePicker::monthSheetDone()
+
+/* DatePicker::monthSheetDone() */
+
+void __thiscall DatePicker::DatePicker__monthSheetDone(DatePicker *this)
+
+{
+  
+  iVar3 = 0x1d570;
+  DatePicker__monthDialog(this);
+  MSheet::centralWidget();
+  iVar2 = QMetaObject::cast(*(QObject **)(iVar3 + 0x488fc9d0 + @MPannableViewport::staticMetaObject));
+  if (iVar2 != 0) {
+    MPannableViewport::widget();
+    iVar3 = QMetaObject::cast(*(QObject **)(iVar3 + 0x488fc9d0 + @MList::staticMetaObject));
+    if (iVar3 != 0) {
+      MList::selectionModel();
+      QItemSelectionModel::selection();
+      QItemSelection::indexes();
+      iVar2 = *(int *)(local_28 + 8);
+      iVar3 = *(int *)(local_28 + 0xc);
+      FUN_488fe8c8(&local_28);
+      if (iVar3 != iVar2) {
+        MList::selectionModel();
+        QItemSelectionModel::selection();
+        QItemSelection::indexes();
+        puVar5 = *(undefined4 **)(local_30 + *(int *)(local_30 + 8) * 4 + 0x14);
+        local_38 = (int *)puVar5[3];
+        local_44 = *puVar5;
+        local_40 = puVar5[1];
+        local_3c = puVar5[2];
+        FUN_488fe8c8(&local_30);
+        if (local_2c != (int *)0x0) {
+          if (iVar3 + -1 == 0) {
+            FUN_488fe9e4(&local_2c,local_2c);
+          }
+        }
+        if (local_38 == (int *)0x0) {
+          local_50 = 0x80000000;
+          local_58[0] = local_38;
+        }
+        else {
+          (**(code **)(*local_38 + 0x44))(local_58,local_38,&local_44,5);
+        }
+        if ((local_50 & 0x3fffffff) != 0) {
+          local_34 = QVariant::toDate();
+          iVar3 = QDate::year();
+          iVar2 = QDate::month();
+          DatePicker__scrollToDate(this,iVar3,iVar2,1);
+        }
+        QVariant::~QVariant((QVariant *)local_58);
+        local_38 = (int *)0x0;
+        local_3c = 0;
+      }
+      if (local_24[0] != (int *)0x0) {
+        if (iVar3 + -1 == 0) {
+          FUN_488fe9e4(local_24,local_24[0]);
+        }
+      }
+    }
+  }
+  piVar4 = (int *)DatePicker__monthDialog(this);
+  (**(code **)(*piVar4 + 0x118))();
+  return;
+}
+
+// ===== 488fcc8c DatePicker::monthSelected(QModelIndex const&)
+
+/* DatePicker::monthSelected(QModelIndex const&) */
+
+void __thiscall DatePicker::DatePicker__monthSelected(DatePicker *this,QModelIndex *param_1)
+
+{
+  
+  piVar3 = *(int **)(param_1 + 0xc);
+  if (piVar3 == (int *)0x0) {
+    local_28 = 0x80000000;
+    local_30[0] = 0;
+  }
+  else {
+    (**(code **)(*piVar3 + 0x44))(local_30,piVar3,param_1,5);
+  }
+  if ((local_28 & 0x3fffffff) == 0) {
+    DatePicker__monthSheetDone(this);
+  }
+  else {
+    local_1c = QVariant::toDate();
+    iVar1 = QDate::year();
+    iVar2 = QDate::month();
+    DatePicker__scrollToDate(this,iVar1,iVar2,1);
+    piVar3 = (int *)DatePicker__monthDialog(this);
+    (**(code **)(*piVar3 + 0x118))();
+  }
+  QVariant::~QVariant((QVariant *)local_30);
+  return;
+}
+
+// ===== 488fcd7c FUN_488fcd7c
+
+void FUN_488fcd7c(int param_1)
+
+{
+  
+  pvVar4 = operator_new(0x38);
+  iVar11 = 0x1d198 + 0x488fcda8;
+  FUN_488fef60(pvVar4,*(param_1 + 0xcc),param_1);
+  pvVar5 = operator_new(0x38);
+  FUN_488fef60(pvVar5,*(param_1 + 0xcc),param_1);
+  piVar10 = *(int **)(param_1 + 0x3c);
+  pQVar12 = (QVector *)(param_1 + 0x3c);
+  iVar13 = piVar10[2];
+  if ((*piVar10 == 1) && (iVar13 + 1 <= piVar10[1])) {
+    piVar10[iVar13 + 4] = (int)pvVar4;
+  }
+  else {
+    uVar6 = QVectorData::grow(0x14,iVar13 + 1,4,false);
+    FUN_488fe5a8(pQVar12,iVar13,uVar6);
+    *(void **)(*(int *)(param_1 + 0x3c) + (*(int *)(*(int *)(param_1 + 0x3c) + 8) + 4) * 4) = pvVar4
+    ;
+  }
+  piVar10 = *(int **)(param_1 + 0x3c);
+  iVar13 = piVar10[2];
+  if ((*piVar10 == 1) && (iVar13 + 1 <= piVar10[1])) {
+    piVar10[iVar13 + 4] = (int)pvVar5;
+  }
+  else {
+    uVar6 = QVectorData::grow(0x14,iVar13 + 1,4,false);
+    FUN_488fe5a8(pQVar12,iVar13,uVar6);
+    *(void **)(*(int *)(param_1 + 0x3c) + (*(int *)(*(int *)(param_1 + 0x3c) + 8) + 4) * 4) = pvVar5
+    ;
+  }
+  this = operator_new(0x20);
+  ScrollCanvas::ScrollCanvas__ScrollCanvas
+            (this,pQVar12,0,(ScrollCanvasPrivate *)0x0,(QGraphicsItem *)0x0);
+  *(ScrollCanvas **)(param_1 + 0x38) = this;
+  this_00 = operator_new(8);
+  pQVar8 = *(QGraphicsLayoutItem **)(param_1 + 0xcc);
+  if (pQVar8 != (QGraphicsLayoutItem *)0x0) {
+    pQVar8 = pQVar8 + 0x10;
+  }
+  QGraphicsGridLayout::QGraphicsGridLayout(this_00,pQVar8);
+  QGraphicsLayout::setContentsMargins(@dynamic_48919e18,@dynamic_48919e18,@dynamic_48919e18,@dynamic_48919e18);
+  QGraphicsGridLayout::setSpacing(@dynamic_48919e18);
+  QGraphicsWidget::setLayout(*(QGraphicsLayout **)(param_1 + 0xcc));
+  iVar13 = *(int *)(param_1 + 0x38);
+  if (iVar13 != 0) {
+    iVar13 = iVar13 + 0x10;
+  }
+  local_30 = 0;
+  QGraphicsGridLayout::addItem(this_00,iVar13,0,0,1,1,&local_30);
+  connect(*(param_1 + 0x38),"2scrollingStarted()",
+                   *(param_1 + 0xcc),"1scrollingStarted()",0);
+  connect(*(param_1 + 0x38),"2scrollingStopped()",
+                   *(param_1 + 0xcc),"1scrollingStopped()",0);
+  connect(*(param_1 + 0x38),"2itemAboutToReappear(QGraphicsWidget*, bool)",
+                   *(param_1 + 0xcc),"1itemAboutToReappear(QGraphicsWidget*, bool)",0);
+  connect(*(param_1 + 0x38),"2mousePressed(QGraphicsSceneMouseEvent*)",
+                   *(param_1 + 0xcc),"1mousePressed(QGraphicsSceneMouseEvent*)",0);
+  connect(*(param_1 + 0x38),"2mouseMoved(QGraphicsSceneMouseEvent*)",
+                   *(param_1 + 0xcc),"1mouseMoved(QGraphicsSceneMouseEvent*)",0);
+  connect(*(param_1 + 0x38),"2mouseReleased(QGraphicsSceneMouseEvent*)",
+                   *(param_1 + 0xcc),"1mouseReleased(QGraphicsSceneMouseEvent*)",0);
+  connect(*(param_1 + 0x38),"2panGestureRecognized()",
+                   *(param_1 + 0xcc),"1panGestureRecognized()",0);
+  uVar6 = MApplication::activeWindow();
+  connect(uVar6,"2orientationChanged(const M::Orientation&)",*(param_1 + 0xcc),"1orientationChanged(const M::Orientation&)"
+                   ,0);
+  connect(param_1 + 0x2c,"2localeSettingsChanged ()",*(param_1 + 0xcc),
+                   "1flushCache()",0x80);
+  FUN_488f7930(param_1);
+  local_28 = FUN_488f6b84(param_1);
+  FUN_488f7684(param_1);
+  iVar13 = ScrollCanvas::ScrollCanvas__centerItem(*(ScrollCanvas **)(param_1 + 0x38));
+  if ((iVar13 == 0) ||
+     (iVar13 = __dynamic_cast(iVar13,*@typeinfo for QGraphicsWidget,&MonthGridWidget::typeinfo,0)
+     , iVar13 == 0)) {
+    pQVar7 = operator_new(0x18);
+    local_48 = 2;
+    QTextStream::QTextStream(pQVar7,pQVar7 + 8);
+    piVar10 = *(int **)@QString::shared_null;
+    *(int **)(pQVar7 + 8) = piVar10;
+    iVar13 = "MonthListItem";
+    pQVar7[0x15] = (QTextStream)0x1;
+    *(pQVar7 + 0xc) = 1;
+    *(pQVar7 + 0x10) = 1;
+    pQVar7[0x14] = (QTextStream)0x1;
+    local_2c = pQVar7;
+    QString::fromAscii(&local_4c,iVar13 + 0xc0);
+    QTextStream::operator<<(pQVar7,(QString *)&local_4c);
+    if (local_2c[0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(local_2c,' ');
+    }
+    pQVar7 = local_2c;
+    QString::fromAscii(&local_50,"widget is NULL");
+    QTextStream::operator<<(pQVar7,(QString *)&local_50);
+    if (local_2c[0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(local_2c,' ');
+    }
+    iVar11 = *(int *)(local_2c + 0xc);
+    if (iVar11 + -1 != 0) {
+      return;
+    }
+    if (local_2c[0x15] != (QTextStream)0x0) {
+      uVar6 = *(local_2c + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_54 != 1) || (piVar10 = (int *)local_54[3], piVar10 != local_54 + 4)) {
+        QByteArray::realloc((int)&local_54);
+        piVar10 = (int *)local_54[3];
+      }
+      qt_message_output(uVar6,piVar10);
+    }
+    pQVar7 = local_2c;
+    if (local_2c == (QTextStream *)0x0) {
+      return;
+    }
+    piVar10 = *(int **)(local_2c + 8);
+    QTextStream::~QTextStream(pQVar7);
+    operator_delete(pQVar7);
+    return;
+  }
+  iVar9 = *(int *)(iVar13 + 0x34);
+  *(iVar9 + 0x20) = *(param_1 + 4);
+  QGraphicsItem::update((QRectF *)(iVar9 + 8));
+  iVar9 = *(int *)(iVar13 + 0x20);
+  local_40 = *(*(int *)(iVar13 + 0x34) + 0x20);
+  QDateTime::QDateTime(aQStack_44,(QDate *)&local_40);
+  MCalendar::setDateTime(iVar9 + 0x1c,aQStack_44);
+  QDateTime::~QDateTime(aQStack_44);
+  MLocale::formatDateTime
+            (&local_34,*(int *)(iVar13 + 0x20) + 0x2c,*(int *)(iVar13 + 0x20) + 0x1c,5,3);
+  MLocale::language();
+  local_38 = "fi";
+  iVar11 = QString::operator==((QString *)&local_3c,(QLatin1String *)&local_38);
+  bVar2 = false;
+  if (iVar11 != 0) {
+    if (*(int *)(local_34 + 8) < 1) {
+      bVar2 = false;
+    }
+    else {
+      bVar2 = true;
+    }
+  }
+  if (bVar2) {
+    if (*(int *)(local_34 + 8) < 1) {
+      local_24 = 0;
+    }
+    else {
+      local_24 = **(undefined2 **)(local_34 + 0xc);
+    }
+    uVar3 = QChar::toLower();
+    if (*(int *)(local_34 + 8) < 1) {
+      QString::expand((int)&local_34);
+    }
+    else {
+      if ((*(int *)local_34 == 1) && (*(Data **)(local_34 + 0xc) == local_34 + 0x12)) {
+        *(undefined2 *)*(Data **)(local_34 + 0xc) = uVar3;
+        goto LAB_488fd1ec;
+      }
+      QString::realloc();
+    }
+    **(undefined2 **)(local_34 + 0xc) = uVar3;
+  }
+LAB_488fd1ec:
+  MButton::setText(*(QString **)(iVar13 + 0x30));
+  return;
+}
+
+// ===== 488fd66c DatePicker::DatePicker(QDate const&, MCalendar const&, QGraphicsItem*, bool)
+
+/* DatePicker::DatePicker(QDate const&, MCalendar const&, QGraphicsItem*, bool) */
+
+DatePicker * __thiscall
+DatePicker::DatePicker__DatePicker
+          (DatePicker *this,QDate *param_1,MCalendar *param_2,QGraphicsItem *param_3,bool param_4)
+
+{
+  
+  iVar5 = 0x1c8b0 + 0x488fd690;
+  MStylableWidget::MStylableWidget((MStylableWidget *)this,param_3);
+  iVar4 = *(int *)@vtable for DatePicker;
+  iVar3 = "libdatepicker2";
+  uVar1 = *@DatePicker::staticMetaObject;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 0x10) = iVar4 + 0x1d4;
+  *(int *)(this + 8) = iVar4 + 0x138;
+  MStylableWidget::registerStylableWidgetType(uVar1,iVar3,0);
+  pvVar2 = operator_new(0xd0);
+  FUN_488faba0(pvVar2,this,param_1,param_2,param_4);
+  *(void **)(this + 0x20) = pvVar2;
+  FUN_488fcd7c(pvVar2);
+  return this;
+}
+
+// ===== 488fd73c DatePicker::DatePicker(QDate const&, MCalendar const&, QGraphicsItem*, bool)
+
+/* DatePicker::DatePicker(QDate const&, MCalendar const&, QGraphicsItem*, bool) */
+
+DatePicker * __thiscall
+DatePicker::DatePicker__DatePicker
+          (DatePicker *this,QDate *param_1,MCalendar *param_2,QGraphicsItem *param_3,bool param_4)
+
+{
+  
+  iVar5 = 0x1c7e0 + 0x488fd760;
+  MStylableWidget::MStylableWidget((MStylableWidget *)this,param_3);
+  iVar4 = *(int *)@vtable for DatePicker;
+  iVar3 = "libdatepicker2";
+  uVar1 = *@DatePicker::staticMetaObject;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 0x10) = iVar4 + 0x1d4;
+  *(int *)(this + 8) = iVar4 + 0x138;
+  MStylableWidget::registerStylableWidgetType(uVar1,iVar3,0);
+  pvVar2 = operator_new(0xd0);
+  FUN_488faba0(pvVar2,this,param_1,param_2,param_4);
+  *(void **)(this + 0x20) = pvVar2;
+  FUN_488fcd7c(pvVar2);
+  return this;
+}
+
+// ===== 488fd80c DatePicker::DatePicker(QGraphicsItem*, bool)
+
+/* DatePicker::DatePicker(QGraphicsItem*, bool) */
+
+DatePicker * __thiscall
+DatePicker::DatePicker__DatePicker(DatePicker *this,QGraphicsItem *param_1,bool param_2)
+
+{
+  
+  iVar5 = 0x1c70c;
+  MStylableWidget::MStylableWidget((MStylableWidget *)this,param_1);
+  iVar5 = iVar5 + 0x488fd834;
+  iVar6 = *(int *)@vtable for DatePicker;
+  iVar4 = "libdatepicker2";
+  uVar2 = *@DatePicker::staticMetaObject;
+  *(int *)(this + 0x10) = iVar6 + 0x1d4;
+  *(int *)this = iVar6 + 8;
+  *(int *)(this + 8) = iVar6 + 0x138;
+  MStylableWidget::registerStylableWidgetType(uVar2,iVar4,0);
+  local_24[0] = QDate::currentDate();
+  local_28 = *(Data **)@QString::shared_null;
+  MCalendar::MCalendar(aMStack_30,0,&local_28);
+  pvVar3 = operator_new(0xd0);
+  FUN_488faba0(pvVar3,this,local_24,aMStack_30,param_2);
+  *(void **)(this + 0x20) = pvVar3;
+  MCalendar::~MCalendar(aMStack_30);
+  FUN_488fcd7c(*(this + 0x20));
+  return this;
+}
+
+// ===== 488fd968 DatePicker::DatePicker(QGraphicsItem*, bool)
+
+/* DatePicker::DatePicker(QGraphicsItem*, bool) */
+
+DatePicker * __thiscall
+DatePicker::DatePicker__DatePicker(DatePicker *this,QGraphicsItem *param_1,bool param_2)
+
+{
+  
+  iVar5 = 0x1c5b0;
+  MStylableWidget::MStylableWidget((MStylableWidget *)this,param_1);
+  iVar5 = iVar5 + 0x488fd990;
+  iVar6 = *(int *)@vtable for DatePicker;
+  iVar4 = "libdatepicker2";
+  uVar2 = *@DatePicker::staticMetaObject;
+  *(int *)(this + 0x10) = iVar6 + 0x1d4;
+  *(int *)this = iVar6 + 8;
+  *(int *)(this + 8) = iVar6 + 0x138;
+  MStylableWidget::registerStylableWidgetType(uVar2,iVar4,0);
+  local_24[0] = QDate::currentDate();
+  local_28 = *(Data **)@QString::shared_null;
+  MCalendar::MCalendar(aMStack_30,0,&local_28);
+  pvVar3 = operator_new(0xd0);
+  FUN_488faba0(pvVar3,this,local_24,aMStack_30,param_2);
+  *(void **)(this + 0x20) = pvVar3;
+  MCalendar::~MCalendar(aMStack_30);
+  FUN_488fcd7c(*(this + 0x20));
+  return this;
+}
+
+// ===== 488fdac4 DatePicker::itemAboutToReappear(QGraphicsWidget*, bool)
+
+/* DatePicker::itemAboutToReappear(QGraphicsWidget*, bool) */
+
+void DatePicker::DatePicker__itemAboutToReappear(QGraphicsWidget *param_1,bool param_2)
+
+{
+  
+  iVar6 = *(int *)(param_1 + 0x20);
+  iVar7 = 0x1c450 + 0x488fdaf0;
+  local_28 = QDate::addMonths(iVar6 + 4);
+  FUN_488f71cc(iVar6);
+  if ((!param_2) ||
+     (iVar6 = __dynamic_cast(1,*@typeinfo for QGraphicsWidget,&MonthGridWidget::typeinfo,0),
+     iVar6 == 0)) {
+    pQVar4 = operator_new(0x18);
+    local_44 = 2;
+    QTextStream::QTextStream(pQVar4,pQVar4 + 8);
+    piVar9 = *(int **)@QString::shared_null;
+    *(int **)(pQVar4 + 8) = piVar9;
+    iVar6 = "MonthListItem";
+    pQVar4[0x15] = (QTextStream)0x1;
+    *(pQVar4 + 0xc) = 1;
+    *(pQVar4 + 0x10) = 1;
+    pQVar4[0x14] = (QTextStream)0x1;
+    local_2c = pQVar4;
+    QString::fromAscii(&local_48,iVar7 + iVar6 + 0xe0);
+    QTextStream::operator<<(pQVar4,(QString *)&local_48);
+    if (local_2c[0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(local_2c,' ');
+    }
+    pQVar4 = local_2c;
+    QString::fromAscii(&local_4c,"monthWidget is NULL");
+    QTextStream::operator<<(pQVar4,(QString *)&local_4c);
+    if (local_2c[0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(local_2c,' ');
+    }
+    iVar6 = *(int *)(local_2c + 0xc);
+    if (iVar6 + -1 != 0) {
+      return;
+    }
+    if (local_2c[0x15] != (QTextStream)0x0) {
+      uVar8 = *(local_2c + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_50 != 1) || (piVar9 = (int *)local_50[3], piVar9 != local_50 + 4)) {
+        QByteArray::realloc((int)&local_50);
+        piVar9 = (int *)local_50[3];
+      }
+      qt_message_output(uVar8,piVar9);
+    }
+    pQVar4 = local_2c;
+    if (local_2c == (QTextStream *)0x0) {
+      return;
+    }
+    piVar9 = *(int **)(local_2c + 8);
+    QTextStream::~QTextStream(pQVar4);
+    operator_delete(pQVar4);
+    return;
+  }
+  iVar5 = *(int *)(iVar6 + 0x34);
+  *(iVar5 + 0x20) = local_28;
+  QGraphicsItem::update((QRectF *)(iVar5 + 8));
+  iVar5 = *(int *)(iVar6 + 0x20);
+  local_3c = *(*(int *)(iVar6 + 0x34) + 0x20);
+  QDateTime::QDateTime(aQStack_40,(QDate *)&local_3c);
+  MCalendar::setDateTime(iVar5 + 0x1c,aQStack_40);
+  QDateTime::~QDateTime(aQStack_40);
+  MLocale::formatDateTime(&local_30,*(int *)(iVar6 + 0x20) + 0x2c,*(int *)(iVar6 + 0x20) + 0x1c,5,3)
+  ;
+  MLocale::language();
+  local_34 = "fi";
+  iVar7 = QString::operator==((QString *)&local_38,(QLatin1String *)&local_34);
+  bVar2 = false;
+  if (iVar7 != 0) {
+    if (*(int *)(local_30 + 8) < 1) {
+      bVar2 = false;
+    }
+    else {
+      bVar2 = true;
+    }
+  }
+  if (bVar2) {
+    if (*(int *)(local_30 + 8) < 1) {
+      local_24 = 0;
+    }
+    else {
+      local_24 = **(undefined2 **)(local_30 + 0xc);
+    }
+    uVar3 = QChar::toLower();
+    if (*(int *)(local_30 + 8) < 1) {
+      QString::expand((int)&local_30);
+    }
+    else {
+      if ((*(int *)local_30 == 1) && (*(Data **)(local_30 + 0xc) == local_30 + 0x12)) {
+        *(undefined2 *)*(Data **)(local_30 + 0xc) = uVar3;
+        goto LAB_488fdc94;
+      }
+      QString::realloc();
+    }
+    **(undefined2 **)(local_30 + 0xc) = uVar3;
+  }
+LAB_488fdc94:
+  MButton::setText(*(QString **)(iVar6 + 0x30));
+  iVar6 = *(int *)(iVar6 + 0x34);
+  QPixmap::QPixmap(aQStack_5c);
+  QPixmap::operator=((QPixmap *)(iVar6 + 0x24),aQStack_5c);
+  QPixmap::~QPixmap(aQStack_5c);
+  *(undefined1 *)(*(int *)(iVar6 + 0x1c) + 0x49) = 0;
+  return;
+}
+
+// ===== 488fe09c MCellCreator::~MCellCreator()
+
+void MCellCreator__D_MCellCreator(int *param_1)
+
+{
+  *param_1 = 0x1be94 + &data_rel_ro_48918b68 + 0x488fe0b4;
+  return;
+}
+
+// ===== 488fe0d0 MonthGridWidget::styleType() const
+
+int MonthGridWidget__styleType(void)
+
+{
+  return 0x1be60 + 0x488fe0e0 + "MWidgetStyle";
+}
+
+// ===== 488fe0fc MonthListModel::index(int, int, QModelIndex const&) const
+
+uint * MonthListModel__index(uint *param_1,uint param_2,uint param_3,uint param_4,int *param_5)
+
+{
+  
+  if (((*param_5 < 0) || (param_5[1] < 0)) || (param_5[3] == 0)) {
+    if ((-1 < (int)param_3) && ((int)param_3 < *(int *)(param_2 + 0x14))) {
+      param_1[1] = param_4;
+      param_1[3] = param_2;
+      *param_1 = param_3;
+      param_1[2] = param_3 * 0xd;
+      return param_1;
+    }
+  }
+  else {
+    lVar3 = __aeabi_ldivmod(param_5[2],param_5[2] >> 0x1f,0xd,0);
+    if (lVar3 == 0) {
+      uVar2 = *(uint *)(param_2 + 0x10);
+      uVar1 = param_3;
+      if (-1 < (int)param_3) {
+        uVar1 = uVar2;
+      }
+      if ((uVar1 != 0 && (-1 < (int)param_3 && -1 < (int)uVar2)) && ((int)param_3 < 0xc)) {
+        param_1[1] = param_4;
+        param_1[3] = param_2;
+        param_1[2] = uVar2 + 2 + param_3;
+        *param_1 = param_3;
+        return param_1;
+      }
+    }
+    if (param_3 < 0xc) {
+      param_1[1] = param_4;
+      param_1[3] = param_2;
+      *param_1 = param_3;
+      param_1[2] = param_3 + 1 + (int)lVar3 * 0xd;
+      return param_1;
+    }
+  }
+  param_1[1] = 0xffffffff;
+  *param_1 = 0xffffffff;
+  param_1[3] = 0;
+  param_1[2] = 0;
+  return param_1;
+}
+
+// ===== 488fe218 MonthListModel::parent(QModelIndex const&) const
+
+int * MonthListModel__parent(int *param_1,int param_2,int *param_3)
+
+{
+  
+  if (((*param_3 < 0) || (param_3[1] < 0)) || (param_3[3] == 0)) {
+    param_1[1] = -1;
+    param_1[3] = 0;
+    param_1[2] = 0;
+    *param_1 = -1;
+    return param_1;
+  }
+  iVar1 = param_3[2];
+  lVar2 = __aeabi_ldivmod(iVar1,iVar1 >> 0x1f,0xd,0);
+  if (lVar2 * -0xd + (longlong)iVar1 == 0) {
+    param_1[1] = -1;
+    param_1[3] = 0;
+    *param_1 = -1;
+    param_1[2] = 0;
+    return param_1;
+  }
+  *param_1 = (int)lVar2;
+  param_1[3] = param_2;
+  param_1[1] = 0;
+  param_1[2] = (int)lVar2 * 0xd;
+  return param_1;
+}
+
+// ===== 488fe2ec MonthListModel::rowCount(QModelIndex const&) const
+
+int MonthListModel__rowCount(int param_1,int *param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  
+  if (((*param_2 < 0) || (param_2[1] < 0)) || (param_2[3] == 0)) {
+    return *(int *)(param_1 + 0x14);
+  }
+  if (0 < *(int *)(param_1 + 0x10)) {
+    iVar1 = param_2[2];
+    if (iVar1 == 0) {
+      return 0xb - *(int *)(param_1 + 0x10);
+    }
+    lVar2 = __aeabi_ldivmod(iVar1,iVar1 >> 0x1f,0xd,0,param_4);
+    if (lVar2 == *(int *)(param_1 + 0x14) + -1) {
+      return *(int *)(param_1 + 0x18);
+    }
+  }
+  return 0xc;
+}
+
+// ===== 488fe374 MonthListModel::columnCount(QModelIndex const&) const
+
+undefined4 MonthListModel__columnCount(void)
+
+{
+  return 1;
+}
+
+// ===== 488fe38c FUN_488fe38c
+
+int * FUN_488fe38c(int *param_1,int *param_2,int *param_3)
+
+{
+  
+  iVar3 = *param_1;
+  iVar2 = *param_2;
+  if (*(int *)(iVar3 + 0x18) != 0) {
+    __aeabi_uidivmod(iVar2);
+    param_1 = (int *)(*(int *)(iVar3 + 4) + extraout_r1 * 4);
+    for (piVar1 = (int *)*(int *)(*(int *)(iVar3 + 4) + extraout_r1 * 4);
+        (piVar1 != (int *)iVar3 && (iVar2 != piVar1[1])); piVar1 = (int *)*piVar1) {
+      param_1 = piVar1;
+    }
+  }
+  if (param_3 != (int *)0x0) {
+    *param_3 = iVar2;
+  }
+  return param_1;
+}
+
+// ===== 488fe3f0 FUN_488fe3f0
+
+void FUN_488fe3f0(void)
+
+{
+  return;
+}
+
+// ===== 488fe404 FUN_488fe404
+
+void FUN_488fe404(void)
+
+{
+  return;
+}
+
+// ===== 488fe418 FUN_488fe418
+
+void FUN_488fe418(int param_1,int param_2)
+
+{
+  
+  if (param_2 != 0) {
+    uVar1 = *(param_1 + 0xc);
+    uVar2 = *(param_1 + 0x10);
+    uVar3 = *(param_1 + 0x14);
+    *(param_2 + 8) = *(param_1 + 8);
+    *(param_2 + 0xc) = uVar1;
+    *(param_2 + 0x10) = uVar2;
+    *(param_2 + 0x14) = uVar3;
+    *(param_2 + 0x18) = *(param_1 + 0x18);
+  }
+  return;
+}
+
+// ===== 488fe44c FUN_488fe44c
+
+void FUN_488fe44c(int param_1,int param_2)
+
+{
+  
+  if (param_2 != 0) {
+    uVar1 = *(param_1 + 0xc);
+    uVar2 = *(param_1 + 0x10);
+    uVar3 = *(param_1 + 0x14);
+    uVar4 = *(param_1 + 0x18);
+    *(param_2 + 8) = *(param_1 + 8);
+    *(param_2 + 0xc) = uVar1;
+    *(param_2 + 0x10) = uVar2;
+    *(param_2 + 0x14) = uVar3;
+    *(param_2 + 0x18) = uVar4;
+    *(param_2 + 0x1c) = *(param_1 + 0x1c);
+  }
+  return;
+}
+
+// ===== 488fe488 MAbstractCellCreator<MonthListItem>::cellSize() const
+
+undefined8 MAbstractCellCreator_MonthListItem___cellSize(int param_1)
+
+{
+  return *(undefined8 *)(param_1 + 4);
+}
+
+// ===== 488fe4b8 non-virtual thunk to MonthListItem::~MonthListItem()
+
+void non_virtual_thunk_to_MonthListItem__D_MonthListItem(int param_1)
+
+{
+  MonthListItem__D_MonthListItem(param_1 + -0x10);
+  return;
+}
+
+// ===== 488fe4c0 non-virtual thunk to MonthListItem::~MonthListItem()
+
+void non_virtual_thunk_to_MonthListItem__D_MonthListItem(int param_1)
+
+{
+  MonthListItem__D_MonthListItem(param_1 + -8);
+  return;
+}
+
+// ===== 488fe4c8 MonthListItem::~MonthListItem()
+
+MBasicListItem * MonthListItem__D_MonthListItem(MBasicListItem *param_1)
+
+{
+  
+  iVar1 = 0x1ba60 + 0x488fe4e0 + &MonthListItem::staticMetaObject;
+  *(int *)(param_1 + 0x10) = iVar1 + 0x1d4;
+  *(int *)param_1 = iVar1 + 0x18;
+  *(int *)(param_1 + 8) = iVar1 + 0x138;
+  MBasicListItem::~MBasicListItem(param_1);
+  return param_1;
+}
+
+// ===== 488fe510 non-virtual thunk to MonthListItem::~MonthListItem()
+
+void non_virtual_thunk_to_MonthListItem__D_MonthListItem(int param_1)
+
+{
+  MonthListItem__D_MonthListItem(param_1 + -0x10);
+  return;
+}
+
+// ===== 488fe518 non-virtual thunk to MonthListItem::~MonthListItem()
+
+void non_virtual_thunk_to_MonthListItem__D_MonthListItem(int param_1)
+
+{
+  MonthListItem__D_MonthListItem(param_1 + -8);
+  return;
+}
+
+// ===== 488fe520 MonthListItem::~MonthListItem()
+
+MBasicListItem * MonthListItem__D_MonthListItem(MBasicListItem *param_1)
+
+{
+  
+  iVar1 = 0x1ba08 + 0x488fe538 + &MonthListItem::staticMetaObject;
+  *(int *)(param_1 + 0x10) = iVar1 + 0x1d4;
+  *(int *)param_1 = iVar1 + 0x18;
+  *(int *)(param_1 + 8) = iVar1 + 0x138;
+  MBasicListItem::~MBasicListItem(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 488fe570 MCellCreator::~MCellCreator()
+
+int * MCellCreator__D_MCellCreator(int *param_1)
+
+{
+  *param_1 = 0x1b9bc + &data_rel_ro_48918b68 + 0x488fe58c;
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 488fe5a8 FUN_488fe5a8
+
+void FUN_488fe5a8(undefined4 *param_1,int param_2,int param_3)
+
+{
+  
+  __dest = (QVectorData *)*param_1;
+  if ((*(int *)(__dest + 4) != param_3) || (*(int *)__dest != 1)) {
+    if (*(int *)__dest == 1) {
+      __dest = (QVectorData *)
+               QVectorData::reallocate(__dest,param_3 * 4 + 0x10,*(int *)(__dest + 4) * 4 + 0x10,4);
+      if (__dest == (QVectorData *)0x0) {
+        qBadAlloc();
+      }
+      *param_1 = __dest;
+      pQVar3 = __dest;
+    }
+    else {
+      __dest = (QVectorData *)QVectorData::allocate(param_3 * 4 + 0x10,4);
+      if (__dest == (QVectorData *)0x0) {
+        qBadAlloc();
+        qBadAlloc();
+      }
+      iVar4 = *(int *)((int)*param_1 + 4);
+      if (param_3 < iVar4) {
+        iVar4 = param_3;
+      }
+      memcpy(__dest,(void *)*param_1,iVar4 * 4 + 0x10);
+      pQVar3 = (QVectorData *)*param_1;
+      *(int *)(__dest + 8) = *(int *)(pQVar3 + 8);
+    }
+    QVar1 = __dest[0xc];
+    *(int *)(__dest + 4) = param_3;
+    *(int *)__dest = 1;
+    __dest[0xc] = (QVectorData)((byte)QVar1 | 1);
+    __dest[0xc] = (QVectorData)((byte)QVar1 & 0xfd | 1 | (byte)pQVar3[0xc] & 2);
+    *(uint *)(__dest + 0xc) = *(uint *)(__dest + 0xc) & 3;
+  }
+  iVar4 = *(int *)(__dest + 8);
+  if (iVar4 < param_2) {
+    qMemSet(__dest + (iVar4 + 4) * 4,0,(param_2 - iVar4) * 4);
+    *(int *)(__dest + 8) = param_2;
+    pQVar3 = (QVectorData *)*param_1;
+    if (pQVar3 == __dest) {
+      return;
+    }
+  }
+  else {
+    *(int *)(__dest + 8) = param_2;
+    pQVar3 = (QVectorData *)*param_1;
+    if (pQVar3 == __dest) {
+      return;
+    }
+  }
+  if (iVar4 + -1 == 0) {
+    QVectorData::free((QVectorData *)*param_1,4);
+  }
+  *param_1 = __dest;
+  return;
+}
+
+// ===== 488fe768 FUN_488fe768
+
+undefined4 * FUN_488fe768(undefined4 *param_1)
+
+{
+  
+  piVar3 = (int *)*param_1;
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QVectorData::free((QVectorData *)*param_1,4);
+    }
+  }
+  return param_1;
+}
+
+// ===== 488fe7b0 FUN_488fe7b0
+
+void FUN_488fe7b0(int *param_1)
+
+{
+  
+  iVar2 = QHashData::detach_helper2
+                    ((_func_void_Node_ptr_void_ptr *)*param_1,
+                     (_func_void_Node_ptr *)(0x1b770 + 0x488fe7d0 + 0xfffe450c),
+                     0x1b770 + 0x488fe7d0 + 0xfffe44b0,0x20);
+  piVar4 = (int *)(*param_1 + 8);
+  *param_1 = iVar2;
+  return;
+}
+
+// ===== 488fe83c FUN_488fe83c
+
+void FUN_488fe83c(int *param_1)
+
+{
+  
+  iVar2 = QHashData::detach_helper2
+                    ((_func_void_Node_ptr_void_ptr *)*param_1,
+                     (_func_void_Node_ptr *)(0x1b6e4 + 0x488fe85c + 0xfffe44d8),
+                     0x1b6e4 + 0x488fe85c + 0xfffe44c4,0x1c);
+  piVar4 = (int *)(*param_1 + 8);
+  *param_1 = iVar2;
+  return;
+}
+
+// ===== 488fe8c8 FUN_488fe8c8
+
+int * FUN_488fe8c8(int *param_1)
+
+{
+  
+  piVar2 = (int *)*param_1;
+  if (piVar2 == (int *)0x0) {
+    return param_1;
+  }
+  if (iVar5 + -1 != 0) {
+    return param_1;
+  }
+  piVar7 = (int *)*param_1;
+  piVar6 = piVar7 + piVar7[2] + 5;
+  piVar2 = piVar7 + piVar7[3] + 5;
+  if (piVar6 != piVar2) {
+    pvVar3 = (void *)piVar2[-1];
+    if (pvVar3 != (void *)0x0) {
+      *((int)pvVar3 + 8) = 0;
+      *((int)pvVar3 + 0xc) = 0;
+      operator_delete(pvVar3);
+    }
+    piVar4 = piVar2 + -1;
+    if (piVar6 != piVar4) {
+      if (((int)piVar2 + (-4 - (int)piVar6)) * 0x20000000 < 0) {
+        pvVar3 = (void *)piVar2[-2];
+        if (pvVar3 != (void *)0x0) {
+          *((int)pvVar3 + 8) = 0;
+          *((int)pvVar3 + 0xc) = 0;
+          operator_delete(pvVar3);
+        }
+        piVar4 = piVar2 + -2;
+        if (piVar6 == piVar4) goto LAB_488fe9c8;
+      }
+      do {
+        pvVar3 = (void *)piVar4[-1];
+        if (pvVar3 != (void *)0x0) {
+          *((int)pvVar3 + 8) = 0;
+          *((int)pvVar3 + 0xc) = 0;
+          operator_delete(pvVar3);
+        }
+        pvVar3 = (void *)piVar4[-2];
+        if (pvVar3 != (void *)0x0) {
+          *((int)pvVar3 + 8) = 0;
+          *((int)pvVar3 + 0xc) = 0;
+          operator_delete(pvVar3);
+        }
+        piVar4 = piVar4 + -2;
+      } while (piVar6 != piVar4);
+    }
+  }
+LAB_488fe9c8:
+  if (*piVar7 == 0) {
+    qFree(piVar7);
+  }
+  return param_1;
+}
+
+// ===== 488fe9e4 FUN_488fe9e4
+
+void FUN_488fe9e4(undefined4 param_1,int *param_2)
+
+{
+  
+  piVar4 = param_2 + param_2[2] + 5;
+  piVar2 = param_2 + param_2[3] + 5;
+  if (piVar4 != piVar2) {
+    pQVar1 = (QPersistentModelIndex *)piVar2[-1];
+    if (pQVar1 != (QPersistentModelIndex *)0x0) {
+      QPersistentModelIndex::~QPersistentModelIndex(pQVar1 + 4);
+      QPersistentModelIndex::~QPersistentModelIndex(pQVar1);
+      operator_delete(pQVar1);
+    }
+    piVar3 = piVar2 + -1;
+    if (piVar4 != piVar3) {
+      if (-1 < ((int)piVar2 + (-4 - (int)piVar4)) * 0x20000000) goto LAB_488fea60;
+      pQVar1 = (QPersistentModelIndex *)piVar2[-2];
+      piVar2 = piVar3;
+      while( true ) {
+        if (pQVar1 != (QPersistentModelIndex *)0x0) {
+          QPersistentModelIndex::~QPersistentModelIndex(pQVar1 + 4);
+          QPersistentModelIndex::~QPersistentModelIndex(pQVar1);
+          operator_delete(pQVar1);
+        }
+        piVar3 = piVar2 + -1;
+        if (piVar4 == piVar3) break;
+LAB_488fea60:
+        pQVar1 = (QPersistentModelIndex *)piVar3[-1];
+        if (pQVar1 != (QPersistentModelIndex *)0x0) {
+          QPersistentModelIndex::~QPersistentModelIndex(pQVar1 + 4);
+          QPersistentModelIndex::~QPersistentModelIndex(pQVar1);
+          operator_delete(pQVar1);
+        }
+        piVar2 = piVar3 + -1;
+        pQVar1 = (QPersistentModelIndex *)piVar3[-2];
+      }
+    }
+  }
+  if (*param_2 == 0) {
+    qFree(param_2);
+    return;
+  }
+  return;
+}
+
+// ===== 488feae4 MonthListModel::~MonthListModel()
+
+QAbstractListModel * MonthListModel__D_MonthListModel(QAbstractListModel *param_1)
+
+{
+  *(int *)param_1 = 0x1b44c + &data_rel_ro_48918a50 + 0x488feafc;
+  MLocale::~MLocale((MLocale *)(param_1 + 0x1c));
+  QAbstractListModel::~QAbstractListModel(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 488feb40 MonthListModel::~MonthListModel()
+
+QAbstractListModel * MonthListModel__D_MonthListModel(QAbstractListModel *param_1)
+
+{
+  *(int *)param_1 = 0x1b3f0 + &data_rel_ro_48918a50 + 0x488feb58;
+  MLocale::~MLocale((MLocale *)(param_1 + 0x1c));
+  QAbstractListModel::~QAbstractListModel(param_1);
+  return param_1;
+}
+
+// ===== 488feb94 void QVariant::setValue<QDate>(QDate const&)
+
+/* void QVariant::setValue<QDate>(QDate const&) */
+
+void __thiscall QVariant::void_QVariant__setValue_QDate_(QVariant *this,QDate *param_1)
+
+{
+  
+  if (((((byte)this[0xb] & 0x40) == 0) || (*(int *)(*(int *)this + 4) == 1)) &&
+     (uVar1 = *(uint *)(this + 8), (uVar1 & 0x3fffffff) == 0xe)) {
+    this[0xb] = (QVariant)((byte)(uVar1 >> 0x18) & 0x7f);
+    if ((uVar1 >> 0x18 & 0x40) != 0) {
+      this = (QVariant *)**(undefined4 **)this;
+    }
+    if (this != (QVariant *)0x0) {
+      *this = *param_1;
+    }
+  }
+  else {
+    QVariant::QVariant(aQStack_20,0xe,param_1,0);
+    QVariant::operator=(this,aQStack_20);
+    QVariant::~QVariant(aQStack_20);
+  }
+  return;
+}
+
+// ===== 488fec40 qWarning()
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+/* qWarning() */
+
+void qWarning(void)
+
+{
+  
+  pQVar2 = operator_new(0x18);
+  iVar4 = 0x1b2d0 + 0x488fec70;
+  QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+  piVar3 = *(int **)@QString::shared_null;
+  *(int **)(pQVar2 + 8) = piVar3;
+  *in_r0 = pQVar2;
+  pQVar2[0x15] = (QTextStream)0x1;
+  *(pQVar2 + 0xc) = 1;
+  *(pQVar2 + 0x10) = 1;
+  pQVar2[0x14] = (QTextStream)0x1;
+  return;
+}
+
+// ===== 488fecd8 non-virtual thunk to MonthGridWidget::~MonthGridWidget()
+
+void non_virtual_thunk_to_MonthGridWidget__D_MonthGridWidget(int param_1)
+
+{
+  MonthGridWidget__D_MonthGridWidget(param_1 + -0x10);
+  return;
+}
+
+// ===== 488fece0 non-virtual thunk to MonthGridWidget::~MonthGridWidget()
+
+void non_virtual_thunk_to_MonthGridWidget__D_MonthGridWidget(int param_1)
+
+{
+  MonthGridWidget__D_MonthGridWidget(param_1 + -8);
+  return;
+}
+
+// ===== 488fece8 MonthGridWidget::~MonthGridWidget()
+
+MStylableWidget * MonthGridWidget__D_MonthGridWidget(MStylableWidget *param_1)
+
+{
+  
+  iVar1 = 0x1b240 + 0x488fed00 + &data_rel_ro_48918b98;
+  *(int *)(param_1 + 0x10) = iVar1 + 0x1d4;
+  *(int *)param_1 = iVar1 + 8;
+  *(int *)(param_1 + 8) = iVar1 + 0x138;
+  MStylableWidget::~MStylableWidget(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 488fed38 non-virtual thunk to MonthGridWidget::~MonthGridWidget()
+
+void non_virtual_thunk_to_MonthGridWidget__D_MonthGridWidget(int param_1)
+
+{
+  MonthGridWidget__D_MonthGridWidget(param_1 + -0x10);
+  return;
+}
+
+// ===== 488fed40 non-virtual thunk to MonthGridWidget::~MonthGridWidget()
+
+void non_virtual_thunk_to_MonthGridWidget__D_MonthGridWidget(int param_1)
+
+{
+  MonthGridWidget__D_MonthGridWidget(param_1 + -8);
+  return;
+}
+
+// ===== 488fed48 MonthGridWidget::~MonthGridWidget()
+
+MStylableWidget * MonthGridWidget__D_MonthGridWidget(MStylableWidget *param_1)
+
+{
+  
+  iVar1 = 0x1b1e0 + 0x488fed60 + &data_rel_ro_48918b98;
+  *(int *)(param_1 + 0x10) = iVar1 + 0x1d4;
+  *(int *)param_1 = iVar1 + 8;
+  *(int *)(param_1 + 8) = iVar1 + 0x138;
+  MStylableWidget::~MStylableWidget(param_1);
+  return param_1;
+}
+
+// ===== 488fed90 MonthGridWidget::createStyleContainer() const
+
+MWidgetStyleContainer * MonthGridWidget__createStyleContainer(void)
+
+{
+  
+  this = operator_new(8);
+  MWidgetStyleContainer::MWidgetStyleContainer(this);
+  return this;
+}
+
+// ===== 488fedc4 MonthGridWidget::applyStyle()
+
+void MonthGridWidget__applyStyle(int param_1)
+
+{
+  
+  pQVar4 = *(QString **)(param_1 + 0x28);
+  MWidgetController::style();
+  pDVar1 = (DatePickerStyle *)MStyleContainer::currentStyle();
+  DatePickerStyle::DatePickerStyle__prevButtonStyle(pDVar1);
+  MWidgetController::setStyleName(pQVar4);
+  pQVar4 = *(QString **)(param_1 + 0x2c);
+  MWidgetController::style();
+  pDVar1 = (DatePickerStyle *)MStyleContainer::currentStyle();
+  DatePickerStyle::DatePickerStyle__nextButtonStyle(pDVar1);
+  MWidgetController::setStyleName(pQVar4);
+  pQVar4 = *(QString **)(param_1 + 0x30);
+  MWidgetController::style();
+  pDVar1 = (DatePickerStyle *)MStyleContainer::currentStyle();
+  DatePickerStyle::DatePickerStyle__monthButtonStyle(pDVar1);
+  MWidgetController::setStyleName(pQVar4);
+  iVar3 = *(int *)(param_1 + 0x24);
+  uVar2 = FUN_488f6bf0(*(param_1 + 0x20));
+  VectorSignedToFloat(uVar2,(byte)(in_fpscr >> 0x16) & 3);
+  QGraphicsLayoutItem::setPreferredSize((QSizeF *)(iVar3 + 0x10));
+  return;
+}
+
+// ===== 488fee68 non-virtual thunk to MonthGridDelegate::~MonthGridDelegate()
+
+QGraphicsWidget * non_virtual_thunk_to_MonthGridDelegate__D_MonthGridDelegate(int *param_1)
+
+{
+  
+  this = (QGraphicsWidget *)(param_1 + -4);
+  iVar1 = 0x1b0b4 + 0x488fee8c + &data_rel_ro_48918d88;
+  *param_1 = iVar1 + 0x158;
+  *(int *)this = iVar1 + 8;
+  param_1[-2] = iVar1 + 0xbc;
+  QPixmap::~QPixmap((QPixmap *)(param_1 + 5));
+  QGraphicsWidget::~QGraphicsWidget(this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 488fee70 non-virtual thunk to MonthGridDelegate::~MonthGridDelegate()
+
+QGraphicsWidget * non_virtual_thunk_to_MonthGridDelegate__D_MonthGridDelegate(int *param_1)
+
+{
+  
+  this = (QGraphicsWidget *)(param_1 + -2);
+  iVar1 = 0x1b0b4 + 0x488fee8c + &data_rel_ro_48918d88;
+  param_1[2] = iVar1 + 0x158;
+  *(int *)this = iVar1 + 8;
+  *param_1 = iVar1 + 0xbc;
+  QPixmap::~QPixmap((QPixmap *)(param_1 + 7));
+  QGraphicsWidget::~QGraphicsWidget(this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 488fee78 MonthGridDelegate::~MonthGridDelegate()
+
+QGraphicsWidget * MonthGridDelegate__D_MonthGridDelegate(QGraphicsWidget *param_1)
+
+{
+  
+  iVar1 = 0x1b0b4 + 0x488fee8c + &data_rel_ro_48918d88;
+  *(int *)(param_1 + 0x10) = iVar1 + 0x158;
+  *(int *)param_1 = iVar1 + 8;
+  *(int *)(param_1 + 8) = iVar1 + 0xbc;
+  QPixmap::~QPixmap((QPixmap *)(param_1 + 0x24));
+  QGraphicsWidget::~QGraphicsWidget(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 488feee8 non-virtual thunk to MonthGridDelegate::~MonthGridDelegate()
+
+QGraphicsWidget * non_virtual_thunk_to_MonthGridDelegate__D_MonthGridDelegate(int *param_1)
+
+{
+  
+  this = (QGraphicsWidget *)(param_1 + -4);
+  iVar1 = 0x1b034 + 0x488fef0c + &data_rel_ro_48918d88;
+  *param_1 = iVar1 + 0x158;
+  *(int *)this = iVar1 + 8;
+  param_1[-2] = iVar1 + 0xbc;
+  QPixmap::~QPixmap((QPixmap *)(param_1 + 5));
+  QGraphicsWidget::~QGraphicsWidget(this);
+  return this;
+}
+
+// ===== 488feef0 non-virtual thunk to MonthGridDelegate::~MonthGridDelegate()
+
+QGraphicsWidget * non_virtual_thunk_to_MonthGridDelegate__D_MonthGridDelegate(int *param_1)
+
+{
+  
+  this = (QGraphicsWidget *)(param_1 + -2);
+  iVar1 = 0x1b034 + 0x488fef0c + &data_rel_ro_48918d88;
+  param_1[2] = iVar1 + 0x158;
+  *(int *)this = iVar1 + 8;
+  *param_1 = iVar1 + 0xbc;
+  QPixmap::~QPixmap((QPixmap *)(param_1 + 7));
+  QGraphicsWidget::~QGraphicsWidget(this);
+  return this;
+}
+
+// ===== 488feef8 MonthGridDelegate::~MonthGridDelegate()
+
+QGraphicsWidget * MonthGridDelegate__D_MonthGridDelegate(QGraphicsWidget *param_1)
+
+{
+  
+  iVar1 = 0x1b034 + 0x488fef0c + &data_rel_ro_48918d88;
+  *(int *)(param_1 + 0x10) = iVar1 + 0x158;
+  *(int *)param_1 = iVar1 + 8;
+  *(int *)(param_1 + 8) = iVar1 + 0xbc;
+  QPixmap::~QPixmap((QPixmap *)(param_1 + 0x24));
+  QGraphicsWidget::~QGraphicsWidget(param_1);
+  return param_1;
+}
+
+// ===== 488fef60 FUN_488fef60
+
+MStylableWidget * FUN_488fef60(MStylableWidget *param_1,undefined4 param_2,undefined4 param_3)
+
+{
+  
+  iVar5 = &data_rel_ro_48918b98;
+  iVar7 = 0x1afbc + 0x488fef84;
+  MStylableWidget::MStylableWidget(param_1,(QGraphicsItem *)0x0);
+  iVar5 = iVar7 + iVar5;
+  *(param_1 + 0x1c) = param_2;
+  *(param_1 + 0x20) = param_3;
+  *(int *)(param_1 + 0x10) = iVar5 + 0x1d4;
+  *(int *)param_1 = iVar5 + 8;
+  *(int *)(param_1 + 8) = iVar5 + 0x138;
+  this = operator_new(0x1c);
+  pQVar6 = (QGraphicsItem *)(param_1 + 8);
+  MStylableWidget::MStylableWidget(this,pQVar6);
+  *(MStylableWidget **)(param_1 + 0x24) = this;
+  pMVar2 = operator_new(0x1c);
+  MButton::MButton(pMVar2,pQVar6,(MButtonModel *)0x0);
+  *(MButton **)(param_1 + 0x28) = pMVar2;
+  pMVar2 = operator_new(0x1c);
+  MButton::MButton(pMVar2,pQVar6,(MButtonModel *)0x0);
+  *(MButton **)(param_1 + 0x2c) = pMVar2;
+  pMVar2 = operator_new(0x1c);
+  MButton::MButton(pMVar2,pQVar6,(MButtonModel *)0x0);
+  *(MButton **)(param_1 + 0x30) = pMVar2;
+  pQVar3 = operator_new(0x30);
+  local_2c = 0;
+  QGraphicsWidget::QGraphicsWidget(pQVar3,0);
+  iVar5 = &data_rel_ro_48918d88;
+  *(pQVar3 + 0x18) = param_2;
+  iVar5 = iVar7 + iVar5;
+  *(pQVar3 + 0x1c) = param_3;
+  *(int *)(pQVar3 + 0x10) = iVar5 + 0x158;
+  *(int *)pQVar3 = iVar5 + 8;
+  *(int *)(pQVar3 + 8) = iVar5 + 0xbc;
+  uVar4 = QDate::currentDate();
+  *(pQVar3 + 0x20) = uVar4;
+  QPixmap::QPixmap((QPixmap *)(pQVar3 + 0x24));
+  iVar1 = "1prevMonth()";
+  iVar5 = "2clicked()";
+  *(QGraphicsWidget **)(param_1 + 0x34) = pQVar3;
+  connect(*(param_1 + 0x28),iVar7 + iVar5,*(param_1 + 0x1c),
+                   iVar7 + iVar1,0);
+  connect(*(param_1 + 0x2c),iVar7 + iVar5,*(param_1 + 0x1c),
+                   "1nextMonth()",0);
+  connect(*(param_1 + 0x30),iVar7 + iVar5,*(param_1 + 0x1c),
+                   "1monthButtonClicked()",0);
+  this_00 = operator_new(0xc);
+  MLayout::MLayout(this_00,(QGraphicsLayoutItem *)(param_1 + 0x10));
+  QGraphicsWidget::setLayout((QGraphicsLayout *)param_1);
+  this_01 = operator_new(8);
+  MGridLayoutPolicy::MGridLayoutPolicy(this_01,this_00);
+  this_02 = operator_new(8);
+  MGridLayoutPolicy::MGridLayoutPolicy(this_02,this_00);
+  MAbstractLayoutPolicy::setContentsMargins(@dynamic_48919e18,@dynamic_48919e18,@dynamic_48919e18,@dynamic_48919e18);
+  (**(code **)(*(int *)this_01 + 0x1c))@dynamic_48919e18,this_01;
+  MAbstractLayoutPolicy::setContentsMargins(@dynamic_48919e18,@dynamic_48919e18,@dynamic_48919e18,@dynamic_48919e18);
+  (**(code **)(*(int *)this_02 + 0x1c))@dynamic_48919e18,this_02;
+  MLayout::setLandscapePolicy((MAbstractLayoutPolicy *)this_00);
+  MLayout::setPortraitPolicy((MAbstractLayoutPolicy *)this_00);
+  QGraphicsLayoutItem::setSizePolicy(*(int *)(param_1 + 0x24) + 0x10,0,0,1);
+  iVar5 = *(int *)(param_1 + 0x24);
+  local_30 = 0;
+  if (iVar5 != 0) {
+    iVar5 = iVar5 + 0x10;
+  }
+  MGridLayoutPolicy::addItem(this_01,iVar5,0,0,1,1,&local_30);
+  iVar5 = *(int *)(param_1 + 0x28);
+  local_34 = 0;
+  if (iVar5 != 0) {
+    iVar5 = iVar5 + 0x10;
+  }
+  MGridLayoutPolicy::addItem(this_01,iVar5,0,1,1,1,&local_34);
+  iVar5 = *(int *)(param_1 + 0x30);
+  local_38 = 0;
+  if (iVar5 != 0) {
+    iVar5 = iVar5 + 0x10;
+  }
+  MGridLayoutPolicy::addItem(this_01,iVar5,0,2,1,1,&local_38);
+  iVar5 = *(int *)(param_1 + 0x2c);
+  local_3c = 0;
+  if (iVar5 != 0) {
+    iVar5 = iVar5 + 0x10;
+  }
+  MGridLayoutPolicy::addItem(this_01,iVar5,0,3,1,1,&local_3c);
+  iVar5 = *(int *)(param_1 + 0x34);
+  local_24 = 0x84;
+  if (iVar5 != 0) {
+    iVar5 = iVar5 + 0x10;
+  }
+  MGridLayoutPolicy::addItem(this_01,iVar5,2,0,1,4,&local_24);
+  iVar5 = *(int *)(param_1 + 0x28);
+  local_40 = 0;
+  if (iVar5 != 0) {
+    iVar5 = iVar5 + 0x10;
+  }
+  MGridLayoutPolicy::addItem(this_02,iVar5,0,0,1,1,&local_40);
+  iVar5 = *(int *)(param_1 + 0x30);
+  local_44 = 0;
+  if (iVar5 != 0) {
+    iVar5 = iVar5 + 0x10;
+  }
+  MGridLayoutPolicy::addItem(this_02,iVar5,0,1,1,1,&local_44);
+  iVar5 = *(int *)(param_1 + 0x2c);
+  local_48 = 0;
+  if (iVar5 != 0) {
+    iVar5 = iVar5 + 0x10;
+  }
+  MGridLayoutPolicy::addItem(this_02,iVar5,0,2,1,1,&local_48);
+  iVar5 = *(int *)(param_1 + 0x34);
+  local_28 = 0x84;
+  if (iVar5 != 0) {
+    iVar5 = iVar5 + 0x10;
+  }
+  MGridLayoutPolicy::addItem(this_02,iVar5,2,0,1,3,&local_28);
+  return param_1;
+}
+
+// ===== 488ff448 MAbstractCellCreator<MonthListItem>::~MAbstractCellCreator()
+
+int * MAbstractCellCreator_MonthListItem___D_MAbstractCellCreator(int *param_1)
+
+{
+  
+  iVar4 = 0x1aae0 + 0x488ff460;
+  piVar3 = (int *)param_1[4];
+  *param_1 = &MCellCreator::typeinfo+8 + 8;
+  piVar3 = (int *)param_1[3];
+  *param_1 = &data_rel_ro_48918b68 + 8;
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 488ff51c MAbstractCellCreator_MonthListItem___vslot2
+
+QString * MAbstractCellCreator_MonthListItem___vslot2
+                    (int *param_1,undefined4 param_2,QString *param_3)
+
+{
+  
+  iVar4 = &MonthListItem::staticMetaObject;
+  iVar6 = 0x1aa0c + 0x488ff534;
+  pDVar2 = (Data *)QString::fromAscii_helper(*(char **)&MonthListItem::staticMetaObject + 4,-1);
+  pQVar3 = (QString *)MWidgetRecycler::take(param_3);
+  if (pQVar3 == (QString *)0x0) {
+    pQVar3 = operator_new(0x20);
+    MBasicListItem::MBasicListItem((MBasicListItem *)pQVar3,0,0);
+    iVar5 = param_1[3];
+    iVar6 = iVar6 + iVar4;
+    *(int *)(pQVar3 + 0x10) = iVar6 + 0x1d4;
+    iVar4 = *(int *)(iVar5 + 8);
+    *(int *)pQVar3 = iVar6 + 0x18;
+    *(int *)(pQVar3 + 8) = iVar6 + 0x138;
+    if (iVar4 != 0) {
+      MWidgetController::setViewType(pQVar3);
+    }
+    if (*(int *)(param_1[4] + 8) != 0) {
+      (**(code **)(*(int *)pQVar3 + 0xac))(pQVar3,param_1 + 4);
+    }
+  }
+  (**(code **)(*param_1 + 0xc))(param_1,param_2,pQVar3);
+  return pQVar3;
+}
+
+// ===== 488ff668 FUN_488ff668
+
+undefined4 * FUN_488ff668(undefined4 *param_1,int param_2)
+
+{
+  
+  this = (QTextStream *)*param_1;
+  QString::fromAscii(local_1c,param_2);
+  QTextStream::operator<<(this,(QString *)local_1c);
+  if (((QTextStream *)*param_1)[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<((QTextStream *)*param_1,' ');
+  }
+  return param_1;
+}
+
+// ===== 488ff6f8 MAbstractCellCreator<MonthListItem>::~MAbstractCellCreator()
+
+int * MAbstractCellCreator_MonthListItem___D_MAbstractCellCreator(int *param_1)
+
+{
+  
+  iVar4 = 0x1a830 + 0x488ff710;
+  piVar3 = (int *)param_1[4];
+  *param_1 = &MCellCreator::typeinfo+8 + 8;
+  piVar3 = (int *)param_1[3];
+  if (iVar2 + -1 == 0) {
+    QString::free((Data *)param_1[3]);
+    *param_1 = &data_rel_ro_48918b68 + 8;
+    return param_1;
+  }
+  *param_1 = &data_rel_ro_48918b68 + 8;
+  return param_1;
+}
+
+// ===== 488ff7d8 FUN_488ff7d8
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 * FUN_488ff7d8(undefined4 *param_1)
+
+{
+  
+  iVar2 = _UNK_488ff8ac;
+  piVar4 = (int *)param_1[4];
+  *param_1 = &0xe085100c + _UNK_488ff8b0 + _UNK_488ff8ac + 8;
+  piVar4 = (int *)param_1[3];
+  if (iVar3 + -1 == 0) {
+    QString::free((Data *)param_1[3]);
+    *param_1 = &0xe085100c + _UNK_488ff8b4 + iVar2 + 8;
+    return param_1;
+  }
+  *param_1 = &0xe085100c + _UNK_488ff8b4 + iVar2 + 8;
+  return param_1;
+}
+
+// ===== 488ff8b8 FUN_488ff8b8
+
+int * FUN_488ff8b8(int *param_1,int *param_2,int *param_3)
+
+{
+  
+  iVar2 = FUN_488f7a60(param_2);
+  iVar3 = *param_1;
+  if (*(int *)(iVar3 + 0x18) != 0) {
+    __aeabi_uidivmod(iVar2);
+    param_1 = (int *)(*(int *)(iVar3 + 4) + extraout_r1 * 4);
+    for (piVar1 = (int *)*(int *)(*(int *)(iVar3 + 4) + extraout_r1 * 4); piVar1 != (int *)iVar3;
+        piVar1 = (int *)*piVar1) {
+      if ((iVar2 == piVar1[1]) && (*param_2 == piVar1[2])) {
+        if (param_3 != (int *)0x0) {
+          *param_3 = iVar2;
+        }
+        return param_1;
+      }
+      param_1 = piVar1;
+    }
+  }
+  if (param_3 != (int *)0x0) {
+    *param_3 = iVar2;
+  }
+  return param_1;
+}
+
+// ===== 488ff948 FUN_488ff948
+
+undefined4 * FUN_488ff948(undefined4 *param_1)
+
+{
+  
+  this = (QTextStream *)*param_1;
+  iVar2 = *(int *)(this + 0xc);
+  if (iVar2 + -1 == 0) {
+    if (this[0x15] != (QTextStream)0x0) {
+      uVar4 = *(this + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_1c[0] != 1) || (piVar3 = (int *)local_1c[0][3], piVar3 != local_1c[0] + 4)) {
+        QByteArray::realloc((int)local_1c);
+        piVar3 = (int *)local_1c[0][3];
+      }
+      qt_message_output(uVar4,piVar3);
+      if (iVar2 + -1 == 0) {
+        qFree(local_1c[0]);
+        this = (QTextStream *)*param_1;
+      }
+      else {
+        this = (QTextStream *)*param_1;
+      }
+    }
+    if (this != (QTextStream *)0x0) {
+      piVar3 = *(int **)(this + 8);
+      QTextStream::~QTextStream(this);
+      operator_delete(this);
+    }
+  }
+  return param_1;
+}
+
+// ===== 488ffad8 ItemCreator::~ItemCreator()
+
+int * ItemCreator__D_ItemCreator(int *param_1)
+
+{
+  
+  iVar4 = 0x1a450 + 0x488ffaf0;
+  piVar3 = (int *)param_1[6];
+  *param_1 = &data_rel_ro_48918b08 + 8;
+  piVar3 = (int *)param_1[5];
+  piVar3 = (int *)param_1[4];
+  *param_1 = &MCellCreator::typeinfo+8 + 8;
+  piVar3 = (int *)param_1[3];
+  if (iVar2 + -1 == 0) {
+    QString::free((Data *)param_1[3]);
+    *param_1 = &data_rel_ro_48918b68 + 8;
+    return param_1;
+  }
+  *param_1 = &data_rel_ro_48918b68 + 8;
+  return param_1;
+}
+
+// ===== 488ffc48 ItemCreator::~ItemCreator()
+
+int * ItemCreator__D_ItemCreator(int *param_1)
+
+{
+  
+  iVar4 = 0x1a2e0 + 0x488ffc60;
+  piVar3 = (int *)param_1[6];
+  *param_1 = &data_rel_ro_48918b08 + 8;
+  piVar3 = (int *)param_1[5];
+  piVar3 = (int *)param_1[4];
+  *param_1 = &MCellCreator::typeinfo+8 + 8;
+  piVar3 = (int *)param_1[3];
+  *param_1 = &data_rel_ro_48918b68 + 8;
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 488ffdac ItemCreator::updateCell(QModelIndex const&, MWidget*) const
+
+void ItemCreator__updateCell(undefined4 param_1,int param_2)
+
+{
+  
+  iVar8 = 0x1a178 + 0x488ffdc8;
+  pQVar3 = (QString *)QMetaObject::cast((QObject *)&MonthListItem::staticMetaObject);
+  if (pQVar3 != (QString *)0x0) {
+    MWidgetController::setStyleName(pQVar3);
+    pQVar4 = (QString *)MBasicListItem::titleLabelWidget();
+    MWidgetController::setStyleName(pQVar4);
+    piVar7 = *(int **)(param_2 + 0xc);
+    if (piVar7 == (int *)0x0) {
+      local_30 = 0x80000000;
+      local_38[0] = 0;
+    }
+    else {
+      (**(code **)(*piVar7 + 0x44))(local_38,piVar7,param_2,0);
+    }
+    iVar5 = QVariant::userType();
+    iVar2 = @QString::shared_null;
+    if (iVar5 == 10) {
+      puVar6 = QVariant::constData();
+      local_24 = (Data *)*puVar6;
+    }
+    else {
+      local_28 = *(Data **)@QString::shared_null;
+      iVar5 = (**(code **)(**(int **)@QVariant::handler + 0x18))
+                        ((QVariant *)local_38,10,&local_28,0);
+      if (iVar5 == 0) {
+        local_24 = *(Data **)(iVar8 + iVar2);
+      }
+      else {
+        local_24 = local_28;
+        *(int *)local_28 = iVar8 + -1;
+      }
+    }
+    MBasicListItem::setTitle(pQVar3);
+    QVariant::~QVariant((QVariant *)local_38);
+  }
+  return;
+}
+
+// ===== 488ffff4 MonthListModel::data(QModelIndex const&, int) const
+
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+QVariant * MonthListModel__data(QVariant *param_1,int param_2,int *param_3,undefined4 *param_4)
+
+{
+  
+  iVar7 = 0x19f30 + 0x48900010;
+  if (((*param_3 < 0) || (param_3[1] < 0)) || (param_3[3] == 0)) {
+LAB_489002f4:
+    *param_1 = 0;
+    *(uint *)(param_1 + 8) = *(uint *)(param_1 + 8) & 0xc0000000;
+    param_1[0xb] = (QVariant)0x80;
+    return param_1;
+  }
+  iVar9 = param_3[2];
+  iVar5 = iVar9 >> 0x1f;
+  iVar13 = iVar9;
+  iVar14 = iVar5;
+  lVar11 = __aeabi_ldivmod(iVar9,iVar5,0xd,0);
+  lVar12 = lVar11 * -0xd;
+  lVar11 = lVar11 * -0xd + CONCAT44(iVar5 + -1 + (uint)(iVar9 != 0),iVar9 + -1);
+  if (param_4 != 0x0) {
+    if (param_4 != 0x5) goto LAB_489002f4;
+    auStack_80[0] = 0;
+    uStack_78 = 0x80000000;
+    if (lVar11 == -1) {
+      uStack_58 = QDate::addMonths(param_2 + 8);
+      QVariant::void_QVariant__setValue_QDate_((QVariant *)auStack_80,(QDate *)&uStack_58);
+    }
+    else {
+      uStack_5c = QDate::addMonths(param_2 + 8);
+      QVariant::void_QVariant__setValue_QDate_((QVariant *)auStack_80,(QDate *)&uStack_5c);
+    }
+    this = (QVariant *)auStack_80;
+    QVariant::QVariant(param_1,this);
+    goto LAB_489002e0;
+  }
+  pDStack_30 = *(Data **)@QString::shared_null;
+  uStack_68 = 0x80000000;
+  apuStack_70[0] = param_4;
+  if (lVar11 == -1) {
+    uStack_34 = QDate::addMonths(param_2 + 8);
+    this_00 = aQStack_38;
+    QDateTime::QDateTime(this_00,(QDate *)&uStack_34);
+    uStack_3c = QString::fromLatin1_helper("yyyy",-1);
+    MLocale::formatDateTimeICU(aQStack_40,(QString *)(param_2 + 0x1c));
+    QString::operator=((QString *)&pDStack_30,(QString *)aQStack_40);
+    FUN_488f5fbc(aQStack_40);
+    FUN_488f5fbc(&uStack_3c);
+  }
+  else {
+    uStack_44 = QDate::addMonths(param_2 + 8);
+    this_00 = aQStack_48;
+    QDateTime::QDateTime(this_00,(QDate *)&uStack_44);
+    MLocale::formatDateTime
+              ((QString *)&pDStack_4c,param_2 + 0x1c,this_00,5,3,0,lVar12,iVar13,iVar14);
+    QString::operator=((QString *)&pDStack_30,(QString *)&pDStack_4c);
+  }
+  QDateTime::~QDateTime(this_00);
+  MLocale::language();
+  iStack_54 = "fi";
+  iVar7 = QString::operator==((QString *)&pDStack_50,(QLatin1String *)&iStack_54);
+  bVar2 = false;
+  if (iVar7 != 0) {
+    if (*(int *)(pDStack_30 + 8) < 1) {
+      bVar2 = false;
+    }
+    else {
+      bVar2 = true;
+    }
+  }
+  if (bVar2) {
+    if (*(int *)(pDStack_30 + 8) < 1) {
+      uStack_2c = 0;
+    }
+    else {
+      uStack_2c = **(undefined2 **)(pDStack_30 + 0xc);
+    }
+    uVar4 = QChar::toLower();
+    if (*(int *)(pDStack_30 + 8) < 1) {
+      QString::expand((int)&pDStack_30);
+LAB_48900258:
+      pDVar6 = *(Data **)(pDStack_30 + 0xc);
+    }
+    else if ((*(int *)pDStack_30 != 1) ||
+            (pDVar6 = *(Data **)(pDStack_30 + 0xc), pDVar6 != pDStack_30 + 0x12)) {
+      QString::realloc();
+      goto LAB_48900258;
+    }
+    *(undefined2 *)pDVar6 = uVar4;
+  }
+  if ((((uStack_68 & 0x40000000) == 0) || (apuStack_70[0][1] == 1)) &&
+     ((uStack_68 & 0x3fffffff) == 10)) {
+    uVar1 = uStack_68 >> 0x18;
+    uStack_68 = uStack_68 & 0x7fffffff;
+    if ((uVar1 & 0x40) == 0) {
+      ppuVar8 = apuStack_70;
+    }
+    else {
+      ppuVar8 = (undefined4 **)*apuStack_70[0];
+    }
+    piVar10 = *ppuVar8;
+    pDVar6 = pDStack_30;
+    *ppuVar8 = pDStack_30;
+  }
+  else {
+    QVariant::QVariant(aQStack_90,10,&pDStack_30,0);
+    QVariant::operator=((QVariant *)apuStack_70,aQStack_90);
+    QVariant::~QVariant(aQStack_90);
+  }
+  this = (QVariant *)apuStack_70;
+  QVariant::QVariant(param_1,this);
+LAB_489002e0:
+  QVariant::~QVariant(this);
+  return param_1;
+}
+
+// ===== 489005d0 FUN_489005d0
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+int * FUN_489005d0(int *param_1)
+
+{
+  
+  iVar3 = _UNK_489007d8;
+  iVar6 = *param_1;
+  iVar2 = _UNK_489007dc;
+  while (_UNK_489007dc = iVar2, iVar6 != 0) {
+    puVar8 = *(undefined4 **)(iVar6 + 4);
+    if (puVar8 != 0x0) {
+      piVar5 = (int *)*puVar8;
+      operator_delete(puVar8);
+      iVar6 = *param_1;
+    }
+    iVar6 = *(int *)(iVar6 + 0x10);
+    *param_1 = iVar6;
+    iVar2 = _UNK_489007dc;
+  }
+  iVar6 = *(int *)&0xea000014 + iVar2 + iVar3;
+  piVar5 = (int *)(iVar6 + 8);
+  if (param_1[2] != iVar6) {
+    piVar5 = (int *)(param_1[2] + 8);
+    iVar6 = *(int *)&0xea000014 + iVar2 + iVar3;
+    param_1[2] = iVar6;
+    if ((*(byte *)(iVar6 + 0x1c) & 1) == 0) {
+      FUN_488fe83c(param_1 + 2);
+    }
+  }
+  p_Var4 = *(_func_void_Node_ptr **)&0xea000014 + iVar2 + iVar3;
+  pcVar7 = p_Var4 + 8;
+  param_1[5] = 0;
+  param_1[1] = 0;
+  piVar5 = (int *)(param_1[2] + 8);
+  return param_1;
+}
+
+// ===== 489007e4 FUN_489007e4
+
+void FUN_489007e4(int param_1,QFont *param_2)
+
+{
+  
+  iVar2 = MCalendar::daysInWeek();
+  iVar3 = FUN_488f6d84(*(param_1 + 0x1c));
+  iVar4 = FUN_488f6d64(*(param_1 + 0x1c));
+  MWidgetController::style();
+  pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+  iVar6 = DatePickerStyle::DatePickerStyle__currentDayImage(pDVar5);
+  pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+  iVar7 = DatePickerStyle::DatePickerStyle__selectedCurrentDayImage(pDVar5);
+  pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+  iVar8 = DatePickerStyle::DatePickerStyle__selectedDayImage(pDVar5);
+  pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+  pQVar9 = (QRect *)DatePickerStyle::DatePickerStyle__currentMonthImage(pDVar5);
+  pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+  pQVar10 = (QRect *)DatePickerStyle::DatePickerStyle__otherMonthImage(pDVar5);
+  pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+  iVar11 = DatePickerStyle::DatePickerStyle__currentDayHighlightImage(pDVar5);
+  pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+  iVar12 = DatePickerStyle::DatePickerStyle__weekendDayHighlightImage(pDVar5);
+  pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+  iVar13 = DatePickerStyle::DatePickerStyle__selectedDayHighlightImage(pDVar5);
+  pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+  iVar14 = DatePickerStyle::DatePickerStyle__currentMonthHighlightImage(pDVar5);
+  pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+  iVar15 = DatePickerStyle::DatePickerStyle__otherMonthHighlightImage(pDVar5);
+  local_38[1] = 0x84;
+  QTextOption::QTextOption(aQStack_d8,local_38 + 1);
+  iVar16 = *(int *)(param_1 + 0x1c);
+  if (*(iVar16 + 0x28) != '\0') {
+    pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+    pQVar17 = (QFont *)DatePickerStyle::DatePickerStyle__weekDayNameFont(pDVar5);
+    QFont::QFont(aQStack_44,pQVar17);
+    QPainter::setFont(param_2);
+    iVar16 = FUN_488f6bf0(*(param_1 + 0x1c));
+    pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+    puVar18 = DatePickerStyle::DatePickerStyle__dayNameCellHeight(pDVar5);
+    uVar28 = @dynamic_48919e18;
+    uVar29 = *puVar18;
+    if (0 < iVar2) {
+      uVar22 = 0;
+      iVar24 = iVar16 + iVar3;
+      do {
+        while( true ) {
+          iVar26 = *(int *)(param_1 + 0x1c);
+          if (*(int *)(iVar26 + 0xc4) == 1) {
+            iVar27 = iVar2 + *(int *)(iVar26 + 0x24) + ~uVar22;
+          }
+          else {
+            iVar27 = uVar22 + *(int *)(iVar26 + 0x24);
+          }
+          __aeabi_idivmod(iVar27,iVar2);
+          FUN_488f8944((QTextOption *)&local_3c,iVar26,extraout_r1);
+          __aeabi_idivmod(iVar27 + -1,iVar2);
+          if (((int)(uint)*(byte *)(*(int *)(*(int *)(*(int *)(param_1 + 0x1c) + 0x4c) + 0xc) +
+                                    ((int)extraout_r1_00 >> 3) + 1) >> (extraout_r1_00 & 7) & 1U) ==
+              0) {
+            pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+            DatePickerStyle::DatePickerStyle__weekDayNameWeekendColor(pDVar5);
+          }
+          else {
+            pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+            DatePickerStyle::DatePickerStyle__weekDayNameColor(pDVar5);
+          }
+          QPainter::setPen((QColor *)param_2);
+          uStack_88 = VectorSignedToFloat(uVar29,(byte)(in_fpscr >> 0x16) & 3);
+          uStack_90 = uVar28;
+          uStack_94 = VectorSignedToFloat(iVar16,(byte)(in_fpscr >> 0x16) & 3);
+          uStack_8c = VectorSignedToFloat(iVar24 - iVar16,(byte)(in_fpscr >> 0x16) & 3);
+          QPainter::drawText((QRectF *)param_2,(QString *)&uStack_94,(QTextOption *)&local_3c);
+          if (iVar26 + -1 == 0) break;
+          uVar22 = uVar22 + 1;
+          iVar16 = iVar16 + iVar3;
+          iVar24 = iVar24 + iVar3;
+          if (iVar2 <= (int)uVar22) goto LAB_48900aa0;
+        }
+        QString::free(local_3c);
+        uVar22 = uVar22 + 1;
+        iVar16 = iVar16 + iVar3;
+        iVar24 = iVar24 + iVar3;
+      } while ((int)uVar22 < iVar2);
+    }
+LAB_48900aa0:
+    QFont::~QFont(aQStack_44);
+    iVar16 = *(int *)(param_1 + 0x1c);
+  }
+  iVar16 = FUN_488f6fdc(iVar16,param_1 + 0x20);
+  local_38[0] = iVar16;
+  if ((*(*(int *)(param_1 + 0x1c) + 0x29) != '\0') && (iVar24 = FUN_488f6b84(), iVar24 == 1)
+     ) {
+    pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+    DatePickerStyle::DatePickerStyle__weekNumberFont(pDVar5);
+    QPainter::setFont(param_2);
+    pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+    DatePickerStyle::DatePickerStyle__weekNumberColor(pDVar5);
+    QPainter::setPen((QColor *)param_2);
+    iVar24 = FUN_488f6bc0(*(param_1 + 0x1c));
+    pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+    puVar18 = DatePickerStyle::DatePickerStyle__weekNumberCellWidth(pDVar5);
+    uVar28 = *puVar18;
+    iVar26 = iVar4 + -1 + iVar24;
+    FUN_488f95a4((QTextOption *)&local_3c,*(param_1 + 0x1c),local_38);
+    local_38[0] = QDate::addDays((int)local_38);
+    uVar28 = VectorSignedToFloat(uVar28,(byte)(in_fpscr >> 0x16) & 3);
+    uStack_a4 = @dynamic_48919e18;
+    uStack_98 = VectorSignedToFloat((iVar26 - iVar24) + 1,(byte)(in_fpscr >> 0x16) & 3);
+    uStack_a0 = VectorSignedToFloat(iVar24,(byte)(in_fpscr >> 0x16) & 3);
+    uStack_9c = uVar28;
+    QPainter::drawText((QRectF *)param_2,(QString *)&uStack_a4,(QTextOption *)&local_3c);
+    iVar24 = iVar24 + iVar4;
+    iVar26 = iVar26 + iVar4;
+    FUN_488f95a4((QTextOption *)&local_3c,*(param_1 + 0x1c),local_38);
+    local_38[0] = QDate::addDays((int)local_38);
+    uStack_a0 = VectorSignedToFloat(iVar24,(byte)(in_fpscr >> 0x16) & 3);
+    uStack_a4 = @dynamic_48919e18;
+    uStack_98 = VectorSignedToFloat((iVar26 - iVar24) + 1,(byte)(in_fpscr >> 0x16) & 3);
+    uStack_9c = uVar28;
+    QPainter::drawText((QRectF *)param_2,(QString *)&uStack_a4,(QTextOption *)&local_3c);
+    iVar24 = iVar24 + iVar4;
+    iVar26 = iVar26 + iVar4;
+    FUN_488f95a4((QTextOption *)&local_3c,*(param_1 + 0x1c),local_38);
+    local_38[0] = QDate::addDays((int)local_38);
+    uStack_a0 = VectorSignedToFloat(iVar24,(byte)(in_fpscr >> 0x16) & 3);
+    uStack_a4 = @dynamic_48919e18;
+    uStack_98 = VectorSignedToFloat((iVar26 - iVar24) + 1,(byte)(in_fpscr >> 0x16) & 3);
+    uStack_9c = uVar28;
+    QPainter::drawText((QRectF *)param_2,(QString *)&uStack_a4,(QTextOption *)&local_3c);
+    iVar24 = iVar24 + iVar4;
+    iVar26 = iVar26 + iVar4;
+    FUN_488f95a4((QTextOption *)&local_3c,*(param_1 + 0x1c),local_38);
+    local_38[0] = QDate::addDays((int)local_38);
+    uStack_a0 = VectorSignedToFloat(iVar24,(byte)(in_fpscr >> 0x16) & 3);
+    uStack_a4 = @dynamic_48919e18;
+    uStack_98 = VectorSignedToFloat((iVar26 - iVar24) + 1,(byte)(in_fpscr >> 0x16) & 3);
+    uStack_9c = uVar28;
+    QPainter::drawText((QRectF *)param_2,(QString *)&uStack_a4,(QTextOption *)&local_3c);
+    iVar24 = iVar24 + iVar4;
+    iVar26 = iVar26 + iVar4;
+    FUN_488f95a4((QTextOption *)&local_3c,*(param_1 + 0x1c),local_38);
+    local_38[0] = QDate::addDays((int)local_38);
+    uStack_a0 = VectorSignedToFloat(iVar24,(byte)(in_fpscr >> 0x16) & 3);
+    uStack_a4 = @dynamic_48919e18;
+    uStack_98 = VectorSignedToFloat((iVar26 - iVar24) + 1,(byte)(in_fpscr >> 0x16) & 3);
+    uStack_9c = uVar28;
+    QPainter::drawText((QRectF *)param_2,(QString *)&uStack_a4,(QTextOption *)&local_3c);
+    FUN_488f95a4((QTextOption *)&local_3c,*(param_1 + 0x1c),local_38);
+    local_38[0] = QDate::addDays((int)local_38);
+    uStack_a0 = VectorSignedToFloat(iVar24 + iVar4,(byte)(in_fpscr >> 0x16) & 3);
+    uStack_a4 = @dynamic_48919e18;
+    uStack_98 = VectorSignedToFloat(((iVar26 + iVar4) - (iVar24 + iVar4)) + 1,
+                                    (byte)(in_fpscr >> 0x16) & 3);
+    uStack_9c = uVar28;
+    QPainter::drawText((QRectF *)param_2,(QString *)&uStack_a4,(QTextOption *)&local_3c);
+  }
+  iVar24 = QDate::currentDate();
+  local_100 = 0;
+  local_38[0] = iVar16;
+  do {
+    if (0 < iVar2) {
+      iVar16 = 0;
+LAB_48900b4c:
+      do {
+        iVar26 = QDate::month();
+        iVar27 = QDate::month();
+        if (iVar26 == iVar27) {
+          iVar26 = QDate::year();
+          iVar27 = QDate::year();
+          if (iVar26 != iVar27) goto LAB_48900b68;
+          local_dc = pQVar9;
+        }
+        else {
+LAB_48900b68:
+          local_dc = pQVar10;
+        }
+        iVar26 = *(int *)(param_1 + 0x1c);
+        local_e0 = iVar13;
+        if ((*(iVar26 + 0x9c) == '\0') || (local_38[0] != iVar24)) {
+          if (*(int *)(iVar26 + 8) == local_38[0]) {
+            pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+            DatePickerStyle::DatePickerStyle__selectedDayFont(pDVar5);
+            QPainter::setFont(param_2);
+            pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+            DatePickerStyle::DatePickerStyle__selectedDayColor(pDVar5);
+            QPainter::setPen((QColor *)param_2);
+            bVar1 = true;
+            iVar26 = iVar8;
+          }
+          else {
+            iVar27 = QDate::dayOfWeek();
+            uVar22 = (int)(uint)*(byte *)(*(int *)(*(int *)(iVar26 + 0x4c) + 0xc) +
+                                          ((int)(iVar27 - 1U) >> 3) + 1) >> (iVar27 - 1U & 7) & 1U ^
+                     1;
+            iVar26 = QDate::month();
+            iVar27 = QDate::month();
+            if (iVar26 == iVar27) {
+              iVar26 = QDate::year();
+              iVar27 = QDate::year();
+              if (iVar26 == iVar27) {
+                if (uVar22 == 0) {
+                  pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+                  DatePickerStyle::DatePickerStyle__currentMonthFont(pDVar5);
+                  QPainter::setFont(param_2);
+                  pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+                  DatePickerStyle::DatePickerStyle__currentMonthColor(pDVar5);
+                  QPainter::setPen((QColor *)param_2);
+                  bVar1 = false;
+                  iVar26 = 0;
+                  local_e0 = iVar14;
+                }
+                else {
+                  pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+                  DatePickerStyle::DatePickerStyle__currentMonthSundayFont(pDVar5);
+                  QPainter::setFont(param_2);
+                  pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+                  DatePickerStyle::DatePickerStyle__currentMonthSundayColor(pDVar5);
+                  QPainter::setPen((QColor *)param_2);
+                  bVar1 = false;
+                  iVar26 = 0;
+                  local_e0 = iVar12;
+                }
+                goto LAB_48900c2c;
+              }
+            }
+            local_e0 = iVar15;
+            if (uVar22 == 0) {
+              pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+              DatePickerStyle::DatePickerStyle__otherMonthFont(pDVar5);
+              QPainter::setFont(param_2);
+              pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+              DatePickerStyle::DatePickerStyle__otherMonthColor(pDVar5);
+              QPainter::setPen((QColor *)param_2);
+              bVar1 = false;
+              iVar26 = 0;
+            }
+            else {
+              pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+              DatePickerStyle::DatePickerStyle__otherMonthSundayFont(pDVar5);
+              QPainter::setFont(param_2);
+              pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+              DatePickerStyle::DatePickerStyle__otherMonthSundayColor(pDVar5);
+              QPainter::setPen((QColor *)param_2);
+              bVar1 = false;
+              iVar26 = 0;
+            }
+          }
+        }
+        else if (*(int *)(iVar26 + 8) == iVar24) {
+          pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+          DatePickerStyle::DatePickerStyle__selectedCurrentDayFont(pDVar5);
+          QPainter::setFont(param_2);
+          pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+          DatePickerStyle::DatePickerStyle__selectedCurrentDayColor(pDVar5);
+          QPainter::setPen((QColor *)param_2);
+          bVar1 = true;
+          iVar26 = iVar7;
+        }
+        else {
+          pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+          DatePickerStyle::DatePickerStyle__currentDayFont(pDVar5);
+          QPainter::setFont(param_2);
+          pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+          DatePickerStyle::DatePickerStyle__currentDayColor(pDVar5);
+          QPainter::setPen((QColor *)param_2);
+          bVar1 = true;
+          iVar26 = iVar6;
+          local_e0 = iVar11;
+        }
+LAB_48900c2c:
+        FUN_488f9800((QTextOption *)&local_3c,*(param_1 + 0x1c),local_38);
+        iVar27 = iVar16;
+        if (*(int *)(*(int *)(param_1 + 0x1c) + 0xc4) == 1) {
+          iVar27 = (iVar2 + -1) - iVar16;
+        }
+        iVar19 = FUN_488f6bf0();
+        iVar20 = FUN_488f6d84(*(param_1 + 0x1c));
+        iVar19 = iVar27 * iVar20 + iVar19;
+        iVar27 = FUN_488f6bc0(*(param_1 + 0x1c));
+        iVar20 = FUN_488f6d64(*(param_1 + 0x1c));
+        local_b0 = local_100 * iVar20 + iVar27;
+        local_ac = iVar3 + -1 + iVar19;
+        local_a8 = iVar4 + -1 + local_b0;
+        local_b4 = iVar19;
+        if (local_dc != (QRect *)0x0) {
+          MScalableImage::draw(local_dc,(QPainter *)&local_b4);
+        }
+        if (bVar1) {
+          iVar25 = local_ac + local_b4;
+          MScalableImage::pixmap();
+          QPixmap::size();
+          iVar23 = local_a8 + local_b0;
+          iVar27 = local_4c / 2;
+          MScalableImage::pixmap();
+          QPixmap::size();
+          iVar19 = local_50 / 2;
+          MScalableImage::pixmap();
+          QPixmap::size();
+          iVar20 = local_5c;
+          MScalableImage::pixmap();
+          QPixmap::size();
+          MScalableImage::draw(iVar26,iVar25 / 2 - iVar27,iVar23 / 2 - iVar19,iVar20,local_60);
+        }
+        puVar18 = *(undefined4 **)(*(int *)(param_1 + 0x1c) + 0x50);
+        if ((puVar18 != 0x0) &&
+           (iVar26 = (**(code **)*puVar18)(puVar18,local_38), iVar26 != 0)) {
+          iVar19 = local_ac + local_b4;
+          MScalableImage::pixmap();
+          QPixmap::size();
+          iVar20 = local_a8 + 1;
+          iVar26 = local_6c / 2;
+          MScalableImage::pixmap();
+          QPixmap::size();
+          iVar20 = iVar20 - local_70;
+          pDVar5 = (DatePickerStyle *)MStyleContainer::currentStyle();
+          piVar21 = (int *)DatePickerStyle::DatePickerStyle__highlightImageYOffset(pDVar5);
+          iVar25 = *piVar21;
+          MScalableImage::pixmap();
+          QPixmap::size();
+          iVar27 = local_7c;
+          MScalableImage::pixmap();
+          QPixmap::size();
+          MScalableImage::draw(local_e0,iVar19 / 2 - iVar26,iVar20 + iVar25,iVar27,local_80);
+        }
+        uStack_c4 = VectorSignedToFloat(local_b4,(byte)(in_fpscr >> 0x16) & 3);
+        uStack_bc = VectorSignedToFloat((local_ac + 1) - local_b4,(byte)(in_fpscr >> 0x16) & 3);
+        uStack_b8 = VectorSignedToFloat((local_a8 + 1) - local_b0,(byte)(in_fpscr >> 0x16) & 3);
+        uStack_c0 = VectorSignedToFloat(local_b0,(byte)(in_fpscr >> 0x16) & 3);
+        QPainter::drawText((QRectF *)param_2,(QString *)&uStack_c4,(QTextOption *)&local_3c);
+        local_38[0] = QDate::addDays((int)local_38);
+        if (iVar26 + -1 == 0) {
+          QString::free(local_3c);
+          iVar16 = iVar16 + 1;
+          if (iVar2 <= iVar16) break;
+          goto LAB_48900b4c;
+        }
+        iVar16 = iVar16 + 1;
+      } while (iVar16 < iVar2);
+    }
+    local_100 = local_100 + 1;
+    if (local_100 == 6) {
+      QTextOption::~QTextOption(aQStack_d8);
+      return;
+    }
+  } while( true );
+}
+
+// ===== 489015d8 non-virtual thunk to MonthGridDelegate::paint(QPainter*, QStyleOptionGraphicsItem const*, QWidget*)
+
+void non_virtual_thunk_to_MonthGridDelegate__paint(int param_1)
+
+{
+  MonthGridDelegate__paint(param_1 + -8);
+  return;
+}
+
+// ===== 489015e0 MonthGridDelegate::paint(QPainter*, QStyleOptionGraphicsItem const*, QWidget*)
+
+void MonthGridDelegate__paint(int *param_1,QPointF *param_2)
+
+{
+  
+  iVar2 = QGraphicsItem::parentItem();
+  if (iVar2 != 0) {
+    piVar3 = (int *)QGraphicsItem::parentItem();
+    (**(code **)(*piVar3 + 0xc))();
+    local_68 = extraout_s0;
+    uStack_64 = extraout_s1;
+    fStack_60 = extraout_s2;
+    fStack_5c = extraout_s3;
+    local_34 = QGraphicsItem::pos();
+    uVar1 = in_fpscr & 0xfffffff | (uint)((float)local_34 < fStack_60) << 0x1f;
+    uVar4 = uVar1 | (uint)(NAN((float)local_34) || NAN(fStack_60)) << 0x1c;
+    if ((byte)(uVar1 >> 0x1f) != ((byte)(uVar4 >> 0x1c) & 1)) {
+      local_3c = QGraphicsItem::pos();
+      fVar5 = (float)((ulonglong)local_3c >> 0x20);
+      uVar1 = uVar4 & 0xfffffff | (uint)(fVar5 < fStack_5c) << 0x1f;
+      uVar4 = uVar1 | (uint)(NAN(fVar5) || NAN(fStack_5c)) << 0x1c;
+      if ((byte)(uVar1 >> 0x1f) != ((byte)(uVar4 >> 0x1c) & 1)) {
+        this = (QPixmap *)(param_1 + 9);
+        iVar2 = QPixmap::isNull();
+        if (iVar2 != 0) {
+          (**(code **)(*param_1 + 0x44))(param_1);
+          uVar1 = uVar4 & 0xfffffff | (uint)(extraout_s2_00 < 0.0) << 0x1f;
+          if (SUB41(uVar1 >> 0x1f,0) == NAN(extraout_s2_00)) {
+            local_44 = (int)(extraout_s2_00 + 0.5);
+          }
+          else {
+            fVar5 = (float)VectorSignedToFloat((int)(extraout_s2_00 - 1.0),(byte)(uVar1 >> 0x16) & 3
+                                              );
+            local_44 = (int)((extraout_s2_00 - fVar5) + 0.5) + (int)(extraout_s2_00 - 1.0);
+          }
+          uVar1 = uVar4 & 0xfffffff | (uint)(extraout_s3_00 < 0.0) << 0x1f;
+          if (SUB41(uVar1 >> 0x1f,0) == NAN(extraout_s3_00)) {
+            local_40 = (int)(extraout_s3_00 + 0.5);
+          }
+          else {
+            fVar5 = (float)VectorSignedToFloat((int)(extraout_s3_00 - 1.0),(byte)(uVar1 >> 0x16) & 3
+                                              );
+            local_40 = (int)((extraout_s3_00 - fVar5) + 0.5) + (int)(extraout_s3_00 - 1.0);
+          }
+          local_78 = extraout_s0_00;
+          uStack_74 = extraout_s1_00;
+          fStack_70 = extraout_s2_00;
+          fStack_6c = extraout_s3_00;
+          QPixmap::QPixmap(aQStack_58,(QSize *)&local_44);
+          QPixmap::operator=(this,aQStack_58);
+          QPixmap::~QPixmap(aQStack_58);
+          QColor::QColor(aQStack_88,0x13);
+          QPixmap::fill((QColor *)this);
+          QPainter::QPainter(aQStack_24,(QPaintDevice *)this);
+          local_28 = 10;
+          QPainter::setRenderHints(aQStack_24,&local_28,1);
+          FUN_489007e4(param_1,aQStack_24);
+          QPainter::~QPainter(aQStack_24);
+        }
+        local_2c = 0xc;
+        QPainter::setRenderHints(param_2,&local_2c,1);
+        uStack_48 = @dynamic_48919e18;
+        uStack_4c = @dynamic_48919e18;
+        QPainter::drawPixmap(param_2,(QPixmap *)&uStack_4c);
+      }
+    }
+  }
+  return;
+}
+
+// ===== 48901874 FUN_48901874
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+int * FUN_48901874(int *param_1)
+
+{
+  
+  iVar3 = _UNK_48901a7c;
+  iVar6 = *param_1;
+  iVar2 = _UNK_48901a80;
+  while (_UNK_48901a80 = iVar2, iVar6 != 0) {
+    puVar8 = *(undefined4 **)(iVar6 + 4);
+    if (puVar8 != 0x0) {
+      piVar5 = (int *)*puVar8;
+      operator_delete(puVar8);
+      iVar6 = *param_1;
+    }
+    iVar6 = *(int *)(iVar6 + 0x10);
+    *param_1 = iVar6;
+    iVar2 = _UNK_48901a80;
+  }
+  iVar6 = *(int *)&0xea000014 + iVar2 + iVar3;
+  piVar5 = (int *)(iVar6 + 8);
+  if (param_1[2] != iVar6) {
+    piVar5 = (int *)(param_1[2] + 8);
+    iVar6 = *(int *)&0xea000014 + iVar2 + iVar3;
+    param_1[2] = iVar6;
+    if ((*(byte *)(iVar6 + 0x1c) & 1) == 0) {
+      FUN_488fe7b0(param_1 + 2);
+    }
+  }
+  p_Var4 = *(_func_void_Node_ptr **)&0xea000014 + iVar2 + iVar3;
+  pcVar7 = p_Var4 + 8;
+  param_1[5] = 0;
+  param_1[1] = 0;
+  piVar5 = (int *)(param_1[2] + 8);
+  return param_1;
+}
+
+// ===== 48901a88 FUN_48901a88
+
+int * FUN_48901a88(int *param_1)
+
+{
+  if ((int *)*param_1 != (int *)0x0) {
+    (**(code **)(*(int *)*param_1 + 0x10))();
+  }
+  *param_1 = 0;
+  return param_1;
+}
+
+// ===== 48901abc FUN_48901abc
+
+int * FUN_48901abc(int *param_1)
+
+{
+  if ((int *)*param_1 != (int *)0x0) {
+    (**(code **)(*(int *)*param_1 + 0x10))();
+  }
+  *param_1 = 0;
+  return param_1;
+}
+

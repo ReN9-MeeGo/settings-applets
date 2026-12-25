@@ -1,0 +1,202 @@
+// ===== 0000f0e8 SimWidget::retranslateUi()
+
+/* SimWidget::retranslateUi() */
+
+void __thiscall SimWidget::SimWidget__retranslateUi(SimWidget *this)
+
+{
+  
+  pQVar3 = *(QString **)(this + 0x24);
+  qtTrId(&local_14,**(int **)(0x2259c + 0xf104 + @DcpSim::SimCardText));
+  HeaderWidget::HeaderWidget__setText(pQVar3);
+  return;
+}
+
+// ===== 0000f174 SimWidget::SimWidget(QGraphicsWidget*)
+
+/* SimWidget::SimWidget(QGraphicsWidget*) */
+
+SimWidget * __thiscall SimWidget::SimWidget__SimWidget(SimWidget *this,QGraphicsWidget *param_1)
+
+{
+  
+  iVar7 = @vtable for SimWidget;
+  iVar9 = 0x22514 + 0xf18c;
+  DcpWidget::DcpWidget((DcpWidget *)this,param_1);
+  iVar6 = "SimWidget::SimWidget(QGraphicsWidget*)";
+  iVar7 = *(int *)(iVar9 + iVar7);
+  *(this + 0x24) = 0;
+  *(this + 0x20) = 0;
+  *(int *)(this + 0x10) = iVar7 + 0x1a8;
+  *(int *)this = iVar7 + 8;
+  *(int *)(this + 8) = iVar7 + 0x10c;
+  local_2c = (Data *)QString::fromAscii_helper((iVar9 + iVar6),-1);
+  mDebugStream((QString *)&local_30);
+  iVar7 = *(int *)(local_30 + 0xc);
+  if (iVar7 + -1 == 0) {
+    this_00 = local_30;
+    if (local_30[0x15] != (QTextStream)0x0) {
+      uVar8 = *(local_30 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_38 != 1) || (piVar11 = (int *)local_38[3], piVar11 != local_38 + 4)) {
+        QByteArray::realloc((int)&local_38);
+        piVar11 = (int *)local_38[3];
+      }
+      qt_message_output(uVar8,piVar11);
+      this_00 = local_30;
+      if (iVar7 + -1 == 0) {
+        qFree(local_38);
+        this_00 = local_30;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar11 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  DcpWidget::setReferer((int)this);
+  this_01 = operator_new(0xc);
+  MLayout::MLayout(this_01,(QGraphicsLayoutItem *)(this + 0x10));
+  (**(code **)(*(int *)this_01 + 0x38))@dynamic_31548,@dynamic_31548,@dynamic_31548,@dynamic_31548,this_01
+  ;
+  pMVar2 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar2,this_01,2);
+  (**(code **)(*(int *)pMVar2 + 0x1c))@dynamic_31548,pMVar2;
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  this_02 = operator_new(0x20);
+  HeaderWidget::HeaderWidget__HeaderWidget(this_02,(QGraphicsItem *)(this + 8));
+  iVar7 = "SimSettings";
+  *(HeaderWidget **)(this + 0x24) = this_02;
+  local_34 = (Data *)QString::fromAscii_helper((iVar9 + iVar7),-1);
+  QObject::setObjectName((QString *)this_02);
+  iVar7 = *(int *)(this + 0x24);
+  if (iVar7 != 0) {
+    iVar7 = iVar7 + 0x10;
+  }
+  (**(code **)(*(int *)pMVar2 + 0x34))(pMVar2,iVar7);
+  pcVar10 = *(code **)(*(int *)pMVar2 + 0x34);
+  pQVar3 = operator_new(0x1c);
+  MSeparator::MSeparator((MSeparator *)pQVar3,(QGraphicsItem *)(this + 8),1);
+  pDVar4 = QString("CommonHeaderDividerInverted");
+  MWidgetController::setStyleName(pQVar3);
+  if (pQVar3 == (QString *)0x0) {
+    pQVar3 = (QString *)0x0;
+  }
+  else {
+    pQVar3 = pQVar3 + 0x10;
+  }
+  (*pcVar10)(pMVar2,pQVar3);
+  this_03 = operator_new(0x34);
+  SimContainer::SimContainer__SimContainer(this_03,(MWidget *)this);
+  if (this_03 == (SimContainer *)0x0) {
+    pSVar5 = (SimContainer *)0x0;
+  }
+  else {
+    pSVar5 = this_03 + 0x10;
+  }
+  (**(code **)(*(int *)pMVar2 + 0x34))(pMVar2,pSVar5);
+  this_04 = operator_new(0x24);
+  SimLogic::SimLogic__SimLogic(this_04,this_03,(QObject *)this);
+  iVar7 = "1setProgressIndicatorVisible(bool)";
+  iVar6 = "2setSpinner(bool)";
+  *(SimLogic **)(this + 0x20) = this_04;
+  connect(this_04,iVar6,*(this + 0x24),iVar9 + iVar7,0);
+  SimWidget__retranslateUi(this);
+  return this;
+}
+
+// ===== 0000f620 SimWidget::SimWidget(QGraphicsWidget*)
+
+/* SimWidget::SimWidget(QGraphicsWidget*) */
+
+SimWidget * __thiscall SimWidget::SimWidget__SimWidget(SimWidget *this,QGraphicsWidget *param_1)
+
+{
+  
+  iVar7 = @vtable for SimWidget;
+  iVar9 = 0x22068 + 0xf638;
+  DcpWidget::DcpWidget((DcpWidget *)this,param_1);
+  iVar6 = "SimWidget::SimWidget(QGraphicsWidget*)";
+  iVar7 = *(int *)(iVar9 + iVar7);
+  *(this + 0x24) = 0;
+  *(this + 0x20) = 0;
+  *(int *)(this + 0x10) = iVar7 + 0x1a8;
+  *(int *)this = iVar7 + 8;
+  *(int *)(this + 8) = iVar7 + 0x10c;
+  local_2c = (Data *)QString::fromAscii_helper((iVar9 + iVar6),-1);
+  mDebugStream((QString *)&local_30);
+  iVar7 = *(int *)(local_30 + 0xc);
+  if (iVar7 + -1 == 0) {
+    this_00 = local_30;
+    if (local_30[0x15] != (QTextStream)0x0) {
+      uVar8 = *(local_30 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_38 != 1) || (piVar11 = (int *)local_38[3], piVar11 != local_38 + 4)) {
+        QByteArray::realloc((int)&local_38);
+        piVar11 = (int *)local_38[3];
+      }
+      qt_message_output(uVar8,piVar11);
+      this_00 = local_30;
+      if (iVar7 + -1 == 0) {
+        qFree(local_38);
+        this_00 = local_30;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar11 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  DcpWidget::setReferer((int)this);
+  this_01 = operator_new(0xc);
+  MLayout::MLayout(this_01,(QGraphicsLayoutItem *)(this + 0x10));
+  (**(code **)(*(int *)this_01 + 0x38))@dynamic_31548,@dynamic_31548,@dynamic_31548,@dynamic_31548,this_01
+  ;
+  pMVar2 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar2,this_01,2);
+  (**(code **)(*(int *)pMVar2 + 0x1c))@dynamic_31548,pMVar2;
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  this_02 = operator_new(0x20);
+  HeaderWidget::HeaderWidget__HeaderWidget(this_02,(QGraphicsItem *)(this + 8));
+  iVar7 = "SimSettings";
+  *(HeaderWidget **)(this + 0x24) = this_02;
+  local_34 = (Data *)QString::fromAscii_helper((iVar9 + iVar7),-1);
+  QObject::setObjectName((QString *)this_02);
+  iVar7 = *(int *)(this + 0x24);
+  if (iVar7 != 0) {
+    iVar7 = iVar7 + 0x10;
+  }
+  (**(code **)(*(int *)pMVar2 + 0x34))(pMVar2,iVar7);
+  pcVar10 = *(code **)(*(int *)pMVar2 + 0x34);
+  pQVar3 = operator_new(0x1c);
+  MSeparator::MSeparator((MSeparator *)pQVar3,(QGraphicsItem *)(this + 8),1);
+  pDVar4 = QString("CommonHeaderDividerInverted");
+  MWidgetController::setStyleName(pQVar3);
+  if (pQVar3 == (QString *)0x0) {
+    pQVar3 = (QString *)0x0;
+  }
+  else {
+    pQVar3 = pQVar3 + 0x10;
+  }
+  (*pcVar10)(pMVar2,pQVar3);
+  this_03 = operator_new(0x34);
+  SimContainer::SimContainer__SimContainer(this_03,(MWidget *)this);
+  if (this_03 == (SimContainer *)0x0) {
+    pSVar5 = (SimContainer *)0x0;
+  }
+  else {
+    pSVar5 = this_03 + 0x10;
+  }
+  (**(code **)(*(int *)pMVar2 + 0x34))(pMVar2,pSVar5);
+  this_04 = operator_new(0x24);
+  SimLogic::SimLogic__SimLogic(this_04,this_03,(QObject *)this);
+  iVar7 = "1setProgressIndicatorVisible(bool)";
+  iVar6 = "2setSpinner(bool)";
+  *(SimLogic **)(this + 0x20) = this_04;
+  connect(this_04,iVar6,*(this + 0x24),iVar9 + iVar7,0);
+  SimWidget__retranslateUi(this);
+  return this;
+}
+

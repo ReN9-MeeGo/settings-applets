@@ -1,0 +1,1516 @@
+// ===== 00023790 NetworkDataContainer::updateBGRoamingSwitch()
+
+/* NetworkDataContainer::updateBGRoamingSwitch() */
+
+void __thiscall
+NetworkDataContainer::NetworkDataContainer__updateBGRoamingSwitch(NetworkDataContainer *this)
+
+{
+  
+  SwitchItem::SwitchItem__button(*(SwitchItem **)(this + 0x24));
+  iVar2 = MButton::isChecked();
+  bVar1 = (bool)SwitchItem::SwitchItem__button(*(SwitchItem **)(this + 0x28));
+  QObject::blockSignals(bVar1);
+  if (iVar2 == 0) {
+    bVar1 = (bool)SwitchItem::SwitchItem__button(*(SwitchItem **)(this + 0x28));
+    MButton::setChecked(bVar1);
+  }
+  else {
+    uVar3 = *(this + 0x1c);
+    QVariant::QVariant(aQStack_40,true);
+    StorageIf::StorageIf__value(aQStack_30,uVar3,2,aQStack_40);
+    QVariant::~QVariant(aQStack_40);
+    bVar1 = (bool)SwitchItem::SwitchItem__button(*(SwitchItem **)(this + 0x28));
+    QVariant::toBool();
+    MButton::setChecked(bVar1);
+    QVariant::~QVariant(aQStack_30);
+  }
+  bVar1 = (bool)SwitchItem::SwitchItem__button(*(SwitchItem **)(this + 0x28));
+  QObject::blockSignals(bVar1);
+  QGraphicsItem::setEnabled((bool)((char)*(this + 0x28) + '\b'));
+  return;
+}
+
+// ===== 0002388c NetworkDataContainer::defaultStateIndex()
+
+/* NetworkDataContainer::defaultStateIndex() */
+
+undefined4 __thiscall
+NetworkDataContainer::NetworkDataContainer__defaultStateIndex(NetworkDataContainer *this)
+
+{
+  
+  if (*(int *)(*(int *)(this + 0x30) + 0xc) != 0) {
+    local_14[0] = 0;
+    piVar1 = (int *)QHash<int,int>::QHash_int__int___findNode
+                              ((QHash<int,int> *)(this + 0x30),local_14,(uint *)0x0);
+    if (*piVar1 != *(int *)(this + 0x30)) {
+      return *(*piVar1 + 8);
+    }
+  }
+  return 0;
+}
+
+// ===== 000238e4 FUN_000238e4
+
+void FUN_000238e4(void)
+
+{
+  
+  iVar5 = @QString::~QString();
+  iVar2 = 0x45cc4 + 0x238fc;
+  uVar1 = QString::fromAscii_helper("/system/osso/connectivity/network_type/GPRS/gprs_roaming_permission",-1);
+  uVar4 = *(iVar2 + iVar5);
+  uVar3 = *@data_6a1dc;
+  iVar5 = &bss_6a294;
+  *&bss_6a294 = uVar1;
+  __aeabi_atexit(iVar5,uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("/system/osso/connectivity/network_type/restricted_mode",-1);
+  *(iVar5 + 4) = uVar1;
+  __aeabi_atexit((iVar5 + 4),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("/system/osso/connectivity/network_type/restricted_mode_roaming",-1);
+  *(iVar5 + 8) = uVar1;
+  __aeabi_atexit((iVar5 + 8),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("/cellui/settings/datacounter/transfer/",-1);
+  pcVar7 = (iVar5 + 0xc);
+  *pcVar7 = uVar1;
+  __aeabi_atexit(pcVar7,uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("/cellui/settings/datacounter/general/",-1);
+  pcVar6 = (iVar5 + 0x10);
+  *pcVar6 = uVar1;
+  __aeabi_atexit(pcVar6,uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x14),pcVar7);
+  __aeabi_atexit((QString *)(iVar5 + 0x14),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x18),pcVar7);
+  __aeabi_atexit((QString *)(iVar5 + 0x18),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x1c),pcVar7);
+  __aeabi_atexit((QString *)(iVar5 + 0x1c),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x20),pcVar7);
+  __aeabi_atexit((QString *)(iVar5 + 0x20),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x24),pcVar6);
+  __aeabi_atexit((QString *)(iVar5 + 0x24),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x28),pcVar6);
+  __aeabi_atexit((QString *)(iVar5 + 0x28),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x2c),pcVar6);
+  __aeabi_atexit((QString *)(iVar5 + 0x2c),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x30),pcVar6);
+  __aeabi_atexit((QString *)(iVar5 + 0x30),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x34),pcVar6);
+  __aeabi_atexit((QString *)(iVar5 + 0x34),uVar4,uVar3);
+  operator__QString_const___char_const__((QString *)(iVar5 + 0x38),pcVar6);
+  __aeabi_atexit((QString *)(iVar5 + 0x38),uVar4,uVar3);
+  return;
+}
+
+// ===== 00023bd8 NetworkDataContainer::retranslateUi()
+
+/* NetworkDataContainer::retranslateUi() */
+
+void __thiscall
+NetworkDataContainer::NetworkDataContainer__retranslateUi(NetworkDataContainer *this)
+
+{
+  QHash<int,int> *this_00;
+  
+  iVar4 = 0x459cc + 0x23bf4;
+  qtTrId(&local_24,**(int **)@DcpNetwork::DataText);
+  MContainer::setTitle((QString *)this);
+  pQVar6 = *(QString **)(this + 0x20);
+  qtTrId(&local_28,**(int **)@DcpNetwork::RoamingTitleText);
+  MComboBox::setTitle(pQVar6);
+  this_00 = (QHash<int,int> *)(this + 0x30);
+  local_2c = 0;
+  iVar3 = *(int *)(this + 0x20);
+  if (*(int *)(*(int *)(this + 0x30) + 0xc) == 0) {
+LAB_00023cb4:
+    pQVar6 = (QString *)0x0;
+  }
+  else {
+    piVar2 = (int *)QHash<int,int>::QHash_int__int___findNode(this_00,&local_2c,(uint *)0x0);
+    if (*piVar2 == *(int *)(this + 0x30)) goto LAB_00023cb4;
+    pQVar6 = *(QString **)(*piVar2 + 8);
+  }
+  qtTrId(&local_30,**(int **)@DcpNetwork::RoamingAlwaysAskText);
+  MComboBox::setItemText(iVar3,pQVar6);
+  iVar3 = *(int *)(this + 0x20);
+  local_34 = 1;
+  if (*(int *)(*(int *)(this + 0x30) + 0xc) == 0) {
+LAB_00023d28:
+    pQVar6 = (QString *)0x0;
+  }
+  else {
+    piVar2 = (int *)QHash<int,int>::QHash_int__int___findNode(this_00,&local_34,(uint *)0x0);
+    if (*piVar2 == *(int *)(this + 0x30)) goto LAB_00023d28;
+    pQVar6 = *(QString **)(*piVar2 + 8);
+  }
+  qtTrId(&local_38,**(int **)@DcpNetwork::RoamingAlwaysAllowText);
+  MComboBox::setItemText(iVar3,pQVar6);
+  iVar3 = *(int *)(this + 0x20);
+  local_3c = 2;
+  if (*(int *)(*(int *)(this + 0x30) + 0xc) != 0) {
+    piVar2 = (int *)QHash<int,int>::QHash_int__int___findNode(this_00,&local_3c,(uint *)0x0);
+    if (*piVar2 != *(int *)(this + 0x30)) {
+      pQVar6 = *(QString **)(*piVar2 + 8);
+      goto LAB_00023da0;
+    }
+  }
+  pQVar6 = (QString *)0x0;
+LAB_00023da0:
+  qtTrId(&local_40,**(int **)@DcpNetwork::RoamingNeverAllowText);
+  MComboBox::setItemText(iVar3,pQVar6);
+  iVar3 = @DcpNetwork::RestrictedConnectionText;
+  pQVar6 = *(QString **)(this + 0x24);
+  qtTrId(&local_44,**(int **)@DcpNetwork::RestrictedConnectionText);
+  SwitchItem::SwitchItem__setTitle(pQVar6);
+  pQVar6 = *(QString **)(this + 0x24);
+  qtTrId(&local_48,**(int **)@DcpNetwork::AllowBgNormalText);
+  SwitchItem::SwitchItem__setSubtitle(pQVar6);
+  pQVar6 = *(QString **)(this + 0x28);
+  qtTrId(&local_4c,**(int **)(iVar4 + iVar3));
+  SwitchItem::SwitchItem__setTitle(pQVar6);
+  pQVar6 = *(QString **)(this + 0x28);
+  qtTrId(&local_50,**(int **)@DcpNetwork::AllowBgRoamingText);
+  SwitchItem::SwitchItem__setSubtitle(pQVar6);
+  pQVar6 = *(QString **)(this + 0x2c);
+  qtTrId(&local_54,**(int **)@DcpNetwork::DataCounterText);
+  MBasicListItem::setTitle(pQVar6);
+  return;
+}
+
+// ===== 00024100 NetworkDataContainer::BGRoamingStateChanged(bool)
+
+/* NetworkDataContainer::BGRoamingStateChanged(bool) */
+
+void __thiscall
+NetworkDataContainer::NetworkDataContainer__BGRoamingStateChanged
+          (NetworkDataContainer *this,bool param_1)
+
+{
+  
+  iVar4 = 0x454a4 + 0x2411c;
+  local_24 = QString("void NetworkDataContainer::BGRoamingStateChanged(bool)");
+  mDebugStream((QString *)&local_28);
+  if (param_1) {
+    iVar1 = "true";
+  }
+  else {
+    iVar1 = "false";
+  }
+  QTextStream::operator<<(local_28,(iVar4 + iVar1));
+  if (local_28[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_28,' ');
+  }
+  iVar4 = *(int *)(local_28 + 0xc);
+  if (iVar4 + -1 == 0) {
+    this_00 = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar5 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_2c != 1) || (piVar3 = (int *)local_2c[3], piVar3 != local_2c + 4)) {
+        QByteArray::realloc((int)&local_2c);
+        piVar3 = (int *)local_2c[3];
+      }
+      qt_message_output(uVar5,piVar3);
+      this_00 = local_28;
+      if (iVar4 + -1 == 0) {
+        qFree(local_2c);
+        this_00 = local_28;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar3 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  iVar4 = QGraphicsItem::isEnabled();
+  if (iVar4 != 0) {
+    bVar2 = (bool)SwitchItem::SwitchItem__button(*(SwitchItem **)(this + 0x28));
+    QObject::blockSignals(bVar2);
+    bVar2 = (bool)SwitchItem::SwitchItem__button(*(SwitchItem **)(this + 0x28));
+    MButton::setChecked(bVar2);
+    bVar2 = (bool)SwitchItem::SwitchItem__button(*(SwitchItem **)(this + 0x28));
+    QObject::blockSignals(bVar2);
+  }
+  return;
+}
+
+// ===== 00024398 NetworkDataContainer::BGNormalStateChanged(bool)
+
+/* NetworkDataContainer::BGNormalStateChanged(bool) */
+
+void __thiscall
+NetworkDataContainer::NetworkDataContainer__BGNormalStateChanged
+          (NetworkDataContainer *this,bool param_1)
+
+{
+  
+  iVar4 = 0x45210 + 0x243b0;
+  local_24 = (Data *)QString::fromAscii_helper(("void NetworkDataContainer::BGRoamingStateChanged(bool)" + 0x38),-1);
+  mDebugStream((QString *)&local_28);
+  if (param_1) {
+    iVar1 = "true";
+  }
+  else {
+    iVar1 = "false";
+  }
+  QTextStream::operator<<(local_28,(iVar4 + iVar1));
+  if (local_28[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_28,' ');
+  }
+  iVar4 = *(int *)(local_28 + 0xc);
+  if (iVar4 + -1 == 0) {
+    this_00 = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar5 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_2c != 1) || (piVar3 = (int *)local_2c[3], piVar3 != local_2c + 4)) {
+        QByteArray::realloc((int)&local_2c);
+        piVar3 = (int *)local_2c[3];
+      }
+      qt_message_output(uVar5,piVar3);
+      this_00 = local_28;
+      if (iVar4 + -1 == 0) {
+        qFree(local_2c);
+        this_00 = local_28;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar3 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  bVar2 = (bool)SwitchItem::SwitchItem__button(*(SwitchItem **)(this + 0x24));
+  QObject::blockSignals(bVar2);
+  bVar2 = (bool)SwitchItem::SwitchItem__button(*(SwitchItem **)(this + 0x24));
+  MButton::setChecked(bVar2);
+  bVar2 = (bool)SwitchItem::SwitchItem__button(*(SwitchItem **)(this + 0x24));
+  QObject::blockSignals(bVar2);
+  NetworkDataContainer__updateBGRoamingSwitch(this);
+  return;
+}
+
+// ===== 00024628 NetworkDataContainer::~NetworkDataContainer()
+
+/* NetworkDataContainer::~NetworkDataContainer() */
+
+NetworkDataContainer * __thiscall
+NetworkDataContainer::NetworkDataContainer__D_NetworkDataContainer(NetworkDataContainer *this)
+
+{
+  
+  iVar3 = *(int *)(0x44f7c + 0x24644 + @vtable for NetworkDataContainer);
+  iVar2 = 0x44f7c + 0x24644 + "void NetworkDataContainer::BGRoamingStateChanged(bool)";
+  *(int *)(this + 0x10) = iVar3 + 0x1bc;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x120;
+  local_24 = (Data *)QString::fromAscii_helper((iVar2 + 0x70),-1);
+  mDebugStream((QString *)&local_28);
+  iVar2 = *(int *)(local_28 + 0xc);
+  if (iVar2 + -1 == 0) {
+    this_00 = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_2c != 1) || (piVar5 = (int *)local_2c[3], piVar5 != local_2c + 4)) {
+        QByteArray::realloc((int)&local_2c);
+        piVar5 = (int *)local_2c[3];
+      }
+      qt_message_output(uVar4,piVar5);
+      this_00 = local_28;
+      if (iVar2 + -1 == 0) {
+        qFree(local_2c);
+        this_00 = local_28;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar5 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  piVar5 = (int *)(*(int *)(this + 0x30) + 8);
+  MContainer::~MContainer((MContainer *)this);
+  return this;
+}
+
+// ===== 000248ac non-virtual thunk to NetworkDataContainer::~NetworkDataContainer()
+
+/* non-virtual thunk to NetworkDataContainer::~NetworkDataContainer() */
+
+void __thiscall
+NetworkDataContainer::non_virtual_thunk_to_NetworkDataContainer__D_NetworkDataContainer
+          (NetworkDataContainer *this)
+
+{
+  NetworkDataContainer__D_NetworkDataContainer(this + -0x10);
+  return;
+}
+
+// ===== 000248b4 non-virtual thunk to NetworkDataContainer::~NetworkDataContainer()
+
+/* non-virtual thunk to NetworkDataContainer::~NetworkDataContainer() */
+
+void __thiscall
+NetworkDataContainer::non_virtual_thunk_to_NetworkDataContainer__D_NetworkDataContainer
+          (NetworkDataContainer *this)
+
+{
+  NetworkDataContainer__D_NetworkDataContainer(this + -8);
+  return;
+}
+
+// ===== 000248bc NetworkDataContainer::~NetworkDataContainer()
+
+/* NetworkDataContainer::~NetworkDataContainer() */
+
+NetworkDataContainer * __thiscall
+NetworkDataContainer::NetworkDataContainer__D_NetworkDataContainer(NetworkDataContainer *this)
+
+{
+  
+  iVar3 = *(int *)(0x44ce8 + 0x248d8 + @vtable for NetworkDataContainer);
+  iVar2 = 0x44ce8 + 0x248d8 + "void NetworkDataContainer::BGRoamingStateChanged(bool)";
+  *(int *)(this + 0x10) = iVar3 + 0x1bc;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x120;
+  local_24 = (Data *)QString::fromAscii_helper((iVar2 + 0x70),-1);
+  mDebugStream((QString *)&local_28);
+  iVar2 = *(int *)(local_28 + 0xc);
+  if (iVar2 + -1 == 0) {
+    this_00 = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_2c != 1) || (piVar5 = (int *)local_2c[3], piVar5 != local_2c + 4)) {
+        QByteArray::realloc((int)&local_2c);
+        piVar5 = (int *)local_2c[3];
+      }
+      qt_message_output(uVar4,piVar5);
+      this_00 = local_28;
+      if (iVar2 + -1 == 0) {
+        qFree(local_2c);
+        this_00 = local_28;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar5 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  piVar5 = (int *)(*(int *)(this + 0x30) + 8);
+  MContainer::~MContainer((MContainer *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00024b48 non-virtual thunk to NetworkDataContainer::~NetworkDataContainer()
+
+/* non-virtual thunk to NetworkDataContainer::~NetworkDataContainer() */
+
+void __thiscall
+NetworkDataContainer::non_virtual_thunk_to_NetworkDataContainer__D_NetworkDataContainer
+          (NetworkDataContainer *this)
+
+{
+  NetworkDataContainer__D_NetworkDataContainer(this + -0x10);
+  return;
+}
+
+// ===== 00024b50 non-virtual thunk to NetworkDataContainer::~NetworkDataContainer()
+
+/* non-virtual thunk to NetworkDataContainer::~NetworkDataContainer() */
+
+void __thiscall
+NetworkDataContainer::non_virtual_thunk_to_NetworkDataContainer__D_NetworkDataContainer
+          (NetworkDataContainer *this)
+
+{
+  NetworkDataContainer__D_NetworkDataContainer(this + -8);
+  return;
+}
+
+// ===== 00024b58 NetworkDataContainer::~NetworkDataContainer()
+
+/* NetworkDataContainer::~NetworkDataContainer() */
+
+NetworkDataContainer * __thiscall
+NetworkDataContainer::NetworkDataContainer__D_NetworkDataContainer(NetworkDataContainer *this)
+
+{
+  
+  iVar3 = *(int *)(0x44a4c + 0x24b74 + @vtable for NetworkDataContainer);
+  iVar2 = 0x44a4c + 0x24b74 + "void NetworkDataContainer::BGRoamingStateChanged(bool)";
+  *(int *)(this + 0x10) = iVar3 + 0x1bc;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x120;
+  local_24 = (Data *)QString::fromAscii_helper((iVar2 + 0x70),-1);
+  mDebugStream((QString *)&local_28);
+  iVar2 = *(int *)(local_28 + 0xc);
+  if (iVar2 + -1 == 0) {
+    this_00 = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_2c != 1) || (piVar5 = (int *)local_2c[3], piVar5 != local_2c + 4)) {
+        QByteArray::realloc((int)&local_2c);
+        piVar5 = (int *)local_2c[3];
+      }
+      qt_message_output(uVar4,piVar5);
+      this_00 = local_28;
+      if (iVar2 + -1 == 0) {
+        qFree(local_2c);
+        this_00 = local_28;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar5 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  piVar5 = (int *)(*(int *)(this + 0x30) + 8);
+  MContainer::~MContainer((MContainer *)this);
+  return this;
+}
+
+// ===== 00024ddc NetworkDataContainer::changeBGRoamingState(bool)
+
+/* NetworkDataContainer::changeBGRoamingState(bool) */
+
+void __thiscall
+NetworkDataContainer::NetworkDataContainer__changeBGRoamingState
+          (NetworkDataContainer *this,bool param_1)
+
+{
+  
+  iVar4 = 0x447cc + 0x24df4;
+  local_24 = (Data *)QString::fromAscii_helper(("void NetworkDataContainer::BGRoamingStateChanged(bool)" + 0xa8),-1);
+  mDebugStream((QString *)&local_28);
+  if (param_1) {
+    iVar2 = "true";
+  }
+  else {
+    iVar2 = "false";
+  }
+  QTextStream::operator<<(local_28,(iVar4 + iVar2));
+  if (local_28[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_28,' ');
+  }
+  iVar4 = *(int *)(local_28 + 0xc);
+  if (iVar4 + -1 == 0) {
+    this_00 = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar5 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_2c != 1) || (piVar3 = (int *)local_2c[3], piVar3 != local_2c + 4)) {
+        QByteArray::realloc((int)&local_2c);
+        piVar3 = (int *)local_2c[3];
+      }
+      qt_message_output(uVar5,piVar3);
+      this_00 = local_28;
+      if (iVar4 + -1 == 0) {
+        qFree(local_2c);
+        this_00 = local_28;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar3 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  QObject::blockSignals(SUB41(*(this + 0x1c),0));
+  pSVar6 = *(StorageIf **)(this + 0x1c);
+  QVariant::QVariant(aQStack_40,!param_1);
+  StorageIf::StorageIf__setValue(pSVar6,2,aQStack_40);
+  QVariant::~QVariant(aQStack_40);
+  QObject::blockSignals(SUB41(*(this + 0x1c),0));
+  return;
+}
+
+// ===== 0002508c NetworkDataContainer::changeBGNormalState(bool)
+
+/* NetworkDataContainer::changeBGNormalState(bool) */
+
+void __thiscall
+NetworkDataContainer::NetworkDataContainer__changeBGNormalState
+          (NetworkDataContainer *this,bool param_1)
+
+{
+  
+  iVar4 = 0x4451c + 0x250a4;
+  local_24 = (Data *)QString::fromAscii_helper(("void NetworkDataContainer::BGRoamingStateChanged(bool)" + 0xe0),-1);
+  mDebugStream((QString *)&local_28);
+  if (param_1) {
+    iVar2 = "true";
+  }
+  else {
+    iVar2 = "false";
+  }
+  QTextStream::operator<<(local_28,(iVar4 + iVar2));
+  if (local_28[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_28,' ');
+  }
+  iVar4 = *(int *)(local_28 + 0xc);
+  if (iVar4 + -1 == 0) {
+    this_00 = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar5 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_2c != 1) || (piVar3 = (int *)local_2c[3], piVar3 != local_2c + 4)) {
+        QByteArray::realloc((int)&local_2c);
+        piVar3 = (int *)local_2c[3];
+      }
+      qt_message_output(uVar5,piVar3);
+      this_00 = local_28;
+      if (iVar4 + -1 == 0) {
+        qFree(local_2c);
+        this_00 = local_28;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar3 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  QObject::blockSignals(SUB41(*(this + 0x1c),0));
+  pSVar6 = *(StorageIf **)(this + 0x1c);
+  QVariant::QVariant(aQStack_40,!param_1);
+  StorageIf::StorageIf__setValue(pSVar6,1,aQStack_40);
+  QVariant::~QVariant(aQStack_40);
+  QObject::blockSignals(SUB41(*(this + 0x1c),0));
+  NetworkDataContainer__updateBGRoamingSwitch(this);
+  return;
+}
+
+// ===== 00025344 NetworkDataContainer::changeRoamingState(int)
+
+/* NetworkDataContainer::changeRoamingState(int) */
+
+void __thiscall
+NetworkDataContainer::NetworkDataContainer__changeRoamingState
+          (NetworkDataContainer *this,int param_1)
+
+{
+  
+  local_24 = (Data *)QString::fromAscii_helper((0x4426c + "void NetworkDataContainer::BGRoamingStateChanged(bool)" + 0x2546c),-1);
+  mDebugStream((QString *)&local_28);
+  iVar9 = *(int *)(local_28 + 0xc);
+  if (iVar9 + -1 == 0) {
+    this_00 = local_28;
+    if (local_28[0x15] != (QTextStream)0x0) {
+      uVar8 = *(local_28 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_2c != 1) || (piVar6 = (int *)local_2c[3], piVar6 != local_2c + 4)) {
+        QByteArray::realloc((int)&local_2c);
+        piVar6 = (int *)local_2c[3];
+      }
+      qt_message_output(uVar8,piVar6);
+      this_00 = local_28;
+      if (iVar9 + -1 == 0) {
+        qFree(local_2c);
+        this_00 = local_28;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar6 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  QObject::blockSignals(SUB41(*(this + 0x1c),0));
+  pNVar3 = *(Node **)(this + 0x30);
+  pSVar7 = *(StorageIf **)(this + 0x1c);
+  uVar4 = *(uint *)(pNVar3 + 0x18);
+  piVar6 = *(int **)(pNVar3 + 4);
+  if (uVar4 != 0) {
+    pNVar2 = (Node *)*piVar6;
+    if (pNVar3 != pNVar2) goto LAB_000254a8;
+    uVar5 = uVar4 - 1;
+    if ((uVar5 & 1) != 0) {
+      piVar6 = piVar6 + 1;
+      pNVar2 = (Node *)*piVar6;
+      uVar5 = uVar4;
+      goto joined_r0x00025454;
+    }
+    while (uVar5 != 0) {
+      pNVar2 = (Node *)piVar6[1];
+      if (pNVar3 != pNVar2) goto LAB_000254a8;
+      piVar6 = piVar6 + 2;
+      pNVar2 = (Node *)*piVar6;
+joined_r0x00025454:
+      uVar5 = uVar5 - 2;
+      if (pNVar3 != pNVar2) goto LAB_000254a8;
+    }
+  }
+  pNVar2 = pNVar3;
+  if (pNVar3 != *(Node **)(this + 0x30)) {
+    do {
+      if (*(int *)(pNVar2 + 8) == param_1) {
+        iVar9 = *(int *)(pNVar2 + 4);
+        goto LAB_000254b8;
+      }
+      pNVar2 = (Node *)QHashData::nextNode(pNVar2);
+LAB_000254a8:
+    } while (pNVar2 != *(Node **)(this + 0x30));
+  }
+  iVar9 = 0;
+LAB_000254b8:
+  QVariant::QVariant(aQStack_40,iVar9);
+  StorageIf::StorageIf__setValue(pSVar7,0,aQStack_40);
+  QVariant::~QVariant(aQStack_40);
+  QObject::blockSignals(SUB41(*(this + 0x1c),0));
+  return;
+}
+
+// ===== 00025634 NetworkDataContainer::gconfValueChanged(int, QVariant)
+
+/* NetworkDataContainer::gconfValueChanged(int, QVariant) */
+
+void __thiscall
+NetworkDataContainer::NetworkDataContainer__gconfValueChanged
+          (NetworkDataContainer *this,int param_1,bool *param_3)
+
+{
+  
+  iVar6 = 0x43f74 + 0x2564c;
+  local_2c = (Data *)QString::fromAscii_helper(("void NetworkDataContainer::BGRoamingStateChanged(bool)" + 0x14c),-1);
+  mDebugStream((QString *)&local_30);
+  QTextStream::operator<<(local_30,param_1);
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  local_34 = local_30;
+  operator<<&local_38,&local_34,param_3;
+  iVar4 = *(int *)(local_38 + 0xc);
+  if (iVar4 + -1 == 0) {
+    pQVar1 = local_38;
+    if (local_38[0x15] != (QTextStream)0x0) {
+      uVar5 = *(local_38 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_40 != 1) || (piVar8 = (int *)local_40[3], piVar8 != local_40 + 4)) {
+        QByteArray::realloc((int)&local_40);
+        piVar8 = (int *)local_40[3];
+      }
+      qt_message_output(uVar5,piVar8);
+      pQVar1 = local_38;
+      if (iVar4 + -1 == 0) {
+        qFree(local_40);
+        pQVar1 = local_38;
+      }
+    }
+    if (pQVar1 != (QTextStream *)0x0) {
+      piVar8 = *(int **)(pQVar1 + 8);
+      QTextStream::~QTextStream(pQVar1);
+      operator_delete(pQVar1);
+    }
+  }
+  iVar4 = *(int *)(local_34 + 0xc);
+  if (iVar4 + -1 == 0) {
+    pQVar1 = local_34;
+    if (local_34[0x15] != (QTextStream)0x0) {
+      uVar5 = *(local_34 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_44 != 1) || (piVar8 = (int *)local_44[3], piVar8 != local_44 + 4)) {
+        QByteArray::realloc((int)&local_44);
+        piVar8 = (int *)local_44[3];
+      }
+      qt_message_output(uVar5,piVar8);
+      pQVar1 = local_34;
+      if (iVar4 + -1 == 0) {
+        qFree(local_44);
+        pQVar1 = local_34;
+      }
+    }
+    if (pQVar1 != (QTextStream *)0x0) {
+      piVar8 = *(int **)(pQVar1 + 8);
+      QTextStream::~QTextStream(pQVar1);
+      operator_delete(pQVar1);
+    }
+  }
+  iVar4 = *(int *)(local_30 + 0xc);
+  if (iVar4 + -1 == 0) {
+    pQVar1 = local_30;
+    if (local_30[0x15] != (QTextStream)0x0) {
+      uVar5 = *(local_30 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_48 != 1) || (piVar8 = (int *)local_48[3], piVar8 != local_48 + 4)) {
+        QByteArray::realloc((int)&local_48);
+        piVar8 = (int *)local_48[3];
+      }
+      qt_message_output(uVar5,piVar8);
+      pQVar1 = local_30;
+      if (iVar4 + -1 == 0) {
+        qFree(local_48);
+        pQVar1 = local_30;
+      }
+    }
+    if (pQVar1 != (QTextStream *)0x0) {
+      piVar8 = *(int **)(pQVar1 + 8);
+      QTextStream::~QTextStream(pQVar1);
+      operator_delete(pQVar1);
+    }
+  }
+  if (param_1 == 0) {
+    local_3c = QVariant::toInt(param_3);
+    iVar2 = "1changeRoamingState(int)";
+    iVar4 = "2currentIndexChanged(int)";
+    QObject::disconnect(*(QObject **)(this + 0x20),"2currentIndexChanged(int)",(QObject *)this,
+                        "1changeRoamingState(int)");
+    iVar7 = *(int *)(this + 0x20);
+    NetworkDataContainer__defaultStateIndex(this);
+    if (*(int *)(*(int *)(this + 0x30) + 0xc) != 0) {
+      QHash<int,int>::QHash_int__int___findNode
+                ((QHash<int,int> *)(this + 0x30),&local_3c,(uint *)0x0);
+    }
+    MComboBox::setCurrentIndex(iVar7);
+    connect(*(this + 0x20),iVar6 + iVar4,this,iVar6 + iVar2,0);
+  }
+  else if (param_1 == 1) {
+    bVar3 = (bool)QVariant::toBool();
+    NetworkDataContainer__BGNormalStateChanged(this,bVar3);
+  }
+  else if (param_1 == 2) {
+    bVar3 = (bool)QVariant::toBool();
+    NetworkDataContainer__BGRoamingStateChanged(this,bVar3);
+  }
+  return;
+}
+
+// ===== 00025c68 NetworkDataContainer::createContent()
+
+/* NetworkDataContainer::createContent() */
+
+void __thiscall
+NetworkDataContainer::NetworkDataContainer__createContent(NetworkDataContainer *this)
+
+{
+  QHash<int,int> *this_02;
+  
+  iVar10 = 0x43940 + 0x25c80;
+  local_2c = (Data *)QString::fromAscii_helper(("void NetworkDataContainer::BGRoamingStateChanged(bool)" + 0x188),-1);
+  mDebugStream((QString *)&local_30);
+  iVar11 = *(int *)(local_30 + 0xc);
+  if (iVar11 + -1 == 0) {
+    this_00 = local_30;
+    if (local_30[0x15] != (QTextStream)0x0) {
+      uVar4 = *(local_30 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_64 != 1) || (piVar12 = (int *)local_64[3], piVar12 != local_64 + 4)) {
+        QByteArray::realloc((int)&local_64);
+        piVar12 = (int *)local_64[3];
+      }
+      qt_message_output(uVar4,piVar12);
+      this_00 = local_30;
+      if (iVar11 + -1 == 0) {
+        qFree(local_64);
+        this_00 = local_30;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar12 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  pQVar3 = (QGraphicsItem *)MContainer::centralWidget();
+  if (pQVar3 != (QGraphicsItem *)0x0) {
+    pQVar3 = pQVar3 + 8;
+  }
+  this_01 = operator_new(0x1c);
+  MComboBox::MComboBox(this_01,pQVar3);
+  iVar11 = "CommonComboBoxInverted";
+  *(MComboBox **)(this + 0x20) = this_01;
+  local_34 = (Data *)QString::fromAscii_helper((iVar10 + iVar11),-1);
+  MWidgetController::setStyleName((QString *)this_01);
+  pQVar13 = *(QStringList **)(this + 0x20);
+  local_38 = *(Data **)@QListData::shared_null;
+  qtTrId(&local_3c,**(int **)@DcpNetwork::RoamingAlwaysAllowText);
+  QList<QString>::QList_QString___append((QList<QString> *)&local_38,(QString *)&local_3c);
+  qtTrId(&local_40,**(int **)@DcpNetwork::RoamingAlwaysAskText);
+  QList<QString>::QList_QString___append((QList<QString> *)&local_38,(QString *)&local_40);
+  qtTrId(&local_44,**(int **)@DcpNetwork::RoamingNeverAllowText);
+  QList<QString>::QList_QString___append((QList<QString> *)&local_38,(QString *)&local_44);
+  MComboBox::addItems(pQVar13);
+  if (local_38 != (Data *)0x0) {
+    if (iVar11 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_38,local_38);
+    }
+  }
+  local_50[2] = 1;
+  this_02 = (QHash<int,int> *)(this + 0x30);
+  if (*(int *)(*(_func_void_Node_ptr_void_ptr **)(this + 0x30) + 8) != 1) {
+    uVar4 = QHashData::detach_helper2
+                      (*(_func_void_Node_ptr_void_ptr **)(this + 0x30),
+                       *(_func_void_Node_ptr **)(@QHash<int, int>::duplicateNode(QHashData::Node*, void*)),
+                       *(int *)(@QHash<int, int>::deleteNode2(QHashData::Node*)),0xc);
+    piVar12 = (int *)(*(int *)(this + 0x30) + 8);
+    *(this + 0x30) = uVar4;
+  }
+  piVar12 = (int *)QHash<int,int>::QHash_int__int___findNode(this_02,local_50 + 2,&local_68);
+  iVar11 = *piVar12;
+  if (iVar11 == *(int *)(this + 0x30)) {
+    if (*(int *)(iVar11 + 0x18) <= *(int *)(iVar11 + 0xc)) {
+      QHashData::rehash(iVar11);
+      piVar12 = (int *)QHash<int,int>::QHash_int__int___findNode(this_02,local_50 + 2,&local_68);
+      iVar11 = *(int *)(this + 0x30);
+    }
+    uVar1 = local_68;
+    piVar8 = (int *)QHashData::allocateNode(iVar11);
+    piVar8[1] = uVar1;
+    if (piVar8 != (int *)0x0) {
+      piVar8[2] = 0;
+    }
+    *piVar8 = *piVar12;
+    *piVar12 = (int)piVar8;
+  }
+  else {
+    *(iVar11 + 8) = 0;
+  }
+  local_50[1] = 0;
+  if (*(int *)(*(_func_void_Node_ptr_void_ptr **)(this + 0x30) + 8) != 1) {
+    uVar4 = QHashData::detach_helper2
+                      (*(_func_void_Node_ptr_void_ptr **)(this + 0x30),
+                       *(_func_void_Node_ptr **)(@QHash<int, int>::duplicateNode(QHashData::Node*, void*)),
+                       *(int *)(@QHash<int, int>::deleteNode2(QHashData::Node*)),0xc);
+    piVar12 = (int *)(*(int *)(this + 0x30) + 8);
+    *(this + 0x30) = uVar4;
+  }
+  piVar12 = (int *)QHash<int,int>::QHash_int__int___findNode(this_02,local_50 + 1,&local_68);
+  iVar11 = *piVar12;
+  if (iVar11 == *(int *)(this + 0x30)) {
+    if (*(int *)(iVar11 + 0x18) <= *(int *)(iVar11 + 0xc)) {
+      QHashData::rehash(iVar11);
+      piVar12 = (int *)QHash<int,int>::QHash_int__int___findNode(this_02,local_50 + 1,&local_68);
+      iVar11 = *(int *)(this + 0x30);
+    }
+    uVar1 = local_68;
+    piVar8 = (int *)QHashData::allocateNode(iVar11);
+    piVar8[1] = uVar1;
+    if (piVar8 != (int *)0x0) {
+      piVar8[2] = 1;
+    }
+    *piVar8 = *piVar12;
+    *piVar12 = (int)piVar8;
+  }
+  else {
+    *(iVar11 + 8) = 1;
+  }
+  local_50[0] = 2;
+  if (*(int *)(*(_func_void_Node_ptr_void_ptr **)(this + 0x30) + 8) != 1) {
+    uVar4 = QHashData::detach_helper2
+                      (*(_func_void_Node_ptr_void_ptr **)(this + 0x30),
+                       *(_func_void_Node_ptr **)(@QHash<int, int>::duplicateNode(QHashData::Node*, void*)),
+                       *(int *)(@QHash<int, int>::deleteNode2(QHashData::Node*)),0xc);
+    piVar12 = (int *)(*(int *)(this + 0x30) + 8);
+    *(this + 0x30) = uVar4;
+  }
+  piVar12 = (int *)QHash<int,int>::QHash_int__int___findNode(this_02,local_50,&local_68);
+  iVar11 = *piVar12;
+  if (iVar11 == *(int *)(this + 0x30)) {
+    if (*(int *)(iVar11 + 0x18) <= *(int *)(iVar11 + 0xc)) {
+      QHashData::rehash(iVar11);
+      piVar12 = (int *)QHash<int,int>::QHash_int__int___findNode(this_02,local_50,&local_68);
+      iVar11 = *(int *)(this + 0x30);
+    }
+    piVar8 = (int *)QHashData::allocateNode(iVar11);
+    piVar8[1] = local_68;
+    if (piVar8 != (int *)0x0) {
+      piVar8[2] = 2;
+    }
+    *piVar8 = *piVar12;
+    *piVar12 = (int)piVar8;
+  }
+  else {
+    *(iVar11 + 8) = 2;
+  }
+  uVar4 = *(this + 0x1c);
+  QVariant::QVariant(aQStack_78,0);
+  StorageIf::StorageIf__value(aQStack_88,uVar4,0,aQStack_78);
+  NetworkDataContainer__gconfValueChanged(this,0,aQStack_88);
+  QVariant::~QVariant(aQStack_88);
+  QVariant::~QVariant(aQStack_78);
+  pQVar3 = (QGraphicsItem *)MContainer::centralWidget();
+  if (pQVar3 != (QGraphicsItem *)0x0) {
+    pQVar3 = pQVar3 + 8;
+  }
+  pSVar5 = operator_new(0x30);
+  SwitchItem::SwitchItem__SwitchItem(pSVar5,pQVar3);
+  iVar11 = "CTX_IDUG_MEEGO_CONN_RESTRICT.html";
+  *(SwitchItem **)(this + 0x24) = pSVar5;
+  local_54 = (Data *)QString::fromAscii_helper((iVar10 + iVar11),-1);
+  SwitchItem::SwitchItem__setHelpPageID(pSVar5,(QString *)&local_54);
+  piVar12 = *(int **)(this + 0x24);
+  pcVar14 = *(code **)(*piVar12 + 0xac);
+  local_58 = QString("bgConnectionNormal");
+  (*pcVar14)(piVar12,&local_58);
+  pQVar3 = (QGraphicsItem *)MContainer::centralWidget();
+  if (pQVar3 != (QGraphicsItem *)0x0) {
+    pQVar3 = pQVar3 + 8;
+  }
+  pSVar5 = operator_new(0x30);
+  SwitchItem::SwitchItem__SwitchItem(pSVar5,pQVar3);
+  *(SwitchItem **)(this + 0x28) = pSVar5;
+  local_5c = (Data *)QString::fromAscii_helper((iVar10 + iVar11),-1);
+  SwitchItem::SwitchItem__setHelpPageID(pSVar5,(QString *)&local_5c);
+  piVar12 = *(int **)(this + 0x28);
+  pcVar14 = *(code **)(*piVar12 + 0xac);
+  local_60 = QString("bgConnectionRoaming");
+  (*pcVar14)(piVar12,&local_60);
+  uVar4 = *(this + 0x1c);
+  QVariant::QVariant(aQStack_98,true);
+  StorageIf::StorageIf__value(aQStack_a8,uVar4,2,aQStack_98);
+  bVar2 = (bool)QVariant::toBool();
+  QVariant::~QVariant(aQStack_a8);
+  QVariant::~QVariant(aQStack_98);
+  NetworkDataContainer__BGRoamingStateChanged(this,bVar2);
+  uVar4 = *(this + 0x1c);
+  QVariant::QVariant(aQStack_b8,true);
+  StorageIf::StorageIf__value(aQStack_c8,uVar4,1,aQStack_b8);
+  bVar2 = (bool)QVariant::toBool();
+  QVariant::~QVariant(aQStack_c8);
+  QVariant::~QVariant(aQStack_b8);
+  NetworkDataContainer__BGNormalStateChanged(this,bVar2);
+  iVar11 = MContainer::centralWidget();
+  if (iVar11 != 0) {
+    iVar11 = iVar11 + 8;
+  }
+  pDVar6 = operator_new(0x20);
+  DrillDownListItem::DrillDownListItem__DrillDownListItem(pDVar6,0,iVar11);
+  *(DrillDownListItem **)(this + 0x2c) = pDVar6;
+  iVar11 = MContainer::centralWidget();
+  if (iVar11 != 0) {
+    iVar11 = iVar11 + 0x10;
+  }
+  pQVar7 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar7,2,iVar11);
+  iVar11 = "2toggled(bool)";
+  QGraphicsLayout::setContentsMargins(@dynamic_69470,@dynamic_69470,@dynamic_69470,@dynamic_69470);
+  QGraphicsLinearLayout::setSpacing(@dynamic_69470);
+  QGraphicsLinearLayout::insertItem((int)pQVar7,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem((int)pQVar7,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem((int)pQVar7,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem((int)pQVar7,(QGraphicsLayoutItem *)0xffffffff);
+  SwitchItem::SwitchItem__showButtons(*(SwitchItem **)(this + 0x24));
+  SwitchItem::SwitchItem__showButtons(*(SwitchItem **)(this + 0x28));
+  uVar4 = SwitchItem::SwitchItem__button(*(SwitchItem **)(this + 0x24));
+  connect(uVar4,iVar11,this,"1changeBGNormalState(bool)",0);
+  uVar4 = SwitchItem::SwitchItem__button(*(SwitchItem **)(this + 0x28));
+  connect(uVar4,iVar11,this,"1changeBGRoamingState(bool)",0);
+  connect(*(this + 0x2c),"2clicked()",this,"2countersButtonReleased()",0);
+  return;
+}
+
+// ===== 00026930 NetworkDataContainer::NetworkDataContainer(MWidget*)
+
+/* NetworkDataContainer::NetworkDataContainer(MWidget*) */
+
+NetworkDataContainer * __thiscall
+NetworkDataContainer::NetworkDataContainer__NetworkDataContainer
+          (NetworkDataContainer *this,MWidget *param_1)
+
+{
+  
+  iVar4 = 0x42c64;
+  if (param_1 != (MWidget *)0x0) {
+    param_1 = param_1 + 8;
+  }
+  MContainer::MContainer((MContainer *)this,(QGraphicsItem *)param_1);
+  iVar5 = @vtable for NetworkDataContainer;
+  iVar3 = @QHashData::shared_null;
+  iVar4 = iVar4 + 0x2695c;
+  *(this + 0x2c) = 0;
+  iVar3 = *(int *)(iVar4 + iVar3);
+  iVar5 = *(int *)(iVar4 + iVar5);
+  *(this + 0x1c) = 0;
+  piVar2 = (int *)(iVar3 + 8);
+  *(int *)(this + 0x10) = iVar5 + 0x1bc;
+  *(this + 0x20) = 0;
+  *(int *)this = iVar5 + 8;
+  *(int *)(this + 8) = iVar5 + 0x120;
+  *(this + 0x24) = 0;
+  *(this + 0x28) = 0;
+  *(int *)(this + 0x30) = iVar3;
+  local_24 = QString("CommonContainerInverted");
+  MWidgetController::setStyleName((QString *)this);
+  local_28 = (Data *)QString::fromAscii_helper(("void NetworkDataContainer::BGRoamingStateChanged(bool)" + 0x1b4),-1);
+  mDebugStream((QString *)&local_2c);
+  iVar3 = *(int *)(local_2c + 0xc);
+  if (iVar3 + -1 == 0) {
+    this_00 = local_2c;
+    if (local_2c[0x15] != (QTextStream)0x0) {
+      uVar6 = *(local_2c + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_40 != 1) || (piVar2 = (int *)local_40[3], piVar2 != local_40 + 4)) {
+        QByteArray::realloc((int)&local_40);
+        piVar2 = (int *)local_40[3];
+      }
+      qt_message_output(uVar6,piVar2);
+      this_00 = local_2c;
+      if (iVar3 + -1 == 0) {
+        qFree(local_40);
+        this_00 = local_2c;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar2 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  local_30 = *(int **)@QListData::shared_null;
+  local_34 = 0;
+  QList<StorageKeys::KeyId>::QList_StorageKeys__KeyId___append
+            ((QList<StorageKeys::KeyId> *)&local_30,(KeyId *)&local_34);
+  local_38 = 1;
+  QList<StorageKeys::KeyId>::QList_StorageKeys__KeyId___append
+            ((QList<StorageKeys::KeyId> *)&local_30,(KeyId *)&local_38);
+  local_3c = 2;
+  QList<StorageKeys::KeyId>::QList_StorageKeys__KeyId___append
+            ((QList<StorageKeys::KeyId> *)&local_30,(KeyId *)&local_3c);
+  this_01 = operator_new(0xc);
+  StorageIf::StorageIf__StorageIf(this_01,(QList<StorageKeys::KeyId> *)&local_30,(QObject *)this);
+  *(StorageIf **)(this + 0x1c) = this_01;
+  QList<StorageKeys::KeyId>::QList_StorageKeys__KeyId___D_QList
+            ((QList<StorageKeys::KeyId> *)&local_30);
+  connect(*(this + 0x1c),"2valueChanged(int, QVariant)",this,"1gconfValueChanged(int, QVariant)",0);
+  QObject::blockSignals(SUB41(*(this + 0x1c),0));
+  NetworkDataContainer__createContent(this);
+  QObject::blockSignals(SUB41(*(this + 0x1c),0));
+  NetworkDataContainer__retranslateUi(this);
+  return this;
+}
+
+// ===== 00026d18 NetworkDataContainer::NetworkDataContainer(MWidget*)
+
+/* NetworkDataContainer::NetworkDataContainer(MWidget*) */
+
+NetworkDataContainer * __thiscall
+NetworkDataContainer::NetworkDataContainer__NetworkDataContainer
+          (NetworkDataContainer *this,MWidget *param_1)
+
+{
+  
+  iVar4 = 0x4287c;
+  if (param_1 != (MWidget *)0x0) {
+    param_1 = param_1 + 8;
+  }
+  MContainer::MContainer((MContainer *)this,(QGraphicsItem *)param_1);
+  iVar5 = @vtable for NetworkDataContainer;
+  iVar3 = @QHashData::shared_null;
+  iVar4 = iVar4 + 0x26d44;
+  *(this + 0x2c) = 0;
+  iVar3 = *(int *)(iVar4 + iVar3);
+  iVar5 = *(int *)(iVar4 + iVar5);
+  *(this + 0x1c) = 0;
+  piVar2 = (int *)(iVar3 + 8);
+  *(int *)(this + 0x10) = iVar5 + 0x1bc;
+  *(this + 0x20) = 0;
+  *(int *)this = iVar5 + 8;
+  *(int *)(this + 8) = iVar5 + 0x120;
+  *(this + 0x24) = 0;
+  *(this + 0x28) = 0;
+  *(int *)(this + 0x30) = iVar3;
+  local_24 = QString("CommonContainerInverted");
+  MWidgetController::setStyleName((QString *)this);
+  local_28 = (Data *)QString::fromAscii_helper(("void NetworkDataContainer::BGRoamingStateChanged(bool)" + 0x1b4),-1);
+  mDebugStream((QString *)&local_2c);
+  iVar3 = *(int *)(local_2c + 0xc);
+  if (iVar3 + -1 == 0) {
+    this_00 = local_2c;
+    if (local_2c[0x15] != (QTextStream)0x0) {
+      uVar6 = *(local_2c + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_40 != 1) || (piVar2 = (int *)local_40[3], piVar2 != local_40 + 4)) {
+        QByteArray::realloc((int)&local_40);
+        piVar2 = (int *)local_40[3];
+      }
+      qt_message_output(uVar6,piVar2);
+      this_00 = local_2c;
+      if (iVar3 + -1 == 0) {
+        qFree(local_40);
+        this_00 = local_2c;
+      }
+    }
+    if (this_00 != (QTextStream *)0x0) {
+      piVar2 = *(int **)(this_00 + 8);
+      QTextStream::~QTextStream(this_00);
+      operator_delete(this_00);
+    }
+  }
+  local_30 = *(int **)@QListData::shared_null;
+  local_34 = 0;
+  QList<StorageKeys::KeyId>::QList_StorageKeys__KeyId___append
+            ((QList<StorageKeys::KeyId> *)&local_30,(KeyId *)&local_34);
+  local_38 = 1;
+  QList<StorageKeys::KeyId>::QList_StorageKeys__KeyId___append
+            ((QList<StorageKeys::KeyId> *)&local_30,(KeyId *)&local_38);
+  local_3c = 2;
+  QList<StorageKeys::KeyId>::QList_StorageKeys__KeyId___append
+            ((QList<StorageKeys::KeyId> *)&local_30,(KeyId *)&local_3c);
+  this_01 = operator_new(0xc);
+  StorageIf::StorageIf__StorageIf(this_01,(QList<StorageKeys::KeyId> *)&local_30,(QObject *)this);
+  *(StorageIf **)(this + 0x1c) = this_01;
+  QList<StorageKeys::KeyId>::QList_StorageKeys__KeyId___D_QList
+            ((QList<StorageKeys::KeyId> *)&local_30);
+  connect(*(this + 0x1c),"2valueChanged(int, QVariant)",this,"1gconfValueChanged(int, QVariant)",0);
+  QObject::blockSignals(SUB41(*(this + 0x1c),0));
+  NetworkDataContainer__createContent(this);
+  QObject::blockSignals(SUB41(*(this + 0x1c),0));
+  NetworkDataContainer__retranslateUi(this);
+  return this;
+}
+
+// ===== 00027100 QHash<int, int>::findNode(int const&, unsigned int*) const
+
+/* QHash<int, int>::findNode(int const&, unsigned int*) const */
+
+QHash<int,int> * __thiscall
+QHash<int,int>::QHash_int__int___findNode(QHash<int,int> *this,int *param_1,uint *param_2)
+
+{
+  QHash<int,int> *pQVar1;
+  QHash<int,int> *pQVar3;
+  
+  pQVar3 = *(QHash<int,int> **)this;
+  uVar2 = *param_1;
+  if (*(int *)(pQVar3 + 0x18) != 0) {
+    __aeabi_uidivmod(uVar2);
+    this = (QHash<int,int> *)(*(int *)(pQVar3 + 4) + extraout_r1 * 4);
+    for (pQVar1 = *(QHash<int,int> **)(*(int *)(pQVar3 + 4) + extraout_r1 * 4);
+        (pQVar1 != pQVar3 && (uVar2 != *(uint *)(pQVar1 + 4))); pQVar1 = *(QHash<int,int> **)pQVar1)
+    {
+      this = pQVar1;
+    }
+  }
+  if (param_2 != (uint *)0x0) {
+    *param_2 = uVar2;
+  }
+  return this;
+}
+
+// ===== 00027164 QHash<int, int>::deleteNode2(QHashData::Node*)
+
+/* QHash<int, int>::deleteNode2(QHashData::Node*) */
+
+Node * QHash<int,int>::QHash_int__int___deleteNode2(Node *param_1)
+
+{
+  return param_1;
+}
+
+// ===== 00027178 QHash<int, int>::duplicateNode(QHashData::Node*, void*)
+
+/* QHash<int, int>::duplicateNode(QHashData::Node*, void*) */
+
+void QHash<int,int>::QHash_int__int___duplicateNode(Node *param_1,void *param_2)
+
+{
+  if (param_2 != (void *)0x0) {
+    *((int)param_2 + 8) = *(param_1 + 8);
+  }
+  return;
+}
+
+// ===== 00027198 QList<StorageKeys::KeyId>::free(QListData::Data*)
+
+/* QList<StorageKeys::KeyId>::free(QListData::Data*) */
+
+void __thiscall
+QList<StorageKeys::KeyId>::QList_StorageKeys__KeyId___free
+          (QList<StorageKeys::KeyId> *this,Data *param_1)
+
+{
+  
+  pDVar2 = param_1 + *(int *)(param_1 + 8) * 4 + 0x14;
+  pDVar3 = param_1 + *(int *)(param_1 + 0xc) * 4 + 0x14;
+  if (pDVar2 != pDVar3) {
+    pDVar1 = pDVar3 + -4;
+    operator_delete(*(void **)pDVar1);
+    if (pDVar2 != pDVar1) {
+      if ((int)(pDVar3 + (-4 - (int)pDVar2)) * 0x20000000 < 0) goto LAB_000271f0;
+      do {
+        pDVar1 = pDVar1 + -4;
+        operator_delete(*(void **)pDVar1);
+LAB_000271f0:
+        pDVar1 = pDVar1 + -4;
+        operator_delete(*(void **)pDVar1);
+      } while (pDVar2 != pDVar1);
+    }
+  }
+  if (*(int *)param_1 == 0) {
+    qFree(param_1);
+    return;
+  }
+  return;
+}
+
+// ===== 00027218 QList<StorageKeys::KeyId>::~QList()
+
+/* QList<StorageKeys::KeyId>::~QList() */
+
+QList<StorageKeys::KeyId> * __thiscall
+QList<StorageKeys::KeyId>::QList_StorageKeys__KeyId___D_QList(QList<StorageKeys::KeyId> *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList_StorageKeys__KeyId___free(this,*(Data **)this);
+    }
+  }
+  return this;
+}
+
+// ===== 0002725c QHash<int, int>::~QHash()
+
+/* QHash<int, int>::~QHash() */
+
+QHash<int,int> * __thiscall QHash<int,int>::QHash_int__int___D_QHash(QHash<int,int> *this)
+
+{
+  
+  piVar2 = (int *)(*(int *)this + 8);
+  return this;
+}
+
+// ===== 000272b4 QList<QString>::free(QListData::Data*)
+
+/* QList<QString>::free(QListData::Data*) */
+
+void __thiscall QList<QString>::QList_QString___free(QList<QString> *this,Data *param_1)
+
+{
+  
+  pDVar6 = param_1 + *(int *)(param_1 + 8) * 4 + 0x14;
+  pDVar4 = param_1 + *(int *)(param_1 + 0xc) * 4 + 0x14;
+  if (pDVar6 != pDVar4) {
+    piVar2 = *(int **)(pDVar4 + -4);
+    pDVar5 = pDVar4 + -4;
+    if (pDVar6 != pDVar5) {
+      if ((int)(pDVar4 + (-4 - (int)pDVar6)) * 0x20000000 < 0) {
+        piVar2 = *(int **)(pDVar4 + -8);
+        pDVar5 = pDVar4 + -8;
+        if (pDVar6 == pDVar5) goto LAB_000273b8;
+      }
+      do {
+        piVar2 = *(int **)(pDVar5 + -4);
+        piVar2 = *(int **)(pDVar5 + -8);
+        pDVar5 = pDVar5 + -8;
+      } while (pDVar6 != pDVar5);
+    }
+  }
+LAB_000273b8:
+  if (*(int *)param_1 == 0) {
+    qFree(param_1);
+    return;
+  }
+  return;
+}
+
+// ===== 000273d0 QList<QString>::append(QString const&)
+
+/* QList<QString>::append(QString const&) */
+
+void __thiscall QList<QString>::QList_QString___append(QList<QString> *this,QString *param_1)
+
+{
+  
+  piVar6 = *(int **)this;
+  if (*piVar6 == 1) {
+    local_24 = *(int **)param_1;
+    puVar12 = QListData::append();
+    *puVar12 = local_24;
+  }
+  else {
+    local_28 = 0x7fffffff;
+    iVar10 = piVar6[2];
+    pDVar2 = (Data *)QListData::detach_grow((int *)this,(int)&local_28);
+    iVar7 = *(int *)this;
+    piVar6 = piVar6 + iVar10 + 5;
+    iVar10 = local_28 * 4;
+    iVar13 = *(int *)(iVar7 + 8) + 4;
+    iVar3 = iVar7 + iVar13 * 4;
+    piVar4 = (int *)(iVar3 + 4);
+    piVar11 = piVar4 + local_28;
+    if (piVar4 != piVar11) {
+      if (piVar4 != (int *)0x0) {
+        piVar15 = (int *)*piVar6;
+        *piVar4 = (int)piVar15;
+      }
+      piVar15 = (int *)(iVar3 + 8);
+      iVar10 = 4;
+      if (piVar11 != piVar15) {
+        if (-1 < ((int)piVar11 + (-4 - (int)piVar4)) * 0x20000000) goto LAB_00027490;
+        while( true ) {
+          if (piVar15 != (int *)0x0) {
+            piVar8 = *(int **)((int)piVar6 + iVar10);
+            *(int **)((int)piVar4 + iVar10) = piVar8;
+          }
+          piVar15 = piVar15 + 1;
+          iVar10 = iVar10 + 4;
+          if (piVar11 == piVar15) break;
+LAB_00027490:
+          if (piVar15 != (int *)0x0) {
+            piVar8 = *(int **)((int)piVar6 + iVar10);
+            *(int **)((int)piVar4 + iVar10) = piVar8;
+          }
+          piVar15 = piVar15 + 1;
+          iVar10 = iVar10 + 4;
+        }
+      }
+      iVar7 = *(int *)this;
+      iVar10 = local_28 << 2;
+      iVar13 = *(int *)(iVar7 + 8) + 4;
+    }
+    iVar3 = iVar7 + iVar13 * 4 + local_28 * 4;
+    puVar14 = (iVar3 + 8);
+    puVar12 = (iVar7 + *(int *)(iVar7 + 0xc) * 4 + 0x14);
+    if (puVar14 != puVar12) {
+      puVar9 = ((int)piVar6 + iVar10);
+      if (puVar14 != 0x0) {
+        piVar6 = (int *)*puVar9;
+        *puVar14 = piVar6;
+      }
+      puVar5 = (iVar3 + 0xc);
+      iVar10 = 4;
+      if (puVar12 != puVar5) {
+        if (-1 < ((int)puVar12 + (-4 - (int)puVar14)) * 0x20000000) goto LAB_00027578;
+        while( true ) {
+          if (puVar5 != 0x0) {
+            piVar6 = *(int **)((int)puVar9 + iVar10);
+            *(int **)((int)puVar14 + iVar10) = piVar6;
+          }
+          puVar5 = puVar5 + 1;
+          iVar10 = iVar10 + 4;
+          if (puVar12 == puVar5) break;
+LAB_00027578:
+          if (puVar5 != 0x0) {
+            piVar6 = *(int **)((int)puVar9 + iVar10);
+            *(int **)((int)puVar14 + iVar10) = piVar6;
+          }
+          puVar5 = puVar5 + 1;
+          iVar10 = iVar10 + 4;
+        }
+      }
+    }
+    if (iVar10 + -1 == 0) {
+      QList_QString___free(this,pDVar2);
+    }
+    iVar10 = *(int *)this + *(int *)(*(int *)this + 8) * 4 + 0x14;
+    if (iVar10 + local_28 * 4 != 0) {
+      piVar6 = *(int **)param_1;
+      *(int **)(iVar10 + local_28 * 4) = piVar6;
+    }
+  }
+  return;
+}
+
+// ===== 00027690 QList<StorageKeys::KeyId>::append(StorageKeys::KeyId const&)
+
+/* QList<StorageKeys::KeyId>::append(StorageKeys::KeyId const&) */
+
+void __thiscall
+QList<StorageKeys::KeyId>::QList_StorageKeys__KeyId___append
+          (QList<StorageKeys::KeyId> *this,KeyId *param_1)
+
+{
+  
+  piVar6 = *(int **)this;
+  if (*piVar6 == 1) {
+    puVar12 = QListData::append();
+    puVar13 = operator_new(4);
+    *puVar12 = puVar13;
+    *puVar13 = *param_1;
+  }
+  else {
+    local_2c[0] = 0x7fffffff;
+    piVar6 = piVar6 + piVar6[2] + 5;
+    pDVar2 = (Data *)QListData::detach_grow((int *)this,(int)local_2c);
+    iVar10 = local_2c[0] * 4;
+    iVar7 = *(int *)this;
+    iVar4 = *(int *)(iVar7 + 8) + 4;
+    iVar11 = iVar7 + iVar4 * 4;
+    puVar12 = (iVar11 + 4);
+    puVar13 = puVar12 + local_2c[0];
+    if (puVar12 != puVar13) {
+      puVar8 = (iVar11 + 8);
+      iVar10 = 0;
+      puVar9 = puVar8;
+      if (((int)puVar13 - (int)puVar8 & 4U) != 0) {
+        puVar3 = operator_new(4);
+        puVar5 = *piVar6;
+        *puVar12 = puVar3;
+        puVar9 = (iVar11 + 0xc);
+        iVar10 = 4;
+        *puVar3 = *puVar5;
+        puVar12 = puVar8;
+      }
+      while( true ) {
+        puVar8 = operator_new(4);
+        puVar3 = *(undefined4 **)((int)piVar6 + iVar10);
+        *puVar12 = puVar8;
+        *puVar8 = *puVar3;
+        if (puVar13 == puVar9) break;
+        puVar12 = puVar9 + 1;
+        puVar8 = operator_new(4);
+        puVar3 = *(undefined4 **)((int)piVar6 + iVar10 + 4);
+        iVar10 = iVar10 + 8;
+        *puVar9 = puVar8;
+        puVar9 = puVar9 + 2;
+        *puVar8 = *puVar3;
+      }
+      iVar7 = *(int *)this;
+      iVar10 = local_2c[0] << 2;
+      iVar4 = *(int *)(iVar7 + 8) + 4;
+    }
+    iVar4 = iVar7 + iVar4 * 4 + local_2c[0] * 4;
+    puVar12 = (iVar4 + 8);
+    puVar13 = (iVar7 + *(int *)(iVar7 + 0xc) * 4 + 0x14);
+    if (puVar12 != puVar13) {
+      puVar8 = (iVar4 + 0xc);
+      puVar3 = ((int)piVar6 + iVar10);
+      iVar10 = 0;
+      puVar9 = puVar8;
+      if (((int)puVar13 - (int)puVar8 & 4U) != 0) {
+        puVar5 = operator_new(4);
+        puVar14 = *puVar3;
+        *puVar12 = puVar5;
+        puVar9 = (iVar4 + 0x10);
+        iVar10 = 4;
+        *puVar5 = *puVar14;
+        puVar12 = puVar8;
+      }
+      while( true ) {
+        puVar8 = operator_new(4);
+        puVar5 = *(undefined4 **)((int)puVar3 + iVar10);
+        *puVar12 = puVar8;
+        *puVar8 = *puVar5;
+        if (puVar13 == puVar9) break;
+        puVar12 = puVar9 + 1;
+        puVar8 = operator_new(4);
+        puVar5 = *(undefined4 **)((int)puVar3 + iVar10 + 4);
+        iVar10 = iVar10 + 8;
+        *puVar9 = puVar8;
+        puVar9 = puVar9 + 2;
+        *puVar8 = *puVar5;
+      }
+    }
+    if (iVar10 + -1 == 0) {
+      QList_StorageKeys__KeyId___free(this,pDVar2);
+    }
+    iVar10 = local_2c[0];
+    iVar4 = *(int *)this;
+    iVar7 = *(int *)(iVar4 + 8);
+    puVar12 = operator_new(4);
+    *(undefined4 **)(iVar7 * 4 + iVar4 + 0x14 + iVar10 * 4) = puVar12;
+    *puVar12 = *param_1;
+  }
+  return;
+}
+

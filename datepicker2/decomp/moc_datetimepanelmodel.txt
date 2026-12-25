@@ -1,0 +1,139 @@
+// ===== 4890ae80 DateTimePanelModel::metaObject() const
+
+int DateTimePanelModel__metaObject(int param_1)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(param_1 + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = 61608 + 0x4890ae98 + &DateTimePanelModel::staticMetaObject;
+  }
+  return iVar1;
+}
+
+// ===== 4890aec0 DateTimePanelModel::qt_metacall(QMetaObject::Call, int, void**)
+
+int DateTimePanelModel__qt_metacall
+              (undefined4 param_1,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar1 = MWidgetModel::qt_metacall();
+  if (iVar1 < 0) {
+    return iVar1;
+  }
+  if (param_2 == 1) {
+    this = (QDateTime *)*param_4;
+    switch(iVar1) {
+    case 0:
+      pQVar3 = (QDateTime *)FUN_4890632c(param_1);
+      QDateTime::operator=(this,pQVar3);
+      break;
+    case 1:
+      puVar5 = FUN_48906380(param_1);
+      *this = *puVar5;
+      break;
+    case 2:
+      pQVar4 = (QString *)FUN_489063d4(param_1);
+      QString::operator=((QString *)this,pQVar4);
+      break;
+    case 3:
+      pQVar3 = (QDateTime *)FUN_48906428(param_1);
+      *this = *pQVar3;
+      break;
+    case 4:
+      puVar5 = FUN_4890647c(param_1);
+      *this = *puVar5;
+      break;
+    case 5:
+      pQVar3 = (QDateTime *)FUN_489064d0(param_1);
+      *this = *pQVar3;
+      break;
+    case 6:
+      pQVar3 = (QDateTime *)FUN_48906524(param_1);
+      *this = *pQVar3;
+      break;
+    case 7:
+      pQVar4 = (QString *)FUN_48906578(param_1);
+      QString::operator=((QString *)this,pQVar4);
+      break;
+    case 8:
+      pQVar4 = (QString *)FUN_489065cc(param_1);
+      QString::operator=((QString *)this,pQVar4);
+      break;
+    case 9:
+      pQVar4 = (QString *)FUN_48906620(param_1);
+      QString::operator=((QString *)this,pQVar4);
+      break;
+    case 10:
+      puVar5 = FUN_48906674(param_1);
+      *this = *puVar5;
+      break;
+    case 0xb:
+      uVar2 = FUN_48906690(param_1);
+      *this = uVar2;
+    }
+  }
+  else if (param_2 == 2) {
+    switch(iVar1) {
+    case 0:
+      FUN_48906a38(param_1);
+      break;
+    case 1:
+      FUN_48906888(param_1);
+      break;
+    case 2:
+      FUN_489069e0(param_1);
+      break;
+    case 3:
+      FUN_48906838(param_1);
+      break;
+    case 4:
+      FUN_489067e8(param_1);
+      break;
+    case 5:
+      FUN_48906798(param_1);
+      break;
+    case 6:
+      FUN_48906748(param_1);
+      break;
+    case 7:
+      FUN_48906988(param_1);
+      break;
+    case 8:
+      FUN_48906930(param_1);
+      break;
+    case 9:
+      FUN_489068d8(param_1);
+      break;
+    case 10:
+      FUN_489066f8(param_1);
+      break;
+    case 0xb:
+      FUN_489066ac(param_1,**param_4);
+    }
+  }
+  else if ((((param_2 != 3) && (param_2 != 4)) && (param_2 != 5)) &&
+          (((param_2 != 6 && (param_2 != 7)) && (param_2 != 8)))) {
+    return iVar1;
+  }
+  return iVar1 + -0xc;
+}
+
+// ===== 4890b1a0 DateTimePanelModel::qt_metacast(char const*)
+
+void DateTimePanelModel__qt_metacast(char *param_1,char *param_2)
+
+{
+  
+  if (param_2 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,(60808 + 0x4890b1b8 + "DateTimePanelModel"));
+  if (iVar1 == 0) {
+    return;
+  }
+  MWidgetModel::qt_metacast(param_1);
+  return;
+}
+

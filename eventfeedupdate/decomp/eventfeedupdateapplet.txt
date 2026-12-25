@@ -1,0 +1,256 @@
+// ===== 000029dc qt_plugin_query_verification_data
+
+int qt_plugin_query_verification_data(void)
+
+{
+  return 47332 + 0x29ec + "pattern=QT_PLUGIN_VERIFICATION_DATA\nversion=4.7.4\ndebug=false\nbuildkey=armv6 linux g++-4 full-config";
+}
+
+// ===== 00002a08 non-virtual thunk to EventFeedUpdateApplet::init()
+
+/* non-virtual thunk to EventFeedUpdateApplet::init() */
+
+void __thiscall
+EventFeedUpdateApplet::non_virtual_thunk_to_EventFeedUpdateApplet__init(EventFeedUpdateApplet *this)
+
+{
+  EventFeedUpdateApplet__init();
+  return;
+}
+
+// ===== 00002a10 EventFeedUpdateApplet::init()
+
+/* EventFeedUpdateApplet::init() */
+
+void EventFeedUpdateApplet::EventFeedUpdateApplet__init(void)
+
+{
+  return;
+}
+
+// ===== 00002a24 non-virtual thunk to EventFeedUpdateApplet::constructWidget(int)
+
+/* non-virtual thunk to EventFeedUpdateApplet::constructWidget(int) */
+
+void __thiscall
+EventFeedUpdateApplet::non_virtual_thunk_to_EventFeedUpdateApplet__constructWidget
+          (EventFeedUpdateApplet *this,int param_1)
+
+{
+  EventFeedUpdateApplet__constructWidget((int)(this + -8));
+  return;
+}
+
+// ===== 00002a2c EventFeedUpdateApplet::constructWidget(int)
+
+/* EventFeedUpdateApplet::constructWidget(int) */
+
+undefined4 EventFeedUpdateApplet::EventFeedUpdateApplet__constructWidget(int param_1)
+
+{
+}
+
+// ===== 00002a44 non-virtual thunk to EventFeedUpdateApplet::constructBrief(int)
+
+/* non-virtual thunk to EventFeedUpdateApplet::constructBrief(int) */
+
+void __thiscall
+EventFeedUpdateApplet::non_virtual_thunk_to_EventFeedUpdateApplet__constructBrief
+          (EventFeedUpdateApplet *this,int param_1)
+
+{
+  EventFeedUpdateApplet__constructBrief((int)(this + -8));
+  return;
+}
+
+// ===== 00002a4c EventFeedUpdateApplet::constructBrief(int)
+
+/* EventFeedUpdateApplet::constructBrief(int) */
+
+EventFeedUpdateBrief * EventFeedUpdateApplet::EventFeedUpdateApplet__constructBrief(int param_1)
+
+{
+  
+  this = operator_new(0x20);
+  EventFeedUpdateBrief::EventFeedUpdateBrief__EventFeedUpdateBrief(this);
+}
+
+// ===== 00002a80 non-virtual thunk to EventFeedUpdateApplet::viewMenuItems()
+
+/* non-virtual thunk to EventFeedUpdateApplet::viewMenuItems() */
+
+void __thiscall
+EventFeedUpdateApplet::non_virtual_thunk_to_EventFeedUpdateApplet__viewMenuItems
+          (EventFeedUpdateApplet *this)
+
+{
+  EventFeedUpdateApplet__viewMenuItems(this);
+  return;
+}
+
+// ===== 00002a88 EventFeedUpdateApplet::viewMenuItems()
+
+/* EventFeedUpdateApplet::viewMenuItems() */
+
+EventFeedUpdateApplet * __thiscall
+EventFeedUpdateApplet::EventFeedUpdateApplet__viewMenuItems(EventFeedUpdateApplet *this)
+
+{
+  
+  puVar1 = QVectorData::allocate(0x10,4);
+  if (puVar1 == 0x0) {
+    qBadAlloc();
+  }
+  *(undefined4 **)this = puVar1;
+  puVar1[2] = 0;
+  puVar1[1] = 0;
+  *(byte *)(puVar1 + 3) = *(byte *)(puVar1 + 3) & 0xfd | 1;
+  *puVar1 = 1;
+  qMemSet(puVar1 + 4,0,0);
+}
+
+// ===== 00002af0 qt_plugin_instance
+
+QObject * qt_plugin_instance(void)
+
+{
+  
+  iVar4 = &bss_e43c;
+  iVar3 = 47048 + 0x2b08;
+  iVar5 = &bss_e43c;
+  if (((*(uint *)&bss_e43c & 1) == 0) &&
+     (iVar1 = __cxa_guard_acquire(iVar5), iVar1 != 0)) {
+    *(iVar5 + 4) = 0;
+    __cxa_guard_release(iVar5);
+    __aeabi_atexit(iVar5 + 4,*(@QPointer<QObject>::~QPointer()),
+                   *@data_e434);
+    this = *(QObject **)(iVar3 + iVar4 + 4);
+  }
+  else {
+    this = *(QObject **)(iVar3 + iVar4 + 4);
+  }
+  if (this == (QObject *)0x0) {
+    this = operator_new(0xc);
+    QObject::QObject(this,(QObject *)0x0);
+    iVar4 = iVar3 + iVar4;
+    pQVar2 = *(QObject **)(iVar4 + 4);
+    iVar3 = *(int *)@vtable for EventFeedUpdateApplet;
+    *(int *)(this + 8) = iVar3 + 0x50;
+    *(int *)this = iVar3 + 8;
+    if (this != pQVar2) {
+      QMetaObject::changeGuard((QObject **)(iVar4 + 4),this);
+      this = *(QObject **)(iVar4 + 4);
+    }
+  }
+}
+
+// ===== 00002bec DcpAppletIf::~DcpAppletIf()
+
+/* DcpAppletIf::~DcpAppletIf() */
+
+void __thiscall DcpAppletIf::DcpAppletIf__D_DcpAppletIf(DcpAppletIf *this)
+
+{
+  *(int *)this = *(int *)(46804 + 0x2bfc + @vtable for DcpAppletIf) + 8;
+  return;
+}
+
+// ===== 00002c20 DcpAppletIf::init()
+
+/* DcpAppletIf::init() */
+
+void DcpAppletIf::DcpAppletIf__init(void)
+
+{
+  return;
+}
+
+// ===== 00002c34 DcpAppletIf::constructWidget(int)
+
+/* DcpAppletIf::constructWidget(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructWidget(int param_1)
+
+{
+}
+
+// ===== 00002c4c DcpAppletIf::title() const
+
+/* DcpAppletIf::title() const */
+
+void __thiscall DcpAppletIf::DcpAppletIf__title(DcpAppletIf *this)
+
+{
+  
+  piVar2 = *(int **)(46708 + 0x2c5c + @QString::shared_null);
+  *(int **)this = piVar2;
+  return;
+}
+
+// ===== 00002c90 DcpAppletIf::constructBrief(int)
+
+/* DcpAppletIf::constructBrief(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructBrief(int param_1)
+
+{
+}
+
+// ===== 00002ca8 DcpAppletIf::partID(QString const&)
+
+/* DcpAppletIf::partID(QString const&) */
+
+undefined4 DcpAppletIf::DcpAppletIf__partID(QString *param_1)
+
+{
+}
+
+// ===== 00002cc0 DcpAppletIf::interfaceVersion()
+
+/* DcpAppletIf::interfaceVersion() */
+
+undefined4 DcpAppletIf::DcpAppletIf__interfaceVersion(void)
+
+{
+}
+
+// ===== 00002cd8 DcpAppletIf::constructStylableWidget(int)
+
+/* DcpAppletIf::constructStylableWidget(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructStylableWidget(int param_1)
+
+{
+}
+
+// ===== 00002cf0 DcpAppletIf::constructSheet(int)
+
+/* DcpAppletIf::constructSheet(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructSheet(int param_1)
+
+{
+}
+
+// ===== 00002d08 DcpAppletIf::~DcpAppletIf()
+
+/* DcpAppletIf::~DcpAppletIf() */
+
+DcpAppletIf * __thiscall DcpAppletIf::DcpAppletIf__D_DcpAppletIf(DcpAppletIf *this)
+
+{
+  *(int *)this = *(int *)(46516 + 0x2d1c + @vtable for DcpAppletIf) + 8;
+  operator_delete(this);
+}
+
+// ===== 00002d40 QPointer<QObject>::~QPointer()
+
+/* QPointer<QObject>::~QPointer() */
+
+QPointer<QObject> * __thiscall
+QPointer<QObject>::QPointer_QObject___D_QPointer(QPointer<QObject> *this)
+
+{
+  QMetaObject::removeGuard((QObject **)this);
+}
+

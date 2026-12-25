@@ -1,0 +1,96 @@
+// ===== 0001ec54 BusinessLogic::metaObject() const
+
+/* BusinessLogic::metaObject() const */
+
+int __thiscall BusinessLogic::BusinessLogic__metaObject(BusinessLogic *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(55612 + 0x1ec6c + @BusinessLogic::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0001ec94 BusinessLogic::settingsChanged()
+
+/* BusinessLogic::settingsChanged() */
+
+void __thiscall BusinessLogic::BusinessLogic__settingsChanged(BusinessLogic *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(55548 + 0x1ecac + @BusinessLogic::staticMetaObject),1,(void **)0x0
+            );
+  return;
+}
+
+// ===== 0001ecc8 BusinessLogic::regionChanged()
+
+/* BusinessLogic::regionChanged() */
+
+void __thiscall BusinessLogic::BusinessLogic__regionChanged(BusinessLogic *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(55496 + 0x1ece0 + @BusinessLogic::staticMetaObject),0,(void **)0x0
+            );
+  return;
+}
+
+// ===== 0001ecfc BusinessLogic::qt_metacall(QMetaObject::Call, int, void**)
+
+/* BusinessLogic::qt_metacall(QMetaObject::Call, int, void**) */
+
+int BusinessLogic::BusinessLogic__qt_metacall(BusinessLogic *param_1,int param_2)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -5;
+      BusinessLogic__regionChanged(param_1);
+      break;
+    case 1:
+      iVar1 = iVar1 + -5;
+      BusinessLogic__settingsChanged(param_1);
+      break;
+    case 2:
+      iVar1 = iVar1 + -5;
+      BusinessLogic__regionChangedSlot(param_1);
+      break;
+    case 3:
+      iVar1 = iVar1 + -5;
+      BusinessLogic__timeoutSlot(param_1);
+      break;
+    case 4:
+      BusinessLogic__settingsChangedSlot();
+    default:
+      iVar1 = iVar1 + -5;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 0001ed94 BusinessLogic::qt_metacast(char const*)
+
+/* BusinessLogic::qt_metacast(char const*) */
+
+void __thiscall BusinessLogic::BusinessLogic__qt_metacast(BusinessLogic *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(55292 + 0x1edac + "BusinessLogic"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_0002cb28)(this,param_1);
+  return;
+}
+
