@@ -548,7 +548,7 @@ def main():
                 # Kind of the first instruction reading reg from b on, or ('spill', fp offset).
                 kind = None
                 steps = 0
-                while b < fe and steps < 64:
+                while b < fe and steps < 256:
                     if b in data_words:
                         b += 4
                         continue
