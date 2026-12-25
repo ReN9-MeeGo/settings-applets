@@ -9,20 +9,26 @@ class InfoWidget : public MLabel
     Q_OBJECT
 
 public:
+    explicit InfoWidget(QGraphicsItem *parent = 0) :
+        MLabel(parent)
+    {
+        init();
+    }
+
     explicit InfoWidget(const QString &text, QGraphicsItem *parent = 0) :
         MLabel(parent)
     {
-        init(text);
+        init();
+        setText(text);
     }
 
 private:
-    void init(const QString &text)
+    void init()
     {
         setStyleName("CommonBodyTextInverted");
         setAlignment(Qt::AlignLeft);
         setWordWrap(true);
         setWrapMode(QTextOption::WordWrap);
-        setText(text);
     }
 };
 
