@@ -1,23 +1,26 @@
 #ifndef SIMWIDGET_H
 #define SIMWIDGET_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <DcpWidget>
 
+class HeaderWidget;
 class QGraphicsWidget;
+class SimLogic;
 
 class SimWidget : public DcpWidget    // sizeof 0x28
 {
     Q_OBJECT
 
 public:
-    explicit SimWidget(QGraphicsWidget *);
+    explicit SimWidget(QGraphicsWidget *parent = 0);
     virtual ~SimWidget() {}
+
+protected:
     virtual void retranslateUi();
 
 private:
-    // members: see notes
+    SimLogic *m_logic;         // 0x20
+    HeaderWidget *m_header;    // 0x24
 };
 
 #endif

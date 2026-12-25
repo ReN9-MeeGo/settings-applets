@@ -6,3 +6,5 @@ UNITS_END := 0x232a8
 MOC_START := 0x21bdc
 SHARED := ../common-cellular
 RPATH := /usr/lib
+EXTRA := dcpsim
+XDEFS := '-DM_LIBRARY_NAME="libsimapplet"'

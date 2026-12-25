@@ -1,8 +1,6 @@
 #ifndef SIMLOGIC_H
 #define SIMLOGIC_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <CellularQt/SIM>
 #include <QObject>
 #include <QString>
@@ -13,26 +11,29 @@ using namespace Cellular;
 using namespace Cellular::SIM;
 using namespace simlock;
 
+class QDBusInterface;
+class SimContainer;
+
+// The PIN query service of celluid.
 class PinQueryInterface : public QObject    // sizeof 0xc
 {
     Q_OBJECT
 
 public:
-    PinQueryInterface(const QString &, QObject *);
+    PinQueryInterface(const QString &service, QObject *parent = 0);
     virtual ~PinQueryInterface() {}
+
+    bool isValid();
+    void EnablePinQuery(bool enable);
+    void SimLockUnlock();
+    void ChangePinCode();
 
 signals:
     void PinQueryEnabled(int);
     void SimLockUnlockComplete(bool);
 
-public:
-    void isValid();    // ?
-    void EnablePinQuery(bool);    // ?
-    void SimLockUnlock();    // ?
-    void ChangePinCode();    // ?
-
 private:
-    // members: see notes
+    QDBusInterface *m_interface;    // 0x8
 };
 
 class SimLogic : public QObject    // sizeof 0x24
@@ -40,6 +41,7 @@ class SimLogic : public QObject    // sizeof 0x24
     Q_OBJECT
 
 public:
+    SimLogic(SimContainer *container, QObject *parent = 0);
     virtual ~SimLogic();
 
 signals:
@@ -57,7 +59,16 @@ private slots:
     void onSimLockUnlockComplete(bool success);
 
 private:
-    // members: see notes
+    QString errorText(SimChecker::Status status);
+
+    SimContainer *m_container;       // 0x8
+    SimChecker *m_simChecker;        // 0xc
+    SIMSecurity *m_simSecurity;      // 0x10
+    SIMLock *m_simLock;              // 0x14
+    PinQueryInterface *m_pinQuery;   // 0x18
+    SimChecker::Status m_status;     // 0x1c, -1 until known
+    bool m_locked;                   // 0x20
+    bool m_unlocking;                // 0x21
 };
 
 #endif
