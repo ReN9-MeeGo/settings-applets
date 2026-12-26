@@ -74,10 +74,11 @@ void SSIDScanningProcessPrivate::sendScanRequest()
         timer->start(ScanInterval);
     }
     InetSettingsModel settings;
-    int powerLevel = settings.wlanTxPower() == InetSettingsModel::TxPower10mw ? 4 : 8;
+    int powerLevel = settings.wlanTxPower() != InetSettingsModel::TxPower10mw ? 8 : 4;
     QByteArray name = ssid.toAscii();
     name.append('\0');
-    if (!dispatcher->callAsynchronous("scan", powerLevel, name)) {
+    const bool f = !dispatcher->callAsynchronous("scan", powerLevel, name);
+    if (f) {
         running = false;
         qWarning("Couldn't send scan request");
         emit q_ptr->error("Couldn't send scan request");
@@ -87,28 +88,29 @@ void SSIDScanningProcessPrivate::sendScanRequest()
 
 void SSIDScanningProcessPrivate::signalReceived(const QString &interface, const QString &signal, const QList<QVariant> &args)
 {
-    if (interface == "com.nokia.wlancond.signal" && signal == "scan_results") {
-        int count = args[0].toInt();
-        for (int i = 0; i < count; ++i) {
-            int index = 1 + i * ScanResultSize;
-            QString foundSsid;
-            QString foundBssid;
-            foundSsid = args[index].toString();
-            foundBssid = args[index + 1].toString();
-            args[index + 2].toInt();
-            args[index + 3].toUInt();
-            uint capabilities = args[index + 4].toUInt();
-            if (foundSsid == ssid) {
-                emit q_ptr->found(capabilities);
-                running = false;
-                return;
-            }
-        }
-        SimpleNotification::show("x-nokia.internet", QString(), qtTrId("qtn_conn_error_ssid_not_found"), QString());
-        qWarning() << "Unable to find the given SSID" << ssid;
-        emit q_ptr->error("Unable to find the given SSID");
-        running = false;
+    if (interface != "com.nokia.wlancond.signal" || signal != "scan_results") {
+        return;
     }
+    int count = args[0].toInt();
+    int index = 1;
+    for (int i = 0; i < count; ++i, index += ScanResultSize) {
+        QString foundSsid;
+        QString foundBssid;
+        foundSsid = args[index].toString();
+        foundBssid = args[index + 1].toString();
+        args[index + 2].toInt();
+        args[index + 3].toUInt();
+        uint capabilities = args[index + 4].toUInt();
+        if (foundSsid == ssid) {
+            emit q_ptr->found(capabilities);
+            running = false;
+            return;
+        }
+    }
+    SimpleNotification::show("x-nokia.internet", QString(), qtTrId("qtn_conn_error_ssid_not_found"));
+    qWarning() << "Unable to find the given SSID" << ssid;
+    emit q_ptr->error("Unable to find the given SSID");
+    running = false;
 }
 
 void SSIDScanningProcessPrivate::callReply(const QString &, const QList<QVariant> &, const QString &err)

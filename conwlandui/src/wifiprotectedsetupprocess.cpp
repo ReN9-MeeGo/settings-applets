@@ -106,7 +106,8 @@ void WifiProtectedSetupProcess::resetTimer()
 }
 
 WifiProtectedSetupProcessPrivate::WifiProtectedSetupProcessPrivate(WifiProtectedSetupProcess *q, QString iapId)
-    : unused(0),
+    : QObject(q),
+      unused(0),
       iapId(iapId),
       q_ptr(q),
       method(WifiProtectedSetupProcess::UnknownMethod),
@@ -194,15 +195,20 @@ WifiProtectedSetupProcessPrivate::~WifiProtectedSetupProcessPrivate()
 
 void WifiProtectedSetupProcessPrivate::start()
 {
-    if (method == WifiProtectedSetupProcess::PinMethod) {
+    switch (method) {
+    case WifiProtectedSetupProcess::PinMethod: {
         InternetAccessPointFactory factory;
         InternetAccessPoint iap;
         iap = factory.create(iapId);
         iap.setProperty("EAP_SIMPLE_CONFIG_device_password", pinCode);
-    } else if (method == WifiProtectedSetupProcess::UnknownMethod) {
+        break;
+    }
+    case WifiProtectedSetupProcess::UnknownMethod:
         errorMessage = "Unknown WPS method";
         emit error();
         return;
+    default:
+        break;
     }
     if (!QDBusConnection::systemBus().connect("", "/com/nokia/eap/signal", "com.nokia.eap.signal", "wps_success", "as",
                                               this, SLOT(eapSuccess(QStringList)))) {
@@ -224,21 +230,26 @@ void WifiProtectedSetupProcessPrivate::scanCompleted()
 {
     InternetAccessPointFactory factory;
     InternetAccessPoint iap;
+    int row = 0;
     int strength = 0;
-    for (int row = 0; row < connectionModel->rowCount(); ++row) {
+    for (; row < connectionModel->rowCount(); ++row) {
         ScanResult result = connectionModel->connectionsAt(row)[0];
-        int resultStrength = connectionModel->data(connectionModel->index(row, ConnectionModel::SignalStrengthColumn)).toInt();
-        if (result.isSaved() && resultStrength > strength && iapIds.contains(QString::fromAscii(result.id()))) {
-            strength = resultStrength;
-            iap = factory.create(result);
+        QModelIndex index = connectionModel->index(row, ConnectionModel::SignalStrengthColumn);
+        int resultStrength = connectionModel->data(index).toInt();
+        if (result.isSaved() && resultStrength > strength) {
+            QString id = QString::fromAscii(result.id());
+            if (iapIds.contains(id)) {
+                strength = resultStrength;
+                iap = factory.create(result);
+            }
         }
     }
-    if (iap.isValid()) {
-        connectionProcess->addInternetAccessPoint(iap);
-        emit connectionSelected();
-    } else {
+    if (!iap.isValid()) {
         emit error();
+        return;
     }
+    connectionProcess->addInternetAccessPoint(iap);
+    emit connectionSelected();
 }
 
 void WifiProtectedSetupProcessPrivate::connectionFinished()
@@ -259,7 +270,7 @@ void WifiProtectedSetupProcessPrivate::cleanup()
 {
     if (q_ptr->state() != WifiProtectedSetupProcess::Finished) {
         QDBusInterface icd(ICD_DBUS_API_INTERFACE, ICD_DBUS_API_PATH, ICD_DBUS_API_INTERFACE, QDBusConnection::systemBus());
-        icd.call(ICD_DBUS_API_DISCONNECT_REQ, (uint) ICD_CONNECTION_FLAG_UI_EVENT);
+        icd.call(QDBus::NoBlock, ICD_DBUS_API_DISCONNECT_REQ, (uint) ICD_CONNECTION_FLAG_UI_EVENT);
     }
     QDBusConnection::systemBus().disconnect("", "/com/nokia/eap/signal", "com.nokia.eap.signal", "wps_success",
                                             this, SLOT(eapSuccess(QStringList)));
@@ -279,7 +290,7 @@ void WifiProtectedSetupProcessPrivate::updateSeconds()
 void WifiProtectedSetupProcessPrivate::wpsTimeout()
 {
     errorMessage = "WPS timeout";
-    SimpleNotification::show("x-nokia.internet", QString(), qtTrId("qtn_conn_error_ic_failed_network"), QString());
+    SimpleNotification::show("x-nokia.internet", QString(), qtTrId("qtn_conn_error_ic_failed_network"));
     emit wpsTimeoutSignal();
 }
 

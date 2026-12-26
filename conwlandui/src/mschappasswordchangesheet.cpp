@@ -25,8 +25,12 @@ public:
 public slots:
     void checkCredentials()
     {
-        bool empty = oldPassword->text().isEmpty() || newPassword->text().isEmpty() || verifyPassword->text().isEmpty();
-        q_ptr->setAcceptEnabled(!empty);
+        MschapPasswordChangeSheet *q = q_ptr;
+        if (oldPassword->text().isEmpty() || newPassword->text().isEmpty() || verifyPassword->text().isEmpty()) {
+            q->setAcceptEnabled(false);
+        } else {
+            q->setAcceptEnabled(true);
+        }
     }
 
 public:
@@ -43,11 +47,14 @@ public:
 void MschapPasswordChangeSheet::done(bool accepted)
 {
     if (accepted) {
-        if (d_ptr->oldPassword->text() != d_ptr->password) {
+        QString oldPassword = d_ptr->oldPassword->text();
+        if (oldPassword != d_ptr->password) {
             SimpleInformationBanner::show(qtTrId("qtn_conn_error_incorrect_old_password"));
             return;
         }
-        if (d_ptr->newPassword->text() != d_ptr->verifyPassword->text()) {
+        QString newPassword = d_ptr->newPassword->text();
+        QString verifyPassword = d_ptr->verifyPassword->text();
+        if (newPassword != verifyPassword) {
             SimpleInformationBanner::show(qtTrId("qtn_conn_error_password_match"));
             return;
         }

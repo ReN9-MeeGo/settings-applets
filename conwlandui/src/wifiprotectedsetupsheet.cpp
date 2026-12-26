@@ -54,17 +54,21 @@ public:
 
 void WifiProtectedSetupSheet::done(bool result)
 {
+    WifiProtectedSetupSheetPrivate *d = d_ptr;
     if (result) {
-        if (d_ptr->process->state() != WifiProtectedSetupProcess::NotStarted) {
-            d_ptr->process->resetTimer();
-        } else if (d_ptr->process->method() == WifiProtectedSetupProcess::PushButtonMethod) {
-            d_ptr->process->start();
+        if (d->process->state() != WifiProtectedSetupProcess::NotStarted) {
+            d->process->resetTimer();
+            d->activateProgressBar();
+            return;
+        }
+        if (d->process->method() == WifiProtectedSetupProcess::PushButtonMethod) {
+            d->process->start();
             SimpleSheet::done(true);
         }
-        d_ptr->activateProgressBar();
+        d->activateProgressBar();
     } else {
-        if (d_ptr->process->state() != WifiProtectedSetupProcess::NotStarted) {
-            d_ptr->process->abort();
+        if (d->process->state() != WifiProtectedSetupProcess::NotStarted) {
+            d->process->abort();
         }
         SimpleSheet::done(false);
     }
@@ -168,9 +172,10 @@ void WifiProtectedSetupSheetPrivate::connecting(const InternetAccessPoint &)
 
 WifiProtectedSetupSheet::~WifiProtectedSetupSheet()
 {
-    if (d_ptr->watcher) {
-        delete d_ptr->watcher;
-        d_ptr->watcher = 0;
+    WifiProtectedSetupSheetPrivate *d = d_ptr;
+    if (d->watcher) {
+        delete d->watcher;
+        d->watcher = 0;
     }
 }
 
