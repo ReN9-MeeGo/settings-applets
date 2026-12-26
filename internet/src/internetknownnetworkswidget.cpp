@@ -15,20 +15,13 @@
 
 namespace ConnUi {
 
-InternetKnownNetworksWidget::InternetKnownNetworksWidget(InternetApplet *applet, QGraphicsWidget *parent)
-    : DcpWidget(parent),
-      applet(applet),
-      model(0),
-      list(0),
-      connectionProcess(applet->findChild<ConnectionProcess *>()),
-      listPolicy(0),
-      emptyPolicy(0)
-{
-    initWidget();
-}
-
 InternetKnownNetworksWidget::~InternetKnownNetworksWidget()
 {
+}
+
+QString InternetKnownNetworksWidget::title() const
+{
+    return qtTrId("qtn_conn_known_networks");
 }
 
 void InternetKnownNetworksWidget::initWidget()
@@ -107,11 +100,6 @@ void InternetKnownNetworksWidget::initWidget()
     modelUpdated();
 }
 
-QString InternetKnownNetworksWidget::title() const
-{
-    return qtTrId("qtn_conn_known_networks");
-}
-
 void InternetKnownNetworksWidget::modelUpdated()
 {
     if (model->rowCount() <= 0) {
@@ -131,6 +119,18 @@ void InternetKnownNetworksWidget::internetAccessPointSelected()
         }
         applet->launchEditor(accessPoint.id());
     }
+}
+
+InternetKnownNetworksWidget::InternetKnownNetworksWidget(InternetApplet *applet, QGraphicsWidget *parent)
+    : DcpWidget(parent),
+      applet(applet),
+      model(0),
+      list(0),
+      connectionProcess(applet->findChild<ConnectionProcess *>()),
+      listPolicy(0),
+      emptyPolicy(0)
+{
+    initWidget();
 }
 
 void InternetKnownNetworksWidget::internetAccessPointConnectSelected()
@@ -169,19 +169,6 @@ void InternetKnownNetworksWidget::internetAccessPointDisconnectSelected()
     }
 }
 
-void InternetKnownNetworksWidget::changeToManualDialogFinished(int result)
-{
-    QList<InternetAccessPoint> selected = list->selectedInternetAccessPoints();
-    if (selected.count() < 1) {
-        return;
-    }
-    InternetAccessPoint iap = selected[0];
-    if (result == M::OkButton) {
-        iap.setProperty("autoconnect", false);
-        iap.disconnect();
-    }
-}
-
 void InternetKnownNetworksWidget::connectionError(const QString &error)
 {
     qWarning("Unable to connect IAP: %s", error.toUtf8().constData());
@@ -198,6 +185,19 @@ void InternetKnownNetworksWidget::editorStartedConnecting()
 InternetAccessPoint InternetKnownNetworksWidget::selectedInternetAccessPoint() const
 {
     return accessPoint;
+}
+
+void InternetKnownNetworksWidget::changeToManualDialogFinished(int result)
+{
+    QList<InternetAccessPoint> selected = list->selectedInternetAccessPoints();
+    if (selected.count() < 1) {
+        return;
+    }
+    InternetAccessPoint iap = selected[0];
+    if (result == M::OkButton) {
+        iap.setProperty("autoconnect", false);
+        iap.disconnect();
+    }
 }
 
 }

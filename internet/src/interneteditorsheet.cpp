@@ -10,72 +10,6 @@
 
 namespace ConnUi {
 
-InternetEditorSheet::InternetEditorSheet(InternetAccessPoint iap, InternetAccessPointEditorInterface *editor)
-    : editor(0),
-      editorWidget(0),
-      watcher(0),
-      isConnected(false),
-      changedToManual(false),
-      forgotten(false)
-{
-    setStyleName("Inverted");
-    setAcceptLabel(qtTrId("qtn_comm_save"));
-    setRejectLabel(qtTrId("qtn_comm_cancel"));
-    setEditor(editor);
-    setInternetAccessPoint(iap);
-}
-
-InternetEditorSheet::~InternetEditorSheet()
-{
-    reject();
-    delete watcher;
-}
-
-void InternetEditorSheet::setEditor(InternetAccessPointEditorInterface *newEditor)
-{
-    if (newEditor) {
-        setTitle(newEditor->editorTitle());
-    }
-    editor = newEditor;
-    connect(editor, SIGNAL(forgetActivated()), this, SLOT(forgetActivated()));
-    connect(editor, SIGNAL(advancedSettingsActivated()), this, SLOT(advancedSettingsActivated()));
-    connect(editor, SIGNAL(mandatoryValuesProvidedChanged(bool)), this, SLOT(setAcceptEnabled(bool)));
-    setAcceptEnabled(editor->mandatoryValuesProvided());
-}
-
-void InternetEditorSheet::setInternetAccessPoint(const InternetAccessPoint &iap)
-{
-    if (accessPoint == iap) {
-        return;
-    }
-    accessPoint = iap;
-    savedProperties = iap.properties();
-    delete watcher;
-    if (advancedSheet) {
-        advancedSheet->reject();
-    }
-    watcher = new ConnectionWatcher(accessPoint);
-    connect(watcher, SIGNAL(connecting(InternetAccessPoint)), this, SLOT(connecting(InternetAccessPoint)));
-    connect(watcher, SIGNAL(connected(InternetAccessPoint)), this, SLOT(connected(InternetAccessPoint)));
-    connect(watcher, SIGNAL(disconnecting(InternetAccessPoint)), this, SLOT(disconnecting(InternetAccessPoint)));
-    initWidget();
-}
-
-void InternetEditorSheet::initWidget()
-{
-    if (!editor) {
-        return;
-    }
-    if (advancedSheet) {
-        advancedSheet->reject();
-    }
-    if (editorWidget) {
-        editorWidget->close();
-    }
-    editorWidget = editor->editorWidget(this);
-    setContent(new DialogHelperWidget(editorWidget));
-}
-
 void InternetEditorSheet::accept()
 {
     if (advancedSheet) {
@@ -103,6 +37,32 @@ void InternetEditorSheet::accept()
     SimpleSheet::accept();
 }
 
+InternetEditorSheet::InternetEditorSheet(InternetAccessPoint iap, InternetAccessPointEditorInterface *editor)
+    : editor(0),
+      editorWidget(0),
+      watcher(0),
+      isConnected(false),
+      changedToManual(false),
+      forgotten(false)
+{
+    setStyleName("Inverted");
+    setAcceptLabel(qtTrId("qtn_comm_save"));
+    setRejectLabel(qtTrId("qtn_comm_cancel"));
+    setEditor(editor);
+    setInternetAccessPoint(iap);
+}
+
+void InternetEditorSheet::connecting(const InternetAccessPoint &)
+{
+    isConnected = true;
+}
+
+InternetEditorSheet::~InternetEditorSheet()
+{
+    reject();
+    delete watcher;
+}
+
 void InternetEditorSheet::reject()
 {
     if (isRejected() || forgotten) {
@@ -114,6 +74,43 @@ void InternetEditorSheet::reject()
     accessPoint.setProperties(savedProperties);
     SimpleSheet::reject();
     disappear();
+}
+
+void InternetEditorSheet::changeToManualDialogFinished(int result)
+{
+    if (result == M::OkButton) {
+        changedToManual = true;
+        accessPoint.setProperty("autoconnect", false);
+        accessPoint.disconnect();
+        accept();
+    }
+}
+
+void InternetEditorSheet::setEditor(InternetAccessPointEditorInterface *newEditor)
+{
+    if (newEditor) {
+        setTitle(newEditor->editorTitle());
+    }
+    editor = newEditor;
+    connect(editor, SIGNAL(forgetActivated()), this, SLOT(forgetActivated()));
+    connect(editor, SIGNAL(advancedSettingsActivated()), this, SLOT(advancedSettingsActivated()));
+    connect(editor, SIGNAL(mandatoryValuesProvidedChanged(bool)), this, SLOT(setAcceptEnabled(bool)));
+    setAcceptEnabled(editor->mandatoryValuesProvided());
+}
+
+void InternetEditorSheet::initWidget()
+{
+    if (!editor) {
+        return;
+    }
+    if (advancedSheet) {
+        advancedSheet->reject();
+    }
+    if (editorWidget) {
+        editorWidget->close();
+    }
+    editorWidget = editor->editorWidget(this);
+    setContent(new DialogHelperWidget(editorWidget));
 }
 
 void InternetEditorSheet::forgetActivated()
@@ -133,6 +130,24 @@ void InternetEditorSheet::forgetActivated()
     }
 }
 
+void InternetEditorSheet::setInternetAccessPoint(const InternetAccessPoint &iap)
+{
+    if (accessPoint == iap) {
+        return;
+    }
+    accessPoint = iap;
+    savedProperties = iap.properties();
+    delete watcher;
+    if (advancedSheet) {
+        advancedSheet->reject();
+    }
+    watcher = new ConnectionWatcher(accessPoint);
+    connect(watcher, SIGNAL(connecting(InternetAccessPoint)), this, SLOT(connecting(InternetAccessPoint)));
+    connect(watcher, SIGNAL(connected(InternetAccessPoint)), this, SLOT(connected(InternetAccessPoint)));
+    connect(watcher, SIGNAL(disconnecting(InternetAccessPoint)), this, SLOT(disconnecting(InternetAccessPoint)));
+    initWidget();
+}
+
 void InternetEditorSheet::advancedSettingsActivated()
 {
     if (editor->validate(false, false) != InternetAccessPointEditorInterface::Valid) {
@@ -144,21 +159,6 @@ void InternetEditorSheet::advancedSettingsActivated()
     }
     advancedSheet = new AdvancedSettingsSheet(accessPoint, editor);
     advancedSheet->appear(MSceneWindow::DestroyWhenDone);
-}
-
-void InternetEditorSheet::changeToManualDialogFinished(int result)
-{
-    if (result == M::OkButton) {
-        changedToManual = true;
-        accessPoint.setProperty("autoconnect", false);
-        accessPoint.disconnect();
-        accept();
-    }
-}
-
-void InternetEditorSheet::connecting(const InternetAccessPoint &)
-{
-    isConnected = true;
 }
 
 void InternetEditorSheet::connected(const InternetAccessPoint &)

@@ -10,6 +10,54 @@
 
 namespace ConnUi {
 
+void AdvancedSettingsSheet::accept()
+{
+    if (editor) {
+        if (!validateSettings()) {
+            return;
+        }
+        if (proxyEditor) {
+            accessPoint.setProperties(proxyEditor->properties());
+        }
+        if (addressEditor) {
+            accessPoint.setProperties(addressEditor->properties());
+        }
+        editor->saveChanges();
+    }
+    SimpleSheet::accept();
+    disappear();
+}
+
+AdvancedSettingsSheet::~AdvancedSettingsSheet()
+{
+}
+
+bool AdvancedSettingsSheet::validateSettings()
+{
+    InternetAccessPointEditorInterface::ValidationResult result = editor->validateAdvancedSettings(false);
+    if (result == InternetAccessPointEditorInterface::CannotSave) {
+        MMessageBox messageBox(qtTrId("qtn_conn_error_cant_save"), qtTrId("qtn_conn_error_cant_save_info"),
+                               M::YesButton | M::NoButton);
+        messageBox.exec();
+        if (messageBox.result() == M::OkButton || messageBox.result() == M::YesButton) {
+            reject();
+        }
+        return false;
+    } else if (result == InternetAccessPointEditorInterface::Invalid) {
+        return false;
+    }
+    if (addressEditor) {
+        return addressEditor->isValid();
+    }
+    return true;
+}
+
+void AdvancedSettingsSheet::reject()
+{
+    SimpleSheet::reject();
+    disappear();
+}
+
 AdvancedSettingsSheet::AdvancedSettingsSheet(const InternetAccessPoint &iap,
                                              InternetAccessPointEditorInterface *editor)
     : accessPoint(iap),
@@ -22,10 +70,6 @@ AdvancedSettingsSheet::AdvancedSettingsSheet(const InternetAccessPoint &iap,
     setAcceptLabel(qtTrId("qtn_comm_command_done"));
     setRejectLabel(qtTrId("qtn_comm_cancel"));
     initWidget();
-}
-
-AdvancedSettingsSheet::~AdvancedSettingsSheet()
-{
 }
 
 void AdvancedSettingsSheet::initWidget()
@@ -47,50 +91,6 @@ void AdvancedSettingsSheet::initWidget()
         layout->addItem(widget);
     }
     setContent(new DialogHelperWidget(content));
-}
-
-void AdvancedSettingsSheet::accept()
-{
-    if (editor) {
-        if (!validateSettings()) {
-            return;
-        }
-        if (proxyEditor) {
-            accessPoint.setProperties(proxyEditor->properties());
-        }
-        if (addressEditor) {
-            accessPoint.setProperties(addressEditor->properties());
-        }
-        editor->saveChanges();
-    }
-    SimpleSheet::accept();
-    disappear();
-}
-
-void AdvancedSettingsSheet::reject()
-{
-    SimpleSheet::reject();
-    disappear();
-}
-
-bool AdvancedSettingsSheet::validateSettings()
-{
-    InternetAccessPointEditorInterface::ValidationResult result = editor->validateAdvancedSettings(false);
-    if (result == InternetAccessPointEditorInterface::CannotSave) {
-        MMessageBox messageBox(qtTrId("qtn_conn_error_cant_save"), qtTrId("qtn_conn_error_cant_save_info"),
-                               M::YesButton | M::NoButton);
-        messageBox.exec();
-        if (messageBox.result() == M::OkButton || messageBox.result() == M::YesButton) {
-            reject();
-        }
-        return false;
-    } else if (result == InternetAccessPointEditorInterface::Invalid) {
-        return false;
-    }
-    if (addressEditor) {
-        return addressEditor->isValid();
-    }
-    return true;
 }
 
 }

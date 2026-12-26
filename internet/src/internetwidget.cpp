@@ -18,18 +18,6 @@
 
 namespace ConnUi {
 
-InternetWidget::InternetWidget(InternetApplet *applet, QGraphicsWidget *parent)
-    : DcpWidget(parent),
-      applet(applet),
-      watcher(0)
-{
-    initWidget();
-}
-
-InternetWidget::~InternetWidget()
-{
-}
-
 void InternetWidget::initWidget()
 {
     watcher = new ConnectionWatcher(this);
@@ -78,38 +66,10 @@ void InternetWidget::initWidget()
     layout->setSpacing(0);
 }
 
-QString InternetWidget::title() const
-{
-    return qtTrId("qtn_conn_ic");
-}
-
-void InternetWidget::openKnownNetworks()
-{
-    emit changeWidget(InternetApplet::KnownNetworksPage);
-}
-
-void InternetWidget::openDataCounters()
-{
-    emit changeWidget(InternetApplet::DataCounterPage);
-}
-
-void InternetWidget::openCreateNewConnection()
-{
-    applet->newConnectionWindow()->appear(MSceneWindow::DestroyWhenDone);
-}
-
 void InternetWidget::connected(const InternetAccessPoint &iap)
 {
     accessPoint = iap;
     connectButton->setText(qtTrId("qtn_conn_disconnect"));
-}
-
-void InternetWidget::disconnected(const InternetAccessPoint &iap)
-{
-    if (!iap.isValid() || iap == accessPoint) {
-        accessPoint = InternetAccessPoint();
-        connectButton->setText(qtTrId("qtn_conn_connect"));
-    }
 }
 
 void InternetWidget::connectButtonClicked()
@@ -127,6 +87,41 @@ void InternetWidget::connectButtonClicked()
     }
 }
 
+InternetWidget::InternetWidget(InternetApplet *applet, QGraphicsWidget *parent)
+    : DcpWidget(parent),
+      applet(applet),
+      watcher(0)
+{
+    initWidget();
+}
+
+QString InternetWidget::title() const
+{
+    return qtTrId("qtn_conn_ic");
+}
+
+InternetWidget::~InternetWidget()
+{
+}
+
+void InternetWidget::disconnected(const InternetAccessPoint &iap)
+{
+    if (!iap.isValid() || iap == accessPoint) {
+        accessPoint = InternetAccessPoint();
+        connectButton->setText(qtTrId("qtn_conn_connect"));
+    }
+}
+
+void InternetWidget::openKnownNetworks()
+{
+    emit changeWidget(InternetApplet::KnownNetworksPage);
+}
+
+void InternetWidget::openCreateNewConnection()
+{
+    applet->newConnectionWindow()->appear(MSceneWindow::DestroyWhenDone);
+}
+
 void InternetWidget::changeToManualDialogFinished(int result)
 {
     if (accessPoint.isValid() && result == M::OkButton) {
@@ -142,6 +137,11 @@ void InternetWidget::openSelectConnectionDialog()
     QDBusInterface icd2(ICD_DBUS_API_INTERFACE, ICD_DBUS_API_PATH, ICD_DBUS_API_INTERFACE,
                         QDBusConnection::systemBus());
     icd2.call(ICD_DBUS_API_SELECT_REQ, (uint)ICD_CONNECTION_FLAG_UI_EVENT);
+}
+
+void InternetWidget::openDataCounters()
+{
+    emit changeWidget(InternetApplet::DataCounterPage);
 }
 
 }

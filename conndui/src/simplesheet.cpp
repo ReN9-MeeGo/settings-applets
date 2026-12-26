@@ -12,6 +12,43 @@
 
 namespace ConnUi {
 
+QString SimpleSheet::acceptLabel() const
+{
+    Q_D(const SimpleSheet);
+    return d->header && d->header->positiveAction() ? d->header->positiveAction()->text() : QString();
+}
+
+SimpleSheetPrivate::~SimpleSheetPrivate()
+{
+    disappeared();
+}
+
+void SimpleSheetPrivate::disappeared()
+{
+    Q_Q(SimpleSheet);
+    if (!accepted && !rejected) {
+        q->reject();
+    }
+}
+
+void SimpleSheet::setTitle(const QString &title)
+{
+    Q_D(SimpleSheet);
+    d->title = title;
+    if (d->titleLabel) {
+        d->titleLabel->setText(d->title);
+    } else {
+        d->createTitleLabel();
+        d->createCentralWidget();
+    }
+}
+
+QString SimpleSheet::title() const
+{
+    Q_D(const SimpleSheet);
+    return d->title;
+}
+
 SimpleSheetPrivate::SimpleSheetPrivate(SimpleSheet *qq)
     : QObject(qq),
       q_ptr(qq),
@@ -28,31 +65,6 @@ SimpleSheetPrivate::SimpleSheetPrivate(SimpleSheet *qq)
     connect(q, SIGNAL(sceneWindowStateChanged(MSceneWindow::SceneWindowState, MSceneWindow::SceneWindowState)),
             this, SLOT(setStyleNames()));
     connect(q, SIGNAL(disappeared()), this, SLOT(disappeared()));
-}
-
-SimpleSheetPrivate::~SimpleSheetPrivate()
-{
-    disappeared();
-}
-
-void SimpleSheetPrivate::createHeader()
-{
-    Q_Q(SimpleSheet);
-    header = new MBasicSheetHeader(q);
-    setStyleNames();
-    q->setHeaderWidget(header);
-}
-
-void SimpleSheetPrivate::createTitleLabel()
-{
-    delete titleLabel;
-    titleLabel = new MLabel;
-    titleLabel->setTextElide(true);
-    titleLabel->setText(title);
-    setStyleNames();
-    if (layout) {
-        layout->insertItem(0, titleLabel);
-    }
 }
 
 void SimpleSheetPrivate::createCentralWidget()
@@ -75,47 +87,6 @@ void SimpleSheetPrivate::createCentralWidget()
     q->setCentralWidget(viewport);
 }
 
-void SimpleSheetPrivate::setStyleNames()
-{
-    Q_Q(SimpleSheet);
-    if (q->styleName().endsWith("Inverted")) {
-        if (titleLabel) {
-            titleLabel->setStyleName("CommonHeaderInverted");
-        }
-        if (header) {
-            header->setStyleName("Inverted");
-        }
-        MPannableViewport *viewport = qobject_cast<MPannableViewport *>(q->centralWidget());
-        if (viewport && viewport->positionIndicator()) {
-            viewport->positionIndicator()->setStyleName("CommonPositionIndicatorInverted");
-        }
-    } else {
-        if (titleLabel) {
-            titleLabel->setStyleName("CommonHeader");
-        }
-    }
-}
-
-void SimpleSheetPrivate::disappeared()
-{
-    Q_Q(SimpleSheet);
-    if (!accepted && !rejected) {
-        q->reject();
-    }
-}
-
-SimpleSheet::SimpleSheet()
-    : MSheet(),
-      d_ptr(new SimpleSheetPrivate(this))
-{
-    setStatusBarVisibleInSystemwide(true);
-}
-
-SimpleSheet::~SimpleSheet()
-{
-    delete d_ptr;
-}
-
 void SimpleSheet::setAcceptLabel(const QString &label)
 {
     Q_D(SimpleSheet);
@@ -132,10 +103,9 @@ void SimpleSheet::setAcceptLabel(const QString &label)
     action->setText(label);
 }
 
-QString SimpleSheet::acceptLabel() const
+SimpleSheet::~SimpleSheet()
 {
-    Q_D(const SimpleSheet);
-    return d->header && d->header->positiveAction() ? d->header->positiveAction()->text() : QString();
+    delete d_ptr;
 }
 
 void SimpleSheet::setRejectLabel(const QString &label)
@@ -159,6 +129,13 @@ QString SimpleSheet::rejectLabel() const
     return d->header && d->header->negativeAction() ? d->header->negativeAction()->text() : QString();
 }
 
+void SimpleSheet::setContent(QGraphicsWidget *content)
+{
+    Q_D(SimpleSheet);
+    d->content = content;
+    d->createCentralWidget();
+}
+
 void SimpleSheet::setProgressIndicatorVisible(bool visible)
 {
     Q_D(SimpleSheet);
@@ -175,57 +152,6 @@ bool SimpleSheet::isProgressIndicatorVisible() const
         return d->header->isProgressIndicatorVisible();
     }
     return false;
-}
-
-void SimpleSheet::setAcceptEnabled(bool enabled)
-{
-    Q_D(SimpleSheet);
-    d->acceptEnabled = enabled;
-    if (d->header) {
-        QAction *action = d->header->positiveAction();
-        if (action) {
-            // Twice in the original too.
-            action->setEnabled(d->acceptEnabled);
-            action->setEnabled(d->acceptEnabled);
-        }
-    }
-}
-
-bool SimpleSheet::isAcceptEnabled() const
-{
-    Q_D(const SimpleSheet);
-    if (d->header) {
-        QAction *action = d->header->positiveAction();
-        if (action) {
-            return action->isEnabled();
-        }
-    }
-    return false;
-}
-
-void SimpleSheet::setTitle(const QString &title)
-{
-    Q_D(SimpleSheet);
-    d->title = title;
-    if (d->titleLabel) {
-        d->titleLabel->setText(d->title);
-    } else {
-        d->createTitleLabel();
-        d->createCentralWidget();
-    }
-}
-
-QString SimpleSheet::title() const
-{
-    Q_D(const SimpleSheet);
-    return d->title;
-}
-
-void SimpleSheet::setContent(QGraphicsWidget *content)
-{
-    Q_D(SimpleSheet);
-    d->content = content;
-    d->createCentralWidget();
 }
 
 QGraphicsWidget *SimpleSheet::content() const
@@ -246,14 +172,30 @@ bool SimpleSheet::isRejected() const
     return d->rejected;
 }
 
-void SimpleSheet::accept()
+bool SimpleSheet::isAcceptEnabled() const
 {
-    done(true);
+    Q_D(const SimpleSheet);
+    if (d->header) {
+        QAction *action = d->header->positiveAction();
+        if (action) {
+            return action->isEnabled();
+        }
+    }
+    return false;
 }
 
-void SimpleSheet::reject()
+void SimpleSheet::setAcceptEnabled(bool enabled)
 {
-    done(false);
+    Q_D(SimpleSheet);
+    d->acceptEnabled = enabled;
+    if (d->header) {
+        QAction *action = d->header->positiveAction();
+        if (action) {
+            // Twice in the original too.
+            action->setEnabled(d->acceptEnabled);
+            action->setEnabled(d->acceptEnabled);
+        }
+    }
 }
 
 void SimpleSheet::done(bool accepted)
@@ -291,6 +233,64 @@ bool SimpleSheet::exec(MWindow *window)
         return d->accepted;
     }
     return false;
+}
+
+SimpleSheet::SimpleSheet()
+    : MSheet(),
+      d_ptr(new SimpleSheetPrivate(this))
+{
+    setStatusBarVisibleInSystemwide(true);
+}
+
+void SimpleSheetPrivate::createHeader()
+{
+    Q_Q(SimpleSheet);
+    header = new MBasicSheetHeader(q);
+    setStyleNames();
+    q->setHeaderWidget(header);
+}
+
+void SimpleSheetPrivate::createTitleLabel()
+{
+    delete titleLabel;
+    titleLabel = new MLabel;
+    titleLabel->setTextElide(true);
+    titleLabel->setText(title);
+    setStyleNames();
+    if (layout) {
+        layout->insertItem(0, titleLabel);
+    }
+}
+
+void SimpleSheetPrivate::setStyleNames()
+{
+    Q_Q(SimpleSheet);
+    if (q->styleName().endsWith("Inverted")) {
+        if (titleLabel) {
+            titleLabel->setStyleName("CommonHeaderInverted");
+        }
+        if (header) {
+            header->setStyleName("Inverted");
+        }
+        MPannableViewport *viewport = qobject_cast<MPannableViewport *>(q->centralWidget());
+        if (viewport && viewport->positionIndicator()) {
+            viewport->positionIndicator()->setStyleName("CommonPositionIndicatorInverted");
+        }
+    } else {
+        if (titleLabel) {
+            titleLabel->setStyleName("CommonHeader");
+        }
+    }
+}
+
+void SimpleSheet::accept()
+{
+    done(true);
+}
+
+void SimpleSheet::reject()
+{
+    done(false);
 }
 
 }

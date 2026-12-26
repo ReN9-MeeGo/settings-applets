@@ -13,3 +13,4 @@ XINC = -I$(I)/connsettings -I$(Q)/QtVersit -I$(I)/dbus-1.0 -I$(SYSROOT)/usr/lib/
 XFLAGS := -fno-exceptions -fvisibility=hidden -fvisibility-inlines-hidden
 XDEFS := -DCONNDUICOMMON_LIBRARY
 EXPORT := CONNDUICOMMON_EXPORT
+LDFLAGS := -Wl,--as-needed
