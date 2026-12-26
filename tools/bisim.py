@@ -266,7 +266,7 @@ class Side:
         m = s.get('M')
         while TAB[m][0] == 'st':
             _, z2, m2, a2, v = TAB[m]; b2, o2 = base(a2)
-            if a2 == a and z2 == z: return v
+            if a2 == a and z2 == z: return v if z == 4 or isc(v) else op('uxtb' if z == 1 else 'uxth', v, C(0))
             if b2 == 'S' or b2 != b or (o < o2 + z2 and o2 < o + z): break
             m = m2
         return mk('ld', z, a, m)
@@ -276,6 +276,8 @@ class Side:
             if z != 4: v = mk('ins', z, o & 3, s.get(o & ~3), v if not isc(v) else C(cv(v) & (1 << 8 * z) - 1))
             s.set(o & ~3, v); return
         if z != 4 and isc(v): v = C(cv(v) & (1 << 8 * z) - 1)
+        # the upper bits are not stored
+        while TAB[v][:2] in {1: (('op', 'uxtb'), ('op', 'uxth')), 2: (('op', 'uxth'),)}.get(z, ()): v = TAB[v][2]
         def put(m):
             if TAB[m][0] == 'st':
                 _, z2, m2, a2, v2 = TAB[m]; b2, o2 = base(a2)
