@@ -45,6 +45,16 @@ SimLogic::SimLogic(SimContainer *container, QObject *parent) :
     connect(m_pinQuery, SIGNAL(SimLockUnlockComplete(bool)), this, SLOT(onSimLockUnlockComplete(bool)));
 }
 
+void SimLogic::onUnlockRequested()
+{
+    TRACE;
+    if (m_pinQuery->isValid()) {
+        named(m_pinQuery, "SimLockUnlock")->SimLockUnlock();
+    } else {
+        qWarning() << Q_FUNC_INFO << "No interface to PIN query!";
+    }
+}
+
 void SimLogic::onPinQueryEnabled(int queryState)
 {
     TRACE << queryState;
@@ -56,13 +66,64 @@ void SimLogic::onPinQueryEnabled(int queryState)
     }
 }
 
-void SimLogic::onSimLockUnlockComplete(bool success)
+void SimLogic::onSimSecurityStatusComplete(SIMSecurity::PINQuery secState, SIMError error)
 {
-    TRACE << success;
-    m_unlocking = success;
-    if (success)
-        m_simLock->simLockStatus();
-    emit setSpinner(m_unlocking);
+    TRACE << secState << error << "is locked:" << m_locked;
+    if (error != NoError) {
+        if (!(m_locked && error == Modem))
+            m_container->showErrorItem(qtTrId(DcpSim::SimErrorText));
+    } else {
+        m_container->showErrorItem("");
+        if (secState == SIMSecurity::Enabled) {
+            m_container->showPinRequestItem(true);
+            m_container->setPinRequestState(true);
+        } else if (secState == SIMSecurity::Disabled) {
+            m_container->showPinRequestItem(true);
+            m_container->setPinRequestState(false);
+        } else {
+            m_container->showErrorItem(qtTrId(DcpSim::SimErrorText));
+        }
+    }
+}
+
+SimLogic::~SimLogic()
+{
+    TRACE;
+}
+
+void SimLogic::onChangePinRequested()
+{
+    TRACE;
+    if (m_pinQuery->isValid()) {
+        named(m_pinQuery, "ChangePinCode")->ChangePinCode();
+    } else {
+        qWarning() << Q_FUNC_INFO << "No interface to PIN query!";
+    }
+}
+
+void SimLogic::onSimLockStatusComplete(SIMLock::SIMLockStatus status, SIMLock::SIMLockError error)
+{
+    TRACE << status << error;
+    if (m_status == SimChecker::CodeRequired) {
+        TRACE << "Don't show the unlock button because SIM is not activated -> celluid won't allow it";
+    } else if (error != SIMLock::NoError) {
+        m_container->showErrorItem(qtTrId(DcpSim::SimErrorText));
+    } else {
+        m_locked = status != 0 && status != 1;
+        m_container->showUnlockSimItem(m_locked);
+        if (m_status == SimChecker::Ready || m_status == SimChecker::SimLocked)
+            m_simSecurity->pinQueryState(SIMSecurity::PIN);
+    }
+}
+
+void SimLogic::onEnablePinRequested(bool toggleState)
+{
+    TRACE << toggleState;
+    if (m_pinQuery->isValid()) {
+        named(m_pinQuery, "EnablePinQuery")->EnablePinQuery(toggleState);
+    } else {
+        qWarning() << Q_FUNC_INFO << "No interface to PIN query!";
+    }
 }
 
 void SimLogic::onSimCheckerStatusChanged(SimChecker::Status status)
@@ -104,45 +165,6 @@ void SimLogic::onSimCheckerStatusChanged(SimChecker::Status status)
     m_simLock->simLockStatus();
 }
 
-QString SimLogic::errorText(SimChecker::Status status)
-{
-    TRACE << status;
-    QString text("");
-    switch (int(status)) {
-    case SimChecker::NoSim:
-        text = qtTrId(DcpSim::SimNotAvailableText);
-        break;
-    case SimChecker::CodeRequired:
-    case SimChecker::Ready:
-    case SimChecker::SimLocked:
-        break;
-    case SimChecker::Offline:
-        text = qtTrId(DcpSim::FlightModeText);
-        break;
-    case -1:
-    case SimChecker::Rejected:
-    case SimChecker::NotReady:
-        text = qtTrId(DcpSim::SimErrorText);
-        break;
-    }
-    return text;
-}
-
-void SimLogic::onSimLockStatusComplete(SIMLock::SIMLockStatus status, SIMLock::SIMLockError error)
-{
-    TRACE << status << error;
-    if (m_status == SimChecker::CodeRequired) {
-        TRACE << "Don't show the unlock button because SIM is not activated -> celluid won't allow it";
-    } else if (error != SIMLock::NoError) {
-        m_container->showErrorItem(qtTrId(DcpSim::SimErrorText));
-    } else {
-        m_locked = status != 0 && status != 1;
-        m_container->showUnlockSimItem(m_locked);
-        if (m_status == SimChecker::Ready || m_status == SimChecker::SimLocked)
-            m_simSecurity->pinQueryState(SIMSecurity::PIN);
-    }
-}
-
 void SimLogic::onActivationRequested()
 {
     TRACE;
@@ -153,56 +175,33 @@ void SimLogic::onActivationRequested()
         qWarning() << Q_FUNC_INFO << "No interface to PIN query!";
 }
 
-void SimLogic::onEnablePinRequested(bool toggleState)
+void SimLogic::onSimLockUnlockComplete(bool success)
 {
-    TRACE << toggleState;
-    if (m_pinQuery->isValid()) {
-        named(m_pinQuery, "EnablePinQuery")->EnablePinQuery(toggleState);
-    } else {
-        qWarning() << Q_FUNC_INFO << "No interface to PIN query!";
-    }
+    TRACE << success;
+    m_unlocking = success;
+    if (success)
+        m_simLock->simLockStatus();
+    emit setSpinner(m_unlocking);
 }
 
-void SimLogic::onUnlockRequested()
+QString SimLogic::errorText(SimChecker::Status status)
 {
-    TRACE;
-    if (m_pinQuery->isValid()) {
-        named(m_pinQuery, "SimLockUnlock")->SimLockUnlock();
-    } else {
-        qWarning() << Q_FUNC_INFO << "No interface to PIN query!";
+    TRACE << status;
+    QString text("");
+    switch (int(status)) {
+    case -1:
+    case SimChecker::Rejected:
+    case SimChecker::NotReady:
+        text = qtTrId(DcpSim::SimErrorText);
+        break;
+    case SimChecker::NoSim:
+        text = qtTrId(DcpSim::SimNotAvailableText);
+        break;
+    case SimChecker::Offline:
+        text = qtTrId(DcpSim::FlightModeText);
+        break;
+    default:
+        break;
     }
-}
-
-void SimLogic::onChangePinRequested()
-{
-    TRACE;
-    if (m_pinQuery->isValid()) {
-        named(m_pinQuery, "ChangePinCode")->ChangePinCode();
-    } else {
-        qWarning() << Q_FUNC_INFO << "No interface to PIN query!";
-    }
-}
-
-void SimLogic::onSimSecurityStatusComplete(SIMSecurity::PINQuery secState, SIMError error)
-{
-    TRACE << secState << error << "is locked:" << m_locked;
-    if (error == NoError) {
-        m_container->showErrorItem("");
-        if (secState == SIMSecurity::Enabled) {
-            m_container->showPinRequestItem(true);
-            m_container->setPinRequestState(true);
-        } else if (secState == SIMSecurity::Disabled) {
-            m_container->showPinRequestItem(true);
-            m_container->setPinRequestState(false);
-        } else {
-            m_container->showErrorItem(qtTrId(DcpSim::SimErrorText));
-        }
-    } else if (!(m_locked && error == Modem)) {
-        m_container->showErrorItem(qtTrId(DcpSim::SimErrorText));
-    }
-}
-
-SimLogic::~SimLogic()
-{
-    TRACE;
+    return text;
 }
