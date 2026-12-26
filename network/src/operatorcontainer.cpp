@@ -44,21 +44,6 @@ OperatorContainer::OperatorContainer(QGraphicsItem *parent) :
     }
 }
 
-OperatorContainer::~OperatorContainer()
-{
-    TRACE;
-    disconnect(this, 0, this, SLOT(selectOperatorFailed()));
-    reset();
-    m_operatorList->removeOperators();
-}
-
-void OperatorContainer::retranslateUi()
-{
-    TRACE;
-    if (m_operatorList && m_operatorList->count() == 1 && m_operatorList->selectionMode() == MList::NoSelection)
-        m_operatorList->updateEntry(0, OperatorEntry(qtTrId(DcpNetwork::NoAvailableNetworksText), "", "", ""));
-}
-
 void OperatorContainer::manualSelectionActivated()
 {
     TRACE;
@@ -67,13 +52,31 @@ void OperatorContainer::manualSelectionActivated()
     setSearching(true);
 }
 
-void OperatorContainer::automaticSelectionActivated()
+void OperatorContainer::setSearching(bool searching)
+{
+    TRACE << "old:" << m_searching << "vs." << searching;
+    if (m_searching != searching) {
+        m_searching = searching;
+        emit searchingOperators(searching);
+    }
+}
+
+void OperatorContainer::reset()
 {
     TRACE;
-    m_selected = -1;
-    m_showCurrent = false;
-    m_registration->selectOperator();
-    setSearching(false);
+    m_registration->reset();
+}
+
+void OperatorContainer::selectOperatorCanceled()
+{
+    TRACE;
+}
+
+bool OperatorContainer::manualMode()
+{
+    bool manual = m_registration->mode() == NetworkRegistration::Manual;
+    TRACE << manual;
+    return manual;
 }
 
 void OperatorContainer::availableOperatorsSuccess()
@@ -98,15 +101,19 @@ void OperatorContainer::availableOperatorsSuccess()
     retranslateUi();
 }
 
-void OperatorContainer::availableOperatorsFailed()
+void OperatorContainer::selectOperator(int index)
 {
-    TRACE;
-    populateNetworkList(QList<OperatorEntry>(), -1);
+    TRACE << index << "in" << m_operatorList->count();
+    m_registration->selectOperator(index);
+    m_operatorList->setSpinner(true, index);
 }
 
-void OperatorContainer::availableOperatorsCanceled()
+void OperatorContainer::automaticSelectionActivated()
 {
     TRACE;
+    m_selected = -1;
+    m_showCurrent = false;
+    m_registration->selectOperator();
     setSearching(false);
 }
 
@@ -123,27 +130,23 @@ void OperatorContainer::populateNetworkList(QList<OperatorEntry> operators, int 
     m_operatorList->insertOperators(selected, operators);
 }
 
-void OperatorContainer::setSearching(bool searching)
-{
-    TRACE << "old:" << m_searching << "vs." << searching;
-    if (m_searching != searching) {
-        m_searching = searching;
-        emit searchingOperators(searching);
-    }
-}
-
-void OperatorContainer::selectOperator(int index)
-{
-    TRACE << index << "in" << m_operatorList->count();
-    m_registration->selectOperator(index);
-    m_operatorList->setSpinner(true, index);
-}
-
-void OperatorContainer::selectOperatorSuccess()
+void OperatorContainer::retranslateUi()
 {
     TRACE;
-    m_selected = m_operatorList->selectedIndex();
-    m_operatorList->setSpinner(false, m_operatorList->selectedIndex());
+    if (m_operatorList && m_operatorList->count() == 1 && m_operatorList->selectionMode() == MList::NoSelection)
+        m_operatorList->updateEntry(0, OperatorEntry(qtTrId(DcpNetwork::NoAvailableNetworksText), "", "", ""));
+}
+
+void OperatorContainer::availableOperatorsCanceled()
+{
+    TRACE;
+    setSearching(false);
+}
+
+void OperatorContainer::availableOperatorsFailed()
+{
+    TRACE;
+    populateNetworkList(QList<OperatorEntry>(), -1);
 }
 
 void OperatorContainer::selectOperatorFailed()
@@ -159,20 +162,17 @@ void OperatorContainer::selectOperatorFailed()
     m_operatorList->select(m_selected);
 }
 
-void OperatorContainer::selectOperatorCanceled()
+void OperatorContainer::selectOperatorSuccess()
 {
     TRACE;
+    m_selected = m_operatorList->selectedIndex();
+    m_operatorList->setSpinner(false, m_operatorList->selectedIndex());
 }
 
-bool OperatorContainer::manualMode()
-{
-    bool manual = m_registration->mode() == NetworkRegistration::Manual;
-    TRACE << manual;
-    return manual;
-}
-
-void OperatorContainer::reset()
+OperatorContainer::~OperatorContainer()
 {
     TRACE;
-    m_registration->reset();
+    disconnect(this, 0, this, SLOT(selectOperatorFailed()));
+    reset();
+    m_operatorList->removeOperators();
 }

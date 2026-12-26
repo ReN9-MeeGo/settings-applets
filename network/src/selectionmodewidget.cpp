@@ -14,9 +14,15 @@ static inline QGraphicsLinearLayout *createLayout(QGraphicsLayoutItem *parent)
     return layout;
 }
 
-bool SelectionModeWidget::forcedMode()
+void SelectionModeWidget::retranslateUi()
 {
-    return forcedMode(m_registration->mode());
+    m_automaticButton->setText(qtTrId(DcpNetwork::AutomaticText));
+    m_manualButton->setText(qtTrId(DcpNetwork::ManualText));
+}
+
+bool SelectionModeWidget::manualMode()
+{
+    return m_registration->mode() == NetworkRegistration::Manual;
 }
 
 SelectionModeWidget::SelectionModeWidget(QGraphicsItem *parent) :
@@ -57,26 +63,31 @@ SelectionModeWidget::SelectionModeWidget(QGraphicsItem *parent) :
     retranslateUi();
 }
 
-bool SelectionModeWidget::manualMode()
+SelectionModeWidget::~SelectionModeWidget()
 {
-    return m_registration->mode() == NetworkRegistration::Manual;
+    TRACE;
 }
 
-void SelectionModeWidget::retranslateUi()
+void SelectionModeWidget::refresh()
 {
-    m_automaticButton->setText(qtTrId(DcpNetwork::AutomaticText));
-    m_manualButton->setText(qtTrId(DcpNetwork::ManualText));
+    TRACE << m_registration->mode();
+    doModeChanged(m_registration->mode());
 }
 
-void SelectionModeWidget::disableManualSelection(bool disable)
+bool SelectionModeWidget::forcedMode()
 {
-    TRACE << disable;
-    m_manualDisabled = disable;
+    return forcedMode(m_registration->mode());
 }
 
-bool SelectionModeWidget::forcedMode(int mode)
+void SelectionModeWidget::doButtonSelected(MButton *button)
 {
-    return mode == NetworkRegistration::UnknownMode || mode == NetworkRegistration::ForcedAutomatic;
+    TRACE << button->objectName();
+    if (button == m_manualButton && !forcedMode()) {
+        if (!m_manualDisabled)
+            emit manualSelected();
+    } else {
+        emit automaticSelected();
+    }
 }
 
 void SelectionModeWidget::doModeChanged(int mode)
@@ -92,24 +103,13 @@ void SelectionModeWidget::doModeChanged(int mode)
         emit automaticSelected();
 }
 
-SelectionModeWidget::~SelectionModeWidget()
+void SelectionModeWidget::disableManualSelection(bool disable)
 {
-    TRACE;
+    TRACE << disable;
+    m_manualDisabled = disable;
 }
 
-void SelectionModeWidget::doButtonSelected(MButton *button)
+bool SelectionModeWidget::forcedMode(int mode)
 {
-    TRACE << button->objectName();
-    if (button == m_manualButton && !forcedMode()) {
-        if (!m_manualDisabled)
-            emit manualSelected();
-    } else {
-        emit automaticSelected();
-    }
-}
-
-void SelectionModeWidget::refresh()
-{
-    TRACE << m_registration->mode();
-    doModeChanged(m_registration->mode());
+    return mode == NetworkRegistration::UnknownMode || mode == NetworkRegistration::ForcedAutomatic;
 }
