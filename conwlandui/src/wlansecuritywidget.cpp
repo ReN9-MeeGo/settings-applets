@@ -18,7 +18,6 @@
 #include <MLinearLayoutPolicy>
 #include <MSeparator>
 #include <MTextEdit>
-#include <QDebug>
 #include <QStringListModel>
 
 namespace ConnUi {
@@ -97,17 +96,21 @@ void WlanSecurityWidgetPrivate::propertyChanged(const QString &property)
             SimpleFrame *frame = qobject_cast<SimpleFrame *>(widgets[0]);
             if (frame) {
                 WepKeyTextEdit *edit = qobject_cast<WepKeyTextEdit *>(frame->content());
-                if (edit && manager->propertyValue(property).toString() != edit->text()) {
-                    edit->setText(manager->propertyValue(property).toString());
+                if (edit) {
+                    if (manager->propertyValue(property).toString() != edit->text()) {
+                        edit->setText(manager->propertyValue(property).toString());
+                    }
                 }
             }
         }
     } else if (property == "wlan_security") {
         securityModeChanged(manager->propertyValue(property).toString());
     } else if (property == "EAP_default_type") {
-        wpaEapTypeChanged(eap.valueToType(manager->propertyValue(property).toInt()));
+        QString type = eap.valueToType(manager->propertyValue(property).toInt());
+        wpaEapTypeChanged(type);
     } else if (property == "PEAP_tunneled_eap_type") {
-        wpaEapMethodChanged(eap.valueToMethod(manager->propertyValue(property).toInt()));
+        QString method = eap.valueToMethod(manager->propertyValue(property).toInt());
+        wpaEapMethodChanged(method);
     } else if (property == "EAP_GTC_identity") {
         manager->setPropertyValue("EAP_MSCHAPV2_username", manager->propertyValue("EAP_GTC_identity"));
     } else if (property == "EAP_MSCHAPV2_username") {
@@ -118,25 +121,29 @@ void WlanSecurityWidgetPrivate::propertyChanged(const QString &property)
         manager->setPropertyValue("EAP_GTC_passcode", manager->propertyValue("EAP_MSCHAPV2_password"));
     } else if (property == "WAPI_EC_CS_selected_ca_subject_common_name") {
         // The user certificates depend on the root certificate
-        userCertificateCombo->setCurrentIndex(-1);
+        userCertificateCombo->setCurrentIndex(0);
         manager->setPropertyValue("WAPI_EC_CS_selected_client_subject_common_name", QVariant());
-        userCertificates->setUserCertificateFilter(manager->propertyValue("WAPI_EC_CS_selected_ca_subject_common_name").toByteArray());
+        QByteArray root = manager->propertyValue("WAPI_EC_CS_selected_ca_subject_common_name").toByteArray();
+        userCertificates->setUserCertificateFilter(root);
         manager->bindEditor(userCertificateCombo, "WAPI_EC_CS_selected_client_subject_common_name", userCertificates, 1);
     }
 }
 
+// NONMATCHING: d_ptr->securityCombo is loaded before the test of index, not after it in both branches.
 void WlanSecurityWidget::networkModeChanged(bool adhoc)
 {
     int index = d_ptr->securityCombo->currentIndex();
     if (adhoc) {
         d_ptr->securityCombo->setItemModel(d_ptr->adhocModel);
+        MComboBox *combo = d_ptr->securityCombo;
         if (index > 1) {
-            d_ptr->securityCombo->setCurrentIndex(0);
+            // Ad hoc networks know only the first two methods
+            combo->setCurrentIndex(0);
             QString security;
             security = WLANProperties::SecurityValueNone;
             d_ptr->securityModeChanged(security);
         } else {
-            d_ptr->securityCombo->setCurrentIndex(index);
+            combo->setCurrentIndex(index);
         }
     } else {
         d_ptr->securityCombo->setItemModel(d_ptr->infrastructureModel);
@@ -146,12 +153,12 @@ void WlanSecurityWidget::networkModeChanged(bool adhoc)
 
 void WlanSecurityWidgetPrivate::securityModeChanged(const QString &mode)
 {
-    if (security == mode) {
+    if (mode == security) {
         return;
     }
     q_ptr->setVisible(false);
     foreach (MWidget *widget, widgets) {
-        layout->removeItem(widget);
+        layout->animatedDeleteItem(widget);
     }
     widgets.clear();
     keptWidgets.clear();
@@ -160,7 +167,8 @@ void WlanSecurityWidgetPrivate::securityModeChanged(const QString &mode)
         createOpenWidgets();
         singlePolicy->activate();
     } else if (security == WLANProperties::SecurityValueWep) {
-        createWepWidgets(manager->propertyValue("wlan_wepdefkey").toInt());
+        const int index = manager->propertyValue("wlan_wepdefkey").toInt();
+        createWepWidgets(index);
         singlePolicy->activate();
     } else if (security == WLANProperties::SecurityValueWpaPsk) {
         createWpaPskWidgets();
@@ -203,7 +211,7 @@ void WlanSecurityWidgetPrivate::createWapiPskWidgets()
         && manager->propertyValue("wapi_key_type").isValid()
         && manager->propertyValue("wapi_key_type").toInt() == 1) {
         wapiKeyEdit->setHexMode();
-        wapiKeyEdit->setText(manager->propertyValue("EAP_wpa_preshared_key").toByteArray().toHex());
+        wapiKeyEdit->setText(manager->propertyValue("EAP_wpa_preshared_key").toByteArray().toHex().constData());
     } else {
         wapiKeyEdit->setText(manager->propertyValue("EAP_wpa_preshared_key").toString());
     }
@@ -251,7 +259,7 @@ void WlanSecurityWidgetPrivate::createWpaPskWidgets()
         edit->setText(manager->propertyValue("EAP_wpa_preshared_passphrase").toString());
     } else if (manager->properties().contains("EAP_wpa_preshared_key")
                && manager->propertyValue("EAP_wpa_preshared_key").isValid()) {
-        edit->setText(manager->propertyValue("EAP_wpa_preshared_key").toByteArray().toHex());
+        edit->setText(manager->propertyValue("EAP_wpa_preshared_key").toByteArray().toHex().constData());
     }
     edit->setStyleName("CommonSingleInputFieldLabeled");
     edit->setObjectName("WpaPskEdit");
@@ -281,7 +289,8 @@ void WlanSecurityWidgetPrivate::createWpaEapWidgets()
     }
     addWidget(eapTypeCombo);
     createCertificateWidgets();
-    wpaEapTypeChanged(eap.valueToType(manager->propertyValue("EAP_default_type").toInt()));
+    QString type = eap.valueToType(manager->propertyValue("EAP_default_type").toInt());
+    wpaEapTypeChanged(type);
 }
 
 void WlanSecurityWidgetPrivate::wpaEapTypeChanged(const QString &type)
@@ -319,29 +328,31 @@ void WlanSecurityWidgetPrivate::createWpaEapMethodWidgets()
     } else {
         qWarning("Unable to create wpaEapMethodComboBox!");
     }
-    wpaEapMethodChanged(eap.valueToMethod(manager->propertyValue("PEAP_tunneled_eap_type").toInt()));
+    QString method = eap.valueToMethod(manager->propertyValue("PEAP_tunneled_eap_type").toInt());
+    wpaEapMethodChanged(method);
 }
 
 void WlanSecurityWidgetPrivate::wpaEapMethodChanged(const QString &method)
 {
-    if (security == WLANProperties::SecurityValueWpaEap && eapType != WlanWpaEap::TypeTls) {
-        q_ptr->setVisible(false);
-        keptWidgets.append(eapMethodCombo);
-        filterWidgets();
-        eapMethod = method;
-        if (eapMethod == WlanWpaEap::MethodEapGtc) {
-            createUsernameWidgets("EAP_GTC_identity");
-            createPromptWidgets();
-            createPasswordWidgets("EAP_GTC_passcode");
-        } else {
-            createUsernameWidgets("EAP_MSCHAPV2_username");
-            createPromptWidgets();
-            createPasswordWidgets("EAP_MSCHAPV2_password");
-        }
-        passwordVisible = true;
-        promptPasswordChanged(manager->propertyValue("EAP_MSCHAPV2_password_prompt").toBool());
-        q_ptr->setVisible(true);
+    if (security != WLANProperties::SecurityValueWpaEap || eapType == WlanWpaEap::TypeTls) {
+        return;
     }
+    q_ptr->setVisible(false);
+    keptWidgets.append(eapMethodCombo);
+    filterWidgets();
+    eapMethod = method;
+    if (eapMethod == WlanWpaEap::MethodEapGtc) {
+        createUsernameWidgets("EAP_GTC_identity");
+        createPromptWidgets();
+        createPasswordWidgets("EAP_GTC_passcode");
+    } else {
+        createUsernameWidgets("EAP_MSCHAPV2_username");
+        createPromptWidgets();
+        createPasswordWidgets("EAP_MSCHAPV2_password");
+    }
+    passwordVisible = true;
+    promptPasswordChanged(manager->propertyValue("EAP_MSCHAPV2_password_prompt").toBool());
+    q_ptr->setVisible(true);
 }
 
 void WlanSecurityWidgetPrivate::wepDefaultKeyChanged(int index)
@@ -349,7 +360,7 @@ void WlanSecurityWidgetPrivate::wepDefaultKeyChanged(int index)
     if (security == WLANProperties::SecurityValueWep) {
         q_ptr->setVisible(false);
         foreach (MWidget *widget, widgets) {
-            layout->removeItem(widget);
+            layout->animatedDeleteItem(widget);
         }
         widgets.clear();
         keptWidgets.clear();
@@ -470,8 +481,8 @@ void WlanSecurityWidgetPrivate::filterWidgets()
 {
     foreach (MWidget *widget, widgets) {
         if (!keptWidgets.contains(widget)) {
-            layout->removeItem(widget);
-            widgets.removeOne(widget);
+            layout->animatedDeleteItem(widget);
+            widgets.removeAt(widgets.indexOf(widget));
         }
     }
 }
@@ -496,10 +507,13 @@ WlanSecurityWidgetPrivate::WlanSecurityWidgetPrivate(WlanSecurityWidget *q)
       eapTypeCombo(0),
       eapMethodCombo(0),
       certificateCombo(0),
+      infrastructureModel(0),
+      adhocModel(0),
       security(WLANProperties::SecurityValueNone),
       pskMapper(0),
       wapiPskMapper(0),
       wapiKeyEdit(0),
+      passwordFrame(0),
       passwordVisible(false),
       rootCertificateCombo(0),
       rootCertificates(0),
@@ -510,16 +524,14 @@ WlanSecurityWidgetPrivate::WlanSecurityWidgetPrivate(WlanSecurityWidget *q)
 
 void WlanSecurityWidgetPrivate::wapiKeyTypeChanged(int modelIndex)
 {
-    if (security == WLANProperties::SecurityValueWapiPsk || security == WLANProperties::SecurityValueWapiCert) {
-        if (wapiKeyEdit) {
-            wapiKeyEdit->clear();
-            if (modelIndex == 1) {
-                wapiKeyEdit->setHexMode();
-            } else {
-                wapiKeyEdit->setAsciiMode();
-            }
-            wapiKeyEdit->setFocus();
+    if ((security == WLANProperties::SecurityValueWapiPsk || security == WLANProperties::SecurityValueWapiCert) && wapiKeyEdit) {
+        wapiKeyEdit->clear();
+        if (modelIndex == 1) {
+            wapiKeyEdit->setHexMode();
+        } else {
+            wapiKeyEdit->setAsciiMode();
         }
+        wapiKeyEdit->setFocus();
     }
 }
 
