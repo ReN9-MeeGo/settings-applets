@@ -8,6 +8,7 @@ XINC := -I$(CURDIR)/../datepicker2/src -I$(CURDIR)/../timepicker/src
 
 # textid has only data
 EXTRA := textid
+FIRST := textid
 
 XDEFS := '-DM_LIBRARY_NAME="libdatetimeapplet"'
 XFLAGS := -fno-strict-overflow

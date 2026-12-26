@@ -1,8 +1,6 @@
 #ifndef NETWORKCHECKER_H
 #define NETWORKCHECKER_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <CellularQt/NetworkCell>
 #include <QObject>
 
@@ -13,8 +11,11 @@ class NetworkChecker : public QObject    // sizeof 0x10
     Q_OBJECT
 
 public:
-    explicit NetworkChecker(QObject *);
+    explicit NetworkChecker(QObject *parent = 0);
     virtual ~NetworkChecker();
+
+    void clean();
+    bool isNetworkOn();
 
 signals:
     void networkStatus(bool networkOn);
@@ -22,13 +23,11 @@ signals:
 private slots:
     void servicesChanged(NetworkCell::Services flags);
 
-public:
-    void clean();    // ?
-    void init();    // ?
-    void isNetworkOn();    // ?
-
 private:
-    // members: see notes
+    void init();
+
+    NetworkCell *m_cell;    // 0x8
+    bool m_networkOn;       // 0xc
 };
 
 #endif

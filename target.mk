@@ -112,11 +112,12 @@ report: all
 	$(OBJDIFF) report generate -p . -o build/report.json
 	@python3 $(TOOLS)/report.py build/report.json $(V)
 
-# Link order = .text order of the original. EXTRA units have no code there, their strings
-# show the place: first, or behind the unit EXTRA_AFTER.
-O         = $(1:%=build/base/%.o)
-LIBOBJS  := $(if $(EXTRA_AFTER),,$(call O,$(EXTRA))) \
-            $(foreach u,$(UNITS),$(filter $(call O,$(u)),$(BASE)) $(if $(filter $(EXTRA_AFTER),$(u)),$(call O,$(EXTRA))))
+# Link order = .text order of the original; EXTRA units have no code there. They come last,
+# behind the unit U with `AFTER_U := unit` in config.mk, or first with `FIRST := unit`
+# (see the order of their strings).
+PLACED   := $(FIRST) $(foreach u,$(UNITS),$(AFTER_$(u)))
+LIBOBJS  := $(FIRST:%=build/base/%.o) $(foreach u,$(UNITS),$(filter build/base/$(u).o,$(BASE)) $(AFTER_$(u):%=build/base/%.o)) \
+  $(patsubst %,build/base/%.o,$(filter-out $(PLACED),$(EXTRA)))
 lib: build/$(LIB)
 build/$(LIB): $(BASE) $(TOOLS)/linklibs.py config.mk
 	@echo link $@

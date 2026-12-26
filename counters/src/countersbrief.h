@@ -1,8 +1,6 @@
 #ifndef COUNTERSBRIEF_H
 #define COUNTERSBRIEF_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <DcpBrief>
 #include <QString>
 
@@ -14,9 +12,6 @@ public:
     CountersBrief();
     virtual ~CountersBrief() {}
     virtual QString valueText() const;
-
-private:
-    // members: see notes
 };
 
 #endif

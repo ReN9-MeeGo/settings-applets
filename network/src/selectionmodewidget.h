@@ -1,21 +1,25 @@
 #ifndef SELECTIONMODEWIDGET_H
 #define SELECTIONMODEWIDGET_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
+#include <CellularQt/NetworkRegistration>
 #include <MWidgetController>
+
+using namespace Cellular;
 
 class MButton;
 class QGraphicsItem;
 
+// automatic and manual buttons
 class SelectionModeWidget : public MWidgetController    // sizeof 0x2c
 {
     Q_OBJECT
 
 public:
-    explicit SelectionModeWidget(QGraphicsItem *);
+    explicit SelectionModeWidget(QGraphicsItem *parent);
     virtual ~SelectionModeWidget();
+
     virtual void retranslateUi();
+    bool manualMode();
 
 signals:
     void manualSelected();
@@ -28,14 +32,15 @@ private slots:
     void doButtonSelected(MButton *);
     void doModeChanged(int mode);
 
-public:
-    void refresh();    // ?
-    void manualMode();    // ?
-    void forcedMode();    // ?
-    void forcedMode(int);    // ?
-
 private:
-    // members: see notes
+    void refresh();
+    bool forcedMode();
+    bool forcedMode(int mode);
+
+    NetworkRegistration *m_registration;    // 0x1c
+    MButton *m_automaticButton;             // 0x20
+    MButton *m_manualButton;                // 0x24
+    bool m_manualDisabled;                  // 0x28
 };
 
 #endif

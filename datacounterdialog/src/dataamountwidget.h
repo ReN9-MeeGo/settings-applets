@@ -1,30 +1,31 @@
 #ifndef DATAAMOUNTWIDGET_H
 #define DATAAMOUNTWIDGET_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <QString>
 #include "settingsitem.h"
 
-class QGraphicsItem;
-
+// Sent or received megabytes.
 class DataAmountWidget : public SettingsItem    // sizeof 0x48
 {
     Q_OBJECT
 
 public:
-    enum DataAmountWidgetType { DataAmountWidgetType_0 };    // values unknown
+    enum DataAmountWidgetType {
+        Sent = 0,
+        Received = 1
+    };
 
-public:
-    DataAmountWidget(DataAmountWidget::DataAmountWidgetType, QGraphicsItem *);
+    DataAmountWidget(DataAmountWidget::DataAmountWidgetType type, QGraphicsItem *parent);
     virtual ~DataAmountWidget();
+
+    void setDataAmount(const QString &megas);
+
+protected:
     virtual void retranslateUi();
 
-public:
-    void setDataAmount(const QString &);
-
 private:
-    // members: see notes
+    DataAmountWidget::DataAmountWidgetType m_type;    // 0x40
+    QString m_amount;                                 // 0x44
 };
 
 #endif

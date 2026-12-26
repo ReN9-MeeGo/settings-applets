@@ -35,8 +35,8 @@ signals:
     void scrollingStopped();
 
 private slots:
-    void valueChanged(qreal value);
-    void stateChanged(QTimeLine::State state);
+    void valueChanged(qreal);
+    void stateChanged(QTimeLine::State);
 
 private:
     QPointF m_startPos;       // 0x08

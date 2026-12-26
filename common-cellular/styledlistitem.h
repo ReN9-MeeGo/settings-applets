@@ -1,24 +1,21 @@
 #ifndef STYLEDLISTITEM_H
 #define STYLEDLISTITEM_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <MBasicListItem>
 
 class QGraphicsItem;
 class QGraphicsLayout;
 
+// MBasicListItem with the inverted common styles
 class StyledListItem : public MBasicListItem
 {
     Q_OBJECT
 
 public:
-    StyledListItem(MBasicListItem::ItemStyle, QGraphicsItem *);
+    explicit StyledListItem(MBasicListItem::ItemStyle style = MBasicListItem::SingleTitle, QGraphicsItem *parent = 0);
     virtual ~StyledListItem();
-    virtual QGraphicsLayout *createLayout();
 
-private:
-    // members: see notes
+    virtual QGraphicsLayout *createLayout();
 };
 
 #endif

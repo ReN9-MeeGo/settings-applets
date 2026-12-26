@@ -1,28 +1,37 @@
 #ifndef FORWARDINGCONTAINER_H
 #define FORWARDINGCONTAINER_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <MWidgetController>
 #include <QContactDetail>
 #include <QContactId>
+#include <QHash>
 #include <QList>
+#include <QPointer>
 #include <QString>
 #include "cellularaction.h"
 #include "forwardingitem.h"
+#include "forwardingsheet.h"
 
 QTM_USE_NAMESPACE
 
+class MLinearLayoutPolicy;
 class MWidget;
 
+// the four diverts of the call forwarding page
 class ForwardingContainer : public MWidgetController    // sizeof 0x34
 {
     Q_OBJECT
 
 public:
-    explicit ForwardingContainer(MWidget *);
+    explicit ForwardingContainer(MWidget *parent = 0);
     virtual ~ForwardingContainer();
     virtual void retranslateUi();
+
+    void createItems();
+    void updateItem(CellularAction::DivertType type, bool active, const QString &number, int delay, bool keepNumber);
+    void removeItem(CellularAction::DivertType type);
+    void clearItems();
+    void clearDivertNumber(CellularAction::DivertType type);
 
 signals:
     void itemDeactivated(CellularAction::DivertType);
@@ -46,22 +55,21 @@ private slots:
     void sheetRejected();
     void launchContentPicker();
 
-public:
-    void clearDivertNumber(CellularAction::DivertType);    // ?
-    void updateUnconditionalUi();    // ?
-    void handleNumberSheetInput(const QString &, ForwardingItem *, CellularAction::DivertType);    // ?
-    void clearItems();    // ?
-    void removeItem(CellularAction::DivertType);    // ?
-    void updateItem(CellularAction::DivertType, bool, const QString &, int, bool);    // ?
-    void removeDivertFromUpdateList(CellularAction::DivertType);    // ?
-    void itemToggleState(CellularAction::DivertType);    // ?
-    void createItems();    // ?
-    void hideItem(bool, ForwardingItem *);    // ?
-    void updateConditionalUi();    // ?
-    void addDivertToUpdateList(CellularAction::DivertType);    // ?
-
 private:
-    // members: see notes
+    void updateUnconditionalUi();
+    void updateConditionalUi();
+    void handleNumberSheetInput(const QString &number, ForwardingItem *item, CellularAction::DivertType type);
+    void addDivertToUpdateList(CellularAction::DivertType type);
+    void removeDivertFromUpdateList(CellularAction::DivertType type);
+    bool itemToggleState(CellularAction::DivertType type);
+    void hideItem(bool hide, ForwardingItem *item);
+
+    QHash<CellularAction::DivertType, ForwardingItem *> m_items;    // 0x1c
+    QList<CellularAction::DivertType> m_order;                      // 0x20, the order in the layout
+    QList<CellularAction::DivertType> m_updateList;                 // 0x24, wait for the network
+    MLinearLayoutPolicy *m_policy;                                  // 0x28
+    ForwardingItem *m_currentItem;                                  // 0x2c, not set in the constructor
+    QPointer<ForwardingSheet> m_sheet;                              // 0x30
 };
 
 #endif

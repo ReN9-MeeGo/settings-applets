@@ -1,32 +1,48 @@
 #ifndef COUNTERCONTAINER_H
 #define COUNTERCONTAINER_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <MContainer>
-#include "datacountersettings.h"
 #include <QString>
+#include "datacountervalue.h"
+#include "storageif.h"
 
-class DataCounterValue;
-class QGraphicsItem;
+class DataAmountWidget;
+class MButton;
+class MLabel;
+class MTextEdit;
+class MWidgetController;
 class QRect;
+class SettingsItem;
 
+// Counters of the home or the roaming networks with the warning limit.
 class CounterContainer : public MContainer    // sizeof 0x5c
 {
     Q_OBJECT
 
 public:
-    enum Type { Type_0 };    // values unknown
+    enum Type {
+        Home = 0,
+        Roaming = 1
+    };
 
-public:
-    CounterContainer(CounterContainer::Type, int, int, int, int, int, QGraphicsItem *);
+    CounterContainer(CounterContainer::Type type, int sentKey, int receivedKey, int limitKey, int periodKey, int resetKey, QGraphicsItem *parent);
     virtual ~CounterContainer();
-    virtual void retranslateUi();
-    virtual void setSentDataAmount(DataCounterValue &);    // ?
-    virtual void setReceivedDataAmount(DataCounterValue &);    // ?
-    virtual void setResetDate(const QString &);    // ?
-    virtual void setWarningPeriod(const QString &);    // ?
-    virtual void setWarningSwitch(bool);    // ?
+
+    virtual void setSentDataAmount(DataCounterValue &value);
+    virtual void setReceivedDataAmount(DataCounterValue &value);
+    virtual void setResetDate(const QString &date);
+    virtual void setWarningPeriod(const QString &period);
+    virtual void setWarningSwitch(bool on);
+
+    CounterContainer::Type widgetType();
+    DataCounterValue defaultPeriod();
+    bool hasKey(int key) const;
+
+    StorageKeys::KeyId sentKey() const { return StorageKeys::KeyId(m_sentKey); }
+    StorageKeys::KeyId receivedKey() const { return StorageKeys::KeyId(m_receivedKey); }
+    StorageKeys::KeyId limitKey() const { return StorageKeys::KeyId(m_limitKey); }
+    StorageKeys::KeyId periodKey() const { return StorageKeys::KeyId(m_periodKey); }
+    StorageKeys::KeyId resetKey() const { return StorageKeys::KeyId(m_resetKey); }
 
 signals:
     void resetAccepted();
@@ -44,20 +60,31 @@ private slots:
     void handleTextAndEmitChange();
     void inputMethodAreaChanged(const QRect &rect);
 
-public:
-    virtual void createContent();    // ?
-    virtual void initLayout();    // ?
-    virtual void counterWidget();    // ?
-    virtual void resetWidget();    // ?
-    virtual void limitWidget();    // ?
-
-public:
-    void widgetType();    // ?
-    void defaultPeriod();    // ?
-    void hasKey(int) const;    // ?
+protected:
+    virtual void createContent();
+    virtual void initLayout();
+    virtual MWidgetController *counterWidget();
+    virtual MWidgetController *resetWidget();
+    virtual MWidgetController *limitWidget();
+    virtual void retranslateUi();
 
 private:
-    // members: see notes
+    CounterContainer::Type m_type;    // 0x1c
+    DataAmountWidget *m_sent;         // 0x20
+    DataAmountWidget *m_received;     // 0x24
+    MButton *m_resetButton;           // 0x28
+    SettingsItem *m_resetItem;        // 0x2c
+    MLabel *m_subTitle;               // 0x30
+    SettingsItem *m_warningItem;      // 0x34
+    MTextEdit *m_periodEdit;          // 0x38
+    MLabel *m_periodLabel;            // 0x3c
+    QString m_previousPeriod;         // 0x40
+    int m_sentKey;                    // 0x44
+    int m_receivedKey;                // 0x48
+    int m_limitKey;                   // 0x4c, 0 when the warning is off
+    int m_periodKey;                  // 0x50, the limit that the user wrote
+    int m_resetKey;                   // 0x54
+    int m_toolbarId;                  // 0x58
 };
 
 #endif

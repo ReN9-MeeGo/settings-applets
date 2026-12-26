@@ -1,19 +1,18 @@
 #ifndef COUNTERSAPPLET_H
 #define COUNTERSAPPLET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <DcpAppletIf>
 #include <QObject>
 #include <QPointer>
 #include <QString>
 #include <QVector>
 
+class DataCounterWidget;
 class DcpBrief;
 class DcpWidget;
 class MAction;
 
-class CountersApplet : public QObject, public DcpAppletIf
+class CountersApplet : public QObject, public DcpAppletIf    // sizeof 0x14
 {
     Q_OBJECT
     Q_INTERFACES(DcpAppletIf)
@@ -21,13 +20,14 @@ class CountersApplet : public QObject, public DcpAppletIf
 public:
     virtual ~CountersApplet() {}
     virtual void init();
-    virtual DcpWidget *constructWidget(int);
+    virtual DcpWidget *constructWidget(int widgetId);
     virtual QString title() const;
-    virtual QVector <MAction *> viewMenuItems() { return QVector<MAction *>(); }    // body is a guess
-    virtual DcpBrief *constructBrief(int);
+    virtual QVector<MAction *> viewMenuItems() { return QVector<MAction *>(); }
+    virtual DcpBrief *constructBrief(int partId);
 
 private:
-    QPointer<QObject> widget;    // 0xc, name and type are guesses
+    QPointer<DataCounterWidget> m_widget;    // 0xc
+    DcpBrief *m_brief;                       // 0x10
 };
 
 #endif

@@ -14,18 +14,25 @@ Page "Counters", a frame around libdatacounterdialog. Package cellular-adaptatio
 <!-- UNITS -->
 | unit | start | bytes | functions | unnamed | equal | state |
 |---|---|---|---|---|---|---|
-| countersapplet | 2704 | 4560 | 25 | 1 |  | draft header |
-| countersbrief | 38d4 | 176 | 3 |  |  | draft header |
+| countersapplet | 2704 | 4560 | 25 | 1 | 25 | source written |
+| countersbrief | 38d4 | 176 | 3 |  | 3 | source written |
 
-2 units with 4736 bytes; left: 2 units with 4736 bytes. Generated units: 2, all functions equal in 2.
+2 units with 4736 bytes; left: 0 units with 0 bytes. Generated units: 2, all functions equal in 2.
 <!-- /UNITS -->
 
 ## Guesses and facts to keep in mind
 
-- Return types marked `// ?` in the draft headers, all member names and types, and all enum values are not known yet.
 - Unit names come from the class names; the borders come from the order of the functions and the static data.
-- The QPointer at 0xc of CountersApplet is known from the destructor; its type is not.
+- The QPointer at 0xc of CountersApplet holds the page; m_brief is a DcpBrief *, a CountersBrief * gives other registers. Names of members are guesses.
+- Order: a wrong function order shows as "ORDER" (string offsets) or as another set of functions with an inlined mDebugStream. gcc 4.4 emits
+  roughly in reverse source order, but which calls are inlined depends on the whole unit, so do not move functions in a finished source.
+- `AFTER_x := y` in config.mk puts the unit y without code behind x in the link; the order of the strings in .rodata shows the place.
+- include/compat/mlocale.h is the SDK header plus toLocalizedNumbers and toLatinNumbers, copied from call-history-match.
+
+## Nokia bugs and oddities, kept
+
+- None seen.
 
 ## Open points
 
-- Nothing but the generated units is written. The library has not been linked.
+- None in the code. The library is compiled, linked and compared; it was not run.
