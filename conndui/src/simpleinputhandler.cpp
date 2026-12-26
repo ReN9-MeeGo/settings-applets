@@ -1,3 +1,4 @@
+// objdiff-rename: T.* T.clone1
 #include "simpleinputhandler.h"
 #include "simpleinputhandler_p.h"
 #include <MBasicSheetHeader>

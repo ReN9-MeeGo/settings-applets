@@ -1,3 +1,4 @@
+// objdiff-rename: T.* T.clone0
 #include "mimetyperesolver.h"
 #include <QFile>
 #include <QFileInfo>
