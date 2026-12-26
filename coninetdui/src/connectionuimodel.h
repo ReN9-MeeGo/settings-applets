@@ -1,8 +1,6 @@
 #ifndef CONNECTIONUIMODEL_H
 #define CONNECTIONUIMODEL_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QAbstractProxyModel>
 #include <QModelIndex>
 #include <QObject>
@@ -50,7 +48,7 @@ public:
     void mapFromSource(int) const;    // ?
 
 private:
-    // members: see notes
+    ConnectionUiModelPrivate *d_ptr;
 };
 
 }

@@ -1,8 +1,6 @@
 #ifndef CONNECTIONLISTITEM_H
 #define CONNECTIONLISTITEM_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <MListItem>
 #include <QString>
 
@@ -10,20 +8,7 @@ class QGraphicsItem;
 
 namespace ConnUi {
 
-class ConnectionListItem;
-
-class ConnectionListItemPrivate    // sizeof 0x20
-{
-
-public:
-    explicit ConnectionListItemPrivate(ConnectionListItem *);
-
-public:
-    void createLayout(const QString &);    // ?
-
-private:
-    // members: see notes
-};
+class ConnectionListItemPrivate;
 
 class ConnectionListItem : public MListItem    // sizeof 0x20
 {
@@ -40,7 +25,7 @@ public:
     void setLabel(const QString &);
 
 private:
-    // members: see notes
+    ConnectionListItemPrivate *d_ptr;
 };
 
 }

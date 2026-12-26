@@ -1,8 +1,6 @@
 #ifndef CONNECTIONLIST_H
 #define CONNECTIONLIST_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <MAbstractCellCreator>
 #include <MList>
 #include <QModelIndex>
@@ -20,6 +18,7 @@ namespace ConnUi {
 
 class ConnectionListPrivate;
 class ConnectionModel;
+class ScanResult;
 
 class ConnectionListCellCreator : public MAbstractCellCreator<ConnectionListItem>    // sizeof 0x28
 {
@@ -67,7 +66,7 @@ public slots:
 public:
     void setConnectionModel(ConnectionModel *model, QAbstractProxyModel *proxyModel = 0);
     QList<InternetAccessPoint> selectedInternetAccessPoints();
-    void selectedScanResults() const;    // ?
+    QList<ScanResult> selectedScanResults() const;
     void setEditActionEnabled(bool);
     void setConnectActionEnabled(bool);
     void setForgetActionEnabled(bool);

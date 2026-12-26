@@ -1,8 +1,6 @@
 #ifndef FLATCONNECTIONUIMODEL_H
 #define FLATCONNECTIONUIMODEL_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QAbstractProxyModel>
 #include <QModelIndex>
 #include <QObject>
@@ -11,6 +9,7 @@
 namespace ConnUi {
 
 class ConnectionModel;
+class FlatConnectionUiModelPrivate;
 
 class FlatConnectionUiModel : public QAbstractProxyModel    // sizeof 0xc
 {
@@ -33,7 +32,7 @@ private slots:
     void sourceRowsRemoved(const QModelIndex &parent, int start, int end);
 
 private:
-    // members: see notes
+    FlatConnectionUiModelPrivate *d_ptr;
 };
 
 }
