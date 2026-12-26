@@ -16,6 +16,7 @@
 #include <QAction>
 #include <QDebug>
 #include <QGraphicsLinearLayout>
+#include <QStringBuilder>
 #include <QTimer>
 
 TimeZoneView::TimeZoneView() :
@@ -84,8 +85,7 @@ void TimeZoneView::liveFilteringTextChangedSlot()
         showTextEdit(true);
     }
 
-    itemCreator->highlightText = list->filtering()->editor()->text();
-    itemCreator->highlightText.replace(QString("\\+"), QString("+"));
+    itemCreator->setHighlightText(list->filtering()->editor()->text());
     list->filtering()->proxy()->invalidate();
 
     TimeZoneModel *model = qobject_cast<TimeZoneModel *>(list->itemModel());
@@ -147,8 +147,8 @@ TimezoneContentItemCreator::TimezoneContentItemCreator()
 {
     const MLabelStyle *style = qobject_cast<const MLabelStyle *>(MTheme::style("MLabelStyle", "CommonSingleTitleAccented"));
     if (style) {
-        highlightStyle = "<style> hi { color: " + style->color().name()
-                         + "; font-weight: bold; text-decoration: underline; } </style>";
+        highlightStyle = "<style> hi { color: " % style->color().name()
+                         % "; font-weight: bold; text-decoration: underline; } </style>";
     }
 }
 
@@ -300,7 +300,8 @@ void TimeZoneView::addHeader()
     connect(header->positiveAction(), SIGNAL(triggered()), this, SLOT(acceptTimeZone()));
     setHeaderWidget(header);
 
-    list->setItemModel(TimeZoneModel::instance());
+    TimeZoneModel *model = TimeZoneModel::instance();
+    list->setItemModel(model);
     list->setIndexDisplayMode(MList::Auto);
     MListFilter *filter = list->filtering();
     filter->setEnabled(true);

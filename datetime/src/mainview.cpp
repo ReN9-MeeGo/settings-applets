@@ -66,9 +66,9 @@ void MainView::finishMainView()
 }
 
 MainView::MainView(QGraphicsWidget *parent) :
-    DcpStylableWidget(parent),
-    viewCreated(false)
+    DcpStylableWidget(parent)
 {
+    viewCreated = false;
     initWidget();
     QTimer::singleShot(0, this, SLOT(finishMainView()));
 }
@@ -170,7 +170,7 @@ void MainView::updateDateText()
 {
     QDateTime now = QDateTime::currentDateTime();
     QString text = locale->formatDateTime(now, MLocale::DateFull, MLocale::TimeNone);
-    if (text.length() > 0) {
+    if (!text.isEmpty()) {
         text.replace(0, 1, text[0].toUpper());
     }
     setupItem(dateButton, qtTrId(QtnCommSettingsDate), text);
@@ -181,10 +181,10 @@ void MainView::updateTimeFormatText()
     QString text;
     timeFormatCBox->setTitle(qtTrId(QtnDateTimeFormat));
     text = qtTrId(QtnCommTimeFormat12);
-    text.replace(QString("%L1"), locale->formatNumber(12));
+    text.replace("%L1", locale->formatNumber(12));
     timeFormatCBox->setItemText(0, text);
     text = qtTrId(QtnCommTimeFormat24);
-    text.replace(QString("%L1"), locale->formatNumber(24));
+    text.replace("%L1", locale->formatNumber(24));
     timeFormatCBox->setItemText(1, text);
 
     switch (Settings::instance()->getEffectiveTimeFormat()) {

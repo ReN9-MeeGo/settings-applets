@@ -49,9 +49,10 @@ private:
     void setupItem(DrillListItem *item, QString title, QString subtitle);
     bool isViewCreated();
 
+    void *unused1[3];                   // 0x20
     DrillListItem *dateButton;          // 0x2c
     DrillListItem *timeButton;          // 0x30
-    void *unused;                       // 0x34
+    void *unused2;                      // 0x34
     MComboBox *timeFormatCBox;          // 0x38
     MComboBox *clockTypeCBox;           // 0x3c
     DrillListItem *timeZoneButton;      // 0x40

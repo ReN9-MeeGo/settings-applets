@@ -19,12 +19,16 @@ public:
     virtual MWidget *createCell(const QModelIndex &index, MWidgetRecycler &recycler) const;
     virtual void updateCell(const QModelIndex &index, MWidget *cell) const;
 
+    void setHighlightText(const QString &text)
+    {
+        highlightText = text;
+        highlightText.replace(QString("\\+"), QString("+"));
+    }
+
 private:
     QString formatText(QString text) const;
 
     QString highlightStyle;     // 0x14
-
-public:
     QString highlightText;      // 0x18
 };
 

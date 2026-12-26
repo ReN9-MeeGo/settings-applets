@@ -13,11 +13,16 @@ public:
     TimeZoneCell() :
         MBasicListItem(MBasicListItem::TitleWithSubtitle)
     {
+        init();
+    }
+    virtual ~TimeZoneCell() {}
+
+    void init()
+    {
         titleLabelWidget()->setStyleName("CommonTitleInverted");
         subtitleLabelWidget()->setStyleName("CommonSubTitleInverted");
         setStyleName("CommonPanelInverted");
     }
-    virtual ~TimeZoneCell() {}
 };
 
 #endif
