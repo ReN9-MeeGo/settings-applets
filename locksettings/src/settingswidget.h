@@ -9,6 +9,7 @@
 #include <QList>
 #include <QModelIndex>
 #include <QPointer>
+#include <QSet>
 #include <QString>
 #include <QStringList>
 #include <QVariant>
@@ -85,7 +86,7 @@ private:
     QPointer<MContainer> m_remoteContainer;    // 0x68
     QPointer<DeviceLock::DeviceLockIf> m_deviceLock;    // 0x6c
     QVariantHash m_settings;    // 0x70
-    QHash<uint, int> m_windowIds;    // 0x74, windows with a request in progress
+    QSet<uint> m_windowIds;        // 0x74, windows with a request in progress
     bool m_promptVisible;    // 0x78
 
     // has a data member, so its place counts
