@@ -235,15 +235,16 @@ void DataCounterWidget::valueChanged(int key, QVariant value)
         CounterContainer *container = it.value();
         DataCounterValue amount(value);
         if (container->hasKey(key)) {
-            if (key == StorageKeys::HomeTxBytes || key == StorageKeys::RoamingTxBytes)
+            if (key == StorageKeys::HomeTxBytes || key == StorageKeys::RoamingTxBytes) {
                 container->setSentDataAmount(amount);
-            else if (key == StorageKeys::HomeRxBytes || key == StorageKeys::RoamingRxBytes)
+            } else if (key == StorageKeys::HomeRxBytes || key == StorageKeys::RoamingRxBytes) {
                 container->setReceivedDataAmount(amount);
-            else if (key == StorageKeys::HomePeriod || key == StorageKeys::RoamingPeriod)
+            } else if (key == StorageKeys::HomePeriod || key == StorageKeys::RoamingPeriod) {
                 updateWarningPeriodUi(container, &amount);
-            else if (key == StorageKeys::HomeLastReset || key == StorageKeys::RoamingLastReset)
+            } else if (key == StorageKeys::HomeLastReset || key == StorageKeys::RoamingLastReset) {
                 container->setResetDate(localDateString(value.toString()));
-            break;
+            }
+            return;
         }
     }
 }
