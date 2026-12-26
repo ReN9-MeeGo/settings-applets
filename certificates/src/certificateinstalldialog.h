@@ -1,12 +1,12 @@
 #ifndef CERTIFICATEINSTALLDIALOG_H
 #define CERTIFICATEINSTALLDIALOG_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <DcpStylableWidget>
 #include <QModelIndex>
 
+class CertificateFileWidget;
 class CertificateItem;
+class QGraphicsLinearLayout;
 class QGraphicsWidget;
 
 class CertificateInstallDialog : public DcpStylableWidget    // sizeof 0x28
@@ -28,10 +28,11 @@ public slots:
     void openDetailsPage(const QModelIndex &mi);
 
 public:
-    void index(CertificateItem *);    // ?
+    QModelIndex index(CertificateItem *);
 
 private:
-    // members: see notes
+    CertificateFileWidget *m_widget;
+    QGraphicsLinearLayout *m_layout;
 };
 
 #endif
