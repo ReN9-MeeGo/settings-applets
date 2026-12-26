@@ -8,3 +8,4 @@ EXTRA := dcpnetwork
 XDEFS := '-DM_LIBRARY_NAME="libnetworkapplet"'
 SHARED := ../common-cellular
 XINC := -I$(CURDIR)/../datacounterdialog/src
+AFTER_networkwidget := dcpnetwork
