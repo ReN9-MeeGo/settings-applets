@@ -79,15 +79,16 @@ void BluetoothTrustPanel::setEnabled(bool enabled)
 // a disabled panel swallows clicks and explains why
 bool BluetoothTrustPanel::eventFilter(QObject *, QEvent *event)
 {
-    if (event->type() == QEvent::FocusIn || event->type() == QEvent::GrabMouse
-        || event->type() == QEvent::GraphicsSceneMousePress || event->type() == QEvent::UngrabMouse) {
-        return true;
-    }
-    if (event->type() == QEvent::GraphicsSceneMouseRelease) {
+    bool handled = false;
+    QEvent::Type type = event->type();
+    if (type == QEvent::FocusIn || type == QEvent::GrabMouse
+        || type == QEvent::GraphicsSceneMousePress || type == QEvent::UngrabMouse) {
+        handled = true;
+    } else if (type == QEvent::GraphicsSceneMouseRelease) {
         SimpleInformationBanner::show(qtTrId("qtn_conn_bt_pairing_ongoing"), "icon-m-bluetooth");
-        return true;
+        handled = true;
     }
-    return false;
+    return handled;
 }
 
 }

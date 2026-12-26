@@ -22,10 +22,12 @@ public slots:
     void nameEditChanged();
 
 public:
+    Q_DECLARE_PUBLIC(MyDeviceSettingsView)
+
     BluetoothAdapter &adapter;    // 0x8
     int unused;    // 0xc
     MTextEdit *nameEdit;    // 0x10
-    MyDeviceSettingsView *view;    // 0x14
+    MyDeviceSettingsView *q_ptr;    // 0x14
 };
 
 }

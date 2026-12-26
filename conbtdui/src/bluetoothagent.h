@@ -1,8 +1,6 @@
 #ifndef BLUETOOTHAGENT_H
 #define BLUETOOTHAGENT_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QObject>
 #include <QString>
 
@@ -18,7 +16,7 @@ class BluetoothAgent : public QObject    // sizeof 0xc
     Q_PROPERTY(QString path READ path)
 
 public:
-    explicit BluetoothAgent(QObject *);
+    explicit BluetoothAgent(QObject *parent = 0);
     virtual ~BluetoothAgent();
 
 signals:
@@ -40,7 +38,7 @@ public slots:
     void rejectModeChange();
 
 public:
-    void agentCalled() const;    // ?
+    bool agentCalled() const;
     QString path() const;
 
 private:

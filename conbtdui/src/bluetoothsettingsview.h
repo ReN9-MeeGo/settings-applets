@@ -1,8 +1,6 @@
 #ifndef BLUETOOTHSETTINGSVIEW_H
 #define BLUETOOTHSETTINGSVIEW_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <MWidget>
 #include "bluetoothdevice.h"
 
@@ -14,7 +12,7 @@ class BluetoothAdapter;
 
 class BluetoothSettingsViewPrivate;
 
-class BluetoothSettingsView : public MWidget
+class BluetoothSettingsView : public MWidget    // sizeof 0x20
 {
     Q_OBJECT
 
@@ -22,7 +20,7 @@ public:
     BluetoothSettingsView(BluetoothAdapter *adapter, QGraphicsItem *parent = 0);
     virtual ~BluetoothSettingsView();
     virtual void enterDisplayEvent();
-    virtual void initWidget();    // ?
+    virtual void initWidget();
 
 signals:
     void pairedDeviceSelected(BluetoothDevice device);
@@ -31,7 +29,7 @@ signals:
 
 private:
     Q_DECLARE_PRIVATE(BluetoothSettingsView)
-    BluetoothSettingsViewPrivate *d_ptr;
+    BluetoothSettingsViewPrivate *d_ptr;    // 0x1c
 };
 
 }

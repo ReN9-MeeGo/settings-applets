@@ -1,13 +1,13 @@
 #ifndef BLUETOOTHPINCODESHEET_H
 #define BLUETOOTHPINCODESHEET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QString>
 #include "bluetoothpincodeedit.h"
 #include "simplesheet.h"
 
 namespace ConnUi {
+
+class BluetoothPinCodeSheetPrivate;
 
 class BluetoothPinCodeSheet : public SimpleSheet    // sizeof 0x24
 {
@@ -18,8 +18,8 @@ class BluetoothPinCodeSheet : public SimpleSheet    // sizeof 0x24
 public:
     BluetoothPinCodeSheet(QString, BluetoothPinCodeEdit::BluetoothPasskeyType);
     virtual ~BluetoothPinCodeSheet();
-    virtual void done(bool);    // ?
-    virtual void createContent();    // ?
+    virtual void done(bool accepted);
+    virtual void createContent();
 
 public:
     QString pinCode() const;
@@ -28,7 +28,8 @@ public:
     void setReadOnly(bool);
 
 private:
-    // members: see notes
+    Q_DECLARE_PRIVATE(BluetoothPinCodeSheet)
+    BluetoothPinCodeSheetPrivate *d_ptr;    // 0x20
 };
 
 }

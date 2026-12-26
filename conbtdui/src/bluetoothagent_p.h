@@ -21,15 +21,34 @@ class BluetoothAgentPrivate : public QDBusAbstractAdaptor
 
 public:
     // the names of the values are guesses
-    enum RequestType { PinCodeRequest, PasskeyRequest, ConfirmationRequest, AuthorizationRequest };
-    struct Request;
+    enum RequestType { PinCodeRequest, PasskeyRequest, ConfirmationRequest, AuthorizationRequest, AnyRequest };
+    struct Request
+    {
+        Request(RequestType type, const QDBusObjectPath &path, const QDBusMessage &message)
+            : type(type), device(path), message(message) {}
+
+        RequestType type;           // 0x0
+        BluetoothDevice device;     // 0x4
+        QDBusMessage message;       // 0x10
+    };
+
+    BluetoothAgentPrivate(BluetoothAgent *agent)
+        : QDBusAbstractAdaptor(agent),
+          agent(agent),
+          modeChangeMessage(0),
+          inUse(false)
+    {
+        static int adapterNbr = 0;
+        path = QString("/com/nokia/btAgent/%1").arg(adapterNbr);
+        adapterNbr++;
+    }
 
     virtual ~BluetoothAgentPrivate() { cancelPendingRequests(); }
 
     BluetoothDevice addPendingRequest(BluetoothAgentPrivate::RequestType, const QDBusObjectPath &, const QDBusMessage &);
-    void cancelPendingRequests();    // ?
-    void replyRequest(BluetoothAgentPrivate::RequestType, const BluetoothDevice &, const QVariant &, const QString &);    // ?
-    void replyModeConfirmationMessage(const QString &);    // ?
+    void cancelPendingRequests();
+    void replyRequest(BluetoothAgentPrivate::RequestType, const BluetoothDevice &, const QVariant &, const QString &);
+    void replyModeConfirmationMessage(const QString &);
 
 public slots:
     void Release()

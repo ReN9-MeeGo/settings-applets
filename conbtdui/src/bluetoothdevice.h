@@ -40,8 +40,8 @@ public:
 public:
     BluetoothDevice(const BluetoothDevice &);
     BluetoothDevice();
-    BluetoothDevice(const QDBusObjectPath &, QObject *);
-    BluetoothDevice(QMap<QString, QVariant> const &, QObject *);
+    BluetoothDevice(const QDBusObjectPath &path, QObject *parent = 0);
+    BluetoothDevice(const QVariantMap &properties, QObject *parent = 0);
     virtual ~BluetoothDevice();
 
 signals:

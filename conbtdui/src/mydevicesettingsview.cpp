@@ -70,14 +70,19 @@ void MyDeviceSettingsView::createContent()
 
 void MyDeviceSettingsViewPrivate::nameEditChanged()
 {
-    emit view->mandatoryValuesProvided(!nameEdit->text().isEmpty());
+    Q_Q(MyDeviceSettingsView);
+    if (nameEdit->text().isEmpty()) {
+        emit q->mandatoryValuesProvided(false);
+    } else {
+        emit q->mandatoryValuesProvided(true);
+    }
 }
 
 MyDeviceSettingsViewPrivate::MyDeviceSettingsViewPrivate(BluetoothAdapter &adapter, MyDeviceSettingsView *view)
     : QObject(view),
       adapter(adapter),
       nameEdit(0),
-      view(view)
+      q_ptr(view)
 {
 }
 
