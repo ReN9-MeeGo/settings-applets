@@ -8,6 +8,7 @@
 #include <QModelIndex>
 #include <QString>
 #include "connectionlistitem.h"
+#include "internetaccesspoint.h"
 
 class MListItem;
 class MWidget;

@@ -21,6 +21,30 @@ public:
     ConnectivitySettings *q_ptr;    // 0xc
 };
 
+ConnectivitySettings::ConnectivitySettings(Type type)
+    : QObject(),
+      d_ptr(new ConnectivitySettingsPrivate(type, QString(), this))
+{
+}
+
+void ConnectivitySettingsPrivate::notify(ConnSettingsType type, const char *, const char *key, ConnSettingsValue *,
+                                         void *userData)
+{
+    ConnectivitySettingsPrivate *d = static_cast<ConnectivitySettingsPrivate *>(userData);
+    if (d && d->type == (ConnectivitySettings::Type)type) {
+        QString changedKey(key);
+        emit d->q_ptr->valueChanged(changedKey);
+    }
+}
+
+bool ConnectivitySettings::idExists(const QString &id)
+{
+    if (d_ptr->id.isEmpty()) {
+        return conn_settings_id_exists((ConnSettingsType)d_ptr->type, id.toUtf8().data());
+    }
+    return get(id).isValid();
+}
+
 ConnectivitySettings::~ConnectivitySettings()
 {
     if (d_ptr->context) {
@@ -31,6 +55,12 @@ ConnectivitySettings::~ConnectivitySettings()
     delete d_ptr;
 }
 
+ConnectivitySettings::ConnectivitySettings(Type type, const QString &id)
+    : QObject(),
+      d_ptr(new ConnectivitySettingsPrivate(type, id, this))
+{
+}
+
 void ConnectivitySettings::remove()
 {
     if (conn_settings_remove(d_ptr->context)) {
@@ -38,18 +68,86 @@ void ConnectivitySettings::remove()
     }
 }
 
-ConnectivitySettings::ConnectivitySettings(Type type)
-    : QObject(),
-      d_ptr(new ConnectivitySettingsPrivate(type, QString(), this))
+QStringList ConnectivitySettings::getAllKeys() const
 {
+    QStringList result;
+    if (d_ptr->context) {
+        char **keys = conn_settings_list_keys(d_ptr->context);
+        if (keys) {
+            for (int i = 0; keys[i]; i++) {
+                result.append(keys[i]);
+                free(keys[i]);
+            }
+            free(keys);
+        }
+    }
+    return result;
 }
 
-bool ConnectivitySettings::idExists(const QString &id)
+QVariant ConnectivitySettings::get(const QString &key) const
 {
-    if (d_ptr->id.isEmpty()) {
-        return conn_settings_id_exists((ConnSettingsType)d_ptr->type, id.toUtf8().data());
+    ConnSettingsValue *value = conn_settings_get(d_ptr->context, key.toUtf8().constData());
+    if (!value) {
+        return QVariant();
     }
-    return get(id).isValid();
+
+    QVariant result;
+    switch (value->type) {
+    case CONN_SETTINGS_VALUE_INVALID:
+        break;
+    case CONN_SETTINGS_VALUE_STRING:
+        result = QVariant(QString::fromUtf8(value->value.string_val));
+        break;
+    case CONN_SETTINGS_VALUE_INT:
+        result = QVariant(value->value.int_val);
+        break;
+    case CONN_SETTINGS_VALUE_DOUBLE:
+        result = QVariant(value->value.double_val);
+        break;
+    case CONN_SETTINGS_VALUE_BOOL:
+        result = QVariant(value->value.bool_val != 0);
+        break;
+    case CONN_SETTINGS_VALUE_LIST: {
+        QVariantList list;
+        ConnSettingsValue **values = 0;
+        int error = conn_settings_get_list(d_ptr->context, key.toUtf8().constData(), &values);
+        if (error) {
+            qWarning("Error while reading %s", key.toAscii().constData());
+        } else {
+            for (int i = 0; values[i]; i++) {
+                switch (values[i]->type) {
+                case CONN_SETTINGS_VALUE_INVALID:
+                    list.append(QVariant());
+                    break;
+                case CONN_SETTINGS_VALUE_STRING:
+                    list.append(QVariant(QString::fromUtf8(values[i]->value.string_val)));
+                    break;
+                case CONN_SETTINGS_VALUE_INT:
+                    list.append(QVariant(values[i]->value.int_val));
+                    break;
+                case CONN_SETTINGS_VALUE_DOUBLE:
+                    list.append(QVariant(values[i]->value.double_val));
+                    break;
+                case CONN_SETTINGS_VALUE_BOOL:
+                    list.append(QVariant(values[i]->value.bool_val));
+                    break;
+                default:
+                    qWarning("UnKnown value type");
+                }
+            }
+        }
+        result = d_ptr->convertList(list);
+        conn_settings_values_destroy(values);
+        break;
+    }
+    case CONN_SETTINGS_VALUE_BYTE_ARRAY:
+        result = QVariant(QByteArray((const char *)value->value.byte_array.val, value->value.byte_array.len));
+        break;
+    default:
+        qWarning("UnKnown value type");
+    }
+    conn_settings_value_destroy(value);
+    return result;
 }
 
 inline QVariant ConnectivitySettingsPrivate::convertList(const QVariantList &list) const
@@ -79,12 +177,6 @@ inline QVariant ConnectivitySettingsPrivate::convertList(const QVariantList &lis
         return strings;
     }
     return list;
-}
-
-ConnectivitySettings::ConnectivitySettings(Type type, const QString &id)
-    : QObject(),
-      d_ptr(new ConnectivitySettingsPrivate(type, id, this))
-{
 }
 
 // NONMATCHING: two stack slots are swapped, two shared tails split elsewhere (bisim equal)
@@ -163,82 +255,6 @@ ConnectivitySettings::Error ConnectivitySettings::set(const QString &key, QVaria
     return NotSupported;
 }
 
-void ConnectivitySettingsPrivate::notify(ConnSettingsType type, const char *, const char *key, ConnSettingsValue *,
-                                         void *userData)
-{
-    ConnectivitySettingsPrivate *d = static_cast<ConnectivitySettingsPrivate *>(userData);
-    if (d && d->type == (ConnectivitySettings::Type)type) {
-        QString changedKey(key);
-        emit d->q_ptr->valueChanged(changedKey);
-    }
-}
-
-QVariant ConnectivitySettings::get(const QString &key) const
-{
-    ConnSettingsValue *value = conn_settings_get(d_ptr->context, key.toUtf8().constData());
-    if (!value) {
-        return QVariant();
-    }
-
-    QVariant result;
-    switch (value->type) {
-    case CONN_SETTINGS_VALUE_INVALID:
-        break;
-    case CONN_SETTINGS_VALUE_STRING:
-        result = QVariant(QString::fromUtf8(value->value.string_val));
-        break;
-    case CONN_SETTINGS_VALUE_INT:
-        result = QVariant(value->value.int_val);
-        break;
-    case CONN_SETTINGS_VALUE_DOUBLE:
-        result = QVariant(value->value.double_val);
-        break;
-    case CONN_SETTINGS_VALUE_BOOL:
-        result = QVariant(value->value.bool_val != 0);
-        break;
-    case CONN_SETTINGS_VALUE_LIST: {
-        QVariantList list;
-        ConnSettingsValue **values = 0;
-        int error = conn_settings_get_list(d_ptr->context, key.toUtf8().constData(), &values);
-        if (error) {
-            qWarning("Error while reading %s", key.toAscii().constData());
-        } else {
-            for (int i = 0; values[i]; i++) {
-                switch (values[i]->type) {
-                case CONN_SETTINGS_VALUE_INVALID:
-                    list.append(QVariant());
-                    break;
-                case CONN_SETTINGS_VALUE_STRING:
-                    list.append(QVariant(QString::fromUtf8(values[i]->value.string_val)));
-                    break;
-                case CONN_SETTINGS_VALUE_INT:
-                    list.append(QVariant(values[i]->value.int_val));
-                    break;
-                case CONN_SETTINGS_VALUE_DOUBLE:
-                    list.append(QVariant(values[i]->value.double_val));
-                    break;
-                case CONN_SETTINGS_VALUE_BOOL:
-                    list.append(QVariant(values[i]->value.bool_val));
-                    break;
-                default:
-                    qWarning("UnKnown value type");
-                }
-            }
-        }
-        result = d_ptr->convertList(list);
-        conn_settings_values_destroy(values);
-        break;
-    }
-    case CONN_SETTINGS_VALUE_BYTE_ARRAY:
-        result = QVariant(QByteArray((const char *)value->value.byte_array.val, value->value.byte_array.len));
-        break;
-    default:
-        qWarning("UnKnown value type");
-    }
-    conn_settings_value_destroy(value);
-    return result;
-}
-
 QStringList ConnectivitySettings::getAllIds() const
 {
     QStringList result;
@@ -249,22 +265,6 @@ QStringList ConnectivitySettings::getAllIds() const
             free(ids[i]);
         }
         free(ids);
-    }
-    return result;
-}
-
-QStringList ConnectivitySettings::getAllKeys() const
-{
-    QStringList result;
-    if (d_ptr->context) {
-        char **keys = conn_settings_list_keys(d_ptr->context);
-        if (keys) {
-            for (int i = 0; keys[i]; i++) {
-                result.append(keys[i]);
-                free(keys[i]);
-            }
-            free(keys);
-        }
     }
     return result;
 }
