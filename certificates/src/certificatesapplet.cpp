@@ -42,7 +42,7 @@ M_REGISTER_WIDGET_NO_CREATE(CertificateItemWidget)
 
 Q_EXPORT_PLUGIN2(certificatesapplet, CertificatesApplet)
 
-static struct {
+static struct CertificateTypeItem {
     const char *title;
     int type;
 } certificateTypes[] = {
@@ -251,8 +251,8 @@ QVector<MAction *> CertificatesApplet::viewMenuItems()
             MComboBox *comboBox = new MComboBox();
             comboBox->setObjectName("certificatesDisplayed");
             comboBox->setTitle(qtTrId("qtn_certman_certificatesdisplayed"));
-            for (int i = 0; certificateTypes[i].title; i++)
-                comboBox->addItem(qtTrId(certificateTypes[i].title));
+            for (CertificateTypeItem *item = certificateTypes; item->title; item++)
+                comboBox->addItem(qtTrId(item->title));
             connect(comboBox, SIGNAL(currentIndexChanged(int)),
                     m_mainWidget, SLOT(selectShowCertificates(int)));
             comboBox->setCurrentIndex(0);
@@ -278,8 +278,8 @@ QVector<MAction *> CertificatesApplet::viewMenuItems()
 
     default:
         if (m_keyMenu.isEmpty() || m_certificateMenu.isEmpty()) {
-            m_keyMenu = QVector<MAction *>();
-            m_certificateMenu = QVector<MAction *>();
+            m_keyMenu.clear();
+            m_certificateMenu.clear();
 
             action = new MAction(qtTrId("qtn_certman_certsettings"), this);
             action->setLocation(MAction::ApplicationMenuLocation);
