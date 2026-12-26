@@ -31,9 +31,10 @@ QVariant BluetoothDeviceUiModel::data(const QModelIndex &proxyIndex, int role) c
     } else if (proxyIndex.internalPointer() == d->otherGroup) {
         if (row == 0) {
             if (d->firstNotPairedDevice < 0) {
-                if (!d->scanFinished) {
+                if (!d_ptr->scanFinished) {
                     return QString();
-                } else if (d_ptr->sourceModel->adapter() && !d_ptr->sourceModel->adapter()->isPowered()) {
+                }
+                if (d_ptr->sourceModel->adapter() && !d_ptr->sourceModel->adapter()->isPowered()) {
                     return qtTrId("qtn_conn_bt_is_off");
                 } else {
                     return qtTrId("qtn_conn_no_devices_found");
