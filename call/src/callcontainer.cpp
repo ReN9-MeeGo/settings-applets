@@ -15,99 +15,19 @@
 static const QString UncKey = "/system/unc/enable";
 
 
-void CallContainer::dismissClirWidget()
-{
-    TRACE;
-    m_clirHandler->dismissClirWidget();
-}
-
-void CallContainer::retranslateUi()
-{
-    TRACE;
-    if (m_clipItem)
-        m_clipItem->setText(qtTrId(DcpCall::ClipText));
-    m_clirHandler->retranslateUi();
-    m_callWaiting->setTitle(qtTrId(DcpCall::CallWaitingText));
-    m_unc->setTitle(qtTrId(DcpCall::UNCText));
-    m_forwarding->setTitle(qtTrId(DcpCall::CallForwardingText));
-}
-
-void CallContainer::initClirWidget(CellularIfConstants::ClirStatus status, CellularIfConstants::SSError error)
-{
-    TRACE << status << error;
-    m_clirHandler->initClirWidget(status, error);
-}
-
-void CallContainer::initClipWidget(bool active, CellularIfConstants::SSError error)
-{
-    TRACE << active << error;
-    if (!active) {
-        if (!m_clipItem) {
-            m_clipItem = new MLabel(qtTrId(DcpCall::ClipText), this);
-            m_clipItem->setObjectName("clipItem");
-            m_clipItem->setStyleName("CommonSubTextInverted");
-            m_clipItem->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
-            m_clipItem->setWordWrap(true);
-            m_clipItem->setWrapMode(QTextOption::WordWrap);
-        }
-        if (m_policy->indexOf(m_clipItem) < 0) {
-            m_policy->insertItem(ClipIndex, m_clipItem);
-            m_clipItem->setVisible(true);
-        }
-    } else if (m_clipItem) {
-        m_policy->removeItem(m_clipItem);
-        m_clipItem->setVisible(false);
-    }
-}
-
-void CallContainer::initCallWaiting()
-{
-    TRACE;
-    if (m_policy->indexOf(m_callWaiting) < 0) {
-        m_policy->insertItem(CallWaitingIndex, m_callWaiting);
-        m_callWaiting->setVisible(true);
-    }
-    m_callWaiting->setSpinner(false);
-    retranslateUi();
-    updateInitPhase(CallWaitingIndex);
-}
-
-void CallContainer::removeCallWaiting()
-{
-    TRACE;
-    if (!m_callWaiting) {
-        TRACE << "callWaiting not initialized. Network off?";
-    } else {
-        m_policy->removeItem(m_callWaiting);
-        m_callWaiting->setVisible(false);
-        m_callWaiting->setSpinner(false);
-        updateInitPhase(CallWaitingIndex);
-    }
-}
-
-void CallContainer::callWaitingToggled(bool state)
-{
-    TRACE << state;
-    m_callWaiting->setSpinner(true);
-    emit callWidgetToggled(state);
-}
-
 void CallContainer::checkStarted()
 {
     m_callWaiting->setSpinner(true);
     m_clirHandler->setSearching();
 }
 
-void CallContainer::toggleCallWaiting(bool active)
+CallContainer::~CallContainer()
 {
-    TRACE << active;
-    initCallWaiting();
-    if (m_callWaiting) {
-        disconnect(m_callWaiting->button(), SIGNAL(toggled(bool)), this, SLOT(callWaitingToggled(bool)));
-        m_callWaiting->button()->setChecked(active);
-        connect(m_callWaiting->button(), SIGNAL(toggled(bool)), this, SLOT(callWaitingToggled(bool)));
-        m_callWaiting->setSpinner(false);
-    }
+    TRACE;
+    delete m_uncConf;
+    delete m_unc;
+    delete m_callWaiting;
+    delete m_clipItem;
 }
 
 CallContainer::CallContainer(MWidget *parent) :
@@ -160,6 +80,90 @@ CallContainer::CallContainer(MWidget *parent) :
     retranslateUi();
 }
 
+void CallContainer::initCallWaiting()
+{
+    TRACE;
+    if (m_policy->indexOf(m_callWaiting) < 0) {
+        m_policy->insertItem(CallWaitingIndex, m_callWaiting);
+        m_callWaiting->setVisible(true);
+    }
+    m_callWaiting->setSpinner(false);
+    retranslateUi();
+    updateInitPhase(CallWaitingIndex);
+}
+
+void CallContainer::initClirWidget(CellularIfConstants::ClirStatus status, CellularIfConstants::SSError error)
+{
+    TRACE << status << error;
+    m_clirHandler->initClirWidget(status, error);
+}
+
+void CallContainer::initClipWidget(bool active, CellularIfConstants::SSError error)
+{
+    TRACE << active << error;
+    if (!active) {
+        if (!m_clipItem) {
+            m_clipItem = new MLabel(qtTrId(DcpCall::ClipText), this);
+            m_clipItem->setObjectName("clipItem");
+            m_clipItem->setStyleName("CommonSubTextInverted");
+            m_clipItem->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
+            m_clipItem->setWordWrap(true);
+            m_clipItem->setWrapMode(QTextOption::WordWrap);
+        }
+        if (m_policy->indexOf(m_clipItem) < 0) {
+            m_policy->insertItem(ClipIndex, m_clipItem);
+            m_clipItem->setVisible(true);
+        }
+    } else if (m_clipItem) {
+        m_policy->removeItem(m_clipItem);
+        m_clipItem->setVisible(false);
+    }
+}
+
+void CallContainer::uncToggled(bool enabled)
+{
+    m_uncConf->set(enabled);
+}
+
+void CallContainer::callWaitingToggled(bool state)
+{
+    TRACE << state;
+    m_callWaiting->setSpinner(true);
+    emit callWidgetToggled(state);
+}
+
+void CallContainer::removeCallWaiting()
+{
+    TRACE;
+    if (!m_callWaiting) {
+        TRACE << "callWaiting not initialized. Network off?";
+    } else {
+        m_policy->removeItem(m_callWaiting);
+        m_callWaiting->setVisible(false);
+        m_callWaiting->setSpinner(false);
+        updateInitPhase(CallWaitingIndex);
+    }
+}
+
+void CallContainer::updateInitPhase(CallContainer::WidgetIndex index)
+{
+    TRACE << "widgets left " << m_initList.count();
+    m_initList.removeAt(m_initList.indexOf(index));
+    if (m_initList.isEmpty())
+        emit initDone();
+}
+
+void CallContainer::retranslateUi()
+{
+    TRACE;
+    if (m_clipItem)
+        m_clipItem->setText(qtTrId(DcpCall::ClipText));
+    m_clirHandler->retranslateUi();
+    m_callWaiting->setTitle(qtTrId(DcpCall::CallWaitingText));
+    m_unc->setTitle(qtTrId(DcpCall::UNCText));
+    m_forwarding->setTitle(qtTrId(DcpCall::CallForwardingText));
+}
+
 void CallContainer::clirChanged()
 {
     TRACE;
@@ -175,17 +179,22 @@ void CallContainer::clirChanged()
     }
 }
 
-void CallContainer::updateInitPhase(CallContainer::WidgetIndex index)
+void CallContainer::dismissClirWidget()
 {
-    TRACE << "widgets left " << m_initList.count();
-    m_initList.removeAt(m_initList.indexOf(index));
-    if (m_initList.isEmpty())
-        emit initDone();
+    TRACE;
+    m_clirHandler->dismissClirWidget();
 }
 
-void CallContainer::uncToggled(bool enabled)
+void CallContainer::toggleCallWaiting(bool active)
 {
-    m_uncConf->set(enabled);
+    TRACE << active;
+    initCallWaiting();
+    if (m_callWaiting) {
+        disconnect(m_callWaiting->button(), SIGNAL(toggled(bool)), this, SLOT(callWaitingToggled(bool)));
+        m_callWaiting->button()->setChecked(active);
+        connect(m_callWaiting->button(), SIGNAL(toggled(bool)), this, SLOT(callWaitingToggled(bool)));
+        m_callWaiting->setSpinner(false);
+    }
 }
 
 void CallContainer::uncValueChanged()
@@ -193,13 +202,4 @@ void CallContainer::uncValueChanged()
     disconnect(m_unc->button(), SIGNAL(toggled(bool)), this, SLOT(uncToggled(bool)));
     m_unc->button()->setChecked(m_uncConf->value().toBool());
     connect(m_unc->button(), SIGNAL(toggled(bool)), this, SLOT(uncToggled(bool)));
-}
-
-CallContainer::~CallContainer()
-{
-    TRACE;
-    delete m_uncConf;
-    delete m_unc;
-    delete m_callWaiting;
-    delete m_clipItem;
 }

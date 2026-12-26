@@ -338,7 +338,7 @@ public:
         m_prevButton->setStyleName(m_picker->style()->prevButtonStyle());
         m_nextButton->setStyleName(m_picker->style()->nextButtonStyle());
         m_monthButton->setStyleName(m_picker->style()->monthButtonStyle());
-        m_spacer->setPreferredSize(d->leftOffset(), -1);
+        m_spacer->setPreferredSize(d->leftOffset(), 1);
     }
 
     void setDate(const QDate &date)
@@ -401,10 +401,9 @@ public:
                 return createIndex(row, column, m_firstMonth + 1 + row + 1);
             if (row >= 0 && row < 12)
                 return createIndex(row, column, int(year * 13 + row + 1));
-            return QModelIndex();
-        }
-        if (row >= 0 && row < m_yearCount)
+        } else if (row >= 0 && row < m_yearCount) {
             return createIndex(row, column, row * 13);
+        }
         return QModelIndex();
     }
 
@@ -413,7 +412,7 @@ public:
         if (!index.isValid())
             return QModelIndex();
         qint64 year = index.internalId() / 13;
-        if (index.internalId() % 13 == 0)
+        if (index.internalId() - year * 13 == 0)
             return QModelIndex();
         return createIndex(int(year), 0, int(year * 13));
     }
@@ -441,7 +440,7 @@ public:
     {
         if (index.isValid()) {
             qint64 year = index.internalId() / 13;
-            qint64 month = index.internalId() % 13 - 1;
+            qint64 month = index.internalId() - year * 13 - 1;
             if (role == Qt::DisplayRole) {
                 QVariant result;
                 QString text;
@@ -626,8 +625,10 @@ bool DatePickerPrivate::isInsideGrid(const QPoint &point) const
 {
     QGraphicsWidget *widget = canvas->centerItem();
     QPointF pos = canvas->mapToItem(widget, point);
-    return leftOffset() <= pos.x() && pos.x() < widget->size().width() && dayNameCellHeight() <= pos.y()
-           && pos.y() < widget->size().height();
+    if (pos.x() < leftOffset() || pos.x() >= widget->size().width() || pos.y() < dayNameCellHeight()
+        || pos.y() >= widget->size().height())
+        return false;
+    return true;
 }
 
 void DatePickerPrivate::hideMagnifier()
@@ -680,13 +681,17 @@ void DatePickerPrivate::notifyHighlighter()
 void DatePickerPrivate::setCurrentMonth(const QDate &date)
 {
     currentMonth = date;
-    bool prevAllowed = earliestDay <= date.addMonths(-1);
-    bool nextAllowed = latestDay >= date.addMonths(1);
+    bool prevAllowed = false;
+    bool nextAllowed = false;
     int direction = ScrollCanvas::NoPanning;
-    if (prevAllowed)
+    if (earliestDay <= date.addMonths(-1)) {
+        prevAllowed = true;
         direction |= ScrollCanvas::LeftPanning;
-    if (nextAllowed)
+    }
+    if (latestDay >= date.addMonths(1)) {
+        nextAllowed = true;
         direction |= ScrollCanvas::RightPanning;
+    }
     canvas->setPanningDirection(ScrollCanvas::PanningDirection(direction));
     for (int i = 0; i < monthWidgets.count(); ++i) {
         MonthGridWidget *widget = static_cast<MonthGridWidget*>(monthWidgets[i]);
@@ -698,7 +703,7 @@ void DatePickerPrivate::setCurrentMonth(const QDate &date)
 void DatePickerPrivate::setWorkingDays(int days)
 {
     for (int i = 0; i < calendar.daysInWeek(); ++i)
-        setWorkingDay(i, (days >> i) & 1);
+        workingDays.setBit(i, (days >> i) & 1);
 }
 
 void DatePickerPrivate::setWorkingDay(int day, bool working)
@@ -780,7 +785,9 @@ QString DatePickerPrivate::weekDayName(int day)
     if (weekDayNames.contains(day))
         return *weekDayNames.object(day);
     QString name = locale.weekdayName(formatCalendar, day, MLocale::DateSymbolFormat, MLocale::DateSymbolAbbreviated);
-    weekDayNames.insert(day, new QString(name));
+    QString *cached = new QString(name);
+    if (!weekDayNames.insert(day, cached))
+        delete cached;
     return name;
 }
 
@@ -789,7 +796,9 @@ QString DatePickerPrivate::weekNumber(const QDate &date)
     if (weekNumbers.contains(date))
         return *weekNumbers.object(date);
     QString number = locale.formatDateTimeICU(QDateTime(date), "w");
-    weekNumbers.insert(date, new QString(number));
+    QString *cached = new QString(number);
+    if (!weekNumbers.insert(date, cached))
+        delete cached;
     return number;
 }
 
@@ -799,7 +808,9 @@ QString DatePickerPrivate::dayText(const QDate &date)
         return *dayTexts.object(date);
     formatCalendar.setDateTime(QDateTime(date));
     QString text = locale.formatDateTimeICU(formatCalendar, "d");
-    dayTexts.insert(date, new QString(text));
+    QString *cached = new QString(text);
+    if (!dayTexts.insert(date, cached))
+        delete cached;
     return text;
 }
 
@@ -938,11 +949,12 @@ void DatePicker::setFirstDayOfWeek(int day)
 
 MSheet *DatePicker::monthDialog()
 {
-    if (!d_ptr->monthSheet) {
-        d_ptr->monthSheet = new MSheet;
-        d_ptr->monthSheet->setCentralWidget(NULL);
+    Q_D(DatePicker);
+    if (!d->monthSheet) {
+        d->monthSheet = new MSheet;
+        d->monthSheet->setCentralWidget(NULL);
     }
-    return d_ptr->monthSheet;
+    return d->monthSheet;
 }
 
 void DatePicker::monthSheetCanceled()
@@ -1037,7 +1049,7 @@ void DatePicker::scrollingStarted()
 void DatePicker::setWorkingDay(int day, bool working)
 {
     Q_D(DatePicker);
-    d->setWorkingDay(day, working);
+    d->workingDays.setBit(day, working);
     d->workingDaysSet = true;
     updateContent();
 }
@@ -1075,8 +1087,7 @@ void DatePicker::mouseMoved(QGraphicsSceneMouseEvent *event)
     if (d->isInsideGrid(event->pos().toPoint())) {
         if (!d->scrolling && d->magnifierVisible()) {
             QDate date = d->dateAtPoint(event->pos().toPoint());
-            QPoint center = d->centerPointForCell(d->pointToCell(event->pos().toPoint()));
-            d->showMagnifier(center, d->dayText(date));
+            d->showMagnifier(d->centerPointForCell(d->pointToCell(event->pos().toPoint())), d->dayText(date));
         }
     } else {
         d->hideMagnifier();
@@ -1217,7 +1228,7 @@ void DatePicker::monthSheetDone()
         if (list) {
             QItemSelection selection = list->selectionModel()->selection();
             if (!selection.indexes().isEmpty()) {
-                QModelIndex index = list->selectionModel()->selection().indexes().first();
+                QModelIndex index = list->selectionModel()->selection().indexes().at(0);
                 QVariant data = index.data(Qt::WhatsThisRole);
                 if (data.isValid()) {
                     QDate date = data.toDate();
