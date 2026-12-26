@@ -64,7 +64,7 @@ void BluetoothDeviceSelectorPrivate::processRequest()
         } else {
             filter.insert("classOfDevice", classOfDevice);
         }
-    } else if (!majorClass.isEmpty()) {
+    } else if (!majorClass.isEmpty() && minorClass.isEmpty()) {
         BluetoothDevice::MajorClass major = BluetoothDeviceInfoUtils::stringToMajorClass(majorClass);
         filter.insert("majorClass", major);
     }
