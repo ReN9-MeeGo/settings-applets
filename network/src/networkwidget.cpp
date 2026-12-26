@@ -106,20 +106,20 @@ void NetworkWidget::setSpinner(bool show)
 void NetworkWidget::showNetworkContainer(bool show)
 {
     TRACE << show << "sim:" << m_simStatus << "count:" << m_policy->count();
+    if (!show && !m_networkContainer) {
+        TRACE << "nothing to hide";
+        return;
+    }
+    if (!m_networkContainer) {
+        m_networkContainer = new NetworkContainer(this);
+        m_networkContainer->setObjectName("GeneralContainer");
+        connect(m_networkContainer, SIGNAL(selectionButtonReleased()), this, SLOT(selectionButtonReleased()));
+        connect(this, SIGNAL(disableChanges(bool)), m_networkContainer, SIGNAL(disableChanges(bool)));
+        emit disableChanges(m_simChecker->isCalling());
+    }
     if (!show) {
-        if (!m_networkContainer) {
-            TRACE << "nothing to hide";
-            return;
-        }
         m_policy->removeItem(m_networkContainer);
     } else {
-        if (!m_networkContainer) {
-            m_networkContainer = new NetworkContainer(this);
-            m_networkContainer->setObjectName("GeneralContainer");
-            connect(m_networkContainer, SIGNAL(selectionButtonReleased()), this, SLOT(selectionButtonReleased()));
-            connect(this, SIGNAL(disableChanges(bool)), m_networkContainer, SIGNAL(disableChanges(bool)));
-            emit disableChanges(m_simChecker->isCalling());
-        }
         if (m_policy->indexOf(m_networkContainer) == -1)
             m_policy->insertItem(1, m_networkContainer);
         m_networkContainer->refresh();
