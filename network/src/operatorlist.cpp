@@ -44,6 +44,27 @@ void OperatorList::removeOperators()
     m_model->removeData();
 }
 
+OperatorList::OperatorList(QGraphicsItem *parent) :
+    MList(parent),
+    m_model(0),
+    m_selected(-1)
+{
+    TRACE;
+    setViewType("fast");
+    setCellCreator(new CellularAdaptationUI::ContentItemCreator());
+    m_model = new OperatorListModel(this);
+    setItemModel(m_model);
+    setSelectionModel(new QItemSelectionModel(m_model));
+}
+
+void OperatorList::insertOperators(int selected, const QList<OperatorEntry> &operators)
+{
+    TRACE;
+    removeOperators();
+    m_model->addData(operators);
+    select(selected);
+}
+
 void OperatorList::operatorClicked(const QModelIndex &index)
 {
     int row = index.row();
@@ -57,6 +78,18 @@ void OperatorList::operatorClicked(const QModelIndex &index)
     emit operatorSelected(row);
 }
 
+int OperatorListModel::rowCount(const QModelIndex &parent) const
+{
+    Q_UNUSED(parent);
+    return m_operators.count();
+}
+
+OperatorListModel::~OperatorListModel()
+{
+    TRACE;
+    removeData();
+}
+
 bool OperatorList::updateEntry(int row, OperatorEntry entry)
 {
     if (!m_model->hasIndex(row, 0))
@@ -67,17 +100,13 @@ bool OperatorList::updateEntry(int row, OperatorEntry entry)
     return m_model->setData(index, convert(entry), Qt::DisplayRole);
 }
 
-OperatorList::OperatorList(QGraphicsItem *parent) :
-    MList(parent),
-    m_model(0),
-    m_selected(-1)
+MWidget *CellularAdaptationUI::ContentItemCreator::createCell(const QModelIndex &index, MWidgetRecycler &recycler) const
 {
-    TRACE;
-    setViewType("fast");
-    setCellCreator(new CellularAdaptationUI::ContentItemCreator());
-    m_model = new OperatorListModel(this);
-    setItemModel(m_model);
-    setSelectionModel(new QItemSelectionModel(m_model));
+    MWidget *cell = recycler.take(OperatorItem::staticMetaObject.className());
+    if (!cell)
+        cell = new OperatorItem();
+    updateCell(index, cell);
+    return cell;
 }
 
 void OperatorList::select(int index)
@@ -92,33 +121,16 @@ void OperatorList::select(int index)
     }
 }
 
-void OperatorList::insertOperators(int selected, const QList<OperatorEntry> &operators)
+void OperatorList::removeSelection()
 {
     TRACE;
-    removeOperators();
-    m_model->addData(operators);
-    select(selected);
+    setSpinner(false, m_selected);
+    selectionModel()->clearSelection();
+    m_selected = -1;
 }
 
-MWidget *CellularAdaptationUI::ContentItemCreator::createCell(const QModelIndex &index, MWidgetRecycler &recycler) const
+OperatorList::~OperatorList()
 {
-    MWidget *cell = recycler.take(OperatorItem::staticMetaObject.className());
-    if (!cell)
-        cell = new OperatorItem();
-    updateCell(index, cell);
-    return cell;
-}
-
-OperatorListModel::~OperatorListModel()
-{
-    TRACE;
-    removeData();
-}
-
-int OperatorListModel::rowCount(const QModelIndex &parent) const
-{
-    Q_UNUSED(parent);
-    return m_operators.count();
 }
 
 void OperatorListModel::addData(const QList<OperatorEntry> &operators)
@@ -129,13 +141,13 @@ void OperatorListModel::addData(const QList<OperatorEntry> &operators)
     endInsertRows();
 }
 
-OperatorList::~OperatorList()
+void OperatorList::setSelectionMode(MList::SelectionMode mode)
 {
-}
-
-QStringList OperatorList::convert(const OperatorEntry &entry)
-{
-    return QStringList() << entry.name << entry.icon << entry.spinner << entry.disabled;
+    if (mode == MList::NoSelection)
+        disconnect(this, SIGNAL(itemClicked(QModelIndex)), this, SLOT(operatorClicked(QModelIndex)));
+    else
+        connect(this, SIGNAL(itemClicked(QModelIndex)), this, SLOT(operatorClicked(QModelIndex)), Qt::UniqueConnection);
+    MList::setSelectionMode(mode);
 }
 
 bool OperatorList::setSpinner(bool on, int row)
@@ -166,18 +178,14 @@ bool OperatorListModel::setData(const QModelIndex &index, const QVariant &value,
     return false;
 }
 
-void OperatorList::setSelectionMode(MList::SelectionMode mode)
+QStringList OperatorList::convert(const OperatorEntry &entry)
 {
-    if (mode == MList::NoSelection)
-        disconnect(this, SIGNAL(itemClicked(QModelIndex)), this, SLOT(operatorClicked(QModelIndex)));
-    else
-        connect(this, SIGNAL(itemClicked(QModelIndex)), this, SLOT(operatorClicked(QModelIndex)), Qt::UniqueConnection);
-    MList::setSelectionMode(mode);
+    return QStringList() << entry.name << entry.icon << entry.spinner << entry.disabled;
 }
 
-int OperatorList::selectedIndex()
+OperatorEntry OperatorList::convert(const QStringList &data)
 {
-    return m_selected;
+    return OperatorEntry(data[0], data[1], data[2], data[3]);
 }
 
 QVariant OperatorListModel::data(const QModelIndex &index, int role) const
@@ -189,17 +197,9 @@ QVariant OperatorListModel::data(const QModelIndex &index, int role) const
     return QVariant();
 }
 
-OperatorEntry OperatorList::convert(const QStringList &data)
+int OperatorList::selectedIndex()
 {
-    return OperatorEntry(data[0], data[1], data[2], data[3]);
-}
-
-void OperatorList::removeSelection()
-{
-    TRACE;
-    setSpinner(false, m_selected);
-    selectionModel()->clearSelection();
-    m_selected = -1;
+    return m_selected;
 }
 
 int OperatorList::count()

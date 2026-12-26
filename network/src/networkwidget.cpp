@@ -33,6 +33,19 @@ static inline MLayout *createLayout(QGraphicsLayoutItem *parent)
     return layout;
 }
 
+void NetworkWidget::activateSimPressed()
+{
+    TRACE;
+    if (!m_pinQuery) {
+        m_pinQuery = new QDBusInterface(PIN_SERVICE, PIN_PATH, PIN_INTERFACE, QDBusConnection::systemBus(), this);
+        connect(m_pinQuery, SIGNAL(PinQueryDone(bool)), this, SLOT(pinQueryDone(bool)));
+    }
+    if (m_pinQuery->isValid())
+        m_pinQuery->call(QString("LaunchPinQuery"), QString("PIN"));
+    else
+        qWarning() << Q_FUNC_INFO << "No interface to PIN query!";
+}
+
 void NetworkWidget::retranslateUi()
 {
     m_header->setText(qtTrId(DcpNetwork::PhoneNetworkText));
@@ -231,19 +244,6 @@ void NetworkWidget::showInfoWidget(bool show)
     if (m_policy->indexOf(m_infoWidget) == -1)
         m_policy->insertItem(2, m_infoWidget);
     m_infoWidget->setVisible(true);
-}
-
-void NetworkWidget::activateSimPressed()
-{
-    TRACE;
-    if (!m_pinQuery) {
-        m_pinQuery = new QDBusInterface(PIN_SERVICE, PIN_PATH, PIN_INTERFACE, QDBusConnection::systemBus(), this);
-        connect(m_pinQuery, SIGNAL(PinQueryDone(bool)), this, SLOT(pinQueryDone(bool)));
-    }
-    if (m_pinQuery->isValid())
-        m_pinQuery->call(QString("LaunchPinQuery"), QString("PIN"));
-    else
-        qWarning() << Q_FUNC_INFO << "No interface to PIN query!";
 }
 
 void NetworkWidget::showDivider(bool show)
