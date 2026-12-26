@@ -413,13 +413,13 @@ void ConnectionModelPrivate::scanResultExpired(const QString &id)
         return;
     }
     foreach (ScanResult result, results) {
-        if (!(QString(result.id()) == id)) {
-            continue;
+        if (QString(result.id()) == id) {
+            if (result.isSaved() && sender() == icdProvider && results.contains(result)) {
+                return;
+            }
+            removeScanResult(result);
+            break;
         }
-        if (result.isSaved() && sender() == icdProvider && results.contains(result)) {
-            return;
-        }
-        removeScanResult(result);
     }
 }
 
