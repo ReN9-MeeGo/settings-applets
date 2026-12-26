@@ -23,27 +23,37 @@ namespace ConnUi {
 
 MWidget *BluetoothDeviceListCellCreator::createCell(const QModelIndex &index, MWidgetRecycler &recycler) const
 {
-MWidget *cell = 0;
-if (index.isValid()) {
-QVariant content = index.model()->data(index);
-if (!content.isValid()) { qWarning("BluetoothDeviceListCellCreator::createCell content is not valid! row=%i", index.row());
- return createContentItem(recycler, "TextCell"); }
-if (content.type() == QVariant::String) {
-BluetoothDeviceContentItem *item = createContentItem(recycler, "TextCell");
-cell = item;
-item->setLabel(content.toString());
-item->setAcceptedMouseButtons(0);
-updateContentItemMode(index, item);
-} else {
-const QVariantList values = content.toList();
-bool trusted = values[3].toBool();
-bool active = values[6].toBool();
-if (active) { cell = createContentItem(recycler, "ProgressCell"); } else if (trusted) { cell = createContentItem(recycler, "TrustedCell"); } else { cell = createContentItem(recycler, "NormalCell"); }
-updateCell(index, cell);
-}
- } else { qWarning("BluetoothDeviceListCellCreator::createCell index is not valid!");
- cell = createContentItem(recycler, "TextCell"); }
-return cell;
+    MWidget *cell = 0;
+    if (index.isValid()) {
+        QVariant content = index.model()->data(index);
+        if (!content.isValid()) {
+            qWarning("BluetoothDeviceListCellCreator::createCell content is not valid! row=%i", index.row());
+            return createContentItem(recycler, "TextCell");
+        }
+        if (content.type() == QVariant::String) {
+            BluetoothDeviceContentItem *item = createContentItem(recycler, "TextCell");
+            cell = item;
+            item->setLabel(content.toString());
+            item->setAcceptedMouseButtons(0);
+            updateContentItemMode(index, item);
+        } else {
+            const QVariantList values = content.toList();
+            bool trusted = values[3].toBool();
+            bool active = values[6].toBool();
+            if (active) {
+                cell = createContentItem(recycler, "ProgressCell");
+            } else if (trusted) {
+                cell = createContentItem(recycler, "TrustedCell");
+            } else {
+                cell = createContentItem(recycler, "NormalCell");
+            }
+            updateCell(index, cell);
+        }
+    } else {
+        qWarning("BluetoothDeviceListCellCreator::createCell index is not valid!");
+        cell = createContentItem(recycler, "TextCell");
+    }
+    return cell;
 }
 
 BluetoothDeviceContentItem *BluetoothDeviceListCellCreator::createContentItem(MWidgetRecycler &recycler, const QString &type) const

@@ -213,8 +213,8 @@ bool BluetoothFileSendProcessPrivate::start()
     QDBusPendingCall call =
         client.asyncCall("SendFiles", properties, files, qVariantFromValue(QDBusObjectPath(agent->path())));
     sendCall = new QDBusPendingCallWatcher(call, this);
-    connect(sendCall, SIGNAL(finished(QDBusPendingCallWatcher *)), this,
-            SLOT(callFinished(QDBusPendingCallWatcher *)));
+    connect(sendCall, SIGNAL(finished(QDBusPendingCallWatcher*)), this,
+            SLOT(callFinished(QDBusPendingCallWatcher*)));
 
     tracker = new BluetoothTransferTracker(BluetoothTransferTracker::Upload);
     if (nfcTransfer) {

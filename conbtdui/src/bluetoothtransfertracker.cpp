@@ -88,28 +88,28 @@ void BluetoothTransferTrackerPrivate::createTuiTransfer()
 
 void BluetoothTransferTracker::setFileState(const QString &file, BluetoothTransferTracker::State state)
 {
-if (!d_ptr->states.contains(file)) {
-return;
-}
-if (d_ptr->states[file] == state) {
-return;
-}
-if (!d_ptr->tuiTransfer) {
-return;
-}
-d_ptr->states[file] = state;
-if (state == Pending) {
-d_ptr->handlePendingFile();
-return;
-}
-if (state == Active) {
-d_ptr->handleActiveFile(file);
-}
-if (d_ptr->isEverythingDone()) {
-d_ptr->handleCompletedTransfer(file);
-} else {
-CALL_TRANSFER_UI(d_ptr->tuiTransfer->setCurrentFileIndex(d_ptr->filesTransferred() + 1));
-}
+    if (!d_ptr->states.contains(file)) {
+        return;
+    }
+    if (d_ptr->states[file] == state) {
+        return;
+    }
+    if (!d_ptr->tuiTransfer) {
+        return;
+    }
+    d_ptr->states[file] = state;
+    if (state == Pending) {
+        d_ptr->handlePendingFile();
+        return;
+    }
+    if (state == Active) {
+        d_ptr->handleActiveFile(file);
+    }
+    if (d_ptr->isEverythingDone()) {
+        d_ptr->handleCompletedTransfer(file);
+    } else {
+        CALL_TRANSFER_UI(d_ptr->tuiTransfer->setCurrentFileIndex(d_ptr->filesTransferred() + 1));
+    }
 }
 
 void BluetoothTransferTrackerPrivate::handleCompletedTransfer(const QString &fileName)
@@ -224,13 +224,13 @@ QString BluetoothTransferTrackerPrivate::ensureExistingPath(const QString &path)
 
 BluetoothTransferTrackerPrivate::~BluetoothTransferTrackerPrivate()
 {
-if (tuiTransfer && client) {
-client->removeTransfer(tuiTransfer->transferId());
-}
-if (tuiTransfer) {
-delete tuiTransfer;
-tuiTransfer = 0;
-}
+    if (tuiTransfer && client) {
+        client->removeTransfer(tuiTransfer->transferId());
+    }
+    if (tuiTransfer) {
+        delete tuiTransfer;
+        tuiTransfer = 0;
+    }
     --instances;
     if (instances == 0 && client) {
         delete client;
