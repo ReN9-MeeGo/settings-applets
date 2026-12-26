@@ -69,8 +69,8 @@ bool NfcBluetoothHandoverInfoPrivate::startCreatingDevice()
             return false;
         }
     }
-    connect(adapter, SIGNAL(deviceCreated(BluetoothDevice)), this, SLOT(deviceCreated(BluetoothDevice)));
-    connect(adapter, SIGNAL(deviceCreationFailed(QString)), this, SLOT(deviceCreationFailed(QString)));
+    connect(adapter, SIGNAL(deviceCreated(BluetoothDevice)), SLOT(deviceCreated(BluetoothDevice)));
+    connect(adapter, SIGNAL(deviceCreationFailed(QString)), SLOT(deviceCreationFailed(QString)));
     QVariantMap properties;
     properties["Address"] = handover.address;
     adapter->startCreatingDevice(BluetoothDevice(properties));

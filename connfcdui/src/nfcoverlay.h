@@ -1,11 +1,11 @@
 #ifndef NFCOVERLAY_H
 #define NFCOVERLAY_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <MWindow>
 
 namespace ConnUi {
+
+class NfcOverlayPrivate;
 
 class NfcOverlay : public MWindow
 {
@@ -21,7 +21,7 @@ public slots:
     void hideIndication();
 
 private:
-    // members: see notes
+    NfcOverlayPrivate *d_ptr;    // 0x18
 };
 
 }

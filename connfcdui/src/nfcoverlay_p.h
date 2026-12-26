@@ -1,13 +1,13 @@
 #ifndef NFCOVERLAY_P_H
 #define NFCOVERLAY_P_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <MNamespace>
 #include <QGraphicsPixmapItem>
 #include <QObject>
 
 class QGraphicsItem;
+class QPropertyAnimation;
+class QTimer;
 
 namespace ConnUi {
 
@@ -28,7 +28,10 @@ public:
     qreal visibilityFactor() const;
 
 private:
-    // members: see notes
+    const QPixmap *landscapePixmap;    // 0x10
+    const QPixmap *portraitPixmap;     // 0x14
+    qreal factor;                      // 0x18
+    M::OrientationAngle angle;         // 0x1c
 };
 
 class NfcOverlayPrivate : public QObject    // sizeof 0x1c
@@ -45,8 +48,12 @@ public slots:
     void show();
     void hide();
 
-private:
-    // members: see notes
+public:
+    NfcOverlay *window;               // 0x8
+    IndicationItem *item;             // 0xc
+    bool active;                      // 0x10
+    QPropertyAnimation *animation;    // 0x14
+    QTimer *timer;                    // 0x18
 };
 
 }

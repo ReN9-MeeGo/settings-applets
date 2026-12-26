@@ -1,11 +1,15 @@
 #ifndef NFCSHARINGPERMISSIONDIALOG_H
 #define NFCSHARINGPERMISSIONDIALOG_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <MMessageBox>
 #include <QStringList>
 #include <QUrl>
+
+class MImageWidget;
+
+namespace Thumbnails {
+class Thumbnailer;
+}
 
 namespace ConnUi {
 
@@ -16,8 +20,9 @@ public:
     NfcSharingPermissionDialogPrivate();
     ~NfcSharingPermissionDialogPrivate();
 
-private:
-    // members: see notes
+    QStringList resources;                   // 0x0
+    Thumbnails::Thumbnailer *thumbnailer;    // 0x4
+    MImageWidget *image;                     // 0x8
 };
 
 class NfcSharingPermissionDialog : public MMessageBox
@@ -27,13 +32,13 @@ class NfcSharingPermissionDialog : public MMessageBox
 public:
     explicit NfcSharingPermissionDialog(const QStringList &);
     virtual ~NfcSharingPermissionDialog();
-    virtual void createContent();    // ?
+    virtual void createContent();
 
 protected slots:
     void thumbnail(QUrl, QUrl);
 
 private:
-    // members: see notes
+    NfcSharingPermissionDialogPrivate *d_ptr;    // 0x1c
 };
 
 }
