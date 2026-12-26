@@ -52,28 +52,19 @@ NetworkWidget::NetworkWidget(QGraphicsWidget *parent) :
     initWidget();
 }
 
+void NetworkWidget::retranslateUi()
+{
+    m_header->setText(qtTrId(DcpNetwork::PhoneNetworkText));
+    if (m_simItem)
+        m_simItem->setTitle(qtTrId(DcpNetwork::ActivateSimText));
+    if (m_infoWidget)
+        m_infoWidget->setText(infoText());
+}
+
 NetworkWidget::~NetworkWidget()
 {
     TRACE;
     delete m_networkContainer;
-}
-
-void NetworkWidget::initWidget()
-{
-    TRACE;
-    m_header = new HeaderWidget(this);
-    m_header->setObjectName("NetworkHeader");
-    m_policy = new MLinearLayoutPolicy(createLayout(this), Qt::Vertical);
-    m_policy->addItem(m_header);
-    m_policy->addStretch(1);
-    retranslateUi();
-    setSpinner(true);
-    m_networkChecker = new NetworkChecker(this);
-    connect(m_networkChecker, SIGNAL(networkStatus(bool)), this, SLOT(networkStateChanged(bool)));
-    m_simChecker = new SimChecker(this);
-    connect(m_simChecker, SIGNAL(statusChange(SimChecker::Status)), this, SLOT(updateContainers(SimChecker::Status)));
-    connect(m_simChecker, SIGNAL(callingChanged(bool)), this, SIGNAL(disableChanges(bool)));
-    connect(m_simChecker, SIGNAL(callingChanged(bool)), this, SLOT(callingChanged(bool)));
 }
 
 void NetworkWidget::updateContainers(SimChecker::Status status)
@@ -99,6 +90,11 @@ void NetworkWidget::updateContainers(SimChecker::Status status)
     }
     retranslateUi();
     emit updateDone();
+}
+
+void NetworkWidget::pinQueryDone(bool ok)
+{
+    TRACE << ok;
 }
 
 void NetworkWidget::setSpinner(bool show)
@@ -171,6 +167,32 @@ void NetworkWidget::dataCounterButtonReleased()
     changeWidget(NetworkApplet::CountersPage);
 }
 
+QString NetworkWidget::infoText()
+{
+    QString text("");
+    switch (m_simStatus) {
+    case SimChecker::Rejected:
+    case SimChecker::NotReady:
+        text = qtTrId(DcpNetwork::SimErrorText);
+        break;
+    case SimChecker::NoSim:
+        text = qtTrId(DcpNetwork::NoSimInfo);
+        break;
+    case SimChecker::Offline:
+        text = qtTrId(DcpNetwork::FlightModeText);
+        break;
+    default:
+        break;
+    }
+    return text;
+}
+
+void NetworkWidget::callingChanged(bool calling)
+{
+    if (calling)
+        changeWidget(NetworkApplet::NetworkPage);
+}
+
 void NetworkWidget::activateSimPressed()
 {
     TRACE;
@@ -223,17 +245,6 @@ void NetworkWidget::showDivider(bool show)
     m_divider->setVisible(true);
 }
 
-void NetworkWidget::pinQueryDone(bool ok)
-{
-    TRACE << ok;
-}
-
-bool NetworkWidget::back()
-{
-    TRACE;
-    return DcpWidget::back();
-}
-
 void NetworkWidget::initDataContainer()
 {
     if (m_dataContainer)
@@ -245,37 +256,26 @@ void NetworkWidget::initDataContainer()
     m_policy->insertItem(1, m_dataContainer);
 }
 
-void NetworkWidget::retranslateUi()
+bool NetworkWidget::back()
 {
-    m_header->setText(qtTrId(DcpNetwork::PhoneNetworkText));
-    if (m_simItem)
-        m_simItem->setTitle(qtTrId(DcpNetwork::ActivateSimText));
-    if (m_infoWidget)
-        m_infoWidget->setText(infoText());
+    TRACE;
+    return DcpWidget::back();
 }
 
-QString NetworkWidget::infoText()
+void NetworkWidget::initWidget()
 {
-    QString text("");
-    switch (m_simStatus) {
-    case SimChecker::Rejected:
-    case SimChecker::NotReady:
-        text = qtTrId(DcpNetwork::SimErrorText);
-        break;
-    case SimChecker::NoSim:
-        text = qtTrId(DcpNetwork::NoSimInfo);
-        break;
-    case SimChecker::Offline:
-        text = qtTrId(DcpNetwork::FlightModeText);
-        break;
-    default:
-        break;
-    }
-    return text;
-}
-
-void NetworkWidget::callingChanged(bool calling)
-{
-    if (calling)
-        changeWidget(NetworkApplet::NetworkPage);
+    TRACE;
+    m_header = new HeaderWidget(this);
+    m_header->setObjectName("NetworkHeader");
+    m_policy = new MLinearLayoutPolicy(createLayout(this), Qt::Vertical);
+    m_policy->addItem(m_header);
+    m_policy->addStretch(1);
+    retranslateUi();
+    setSpinner(true);
+    m_networkChecker = new NetworkChecker(this);
+    connect(m_networkChecker, SIGNAL(networkStatus(bool)), this, SLOT(networkStateChanged(bool)));
+    m_simChecker = new SimChecker(this);
+    connect(m_simChecker, SIGNAL(statusChange(SimChecker::Status)), this, SLOT(updateContainers(SimChecker::Status)));
+    connect(m_simChecker, SIGNAL(callingChanged(bool)), this, SIGNAL(disableChanges(bool)));
+    connect(m_simChecker, SIGNAL(callingChanged(bool)), this, SLOT(callingChanged(bool)));
 }

@@ -5,10 +5,10 @@
 
 DataCounterValue::DataCounterValue(const QString &value, bool isBytes)
 {
-    if (isBytes)
-        m_bytes = value.toLongLong() < 0 ? 0 : value.toULongLong();
-    else
+    if (!isBytes)
         fromUiMegas(value);
+    else
+        m_bytes = value.toLongLong() < 0 ? 0 : value.toULongLong();
 }
 
 void DataCounterValue::fromUiMegas(const QString &megas)

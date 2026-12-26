@@ -5,6 +5,19 @@
 #include "debug.h"
 #include "settingsitem.h"
 
+NetworkModeHandler::~NetworkModeHandler()
+{
+    TRACE;
+    delete m_combo;
+    delete m_item;
+}
+
+void NetworkModeHandler::dismissModeWidget()
+{
+    TRACE;
+    emit closeCombo();
+}
+
 NetworkModeHandler::NetworkModeHandler(QObject *parent) :
     QObject(parent),
     m_radioAccess(0),
@@ -23,14 +36,6 @@ NetworkModeHandler::NetworkModeHandler(QObject *parent) :
 void NetworkModeHandler::refresh()
 {
     refresh(m_radioAccess->mode());
-}
-
-void NetworkModeHandler::modeValueChanged(int value)
-{
-    TRACE << value;
-    disconnect(this, 0, this, SLOT(modeIndexChanged(int)));
-    refresh(RadioAccess::Mode(value));
-    emit networkModeChanged();
 }
 
 void NetworkModeHandler::refresh(Cellular::RadioAccess::Mode mode)
@@ -82,19 +87,6 @@ void NetworkModeHandler::disableChanges(bool disable)
         m_combo->setEnabled(!disable);
 }
 
-void NetworkModeHandler::dismissModeWidget()
-{
-    TRACE;
-    emit closeCombo();
-}
-
-NetworkModeHandler::~NetworkModeHandler()
-{
-    TRACE;
-    delete m_combo;
-    delete m_item;
-}
-
 void NetworkModeHandler::retranslateUi()
 {
     if (m_combo) {
@@ -107,6 +99,14 @@ void NetworkModeHandler::retranslateUi()
         m_item->setTitle(qtTrId(DcpNetwork::NetworkModeText));
         m_item->setSubtitle(qtTrId(DcpNetwork::DualText));
     }
+}
+
+void NetworkModeHandler::modeValueChanged(int value)
+{
+    TRACE << value;
+    disconnect(this, 0, this, SLOT(modeIndexChanged(int)));
+    refresh(RadioAccess::Mode(value));
+    emit networkModeChanged();
 }
 
 bool NetworkModeHandler::forcedMode()

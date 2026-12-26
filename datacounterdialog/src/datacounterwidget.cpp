@@ -38,6 +38,15 @@ static inline MLabel *createSpacer(QGraphicsItem *parent)
     return spacer;
 }
 
+static inline QList<StorageKeys::KeyId> storageKeys()
+{
+    return QList<StorageKeys::KeyId>()
+        << StorageKeys::HomeTxBytes << StorageKeys::HomeRxBytes << StorageKeys::HomePeriod
+        << StorageKeys::HomeLastReset << StorageKeys::HomePeriodUi
+        << StorageKeys::RoamingTxBytes << StorageKeys::RoamingRxBytes << StorageKeys::RoamingPeriod
+        << StorageKeys::RoamingPeriodUi << StorageKeys::RoamingLastReset;
+}
+
 void DataCounterWidget::initWidget()
 {
     disconnect(this, SIGNAL(displayEntered()), this, SLOT(initWidget()));
@@ -74,10 +83,10 @@ void DataCounterWidget::initContainer(CounterContainer *container)
     container->setReceivedDataAmount(value);
     QVariant date = storage()->value(container->resetKey(), 0);
     container->setResetDate(localDateString(date.toString()));
-    DataCounterValue limit;
+    value.clear();
     if (container->widgetType() == CounterContainer::Roaming)
-        limit = container->defaultPeriod();
-    DataCounterValue period(storage()->value(container->limitKey(), QString::number(limit)));
+        value = container->defaultPeriod();
+    DataCounterValue period(storage()->value(container->limitKey(), value.toVariant()));
     updateWarningPeriodUi(container, &period);
     connect(container, SIGNAL(resetAccepted()), this, SLOT(resetDataAmounts()));
     connect(container, SIGNAL(warningPeriodChanged(const QString)), this, SLOT(warningPeriodChanged(const QString)));
@@ -112,14 +121,14 @@ void DataCounterWidget::updateWarningPeriodUi(CounterContainer *container, const
     if (!limit)
         return;
     TRACE << limit->toUiMegas() << "MB";
-    DataCounterValue period(storage()->value(container->periodKey(), QString::number(container->defaultPeriod())));
+    DataCounterValue previous(storage()->value(container->periodKey(), container->defaultPeriod().toVariant()));
+    DataCounterValue period(previous);
     bool on = false;
     if (*limit != 0) {
-        unsigned long long previous = period;
         period = *limit;
         TRACE << "limit" << period.toUiMegas() << "MB";
         if (previous != period)
-            storage()->setValue(container->periodKey(), QString::number(period));
+            storage()->setValue(container->periodKey(), period.toVariant());
         on = true;
     }
     TRACE << "set value" << period.toUiMegas() << "MB";
@@ -134,10 +143,10 @@ void DataCounterWidget::warningPeriodChanged(const QString &period)
     DataCounterValue value(period, false);
     storage()->blockSignals(true);
     if (value != 0) {
-        storage()->setValue(container->periodKey(), QString::number(value));
+        storage()->setValue(container->periodKey(), value.toVariant());
         if (storage()->value(container->limitKey(), 0).toULongLong() != 0) {
             TRACE << "set limit" << value.toUiMegas() << "MB";
-            storage()->setValue(container->limitKey(), QString::number(value));
+            storage()->setValue(container->limitKey(), value.toVariant());
         }
     }
     storage()->blockSignals(false);
@@ -196,8 +205,8 @@ void DataCounterWidget::retranslateUi()
     QHashIterator<int, CounterContainer *> it(m_containers);
     while (it.hasNext()) {
         it.next();
-        it.value()->setResetDate(localDateString(
-            storage()->value(it.value()->resetKey(), QString(DataCounters::DefaultResetDate)).toString()));
+        QVariant date = storage()->value(it.value()->resetKey(), QString(DataCounters::DefaultResetDate));
+        it.value()->setResetDate(localDateString(date.toString()));
     }
 }
 
@@ -230,7 +239,7 @@ void DataCounterWidget::warningSwitchToggled(bool state)
     storage()->blockSignals(true);
     if (state) {
         DataCounterValue period(storage()->value(container->periodKey(), 0));
-        storage()->setValue(container->limitKey(), QString::number(period));
+        storage()->setValue(container->limitKey(), period.toVariant());
     } else {
         storage()->setValue(container->limitKey(), "0");
     }
@@ -240,12 +249,7 @@ void DataCounterWidget::warningSwitchToggled(bool state)
 StorageIf *DataCounterWidget::storage()
 {
     if (!m_storage) {
-        QList<StorageKeys::KeyId> keys = QList<StorageKeys::KeyId>()
-            << StorageKeys::HomeTxBytes << StorageKeys::HomeRxBytes << StorageKeys::HomePeriod
-            << StorageKeys::HomeLastReset << StorageKeys::HomePeriodUi
-            << StorageKeys::RoamingTxBytes << StorageKeys::RoamingRxBytes << StorageKeys::RoamingPeriod
-            << StorageKeys::RoamingPeriodUi << StorageKeys::RoamingLastReset;
-        m_storage = new StorageIf(keys, this);
+        m_storage = new StorageIf(storageKeys(), this);
         connect(m_storage, SIGNAL(valueChanged(int, QVariant)), this, SLOT(valueChanged(int, QVariant)));
     }
     return m_storage;

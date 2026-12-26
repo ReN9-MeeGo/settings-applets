@@ -6,6 +6,11 @@
 #include "dcpnetwork.h"
 #include "debug.h"
 
+bool SelectionModeWidget::forcedMode()
+{
+    return forcedMode(m_registration->mode());
+}
+
 SelectionModeWidget::SelectionModeWidget(QGraphicsItem *parent) :
     MWidgetController(parent),
     m_registration(0),
@@ -46,15 +51,26 @@ SelectionModeWidget::SelectionModeWidget(QGraphicsItem *parent) :
     retranslateUi();
 }
 
-SelectionModeWidget::~SelectionModeWidget()
+bool SelectionModeWidget::manualMode()
 {
-    TRACE;
+    return m_registration->mode() == NetworkRegistration::Manual;
 }
 
-void SelectionModeWidget::refresh()
+void SelectionModeWidget::retranslateUi()
 {
-    TRACE << m_registration->mode();
-    doModeChanged(m_registration->mode());
+    m_automaticButton->setText(qtTrId(DcpNetwork::AutomaticText));
+    m_manualButton->setText(qtTrId(DcpNetwork::ManualText));
+}
+
+void SelectionModeWidget::disableManualSelection(bool disable)
+{
+    TRACE << disable;
+    m_manualDisabled = disable;
+}
+
+bool SelectionModeWidget::forcedMode(int mode)
+{
+    return mode == NetworkRegistration::UnknownMode || mode == NetworkRegistration::ForcedAutomatic;
 }
 
 void SelectionModeWidget::doModeChanged(int mode)
@@ -70,10 +86,9 @@ void SelectionModeWidget::doModeChanged(int mode)
         emit automaticSelected();
 }
 
-void SelectionModeWidget::disableManualSelection(bool disable)
+SelectionModeWidget::~SelectionModeWidget()
 {
-    TRACE << disable;
-    m_manualDisabled = disable;
+    TRACE;
 }
 
 void SelectionModeWidget::doButtonSelected(MButton *button)
@@ -87,23 +102,8 @@ void SelectionModeWidget::doButtonSelected(MButton *button)
     }
 }
 
-void SelectionModeWidget::retranslateUi()
+void SelectionModeWidget::refresh()
 {
-    m_automaticButton->setText(qtTrId(DcpNetwork::AutomaticText));
-    m_manualButton->setText(qtTrId(DcpNetwork::ManualText));
-}
-
-bool SelectionModeWidget::manualMode()
-{
-    return m_registration->mode() == NetworkRegistration::Manual;
-}
-
-bool SelectionModeWidget::forcedMode()
-{
-    return forcedMode(m_registration->mode());
-}
-
-bool SelectionModeWidget::forcedMode(int mode)
-{
-    return mode == NetworkRegistration::UnknownMode || mode == NetworkRegistration::ForcedAutomatic;
+    TRACE << m_registration->mode();
+    doModeChanged(m_registration->mode());
 }
