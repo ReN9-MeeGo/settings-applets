@@ -253,7 +253,9 @@ class Side:
         b, o = base(a)
         if b == 'S':
             if z != 4:
-                v = s.get(o & ~3); x = TAB[v]
+                w = o & ~3
+                if w >= 0 and (s.n, w) not in s.st: s.st[s.n, w] = mk('sym', 'arg', w)     # a bool or short argument
+                v = s.get(w); x = TAB[v]
                 while x[0] == 'ins':
                     if x[1] == z and x[2] == (o & 3): return x[4]
                     if x[2] < (o & 3) + z and o & 3 < x[2] + x[1]: break
@@ -688,7 +690,8 @@ def walk():
             for tv in (True, False):
                 s2 = dict(st); s2['F'] = dict(st['F']); s2['F'][atom] = tv
                 q = TAB[atom]
-                if tv and q[0] == 'eq' and not isc(q[1]) and not isc(q[2]): subst(s2, q[1], q[2])
+                if tv and q[0] == 'eq' and not isc(q[1]) and not isc(q[2]):
+                    subst(s2, q[1], q[2]); s2['F'][atom] = True      # keep it: one side may load the value again
                 go((a.pc, b.pc, (sides, tv == pol) + e[3:]), s2)
         if 'never' in (e[0], f[0]): continue       # every case of the switch is excluded
         if e[0] == 'if': fork(e, 'T'); continue
@@ -723,7 +726,7 @@ def walk():
         for j in range(max(k, 4)):
             x, y = (a.get('r%d' % j), b.get('r%d' % j)) if j < 4 else (a.get(ospT + 4 * j - 16), b.get(ospO + 4 * j - 16))
             if j >= k and TAB[x][0] == TAB[y][0] == 'S' and x != y: note('leftover argument', cname, j); continue
-            if not eq(x, y):
+            if not eq(x, y) and not (st['F'].get(mk('eq', x, y)) or st['F'].get(mk('eq', y, x))):
                 if dead(x) and dead(y): continue      # garbage left in the register
                 if j < k: problem('argument', here, cname, j, show(x), show(y))
                 else: note('leftover argument', cname, j)
