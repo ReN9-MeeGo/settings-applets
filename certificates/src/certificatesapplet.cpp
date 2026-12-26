@@ -191,45 +191,45 @@ void CertificatesApplet::settingsChanged(QStringList purposes, int idx)
         }
         changed |= !removed.isEmpty() || purposes.size() != oldPurposes.size();
         if (!changed || (added.isEmpty() && removed.isEmpty()))
- continue;
-            if (!ci->serialize(certificate)) {
-                LOG_ERROR(454, "could not serialize the certificate");
-                return;
-            }
-            char *base64 = base64_encode((const RAWDATA_PTR)certificate.constData(), certificate.size());
-            if (!base64) {
-                LOG_ERROR(461, "base64 encoding failed");
-                return;
-            }
-            QDBusConnection bus = QDBusConnection::systemBus();
-            QDBusMessage message = QDBusMessage::createMethodCall(
-                "com.nokia.certman", "/request", "com.nokia.certman", "InstallCertificateToDomains");
-            QList<QVariant> arguments;
-            arguments << base64;
-            arguments << added;
-            message.setArguments(arguments);
-            QDBusReply<bool> reply = bus.call(message, QDBus::Block, 40000);
-            if (!reply.isValid()) {
-                LOG_ERROR(481, "dbus error: %s", reply.error().message().toUtf8().data());
-                return;
-            }
-            if (!reply.value()) {
-                LOG_ERROR(486, "insert failed");
-                return;
-            }
-            if (purposes.isEmpty()) {
-                connect(m_settingsDialog, SIGNAL(destroyed(void)),
-                        m_detailsDialog, SLOT(certificateDeleted(void)));
-                m_path.clear();
-                m_mainWidget->removeCert(mi);
-            } else if (oldPurposes.isEmpty()) {
-                m_mainWidget->addCert(mi);
-            }
-            added.clear();
-            removed.clear();
-            aegis_crypto_free(base64);
-            ci->setPurposes(purposes);
-            ci->m_installed = true;
+            continue;
+        if (!ci->serialize(certificate)) {
+            LOG_ERROR(454, "could not serialize the certificate");
+            return;
+        }
+        char *base64 = base64_encode((const RAWDATA_PTR)certificate.constData(), certificate.size());
+        if (!base64) {
+            LOG_ERROR(461, "base64 encoding failed");
+            return;
+        }
+        QDBusConnection bus = QDBusConnection::systemBus();
+        QDBusMessage message = QDBusMessage::createMethodCall(
+            "com.nokia.certman", "/request", "com.nokia.certman", "InstallCertificateToDomains");
+        QList<QVariant> arguments;
+        arguments << base64;
+        arguments << added;
+        message.setArguments(arguments);
+        QDBusReply<bool> reply = bus.call(message, QDBus::Block, 40000);
+        if (!reply.isValid()) {
+            LOG_ERROR(481, "dbus error: %s", reply.error().message().toUtf8().data());
+            return;
+        }
+        if (!reply.value()) {
+            LOG_ERROR(486, "insert failed");
+            return;
+        }
+        if (purposes.isEmpty()) {
+            connect(m_settingsDialog, SIGNAL(destroyed(void)),
+                    m_detailsDialog, SLOT(certificateDeleted(void)));
+            m_path.clear();
+            m_mainWidget->removeCert(mi);
+        } else if (oldPurposes.isEmpty()) {
+            m_mainWidget->addCert(mi);
+        }
+        added.clear();
+        removed.clear();
+        aegis_crypto_free(base64);
+        ci->setPurposes(purposes);
+        ci->m_installed = true;
     }
 }
 

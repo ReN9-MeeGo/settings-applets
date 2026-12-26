@@ -72,7 +72,7 @@ Open, bisim does not prove them:
 
 - `ConnectionListPrivate::connectionLongTapped`: the original tests `!automatic` as `eor r0, r3, #1; tst r0, #255`, ours as `cmp r3, #0`. All
   other blocks are equal. bisim does not know that toBool() only returns 0 or 1. A `manual = !automatic` variable gives the
-  eor, but then the second test uses it too. Some 150 forms were tried.
+  eor, but then the second test uses it too. More than 150 forms were tried.
 - `InternetAddressValidator::validate`: 143 words. All basic blocks are equal apart from registers and block order (the last
   `return Intermediate` comes before the second foreach in the original). bisim loses the relation of the two sides in the last loop.
 

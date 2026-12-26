@@ -32,8 +32,8 @@ Page "Certificates".
   says equal (164 is mapToSource(), which takes three words); with `-m90` it says different.
 - `.rodata` has the same size and the same strings. Two groups are in another order: "CertificateItem*" stands before the
   first syslog format in the original, and the strings of certificatePurposes before those of certificateTypes.
-- checklib shows two more exports, `__exidx_start` and `__exidx_end`, and 28 bytes more start-up code: an effect of the SDK linker
-  on libraries with exceptions, conwlandui has it too.
+- checklib shows two more exports, `__exidx_start` and `__exidx_end`; conwlandui, also built with exceptions, has them too, the
+  libraries without exceptions do not. .text is 28 bytes longer besides removeCert; internet, where all code is equal, has that too.
 
 ## Guesses and facts to keep in mind
 
@@ -51,14 +51,14 @@ Page "Certificates".
 ## Nokia bugs and oddities that are kept
 
 - deleteCertificate() creates a QDBusInterface on every call and never deletes it.
-- openSettingsPage() and the banners of preferenceChanged() etc. create dialogs on the heap; the MMessageBox objects are never deleted.
+- CertificateInstallDialog::openSettingsPage() never deletes its MMessageBox objects.
 - constructStylableWidget(InstallPage) returns 0 for a file that cannot be read and leaves the new dialog behind; m_page keeps
   the old value.
 - saveSelection(QModelIndexList), popSelection() and constructStylableWidget() read the certificate of every index and do not use it.
-- settingsChanged(): a certificate with a new preference is only stored when a purpose is added or removed too. An error returns
-  from the middle of the list; the base64 text leaks then.
+- settingsChanged(): `added` and `removed` are not cleared for a certificate that is skipped, so the next one gets them too.
+  An error returns from the middle of the list, and the base64 text leaks then.
 - deleteCertificate(), changePassword() and viewMenuItems(): only the first checks for an index without a certificate.
-- selectShowCertificates() does not change the policy at the first call, because it tests the old type (4 at the start).
+- selectShowCertificates() decides with the old type, not the new one, if the page policy is updated.
 - keyPreferences has the fixed passwords "autopassword1" and "autopassword2" for keys without a password prompt.
 - `CertificateDetailsDialog` has an unused word at 0x2c, `CertificatesListWidget` one at 0x34.
 
