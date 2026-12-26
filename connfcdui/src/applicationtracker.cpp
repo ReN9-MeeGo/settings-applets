@@ -11,7 +11,7 @@ ApplicationTracker::ApplicationTracker(QObject *parent)
 {
     interface->connection().connect(interface->service(), interface->path(), interface->interface(),
                                     "CurrentActiveApplication", "sssu", this,
-                                    SLOT(notify(const QString&, const QString&, const QString&, uint)));
+                                    SLOT(notify(QString,QString,QString,uint)));
     QDBusMessage reply = interface->call("Subscribe");
     if (reply.type() == QDBusMessage::ErrorMessage || reply.arguments().count() < 4) {
         qWarning("ApplicationTracker: Unable to subscribe to track applications");

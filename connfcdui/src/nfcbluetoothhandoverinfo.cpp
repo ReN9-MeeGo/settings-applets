@@ -7,7 +7,7 @@
 
 using namespace ConnUi;
 
-Q_DECLARE_METATYPE(BluetoothHandoverData)
+Q_DECLARE_METATYPE(ConnUi::BluetoothHandoverData)
 
 namespace ConnUi {
 
@@ -34,25 +34,31 @@ NfcBluetoothHandoverInfoPrivate::~NfcBluetoothHandoverInfoPrivate()
 
 BluetoothDevice NfcBluetoothHandoverInfo::device() const
 {
-    if (!d_ptr->device && !d_ptr->creating) {
-        d_ptr->startCreatingDevice();
+    NfcBluetoothHandoverInfoPrivate *d = d_ptr;
+    if (!d->device && !d->creating) {
+        d->startCreatingDevice();
     }
-    if (d_ptr->creating) {
-        d_ptr->eventLoop.exec();
+    if (d->creating) {
+        d->eventLoop.exec();
     }
-    if (d_ptr->device) {
-        return *d_ptr->device;
+    if (d->device) {
+        return *d->device;
     }
     return BluetoothDevice();
 }
 
 bool NfcBluetoothHandoverInfoPrivate::startCreatingDevice()
 {
-    if (creating || (device && device->isValid())) {
+    if (creating) {
         return true;
     }
-    delete device;
-    device = 0;
+    if (device) {
+        if (device->isValid()) {
+            return true;
+        }
+        delete device;
+        device = 0;
+    }
     if (!adapter) {
         adapter = BluetoothAdapter::defaultAdapter();
         if (!adapter || !adapter->isValid()) {
@@ -74,7 +80,7 @@ bool NfcBluetoothHandoverInfoPrivate::startCreatingDevice()
 QDBusArgument &operator<<(QDBusArgument &argument, const BluetoothHandoverData &data)
 {
     argument.beginStructure();
-    argument << data.path << data.address;
+    argument << QDBusObjectPath(data.path) << data.address;
     argument.endStructure();
     return argument;
 }
@@ -92,15 +98,15 @@ namespace ConnUi {
 
 void NfcBluetoothHandoverInfoPrivate::deviceCreated(const BluetoothDevice &newDevice)
 {
-    if (newDevice.address() == handover.address) {
-        device = new BluetoothDevice(newDevice);
-        disconnect(adapter, 0, this, 0);
-        creating = false;
-        eventLoop.exit();
-    } else {
+    if (newDevice.address() != handover.address) {
         qWarning("NfcBluetoothHandoverInfo: device %s created when expecting creation of %s",
                  newDevice.address().toUtf8().constData(), handover.address.toUtf8().constData());
+        return;
     }
+    device = new BluetoothDevice(newDevice);
+    disconnect(adapter, 0, this, 0);
+    creating = false;
+    eventLoop.exit();
 }
 
 void NfcBluetoothHandoverInfoPrivate::deviceCreationFailed(const QString &reason)

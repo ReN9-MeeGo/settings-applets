@@ -35,10 +35,10 @@ NdefMessageHandler::NdefMessageHandler(const NdefMessageHandler &other)
 
 bool NdefMessageHandler::isRunningOnForeground() const
 {
-    QDBusConnectionInterface *bus = (d_ptr->busType == "system" ? QDBusConnection::systemBus()
-                                                                : QDBusConnection::sessionBus()).interface();
+    QDBusConnectionInterface *bus = (d_ptr->busType != "system" ? QDBusConnection::sessionBus()
+                                                                : QDBusConnection::systemBus()).interface();
     QDBusReply<uint> reply = bus->servicePid(d_ptr->service);
-    return reply.isValid() && d_ptr->applicationTracker->currentForegroundApplicationPid() == reply.value();
+    return reply.isValid() && reply.value() == d_ptr->applicationTracker->currentForegroundApplicationPid();
 }
 
 void NdefMessageHandler::forwardData(const QDBusObjectPath &target, const QByteArray &data)
@@ -62,15 +62,12 @@ void NdefMessageHandler::forwardData(const QDBusObjectPath &target, const QByteA
 bool NdefMessageHandler::operator==(const NdefMessageHandler &other) const
 {
     return d_ptr->busType == other.d_ptr->busType && d_ptr->service == other.d_ptr->service
-           && d_ptr->path.path() == other.d_ptr->path.path();
+           && d_ptr->path == other.d_ptr->path;
 }
 
 NdefMessageHandler &NdefMessageHandler::operator=(const NdefMessageHandler &other)
 {
-    d_ptr->busType = other.d_ptr->busType;
-    d_ptr->service = other.d_ptr->service;
-    d_ptr->path = other.d_ptr->path;
-    d_ptr->applicationId = other.d_ptr->applicationId;
+    *d_ptr = *other.d_ptr;
     return *this;
 }
 

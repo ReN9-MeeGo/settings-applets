@@ -150,8 +150,7 @@ void NfcAdapterPrivate::startNfcService()
         return;
     }
     QDBusConnectionInterface *bus = QDBusConnection::systemBus().interface();
-    QDBusReply<void> reply = bus->startService("com.nokia.nfc");
-    if (!reply.isValid()) {
+    if (!bus->startService("com.nokia.nfc").isValid()) {
         qWarning("NfcAdapter: unable to start service com.nokia.nfc");
     }
 }
