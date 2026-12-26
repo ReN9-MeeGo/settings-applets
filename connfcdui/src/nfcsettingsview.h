@@ -11,17 +11,17 @@ namespace ConnUi {
 
 class NfcAdapter;
 
-class NfcSettingsView : public MWidget
+class NfcSettingsView : public MWidget    // sizeof 0x20
 {
     Q_OBJECT
 
 public:
-    NfcSettingsView(NfcAdapter *, QGraphicsItem *);
+    NfcSettingsView(NfcAdapter *, QGraphicsItem *parent = 0);
     virtual ~NfcSettingsView();
     virtual void initWidget();    // ?
 
 private:
-    // members: see notes
+    class NfcSettingsViewPrivate *d_ptr;    // 0x1c
 };
 
 }

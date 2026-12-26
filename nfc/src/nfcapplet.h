@@ -1,10 +1,9 @@
 #ifndef NFCAPPLET_H
 #define NFCAPPLET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <DcpAppletIf>
 #include <QObject>
+#include <QPointer>
 #include <QString>
 #include <QVector>
 
@@ -13,6 +12,8 @@ class DcpWidget;
 class MAction;
 
 namespace ConnUi {
+
+class NfcAdapter;
 
 class NfcApplet : public QObject, public DcpAppletIf    // sizeof 0x14
 {
@@ -23,16 +24,16 @@ public:
     NfcApplet();
     virtual ~NfcApplet();
     virtual void init();
-    virtual DcpWidget *constructWidget(int);
+    virtual DcpWidget *constructWidget(int widgetId);
     virtual QString title() const;
-    virtual QVector <MAction *> viewMenuItems();
-    virtual DcpBrief *constructBrief(int);
-
-public:
-    void mainPage();    // ?
+    virtual QVector<MAction *> viewMenuItems();
+    virtual DcpBrief *constructBrief(int partId);
 
 private:
-    // members: see notes
+    DcpWidget *mainPage();
+
+    QPointer<DcpWidget> widget;    // 0xc
+    NfcAdapter *adapter;    // 0x10
 };
 
 }

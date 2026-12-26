@@ -13,11 +13,11 @@ Page "NFC".
 <!-- UNITS -->
 | unit | start | bytes | functions | unnamed | equal | state |
 |---|---|---|---|---|---|---|
-| nfcapplet | 5014 | 1620 | 31 |  |  | draft header |
-| nfcwidget | 5668 | 840 | 11 |  |  | draft header |
-| nfcbrief | 59b0 | 296 | 5 |  |  | draft header |
+| nfcapplet | 5014 | 1620 | 31 |  | 31 | source written |
+| nfcwidget | 5668 | 840 | 11 |  | 11 | source written |
+| nfcbrief | 59b0 | 296 | 5 |  | 5 | source written |
 
-3 units with 2756 bytes; left: 3 units with 2756 bytes. Generated units: 3, all functions equal in 3.
+3 units with 2756 bytes; left: 0 units with 0 bytes. Generated units: 3, all functions equal in 3.
 <!-- /UNITS -->
 
 ## Guesses and facts to keep in mind
@@ -27,4 +27,6 @@ Page "NFC".
 
 ## Open points
 
-- Scaffold: only the generated units are done. The library has not been linked.
+- Complete: every function equal, .rodata identical, linked. The start-up code differs: the original has the
+  crt objects of the PR1.3 glibc, ours those of the SDK (.text is 28 bytes longer).
+- Members of NfcApplet and all variable names are guesses. mainPage() could also return NfcWidget *.

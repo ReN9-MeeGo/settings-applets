@@ -38,7 +38,7 @@ public:
     void unregisterAgent(NfcAgent *);    // ?
     void registerAgent(NfcAgent *);    // ?
     void setPowered(bool);
-    void defaultAdapter();    // ?
+    static NfcAdapter *defaultAdapter();
     void setConfirmationEnabled(bool);
     bool isConfirmationEnabled() const;
     bool isValid() const;
