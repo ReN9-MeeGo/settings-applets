@@ -205,7 +205,8 @@ void NfcTagReadPermissionDialog::createContent(const QStringList &applications)
     if (QFileInfo(icon).isRelative()) {
         d->image->setImage(icon);
     } else {
-        d->image->setPixmap(QPixmap(icon));
+        QPixmap pixmap(icon);
+        d->image->setPixmap(pixmap);
     }
     d->createContent(qtTrId("qtn_nfc_tags_gen_tit"), text, QString());
 }
@@ -344,16 +345,15 @@ void NfcTagReadPermissionDialog::done(int result)
 {
     NfcTagReadPermissionDialogPrivate *d = d_ptr;
     MButtonModel *clicked = clickedButton();
-    if (clicked) {
-        if (clicked->role() == M::InvalidRole) {
-            NfcApplicationSelectionDialog *dialog = new NfcApplicationSelectionDialog(
-                    d->applications, d->applications.indexOf(d->selectedApplication));
-            connect(dialog, SIGNAL(finished(int)), d, SLOT(applicationSelectionFinished(int)));
-            dialog->appear(MSceneWindow::DestroyWhenDone);
-            return;
-        } else if (clicked->role() == M::ApplyRole) {
-            d->directAction = false;
-        }
+    if (clicked && clicked->role() == M::InvalidRole) {
+        NfcApplicationSelectionDialog *dialog = new NfcApplicationSelectionDialog(
+                d->applications, d->applications.indexOf(d->selectedApplication));
+        connect(dialog, SIGNAL(finished(int)), d, SLOT(applicationSelectionFinished(int)));
+        dialog->appear(MSceneWindow::DestroyWhenDone);
+        return;
+    }
+    if (clicked && clicked->role() == M::ApplyRole) {
+        d->directAction = false;
     }
     MDialog::done(result);
 }

@@ -117,9 +117,11 @@ NDEFGenerator::Record::~Record()
 
 bool NDEFGenerator::Record::operator==(const NDEFGenerator::Record &other) const
 {
-    bool same = uri() == other.uri();
-    if (!same) {
-        same = mimeType() == other.mimeType() && mimeData() == other.mimeData();
+    bool same = false;
+    if (uri() == other.uri()) {
+        same = true;
+    } else if (mimeType() == other.mimeType() && mimeData() == other.mimeData()) {
+        same = true;
     }
     return same;
 }
