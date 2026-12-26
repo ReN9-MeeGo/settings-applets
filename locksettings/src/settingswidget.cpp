@@ -26,7 +26,7 @@ M_REGISTER_WIDGET_NO_CREATE(SettingsWidget)
 
 #include "settingsstyles.h"
 
-static const QChar LeftToRightOverride(0x202d);
+#define LEFT_TO_RIGHT_OVERRIDE QChar(0x202d)
 
 SettingsWidget::SettingsWidget(const QList<RemotePluginInterface *> &plugins, QGraphicsWidget *parent)
     : DcpStylableWidget(parent),
@@ -117,34 +117,34 @@ void SettingsWidget::retranslateUi()
 
 void SettingsWidget::changeEraseType()
 {
-    if (m_settings.value(PasswordStr::IsPasswordSet).toBool())
-        createPopupList(WipeTypePopup);
-    else
+    if (!m_settings.value(PasswordStr::IsPasswordSet).toBool())
         setPasswordPrompt();
+    else
+        createPopupList(WipeTypePopup);
 }
 
 void SettingsWidget::changeAutolockTimeout()
 {
-    if (m_settings.value(PasswordStr::IsPasswordSet).toBool())
-        createPopupList(AutomaticTimeoutPopup);
-    else
+    if (!m_settings.value(PasswordStr::IsPasswordSet).toBool())
         setPasswordPrompt();
+    else
+        createPopupList(AutomaticTimeoutPopup);
 }
 
 void SettingsWidget::changeAllowedAttempts()
 {
-    if (m_settings.value(PasswordStr::IsPasswordSet).toBool())
-        createPopupList(FailedAttemptPopup);
-    else
+    if (!m_settings.value(PasswordStr::IsPasswordSet).toBool())
         setPasswordPrompt();
+    else
+        createPopupList(FailedAttemptPopup);
 }
 
 void SettingsWidget::changeTrustedContact()
 {
-    if (m_settings.value(PasswordStr::IsPasswordSet).toBool())
-        createPopupList(TrustedContactPopup);
-    else
+    if (!m_settings.value(PasswordStr::IsPasswordSet).toBool())
         setPasswordPrompt();
+    else
+        createPopupList(TrustedContactPopup);
 }
 
 void SettingsWidget::contactPicked(const QList<QContactId> &contacts)
@@ -291,7 +291,8 @@ void SettingsWidget::createPopupList(PopupType type)
 void SettingsWidget::setPasswordPromptFinished(int result)
 {
     m_promptVisible = false;
-    if (result == M::YesRole)
+    // the box has the buttons Yes and No, so this is never true
+    if (result == M::OkButton)
         requestChangeSetting(PasswordStr::NewPassword, QDBusVariant(QString()));
 }
 
@@ -359,8 +360,9 @@ void SettingsWidget::createContents(const QList<RemotePluginInterface *> &plugin
 MContainer *SettingsWidget::createRemoteContainer(const QList<RemotePluginInterface *> &plugins)
 {
     // without a translation there is nothing to show
-    if (plugins.isEmpty() || qtTrId("qtn_devicelock_remote_lock_options")
-                                 == QLatin1String("qtn_devicelock_remote_lock_options"))
+    if (plugins.isEmpty())
+        return 0;
+    if (qtTrId("qtn_devicelock_remote_lock_options") == QLatin1String("qtn_devicelock_remote_lock_options"))
         return 0;
 
     MContainer *container = createContainer(this, ContainerStyle, true);
@@ -381,10 +383,10 @@ MContainer *SettingsWidget::createRemoteContainer(const QList<RemotePluginInterf
 
 void SettingsWidget::changePassword()
 {
-    if (m_settings.value(PasswordStr::IsPasswordSet).toBool())
-        requestChangeSetting(PasswordStr::NewPassword, QDBusVariant(QString()));
-    else
+    if (!m_settings.value(PasswordStr::IsPasswordSet).toBool())
         setPasswordPrompt();
+    else
+        requestChangeSetting(PasswordStr::NewPassword, QDBusVariant(QString()));
 }
 
 void SettingsWidget::setPasswordPrompt()
@@ -406,7 +408,7 @@ void SettingsWidget::setPasswordPrompt()
 void SettingsWidget::requestChangeTrustedPerson(const QString &name, const QString &phone)
 {
     // the number is written from left to right after the last bracket
-    QString contact = QString(QLatin1String("%1 %2(%3)")).arg(name).arg(LeftToRightOverride)
+    QString contact = QString(QLatin1String("%1 %2(%3)")).arg(name).arg(LEFT_TO_RIGHT_OVERRIDE)
                           .arg(MLocale::toLatinNumbers(phone));
     requestChangeSetting(ConfigurationsStr::TrustedContact, QDBusVariant(contact));
 }
@@ -432,8 +434,8 @@ void SettingsWidget::requestChangeSetting(const QString &name, const QDBusVarian
     if (!m_deviceLock)
         return;
 
-    uint windowId = 0;
-    MWindow *window = MApplication::activeWindow();
+    WId windowId = 0;
+    MWindow *window = MApplication::instance()->activeWindow();
     if (cancelRequest) {
         if (!m_windowIds.isEmpty()) {
             windowId = *m_windowIds.begin();
@@ -454,7 +456,7 @@ void SettingsWidget::requestChangeSetting(const QString &name, const QDBusVarian
 
 QString SettingsWidget::localizedContact(const QString &contact)
 {
-    int position = contact.lastIndexOf(LeftToRightOverride);
+    int position = contact.lastIndexOf(LEFT_TO_RIGHT_OVERRIDE);
     if (position < 0)
         return contact;
 

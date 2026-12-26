@@ -41,6 +41,11 @@ public:
     explicit SettingsWidget(const QList<RemotePluginInterface *> &plugins, QGraphicsWidget *parent = 0);
     virtual ~SettingsWidget();
     virtual void retranslateUi();
+    // M_STYLABLE_WIDGET without the registration of the style
+    virtual const char *styleType() const { return "MWidgetStyle"; }
+
+protected:
+    virtual MWidgetStyleContainer *createStyleContainer() const { return new MWidgetStyleContainer(); }
 
 private slots:
     void changeEraseType();
@@ -88,9 +93,6 @@ private:
     QVariantHash m_settings;    // 0x70
     QSet<uint> m_windowIds;        // 0x74, windows with a request in progress
     bool m_promptVisible;    // 0x78
-
-    // has a data member, so its place counts
-    M_STYLABLE_WIDGET(MWidgetStyle)
 };
 
 #endif
