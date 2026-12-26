@@ -88,21 +88,28 @@ void BluetoothTransferTrackerPrivate::createTuiTransfer()
 
 void BluetoothTransferTracker::setFileState(const QString &file, BluetoothTransferTracker::State state)
 {
-    if (d_ptr->states.contains(file) && d_ptr->states[file] != state && d_ptr->tuiTransfer) {
-        d_ptr->states[file] = state;
-        if (state == Pending) {
-            d_ptr->handlePendingFile();
-            return;
-        }
-        if (state == Active) {
-            d_ptr->handleActiveFile(file);
-        }
-        if (d_ptr->isEverythingDone()) {
-            d_ptr->handleCompletedTransfer(file);
-        } else {
-            CALL_TRANSFER_UI(d_ptr->tuiTransfer->setCurrentFileIndex(d_ptr->filesTransferred() + 1));
-        }
-    }
+if (!d_ptr->states.contains(file)) {
+return;
+}
+if (d_ptr->states[file] == state) {
+return;
+}
+if (!d_ptr->tuiTransfer) {
+return;
+}
+d_ptr->states[file] = state;
+if (state == Pending) {
+d_ptr->handlePendingFile();
+return;
+}
+if (state == Active) {
+d_ptr->handleActiveFile(file);
+}
+if (d_ptr->isEverythingDone()) {
+d_ptr->handleCompletedTransfer(file);
+} else {
+CALL_TRANSFER_UI(d_ptr->tuiTransfer->setCurrentFileIndex(d_ptr->filesTransferred() + 1));
+}
 }
 
 void BluetoothTransferTrackerPrivate::handleCompletedTransfer(const QString &fileName)
@@ -173,10 +180,8 @@ void BluetoothTransferTrackerPrivate::updateTransferIcon(const QString &fileName
         iconId = "icon-m-content-bluetooth-inverse";
     }
     CALL_TRANSFER_UI(tuiTransfer->setIcon(iconId));
-    if (type == BluetoothTransferTracker::Upload || isEverythingDone()) {
-        if (mainType == "image" || mainType == "video") {
-            CALL_TRANSFER_UI(tuiTransfer->setThumbnailForFile(fileName, mimeType));
-        }
+    if ((type == BluetoothTransferTracker::Upload || isEverythingDone()) && (mainType == "image" || mainType == "video")) {
+        CALL_TRANSFER_UI(tuiTransfer->setThumbnailForFile(fileName, mimeType));
     }
 }
 
@@ -195,7 +200,7 @@ QString BluetoothTransferTracker::filePath(const QString &name, const QString &m
         path += "/Movies";
     }
     path = BluetoothTransferTrackerPrivate::ensureExistingPath(path);
-    path += '/';
+    path.append('/');
     path += name;
     return path;
 }
@@ -219,13 +224,13 @@ QString BluetoothTransferTrackerPrivate::ensureExistingPath(const QString &path)
 
 BluetoothTransferTrackerPrivate::~BluetoothTransferTrackerPrivate()
 {
-    if (tuiTransfer) {
-        if (client) {
-            client->removeTransfer(tuiTransfer->transferId());
-        }
-        delete tuiTransfer;
-        tuiTransfer = 0;
-    }
+if (tuiTransfer && client) {
+client->removeTransfer(tuiTransfer->transferId());
+}
+if (tuiTransfer) {
+delete tuiTransfer;
+tuiTransfer = 0;
+}
     --instances;
     if (instances == 0 && client) {
         delete client;
@@ -290,7 +295,8 @@ BluetoothTransferTracker::BluetoothTransferTracker(BluetoothTransferTracker::Typ
 }
 
 BluetoothTransferTrackerPrivate::BluetoothTransferTrackerPrivate(BluetoothTransferTracker *tracker)
-    : tracker(tracker),
+    : QObject(tracker),
+      tracker(tracker),
       finished(false),
       tuiTransfer(0),
       nfcTransfer(false),
@@ -324,7 +330,7 @@ void BluetoothTransferTracker::setError(const QString &title, const QString &err
 void BluetoothTransferTrackerPrivate::updateNfcTransferStatus(bool active)
 {
     if (!nfcTransferStatusProperty) {
-        contextProviderService = new ContextProvider::Service(QDBusConnection::SessionBus, "com.nokia.bt_ui.context");
+        contextProviderService = new ContextProvider::Service(QDBusConnection::SystemBus, "com.nokia.bt_ui.context");
         nfcTransferStatusProperty = new ContextProvider::Property(*contextProviderService, "/com/nokia/bt_ui/nfcTransferStatus");
     }
     if (!active) {
