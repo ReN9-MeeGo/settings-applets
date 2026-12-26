@@ -47,6 +47,22 @@ static inline QList<StorageKeys::KeyId> storageKeys()
         << StorageKeys::RoamingPeriodUi << StorageKeys::RoamingLastReset;
 }
 
+void DataCounterWidget::resetDataAmounts()
+{
+    TRACE;
+    CounterContainer *container = qobject_cast<CounterContainer *>(sender());
+    if (container) {
+        QString date = currentGenericDate();
+        storage()->setValue(container->resetKey(), date);
+        storage()->setValue(container->receivedKey(), "0");
+        storage()->setValue(container->sentKey(), "0");
+        DataCounterValue value;
+        container->setSentDataAmount(value);
+        container->setReceivedDataAmount(value);
+        container->setResetDate(localDateString(date));
+    }
+}
+
 DataCounterWidget::~DataCounterWidget()
 {
     TRACE;
@@ -96,22 +112,6 @@ void DataCounterWidget::initContainer(CounterContainer *container)
     connect(this, SIGNAL(checkValidity()), container, SLOT(checkValidity()));
 }
 
-void DataCounterWidget::warningPeriodChanged(const QString &period)
-{
-    TRACE << period;
-    CounterContainer *container = qobject_cast<CounterContainer *>(sender());
-    DataCounterValue value(period, false);
-    storage()->blockSignals(true);
-    if (value != 0) {
-        storage()->setValue(container->periodKey(), value.toVariant());
-        if (storage()->value(container->limitKey(), 0).toULongLong() != 0) {
-            TRACE << "set limit" << value.toUiMegas() << "MB";
-            storage()->setValue(container->limitKey(), value.toVariant());
-        }
-    }
-    storage()->blockSignals(false);
-}
-
 QString DataCounterWidget::localDateString(const QString &date)
 {
     TRACE << date;
@@ -134,63 +134,33 @@ QString DataCounterWidget::currentGenericDate()
         .arg(QDateTime::currentDateTime().toTime_t());
 }
 
-void DataCounterWidget::retranslateUi()
+StorageIf *DataCounterWidget::storage()
 {
-    TRACE;
-    if (m_title)
-        m_title->setText(qtTrId(DataCounters::DataCounters));
-    QHashIterator<int, CounterContainer *> it(m_containers);
-    while (it.hasNext()) {
-        it.next();
-        QVariant date = storage()->value(it.value()->resetKey(), QString(DataCounters::DefaultResetDate));
-        QString local = localDateString(date.toString());
-        it.value()->setResetDate(local);
+    if (!m_storage) {
+        m_storage = new StorageIf(storageKeys(), this);
+        connect(m_storage, SIGNAL(valueChanged(int, QVariant)), this, SLOT(valueChanged(int, QVariant)));
     }
+    return m_storage;
 }
 
-void DataCounterWidget::resetDataAmounts()
+void DataCounterWidget::warningSwitchToggled(bool state)
 {
     TRACE;
     CounterContainer *container = qobject_cast<CounterContainer *>(sender());
-    if (container) {
-        QString date = currentGenericDate();
-        storage()->setValue(container->resetKey(), date);
-        storage()->setValue(container->receivedKey(), "0");
-        storage()->setValue(container->sentKey(), "0");
-        DataCounterValue value;
-        container->setSentDataAmount(value);
-        container->setReceivedDataAmount(value);
-        container->setResetDate(localDateString(date));
+    storage()->blockSignals(true);
+    if (state) {
+        DataCounterValue period(storage()->value(container->periodKey(), 0));
+        storage()->setValue(container->limitKey(), period.toVariant());
+    } else {
+        storage()->setValue(container->limitKey(), "0");
     }
+    storage()->blockSignals(false);
 }
 
 bool DataCounterWidget::back()
 {
     emit checkValidity();
     return DcpWidget::back();
-}
-
-void DataCounterWidget::valueChanged(int key, QVariant value)
-{
-    TRACE << key << value;
-    QHashIterator<int, CounterContainer *> it(m_containers);
-    while (it.hasNext()) {
-        it.next();
-        CounterContainer *container = it.value();
-        DataCounterValue amount(value);
-        if (container->hasKey(key)) {
-            if (key == StorageKeys::HomeTxBytes || key == StorageKeys::RoamingTxBytes) {
-                container->setSentDataAmount(amount);
-            } else if (key == StorageKeys::HomeRxBytes || key == StorageKeys::RoamingRxBytes) {
-                container->setReceivedDataAmount(amount);
-            } else if (key == StorageKeys::HomePeriod || key == StorageKeys::RoamingPeriod) {
-                updateWarningPeriodUi(container, &amount);
-            } else if (key == StorageKeys::HomeLastReset || key == StorageKeys::RoamingLastReset) {
-                container->setResetDate(localDateString(value.toString()));
-            }
-            return;
-        }
-    }
 }
 
 void DataCounterWidget::initWidget()
@@ -241,25 +211,55 @@ void DataCounterWidget::updateWarningPeriodUi(CounterContainer *container, const
     container->setWarningSwitch(on);
 }
 
-void DataCounterWidget::warningSwitchToggled(bool state)
+void DataCounterWidget::warningPeriodChanged(const QString &period)
 {
-    TRACE;
+    TRACE << period;
     CounterContainer *container = qobject_cast<CounterContainer *>(sender());
+    DataCounterValue value(period, false);
     storage()->blockSignals(true);
-    if (state) {
-        DataCounterValue period(storage()->value(container->periodKey(), 0));
-        storage()->setValue(container->limitKey(), period.toVariant());
-    } else {
-        storage()->setValue(container->limitKey(), "0");
+    if (value != 0) {
+        storage()->setValue(container->periodKey(), value.toVariant());
+        if (storage()->value(container->limitKey(), 0).toULongLong() != 0) {
+            TRACE << "set limit" << value.toUiMegas() << "MB";
+            storage()->setValue(container->limitKey(), value.toVariant());
+        }
     }
     storage()->blockSignals(false);
 }
 
-StorageIf *DataCounterWidget::storage()
+void DataCounterWidget::valueChanged(int key, QVariant value)
 {
-    if (!m_storage) {
-        m_storage = new StorageIf(storageKeys(), this);
-        connect(m_storage, SIGNAL(valueChanged(int, QVariant)), this, SLOT(valueChanged(int, QVariant)));
+    TRACE << key << value;
+    QHashIterator<int, CounterContainer *> it(m_containers);
+    while (it.hasNext()) {
+        it.next();
+        CounterContainer *container = it.value();
+        DataCounterValue amount(value);
+        if (container->hasKey(key)) {
+            if (key == StorageKeys::HomeTxBytes || key == StorageKeys::RoamingTxBytes) {
+                container->setSentDataAmount(amount);
+            } else if (key == StorageKeys::HomeRxBytes || key == StorageKeys::RoamingRxBytes) {
+                container->setReceivedDataAmount(amount);
+            } else if (key == StorageKeys::HomePeriod || key == StorageKeys::RoamingPeriod) {
+                updateWarningPeriodUi(container, &amount);
+            } else if (key == StorageKeys::HomeLastReset || key == StorageKeys::RoamingLastReset) {
+                container->setResetDate(localDateString(value.toString()));
+            }
+            return;
+        }
     }
-    return m_storage;
+}
+
+void DataCounterWidget::retranslateUi()
+{
+    TRACE;
+    if (m_title)
+        m_title->setText(qtTrId(DataCounters::DataCounters));
+    QHashIterator<int, CounterContainer *> it(m_containers);
+    while (it.hasNext()) {
+        it.next();
+        QVariant date = storage()->value(it.value()->resetKey(), QString(DataCounters::DefaultResetDate));
+        QString local = localDateString(date.toString());
+        it.value()->setResetDate(local);
+    }
 }
