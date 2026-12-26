@@ -1,22 +1,26 @@
 #ifndef AMPMBUTTONVIEW_H
 #define AMPMBUTTONVIEW_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <MButtonView>
 #include "ampmbuttonmodel.h"
 #include "ampmbuttonstyle.h"
 
-class AMPMButtonView : public MButtonView
+class AMPMButton;
+class AMPMButtonViewPrivate;
+
+class AMPMButtonView : public MButtonView    // sizeof 0x10
 {
     Q_OBJECT
     M_VIEW(AMPMButtonModel, AMPMButtonStyle)
 
 public:
+    explicit AMPMButtonView(AMPMButton *controller);
     virtual ~AMPMButtonView();
 
 private:
-    // members: see notes
+    Q_DECLARE_PRIVATE(AMPMButtonView)
+
+    AMPMButtonViewPrivate *d_ptr;    // 0xc
 };
 
 #endif

@@ -1,19 +1,23 @@
 #ifndef FORWARDINGSHEET_H
 #define FORWARDINGSHEET_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <MSheet>
 #include <QString>
 #include "cellularaction.h"
 
+class MTextEdit;
+
+// asks for the number of a divert
 class ForwardingSheet : public MSheet    // sizeof 0x2c
 {
     Q_OBJECT
 
 public:
-    ForwardingSheet(const QString &, CellularAction::DivertType);
+    ForwardingSheet(const QString &number, CellularAction::DivertType type);
     virtual ~ForwardingSheet();
+
+    QString number();
+    CellularAction::DivertType divertType();
 
 signals:
     void accepted();
@@ -24,13 +28,13 @@ private slots:
     void numberChanged();
     void focusEdit();
 
-public:
-    void number();    // ?
-    void divertType();    // ?
+private:
     void setLayout();
 
-private:
-    // members: see notes
+    MTextEdit *m_edit;                    // 0x1c
+    QString m_number;                     // 0x20
+    CellularAction::DivertType m_type;    // 0x24
+    int m_attributes;                     // 0x28, input method attribute extension
 };
 
 #endif

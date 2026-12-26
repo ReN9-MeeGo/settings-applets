@@ -8,3 +8,4 @@ MOC_START := 0x4ab04b74
 IMAGEBASE := 0x4aaf8000
 SONAME := libtimepicker.so.1
 XDEFS := '-DM_LIBRARY_NAME="libtimepicker"'
+XFLAGS := -fno-strict-overflow

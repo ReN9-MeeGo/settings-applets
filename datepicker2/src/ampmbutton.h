@@ -1,26 +1,25 @@
 #ifndef AMPMBUTTON_H
 #define AMPMBUTTON_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <MButton>
+#include "ampmbuttonmodel.h"
 
-class AMPMButtonPrivate
-{
+class AMPMButtonPrivate;
 
-public:
-    virtual ~AMPMButtonPrivate();
-
-private:
-    // members: see notes
-};
-
-class AMPMButton : public MButton
+class AMPMButton : public MButton    // sizeof 0x20
 {
     Q_OBJECT
+    M_CONTROLLER(AMPMButton)
 
 public:
+    explicit AMPMButton(QGraphicsItem *parent = 0);
     virtual ~AMPMButton();
+
+    bool isAm();
+    void setAm(bool am);
+    void setAmStyle(const QString &style);
+    void setPmStyle(const QString &style);
+    void setToggleEnabled(bool enabled);
 
 signals:
     void stateChanged();
@@ -29,7 +28,9 @@ public slots:
     void toggleAMPM();
 
 private:
-    // members: see notes
+    Q_DECLARE_PRIVATE(AMPMButton)
+
+    AMPMButtonPrivate *d_ptr;    // 0x1c
 };
 
 #endif
