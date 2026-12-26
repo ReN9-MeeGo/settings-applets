@@ -6,6 +6,14 @@
 #include "dcpnetwork.h"
 #include "debug.h"
 
+static inline QGraphicsLinearLayout *createLayout(QGraphicsLayoutItem *parent)
+{
+    QGraphicsLinearLayout *layout = new QGraphicsLinearLayout(Qt::Horizontal, parent);
+    layout->setContentsMargins(0, 0, 0, 0);
+    layout->setSpacing(0);
+    return layout;
+}
+
 bool SelectionModeWidget::forcedMode()
 {
     return forcedMode(m_registration->mode());
@@ -37,9 +45,7 @@ SelectionModeWidget::SelectionModeWidget(QGraphicsItem *parent) :
     group->setExclusive(true);
     connect(group, SIGNAL(buttonClicked(MButton*)), this, SLOT(doButtonSelected(MButton*)));
 
-    QGraphicsLinearLayout *layout = new QGraphicsLinearLayout(Qt::Horizontal, this);
-    layout->setContentsMargins(0, 0, 0, 0);
-    layout->setSpacing(0);
+    QGraphicsLinearLayout *layout = createLayout(this);
     layout->addStretch();
     layout->addItem(m_automaticButton);
     layout->addItem(m_manualButton);
