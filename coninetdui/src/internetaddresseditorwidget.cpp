@@ -168,7 +168,7 @@ void InternetAddressEditorWidgetPrivate::createPropertyEditorManager()
 
 void InternetAddressEditorWidget::propertyChanged(const QString &property)
 {
-    if (property == ConnectionProperties::Ipv4AddressType || AUTOMATIC_DNS == property) {
+    if (property == ConnectionProperties::Ipv4AddressType || property == AUTOMATIC_DNS) {
         refreshLayout();
     }
 }
