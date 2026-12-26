@@ -1,17 +1,22 @@
 #ifndef NFCADAPTER_P_H
 #define NFCADAPTER_P_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QDBusAbstractAdaptor>
 #include <QObject>
+#include <QList>
 #include <QString>
+#include <QTime>
 #include <QVariant>
 
+class QDBusInterface;
 class QDBusPendingCallWatcher;
+class QDBusServiceWatcher;
 class QDBusVariant;
 
 namespace ConnUi {
+
+class NfcAdapter;
+class RadioState;
 
 class NfcAdapterPrivate : public QObject    // sizeof 0x20
 {
@@ -32,22 +37,32 @@ public slots:
     void handoverFailed(const QString &reason);
 
 public:
-    void getProperties();    // ?
+    void getProperties();
     void setProperty(const QString &, const QVariant &);
-    void startNfcService();    // ?
-    void isNfcServiceStarted();    // ?
+    void startNfcService();
+    bool isNfcServiceStarted();
     bool isValid() const;
 
-private:
-    // members: see notes
+    static NfcAdapterPrivate *instance;
+    static QList<NfcAdapter *> adapters;
+    static bool adapterBroken;
+
+    QTime startTime;                        // 0x8
+    bool propertiesValid;                   // 0xc
+    QVariantMap properties;                 // 0x10
+    QDBusInterface *interface;              // 0x14
+    QDBusServiceWatcher *serviceWatcher;    // 0x18
+    RadioState *radioState;                 // 0x1c
 };
 
+// The object path that the NFC daemon calls. NfcAdapterPrivate gets the calls as signals.
 class NfcHandoverRequestor : public QDBusAbstractAdaptor
 {
     Q_OBJECT
     Q_CLASSINFO("D-Bus Interface", "com.nokia.nfc.HandoverRequestor")
 
 public:
+    explicit NfcHandoverRequestor(NfcAdapterPrivate *adapter) : QDBusAbstractAdaptor(adapter), adapter(adapter) {}
     virtual ~NfcHandoverRequestor() {}
 
 public slots:
@@ -57,7 +72,7 @@ public slots:
     void HandoverFailed(const QString &) {}
 
 private:
-    // members: see notes
+    NfcAdapterPrivate *adapter;    // 0x8
 };
 
 }

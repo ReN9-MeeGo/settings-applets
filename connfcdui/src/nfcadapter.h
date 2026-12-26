@@ -1,14 +1,13 @@
 #ifndef NFCADAPTER_H
 #define NFCADAPTER_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QObject>
 #include <QString>
 #include <QVariant>
 
 namespace ConnUi {
 
+class NfcAdapterPrivate;
 class NfcAgent;
 
 class NfcAdapter : public QObject    // sizeof 0xc
@@ -35,8 +34,8 @@ public slots:
 
 public:
     bool isPowered() const;
-    void unregisterAgent(NfcAgent *);    // ?
-    void registerAgent(NfcAgent *);    // ?
+    void unregisterAgent(NfcAgent *);
+    void registerAgent(NfcAgent *);
     void setPowered(bool);
     static NfcAdapter *defaultAdapter();
     void setConfirmationEnabled(bool);
@@ -44,7 +43,8 @@ public:
     bool isValid() const;
 
 private:
-    // members: see notes
+    friend class NfcAdapterPrivate;
+    NfcAdapterPrivate *d_ptr;    // 0x8
 };
 
 }

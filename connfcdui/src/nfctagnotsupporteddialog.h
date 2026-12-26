@@ -1,8 +1,6 @@
 #ifndef NFCTAGNOTSUPPORTEDDIALOG_H
 #define NFCTAGNOTSUPPORTEDDIALOG_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <MMessageBox>
 
 namespace ConnUi {
@@ -18,9 +16,6 @@ public:
 public:
     explicit NfcTagNotSupportedDialog(NfcTagNotSupportedDialog::ErrorType);
     virtual ~NfcTagNotSupportedDialog() {}
-
-private:
-    // members: see notes
 };
 
 }

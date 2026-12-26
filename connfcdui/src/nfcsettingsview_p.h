@@ -1,15 +1,18 @@
 #ifndef NFCSETTINGSVIEW_P_H
 #define NFCSETTINGSVIEW_P_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QObject>
 #include <QString>
+
+class MButton;
+class QTimer;
 
 namespace ConnUi {
 
 class NfcAdapter;
 class NfcSettingsView;
+class OfflineMode;
+class SimpleCheckBoxLabel;
 
 class NfcSettingsViewPrivate : public QObject    // sizeof 0x24
 {
@@ -28,8 +31,14 @@ public slots:
     void statusTimeout();
     void showStartFailQueryDialog();
 
-private:
-    // members: see notes
+public:
+    NfcSettingsView *q_ptr;                // 0x8
+    NfcAdapter *adapter;                   // 0xc
+    MButton *button;                       // 0x10
+    QTimer *timer;                         // 0x14
+    bool powerRequested;                   // 0x18
+    OfflineMode *offlineMode;              // 0x1c
+    SimpleCheckBoxLabel *checkBoxLabel;    // 0x20
 };
 
 }
