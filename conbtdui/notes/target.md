@@ -19,7 +19,7 @@ Bluetooth classes and widgets, used by the bluetooth applet, connfcdui and the d
 | bluetoothsettingsview | 4e0090bc | 5488 | 24 |  | 24 | source written |
 | bluetoothmydevicepanel | 4e00a62c | 3392 | 18 |  | 18 | source written |
 | bluetoothfilereceivedialog | 4e00b36c | 1732 | 9 |  | 9 | source written |
-| bluetoothpincodesheet | 4e00ba30 | 4996 | 22 | 1 | 21 | source, not all equal |
+| bluetoothpincodesheet | 4e00ba30 | 4996 | 22 | 1 | 22 | source written |
 | bluetoothpincodeedit | 4e00cdb4 | 1432 | 11 | 1 | 11 | source written |
 | bluetoothpincodevalidator | 4e00d34c | 904 | 6 |  | 6 | source written |
 | bluetoothconfirmationsheet | 4e00d6d4 | 1972 | 11 |  | 11 | source written |
@@ -30,14 +30,14 @@ Bluetooth classes and widgets, used by the bluetooth applet, connfcdui and the d
 | bluetoothconnectionmanager | 4e013b78 | 12300 | 31 | 1 | 31 | source written |
 | bluetoothdeviceselectionsheet | 4e016b84 | 4360 | 26 |  | 26 | source written |
 | bluetoothdeviceinfoutils | 4e017c8c | 14232 | 14 |  | 14 | source written |
-| bluetoothobexagent | 4e01b424 | 32724 | 45 |  | 44 | source, not all equal |
-| bluetoothfilesendprocess | 4e0233f8 | 16912 | 38 |  | 36 | source, not all equal |
-| bluetoothtransfertracker | 4e027608 | 21024 | 54 | 1 | 53 | source, not all equal |
+| bluetoothobexagent | 4e01b424 | 32724 | 45 |  | 45 | source written |
+| bluetoothfilesendprocess | 4e0233f8 | 16912 | 38 |  | 38 | source written |
+| bluetoothtransfertracker | 4e027608 | 21024 | 54 | 1 | 54 | source written |
 | bluetoothdeviceselector | 4e02c828 | 11700 | 25 |  | 24 | source, not all equal |
 | bluetoothdevicemodel | 4e02f5dc | 17416 | 38 | 1 | 38 | source written |
-| bluetoothdevicelist | 4e0339e4 | 13724 | 66 | 1 | 65 | source, not all equal |
-| bluetoothdeviceuimodel | 4e036f80 | 8104 | 23 |  | 22 | source, not all equal |
-| bluetoothspamchecker | 4e038f28 | 912 | 7 |  | 6 | source, not all equal |
+| bluetoothdevicelist | 4e0339e4 | 13724 | 66 | 1 | 66 | source written |
+| bluetoothdeviceuimodel | 4e036f80 | 8104 | 23 |  | 23 | source written |
+| bluetoothspamchecker | 4e038f28 | 912 | 7 |  | 7 | source written |
 | switchbluetoothonconfirmation | 4e0392b8 | 752 | 9 |  | 9 | source written |
 | unknownfiletypedialog | 4e0395a8 | 1540 | 10 |  | 10 | source written |
 | bluetoothcodepanel | 4e039bac | 3808 | 7 | 1 | 7 | source written |
@@ -63,6 +63,9 @@ Bluetooth classes and widgets, used by the bluetooth applet, connfcdui and the d
   are parts that gcc cut out of functions; they need no source of their own.
 - The order of the string literals in .rodata is the order in which gcc expanded the blocks. It showed that
   updateCell and createCell test `!index.isValid() || !index.model()`.
+- Tests that gcc removes later still change the block layout and the registers. deviceLongTapped, data, progress and
+  updateTransferIcon only match with such a test, so some odd conditions in the source are there on purpose.
+- toLocalizedDigits() of the pin code sheet matches only as `static inline`.
 - `LDFLAGS := -Wl,--as-needed`: without it our library also needs libm.
 - moccheck reports BluetoothDevice and BluetoothTransferTracker because it cannot evaluate their enum values;
   mocdata compares the linked tables and finds all 46 classes equal. layoutcheck reports bluetoothagent_p because
@@ -70,26 +73,17 @@ Bluetooth classes and widgets, used by the bluetooth applet, connfcdui and the d
 
 ## Open points
 
-- Complete: 956 of 965 functions equal (286212 of 300804 bytes), 9 proven with bisim.
-- The library links with the same exports, NEEDED, strings and .data.rel.ro. .rodata has the same size but some
-  literals are in another order, because a few functions are. Only compiled and compared, never run.
+- Complete: 964 of 965 functions equal (295232 of 300804 bytes), one proven with bisim.
+- The library links with the same exports, NEEDED, strings and .data.rel.ro. .rodata has the same size but the
+  type names QDBusObjectPath/QList<QDBusObjectPath> and QDBusArgument/QDBusVariant at its start are swapped. Only compiled and compared, never run.
 - NONMATCHING, `RESULT: equal` from `./run conbtdui bisim UNIT NAME OPTIONS` (the options give the argument count of
-  calls where a register is left over, and functions that return a bool):
-  - BluetoothSpamChecker::rejectDevice (116 bytes, ours 112): a store pair and registers. `-xvirtual=1`
-  - BluetoothPinCodeSheet::setPinCode (736): three spill slots in another order.
-  - BluetoothDeviceUiModel::data (1620): one block elsewhere. `-r`
-  - BluetoothDeviceListPrivate::deviceLongTapped (1980, ours 1960): the `!blocked` test is computed as a value in the
-    original. `-xqWarning=1 -xvirtual=5 -bQVariant::toBool '-x~QList=1'`
-  - BluetoothDeviceSelectorPrivate::processRequest (5572): registers in the service class loop.
+  calls where a register is left over):
+  - BluetoothDeviceSelectorPrivate::processRequest (5572, same size): 85 words, registers in the service class loop.
     `'-xQList<QString>::append=2' '-xQList<QString>::free=2' -xqWarning=1 -xmutableFindNode=3`
-  - BluetoothFileSendProcessPrivate::progress (480, ours 484): block order.
-  - BluetoothFileSendProcessPrivate::authorizationRequested (632, ours 636): only an alignment word, because
-    progress() before it is a word longer.
-  - BluetoothObexAgentPrivate::obexServiceRegistered (2384): order of two cold blocks.
-  - BluetoothTransferTrackerPrivate::updateTransferIcon (1072, ours 1076): block order.
-- Function order (`./run conbtdui symorder`) still differs in six units (bluetoothadapter, bluetoothdevice,
-  bluetoothdeviceselector, bluetoothdeviceuimodel, bluetoothobexagent, bluetoothpairingprocess): mostly the clones of a
-  destructor and small functions. updateTransferIcon also comes before the static filePath in ours.
+- Function order (`./run conbtdui symorder`) still differs in five units: bluetoothdeviceselector, bluetoothobexagent and
+  bluetoothpairingprocess (clones of constructors and destructors, which depend on a hash in gcc, plus small functions),
+  bluetoothdeviceuimodel and bluetoothspamchecker (two neighbours swapped; the order in the source has no effect).
+  This is also why .text is 24 bytes longer.
 - Seen in the original and kept:
   - BluetoothCodePanel pads the code with leftJustified(6, '0').
   - The default constructor of BluetoothDevicePrivate does not count deviceCount up, the destructor counts it down.
