@@ -23,7 +23,7 @@ public:
     void parseClassOfDevice(unsigned int, QString &, QString &, bool);    // ?
     void serviceClassesToList(QFlags<BluetoothDevice::ServiceClass> const &);    // ?
     void bluetoothAddressFromString(const QString &);    // ?
-    void uuidsToProfileNames(const QStringList &);    // ?
+    static QStringList uuidsToProfileNames(const QStringList &uuids);
     void majorClassToString(const BluetoothDevice::MajorClass &);    // ?
     void compareCoD(unsigned int, unsigned int, bool);    // ?
 

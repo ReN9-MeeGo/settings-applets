@@ -15,7 +15,7 @@ class BluetoothConnectionManager : public QObject    // sizeof 0xc
     Q_OBJECT
 
 public:
-    BluetoothConnectionManager(const BluetoothDevice &, QObject *);
+    BluetoothConnectionManager(const BluetoothDevice &device, QObject *parent = 0);
     virtual ~BluetoothConnectionManager();
 
 signals:
@@ -29,11 +29,11 @@ public slots:
     void disconnect();
 
 public:
-    void isAudioConnected();    // ?
+    bool isAudioConnected();
     bool isConnectable() const;
-    void isConnectable(const BluetoothDevice &);    // ?
+    static bool isConnectable(const BluetoothDevice &device);
     bool shouldAutoConnect() const;
-    void device() const;    // ?
+    const BluetoothDevice &device() const;
 
 private:
     Q_DECLARE_PRIVATE(BluetoothConnectionManager)
