@@ -30,7 +30,7 @@ public:
     virtual ~WapiCertificateModel();
     virtual int rowCount(const QModelIndex &) const;
     virtual int columnCount(const QModelIndex &) const;
-    virtual QVariant data(const QModelIndex &, int) const;
+    virtual QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const;
 
 public:
     void setUserCertificateFilter(const QByteArray &);

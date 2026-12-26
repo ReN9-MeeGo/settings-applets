@@ -1,13 +1,12 @@
 #ifndef WAPISHEET_H
 #define WAPISHEET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
-#include <QString>
-#include "certificatemodel.h"
+#include <QVariant>
 #include "easywlansheet.h"
 
 namespace ConnUi {
+
+class WapiSheetPrivate;
 
 class WapiSheet : public EasyWlanSheet
 {
@@ -18,16 +17,16 @@ public:
     enum Type { PreSharedKey = 0, Certificate = 1 };
 
 public:
-    WapiSheet(const QString &, WapiSheet::Type);
+    WapiSheet(const QString &ssid, WapiSheet::Type type);
     virtual ~WapiSheet();
-    virtual void done(bool);    // ?
-    virtual QList<MWidget *> configurationWidgets();    // ?
+    virtual void done(bool accepted);
+    virtual QList<MWidget *> configurationWidgets();
 
 public:
-    void properties() const;    // ?
+    QMap<QString, QVariant> properties() const;
 
 private:
-    // members: see notes
+    WapiSheetPrivate *d_ptr;    // 0x24
 };
 
 }

@@ -1,8 +1,6 @@
 #ifndef WLANWPAEAP_H
 #define WLANWPAEAP_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QMap>
 #include <QString>
 #include <QStringList>
@@ -10,41 +8,39 @@
 
 namespace ConnUi {
 
+class WlanWpaEapPrivate;
+
+/// EAP types and methods from GConf, by the name of their directory.
 class WlanWpaEap
 {
-
 public:
     WlanWpaEap();
     virtual ~WlanWpaEap();
 
-public:
-    void isAutoConnectable(QMap<QString, QVariant> const &);    // ?
-    void typeNames(QStringList) const;    // ?
-    void typeName(QString) const;    // ?
-    void typeValues(QStringList) const;    // ?
-    void cleanProperties(QMap<QString, QVariant> &);    // ?
-    void valueToType(int) const;    // ?
-    void typeValue(QString) const;    // ?
-    void valueToMethod(int) const;    // ?
-    void methods(QString) const;    // ?
-    void methodNames(QStringList) const;    // ?
-    void methodName(QString) const;    // ?
-    void methodValues(QStringList) const;    // ?
-    void methodValue(QString) const;    // ?
-    void types() const;    // ?
+    static const QString TypeTls;
+    static const QString TypeTtls;
+    static const QString TypePeap;
+    static const QString MethodEapGtc;
+    static const QString MethodEapMsChapV2;
+    static const QString MethodMsChapV2;
+
+    bool isAutoConnectable(const QMap<QString, QVariant> &properties);
+    QStringList typeNames(QStringList types) const;
+    QString typeName(QString type) const;
+    QVariantList typeValues(QStringList types) const;
+    void cleanProperties(QMap<QString, QVariant> &properties);
+    QString valueToType(int value) const;
+    QVariant typeValue(QString type) const;
+    QString valueToMethod(int value) const;
+    QStringList methods(QString type) const;
+    QStringList methodNames(QStringList methods) const;
+    QString methodName(QString method) const;
+    QVariantList methodValues(QStringList methods) const;
+    QVariant methodValue(QString method) const;
+    QStringList types() const;
 
 private:
-    // members: see notes
-};
-
-class WlanWpaEapPrivate
-{
-
-public:
-    void readTypes();    // ?
-
-private:
-    // members: see notes
+    WlanWpaEapPrivate *d_ptr;    // 0x4
 };
 
 }
