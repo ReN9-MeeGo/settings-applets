@@ -120,12 +120,18 @@ void DataCounterWidget::warningPeriodChanged(const QString &period)
     storage()->blockSignals(false);
 }
 
-QString DataCounterWidget::currentGenericDate()
+QString DataCounterWidget::localDateString(const QString &date)
 {
-    TRACE;
-    QDate date = QDateTime::currentDateTime().date();
-    return QString("%1.%2.%3.%4").arg(date.day()).arg(date.month()).arg(date.year())
-        .arg(QDateTime::currentDateTime().toTime_t());
+    TRACE << date;
+    if (date == QString(DataCounters::DefaultResetDate))
+        return qtTrId(DataCounters::DefaultResetDate);
+    QDateTime dateTime;
+    QStringList parts = date.split(".");
+    if (parts.count() < 3)
+        dateTime = QDateTime::currentDateTime();
+    else
+        dateTime.setDate(QDate(parts.at(2).toInt(), parts.at(1).toInt(), parts.at(0).toInt()));
+    return MLocale().formatDateTime(dateTime, MLocale::DateMedium, MLocale::TimeNone);
 }
 
 void DataCounterWidget::updateWarningPeriodUi(CounterContainer *container, const DataCounterValue *limit)
@@ -148,18 +154,12 @@ void DataCounterWidget::updateWarningPeriodUi(CounterContainer *container, const
     container->setWarningSwitch(on);
 }
 
-QString DataCounterWidget::localDateString(const QString &date)
+QString DataCounterWidget::currentGenericDate()
 {
-    TRACE << date;
-    if (date == QString(DataCounters::DefaultResetDate))
-        return qtTrId(DataCounters::DefaultResetDate);
-    QDateTime dateTime;
-    QStringList parts = date.split(".");
-    if (parts.count() < 3)
-        dateTime = QDateTime::currentDateTime();
-    else
-        dateTime.setDate(QDate(parts.at(2).toInt(), parts.at(1).toInt(), parts.at(0).toInt()));
-    return MLocale().formatDateTime(dateTime, MLocale::DateMedium, MLocale::TimeNone);
+    TRACE;
+    QDate date = QDateTime::currentDateTime().date();
+    return QString("%1.%2.%3.%4").arg(date.day()).arg(date.month()).arg(date.year())
+        .arg(QDateTime::currentDateTime().toTime_t());
 }
 
 StorageIf *DataCounterWidget::storage()
