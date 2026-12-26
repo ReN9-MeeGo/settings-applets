@@ -94,6 +94,7 @@ void CertificatesListWidget::addCert(QModelIndex mi)
         m_layout->setPolicy(listPolicy(m_layout));
 }
 
+// NONMATCHING: zeroes the QModelIndex objects after the first removeRows() with a new constant
 void CertificatesListWidget::removeCert(QModelIndex mi)
 {
     if (m_filter->mapToSource(mi).isValid())

@@ -12,22 +12,56 @@ Page "Certificates".
 <!-- UNITS -->
 | unit | start | bytes | functions | unnamed | equal | state |
 |---|---|---|---|---|---|---|
-| certificatesapplet | c0dc | 34696 | 69 | 1 |  | draft header |
-| certificateslistwidget | 14864 | 6160 | 25 |  |  | draft header |
-| certificatedetailsdialog | 16074 | 1504 | 14 |  |  | draft header |
-| certificatesettingsdialog | 16654 | 3248 | 13 | 1 |  | draft header |
-| certificatefilelistdialog | 17304 | 4792 | 21 |  |  | draft header |
-| certificateinstalldialog | 185bc | 6316 | 18 | 1 |  | draft header |
+| certificatesapplet | c0dc | 34696 | 69 | 1 | 68 | source, not all equal |
+| certificateslistwidget | 14864 | 6160 | 25 |  | 24 | source, not all equal |
+| certificatedetailsdialog | 16074 | 1504 | 14 |  | 14 | source written |
+| certificatesettingsdialog | 16654 | 3248 | 13 | 1 | 13 | source written |
+| certificatefilelistdialog | 17304 | 4792 | 21 |  | 21 | source written |
+| certificateinstalldialog | 185bc | 6316 | 18 | 1 | 18 | source written |
 
-6 units with 56716 bytes; left: 6 units with 56716 bytes. Generated units: 6, all functions equal in 6.
+6 units with 56716 bytes; left: 0 units with 0 bytes. Generated units: 6, all functions equal in 6.
 <!-- /UNITS -->
+
+## Results
+
+- 187 of 189 functions equal (relcmp and quickreport), 58816 of 60364 bytes. Generated tables, vtables, layouts and strings equal.
+- `QList<QModelIndex>::append` (Qt template in certificatesapplet): one `cmp sl, r4` has its operands the other way round.
+  `./run certificates bisim certificatesapplet _ZN5QListI11QModelIndexE6appendERKS0_` says equal.
+- `CertificatesListWidget::removeCert`: one more `mov r2, #0` in ours.
+  `./run certificates bisim certificateslistwidget _ZN22CertificatesListWidget10removeCertE11QModelIndex -s-40=4 -s-56=4 -s-72=4 -s-88=4 -s-104=4 '-x+164)=3'`
+  says equal (164 is mapToSource(), which takes three words); with `-m90` it says different.
+- `.rodata` has the same size and the same strings. Two groups are in another order: "CertificateItem*" stands before the
+  first syslog format in the original, and the strings of certificatePurposes before those of certificateTypes.
+- checklib shows two more exports, `__exidx_start` and `__exidx_end`, and 28 bytes more start-up code: an effect of the SDK linker
+  on libraries with exceptions, conwlandui has it too.
 
 ## Guesses and facts to keep in mind
 
-- Draft headers: return types marked `// ?`, members and enum values without a moc entry are not known yet.
-- Unit names come from the class names; `_p` for the headers and units of private classes is a guess.
-- aegis-certman 1.0.6 is on the DVD (LGPL): API of libaegis_certman. The strings name certificatesapplet.cpp and certificateslistwidget.cpp.
+- XFLAGS `-fno-strict-overflow`: `QVector<MAction *>::append` is only equal with it or with `-fwrapv`. No other function tells.
+- Unit names come from the class names. The strings name certificatesapplet.cpp and certificateslistwidget.cpp.
+- The headers in include/ describe libaegis_certman_ui.so.1 (closed, no headers known). Class sizes come from the `new` calls and
+  from the stack objects here, method names from its symbols. Enum names, member names and `m_unknown` parts are guesses.
+- Offsets of CertificateItem that are used: 8 X509, 0x20 key id, 0x24 purposes, 0x28 type, 0x2c, 0x30 root, 0x31 has a private
+  key, 0x32 installed, 0x34 preference, 0x3c key. `setPurposes()` as an inline function is a guess: the stack slots of the five
+  strings only come out right when that code was inlined.
+- `titleText` and `briefText`: two static QStrings "Certificates" that nothing uses; names and purpose unknown.
+- syslog calls have Nokia's line numbers as literals (LOG_ERROR), because our lines differ.
+- Page ids are in certificatepages.h; the names are guesses.
+
+## Nokia bugs and oddities that are kept
+
+- deleteCertificate() creates a QDBusInterface on every call and never deletes it.
+- openSettingsPage() and the banners of preferenceChanged() etc. create dialogs on the heap; the MMessageBox objects are never deleted.
+- constructStylableWidget(InstallPage) returns 0 for a file that cannot be read and leaves the new dialog behind; m_page keeps
+  the old value.
+- saveSelection(QModelIndexList), popSelection() and constructStylableWidget() read the certificate of every index and do not use it.
+- settingsChanged(): a certificate with a new preference is only stored when a purpose is added or removed too. An error returns
+  from the middle of the list; the base64 text leaks then.
+- deleteCertificate(), changePassword() and viewMenuItems(): only the first checks for an index without a certificate.
+- selectShowCertificates() does not change the policy at the first call, because it tests the old type (4 at the start).
+- keyPreferences has the fixed passwords "autopassword1" and "autopassword2" for keys without a password prompt.
+- `CertificateDetailsDialog` has an unused word at 0x2c, `CertificatesListWidget` one at 0x34.
 
 ## Open points
 
-- Scaffold: only the generated units are done. The library has not been linked.
+- Compiled and compared only. The library was never loaded.
