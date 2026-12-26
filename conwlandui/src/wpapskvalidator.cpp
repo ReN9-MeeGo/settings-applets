@@ -28,8 +28,12 @@ QValidator::State WpaPskValidator::validate(QString &input, int &) const
     WpaPskValidatorPrivate *d = d_ptr;
     static const QRegExp notAscii("[^\\x0000-\\x007F]");
     static const QRegExp hex("^([a-f]|[A-F]|[0-9])*$");
-    const bool isHex = hex.exactMatch(input);
-    if (input.size() > 63 && (!isHex || input.size() > 64)) {
+    bool isHex = hex.exactMatch(input);
+    bool tooLong = input.size() > 63 && !isHex;
+    if (!tooLong) {
+        tooLong = input.size() > 64 && isHex;
+    }
+    if (tooLong) {
         if (!d->lengthBanner) {
             d->lengthBanner = SimpleInformationBanner::show(qtTrId("qtn_conn_error_max_char"));
         }

@@ -1,8 +1,6 @@
 #ifndef WPSMETHODSELECTIONSHEET_H
 #define WPSMETHODSELECTIONSHEET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QString>
 #include "simplesheet.h"
 
@@ -11,6 +9,8 @@ namespace ConnUi {
 class InternetAccessPoint;
 class WifiProtectedSetupProcess;
 
+class WpsMethodSelectionSheetPrivate;
+
 class WpsMethodSelectionSheet : public SimpleSheet
 {
     Q_OBJECT
@@ -18,7 +18,7 @@ class WpsMethodSelectionSheet : public SimpleSheet
 public:
     WpsMethodSelectionSheet(WifiProtectedSetupProcess *, InternetAccessPoint *, QString);
     virtual ~WpsMethodSelectionSheet();
-    virtual void createContent();    // ?
+    virtual void createContent();
 
 public slots:
     void activatePinMode();
@@ -26,10 +26,10 @@ public slots:
     void skip();
 
 public:
-    void isSkipped();    // ?
+    bool isSkipped();
 
 private:
-    // members: see notes
+    WpsMethodSelectionSheetPrivate *d_ptr;
 };
 
 }

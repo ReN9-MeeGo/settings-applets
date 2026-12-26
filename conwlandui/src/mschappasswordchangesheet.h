@@ -1,8 +1,6 @@
 #ifndef MSCHAPPASSWORDCHANGESHEET_H
 #define MSCHAPPASSWORDCHANGESHEET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include "internetaccesspoint.h"
 #include <QString>
 #include "easywlansheet.h"
@@ -10,6 +8,8 @@
 namespace ConnUi {
 
 class InternetAccessPoint;
+
+class MschapPasswordChangeSheetPrivate;
 
 class MschapPasswordChangeSheet : public EasyWlanSheet
 {
@@ -22,8 +22,8 @@ class MschapPasswordChangeSheet : public EasyWlanSheet
 public:
     explicit MschapPasswordChangeSheet(const InternetAccessPoint &);
     virtual ~MschapPasswordChangeSheet();
-    virtual void done(bool);    // ?
-    virtual QList<MWidget *> configurationWidgets();    // ?
+    virtual void done(bool);
+    virtual QList<MWidget *> configurationWidgets();
 
 public:
     void setUsername(const QString &);
@@ -34,7 +34,7 @@ public:
     QString username() const;
 
 private:
-    // members: see notes
+    MschapPasswordChangeSheetPrivate *d_ptr;
 };
 
 }

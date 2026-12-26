@@ -1,17 +1,23 @@
 #ifndef WIFIPROTECTEDSETUPPROCESS_P_H
 #define WIFIPROTECTEDSETUPPROCESS_P_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
+#include "wifiprotectedsetupprocess.h"
 #include <QObject>
 #include <QString>
 #include <QStringList>
 
+class QFinalState;
+class QState;
+class QStateMachine;
+class QTimer;
+
 namespace ConnUi {
 
-class WifiProtectedSetupProcess;
+class ConnectionModel;
+class ConnectionProcess;
+class ConnectionWatcher;
 
-class WifiProtectedSetupProcessPrivate : public QObject    // sizeof 0x6c
+class WifiProtectedSetupProcessPrivate : public QObject
 {
     Q_OBJECT
 
@@ -35,8 +41,32 @@ public slots:
     void updateSeconds();
     void wpsTimeout();
 
-private:
-    // members: see notes
+public:
+    int unused;    // only set to 0
+    QString iapId;
+    WifiProtectedSetupProcess *q_ptr;
+    WifiProtectedSetupProcess::Method method;
+    QString pinCode;
+    QString errorMessage;
+    QStringList iapIds;
+    ConnectionModel *connectionModel;
+    ConnectionProcess *connectionProcess;
+    ConnectionWatcher *watcher;
+    QTimer *wpsTimer;
+    QTimer *secondsTimer;
+    QTimer *scanDelayTimer;
+    int seconds;
+    QStateMachine *machine;
+    QState *initialState;
+    QState *waitingState;
+    QState *configuredState;
+    QState *scanDelayState;
+    QState *scanningState;
+    QState *scannedState;
+    QState *connectingState;
+    QFinalState *finishedState;
+    QFinalState *errorState;
+    WifiProtectedSetupProcess::State state;
 };
 
 }

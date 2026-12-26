@@ -1,8 +1,6 @@
 #ifndef WIFIPROTECTEDSETUPSHEET_H
 #define WIFIPROTECTEDSETUPSHEET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QString>
 #include "easywlansheet.h"
 
@@ -10,6 +8,8 @@ namespace ConnUi {
 
 class InternetAccessPoint;
 class WifiProtectedSetupProcess;
+
+class WifiProtectedSetupSheetPrivate;
 
 class WifiProtectedSetupSheet : public EasyWlanSheet
 {
@@ -23,10 +23,10 @@ public slots:
     virtual void done(bool result);
 
 public:
-    virtual QList<MWidget *> configurationWidgets();    // ?
+    virtual QList<MWidget *> configurationWidgets();
 
 private:
-    // members: see notes
+    WifiProtectedSetupSheetPrivate *d_ptr;
 };
 
 }

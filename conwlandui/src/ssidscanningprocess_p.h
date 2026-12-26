@@ -1,18 +1,19 @@
 #ifndef SSIDSCANNINGPROCESS_P_H
 #define SSIDSCANNINGPROCESS_P_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QList>
 #include <QObject>
 #include <QString>
 #include <QVariant>
 
+class QTimer;
+
 namespace ConnUi {
 
+class DBusDispatcher;
 class SSIDScanningProcess;
 
-class SSIDScanningProcessPrivate : public QObject    // sizeof 0x20
+class SSIDScanningProcessPrivate : public QObject
 {
     Q_OBJECT
 
@@ -27,8 +28,13 @@ private slots:
     void callReply(const QString &method, const QList<QVariant> &args, const QString &err);
     void signalReceived(const QString &interface, const QString &signal, const QList<QVariant> &args);
 
-private:
-    // members: see notes
+public:
+    SSIDScanningProcess *q_ptr;
+    DBusDispatcher *dispatcher;
+    QTimer *timer;
+    int attempts;
+    QString ssid;
+    bool running;
 };
 
 }
