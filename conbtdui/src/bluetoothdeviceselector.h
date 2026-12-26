@@ -1,8 +1,6 @@
 #ifndef BLUETOOTHDEVICESELECTOR_H
 #define BLUETOOTHDEVICESELECTOR_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QList>
 #include <QObject>
 #include <QVariant>
@@ -12,12 +10,14 @@ namespace ConnUi {
 class BluetoothDevice;
 class ConnectivityDialogServerInterface;
 
-class BluetoothDeviceSelector : public QObject
+class BluetoothDeviceSelectorPrivate;
+
+class BluetoothDeviceSelector : public QObject    // sizeof 0xc
 {
     Q_OBJECT
 
 public:
-    explicit BluetoothDeviceSelector(ConnectivityDialogServerInterface *);
+    explicit BluetoothDeviceSelector(ConnectivityDialogServerInterface *dialogServer);
     virtual ~BluetoothDeviceSelector();
 
 signals:
@@ -29,12 +29,13 @@ public slots:
     void cancelSelectionSheet();
 
 public:
-    void startSelection(QList<QVariant> &);    // ?
-    void isPending();    // ?
+    bool startSelection(QVariantList &request);
+    bool isPending();
     bool isSelectionSheetInSwitcher() const;
 
 private:
-    // members: see notes
+    Q_DECLARE_PRIVATE(BluetoothDeviceSelector)
+    BluetoothDeviceSelectorPrivate *d_ptr;    // 0x8
 };
 
 }
