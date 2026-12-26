@@ -49,19 +49,16 @@ bool BluetoothSpamChecker::isDeviceSpamming(const BluetoothDevice &device) const
     return false;
 }
 
-// NONMATCHING: 28 instead of 29 instructions, a store pair and registers (bisim equal)
 void BluetoothSpamChecker::rejectDevice(const BluetoothDevice &device)
 {
     Q_D(BluetoothSpamChecker);
-    if (d->device) {
-        if (*d->device == device) {
-            d->rejections++;
-            return;
-        }
+    if (!d->device || !(*d->device == device)) {
         delete d->device;
+        d->device = new BluetoothDevice(device);
+        d->rejections = 1;
+    } else {
+        d->rejections++;
     }
-    d->device = new BluetoothDevice(device);
-    d->rejections = 1;
 }
 
 }
