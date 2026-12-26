@@ -1,11 +1,11 @@
 #ifndef INTERNETSTATISTICSREPORTER_H
 #define INTERNETSTATISTICSREPORTER_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QObject>
 
 namespace ConnUi {
+
+class InternetStatisticsReporterPrivate;
 
 class InternetStatisticsReporter : public QObject    // sizeof 0xc
 {
@@ -23,7 +23,8 @@ public slots:
     void stop();
 
 private:
-    // members: see notes
+    friend class InternetStatisticsReporterPrivate;
+    InternetStatisticsReporterPrivate *d_ptr;
 };
 
 }
