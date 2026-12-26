@@ -45,6 +45,33 @@ WpsMethodSelectionSheet::WpsMethodSelectionSheet(WifiProtectedSetupProcess *proc
     createContent();
 }
 
+WpsMethodSelectionSheet::~WpsMethodSelectionSheet()
+{
+}
+
+bool WpsMethodSelectionSheet::isSkipped()
+{
+    return d_ptr->skipped;
+}
+
+void WpsMethodSelectionSheet::activatePinMode()
+{
+    d_ptr->process->setMethod(WifiProtectedSetupProcess::PinMethod);
+    done(true);
+}
+
+void WpsMethodSelectionSheet::activatePushButtonMode()
+{
+    d_ptr->process->setMethod(WifiProtectedSetupProcess::PushButtonMethod);
+    done(true);
+}
+
+void WpsMethodSelectionSheet::skip()
+{
+    d_ptr->skipped = true;
+    done(true);
+}
+
 void WpsMethodSelectionSheet::createContent()
 {
     WpsMethodSelectionSheetPrivate *d = d_ptr;
@@ -119,33 +146,6 @@ void WpsMethodSelectionSheet::createContent()
 
     layout->addItem(buttons);
     setContent(new DialogHelperWidget(widget));
-}
-
-WpsMethodSelectionSheet::~WpsMethodSelectionSheet()
-{
-}
-
-void WpsMethodSelectionSheet::activatePinMode()
-{
-    d_ptr->process->setMethod(WifiProtectedSetupProcess::PinMethod);
-    done(true);
-}
-
-void WpsMethodSelectionSheet::activatePushButtonMode()
-{
-    d_ptr->process->setMethod(WifiProtectedSetupProcess::PushButtonMethod);
-    done(true);
-}
-
-void WpsMethodSelectionSheet::skip()
-{
-    d_ptr->skipped = true;
-    done(true);
-}
-
-bool WpsMethodSelectionSheet::isSkipped()
-{
-    return d_ptr->skipped;
 }
 
 }

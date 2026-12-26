@@ -28,10 +28,18 @@ public:
 
 const QString WapiCertificateModelPrivate::certificateDirectoryName("/home/user/MyDocs/wapi");
 
-WapiCertificateModel::WapiCertificateModel(QObject *parent)
-    : QAbstractTableModel(parent),
-      d_ptr(new WapiCertificateModelPrivate(this))
+// True when all name fields of the issuer are in the issuer part of the certificate.
+bool WapiCertificateModelPrivate::isIssuerForCertificate(const QSslCertificate &issuer, const QSslCertificate &certificate) const
 {
+    QList<QSslCertificate::SubjectInfo> fields;
+    fields << QSslCertificate::Organization << QSslCertificate::CommonName << QSslCertificate::LocalityName
+           << QSslCertificate::OrganizationalUnitName << QSslCertificate::CountryName << QSslCertificate::StateOrProvinceName;
+    foreach (QSslCertificate::SubjectInfo field, fields) {
+        if (issuer.subjectInfo(field) != certificate.issuerInfo(field)) {
+            return false;
+        }
+    }
+    return true;
 }
 
 void WapiCertificateModel::setUserCertificateFilter(const QByteArray &id)
@@ -48,58 +56,6 @@ void WapiCertificateModel::setUserCertificateFilter(const QByteArray &id)
         }
     }
     d->filterCertificates();
-}
-
-WapiCertificateModelPrivate::WapiCertificateModelPrivate(WapiCertificateModel *q)
-    : q_ptr(q),
-      filter(WapiCertificateModel::AllCertificates),
-      userCertificate(0)
-{
-    QDir directory(certificateDirectoryName);
-    foreach (const QFileInfo &info, directory.entryInfoList()) {
-        QFile file(info.absoluteFilePath());
-        file.open(QIODevice::ReadOnly);
-        allCertificates.append(QSslCertificate::fromDevice(&file));
-        file.close();
-    }
-    filterCertificates();
-}
-
-void WapiCertificateModel::setFilter(WapiCertificateModel::Filter filter)
-{
-    d_ptr->filter = filter;
-    d_ptr->filterCertificates();
-}
-
-void WapiCertificateModelPrivate::filterCertificates()
-{
-    if (!certificates.isEmpty()) {
-        q_ptr->beginRemoveRows(QModelIndex(), 0, certificates.size() - 1);
-        certificates.clear();
-        q_ptr->endRemoveRows();
-    }
-    foreach (QSslCertificate certificate, allCertificates) {
-        switch (filter) {
-        case WapiCertificateModel::AllCertificates:
-            certificates.append(certificate);
-            break;
-        case WapiCertificateModel::RootCertificates:
-            if (isIssuerForCertificate(certificate, certificate)) {
-                q_ptr->beginInsertRows(QModelIndex(), q_ptr->rowCount(QModelIndex()), q_ptr->rowCount(QModelIndex()));
-                certificates.append(certificate);
-                q_ptr->endInsertRows();
-            }
-            break;
-        case WapiCertificateModel::UserCertificates:
-            if (userCertificate && !isIssuerForCertificate(certificate, certificate)
-                && !(certificate == *userCertificate) && isIssuerForCertificate(*userCertificate, certificate)) {
-                q_ptr->beginInsertRows(QModelIndex(), q_ptr->rowCount(QModelIndex()), q_ptr->rowCount(QModelIndex()));
-                certificates.append(certificate);
-                q_ptr->endInsertRows();
-            }
-            break;
-        }
-    }
 }
 
 QVariant WapiCertificateModel::data(const QModelIndex &index, int role) const
@@ -120,6 +76,42 @@ QVariant WapiCertificateModel::data(const QModelIndex &index, int role) const
     default:
         return QVariant();
     }
+}
+
+WapiCertificateModel::~WapiCertificateModel()
+{
+    delete d_ptr;
+    d_ptr = 0;
+}
+
+WapiCertificateModelPrivate::WapiCertificateModelPrivate(WapiCertificateModel *q)
+    : q_ptr(q),
+      filter(WapiCertificateModel::AllCertificates),
+      userCertificate(0)
+{
+    QDir directory(certificateDirectoryName);
+    foreach (const QFileInfo &info, directory.entryInfoList()) {
+        QFile file(info.absoluteFilePath());
+        file.open(QIODevice::ReadOnly);
+        allCertificates.append(QSslCertificate::fromDevice(&file));
+        file.close();
+    }
+    filterCertificates();
+}
+
+WapiCertificateModel::WapiCertificateModel(QObject *parent)
+    : QAbstractTableModel(parent),
+      d_ptr(new WapiCertificateModelPrivate(this))
+{
+}
+
+int WapiCertificateModel::rowCount(const QModelIndex &parent) const
+{
+    WapiCertificateModelPrivate *d = d_ptr;
+    if (parent.isValid()) {
+        return 0;
+    }
+    return d->certificates.size() + 1;
 }
 
 QByteArray WapiCertificateModelPrivate::constructId(const QSslCertificate &certificate) const
@@ -153,24 +145,49 @@ QByteArray WapiCertificateModelPrivate::constructId(const QSslCertificate &certi
     return id;
 }
 
-// True when all name fields of the issuer are in the issuer part of the certificate.
-bool WapiCertificateModelPrivate::isIssuerForCertificate(const QSslCertificate &issuer, const QSslCertificate &certificate) const
+int WapiCertificateModel::columnCount(const QModelIndex &parent) const
 {
-    QList<QSslCertificate::SubjectInfo> fields;
-    fields << QSslCertificate::Organization << QSslCertificate::CommonName << QSslCertificate::LocalityName
-           << QSslCertificate::OrganizationalUnitName << QSslCertificate::CountryName << QSslCertificate::StateOrProvinceName;
-    foreach (QSslCertificate::SubjectInfo field, fields) {
-        if (issuer.subjectInfo(field) != certificate.issuerInfo(field)) {
-            return false;
-        }
+    if (parent.isValid()) {
+        return 0;
     }
-    return true;
+    return 2;
 }
 
-WapiCertificateModel::~WapiCertificateModel()
+void WapiCertificateModelPrivate::filterCertificates()
 {
-    delete d_ptr;
-    d_ptr = 0;
+    if (!certificates.isEmpty()) {
+        q_ptr->beginRemoveRows(QModelIndex(), 0, certificates.size() - 1);
+        certificates.clear();
+        q_ptr->endRemoveRows();
+    }
+    foreach (QSslCertificate certificate, allCertificates) {
+        switch (filter) {
+        case WapiCertificateModel::AllCertificates:
+            certificates.append(certificate);
+            break;
+        case WapiCertificateModel::RootCertificates:
+            if (isIssuerForCertificate(certificate, certificate)) {
+                q_ptr->beginInsertRows(QModelIndex(), q_ptr->rowCount(QModelIndex()), q_ptr->rowCount(QModelIndex()));
+                certificates.append(certificate);
+                q_ptr->endInsertRows();
+            }
+            break;
+        case WapiCertificateModel::UserCertificates:
+            if (userCertificate && !isIssuerForCertificate(certificate, certificate)
+                && !(certificate == *userCertificate) && isIssuerForCertificate(*userCertificate, certificate)) {
+                q_ptr->beginInsertRows(QModelIndex(), q_ptr->rowCount(QModelIndex()), q_ptr->rowCount(QModelIndex()));
+                certificates.append(certificate);
+                q_ptr->endInsertRows();
+            }
+            break;
+        }
+    }
+}
+
+void WapiCertificateModel::setFilter(WapiCertificateModel::Filter filter)
+{
+    d_ptr->filter = filter;
+    d_ptr->filterCertificates();
 }
 
 WapiCertificateModelPrivate::~WapiCertificateModelPrivate()
@@ -184,23 +201,6 @@ WapiCertificateModelPrivate::~WapiCertificateModelPrivate()
 WapiCertificateModel::Filter WapiCertificateModel::filter() const
 {
     return d_ptr->filter;
-}
-
-int WapiCertificateModel::columnCount(const QModelIndex &parent) const
-{
-    if (parent.isValid()) {
-        return 0;
-    }
-    return 2;
-}
-
-int WapiCertificateModel::rowCount(const QModelIndex &parent) const
-{
-    WapiCertificateModelPrivate *d = d_ptr;
-    if (parent.isValid()) {
-        return 0;
-    }
-    return d->certificates.size() + 1;
 }
 
 }

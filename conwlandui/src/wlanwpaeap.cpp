@@ -65,6 +65,12 @@ QString WlanWpaEap::typeName(QString type) const
     return "";
 }
 
+WlanWpaEap::WlanWpaEap()
+    : d_ptr(new WlanWpaEapPrivate())
+{
+    d_ptr->readTypes();
+}
+
 QVariantList WlanWpaEap::typeValues(QStringList types) const
 {
     QVariantList values;
@@ -127,26 +133,13 @@ QVariant WlanWpaEap::typeValue(QString type) const
     return QVariant();
 }
 
-// The directory names are "<number>_<type>" or "<type>"; the number is for the order.
-inline void WlanWpaEapPrivate::readTypes()
+QVariantList WlanWpaEap::methodValues(QStringList methods) const
 {
-    MGConfItem item("/system/osso/connectivity/ui/wpaeap/type");
-    QStringList directories = item.listDirs();
-    directories.sort();
-    foreach (QString directory, directories) {
-        QString type = directory.right(directory.size() - (directory.lastIndexOf("/") + 1));
-        if (type.contains("_")) {
-            type = type.section("_", -1);
-        }
-        paths[type] = directory;
-        types << type;
+    QVariantList values;
+    foreach (QString method, methods) {
+        values << methodValue(method);
     }
-}
-
-WlanWpaEap::WlanWpaEap()
-    : d_ptr(new WlanWpaEapPrivate())
-{
-    d_ptr->readTypes();
+    return values;
 }
 
 QString WlanWpaEap::valueToMethod(int value) const
@@ -174,13 +167,9 @@ QStringList WlanWpaEap::methods(QString type) const
     return QStringList();
 }
 
-QStringList WlanWpaEap::methodNames(QStringList methods) const
+WlanWpaEap::~WlanWpaEap()
 {
-    QStringList names;
-    foreach (QString method, methods) {
-        names << methodName(method);
-    }
-    return names;
+    delete d_ptr;
 }
 
 QString WlanWpaEap::methodName(QString method) const
@@ -194,13 +183,20 @@ QString WlanWpaEap::methodName(QString method) const
     return "";
 }
 
-QVariantList WlanWpaEap::methodValues(QStringList methods) const
+// The directory names are "<number>_<type>" or "<type>"; the number is for the order.
+inline void WlanWpaEapPrivate::readTypes()
 {
-    QVariantList values;
-    foreach (QString method, methods) {
-        values << methodValue(method);
+    MGConfItem item("/system/osso/connectivity/ui/wpaeap/type");
+    QStringList directories = item.listDirs();
+    directories.sort();
+    foreach (QString directory, directories) {
+        QString type = directory.right(directory.size() - (directory.lastIndexOf("/") + 1));
+        if (type.contains("_")) {
+            type = type.section("_", -1);
+        }
+        paths[type] = directory;
+        types << type;
     }
-    return values;
 }
 
 QVariant WlanWpaEap::methodValue(QString method) const
@@ -214,14 +210,18 @@ QVariant WlanWpaEap::methodValue(QString method) const
     return QVariant();
 }
 
-WlanWpaEap::~WlanWpaEap()
-{
-    delete d_ptr;
-}
-
 QStringList WlanWpaEap::types() const
 {
     return d_ptr->types;
+}
+
+QStringList WlanWpaEap::methodNames(QStringList methods) const
+{
+    QStringList names;
+    foreach (QString method, methods) {
+        names << methodName(method);
+    }
+    return names;
 }
 
 }

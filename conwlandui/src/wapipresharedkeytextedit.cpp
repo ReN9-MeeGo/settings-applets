@@ -24,21 +24,14 @@ WapiPresharedKeyTextEdit::WapiPresharedKeyTextEdit(MWidget *parent)
     setValidator(new WapiPskValidator(this, 0));
 }
 
+bool WapiPresharedKeyTextEdit::validateKey() const
+{
+    return true;
+}
+
 WapiPresharedKeyTextEdit::~WapiPresharedKeyTextEdit()
 {
     delete d_ptr;
-}
-
-bool WapiPresharedKeyTextEdit::isHexMode() const
-{
-    return d_ptr->mode == WapiPresharedKeyTextEditPrivate::HexMode;
-}
-
-void WapiPresharedKeyTextEdit::setAsciiMode()
-{
-    if (d_ptr->mode != WapiPresharedKeyTextEditPrivate::AsciiMode) {
-        d_ptr->mode = WapiPresharedKeyTextEditPrivate::AsciiMode;
-    }
 }
 
 void WapiPresharedKeyTextEdit::setHexMode()
@@ -48,9 +41,16 @@ void WapiPresharedKeyTextEdit::setHexMode()
     }
 }
 
-bool WapiPresharedKeyTextEdit::validateKey() const
+void WapiPresharedKeyTextEdit::setAsciiMode()
 {
-    return true;
+    if (d_ptr->mode != WapiPresharedKeyTextEditPrivate::AsciiMode) {
+        d_ptr->mode = WapiPresharedKeyTextEditPrivate::AsciiMode;
+    }
+}
+
+bool WapiPresharedKeyTextEdit::isHexMode() const
+{
+    return d_ptr->mode == WapiPresharedKeyTextEditPrivate::HexMode;
 }
 
 }

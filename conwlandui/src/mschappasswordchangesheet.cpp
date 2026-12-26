@@ -129,6 +129,17 @@ MTextEdit *MschapPasswordChangeSheetPrivate::createPasswordTextEdit()
     return edit;
 }
 
+QString MschapPasswordChangeSheet::username() const
+{
+    return d_ptr->username;
+}
+
+MschapPasswordChangeSheet::~MschapPasswordChangeSheet()
+{
+    delete d_ptr;
+    d_ptr = 0;
+}
+
 MschapPasswordChangeSheet::MschapPasswordChangeSheet(const InternetAccessPoint &iap)
     : EasyWlanSheet(iap.name()),
       d_ptr(new MschapPasswordChangeSheetPrivate(this))
@@ -144,12 +155,6 @@ void MschapPasswordChangeSheet::setUsername(const QString &username)
 {
     d_ptr->username = username;
     d_ptr->usernameLabel->setText(qtTrId("qtn_conn_username_username").arg(username));
-}
-
-MschapPasswordChangeSheet::~MschapPasswordChangeSheet()
-{
-    delete d_ptr;
-    d_ptr = 0;
 }
 
 void MschapPasswordChangeSheet::setPassword(const QString &password)
@@ -170,11 +175,6 @@ QString MschapPasswordChangeSheet::newPassword() const
 QString MschapPasswordChangeSheet::password() const
 {
     return d_ptr->password;
-}
-
-QString MschapPasswordChangeSheet::username() const
-{
-    return d_ptr->username;
 }
 
 }

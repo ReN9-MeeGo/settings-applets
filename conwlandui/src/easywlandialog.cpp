@@ -14,6 +14,16 @@ public:
     MLinearLayoutPolicy *policy;
 };
 
+EasyWlanDialog::~EasyWlanDialog()
+{
+    delete d_ptr;
+}
+
+QList<MWidget *> EasyWlanDialog::configurationWidgets()
+{
+    return QList<MWidget *>();
+}
+
 EasyWlanDialog::EasyWlanDialog(const QString &ssid, QGraphicsItem *parent)
     : MDialog(QString(), M::OkButton),
       d_ptr(new EasyWlanDialogPrivate)
@@ -30,9 +40,9 @@ EasyWlanDialog::EasyWlanDialog(const QString &ssid, QGraphicsItem *parent)
     button(M::OkButton)->setText(qtTrId("qtn_conn_connect"));
 }
 
-EasyWlanDialog::~EasyWlanDialog()
+QString EasyWlanDialog::ssid() const
 {
-    delete d_ptr;
+    return d_ptr->ssid;
 }
 
 void EasyWlanDialog::createContent()
@@ -50,13 +60,6 @@ void EasyWlanDialog::createContent()
     setCentralWidget(new DialogHelperWidget(widget));
 }
 
-void EasyWlanDialog::deleteItem(QGraphicsWidget *item)
-{
-    if (d_ptr->layout) {
-        d_ptr->layout->animatedDeleteItem(item);
-    }
-}
-
 void EasyWlanDialog::addItem(QGraphicsWidget *item)
 {
     if (!d_ptr->policy) {
@@ -65,14 +68,11 @@ void EasyWlanDialog::addItem(QGraphicsWidget *item)
     d_ptr->policy->addItem(item);
 }
 
-QString EasyWlanDialog::ssid() const
+void EasyWlanDialog::deleteItem(QGraphicsWidget *item)
 {
-    return d_ptr->ssid;
-}
-
-QList<MWidget *> EasyWlanDialog::configurationWidgets()
-{
-    return QList<MWidget *>();
+    if (d_ptr->layout) {
+        d_ptr->layout->animatedDeleteItem(item);
+    }
 }
 
 }

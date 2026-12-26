@@ -64,9 +64,10 @@ void WifiProtectedSetupProcess::setMethod(WifiProtectedSetupProcess::Method meth
     }
 }
 
-WifiProtectedSetupProcess::Method WifiProtectedSetupProcess::method() const
+void WifiProtectedSetupProcessPrivate::updateSeconds()
 {
-    return d_ptr->method;
+    --seconds;
+    emit q_ptr->secondsRemaining(seconds);
 }
 
 void WifiProtectedSetupProcess::setPinCode(const QString &pinCode)
@@ -74,9 +75,11 @@ void WifiProtectedSetupProcess::setPinCode(const QString &pinCode)
     d_ptr->pinCode = pinCode;
 }
 
-QString WifiProtectedSetupProcess::pinCode() const
+void WifiProtectedSetupProcess::start()
 {
-    return d_ptr->pinCode;
+    if (!d_ptr->machine->isRunning()) {
+        d_ptr->machine->start();
+    }
 }
 
 void WifiProtectedSetupProcess::setState(WifiProtectedSetupProcess::State state)
@@ -90,11 +93,10 @@ WifiProtectedSetupProcess::State WifiProtectedSetupProcess::state() const
     return d_ptr->state;
 }
 
-void WifiProtectedSetupProcess::start()
+void WifiProtectedSetupProcess::resetTimer()
 {
-    if (!d_ptr->machine->isRunning()) {
-        d_ptr->machine->start();
-    }
+    d_ptr->seconds = WpsTimeout;
+    d_ptr->wpsTimer->start(WpsTimeout * 1000);
 }
 
 void WifiProtectedSetupProcess::abort()
@@ -103,10 +105,9 @@ void WifiProtectedSetupProcess::abort()
     d_ptr->cleanup();
 }
 
-void WifiProtectedSetupProcess::resetTimer()
+WifiProtectedSetupProcess::Method WifiProtectedSetupProcess::method() const
 {
-    d_ptr->seconds = WpsTimeout;
-    d_ptr->wpsTimer->start(WpsTimeout * 1000);
+    return d_ptr->method;
 }
 
 WifiProtectedSetupProcessPrivate::WifiProtectedSetupProcessPrivate(WifiProtectedSetupProcess *q, QString iapId)
@@ -285,10 +286,9 @@ void WifiProtectedSetupProcessPrivate::cleanup()
     scanDelayTimer->stop();
 }
 
-void WifiProtectedSetupProcessPrivate::updateSeconds()
+QString WifiProtectedSetupProcess::pinCode() const
 {
-    --seconds;
-    emit q_ptr->secondsRemaining(seconds);
+    return d_ptr->pinCode;
 }
 
 void WifiProtectedSetupProcessPrivate::wpsTimeout()

@@ -12,14 +12,9 @@ static const int MaximumAttempts = 5;
 static const int ScanInterval = 1500;
 static const int ScanResultSize = 5;    // values of one network in the signal
 
-SSIDScanningProcess::SSIDScanningProcess(QObject *parent)
-    : QObject(parent),
-      d_ptr(new SSIDScanningProcessPrivate(this))
+SSIDScanningProcessPrivate::~SSIDScanningProcessPrivate()
 {
-}
-
-SSIDScanningProcess::~SSIDScanningProcess()
-{
+    delete dispatcher;
 }
 
 bool SSIDScanningProcess::start(QString ssid)
@@ -32,19 +27,18 @@ bool SSIDScanningProcess::start(QString ssid)
     return true;
 }
 
-SSIDScanningProcessPrivate::SSIDScanningProcessPrivate(SSIDScanningProcess *q)
-    : QObject(q),
-      q_ptr(q),
-      dispatcher(0),
-      timer(0),
-      attempts(0),
-      running(false)
+void SSIDScanningProcessPrivate::callReply(const QString &, const QList<QVariant> &, const QString &err)
 {
-}
-
-SSIDScanningProcessPrivate::~SSIDScanningProcessPrivate()
-{
-    delete dispatcher;
+    if (timer) {
+        timer->stop();
+        delete timer;
+        timer = 0;
+    }
+    attempts = MaximumAttempts;
+    if (!err.isEmpty()) {
+        emit q_ptr->error(err);
+        running = false;
+    }
 }
 
 void SSIDScanningProcessPrivate::sendScanRequest()
@@ -86,6 +80,22 @@ void SSIDScanningProcessPrivate::sendScanRequest()
     ++attempts;
 }
 
+SSIDScanningProcess::SSIDScanningProcess(QObject *parent)
+    : QObject(parent),
+      d_ptr(new SSIDScanningProcessPrivate(this))
+{
+}
+
+SSIDScanningProcessPrivate::SSIDScanningProcessPrivate(SSIDScanningProcess *q)
+    : QObject(q),
+      q_ptr(q),
+      dispatcher(0),
+      timer(0),
+      attempts(0),
+      running(false)
+{
+}
+
 void SSIDScanningProcessPrivate::signalReceived(const QString &interface, const QString &signal, const QList<QVariant> &args)
 {
     if (interface != "com.nokia.wlancond.signal" || signal != "scan_results") {
@@ -113,18 +123,8 @@ void SSIDScanningProcessPrivate::signalReceived(const QString &interface, const 
     running = false;
 }
 
-void SSIDScanningProcessPrivate::callReply(const QString &, const QList<QVariant> &, const QString &err)
+SSIDScanningProcess::~SSIDScanningProcess()
 {
-    if (timer) {
-        timer->stop();
-        delete timer;
-        timer = 0;
-    }
-    attempts = MaximumAttempts;
-    if (!err.isEmpty()) {
-        emit q_ptr->error(err);
-        running = false;
-    }
 }
 
 }

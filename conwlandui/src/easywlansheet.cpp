@@ -13,20 +13,19 @@ public:
     MLinearLayoutPolicy *policy;
 };
 
-EasyWlanSheet::EasyWlanSheet(const QString &ssid)
-    : d_ptr(new EasyWlanSheetPrivate)
+QList<MWidget *> EasyWlanSheet::configurationWidgets()
 {
-    setTitle(qtTrId("qtn_conn_sic_title"));
-    d_ptr->ssid = ssid;
-    d_ptr->layout = 0;
-    d_ptr->policy = 0;
-    setAcceptLabel(qtTrId("qtn_conn_connect"));
-    setRejectLabel(qtTrId("qtn_comm_cancel"));
+    return QList<MWidget *>();
 }
 
 EasyWlanSheet::~EasyWlanSheet()
 {
     delete d_ptr;
+}
+
+QString EasyWlanSheet::ssid() const
+{
+    return d_ptr->ssid;
 }
 
 void EasyWlanSheet::createContent()
@@ -44,11 +43,15 @@ void EasyWlanSheet::createContent()
     setContent(new DialogHelperWidget(widget));
 }
 
-void EasyWlanSheet::deleteItem(QGraphicsWidget *item)
+EasyWlanSheet::EasyWlanSheet(const QString &ssid)
+    : d_ptr(new EasyWlanSheetPrivate)
 {
-    if (d_ptr->layout) {
-        d_ptr->layout->animatedDeleteItem(item);
-    }
+    setTitle(qtTrId("qtn_conn_sic_title"));
+    d_ptr->ssid = ssid;
+    d_ptr->layout = 0;
+    d_ptr->policy = 0;
+    setAcceptLabel(qtTrId("qtn_conn_connect"));
+    setRejectLabel(qtTrId("qtn_comm_cancel"));
 }
 
 void EasyWlanSheet::addItem(QGraphicsWidget *item)
@@ -59,14 +62,11 @@ void EasyWlanSheet::addItem(QGraphicsWidget *item)
     d_ptr->policy->addItem(item);
 }
 
-QString EasyWlanSheet::ssid() const
+void EasyWlanSheet::deleteItem(QGraphicsWidget *item)
 {
-    return d_ptr->ssid;
-}
-
-QList<MWidget *> EasyWlanSheet::configurationWidgets()
-{
-    return QList<MWidget *>();
+    if (d_ptr->layout) {
+        d_ptr->layout->animatedDeleteItem(item);
+    }
 }
 
 }
