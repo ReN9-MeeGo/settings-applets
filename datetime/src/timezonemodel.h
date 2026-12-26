@@ -9,6 +9,7 @@
 #include <QStringList>
 #include <QVector>
 
+class GmtCacher;
 class MLocaleBuckets;
 class MLocationDatabase;
 class Settings;
@@ -19,31 +20,6 @@ struct tRegionData    // sizeof 0x14
     QString country;        // 0x4
     MCity city;             // 0x8
     QString timezone;       // 0x10
-};
-
-//! Keeps the texts for the offsets to GMT.
-class GmtCacher    // sizeof 0xc
-{
-public:
-    GmtCacher() :
-        locale(MLocale::createSystemMLocale())
-    {
-        locale->connectSettings();
-    }
-
-    ~GmtCacher()
-    {
-        locale->disconnectSettings();
-        delete locale;
-    }
-
-    QString toGmt(int offset);
-    QString toFilter(int offset);
-
-private:
-    MLocale *locale;                    // 0x0
-    QHash<int, QString> gmts;           // 0x4
-    QHash<int, QString> filters;        // 0x8
 };
 
 //! The time zones grouped by the first letter of the country.

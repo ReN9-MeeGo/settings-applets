@@ -12,33 +12,55 @@
 #include <QTimer>
 #include <time.h>
 
+//! Keeps the texts for the offsets to GMT.
+class GmtCacher    // sizeof 0xc
+{
+public:
+    GmtCacher() :
+        locale(MLocale::createSystemMLocale())
+    {
+        locale->connectSettings();
+    }
+
+    ~GmtCacher()
+    {
+        locale->disconnectSettings();
+        delete locale;
+    }
+
+    QString toGmt(int offset)
+    {
+        QString text = gmts[offset];
+        if (text.isEmpty()) {
+            int minutes = offset / 60000;
+            QString timezone;
+            timezone.sprintf("GMT%+d:%02d", minutes / 60, qAbs(minutes % 60));
+            text = locale->formatDateTimeICU(MCalendar(*locale, timezone), "zzzz");
+            gmts[offset] = text;
+        }
+        return text;
+    }
+
+    QString toFilter(int offset)
+    {
+        QString text = filters[offset];
+        if (text.isEmpty()) {
+            text = toGmt(offset);
+            int digit = text.indexOf(QRegExp("\\d"));
+            text = text.mid(digit - 1);
+            filters[offset] = text;
+        }
+        return text;
+    }
+
+private:
+    MLocale *locale;                    // 0x0
+    QHash<int, QString> gmts;           // 0x4
+    QHash<int, QString> filters;        // 0x8
+};
+
 static inline void timestamp(const QString &)
 {
-}
-
-inline QString GmtCacher::toGmt(int offset)
-{
-    QString text = gmts[offset];
-    if (text.isEmpty()) {
-        int minutes = offset / 60000;
-        QString timezone;
-        timezone.sprintf("GMT%+d:%02d", minutes / 60, qAbs(minutes % 60));
-        text = locale->formatDateTimeICU(MCalendar(*locale, timezone), "zzzz");
-        gmts[offset] = text;
-    }
-    return text;
-}
-
-inline QString GmtCacher::toFilter(int offset)
-{
-    QString text = filters[offset];
-    if (text.isEmpty()) {
-        text = toGmt(offset);
-        int digit = text.indexOf(QRegExp("\\d"));
-        text = text.mid(digit - 1);
-        filters[offset] = text;
-    }
-    return text;
 }
 
 QModelIndex TimeZoneModel::getIndex(const QString &timezone) const
@@ -113,16 +135,64 @@ void TimeZoneModel::checkBuckets() const
     }
 }
 
-void TimeZoneModel::doRetranslateList()
+QString TimeZoneModel::toGmt(const QString &timezone) const
 {
-    delete buckets;
-    delete gmtCacher;
-    gmtCacher = new GmtCacher;
-    names.clear();
-    regions.clear();
-    rows.clear();
-    populateModel();
-    reset();
+    if (rows.contains(timezone)) {
+        return subtitleStr(rows.value(timezone));
+    }
+    if (!timezone.isEmpty()) {
+        MeeGo::QmTime qmTime;
+        int seconds = qmTime.getTimeDiff(time(0), timezone, "GMT");
+        return toGmt(seconds * 1000);
+    }
+    return toGmt(0);
+}
+
+QString TimeZoneModel::timeZoneSubtitle(QString timezone)
+{
+    if (rows.isEmpty()) {
+        MCity city;
+        constructCityDb();
+        return subtitleStr(subtitleFromCityDb(timezone, city), city);
+    }
+    if (rows.contains(timezone)) {
+        return subtitleStr(rows.value(timezone));
+    }
+    return QString();
+}
+
+QString TimeZoneModel::subtitleStr(int row) const
+{
+    return subtitleStr(regions[row].name, regions[row].city);
+}
+
+QString TimeZoneModel::toGmt(int offset) const
+{
+    return gmtCacher->toGmt(offset);
+}
+
+QString TimeZoneModel::filterStr(int row) const
+{
+    int offset = regions[row].city.timeZoneTotalOffset(QDateTime::currentDateTimeUtc());
+    return gmtCacher->toFilter(offset) % " " % names[row];
+}
+
+QString TimeZoneModel::subtitleFromCityDb(const QString &timezone, MCity &city)
+{
+    QList<MCity> cities = cityDb->citiesInTimeZone(timezone);
+    if (cities.isEmpty()) {
+        return QString();
+    }
+    QString name;
+    if (cities.count() > 1) {
+        name = qtTrId(qPrintable(cities[0].key())).split(QChar(156)).last()
+               % settings->listSeparator()
+               % qtTrId(qPrintable(cities[1].key())).split(QChar(156)).last();
+    } else {
+        name = qtTrId(qPrintable(cities[0].key())).split(QChar(156)).last();
+    }
+    city = cities[0];
+    return name;
 }
 
 void TimeZoneModel::populateModel()
@@ -170,51 +240,9 @@ void TimeZoneModel::populateModel()
     timestamp("populate_timezonemodel_stop");
 }
 
-QString TimeZoneModel::toGmt(const QString &timezone) const
-{
-    if (rows.contains(timezone)) {
-        return subtitleStr(rows.value(timezone));
-    }
-    if (!timezone.isEmpty()) {
-        MeeGo::QmTime qmTime;
-        int seconds = qmTime.getTimeDiff(time(0), timezone, "GMT");
-        return toGmt(seconds * 1000);
-    }
-    return toGmt(0);
-}
-
-QString TimeZoneModel::timeZoneSubtitle(QString timezone)
-{
-    if (rows.isEmpty()) {
-        MCity city;
-        constructCityDb();
-        return subtitleStr(subtitleFromCityDb(timezone, city), city);
-    }
-    if (rows.contains(timezone)) {
-        return subtitleStr(rows.value(timezone));
-    }
-    return QString();
-}
-
-QString TimeZoneModel::subtitleStr(int row) const
-{
-    return subtitleStr(regions[row].name, regions[row].city);
-}
-
 QString TimeZoneModel::subtitleStr(const QString &name, const MCity &city) const
 {
     return toGmt(city.timeZoneTotalOffset(QDateTime::currentDateTimeUtc())) % " " % name;
-}
-
-QString TimeZoneModel::toGmt(int offset) const
-{
-    return gmtCacher->toGmt(offset);
-}
-
-QString TimeZoneModel::filterStr(int row) const
-{
-    int offset = regions[row].city.timeZoneTotalOffset(QDateTime::currentDateTimeUtc());
-    return gmtCacher->toFilter(offset) % " " % names[row];
 }
 
 TimeZoneModel::TimeZoneModel(QObject *parent) :
@@ -238,24 +266,6 @@ TimeZoneModel *TimeZoneModel::instance()
     return &model;
 }
 
-QString TimeZoneModel::subtitleFromCityDb(const QString &timezone, MCity &city)
-{
-    QList<MCity> cities = cityDb->citiesInTimeZone(timezone);
-    if (cities.isEmpty()) {
-        return QString();
-    }
-    QString name;
-    if (cities.count() > 1) {
-        name = qtTrId(qPrintable(cities[0].key())).split(QChar(156)).last()
-               % settings->listSeparator()
-               % qtTrId(qPrintable(cities[1].key())).split(QChar(156)).last();
-    } else {
-        name = qtTrId(qPrintable(cities[0].key())).split(QChar(156)).last();
-    }
-    city = cities[0];
-    return name;
-}
-
 void TimeZoneModel::fillBuckets()
 {
     timestamp("fill_buckets_start");
@@ -263,6 +273,18 @@ void TimeZoneModel::fillBuckets()
         buckets->setItems(names);
     }
     timestamp("fill_buckets_stop");
+}
+
+void TimeZoneModel::doRetranslateList()
+{
+    delete buckets;
+    delete gmtCacher;
+    gmtCacher = new GmtCacher;
+    names.clear();
+    regions.clear();
+    rows.clear();
+    populateModel();
+    reset();
 }
 
 void TimeZoneModel::constructCityDb()
