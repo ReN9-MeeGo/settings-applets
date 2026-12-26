@@ -70,6 +70,7 @@ void ScrollCanvas::updatePosition(const QPointF &pos)
     updatePosition2(newPos);
 }
 
+// NONMATCHING: one float compare has its operands swapped (bisim equal)
 void ScrollCanvas::updatePosition2(const QPointF &pos)
 {
     Q_D(ScrollCanvas);
