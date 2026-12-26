@@ -4,16 +4,11 @@
 #include <MLayout>
 #include <MLinearLayoutPolicy>
 #include <MLocale>
-#include <MSeparator>
+#include "commonwidgets.h"
 #include "dcpcall.h"
 #include "debug.h"
 #include "drilldownlistitem.h"
 #include "settingsitem.h"
-
-ForwardingItem::~ForwardingItem()
-{
-    TRACE;
-}
 
 ForwardingItem::ForwardingItem(QGraphicsItem *parent) :
     MWidget(parent),
@@ -30,6 +25,19 @@ ForwardingItem::ForwardingItem(QGraphicsItem *parent) :
     connect(m_numberItem, SIGNAL(clicked()), this, SLOT(onNumberContentItemClicked()));
 }
 
+void ForwardingItem::showSpinner(bool show)
+{
+    TRACE << show;
+    if (show)
+        showNumberContentItem(false);
+    m_switchItem->setSpinner(show);
+}
+
+ForwardingItem::~ForwardingItem()
+{
+    TRACE;
+}
+
 void ForwardingItem::createLayout()
 {
     TRACE;
@@ -42,9 +50,7 @@ void ForwardingItem::createLayout()
     m_numberItem->setTitle(qtTrId(DcpCall::PhoneNumberText));
     m_numberItem->setSubtitle("");
     m_policy->addItem(m_switchItem);
-    MSeparator *separator = new MSeparator(this);
-    separator->setStyleName("CommonItemDividerInverted");
-    m_policy->addItem(separator);
+    m_policy->addItem(createItemDivider(this));
     showNumberContentItem(false);
 }
 
@@ -66,26 +72,6 @@ void ForwardingItem::setLabel(const QString &label)
     m_switchItem->setTitle(label);
 }
 
-void ForwardingItem::showSpinner(bool show)
-{
-    TRACE << show;
-    if (show)
-        showNumberContentItem(false);
-    m_switchItem->setSpinner(show);
-}
-
-void ForwardingItem::showNumberContentItem(bool show)
-{
-    TRACE << show;
-    if (show) {
-        if (m_policy->indexOf(m_numberItem) < 0)
-            m_policy->insertItem(m_policy->count() - 1, m_numberItem);
-    } else {
-        m_policy->removeItem(m_numberItem);
-    }
-    m_numberItem->setVisible(show);
-}
-
 QString ForwardingItem::numberContentItemText()
 {
     TRACE;
@@ -96,6 +82,11 @@ void ForwardingItem::clearNumberContentItemText()
 {
     TRACE;
     m_numberItem->setSubtitle("");
+}
+
+ForwardingItem::Action ForwardingItem::lastAction()
+{
+    return m_lastAction;
 }
 
 void ForwardingItem::onWidgetToggled(bool checked)
@@ -112,20 +103,15 @@ void ForwardingItem::onNumberContentItemClicked()
     emit numberContentItemClicked();
 }
 
-void ForwardingItem::retranslateUi()
-{
-    TRACE;
-    m_numberItem->setTitle(qtTrId(DcpCall::PhoneNumberText));
-}
-
 bool ForwardingItem::switchState()
 {
     return m_switchItem->button()->isChecked();
 }
 
-void ForwardingItem::setDelay(int delay)
+void ForwardingItem::retranslateUi()
 {
-    m_delay = delay;
+    TRACE;
+    m_numberItem->setTitle(qtTrId(DcpCall::PhoneNumberText));
 }
 
 int ForwardingItem::delay()
@@ -133,7 +119,19 @@ int ForwardingItem::delay()
     return m_delay;
 }
 
-ForwardingItem::Action ForwardingItem::lastAction()
+void ForwardingItem::setDelay(int delay)
 {
-    return m_lastAction;
+    m_delay = delay;
+}
+
+void ForwardingItem::showNumberContentItem(bool show)
+{
+    TRACE << show;
+    if (show) {
+        if (m_policy->indexOf(m_numberItem) < 0)
+            m_policy->insertItem(m_policy->count() - 1, m_numberItem);
+    } else {
+        m_policy->removeItem(m_numberItem);
+    }
+    m_numberItem->setVisible(show);
 }

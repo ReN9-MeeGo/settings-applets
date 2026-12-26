@@ -14,19 +14,22 @@
 
 static const QString UncKey = "/system/unc/enable";
 
-void CallContainer::clirChanged()
+
+void CallContainer::dismissClirWidget()
 {
     TRACE;
-    MWidgetController *widget = m_clirHandler->widget();
-    TRACE << widget;
-    if (m_clirWidget != widget) {
-        if (m_policy->indexOf(m_clirWidget) > 0)
-            m_policy->removeItem(m_clirWidget);
-        if (m_clirWidget)
-            m_clirWidget->setVisible(false);
-        m_clirWidget = widget;
-        m_policy->insertItem(ClirIndex, m_clirWidget);
-    }
+    m_clirHandler->dismissClirWidget();
+}
+
+void CallContainer::retranslateUi()
+{
+    TRACE;
+    if (m_clipItem)
+        m_clipItem->setText(qtTrId(DcpCall::ClipText));
+    m_clirHandler->retranslateUi();
+    m_callWaiting->setTitle(qtTrId(DcpCall::CallWaitingText));
+    m_unc->setTitle(qtTrId(DcpCall::UNCText));
+    m_forwarding->setTitle(qtTrId(DcpCall::CallForwardingText));
 }
 
 void CallContainer::initClirWidget(CellularIfConstants::ClirStatus status, CellularIfConstants::SSError error)
@@ -57,25 +60,6 @@ void CallContainer::initClipWidget(bool active, CellularIfConstants::SSError err
     }
 }
 
-void CallContainer::callWaitingToggled(bool state)
-{
-    TRACE << state;
-    m_callWaiting->setSpinner(true);
-    emit callWidgetToggled(state);
-}
-
-void CallContainer::toggleCallWaiting(bool active)
-{
-    TRACE << active;
-    initCallWaiting();
-    if (m_callWaiting) {
-        disconnect(m_callWaiting->button(), SIGNAL(toggled(bool)), this, SLOT(callWaitingToggled(bool)));
-        m_callWaiting->button()->setChecked(active);
-        connect(m_callWaiting->button(), SIGNAL(toggled(bool)), this, SLOT(callWaitingToggled(bool)));
-        m_callWaiting->setSpinner(false);
-    }
-}
-
 void CallContainer::initCallWaiting()
 {
     TRACE;
@@ -101,10 +85,29 @@ void CallContainer::removeCallWaiting()
     }
 }
 
-void CallContainer::dismissClirWidget()
+void CallContainer::callWaitingToggled(bool state)
 {
-    TRACE;
-    m_clirHandler->dismissClirWidget();
+    TRACE << state;
+    m_callWaiting->setSpinner(true);
+    emit callWidgetToggled(state);
+}
+
+void CallContainer::checkStarted()
+{
+    m_callWaiting->setSpinner(true);
+    m_clirHandler->setSearching();
+}
+
+void CallContainer::toggleCallWaiting(bool active)
+{
+    TRACE << active;
+    initCallWaiting();
+    if (m_callWaiting) {
+        disconnect(m_callWaiting->button(), SIGNAL(toggled(bool)), this, SLOT(callWaitingToggled(bool)));
+        m_callWaiting->button()->setChecked(active);
+        connect(m_callWaiting->button(), SIGNAL(toggled(bool)), this, SLOT(callWaitingToggled(bool)));
+        m_callWaiting->setSpinner(false);
+    }
 }
 
 CallContainer::CallContainer(MWidget *parent) :
@@ -157,13 +160,19 @@ CallContainer::CallContainer(MWidget *parent) :
     retranslateUi();
 }
 
-CallContainer::~CallContainer()
+void CallContainer::clirChanged()
 {
     TRACE;
-    delete m_uncConf;
-    delete m_unc;
-    delete m_callWaiting;
-    delete m_clipItem;
+    MWidgetController *widget = m_clirHandler->widget();
+    TRACE << widget;
+    if (m_clirWidget != widget) {
+        if (m_policy->indexOf(m_clirWidget) > 0)
+            m_policy->removeItem(m_clirWidget);
+        if (m_clirWidget)
+            m_clirWidget->setVisible(false);
+        m_clirWidget = widget;
+        m_policy->insertItem(ClirIndex, m_clirWidget);
+    }
 }
 
 void CallContainer::updateInitPhase(CallContainer::WidgetIndex index)
@@ -176,23 +185,6 @@ void CallContainer::updateInitPhase(CallContainer::WidgetIndex index)
         emit initDone();
 }
 
-void CallContainer::retranslateUi()
-{
-    TRACE;
-    if (m_clipItem)
-        m_clipItem->setText(qtTrId(DcpCall::ClipText));
-    m_clirHandler->retranslateUi();
-    m_callWaiting->setTitle(qtTrId(DcpCall::CallWaitingText));
-    m_unc->setTitle(qtTrId(DcpCall::UNCText));
-    m_forwarding->setTitle(qtTrId(DcpCall::CallForwardingText));
-}
-
-void CallContainer::checkStarted()
-{
-    m_callWaiting->setSpinner(true);
-    m_clirHandler->setSearching();
-}
-
 void CallContainer::uncToggled(bool enabled)
 {
     m_uncConf->set(enabled);
@@ -203,4 +195,13 @@ void CallContainer::uncValueChanged()
     disconnect(m_unc->button(), SIGNAL(toggled(bool)), this, SLOT(uncToggled(bool)));
     m_unc->button()->setChecked(m_uncConf->value().toBool());
     connect(m_unc->button(), SIGNAL(toggled(bool)), this, SLOT(uncToggled(bool)));
+}
+
+CallContainer::~CallContainer()
+{
+    TRACE;
+    delete m_uncConf;
+    delete m_unc;
+    delete m_callWaiting;
+    delete m_clipItem;
 }

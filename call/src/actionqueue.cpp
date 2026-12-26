@@ -12,6 +12,17 @@
 #include "haptics.h"
 #include "networkchecker.h"
 
+
+void ActionQueue::playSound()
+{
+    TRACE << m_currentError;
+    if (m_currentError == qtTrId(DcpCall::ServiceConflictError)
+            || m_currentError == qtTrId(DcpCall::NoServiceError)
+            || m_currentError == qtTrId(DcpCall::CallerIdStatusError)
+            || m_currentError == qtTrId(DcpCall::ForwardStatusError))
+        Haptics::playEvent(qobject_cast<MWidget *>(parent()));
+}
+
 void ActionQueue::checkCallSettings()
 {
     TRACE;
@@ -20,6 +31,17 @@ void ActionQueue::checkCallSettings()
     m_queue.append(CellularAction(CellularAction::Clir, CellularAction::Check));
     m_queue.append(CellularAction(CellularAction::Clip, CellularAction::Check));
     processQueue();
+}
+
+void ActionQueue::showErrorNotification(const QString &error)
+{
+    TRACE << error << "errorQueue.count()" << m_errors.count();
+    emit errorOccured(error);
+    if (!m_errors.contains(error)) {
+        m_errors.append(error);
+        if (m_currentError == "")
+            processErrorNotes();
+    }
 }
 
 void ActionQueue::checkConditionalDiverts()
@@ -48,13 +70,6 @@ void ActionQueue::setDivert(CellularAction::DivertType divertType, bool activate
     processQueue();
 }
 
-void ActionQueue::setWaiting(bool activate)
-{
-    TRACE;
-    m_queue.prepend(CellularAction(CellularAction::Waiting, activate ? CellularAction::Activate : CellularAction::Cancel));
-    processQueue();
-}
-
 void ActionQueue::requeueCellularAction()
 {
     TRACE << "count:" << m_queue.count() << m_current.type;
@@ -62,6 +77,13 @@ void ActionQueue::requeueCellularAction()
         m_queue.append(m_current);
         m_current.clear();
     }
+    processQueue();
+}
+
+void ActionQueue::setWaiting(bool activate)
+{
+    TRACE;
+    m_queue.prepend(CellularAction(CellularAction::Waiting, activate ? CellularAction::Activate : CellularAction::Cancel));
     processQueue();
 }
 
@@ -125,6 +147,13 @@ void ActionQueue::doWaitingCancelCompleted(bool success)
     }
 }
 
+void ActionQueue::doInitStarted()
+{
+    TRACE;
+    m_initializing = true;
+    connect(this, SIGNAL(queueProcessed()), this, SLOT(doInitFinished()), Qt::UniqueConnection);
+}
+
 void ActionQueue::doClirCheckCompleted(CellularIfConstants::ClirStatus s, CellularIfConstants::SSError e)
 {
     TRACE << "m_currentAction" << m_current.type;
@@ -175,30 +204,6 @@ void ActionQueue::doBarringCancelCompleted(bool success)
     }
 }
 
-void ActionQueue::doNetworkChanged(bool networkOn)
-{
-    if (networkOn)
-        processQueue();
-}
-
-void ActionQueue::processQueue()
-{
-    TRACE << ">>>>>>>> count:" << m_queue.count() << m_current.type << canUpdate();
-    if (m_queue.isEmpty()) {
-        TRACE << "No actions to process";
-        emit queueProcessed();
-    } else if (m_cellular && m_current.type == CellularAction::None && canUpdate()) {
-        while (m_current.type == CellularAction::None && !m_queue.isEmpty()) {
-            m_current = m_queue.dequeue();
-            TRACE << "handle action:" << m_current.type;
-            if (m_current.type != CellularAction::None)
-                m_cellular->handleAction(m_current);
-        }
-    } else {
-        TRACE << "Can't take new action...";
-    }
-}
-
 void ActionQueue::doInitFinished()
 {
     TRACE;
@@ -210,53 +215,24 @@ void ActionQueue::doInitFinished()
     }
 }
 
-void ActionQueue::serviceCheckFailed()
+void ActionQueue::processQueue()
 {
-    if (m_initializing)
-        m_checkFailed = true;
-    else
-        showErrorNotification(qtTrId(DcpCall::SettingsFailedError));
-    emit checkFailed();
-}
-
-void ActionQueue::showErrorNotification(const QString &error)
-{
-    TRACE << error << "errorQueue.count()" << m_errors.count();
-    emit errorOccured(error);
-    if (!m_errors.contains(error)) {
-        m_errors.append(error);
-        if (m_currentError == "")
-            processErrorNotes();
+    TRACE << ">>>>>>>> count:" << m_queue.count() << m_current.type << canUpdate();
+    if (m_queue.isEmpty()) {
+        TRACE << "No actions to process";
+        emit queueProcessed();
+    } else if (!m_cellular || m_current.type != CellularAction::None || !canUpdate()) {
+        TRACE << "Can't take new action...";
+    } else {
+        while (m_current.type == CellularAction::None && !m_queue.isEmpty()) {
+            m_current = m_queue.dequeue();
+            TRACE << "handle action:" << m_current.type;
+            if (m_current.type != CellularAction::None) {
+                m_cellular->handleAction(m_current);
+                return;
+            }
+        }
     }
-}
-
-void ActionQueue::processErrorNotes()
-{
-    TRACE << "errorQueue.count()" << m_errors.count();
-    if (!m_errors.isEmpty() && m_errors.head() == m_currentError) {
-        m_errors.dequeue();
-        m_currentError = "";
-    }
-    if (!m_errors.isEmpty()) {
-        m_currentError = m_errors.head();
-        MBanner *banner = new MBanner();
-        banner->setTitle(m_currentError);
-        banner->setStyleName("InformationBanner");
-        connect(banner, SIGNAL(clicked()), banner, SLOT(disappear()));
-        connect(banner, SIGNAL(disappeared()), this, SLOT(processErrorNotes()));
-        banner->appear(MSceneWindow::DestroyWhenDone);
-        playSound();
-    }
-}
-
-void ActionQueue::playSound()
-{
-    TRACE << m_currentError;
-    if (m_currentError == qtTrId(DcpCall::ServiceConflictError)
-            || m_currentError == qtTrId(DcpCall::NoServiceError)
-            || m_currentError == qtTrId(DcpCall::CallerIdStatusError)
-            || m_currentError == qtTrId(DcpCall::ForwardStatusError))
-        Haptics::playEvent(qobject_cast<MWidget *>(parent()));
 }
 
 ActionQueue::ActionQueue(MWidget *parent) :
@@ -269,6 +245,31 @@ ActionQueue::ActionQueue(MWidget *parent) :
     TRACE;
     connect(this->parent(), SIGNAL(displayEntered()), this, SLOT(processQueue()));
     connect(this->parent(), SIGNAL(parentChanged()), this, SLOT(connectToPageAppearedSignal()));
+}
+
+void ActionQueue::clearQueue()
+{
+    TRACE;
+    m_queue.clear();
+    m_checkFailed = false;
+    m_errors.clear();
+}
+
+void ActionQueue::reset()
+{
+    TRACE;
+    m_queue.clear();
+    m_current.clear();
+    delete m_cellular;
+    m_cellular = 0;
+    m_checkFailed = false;
+    m_errors.clear();
+}
+
+void ActionQueue::doNetworkChanged(bool networkOn)
+{
+    if (networkOn)
+        processQueue();
 }
 
 void ActionQueue::initCellularIf()
@@ -301,23 +302,34 @@ void ActionQueue::initCellularIf()
     }
 }
 
-void ActionQueue::clearQueue()
+void ActionQueue::processErrorNotes()
 {
-    TRACE;
-    m_queue.clear();
-    m_checkFailed = false;
-    m_errors.clear();
+    TRACE << "errorQueue.count()" << m_errors.count();
+    if (!m_errors.isEmpty()) {
+        if (m_errors.head() == m_currentError) {
+            m_errors.dequeue();
+            m_currentError = "";
+        }
+        if (!m_errors.isEmpty()) {
+            m_currentError = m_errors.head();
+            MBanner *banner = new MBanner();
+            banner->setTitle(m_currentError);
+            banner->setStyleName("InformationBanner");
+            connect(banner, SIGNAL(clicked()), banner, SLOT(disappear()));
+            connect(banner, SIGNAL(disappeared()), this, SLOT(processErrorNotes()));
+            banner->appear(MSceneWindow::DestroyWhenDone);
+            playSound();
+        }
+    }
 }
 
-void ActionQueue::reset()
+void ActionQueue::serviceCheckFailed()
 {
-    TRACE;
-    m_queue.clear();
-    m_current.clear();
-    delete m_cellular;
-    m_cellular = 0;
-    m_checkFailed = false;
-    m_errors.clear();
+    if (m_initializing)
+        m_checkFailed = true;
+    else
+        showErrorNotification(qtTrId(DcpCall::SettingsFailedError));
+    emit checkFailed();
 }
 
 void ActionQueue::connectToPageAppearedSignal()
@@ -330,20 +342,15 @@ void ActionQueue::connectToPageAppearedSignal()
     if (widget) {
         disconnect(this, SIGNAL(appeared()), this, SLOT(processQueue()));
         connect(widget, SIGNAL(appeared()), this, SLOT(processQueue()));
-        connect(MApplication::activeWindow(), SIGNAL(switcherExited()), this, SLOT(processQueue()), Qt::UniqueConnection);
+        connect(MApplication::instance()->activeWindow(), SIGNAL(switcherExited()), this, SLOT(processQueue()), Qt::UniqueConnection);
     }
-}
-
-void ActionQueue::doInitStarted()
-{
-    TRACE;
-    m_initializing = true;
-    connect(this, SIGNAL(queueProcessed()), this, SLOT(doInitFinished()), Qt::UniqueConnection);
 }
 
 bool ActionQueue::canUpdate()
 {
-    return m_network && m_network->isNetworkOn()
-            && static_cast<MWidget *>(parent())->isOnDisplay()
-            && !MApplication::instance()->activeWindow()->isInSwitcher();
+    if (m_network && m_network->isNetworkOn()) {
+        if (static_cast<MWidget *>(parent())->isOnDisplay())
+            return !MApplication::instance()->activeWindow()->isInSwitcher();
+    }
+    return false;
 }
