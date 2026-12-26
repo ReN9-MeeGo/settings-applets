@@ -272,7 +272,7 @@ QString BluetoothObexAgentPrivate::uniqueFileName(const QString &name, const QSt
     QString directory = info.absolutePath();
     QString baseName = info.baseName();
     QString suffix = info.completeSuffix();
-    for (int i = 1; info.exists(); ++i) {
+    for (uint i = 1; info.exists(); ++i) {
         uniqueName = baseName % QString("_%1.").arg(i) % suffix;
         path = BluetoothTransferTracker::filePath(directory % "/" % uniqueName, mimeType);
         info = QFileInfo(path);
