@@ -110,7 +110,7 @@ void ConnectionProcessPrivate::startConnecting()
         QObject::connect(dispatcher, SIGNAL(signalReceived(QString, QString, QList<QVariant>)),
                          this, SLOT(signalReceived(QString, QString, QList<QVariant>)));
     }
-    if (!dispatcher->callAsynchronous(ICD_DBUS_API_CONNECT_REQ, QVariant(uint(ICD_CONNECTION_FLAG_UI_EVENT)), QVariant(configurations))) {
+    if (!dispatcher->callAsynchronous(ICD_DBUS_API_CONNECT_REQ, uint(ICD_CONNECTION_FLAG_UI_EVENT), QVariant(configurations))) {
         connecting = false;
         emit q_ptr->error("Couldn't send connect request");
     }
@@ -196,8 +196,7 @@ void ConnectionProcessPrivate::connect()
 
 void ConnectionProcessPrivate::scanResultUpdated(const ScanResult &result)
 {
-    QByteArray id = result.id();
-    if (iaps[0].id() == id) {
+    if (result.id() == iaps[0].id()) {
         InternetAccessPointFactory factory;
         iaps.removeAll(iaps[0]);
         InternetAccessPoint iap = factory.create(result);
@@ -210,26 +209,29 @@ void ConnectionProcessPrivate::scanResultUpdated(const ScanResult &result)
 
 void ConnectionProcessPrivate::signalReceived(const QString &interface, const QString &signal, const QList<QVariant> &args)
 {
-    if (interface == ICD_DBUS_API_INTERFACE && signal == ICD_DBUS_API_CONNECT_SIG) {
-        replies++;
-        if (args.at(6).toUInt() == ICD_CONNECTION_SUCCESSFUL) {
+    if (interface != ICD_DBUS_API_INTERFACE || signal != ICD_DBUS_API_CONNECT_SIG) {
+        return;
+    }
+
+    replies++;
+    uint status = args.at(6).toUInt();
+    if (status == ICD_CONNECTION_SUCCESSFUL) {
+        connecting = false;
+        emit q_ptr->finished();
+    } else if (replies == configurations.size()) {
+        if (temporary) {
+            // a temporary access point gets a new id: wait for the state signals
+            watcher = new ConnectionWatcher(0);
+            QObject::connect(watcher, SIGNAL(connecting(InternetAccessPoint)),
+                             this, SLOT(watcherConnecting(InternetAccessPoint)));
+            QObject::connect(watcher, SIGNAL(connected(InternetAccessPoint)),
+                             this, SLOT(watcherConnected(InternetAccessPoint)));
+            QObject::connect(watcher, SIGNAL(disconnected(InternetAccessPoint)),
+                             this, SLOT(watcherDisconnected(InternetAccessPoint)));
+            watcherTimer.start(WATCHER_TIMEOUT);
+        } else {
             connecting = false;
-            emit q_ptr->finished();
-        } else if (replies == configurations.size()) {
-            if (temporary) {
-                // a temporary access point gets a new id: wait for the state signals
-                watcher = new ConnectionWatcher(0);
-                QObject::connect(watcher, SIGNAL(connecting(InternetAccessPoint)),
-                                 this, SLOT(watcherConnecting(InternetAccessPoint)));
-                QObject::connect(watcher, SIGNAL(connected(InternetAccessPoint)),
-                                 this, SLOT(watcherConnected(InternetAccessPoint)));
-                QObject::connect(watcher, SIGNAL(disconnected(InternetAccessPoint)),
-                                 this, SLOT(watcherDisconnected(InternetAccessPoint)));
-                watcherTimer.start(WATCHER_TIMEOUT);
-            } else {
-                connecting = false;
-                emit q_ptr->error("");
-            }
+            emit q_ptr->error("");
         }
     }
 }
