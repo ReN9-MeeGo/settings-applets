@@ -10,6 +10,12 @@
 
 namespace ConnUi {
 
+void PropertyEditorManagerPrivate::addWidget(MWidget *widget, ValueKeyMapperIf *mapper)
+{
+    mappers[qobject_cast<QObject *>(widget)] = mapper;
+    mapWidget(widget);
+}
+
 inline void PropertyEditorManagerPrivate::mapWidget(MWidget *widget)
 {
     if (!signalMapper) {
@@ -28,6 +34,12 @@ PropertyEditorManagerPrivate::PropertyEditorManagerPrivate(PropertyEditorManager
       signalMapper(0),
       buttonGroupLimit(PropertyEditorManager::DefaultButtonGroupLimit)
 {
+}
+
+void PropertyEditorManagerPrivate::addWidget(MWidget *widget, const QString &property)
+{
+    widgets[qobject_cast<QObject *>(widget)] = property;
+    mapWidget(widget);
 }
 
 PropertyEditorManagerPrivate::PropertyEditorManagerPrivate(PropertyEditorManager *manager, QObject *object)
@@ -182,6 +194,13 @@ bool PropertyEditorManager::bindEditor(MWidget *widget, const QString &property,
     return true;
 }
 
+MWidget *PropertyEditorManagerPrivate::createButton(const QString &)
+{
+    MButton *button = new MButton;
+    button->setCheckable(true);
+    return button;
+}
+
 bool PropertyEditorManager::bindEditor(MWidget *widget, const QString &property, const QAbstractItemModel *model,
                                        int column)
 {
@@ -300,13 +319,6 @@ MWidget *PropertyEditorManagerPrivate::createNumberEdit(const QString &property)
     return edit;
 }
 
-MWidget *PropertyEditorManagerPrivate::createButton(const QString &)
-{
-    MButton *button = new MButton;
-    button->setCheckable(true);
-    return button;
-}
-
 MWidget *PropertyEditorManagerPrivate::createChoice(const QString &property, const QStringList &texts,
                                                     const QVariantList &values)
 {
@@ -343,18 +355,6 @@ MWidget *PropertyEditorManagerPrivate::createChoice(const QString &property, con
         connect(comboBox, SIGNAL(currentIndexChanged(QString)), this, SLOT(comboBoxIndexChanged(QString)));
         return comboBox;
     }
-}
-
-void PropertyEditorManagerPrivate::addWidget(MWidget *widget, const QString &property)
-{
-    widgets[qobject_cast<QObject *>(widget)] = property;
-    mapWidget(widget);
-}
-
-void PropertyEditorManagerPrivate::addWidget(MWidget *widget, ValueKeyMapperIf *mapper)
-{
-    mappers[qobject_cast<QObject *>(widget)] = mapper;
-    mapWidget(widget);
 }
 
 QString PropertyEditorManagerPrivate::property(QObject *widget)

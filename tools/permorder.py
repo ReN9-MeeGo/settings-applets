@@ -7,7 +7,8 @@ import difflib, os, random, re, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import project, symorder
 u = sys.argv[1]; end = time.time() + float((sys.argv + ['80'])[2]); sf = project.source(u); s = open(sf).read(); d = os.path.dirname(sf)
-B = re.findall(r'(?:^//[^\n]*\n)*^(?:(?!class |struct |enum |namespace )[A-Za-z][^\n;]*\n(?:    .*\n)*\{\n(?:.*\n)*?\}\n|Q_EXPORT[^\n]*\n)', s, re.M); head = s[:s.index(B[0])]; tail = s[s.rindex(B[-1]) + len(B[-1]):]
+E = r'|Q_EXPORT[^\n]*\n' if not re.search(r'^Q_EXPORT(?=(.*\n)*namespace )', s, re.M) else ''    # not moved into or out of a namespace
+B = re.findall(r'(?:^//[^\n]*\n)*^(?:(?!class |struct |enum |namespace )[A-Za-z][^\n;]*\n(?:    .*\n)*\{\n(?:.*\n)*?\}\n' + E + ')', s, re.M); head = s[:s.index(B[0])]; tail = s[s.rindex(B[-1]) + len(B[-1]):]
 print(len(B), 'functions'); random.seed(); cur, best, n = B, -1, 0; c = project.cxx().replace(' -g ', ' ')
 while time.time() < end and best != 1:
     L = list(cur)

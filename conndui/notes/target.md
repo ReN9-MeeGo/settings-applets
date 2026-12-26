@@ -13,35 +13,34 @@ Base library of the connection UI: sheets, notifications, D-Bus helper, radio an
 <!-- UNITS -->
 | unit | start | bytes | functions | unnamed | equal | state |
 |---|---|---|---|---|---|---|
-| connectivitydialogrequest | 4e1a1848 | 2864 | 16 | 2 |  | no draft |
-| simpleframe | 4e1a2378 | 2572 | 17 | 3 |  | no draft |
-| simpleinformationbanner | 4e1a2d84 | 1196 | 14 | 1 |  | no draft |
-| simplenotification | 4e1a3230 | 7984 | 26 | 7 |  | no draft |
-| buttongroupcontainer | 4e1a5160 | 5256 | 20 | 1 |  | no draft |
-| propertyeditormanager | 4e1a65e8 | 22680 | 47 | 19 |  | no draft |
-| simplecheckboxlabel | 4e1abe80 | 3144 | 12 |  |  | no draft |
-| connectivitysettings | 4e1acac8 | 11368 | 21 | 7 |  | no draft |
-| offlinemode | 4e1af730 | 3872 | 23 | 10 |  | no draft |
-| radiostate | 4e1b0650 | 10004 | 24 | 12 |  | no draft |
-| dbusdispatcher | 4e1b2d64 | 13552 | 35 | 14 |  | no draft |
-| headerpanel | 4e1b6254 | 1696 | 15 | 2 |  | no draft |
-| connectivityuiutils | 4e1b68f4 | 1444 | 8 |  |  | no draft |
-| drilldownitem | 4e1b6e98 | 2316 | 16 | 2 |  | no draft |
-| contactexporter | 4e1b77a4 | 8004 | 10 | 4 |  | no draft |
-| dialoghelperwidget | 4e1b96e8 | 2576 | 13 | 2 |  | no draft |
-| mimetyperesolver | 4e1ba0f8 | 7804 | 11 | 9 |  | no draft |
-| simplesheet | 4e1bbf74 | 3964 | 37 | 6 |  | draft header |
-| simpleinputhandler | 4e1bcef0 | 7440 | 22 | 11 |  | no draft |
-| keytextedit | 4e1bec00 | 824 | 12 | 2 |  | no draft |
-| dividerheader | 4e1bef38 | 1244 | 4 |  |  | draft header |
-| prefixtextedit | 4e1bf414 | 2448 | 16 |  |  | draft header |
+| connectivitydialogrequest | 4e1a1848 | 2864 | 16 |  | 16 | source written |
+| simpleframe | 4e1a2378 | 2572 | 17 |  | 17 | source written |
+| simpleinformationbanner | 4e1a2d84 | 1196 | 14 | 1 | 14 | source written |
+| simplenotification | 4e1a3230 | 7984 | 26 |  | 26 | source written |
+| buttongroupcontainer | 4e1a5160 | 5256 | 20 |  | 20 | source written |
+| propertyeditormanager | 4e1a65e8 | 22680 | 47 |  | 46 | source, not all equal |
+| simplecheckboxlabel | 4e1abe80 | 3144 | 12 |  | 12 | source written |
+| connectivitysettings | 4e1acac8 | 11368 | 21 |  | 20 | source, not all equal |
+| offlinemode | 4e1af730 | 3544 | 20 |  | 20 | source written |
+| radiostate | 4e1b0508 | 10332 | 27 |  | 27 | source written |
+| dbusdispatcher | 4e1b2d64 | 13552 | 35 |  | 35 | source written |
+| headerpanel | 4e1b6254 | 1696 | 15 |  | 15 | source written |
+| connectivityuiutils | 4e1b68f4 | 1444 | 8 |  | 8 | source written |
+| drilldownitem | 4e1b6e98 | 2316 | 16 |  | 16 | source written |
+| contactexporter | 4e1b77a4 | 8004 | 10 | 1 | 10 | source written |
+| dialoghelperwidget | 4e1b96e8 | 2576 | 13 |  | 12 | source, not all equal |
+| mimetyperesolver | 4e1ba0f8 | 7804 | 11 | 1 | 11 | source written |
+| simplesheet | 4e1bbf74 | 3964 | 37 |  | 37 | source written |
+| simpleinputhandler | 4e1bcef0 | 7440 | 22 |  | 21 | source, not all equal |
+| keytextedit | 4e1bec00 | 760 | 10 |  | 10 | source written |
+| dividerheader | 4e1beef8 | 1308 | 6 |  | 6 | source written |
+| prefixtextedit | 4e1bf414 | 2448 | 16 |  | 16 | source written |
 
-22 units with 124252 bytes; left: 22 units with 124252 bytes. Generated units: 25, all functions equal in 25.
+22 units with 124252 bytes; left: 0 units with 0 bytes. Generated units: 25, all functions equal in 25.
 <!-- /UNITS -->
 
 ## Guesses and facts to keep in mind
 
-- Draft headers: return types marked `// ?`, members and enum values without a moc entry are not known yet.
 - Unit names come from the class names; `_p` for the headers and units of private classes is a guess.
 - The public headers are not in git: the SDK sysroot has them for 0.120.1 (PR1.2) and SDKHDRS points there. They are "all rights reserved", only dbusdispatcher.h is LGPL 2.1.
 - PR1.3 adds DividerHeader, PrefixTextEdit, setInfoText and setShowProgressIndicator of SimpleCheckBoxLabel, unlockScreen and unblankDisplay of ConnectivityUIUtils and widgetForProperty of PropertyEditorManager. Nothing was removed.
@@ -51,4 +50,22 @@ Base library of the connection UI: sheets, notifications, D-Bus helper, radio an
 
 ## Open points
 
-- Scaffold: only the generated units are done. The library has not been linked.
+- Complete: 516 of 520 functions equal, 4 proven with bisim. The library links, with the same exports, NEEDED and
+  .rodata as the original. Only compiled and compared, never run.
+- NONMATCHING, `RESULT: equal` with the options given (argument counts of functions that take fewer than the
+  registers hold; the mangled names are in the sources' symbol tables):
+  - ConnectivitySettings::set (2244 bytes, ours 2260): two stack slots swapped, two shared tails split elsewhere.
+    `bisim connectivitysettings NAME -r '-x~QList=1' '-x~QStringList=1'`
+  - PropertyEditorManagerPrivate::setValue (1816): other registers.
+    `bisim propertyeditormanager NAME '-xdetach_helper()=1' '-xQVariant::operator==2'`
+  - DialogHelperWidgetPrivate::hasInvertedStyle (604): other block order. `bisim dialoghelperwidget NAME -r`
+  - SimpleInputHandlerPrivate::textEditReturnPressed (428): operands of one compare swapped, in both copies.
+    `bisim simpleinputhandler NAME`
+- Function order: PropertyEditorManager::widgetForProperty comes earlier than in the original. In radiostate and
+  contactexporter a few template functions are in another order, so relcmp lists functions that call them with one word.
+- moccheck reports RadioState because its enum values are names in the SDK header; mocdata finds the table equal.
+- The timer interval, member names and names of private methods without a moc entry are guesses.
+- Seen in the original and kept:
+  - ConnectivitySettings::set() copies strings from a QByteArray that is already gone.
+  - OfflineMode asks with Yes and No, but compares the result with M::OkButton.
+  - SimpleInputHandler sorts the text edits by x first, then y.
