@@ -33,6 +33,21 @@ static inline MLayout *createLayout(QGraphicsLayoutItem *parent)
     return layout;
 }
 
+void NetworkWidget::retranslateUi()
+{
+    m_header->setText(qtTrId(DcpNetwork::PhoneNetworkText));
+    if (m_simItem)
+        m_simItem->setTitle(qtTrId(DcpNetwork::ActivateSimText));
+    if (m_infoWidget)
+        m_infoWidget->setText(infoText());
+}
+
+NetworkWidget::~NetworkWidget()
+{
+    TRACE;
+    delete m_networkContainer;
+}
+
 NetworkWidget::NetworkWidget(QGraphicsWidget *parent) :
     DcpWidget(parent),
     m_networkChecker(0),
@@ -52,49 +67,17 @@ NetworkWidget::NetworkWidget(QGraphicsWidget *parent) :
     initWidget();
 }
 
-void NetworkWidget::retranslateUi()
-{
-    m_header->setText(qtTrId(DcpNetwork::PhoneNetworkText));
-    if (m_simItem)
-        m_simItem->setTitle(qtTrId(DcpNetwork::ActivateSimText));
-    if (m_infoWidget)
-        m_infoWidget->setText(infoText());
-}
-
-NetworkWidget::~NetworkWidget()
+bool NetworkWidget::back()
 {
     TRACE;
-    delete m_networkContainer;
+    return DcpWidget::back();
 }
 
-void NetworkWidget::updateContainers(SimChecker::Status status)
+void NetworkWidget::networkStateChanged(bool networkOn)
 {
-    TRACE << "New status:" << status << "old:" << m_simStatus;
-    setSpinner(false);
-    initDataContainer();
-    if (status == m_simStatus)
-        return;
-    m_simStatus = status;
-    if (status == SimChecker::Ready) {
-        showSimItem(false);
-        showInfoWidget(false);
-        showDivider(false);
-        showNetworkContainer(true);
-    } else {
-        bool simItem = status == SimChecker::CodeRequired || status == SimChecker::SimLocked;
-        showNetworkContainer(false);
-        showDivider(true);
-        showSimItem(simItem);
-        showInfoWidget(!simItem);
-        changeWidget(NetworkApplet::NetworkPage);
-    }
-    retranslateUi();
-    emit updateDone();
-}
-
-void NetworkWidget::pinQueryDone(bool ok)
-{
-    TRACE << ok;
+    TRACE << "****" << networkOn;
+    if (m_networkContainer)
+        m_networkContainer->refresh();
 }
 
 void NetworkWidget::setSpinner(bool show)
@@ -127,11 +110,22 @@ void NetworkWidget::showNetworkContainer(bool show)
     m_networkContainer->setVisible(show);
 }
 
-void NetworkWidget::networkStateChanged(bool networkOn)
+void NetworkWidget::initWidget()
 {
-    TRACE << "****" << networkOn;
-    if (m_networkContainer)
-        m_networkContainer->refresh();
+    TRACE;
+    m_header = new HeaderWidget(this);
+    m_header->setObjectName("NetworkHeader");
+    m_policy = new MLinearLayoutPolicy(createLayout(this), Qt::Vertical);
+    m_policy->addItem(m_header);
+    m_policy->addStretch(1);
+    retranslateUi();
+    setSpinner(true);
+    m_networkChecker = new NetworkChecker(this);
+    connect(m_networkChecker, SIGNAL(networkStatus(bool)), this, SLOT(networkStateChanged(bool)));
+    m_simChecker = new SimChecker(this);
+    connect(m_simChecker, SIGNAL(statusChange(SimChecker::Status)), this, SLOT(updateContainers(SimChecker::Status)));
+    connect(m_simChecker, SIGNAL(callingChanged(bool)), this, SIGNAL(disableChanges(bool)));
+    connect(m_simChecker, SIGNAL(callingChanged(bool)), this, SLOT(callingChanged(bool)));
 }
 
 void NetworkWidget::showSimItem(bool show)
@@ -155,17 +149,17 @@ void NetworkWidget::showSimItem(bool show)
     m_simItem->setVisible(true);
 }
 
+void NetworkWidget::dataCounterButtonReleased()
+{
+    TRACE;
+    changeWidget(NetworkApplet::CountersPage);
+}
+
 void NetworkWidget::selectionButtonReleased()
 {
     TRACE << "calling:" << m_simChecker->isCalling();
     if (!m_simChecker->isCalling())
         changeWidget(NetworkApplet::SelectionPage);
-}
-
-void NetworkWidget::dataCounterButtonReleased()
-{
-    TRACE;
-    changeWidget(NetworkApplet::CountersPage);
 }
 
 QString NetworkWidget::infoText()
@@ -188,23 +182,35 @@ QString NetworkWidget::infoText()
     return text;
 }
 
+void NetworkWidget::updateContainers(SimChecker::Status status)
+{
+    TRACE << "New status:" << status << "old:" << m_simStatus;
+    setSpinner(false);
+    initDataContainer();
+    if (status == m_simStatus)
+        return;
+    m_simStatus = status;
+    if (status == SimChecker::Ready) {
+        showSimItem(false);
+        showInfoWidget(false);
+        showDivider(false);
+        showNetworkContainer(true);
+    } else {
+        bool simItem = status == SimChecker::CodeRequired || status == SimChecker::SimLocked;
+        showNetworkContainer(false);
+        showDivider(true);
+        showSimItem(simItem);
+        showInfoWidget(!simItem);
+        changeWidget(NetworkApplet::NetworkPage);
+    }
+    retranslateUi();
+    emit updateDone();
+}
+
 void NetworkWidget::callingChanged(bool calling)
 {
     if (calling)
         changeWidget(NetworkApplet::NetworkPage);
-}
-
-void NetworkWidget::activateSimPressed()
-{
-    TRACE;
-    if (!m_pinQuery) {
-        m_pinQuery = new QDBusInterface(PIN_SERVICE, PIN_PATH, PIN_INTERFACE, QDBusConnection::systemBus(), this);
-        connect(m_pinQuery, SIGNAL(PinQueryDone(bool)), this, SLOT(pinQueryDone(bool)));
-    }
-    if (m_pinQuery->isValid())
-        m_pinQuery->call(QString("LaunchPinQuery"), QString("PIN"));
-    else
-        qWarning() << Q_FUNC_INFO << "No interface to PIN query!";
 }
 
 void NetworkWidget::showInfoWidget(bool show)
@@ -225,6 +231,19 @@ void NetworkWidget::showInfoWidget(bool show)
     if (m_policy->indexOf(m_infoWidget) == -1)
         m_policy->insertItem(2, m_infoWidget);
     m_infoWidget->setVisible(true);
+}
+
+void NetworkWidget::activateSimPressed()
+{
+    TRACE;
+    if (!m_pinQuery) {
+        m_pinQuery = new QDBusInterface(PIN_SERVICE, PIN_PATH, PIN_INTERFACE, QDBusConnection::systemBus(), this);
+        connect(m_pinQuery, SIGNAL(PinQueryDone(bool)), this, SLOT(pinQueryDone(bool)));
+    }
+    if (m_pinQuery->isValid())
+        m_pinQuery->call(QString("LaunchPinQuery"), QString("PIN"));
+    else
+        qWarning() << Q_FUNC_INFO << "No interface to PIN query!";
 }
 
 void NetworkWidget::showDivider(bool show)
@@ -257,26 +276,7 @@ void NetworkWidget::initDataContainer()
     m_policy->insertItem(1, m_dataContainer);
 }
 
-bool NetworkWidget::back()
+void NetworkWidget::pinQueryDone(bool ok)
 {
-    TRACE;
-    return DcpWidget::back();
-}
-
-void NetworkWidget::initWidget()
-{
-    TRACE;
-    m_header = new HeaderWidget(this);
-    m_header->setObjectName("NetworkHeader");
-    m_policy = new MLinearLayoutPolicy(createLayout(this), Qt::Vertical);
-    m_policy->addItem(m_header);
-    m_policy->addStretch(1);
-    retranslateUi();
-    setSpinner(true);
-    m_networkChecker = new NetworkChecker(this);
-    connect(m_networkChecker, SIGNAL(networkStatus(bool)), this, SLOT(networkStateChanged(bool)));
-    m_simChecker = new SimChecker(this);
-    connect(m_simChecker, SIGNAL(statusChange(SimChecker::Status)), this, SLOT(updateContainers(SimChecker::Status)));
-    connect(m_simChecker, SIGNAL(callingChanged(bool)), this, SIGNAL(disableChanges(bool)));
-    connect(m_simChecker, SIGNAL(callingChanged(bool)), this, SLOT(callingChanged(bool)));
+    TRACE << ok;
 }
