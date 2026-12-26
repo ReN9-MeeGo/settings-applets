@@ -69,7 +69,9 @@ NONMATCHING, with the same number of instructions:
 - ActionQueue::processQueue: two stack slots of the traces are swapped; 8 forms of the branches tried.
 - Anonymity::setCallerIdSending: other registers in the loop of ~QStringList; about 13 forms tried.
 
-`bisim` says equal for 16 of the 18, ~ForwardingContainer with `-i_Z12mDebugStreamRK7QString`. For the other two
+`bisim` says equal for 15 of the 18. ~ForwardingContainer is proven only for D1: for D2, which has mDebugStream
+inline in the original, `-i_Z12mDebugStreamRK7QString` ends with DIFFERENT OR UNKNOWN. Both come from the same body.
+For the other two
 only with `--param max-inline-insns-single=200` for the unit, where mDebugStream is a call as in the original:
 sheetAccepted, and removeItem. In the normal build bisim reports r1 at the `delete item` call of removeItem: the
 original has the function address there, ours a leftover; a deleting destructor takes no second argument.
