@@ -55,17 +55,6 @@ void SimLogic::onUnlockRequested()
     }
 }
 
-void SimLogic::onPinQueryEnabled(int queryState)
-{
-    TRACE << queryState;
-    if (queryState == -1) {
-        TRACE << "state unknown, setting to" << (m_container->pinSwitchState() ? 0 : 1);
-        m_container->setPinRequestState(!m_container->pinSwitchState());
-    } else {
-        m_container->setPinRequestState(queryState == 1);
-    }
-}
-
 void SimLogic::onSimSecurityStatusComplete(SIMSecurity::PINQuery secState, SIMError error)
 {
     TRACE << secState << error << "is locked:" << m_locked;
@@ -90,11 +79,6 @@ void SimLogic::onSimSecurityStatusComplete(SIMSecurity::PINQuery secState, SIMEr
     }
 }
 
-SimLogic::~SimLogic()
-{
-    TRACE;
-}
-
 void SimLogic::onChangePinRequested()
 {
     TRACE;
@@ -103,6 +87,11 @@ void SimLogic::onChangePinRequested()
     } else {
         qWarning() << Q_FUNC_INFO << "No interface to PIN query!";
     }
+}
+
+SimLogic::~SimLogic()
+{
+    TRACE;
 }
 
 void SimLogic::onSimLockStatusComplete(SIMLock::SIMLockStatus status, SIMLock::SIMLockError error)
@@ -117,6 +106,17 @@ void SimLogic::onSimLockStatusComplete(SIMLock::SIMLockStatus status, SIMLock::S
         m_container->showUnlockSimItem(m_locked);
         if (m_status == SimChecker::Ready || m_status == SimChecker::SimLocked)
             m_simSecurity->pinQueryState(SIMSecurity::PIN);
+    }
+}
+
+void SimLogic::onPinQueryEnabled(int queryState)
+{
+    TRACE << queryState;
+    if (queryState == -1) {
+        TRACE << "state unknown, setting to" << (m_container->pinSwitchState() ? 0 : 1);
+        m_container->setPinRequestState(!m_container->pinSwitchState());
+    } else {
+        m_container->setPinRequestState(queryState == 1);
     }
 }
 

@@ -131,6 +131,8 @@ void DataCounterWidget::updateWarningPeriodUi(CounterContainer *container, const
         if (previous != period)
             storage()->setValue(container->periodKey(), period.toVariant());
         on = true;
+    } else {
+        previous.clear();
     }
     TRACE << "set value" << period.toUiMegas() << "MB";
     container->setWarningPeriod(period.toUiMegas());
