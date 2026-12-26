@@ -56,12 +56,10 @@ void WifiProtectedSetupSheet::done(bool result)
 {
     WifiProtectedSetupSheetPrivate *d = d_ptr;
     if (result) {
-        if (d->process->state() != WifiProtectedSetupProcess::NotStarted) {
+        const bool started = d->process->state() != WifiProtectedSetupProcess::NotStarted;
+        if (started) {
             d->process->resetTimer();
-            d->activateProgressBar();
-            return;
-        }
-        if (d->process->method() == WifiProtectedSetupProcess::PushButtonMethod) {
+        } else if (d->process->method() == WifiProtectedSetupProcess::PushButtonMethod) {
             d->process->start();
             SimpleSheet::done(true);
         }

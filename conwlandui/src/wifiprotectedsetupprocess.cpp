@@ -38,15 +38,17 @@ void WifiProtectedSetupProcess::setMethod(WifiProtectedSetupProcess::Method meth
         QFile random("/dev/urandom");
         if (random.open(QIODevice::ReadOnly)) {
             pin = random.read(PinLength);
-            for (int i = 0; i < pin.size(); ++i) {
-                pin[i] = '0' + pin[i] % 10;
+            for (int i = 0; i != pin.size(); ++i) {
+                const char &digit = '0' + pin[i] % 10;
+                pin[i] = digit;
             }
             random.close();
         }
 
         // The last digit is the checksum of the WPS specification
         pin[PinLength - 1] = '\0';
-        ulong value = QString::fromAscii(pin).toULong() * 10;
+        ulong value = QString::fromAscii(pin).toULong();
+        value *= 10;
         uint sum = 0;
         sum += 3 * ((value / 10000000) % 10);
         sum += 1 * ((value / 1000000) % 10);
@@ -56,7 +58,7 @@ void WifiProtectedSetupProcess::setMethod(WifiProtectedSetupProcess::Method meth
         sum += 1 * ((value / 100) % 10);
         sum += 3 * ((value / 10) % 10);
         pin[PinLength - 1] = '0' + (10 - sum % 10) % 10;
-        d_ptr->pinCode = pin;
+        d_ptr->pinCode = QString::fromAscii(pin);
     }
 }
 

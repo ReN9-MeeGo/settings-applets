@@ -1,8 +1,6 @@
 #ifndef WAPICERTIFICATEMODEL_H
 #define WAPICERTIFICATEMODEL_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QAbstractTableModel>
 #include <QModelIndex>
 #include <QObject>
@@ -13,25 +11,10 @@ class QSslCertificate;
 
 namespace ConnUi {
 
-class WapiCertificateModel;
+class WapiCertificateModelPrivate;
 
-class WapiCertificateModelPrivate    // sizeof 0x18
-{
-
-public:
-    explicit WapiCertificateModelPrivate(WapiCertificateModel *);
-    virtual ~WapiCertificateModelPrivate();
-
-public:
-    void filterCertificates();    // ?
-    void constructId(const QSslCertificate &) const;    // ?
-    bool isIssuerForCertificate(const QSslCertificate &, const QSslCertificate &) const;
-
-private:
-    // members: see notes
-};
-
-class WapiCertificateModel : public QAbstractTableModel    // sizeof 0xc
+/// Certificates of the WAPI directory; row 0 is "none".
+class WapiCertificateModel : public QAbstractTableModel
 {
     Q_OBJECT
     Q_PROPERTY(Filter filter READ filter WRITE setFilter)
@@ -43,7 +26,7 @@ public:
     enum Filter { AllCertificates = 0, RootCertificates = 1, UserCertificates = 2 };
 
 public:
-    explicit WapiCertificateModel(QObject *);
+    explicit WapiCertificateModel(QObject *parent = 0);
     virtual ~WapiCertificateModel();
     virtual int rowCount(const QModelIndex &) const;
     virtual int columnCount(const QModelIndex &) const;
@@ -55,7 +38,10 @@ public:
     Filter filter() const;
 
 private:
-    // members: see notes
+    Q_DISABLE_COPY(WapiCertificateModel)
+    WapiCertificateModelPrivate *d_ptr;    // 0x8
+
+    friend class WapiCertificateModelPrivate;
 };
 
 }
