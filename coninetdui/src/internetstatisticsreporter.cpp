@@ -3,9 +3,14 @@
 
 namespace ConnUi {
 
-void InternetStatisticsReporter::stop()
+InternetStatisticsReporter::InternetStatisticsReporter(QObject *parent)
+    : QObject(parent),
+      d_ptr(new InternetStatisticsReporterPrivate(this))
 {
-    d_ptr->stop();
+}
+
+InternetStatisticsReporter::~InternetStatisticsReporter()
+{
 }
 
 void InternetStatisticsReporter::start(int interval)
@@ -13,14 +18,9 @@ void InternetStatisticsReporter::start(int interval)
     d_ptr->start(interval);
 }
 
-InternetStatisticsReporter::~InternetStatisticsReporter()
+void InternetStatisticsReporter::stop()
 {
-}
-
-InternetStatisticsReporter::InternetStatisticsReporter(QObject *parent)
-    : QObject(parent),
-      d_ptr(new InternetStatisticsReporterPrivate(this))
-{
+    d_ptr->stop();
 }
 
 }

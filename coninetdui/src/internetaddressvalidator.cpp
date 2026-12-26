@@ -12,28 +12,6 @@ public:
     bool domainNameAllowed;
 };
 
-void InternetAddressValidator::setDomainNameAllowed(bool allowed)
-{
-    d_ptr->domainNameAllowed = allowed;
-}
-
-bool InternetAddressValidator::isDomainNameAllowed() const
-{
-    return d_ptr->domainNameAllowed;
-}
-
-InternetAddressValidator::~InternetAddressValidator()
-{
-    delete d_ptr;
-    d_ptr = 0;
-}
-
-InternetAddressValidator::InternetAddressValidator(QObject *parent)
-    : QValidator(parent),
-      d_ptr(new InternetAddressValidatorPrivate)
-{
-}
-
 QValidator::State InternetAddressValidator::validate(QString &input, int &) const
 {
     QRegExp address("([0-9]{1,3})\\.([0-9]{1,3})\\.([0-9]{1,3})\\.([0-9]{1,3})");
@@ -79,6 +57,28 @@ QValidator::State InternetAddressValidator::validate(QString &input, int &) cons
         }
     }
     return Intermediate;
+}
+
+InternetAddressValidator::InternetAddressValidator(QObject *parent)
+    : QValidator(parent),
+      d_ptr(new InternetAddressValidatorPrivate)
+{
+}
+
+InternetAddressValidator::~InternetAddressValidator()
+{
+    delete d_ptr;
+    d_ptr = 0;
+}
+
+bool InternetAddressValidator::isDomainNameAllowed() const
+{
+    return d_ptr->domainNameAllowed;
+}
+
+void InternetAddressValidator::setDomainNameAllowed(bool allowed)
+{
+    d_ptr->domainNameAllowed = allowed;
 }
 
 }

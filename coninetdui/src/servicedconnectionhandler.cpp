@@ -11,15 +11,27 @@ public:
     QString readSettingString(QString type, QString key) const;
 };
 
-ServicedConnectionHandler::ServicedConnectionHandler()
-    : d_ptr(new ServicedConnectionHandlerPrivate)
+ScanResult ServicedConnectionHandler::filterScanResult(const ScanResult &result) const
 {
+    QList<QVariant> configuration = result.configuration();
+    QString type = configuration[0].toString();
+    QString id = configuration[2].toString();
+    QString serviceName = name(type, id);
+    ScanResult filtered(result);
+    filtered.setConfiguration(configuration, serviceName);
+    return filtered;
 }
 
-ServicedConnectionHandler::~ServicedConnectionHandler()
+QString ServicedConnectionHandler::iconName(QString type, QString id) const
 {
-    delete d_ptr;
-    d_ptr = 0;
+    QString key = "custom_ui/" + id + "/type_icon_name";
+    return d_ptr->readSettingString(type, key);
+}
+
+QString ServicedConnectionHandler::name(QString type, QString id) const
+{
+    QString key = "custom_ui/" + id + "/name";
+    return d_ptr->readSettingString(type, key);
 }
 
 QString ServicedConnectionHandlerPrivate::readSettingString(QString type, QString key) const
@@ -33,27 +45,15 @@ QString ServicedConnectionHandlerPrivate::readSettingString(QString type, QStrin
     return value.toString();
 }
 
-QString ServicedConnectionHandler::name(QString type, QString id) const
+ServicedConnectionHandler::~ServicedConnectionHandler()
 {
-    QString key = "custom_ui/" + id + "/name";
-    return d_ptr->readSettingString(type, key);
+    delete d_ptr;
+    d_ptr = 0;
 }
 
-QString ServicedConnectionHandler::iconName(QString type, QString id) const
+ServicedConnectionHandler::ServicedConnectionHandler()
+    : d_ptr(new ServicedConnectionHandlerPrivate)
 {
-    QString key = "custom_ui/" + id + "/type_icon_name";
-    return d_ptr->readSettingString(type, key);
-}
-
-ScanResult ServicedConnectionHandler::filterScanResult(const ScanResult &result) const
-{
-    QList<QVariant> configuration = result.configuration();
-    QString type = configuration[0].toString();
-    QString id = configuration[2].toString();
-    QString serviceName = name(type, id);
-    ScanResult filtered(result);
-    filtered.setConfiguration(configuration, serviceName);
-    return filtered;
 }
 
 }

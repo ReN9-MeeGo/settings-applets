@@ -3,24 +3,9 @@
 
 namespace ConnUi {
 
-void ConnectionProcess::start()
-{
-    d_ptr->connect();
-}
-
-ConnectionProcess::~ConnectionProcess()
-{
-    delete d_ptr;
-}
-
-void ConnectionProcess::addInternetAccessPoint(const InternetAccessPoint &iap)
-{
-    d_ptr->appendIap(iap);
-}
-
-ConnectionProcess::ConnectionProcess(const InternetAccessPoint &iap, QObject *parent)
+ConnectionProcess::ConnectionProcess(QList<InternetAccessPoint> const &iaps, QObject *parent)
     : QObject(parent),
-      d_ptr(new ConnectionProcessPrivate(this, iap))
+      d_ptr(new ConnectionProcessPrivate(this, iaps))
 {
 }
 
@@ -30,10 +15,25 @@ ConnectionProcess::ConnectionProcess(QObject *parent)
 {
 }
 
-ConnectionProcess::ConnectionProcess(QList<InternetAccessPoint> const &iaps, QObject *parent)
+ConnectionProcess::ConnectionProcess(const InternetAccessPoint &iap, QObject *parent)
     : QObject(parent),
-      d_ptr(new ConnectionProcessPrivate(this, iaps))
+      d_ptr(new ConnectionProcessPrivate(this, iap))
 {
+}
+
+void ConnectionProcess::addInternetAccessPoint(const InternetAccessPoint &iap)
+{
+    d_ptr->appendIap(iap);
+}
+
+ConnectionProcess::~ConnectionProcess()
+{
+    delete d_ptr;
+}
+
+void ConnectionProcess::start()
+{
+    d_ptr->connect();
 }
 
 }

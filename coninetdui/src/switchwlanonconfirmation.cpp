@@ -4,15 +4,13 @@
 
 namespace ConnUi {
 
-QString SwitchWlanOnConfirmation::title() const
+SwitchWlanOnConfirmation::SwitchWlanOnConfirmation()
+    : MMessageBox(title(), confirmationQuestion(), M::YesButton | M::NoButton)
 {
-    OfflineMode offlineMode;
-    if (offlineMode.currentStatus() == OfflineMode::On) {
-        //% "Activate WLAN?"
-        return qtTrId("qtn_offl_wlanactive_title");
-    }
-    //% "Switch WLAN on?"
-    return qtTrId("qtn_conn_ic_switch_on");
+}
+
+SwitchWlanOnConfirmation::~SwitchWlanOnConfirmation()
+{
 }
 
 QString SwitchWlanOnConfirmation::confirmationQuestion() const
@@ -24,13 +22,15 @@ QString SwitchWlanOnConfirmation::confirmationQuestion() const
     return qtTrId("qtn_conn_ic_is_off");
 }
 
-SwitchWlanOnConfirmation::~SwitchWlanOnConfirmation()
+QString SwitchWlanOnConfirmation::title() const
 {
-}
-
-SwitchWlanOnConfirmation::SwitchWlanOnConfirmation()
-    : MMessageBox(title(), confirmationQuestion(), M::YesButton | M::NoButton)
-{
+    OfflineMode offlineMode;
+    if (offlineMode.currentStatus() == OfflineMode::On) {
+        //% "Activate WLAN?"
+        return qtTrId("qtn_offl_wlanactive_title");
+    }
+    //% "Switch WLAN on?"
+    return qtTrId("qtn_conn_ic_switch_on");
 }
 
 }
