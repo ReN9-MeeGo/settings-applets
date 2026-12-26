@@ -12,6 +12,7 @@ them is kept, until nothing changes. So a clean run covers every path, landing p
                then compared at every call that gets its address
   -qBASE,N     N QVariants of 4 words, the last one at BASE
   -mN          self-test: change word N of our function first, the result should be DIFFERENT
+  -bNAME       NAME (part of the demangled name) returns a bool, so r0 is 0 or 1 after it
   -xNAME=N     NAME (part of the demangled name) uses N argument words, a hidden return pointer included;
                -xvirtual=N is for all virtual calls
 Needs capstone. Not modelled: exceptions from anything but calls, other threads."""
@@ -31,6 +32,7 @@ for a in OPT:
         b, n = map(int, a[2:].split(','))
         SIZE.update({b - 16 * i: 4 for i in range(n)})
 NARG = [(a[2:].rsplit('=', 1)[0], int(a.rsplit('=', 1)[1])) for a in OPT if a.startswith('-x')]
+BOOL = [a[2:] for a in OPT if a.startswith('-b')]
 TRACE = '-v' in OPT
 RETS = ('r0', 'r1') if '-rr' in OPT else ('r0',) if '-r' in OPT else ('s0', 's1', 's2', 's3')[:int(OPT[OPT.index(next(a for a in OPT if a[:3] == '-rf'))][3:] or 1)] if any(a[:3] == '-rf' for a in OPT) else ()
 NORET = {'__cxa_end_cleanup', '_Unwind_Resume', '_ZSt9terminatev', 'abort', '__cxa_throw', '__cxa_rethrow',
@@ -71,7 +73,12 @@ def plus(t, c):
     if a[0] == 'o@': k = a[1], a[2] + c; return mk('@', INV[k]) if k in INV else mk('o@', *k)
     if a[0] == '+': t, c = a[1], (a[2] + c + (1 << 31) & M32) - (1 << 31)
     return mk('+', t, c) if c else t
+def isbool(t):
+    a = TAB[t]
+    return a[0] == 'var' and a[1] in ('bool', 'phi-bool') or a[:2] == ('op', 'eor') and isbool(a[2]) and a[3] == C(1)
 def op(n, a, b):
+    if n == 'and' and isc(b) and cv(b) & 1 and isbool(a): return a
+    if n in ('uxtb', 'uxth') and isbool(a): return a
     if isc(a) and isc(b):
         x, y = cv(a), cv(b)
         r = {'add': x + y, 'sub': x - y, 'and': x & y, 'orr': x | y, 'eor': x ^ y, 'bic': x & ~y, 'mul': x * y,
@@ -305,6 +312,9 @@ class Side:
         Z = C(0)
         def eqa(x, y):
             return eqatom(x, y)
+        def eqb(x, y):
+            if y == Z and TAB[x][:2] == ('op', 'eor') and isbool(x): return neg(eqb(TAB[x][2], y))
+            return eqa(x, y), True
         def lt(x, y, sg=True):
             n = 'lt' if sg else 'ltu'
             if isc(x) and isc(y): return C(int(sv(x) < sv(y) if sg else cv(x) < cv(y))), True
@@ -312,7 +322,7 @@ class Side:
             if isc(x) and cv(x) != (0x7fffffff if sg else M32): return mk(n, y, C(cv(x) + 1)), False
             return mk(n, x, y), True
         neg = lambda q: (q[0], not q[1])
-        if cc in (ARM_CC_EQ, ARM_CC_NE): q = eqa(a, b) if k == 'cmp' else eqa(r, Z); return q, cc == ARM_CC_EQ
+        if cc in (ARM_CC_EQ, ARM_CC_NE): q = eqb(a, b) if k == 'cmp' else eqb(r, Z); return q if cc == ARM_CC_EQ else neg(q)
         if cc in (ARM_CC_MI, ARM_CC_PL) or (k != 'cmp' and cc in (ARM_CC_LT, ARM_CC_GE)):
             q = lt(r, Z); return q if cc in (ARM_CC_MI, ARM_CC_LT) else neg(q)
         if k != 'cmp' and cc in (ARM_CC_GT, ARM_CC_LE):
@@ -403,7 +413,7 @@ class Side:
         elif m == 'bfi':
             k = (1 << o[3].imm) - 1; n = o[2].imm; d = x.reg_name(o[0].reg)
             s.set(d, op('orr', op('bic', s.get(d), C(k << n)), op('lsl', op('and', s.reg(x, o[1].reg), C(k)), C(n))))
-        elif m in ('uxtb', 'uxth', 'sxtb', 'sxth'): s.set(x.reg_name(o[0].reg), mk('op', m, s.opv(x, o[1]), C(0)))
+        elif m in ('uxtb', 'uxth', 'sxtb', 'sxth'): s.set(x.reg_name(o[0].reg), op(m, s.opv(x, o[1]), C(0)))
         elif m in ('cmp', 'cmn', 'tst', 'teq'):
             a, b = s.opv(x, o[0]), s.opv(x, o[1])
             if m == 'cmn': b = op('sub', C(0), b)
@@ -582,7 +592,7 @@ def join(A, B):
             if all(i in k or p == q for i, (p, q) in enumerate(zip(a, b))):
                 r = mk(*[au(p, q) if i in k else p for i, (p, q) in enumerate(zip(a, b))])
         if r is None:
-            r = x if x == y else fresh('dead' if dead(x) or dead(y) else 'phi'); pairs[x, y] = r
+            r = x if x == y else fresh('dead' if dead(x) or dead(y) else 'phi-bool' if isbool(x) and isbool(y) else 'phi'); pairs[x, y] = r
         memo[x, y] = r
         return r
     clean = ()
@@ -744,7 +754,7 @@ def walk():
                 for r in ['r1', 'r2', 'r3', 'ip', 'lr'] + ['s%d' % i for i in range(16)]: st[s, r] = fresh('dead-' + s)
                 st[s, 'FL'] = ('cmp', fresh('dead'), fresh('dead'), fresh('dead'))
             for i in range(4): st['T', 's%d' % i] = st['O', 's%d' % i] = fresh('fret')
-            st['T', 'r0'] = st['O', 'r0'] = fresh('ret'); st['T', 'r1'] = st['O', 'r1'] = fresh('ret1')
+            st['T', 'r0'] = st['O', 'r0'] = fresh('bool' if n and any(k in DN.get(n, n) for k in BOOL) else 'ret'); st['T', 'r1'] = st['O', 'r1'] = fresh('ret1')
         # exception edge
         L, R = landing('T', a.pc), landing('O', b.pc)
         while L[0] == 'ctx': L = L[1:]
