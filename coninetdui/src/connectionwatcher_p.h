@@ -1,18 +1,19 @@
 #ifndef CONNECTIONWATCHER_P_H
 #define CONNECTIONWATCHER_P_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QList>
 #include <QObject>
 #include <QString>
 #include <QVariant>
+#include "internetaccesspoint.h"
 
 class QByteArray;
+class QDBusServiceWatcher;
 
 namespace ConnUi {
 
 class ConnectionWatcher;
+class DBusDispatcher;
 
 class ConnectionWatcherPrivate : public QObject    // sizeof 0x20
 {
@@ -31,8 +32,11 @@ private slots:
     void callReply(const QString &method, const QList<QVariant> &args, const QString &error);
     void stateSignal(const QString &serviceType, uint serviceAttrs, const QString &serviceId, const QString &networkType, uint networkAttrs, const QByteArray &networkId, const QString &error, uint state);
 
-private:
-    // members: see notes
+public:
+    ConnectionWatcher *q_ptr;    // 0x8
+    InternetAccessPoint iap;    // 0xc
+    DBusDispatcher *dispatcher;    // 0x18
+    QDBusServiceWatcher *serviceWatcher;    // 0x1c
 };
 
 }

@@ -1,8 +1,6 @@
 #ifndef CERTIFICATEMODEL_H
 #define CERTIFICATEMODEL_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QAbstractTableModel>
 #include <QModelIndex>
 #include <QObject>
@@ -10,39 +8,26 @@
 #include <QVariant>
 #include <Qt>
 
-struct x509_st;
-
 namespace ConnUi {
 
+/// Name and key id of a certificate.
 class Certificate    // sizeof 0xc
 {
 
 public:
     Certificate(QString, QString);
-    explicit Certificate(const Certificate &);
+    Certificate(const Certificate &);
     virtual ~Certificate();
 
 public:
     Certificate &operator=(const Certificate &);
     bool operator==(const Certificate &) const;
 
-private:
-    // members: see notes
+    QString name;
+    QString id;
 };
 
-class CertificateModelPrivate
-{
-
-public:
-    virtual ~CertificateModelPrivate();
-
-public:
-    void addCertToList(int, x509_st *, void *);    // ?
-    void loadCertificates();    // ?
-
-private:
-    // members: see notes
-};
+class CertificateModelPrivate;
 
 class CertificateModel : public QAbstractTableModel
 {
@@ -57,7 +42,7 @@ public:
     virtual QVariant headerData(int, Qt::Orientation, int) const;
 
 private:
-    // members: see notes
+    CertificateModelPrivate *d_ptr;
 };
 
 }

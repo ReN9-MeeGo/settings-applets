@@ -1,13 +1,14 @@
 #ifndef SETTINGSSCANRESULTPROVIDER_H
 #define SETTINGSSCANRESULTPROVIDER_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QObject>
 #include <QString>
+#include "internetaccesspointfactory.h"
 #include "scanresultprovider.h"
 
 namespace ConnUi {
+
+class ConnectivitySettings;
 
 class SettingsScanResultProvider : public ScanResultProvider    // sizeof 0x1c
 {
@@ -16,14 +17,17 @@ class SettingsScanResultProvider : public ScanResultProvider    // sizeof 0x1c
 public:
     explicit SettingsScanResultProvider(QObject *);
     virtual ~SettingsScanResultProvider();
-    virtual void scanStarted();    // ?
-    virtual void scanStopped();    // ?
+
+protected:
+    virtual void scanStarted();
+    virtual void scanStopped();
 
 private slots:
     void valueChanged(const QString &key);
 
 private:
-    // members: see notes
+    InternetAccessPointFactory factory;    // 0xc
+    ConnectivitySettings *settings;    // 0x18
 };
 
 }

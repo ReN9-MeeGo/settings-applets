@@ -1,14 +1,13 @@
 #ifndef CERTIFICATESETTINGSDIALOG_H
 #define CERTIFICATESETTINGSDIALOG_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <DcpStylableWidget>
 #include <QList>
 #include <QModelIndex>
 #include <QStringList>
 
 class CertificateItem;
+class CertificateSettingsWidget;
 class QGraphicsWidget;
 
 class CertificateSettingsDialog : public DcpStylableWidget    // sizeof 0x28
@@ -28,7 +27,8 @@ public:
     void setCertificates(QList<QModelIndex> const &);
 
 private:
-    // members: see notes
+    CertificateSettingsWidget *m_widget;
+    QList<CertificateItem *> m_items;
 };
 
 #endif

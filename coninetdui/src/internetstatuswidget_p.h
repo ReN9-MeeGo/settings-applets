@@ -1,14 +1,22 @@
 #ifndef INTERNETSTATUSWIDGET_P_H
 #define INTERNETSTATUSWIDGET_P_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QObject>
 #include <QString>
+#include "internetaccesspoint.h"
+
+class MImageWidget;
+class MLabel;
+class MLinearLayoutPolicy;
+class MProgressIndicator;
 
 namespace ConnUi {
 
-class InternetAccessPoint;
+class ConnectionWatcher;
+class ConnectivitySettings;
+class InetSettingsModel;
+class InternetStatisticsReporter;
+class OfflineMode;
 
 class InternetStatusWidgetPrivate : public QObject    // sizeof 0x54
 {
@@ -31,7 +39,26 @@ public slots:
     void connectionStatusTimeout();
 
 private:
-    // members: see notes
+    friend class InternetStatusWidget;
+
+    MLabel *nameLabel;
+    MLabel *statusLabel;
+    MImageWidget *icon;
+    MProgressIndicator *spinner;
+    ConnectionWatcher *watcher;
+    ConnectivitySettings *iapSettings;
+    OfflineMode *offlineMode;
+    InternetStatisticsReporter *reporter;
+    InetSettingsModel *settingsModel;
+    InternetAccessPoint iap;
+    int signalStrength;
+    bool displayed;
+    bool isConnecting;
+    MLinearLayoutPolicy *iconPolicy;
+    MLinearLayoutPolicy *spinnerPolicy;
+    MLinearLayoutPolicy *singleLinePolicy;
+    MLinearLayoutPolicy *twoLinePolicy;
+    bool timedOut;
 };
 
 }

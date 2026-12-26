@@ -1,32 +1,39 @@
 #ifndef INTERNETADDRESSEDITORWIDGET_H
 #define INTERNETADDRESSEDITORWIDGET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
+#include <QMap>
 #include <QString>
-#include "simpleframe.h"
+#include <QVariant>
+#include <simpleframe.h>
+#include "internetaccesspoint.h"
+
+class MLinearLayoutPolicy;
+class MWidget;
 
 namespace ConnUi {
 
-class InternetAccessPoint;
+class PropertyEditorManager;
 
-class InternetAddressEditorWidgetPrivate
+class InternetAddressEditorWidgetPrivate    // sizeof 0x20
 {
-
 public:
-    void createPropertyEditorManager();    // ?
-    void createAddressEditor(const QString &, const QString &);    // ?
+    void createPropertyEditorManager();
+    MWidget *createAddressEditor(const QString &label, const QString &property);
 
-private:
-    // members: see notes
+    InternetAccessPoint iap;
+    PropertyEditorManager *manager;    // 0xc
+    MLinearLayoutPolicy *automaticAddressPolicy;
+    MLinearLayoutPolicy *staticAddressPolicy;
+    MLinearLayoutPolicy *automaticDnsPolicy;
+    MLinearLayoutPolicy *manualDnsPolicy;
 };
 
-class InternetAddressEditorWidget : public SimpleFrame
+class InternetAddressEditorWidget : public SimpleFrame    // sizeof 0x24
 {
     Q_OBJECT
 
 public:
-    explicit InternetAddressEditorWidget(const InternetAccessPoint &);
+    explicit InternetAddressEditorWidget(const InternetAccessPoint &iap);
     virtual ~InternetAddressEditorWidget();
 
 protected slots:
@@ -38,7 +45,7 @@ public:
     QMap<QString, QVariant> properties() const;
 
 private:
-    InternetAddressEditorWidgetPrivate *d_ptr;
+    InternetAddressEditorWidgetPrivate *d_ptr;    // 0x20
 };
 
 }

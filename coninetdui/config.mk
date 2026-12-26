@@ -8,4 +8,5 @@ NAMESPACE := ConnUi
 SONAME := libconinetdui.so.0
 IMAGEBASE := 0x4e060000
 XFLAGS := -fno-exceptions
-XINC = -I$(CURDIR)/../conndui/src -I$(I)/conndui -I$(I)/connsettings
+XINC = -I$(CURDIR)/../conndui/src -I$(I)/conndui -I$(I)/connsettings -I$(I)/glib-2.0 -I$(SYSROOT)/usr/lib/glib-2.0/include -I$(I)/dbus-1.0 -I$(SYSROOT)/usr/lib/dbus-1.0/include
+LDFLAGS := -Wl,--as-needed

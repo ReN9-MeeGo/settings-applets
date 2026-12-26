@@ -1,8 +1,6 @@
 #ifndef INTERNETSTATUSWIDGET_H
 #define INTERNETSTATUSWIDGET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <MListItem>
 
 class QGraphicsItem;

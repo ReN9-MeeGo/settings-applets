@@ -1,12 +1,16 @@
 #ifndef CERTIFICATEFILELISTDIALOG_H
 #define CERTIFICATEFILELISTDIALOG_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <DcpStylableWidget>
 #include <QModelIndex>
 
+class CertificateFileList;
+class CertificateFileModel;
+class MLabel;
 class MLayout;
+class MLinearLayoutPolicy;
+class MProgressIndicator;
+class MSeparator;
 class QGraphicsWidget;
 
 class CertificateFileListDialog : public DcpStylableWidget    // sizeof 0x44
@@ -26,18 +30,26 @@ public slots:
     void modelPopulated();
 
 public:
-    void initWidget();    // ?
-    void spinnerPolicy(MLayout *);    // ?
-    void spinnerWidget();    // ?
-    void listPolicy(MLayout *);    // ?
-    void emptyPolicy(MLayout *);    // ?
-    void titleLabelWidget(bool);    // ?
-    void separatorWidget();    // ?
-    void emptyWidget();    // ?
-    void listWidget();    // ?
+    void initWidget();
+    MLinearLayoutPolicy *spinnerPolicy(MLayout *);
+    MProgressIndicator *spinnerWidget();
+    MLinearLayoutPolicy *listPolicy(MLayout *);
+    MLinearLayoutPolicy *emptyPolicy(MLayout *);
+    MLabel *titleLabelWidget(bool create = false);
+    MSeparator *separatorWidget();
+    MLabel *emptyWidget();
+    CertificateFileList *listWidget();
 
 private:
-    // members: see notes
+    CertificateFileModel *m_model;
+    CertificateFileList *m_list;
+    MLayout *m_layout;
+    MProgressIndicator *m_spinner;
+    MLabel *m_title;
+    MLinearLayoutPolicy *m_spinnerPolicy;
+    MLinearLayoutPolicy *m_listPolicy;
+    MLinearLayoutPolicy *m_emptyPolicy;
+    QStringList m_paths;
 };
 
 #endif

@@ -1,8 +1,6 @@
 #ifndef SELECTCONNECTIONSHEET_H
 #define SELECTCONNECTIONSHEET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include "internetaccesspoint.h"
 #include "simplesheet.h"
 
@@ -11,6 +9,8 @@ class QGraphicsItem;
 namespace ConnUi {
 
 class ConnectionModel;
+class ScanResult;
+class SelectConnectionSheetPrivate;
 
 class SelectConnectionSheet : public SimpleSheet
 {
@@ -20,7 +20,7 @@ public:
     SelectConnectionSheet(ConnectionModel *, QGraphicsItem *);
     explicit SelectConnectionSheet(QGraphicsItem *);
     virtual ~SelectConnectionSheet();
-    virtual void createContent();    // ?
+    virtual void createContent();
 
 signals:
     void internetAccessPointSelected();
@@ -31,10 +31,12 @@ protected slots:
     void hideProgressIndicator();
 
 public:
-    void selectedScanResults() const;    // ?
+    QList<ScanResult> selectedScanResults() const;
 
 private:
-    // members: see notes
+    ConnectionModel *model() const;
+
+    SelectConnectionSheetPrivate *d_ptr;
 };
 
 }

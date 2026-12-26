@@ -1,15 +1,13 @@
 #ifndef SCANRESULTPROVIDER_H
 #define SCANRESULTPROVIDER_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include "scanresult.h"
 #include <QObject>
 #include <QString>
 
 namespace ConnUi {
 
-class ScanResult;
+class ScanResultProviderPrivate;
 
 class ScanResultProvider : public QObject
 {
@@ -33,10 +31,12 @@ public slots:
     void pause();
     void resume();
 
-public:
+protected:
+    virtual void scanStarted() = 0;
+    virtual void scanStopped() = 0;
 
 private:
-    // members: see notes
+    ScanResultProviderPrivate *d_ptr;    // 0x8
 };
 
 }

@@ -1,14 +1,13 @@
 #ifndef USERNAMEPASSWORDSHEET_H
 #define USERNAMEPASSWORDSHEET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QString>
 #include "simplesheet.h"
 
 namespace ConnUi {
 
 class InternetAccessPoint;
+class UsernamePasswordSheetPrivate;
 
 class UsernamePasswordSheet : public SimpleSheet
 {
@@ -17,18 +16,18 @@ class UsernamePasswordSheet : public SimpleSheet
 public:
     explicit UsernamePasswordSheet(const InternetAccessPoint &);
     virtual ~UsernamePasswordSheet();
-    virtual void createContent();    // ?
+    virtual void createContent();
 
 public:
     void setUsername(const QString &);
     void setPassword(const QString &);
-    void username() const;    // ?
-    void password() const;    // ?
-    void promptPassword() const;    // ?
+    QString username() const;
+    QString password() const;
+    bool promptPassword() const;
     void setPromptPassword(bool);
 
 private:
-    // members: see notes
+    UsernamePasswordSheetPrivate *d_ptr;
 };
 
 }
