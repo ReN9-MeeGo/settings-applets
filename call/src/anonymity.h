@@ -30,7 +30,7 @@ signals:
     void callerIdSendingResult(Anonymity::AnonymityMode result);
 
 private slots:
-    void onAMReady(Tp::PendingOperation *op);
+    void onAMReady(Tp::PendingOperation *);
     void onUpdateParametersFinished(Tp::PendingOperation *op);
     void checkCallerIdSending(Tp::PendingOperation *op);
 
