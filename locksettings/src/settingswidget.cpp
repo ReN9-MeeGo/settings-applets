@@ -192,10 +192,9 @@ void SettingsWidget::createPopupList(PopupType type)
         m_popup->setObjectName(TrustedContactList);
         m_popup->setTitle(qtTrId("qtn_devicelock_trustedcontact"));
         m_popupModel->setObjectName(TrustedContactModel);
-        texts.append(qtTrId("qtn_devicelock_notrustedcontact"));
-        texts.append(qtTrId("qtn_devicelock_selectnewtrusted"));
-        if (m_settings.value(ConfigurationsStr::TrustedContact).toString().isEmpty())
-            current = 0;
+        texts << qtTrId("qtn_devicelock_notrustedcontact") << qtTrId("qtn_devicelock_selectnewtrusted");
+        QString contact = m_settings.value(ConfigurationsStr::TrustedContact).toString();
+        current = contact.isEmpty() ? 0 : -1;
     } else if (type == AutomaticTimeoutPopup) {
         m_popup->setObjectName(TimeoutList);
         m_popup->setTitle(qtTrId("qtn_devicelock_autolockperiod"));
@@ -210,9 +209,10 @@ void SettingsWidget::createPopupList(PopupType type)
             if (value >= 0 && !timeouts.contains(value)) {
                 // "off" comes first, the rest is sorted
                 QList<int>::iterator it = timeouts.begin();
-                while (it != timeouts.end() && *it == INT_MAX)
+                QList<int>::iterator end = timeouts.end();
+                while (it != end && *it == INT_MAX)
                     ++it;
-                timeouts.insert(qLowerBound(it, timeouts.end(), value), value);
+                timeouts.insert(qLowerBound(it, end, value), value);
             }
         }
         foreach (int value, timeouts) {
@@ -272,7 +272,7 @@ void SettingsWidget::createPopupList(PopupType type)
         m_popup->setObjectName(PhoneSelectorList);
         m_popup->setTitle(qtTrId("qtn_comm_popup_default"));
         m_popupModel->setObjectName(PhoneSelectorModel);
-        QString number = m_settings.value(ConfigurationsStr::TrustedContactNumber).toString();
+        const QString &number = m_settings.value(ConfigurationsStr::TrustedContactNumber).toString();
         foreach (const QString &phone, m_phoneNumbers) {
             if (phone == number)
                 current = texts.size();
@@ -434,19 +434,17 @@ void SettingsWidget::requestChangeSetting(const QString &name, const QDBusVarian
     if (!m_deviceLock)
         return;
 
-    WId windowId = 0;
     MWindow *window = MApplication::instance()->activeWindow();
-    if (cancelRequest) {
-        if (!m_windowIds.isEmpty()) {
-            windowId = *m_windowIds.begin();
-            m_windowIds.remove(windowId);
-        }
-    } else if (window) {
-        windowId = window->effectiveWinId();
+    WId windowId = 0;
+    if (!cancelRequest) {
+        windowId = window ? window->effectiveWinId() : 0;
         if (windowId) {
             connect(window, SIGNAL(destroyed(QObject *)), this, SLOT(stopRequestChangeSetting()));
             m_windowIds.insert(windowId);
         }
+    } else if (!m_windowIds.isEmpty()) {
+        windowId = *m_windowIds.constBegin();
+        m_windowIds.remove(windowId);
     }
 
     QDBusPendingReply<bool> reply = m_deviceLock->changeSetting(name, value, windowId);
