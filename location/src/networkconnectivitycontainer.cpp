@@ -12,22 +12,6 @@
 
 M_REGISTER_WIDGET(NetworkConnectivityContainer)
 
-void NetworkConnectivityContainer::onLocationSettingsSwitchButtonToggled(bool checked)
-{
-    qDebug() << "NetworkConnectivityContainer::onLocationSettingsSwitchButtonToggled( checked = " << checked << "  )"
-             << "  QObject::sender() = " << QObject::sender() << "\n";
-
-    if (QObject::sender()->objectName() == QString("ls_network_connectivity_switch_button")) {
-        if (m_settingsInterface->setValue("NetworkConnectivity", checked))
-            emit networkConnectivitySwitchButtonClicked(checked);
-        else
-            qWarning() << "NetworkConnectivityContainer::onLocationSettingsTextEdittextChanged ls_network_connectivity_switch_button value not set";
-    } else {
-        qDebug() << "LocationSettingsPage::onLocationSettingsSwitchButtonClicked QObject::sender not recognized" << "\n";
-        qWarning() << "LocationSettingsPage::onLocationSettingsSwitchButtonClicked QObject::sender not recognized";
-    }
-}
-
 NetworkConnectivityContainer::NetworkConnectivityContainer(QGraphicsItem *parent)
     : MContainer(parent),
       m_enableLabel(0),
@@ -49,6 +33,29 @@ NetworkConnectivityContainer::NetworkConnectivityContainer(QGraphicsItem *parent
     m_layout->setLandscapePolicy(m_landscapePolicy);
     buildPortraitLayout();
     m_layout->setPortraitPolicy(m_portraitPolicy);
+}
+
+NetworkConnectivityContainer::~NetworkConnectivityContainer()
+{
+    qDebug() << "NetworkConnectivityContainer::~NetworkConnectivityContainer()" << "\n";
+    delete m_settingsInterface;
+    m_settingsInterface = 0;
+}
+
+void NetworkConnectivityContainer::onLocationSettingsSwitchButtonToggled(bool checked)
+{
+    qDebug() << "NetworkConnectivityContainer::onLocationSettingsSwitchButtonToggled( checked = " << checked << "  )"
+             << "  QObject::sender() = " << QObject::sender() << "\n";
+
+    if (QObject::sender()->objectName() == QString("ls_network_connectivity_switch_button")) {
+        if (m_settingsInterface->setValue("NetworkConnectivity", checked))
+            emit networkConnectivitySwitchButtonClicked(checked);
+        else
+            qWarning() << "NetworkConnectivityContainer::onLocationSettingsTextEdittextChanged ls_network_connectivity_switch_button value not set";
+    } else {
+        qDebug() << "LocationSettingsPage::onLocationSettingsSwitchButtonClicked QObject::sender not recognized" << "\n";
+        qWarning() << "LocationSettingsPage::onLocationSettingsSwitchButtonClicked QObject::sender not recognized";
+    }
 }
 
 void NetworkConnectivityContainer::createContent()
@@ -93,6 +100,11 @@ void NetworkConnectivityContainer::createContent()
     m_landscapePolicy = new MLinearLayoutPolicy(m_layout, Qt::Horizontal);
 }
 
+void NetworkConnectivityContainer::onLocationSettingsChanged(QString key)
+{
+    qDebug() << "NetworkConnectivityContainer::onLocationSettingsChanged( Key =" << key << ")" << "\n";
+}
+
 void NetworkConnectivityContainer::buildPortraitLayout()
 {
     qDebug() << "NetworkConnectivityContainer::buildPortraitLayout" << "\n";
@@ -109,16 +121,4 @@ void NetworkConnectivityContainer::buildLandscapeLayout()
     m_landscapePolicy->setOrientation(Qt::Horizontal);
     m_landscapePolicy->insertItem(0, m_contentItem);
     m_landscapePolicy->insertItem(1, m_switchButtons[0]);
-}
-
-void NetworkConnectivityContainer::onLocationSettingsChanged(QString key)
-{
-    qDebug() << "NetworkConnectivityContainer::onLocationSettingsChanged( Key =" << key << ")" << "\n";
-}
-
-NetworkConnectivityContainer::~NetworkConnectivityContainer()
-{
-    qDebug() << "NetworkConnectivityContainer::~NetworkConnectivityContainer()" << "\n";
-    delete m_settingsInterface;
-    m_settingsInterface = 0;
 }
