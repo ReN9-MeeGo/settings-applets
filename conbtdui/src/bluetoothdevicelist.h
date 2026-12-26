@@ -44,7 +44,7 @@ public:
     virtual ~BluetoothDeviceList();
 
 signals:
-    void bluetoothdeviceSelected(const BluetoothDevice &device);
+    void bluetoothdeviceSelected(const BluetoothDevice &);
     void connectingStarted();
     void connectingStopped();
 

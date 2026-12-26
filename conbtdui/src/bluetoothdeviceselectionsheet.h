@@ -26,7 +26,7 @@ public:
     virtual void createContent();
 
 signals:
-    void deviceSelectionFinished(const BluetoothDevice &device);
+    void deviceSelectionFinished(const BluetoothDevice &);
 
 public slots:
     void setPending(bool pending);

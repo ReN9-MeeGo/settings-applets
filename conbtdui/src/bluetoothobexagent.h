@@ -9,7 +9,7 @@ namespace ConnUi {
 
 class BluetoothObexAgentPrivate;
 
-class BluetoothObexAgent : public QObject, public QDBusContext    // sizeof 0x10
+class BluetoothObexAgent : public QObject, protected QDBusContext    // sizeof 0x10
 {
     Q_OBJECT
     Q_PROPERTY(QString path READ path)
