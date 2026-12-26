@@ -1,14 +1,10 @@
 #ifndef CONNECTIONWATCHER_H
 #define CONNECTIONWATCHER_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include "internetaccesspoint.h"
 #include <QObject>
 
 namespace ConnUi {
-
-class InternetAccessPoint;
 
 class ConnectionWatcherPrivate;
 
@@ -33,7 +29,8 @@ public:
     void setInternetAccessPoint(const InternetAccessPoint &);
 
 private:
-    ConnectionWatcherPrivate *d_ptr;
+    friend class ConnectionWatcherPrivate;
+    ConnectionWatcherPrivate *d_ptr;    // 0x8
 };
 
 }

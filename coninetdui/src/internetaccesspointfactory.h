@@ -31,7 +31,7 @@ public:
     QString dataImageName(const QList<QVariant> &, int) const;
     void restoreBackup(const QString &);    // ?
     void launchEditor(const InternetAccessPoint &) const;    // ?
-    void getAccessPoints(QList<InternetAccessPoint> &);    // ?
+    void getAccessPoints(QList<InternetAccessPoint> &);
     InternetAccessPoint create(const QString &);
     QString dataSecurityImageName(const QList<QVariant> &) const;
     bool configureForConnection(InternetAccessPoint *) const;
