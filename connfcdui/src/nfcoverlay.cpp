@@ -82,7 +82,7 @@ void NfcOverlayPrivate::updateWindowMask()
         position.setX(window->width() - size.width());
         break;
     case M::Angle180:
-        position.setY(window->height() - size.height());
+        position.setY(window->rect().height() - size.height());
         break;
     case M::Angle270:
         size.transpose();
@@ -137,14 +137,14 @@ void IndicationItem::setVisibilityFactor(float visibilityFactor)
         size.transpose();
         position.setX(size.width() + height - height * factor);
         break;
-    case M::Angle180:
-        position.setX(size.width());
-        position.setY(size.height() + height - height * factor);
-        break;
     case M::Angle270:
         size.transpose();
         position.setX(height * factor - height);
         position.setY(size.height());
+        break;
+    case M::Angle180:
+        position.setX(size.width());
+        position.setY(size.height() + height - height * factor);
         break;
     default:
         position.setY(height * factor - height);
