@@ -298,6 +298,7 @@ bool ConnectionListPrivate::createSelectedAccessPoints(const QModelIndex &index,
     return true;
 }
 
+// NONMATCHING: !automatic is tested with one instruction less (bisim equal)
 void ConnectionListPrivate::connectionLongTapped(const QModelIndex &proxyIndex, const QPointF &position)
 {
     QList<QAction *> actions = q_ptr->actions();

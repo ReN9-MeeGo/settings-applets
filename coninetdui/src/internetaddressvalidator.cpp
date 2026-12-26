@@ -12,6 +12,7 @@ public:
     bool domainNameAllowed;
 };
 
+// NONMATCHING: registers and block order (same results in a run with 93498 inputs)
 QValidator::State InternetAddressValidator::validate(QString &input, int &) const
 {
     QRegExp address("([0-9]{1,3})\\.([0-9]{1,3})\\.([0-9]{1,3})\\.([0-9]{1,3})");

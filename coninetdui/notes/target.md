@@ -116,3 +116,10 @@ Open, bisim does not prove them:
 ## Open points
 
 - Compiled and compared only. The library was never loaded.
+
+Checked after the merge:
+
+- connectionLongTapped: `bisim connectionlist _ZN6ConnUi21ConnectionListPrivate20connectionLongTappedERK11QModelIndexRK7QPointF
+  -btoBool` says equal (-b: toBool() returns 0 or 1).
+- InternetAddressValidator::validate: bisim cannot decide it. Run under qemu-arm with 93498 inputs, with and without
+  domain names, the original and our library gave the same state, text and cursor position every time.
