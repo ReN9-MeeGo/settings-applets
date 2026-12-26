@@ -12,13 +12,9 @@ namespace ConnUi {
 BluetoothAdapterPrivate *BluetoothAdapterPrivate::globalInstance = 0;
 int BluetoothAdapterPrivate::refCount = 0;
 
-void BluetoothAdapter::setPowered(bool powered)
+BluetoothAdapter *BluetoothAdapter::defaultAdapter()
 {
-    if (!powered) {
-        d_ptr->disconnectAndPowerOff();
-    } else {
-        d_ptr->radioState->setEnabled(true);
-    }
+    return new BluetoothAdapter;
 }
 
 void BluetoothAdapterPrivate::disconnectAndPowerOff()
@@ -29,25 +25,22 @@ void BluetoothAdapterPrivate::disconnectAndPowerOff()
     }
 }
 
-void BluetoothAdapterPrivate::powerOff()
+void BluetoothAdapterPrivate::sessionRequestReply(QDBusPendingCallWatcher *watcher)
 {
-    radioState->setEnabled(false);
-    propertyChanged("Powered", QDBusVariant(false));
-}
-
-void BluetoothAdapterPrivate::deviceDisconnected(const QString &property)
-{
-    if ("connected" == property) {
-        BluetoothDevice *device = qobject_cast<BluetoothDevice *>(sender());
-        if (device && !device->isConnected()) {
-            disconnect(device, SIGNAL(propertyChanged(QString)), this, SLOT(deviceDisconnected(QString)));
-            devices.removeAll(device);
-            device->deleteLater();
-            if (devices.isEmpty()) {
-                powerOff();
-            }
+    QDBusPendingReply<> reply = *watcher;
+    if (!reply.isError()) {
+        foreach (BluetoothAdapter *adapter, adapters) {
+            emit adapter->sessionObtained();
+        }
+    } else {
+        QDBusError error = reply.error();
+        qWarning("Session request failed: %s, %s", error.name().toUtf8().constData(),
+                 error.message().toUtf8().constData());
+        foreach (BluetoothAdapter *adapter, adapters) {
+            emit adapter->sessionRejected();
         }
     }
+    watcher->deleteLater();
 }
 
 void BluetoothAdapterPrivate::propertyChanged(const QString &property, const QDBusVariant &value)
@@ -72,6 +65,152 @@ void BluetoothAdapterPrivate::propertyChanged(const QString &property, const QDB
     if (property == "Powered" && properties["Powered"].toBool()) {
         poweredOn = true;
     }
+}
+
+QString BluetoothAdapter::address() const
+{
+    d_ptr->getProperties();
+    return d_ptr->properties["Address"].toString();
+}
+
+BluetoothAdapter::BluetoothAdapter(QObject *parent)
+    : QObject(parent),
+      d_ptr(BluetoothAdapterPrivate::globalInstance)
+{
+    if (!d_ptr) {
+        BluetoothAdapterPrivate::refCount = 1;
+        BluetoothAdapterPrivate::globalInstance = new BluetoothAdapterPrivate;
+        d_ptr = BluetoothAdapterPrivate::globalInstance;
+    } else {
+        BluetoothAdapterPrivate::refCount++;
+    }
+    d_ptr->adapters.append(this);
+}
+
+void BluetoothAdapter::setName(const QString &name)
+{
+    d_ptr->setProperty("Name", name);
+}
+
+void BluetoothAdapter::releaseSession()
+{
+    if (!isValid()) {
+        return;
+    }
+    QDBusReply<void> reply = d_ptr->interface->call("ReleaseSession");
+    if (!reply.isValid()) {
+        qWarning("%s returned error '%s': %s", "ReleaseSession", reply.error().name().toUtf8().data(),
+                 reply.error().message().toUtf8().data());
+    }
+}
+
+bool BluetoothAdapter::isPowered() const
+{
+    d_ptr->getProperties();
+    return d_ptr->properties["Powered"].toBool();
+}
+
+void BluetoothAdapter::stopDiscovery()
+{
+    if (!isValid()) {
+        return;
+    }
+    if (!d_ptr->interface->connection().disconnect(d_ptr->interface->service(), d_ptr->interface->path(),
+            d_ptr->interface->interface(), "DeviceFound", d_ptr, SLOT(deviceFound(QString, QVariantMap)))) {
+        qWarning("stopDiscovery: Disconnection failed");
+    }
+    QDBusReply<void> reply = d_ptr->interface->call("StopDiscovery");
+    if (!reply.isValid()) {
+        qWarning("%s returned error '%s': %s", "StopDiscovery", reply.error().name().toUtf8().data(),
+                 reply.error().message().toUtf8().data());
+    }
+}
+
+BluetoothDevice BluetoothAdapterPrivate::deviceForAddress(const QString &address) const
+{
+    if (!isValid()) {
+        return BluetoothDevice();
+    }
+    QDBusReply<QDBusObjectPath> reply = interface->call("FindDevice", address);
+    if (!reply.isValid()) {
+        qWarning("%s returned error '%s': %s", "FindDevice", reply.error().name().toUtf8().data(),
+                 reply.error().message().toUtf8().data());
+        QVariantMap properties;
+        properties["Address"] = address;
+        return BluetoothDevice(properties);
+    }
+    return BluetoothDevice(reply.value());
+}
+
+void BluetoothAdapterPrivate::deviceFound(const QString &address, const QVariantMap &value)
+{
+    QVariantMap properties(value);
+    properties["Address"] = address;
+    BluetoothDevice device(properties);
+    foreach (BluetoothAdapter *adapter, adapters) {
+        emit adapter->deviceDiscovered(device);
+    }
+}
+
+BluetoothAdapterPrivate::BluetoothAdapterPrivate()
+    : unused(false),
+      propertiesValid(false),
+      interface(0),
+      radioState(0),
+      serviceWatcher(new QDBusServiceWatcher("org.bluez", QDBusConnection::systemBus())),
+      serviceAvailable(false),
+      timer(new QTimer(this)),
+      retryCount(0),
+      poweredOn(false),
+      discoverableSync(false)
+{
+    connect(serviceWatcher, SIGNAL(serviceRegistered(QString)), this, SLOT(serviceRegistered()));
+    connect(serviceWatcher, SIGNAL(serviceUnregistered(QString)), this, SLOT(serviceUnregistered()));
+    connect(timer, SIGNAL(timeout()), this, SLOT(getBluezAdapter()));
+    connect(this, SIGNAL(discoverableStateInconsistent()), this, SLOT(restoreVisibility()));
+    getBluezAdapter();
+    radioState = new RadioState(RadioState::Bluetooth, this);
+}
+
+void BluetoothAdapter::setPowered(bool powered)
+{
+    if (!powered) {
+        d_ptr->disconnectAndPowerOff();
+    } else {
+        d_ptr->radioState->setEnabled(true);
+    }
+}
+
+void BluetoothAdapter::startCreatingPairedDevice(const BluetoothDevice &device, const BluetoothAgent *agent)
+{
+    if (!isValid()) {
+        return;
+    }
+    QDBusMessage message = QDBusMessage::createMethodCall(d_ptr->interface->service(), d_ptr->interface->path(),
+                                                          d_ptr->interface->interface(), "CreatePairedDevice");
+    message.setArguments(QList<QVariant>() << device.address()
+                         << qVariantFromValue(QDBusObjectPath(agent ? agent->path() : ""))
+                         << "");
+    QDBusPendingCall call = d_ptr->interface->connection().asyncCall(message, 120000);
+    QDBusPendingCallWatcher *watcher = new QDBusPendingCallWatcher(call, this);
+    connect(watcher, SIGNAL(finished(QDBusPendingCallWatcher*)),
+            d_ptr, SLOT(deviceCreationFinished(QDBusPendingCallWatcher*)));
+}
+
+void BluetoothAdapter::cancelDeviceCreation(const BluetoothDevice &device)
+{
+    if (!isValid()) {
+        return;
+    }
+    d_ptr->interface->asyncCall("CancelDeviceCreation", qVariantFromValue(device.address()));
+}
+
+void BluetoothAdapter::setDiscoverable(bool discoverable)
+{
+    if (isPowered()) {
+        d_ptr->setProperty("Discoverable", discoverable);
+    }
+    d_ptr->setSavedDiscoverableStatus(discoverable);
 }
 
 void BluetoothAdapterPrivate::deviceCreationFinished(QDBusPendingCallWatcher *watcher)
@@ -100,58 +239,33 @@ void BluetoothAdapterPrivate::deviceCreationFinished(QDBusPendingCallWatcher *wa
     watcher->deleteLater();
 }
 
+BluetoothAdapterPrivate::~BluetoothAdapterPrivate()
+{
+    foreach (BluetoothDevice *device, devices) {
+        delete device;
+    }
+    delete interface;
+    delete serviceWatcher;
+}
+
 BluetoothDevice BluetoothAdapter::deviceForAddress(const QString &address) const
 {
     return d_ptr->deviceForAddress(address);
 }
 
-BluetoothDevice BluetoothAdapterPrivate::deviceForAddress(const QString &address) const
+void BluetoothAdapterPrivate::deviceDisconnected(const QString &property)
 {
-    if (!isValid()) {
-        return BluetoothDevice();
+    if ("connected" == property) {
+        BluetoothDevice *device = qobject_cast<BluetoothDevice *>(sender());
+        if (device && !device->isConnected()) {
+            disconnect(device, SIGNAL(propertyChanged(QString)), this, SLOT(deviceDisconnected(QString)));
+            devices.removeAll(device);
+            device->deleteLater();
+            if (devices.isEmpty()) {
+                powerOff();
+            }
+        }
     }
-    QDBusReply<QDBusObjectPath> reply = interface->call("FindDevice", address);
-    if (!reply.isValid()) {
-        qWarning("%s returned error '%s': %s", "FindDevice", reply.error().name().toUtf8().data(),
-                 reply.error().message().toUtf8().data());
-        QVariantMap properties;
-        properties["Address"] = address;
-        return BluetoothDevice(properties);
-    }
-    return BluetoothDevice(reply.value());
-}
-
-bool BluetoothAdapter::isDiscoverable() const
-{
-    if (isPowered()) {
-        d_ptr->getProperties();
-        return d_ptr->properties["Discoverable"].toBool();
-    }
-    return d_ptr->savedDiscoverableStatus();
-}
-
-void BluetoothAdapterPrivate::deviceFound(const QString &address, const QVariantMap &value)
-{
-    QVariantMap properties(value);
-    properties["Address"] = address;
-    BluetoothDevice device(properties);
-    foreach (BluetoothAdapter *adapter, adapters) {
-        emit adapter->deviceDiscovered(device);
-    }
-}
-
-void BluetoothAdapter::setDiscoverable(bool discoverable)
-{
-    if (isPowered()) {
-        d_ptr->setProperty("Discoverable", discoverable);
-    }
-    d_ptr->setSavedDiscoverableStatus(discoverable);
-}
-
-bool BluetoothAdapter::isPowered() const
-{
-    d_ptr->getProperties();
-    return d_ptr->properties["Powered"].toBool();
 }
 
 bool BluetoothAdapter::isDiscovering() const
@@ -160,38 +274,19 @@ bool BluetoothAdapter::isDiscovering() const
     return d_ptr->properties["Discovering"].toBool();
 }
 
-QString BluetoothAdapter::address() const
+bool BluetoothAdapterPrivate::savedDiscoverableStatus() const
 {
-    d_ptr->getProperties();
-    return d_ptr->properties["Address"].toString();
-}
-
-QString BluetoothAdapter::name() const
-{
-    d_ptr->getProperties();
-    return d_ptr->properties["Name"].toString();
-}
-
-uint BluetoothAdapter::classOfDevice() const
-{
-    d_ptr->getProperties();
-    return d_ptr->properties["Class"].toULongLong();
-}
-
-void BluetoothAdapter::startCreatingPairedDevice(const BluetoothDevice &device, const BluetoothAgent *agent)
-{
-    if (!isValid()) {
-        return;
+    MGConfItem item("/system/osso/connectivity/BT/visible");
+    if (item.value().isValid()) {
+        return item.value().toBool();
     }
-    QDBusMessage message = QDBusMessage::createMethodCall(d_ptr->interface->service(), d_ptr->interface->path(),
-                                                          d_ptr->interface->interface(), "CreatePairedDevice");
-    message.setArguments(QList<QVariant>() << device.address()
-                         << qVariantFromValue(QDBusObjectPath(agent ? agent->path() : ""))
-                         << "");
-    QDBusPendingCall call = d_ptr->interface->connection().asyncCall(message, 120000);
-    QDBusPendingCallWatcher *watcher = new QDBusPendingCallWatcher(call, this);
-    connect(watcher, SIGNAL(finished(QDBusPendingCallWatcher*)),
-            d_ptr, SLOT(deviceCreationFinished(QDBusPendingCallWatcher*)));
+    return properties.value("Discoverable").toBool();
+}
+
+void BluetoothAdapterPrivate::restoreVisibility()
+{
+    bool discoverable = savedDiscoverableStatus();
+    setProperty("Discoverable", discoverable);
 }
 
 void BluetoothAdapter::startCreatingDevice(const BluetoothDevice &device)
@@ -209,77 +304,41 @@ void BluetoothAdapter::startCreatingDevice(const BluetoothDevice &device)
             d_ptr, SLOT(deviceCreationFinished(QDBusPendingCallWatcher*)));
 }
 
-void BluetoothAdapter::restoreVisibility()
+bool BluetoothAdapter::isDiscoverable() const
 {
-    d_ptr->restoreVisibility();
+    if (isPowered()) {
+        d_ptr->getProperties();
+        return d_ptr->properties["Discoverable"].toBool();
+    }
+    return d_ptr->savedDiscoverableStatus();
 }
 
-void BluetoothAdapterPrivate::restoreVisibility()
+void BluetoothAdapterPrivate::powerOff()
 {
-    bool discoverable = savedDiscoverableStatus();
-    setProperty("Discoverable", discoverable);
+    radioState->setEnabled(false);
+    propertyChanged("Powered", QDBusVariant(false));
 }
 
-void BluetoothAdapter::setName(const QString &name)
-{
-    d_ptr->setProperty("Name", name);
-}
-
-void BluetoothAdapterPrivate::setProperty(const QString &name, const QVariant &value)
+void BluetoothAdapter::registerAgent(const BluetoothAgent &agent)
 {
     if (!isValid()) {
         return;
     }
-    if (name == "discoverableSync") {
-        discoverableSync = value.toBool();
-        return;
-    }
-    QDBusReply<void> reply = interface->call("SetProperty", name, qVariantFromValue(QDBusVariant(value)));
+    QDBusReply<void> reply = d_ptr->interface->call("RegisterAgent", qVariantFromValue(QDBusObjectPath(agent.path())), "");
     if (!reply.isValid()) {
-        qWarning("%s returned error '%s': %s", "SetProperty", reply.error().name().toUtf8().data(),
+        qWarning("%s returned error '%s': %s", "RegisterAgent", reply.error().name().toUtf8().data(),
                  reply.error().message().toUtf8().data());
-    } else {
-        propertiesValid = false;
     }
 }
 
-BluetoothAdapter *BluetoothAdapter::defaultAdapter()
+void BluetoothAdapterPrivate::serviceUnregistered()
 {
-    return new BluetoothAdapter;
-}
-
-BluetoothAdapter::BluetoothAdapter(QObject *parent)
-    : QObject(parent),
-      d_ptr(BluetoothAdapterPrivate::globalInstance)
-{
-    if (!d_ptr) {
-        BluetoothAdapterPrivate::refCount = 1;
-        BluetoothAdapterPrivate::globalInstance = new BluetoothAdapterPrivate;
-        d_ptr = BluetoothAdapterPrivate::globalInstance;
-    } else {
-        BluetoothAdapterPrivate::refCount++;
+    serviceAvailable = false;
+    delete interface;
+    interface = 0;
+    foreach (BluetoothAdapter *adapter, adapters) {
+        emit adapter->adapterInvalid();
     }
-    d_ptr->adapters.append(this);
-}
-
-BluetoothAdapterPrivate::BluetoothAdapterPrivate()
-    : unused(false),
-      propertiesValid(false),
-      interface(0),
-      radioState(0),
-      serviceWatcher(new QDBusServiceWatcher("org.bluez", QDBusConnection::systemBus())),
-      serviceAvailable(false),
-      timer(new QTimer(this)),
-      retryCount(0),
-      poweredOn(false),
-      discoverableSync(false)
-{
-    connect(serviceWatcher, SIGNAL(serviceRegistered(QString)), this, SLOT(serviceRegistered()));
-    connect(serviceWatcher, SIGNAL(serviceUnregistered(QString)), this, SLOT(serviceUnregistered()));
-    connect(timer, SIGNAL(timeout()), this, SLOT(getBluezAdapter()));
-    connect(this, SIGNAL(discoverableStateInconsistent()), this, SLOT(restoreVisibility()));
-    getBluezAdapter();
-    radioState = new RadioState(RadioState::Bluetooth, this);
 }
 
 void BluetoothAdapterPrivate::getBluezAdapter()
@@ -324,16 +383,45 @@ void BluetoothAdapterPrivate::getBluezAdapter()
     }
 }
 
-void BluetoothAdapter::removeDevice(const BluetoothDevice &device)
+void BluetoothAdapterPrivate::setProperty(const QString &name, const QVariant &value)
 {
     if (!isValid()) {
         return;
     }
-    QDBusReply<void> reply = d_ptr->interface->call("RemoveDevice", qVariantFromValue(QDBusObjectPath(device.path())));
-    if (!reply.isValid()) {
-        qWarning("%s returned error '%s': %s", "RemoveDevice", reply.error().name().toUtf8().data(),
-                 reply.error().message().toUtf8().data());
+    if (name == "discoverableSync") {
+        discoverableSync = value.toBool();
+        return;
     }
+    QDBusReply<void> reply = interface->call("SetProperty", name, qVariantFromValue(QDBusVariant(value)));
+    if (!reply.isValid()) {
+        qWarning("%s returned error '%s': %s", "SetProperty", reply.error().name().toUtf8().data(),
+                 reply.error().message().toUtf8().data());
+    } else {
+        propertiesValid = false;
+    }
+}
+
+bool BluetoothAdapter::isValid() const
+{
+    return d_ptr->isValid();
+}
+
+bool BluetoothAdapter::isDiscoverableSync() const
+{
+    return d_ptr->discoverableSync;
+}
+
+QString BluetoothAdapter::name() const
+{
+    d_ptr->getProperties();
+    return d_ptr->properties["Name"].toString();
+}
+
+void BluetoothAdapterPrivate::serviceRegistered()
+{
+    serviceAvailable = true;
+    retryCount = 0;
+    timer->start(1000);
 }
 
 void BluetoothAdapterPrivate::disconnectAll()
@@ -350,21 +438,105 @@ void BluetoothAdapterPrivate::disconnectAll()
     }
 }
 
-QList<BluetoothDevice> BluetoothAdapter::listDevices() const
+uint BluetoothAdapter::classOfDevice() const
 {
-    return d_ptr->listDevices();
+    d_ptr->getProperties();
+    return d_ptr->properties["Class"].toULongLong();
 }
 
-void BluetoothAdapter::registerAgent(const BluetoothAgent &agent)
+void BluetoothAdapter::restoreVisibility()
+{
+    d_ptr->restoreVisibility();
+}
+
+void BluetoothAdapter::unregisterAgent(const BluetoothAgent &agent)
 {
     if (!isValid()) {
         return;
     }
-    QDBusReply<void> reply = d_ptr->interface->call("RegisterAgent", qVariantFromValue(QDBusObjectPath(agent.path())), "");
+    QDBusReply<void> reply = d_ptr->interface->call("UnregisterAgent", qVariantFromValue(QDBusObjectPath(agent.path())));
     if (!reply.isValid()) {
-        qWarning("%s returned error '%s': %s", "RegisterAgent", reply.error().name().toUtf8().data(),
+        qWarning("%s returned error '%s': %s", "UnregisterAgent", reply.error().name().toUtf8().data(),
                  reply.error().message().toUtf8().data());
     }
+}
+
+void BluetoothAdapter::startDiscovery()
+{
+    if (!isValid()) {
+        return;
+    }
+    if (!d_ptr->interface->connection().connect(d_ptr->interface->service(), d_ptr->interface->path(),
+            d_ptr->interface->interface(), "DeviceFound", d_ptr, SLOT(deviceFound(QString, QVariantMap)))) {
+        qWarning("startDiscovery: Connection failed");
+    }
+    QDBusReply<void> reply = d_ptr->interface->call("StartDiscovery");
+    if (!reply.isValid()) {
+        qWarning("%s returned error '%s': %s", "StartDiscovery", reply.error().name().toUtf8().data(),
+                 reply.error().message().toUtf8().data());
+    }
+}
+
+void BluetoothAdapter::setDiscoverableSync(bool sync)
+{
+    d_ptr->discoverableSync = sync;
+}
+
+bool BluetoothAdapterPrivate::isValid() const
+{
+    return interface && interface->isValid();
+}
+
+void BluetoothAdapter::requestSession()
+{
+    if (!isValid()) {
+        return;
+    }
+    QDBusMessage message = QDBusMessage::createMethodCall(d_ptr->interface->service(), d_ptr->interface->path(),
+                                                          d_ptr->interface->interface(), "RequestSession");
+    QDBusPendingCall call = d_ptr->interface->connection().asyncCall(message, 120000);
+    QDBusPendingCallWatcher *watcher = new QDBusPendingCallWatcher(call, this);
+    connect(watcher, SIGNAL(finished(QDBusPendingCallWatcher*)),
+            d_ptr, SLOT(sessionRequestReply(QDBusPendingCallWatcher*)));
+}
+
+void BluetoothAdapterPrivate::setSavedDiscoverableStatus(bool discoverable)
+{
+    MGConfItem item("/system/osso/connectivity/BT/visible");
+    item.set(discoverable);
+}
+
+void BluetoothAdapter::removeDevice(const BluetoothDevice &device)
+{
+    if (!isValid()) {
+        return;
+    }
+    QDBusReply<void> reply = d_ptr->interface->call("RemoveDevice", qVariantFromValue(QDBusObjectPath(device.path())));
+    if (!reply.isValid()) {
+        qWarning("%s returned error '%s': %s", "RemoveDevice", reply.error().name().toUtf8().data(),
+                 reply.error().message().toUtf8().data());
+    }
+}
+
+void BluetoothAdapterPrivate::deviceCreated(const QDBusObjectPath &path)
+{
+    BluetoothDevice device(path);
+    foreach (BluetoothAdapter *adapter, adapters) {
+        emit adapter->deviceCreated(device);
+    }
+}
+
+void BluetoothAdapterPrivate::deviceRemoved(const QDBusObjectPath &path)
+{
+    BluetoothDevice device(path);
+    foreach (BluetoothAdapter *adapter, adapters) {
+        emit adapter->deviceRemoved(device);
+    }
+}
+
+QList<BluetoothDevice> BluetoothAdapter::listDevices() const
+{
+    return d_ptr->listDevices();
 }
 
 QList<BluetoothDevice> BluetoothAdapterPrivate::listDevices() const
@@ -401,151 +573,6 @@ void BluetoothAdapterPrivate::getProperties()
     }
 }
 
-void BluetoothAdapter::unregisterAgent(const BluetoothAgent &agent)
-{
-    if (!isValid()) {
-        return;
-    }
-    QDBusReply<void> reply = d_ptr->interface->call("UnregisterAgent", qVariantFromValue(QDBusObjectPath(agent.path())));
-    if (!reply.isValid()) {
-        qWarning("%s returned error '%s': %s", "UnregisterAgent", reply.error().name().toUtf8().data(),
-                 reply.error().message().toUtf8().data());
-    }
-}
-
-void BluetoothAdapter::startDiscovery()
-{
-    if (!isValid()) {
-        return;
-    }
-    if (!d_ptr->interface->connection().connect(d_ptr->interface->service(), d_ptr->interface->path(),
-            d_ptr->interface->interface(), "DeviceFound", d_ptr, SLOT(deviceFound(QString, QVariantMap)))) {
-        qWarning("startDiscovery: Connection failed");
-    }
-    QDBusReply<void> reply = d_ptr->interface->call("StartDiscovery");
-    if (!reply.isValid()) {
-        qWarning("%s returned error '%s': %s", "StartDiscovery", reply.error().name().toUtf8().data(),
-                 reply.error().message().toUtf8().data());
-    }
-}
-
-void BluetoothAdapter::stopDiscovery()
-{
-    if (!isValid()) {
-        return;
-    }
-    if (!d_ptr->interface->connection().disconnect(d_ptr->interface->service(), d_ptr->interface->path(),
-            d_ptr->interface->interface(), "DeviceFound", d_ptr, SLOT(deviceFound(QString, QVariantMap)))) {
-        qWarning("stopDiscovery: Disconnection failed");
-    }
-    QDBusReply<void> reply = d_ptr->interface->call("StopDiscovery");
-    if (!reply.isValid()) {
-        qWarning("%s returned error '%s': %s", "StopDiscovery", reply.error().name().toUtf8().data(),
-                 reply.error().message().toUtf8().data());
-    }
-}
-
-void BluetoothAdapter::releaseSession()
-{
-    if (!isValid()) {
-        return;
-    }
-    QDBusReply<void> reply = d_ptr->interface->call("ReleaseSession");
-    if (!reply.isValid()) {
-        qWarning("%s returned error '%s': %s", "ReleaseSession", reply.error().name().toUtf8().data(),
-                 reply.error().message().toUtf8().data());
-    }
-}
-
-void BluetoothAdapterPrivate::sessionRequestReply(QDBusPendingCallWatcher *watcher)
-{
-    QDBusPendingReply<> reply = *watcher;
-    if (!reply.isError()) {
-        foreach (BluetoothAdapter *adapter, adapters) {
-            emit adapter->sessionObtained();
-        }
-    } else {
-        QDBusError error = reply.error();
-        qWarning("Session request failed: %s, %s", error.name().toUtf8().constData(),
-                 error.message().toUtf8().constData());
-        foreach (BluetoothAdapter *adapter, adapters) {
-            emit adapter->sessionRejected();
-        }
-    }
-    watcher->deleteLater();
-}
-
-void BluetoothAdapter::cancelDeviceCreation(const BluetoothDevice &device)
-{
-    if (!isValid()) {
-        return;
-    }
-    d_ptr->interface->asyncCall("CancelDeviceCreation", qVariantFromValue(device.address()));
-}
-
-bool BluetoothAdapterPrivate::savedDiscoverableStatus() const
-{
-    MGConfItem item("/system/osso/connectivity/BT/visible");
-    if (item.value().isValid()) {
-        return item.value().toBool();
-    }
-    return properties.value("Discoverable").toBool();
-}
-
-void BluetoothAdapter::requestSession()
-{
-    if (!isValid()) {
-        return;
-    }
-    QDBusMessage message = QDBusMessage::createMethodCall(d_ptr->interface->service(), d_ptr->interface->path(),
-                                                          d_ptr->interface->interface(), "RequestSession");
-    QDBusPendingCall call = d_ptr->interface->connection().asyncCall(message, 120000);
-    QDBusPendingCallWatcher *watcher = new QDBusPendingCallWatcher(call, this);
-    connect(watcher, SIGNAL(finished(QDBusPendingCallWatcher*)),
-            d_ptr, SLOT(sessionRequestReply(QDBusPendingCallWatcher*)));
-}
-
-void BluetoothAdapterPrivate::setSavedDiscoverableStatus(bool discoverable)
-{
-    MGConfItem item("/system/osso/connectivity/BT/visible");
-    item.set(discoverable);
-}
-
-BluetoothAdapterPrivate::~BluetoothAdapterPrivate()
-{
-    foreach (BluetoothDevice *device, devices) {
-        delete device;
-    }
-    delete interface;
-    delete serviceWatcher;
-}
-
-void BluetoothAdapterPrivate::serviceUnregistered()
-{
-    serviceAvailable = false;
-    delete interface;
-    interface = 0;
-    foreach (BluetoothAdapter *adapter, adapters) {
-        emit adapter->adapterInvalid();
-    }
-}
-
-void BluetoothAdapterPrivate::deviceCreated(const QDBusObjectPath &path)
-{
-    BluetoothDevice device(path);
-    foreach (BluetoothAdapter *adapter, adapters) {
-        emit adapter->deviceCreated(device);
-    }
-}
-
-void BluetoothAdapterPrivate::deviceRemoved(const QDBusObjectPath &path)
-{
-    BluetoothDevice device(path);
-    foreach (BluetoothAdapter *adapter, adapters) {
-        emit adapter->deviceRemoved(device);
-    }
-}
-
 BluetoothAdapter::~BluetoothAdapter()
 {
     d_ptr->adapters.removeAll(this);
@@ -557,33 +584,6 @@ BluetoothAdapter::~BluetoothAdapter()
         BluetoothAdapterPrivate::refCount = 0;
     }
     d_ptr = 0;
-}
-
-void BluetoothAdapterPrivate::serviceRegistered()
-{
-    serviceAvailable = true;
-    retryCount = 0;
-    timer->start(1000);
-}
-
-bool BluetoothAdapter::isValid() const
-{
-    return d_ptr->isValid();
-}
-
-bool BluetoothAdapterPrivate::isValid() const
-{
-    return interface && interface->isValid();
-}
-
-bool BluetoothAdapter::isDiscoverableSync() const
-{
-    return d_ptr->discoverableSync;
-}
-
-void BluetoothAdapter::setDiscoverableSync(bool sync)
-{
-    d_ptr->discoverableSync = sync;
 }
 
 }
