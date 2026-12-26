@@ -14,6 +14,9 @@
 
 #include <stdlib.h>
 
+// exported and never used
+bool testInternalGPSDisabled = true;
+
 M_REGISTER_WIDGET(SatellitePositioningContainer)
 
 void SatellitePositioningContainer::onLocationSettingsChanged(QString key)
