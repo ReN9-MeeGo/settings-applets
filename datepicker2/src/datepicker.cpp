@@ -30,10 +30,7 @@
 
 M_LIBRARY
 
-uint qHash(const QDate &date)
-{
-    return qHash(date.toString());
-}
+uint qHash(const QDate &date);
 
 class MonthGridWidget;
 
@@ -382,13 +379,13 @@ public:
         if (m_firstMonth > 0 || m_monthCount % 12 > 0) {
             if (m_monthCount % 12 == 0)
                 m_yearCount--;
-            int rest = m_monthCount - 12 + m_firstMonth - m_yearCount * 12;
+            int rest = m_monthCount - (12 - m_firstMonth) - m_yearCount * 12;
             if (rest > 0) {
-                m_lastYearMonths = rest;
                 m_yearCount += 2;
+                m_lastYearMonths = rest;
             } else {
-                m_lastYearMonths = rest + 12;
                 m_yearCount += 1;
+                m_lastYearMonths = rest + 12;
             }
         }
     }
@@ -396,14 +393,15 @@ public:
 
     virtual QModelIndex index(int row, int column, const QModelIndex &parent) const
     {
-        if (parent.isValid()) {
+        if (!parent.isValid()) {
+            if (row >= 0 && row < m_yearCount)
+                return createIndex(row, column, row * 13);
+        } else {
             qint64 year = parent.internalId() / 13;
             if (year == 0 && m_firstMonth > 0 && row >= 0 && row < 12)
                 return createIndex(row, column, m_firstMonth + 1 + row + 1);
             if (row >= 0 && row < 12)
                 return createIndex(row, column, int(year * 13 + row + 1));
-        } else if (row >= 0 && row < m_yearCount) {
-            return createIndex(row, column, row * 13);
         }
         return QModelIndex();
     }
@@ -739,6 +737,11 @@ void DatePickerPrivate::readCalendarDefaults()
         }
         setWorkingDays(days);
     }
+}
+
+uint qHash(const QDate &date)
+{
+    return qHash(date.toString());
 }
 
 QPoint DatePickerPrivate::pointToCell(const QPoint &point) const
