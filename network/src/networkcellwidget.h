@@ -20,7 +20,7 @@ public:
     virtual void retranslateUi();
 
 private slots:
-    void switchStateChanged(bool state);
+    void switchStateChanged(bool);
     void setSwitchState(bool state);
 
 private:

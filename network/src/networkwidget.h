@@ -33,7 +33,7 @@ signals:
 private slots:
     void dataCounterButtonReleased();
     void selectionButtonReleased();
-    void updateContainers(SimChecker::Status status);
+    void updateContainers(SimChecker::Status);
     void networkStateChanged(bool networkOn);
     void callingChanged(bool calling);
     void setSpinner(bool show);

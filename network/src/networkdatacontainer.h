@@ -26,10 +26,10 @@ signals:
     void countersButtonReleased();
 
 private slots:
-    void changeRoamingState(int index);
+    void changeRoamingState(int);
     void changeBGNormalState(bool state);
     void changeBGRoamingState(bool state);
-    void gconfValueChanged(int key, QVariant value);
+    void gconfValueChanged(int, QVariant);
 
 private:
     void createContent();

@@ -22,8 +22,8 @@ public:
     virtual void retranslateUi();
 
 signals:
-    void searchingOperators(bool searching);
-    void selectionError(int code);
+    void searchingOperators(bool);
+    void selectionError(int);
 
 public slots:
     void manualSelectionActivated();

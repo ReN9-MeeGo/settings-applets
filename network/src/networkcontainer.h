@@ -28,13 +28,13 @@ public:
 signals:
     void selectionButtonReleased();
     void manualSelected();
-    void disableChanges(bool disable);
+    void disableChanges(bool);
 
 public slots:
     void showModeWidget();
     void updateSelectionWidget();
-    void selectionChanged(int mode);
-    void doDisableChanges(bool disable);
+    void selectionChanged(int);
+    void doDisableChanges(bool);
 
 private:
     bool manualSelectionInUse();

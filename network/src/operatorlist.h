@@ -68,7 +68,7 @@ public:
     static OperatorEntry convert(const QStringList &data);
 
 signals:
-    void operatorSelected(int index);
+    void operatorSelected(int);
 
 public slots:
     void removeSelection();

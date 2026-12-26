@@ -29,7 +29,7 @@ public slots:
     void disableManualSelection(bool disable);
 
 private slots:
-    void doButtonSelected(MButton *button);
+    void doButtonSelected(MButton *);
     void doModeChanged(int mode);
 
 private:
