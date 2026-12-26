@@ -1,7 +1,6 @@
 #ifndef NDEFMESSAGEHANDLER_H
 #define NDEFMESSAGEHANDLER_H
 
-#include "applicationtracker.h"
 #include <QDBusObjectPath>
 #include <QList>
 #include <QString>
@@ -33,27 +32,6 @@ public:
 
 private:
     NdefMessageHandlerPrivate *d_ptr;    // 0x4
-};
-
-class NdefMessageHandlerPrivate    // sizeof 0x14
-{
-
-public:
-    NdefMessageHandlerPrivate()
-    {
-        if (refCount == 0)
-            applicationTracker = new ApplicationTracker(0);
-        refCount++;
-    }
-    virtual ~NdefMessageHandlerPrivate();
-
-    static int refCount;
-    static ApplicationTracker *applicationTracker;    // shared by all handlers
-
-    QString busType;          // 0x4
-    QString service;          // 0x8
-    QDBusObjectPath path;     // 0xc
-    QString applicationId;    // 0x10
 };
 
 typedef QList<NdefMessageHandler> NdefMessageHandlerList;

@@ -4,18 +4,37 @@
 
 namespace ConnUi {
 
+class NdefMessageHandlerPrivate    // sizeof 0x14
+{
+
+public:
+    NdefMessageHandlerPrivate()
+    {
+        if (refCount == 0)
+            applicationTracker = new ApplicationTracker(0);
+        refCount++;
+    }
+    virtual ~NdefMessageHandlerPrivate()
+    {
+        refCount--;
+        if (refCount <= 0) {
+            refCount = 0;
+            delete applicationTracker;
+            applicationTracker = 0;
+        }
+    }
+
+    static int refCount;
+    static ApplicationTracker *applicationTracker;    // shared by all handlers
+
+    QString busType;          // 0x4
+    QString service;          // 0x8
+    QDBusObjectPath path;     // 0xc
+    QString applicationId;    // 0x10
+};
+
 int NdefMessageHandlerPrivate::refCount = 0;
 ApplicationTracker *NdefMessageHandlerPrivate::applicationTracker = 0;
-
-NdefMessageHandlerPrivate::~NdefMessageHandlerPrivate()
-{
-    refCount--;
-    if (refCount <= 0) {
-        refCount = 0;
-        delete applicationTracker;
-        applicationTracker = 0;
-    }
-}
 
 NdefMessageHandler::NdefMessageHandler(const QString &applicationId, const QString &busType, const QString &service,
                                        const QDBusObjectPath &path)
@@ -33,6 +52,7 @@ NdefMessageHandler::NdefMessageHandler(const NdefMessageHandler &other)
     *this = other;
 }
 
+// NONMATCHING: the systemBus() call stands in another place, with the test of its condition doubled.
 bool NdefMessageHandler::isRunningOnForeground() const
 {
     QDBusConnectionInterface *bus = (d_ptr->busType != "system" ? QDBusConnection::sessionBus()
@@ -41,6 +61,7 @@ bool NdefMessageHandler::isRunningOnForeground() const
     return reply.isValid() && reply.value() == d_ptr->applicationTracker->currentForegroundApplicationPid();
 }
 
+// NONMATCHING: the systemBus() call stands in another place, with the test of its condition doubled.
 void NdefMessageHandler::forwardData(const QDBusObjectPath &target, const QByteArray &data)
 {
     QDBusInterface handler(d_ptr->service, d_ptr->path.path(), "com.nokia.nfc.NDEFHandler",

@@ -1,15 +1,53 @@
 #include "nfcapplicationselectiondialog.h"
+#include <MAbstractCellCreator>
 #include <MDesktopEntry>
 #include <MImageWidget>
 #include <MLabel>
 #include <MList>
+#include <MListItem>
 #include <QFileInfo>
 #include <QGraphicsLinearLayout>
 #include <QItemSelectionModel>
+#include <QModelIndex>
 #include <QPixmap>
 #include <QStandardItemModel>
 
 namespace ConnUi {
+
+class ApplicationItemCreator : public MAbstractCellCreator<MListItem>
+{
+
+public:
+    virtual void updateCell(const QModelIndex &index, MWidget *cell) const
+    {
+        MListItem *item = qobject_cast<MListItem *>(cell);
+        QVariant value = index.data();
+        QStringList data = value.value<QStringList>();
+
+        item->setStyleName("CommonPanelInverted");
+        QGraphicsLinearLayout *layout = new QGraphicsLinearLayout(Qt::Horizontal);
+        layout->setContentsMargins(0, 0, 0, 0);
+        layout->setSpacing(0);
+
+        QString iconName = data[0];
+        MImageWidget *icon = new MImageWidget;
+        if (QFileInfo(iconName).isRelative()) {
+            icon->setImage(iconName);
+        } else {
+            icon->setPixmap(QPixmap(iconName));
+        }
+        icon->setStyleName("CommonMainIcon");
+        layout->addItem(icon);
+        layout->setAlignment(icon, Qt::AlignCenter);
+
+        MLabel *label = new MLabel(data[1]);
+        label->setStyleName("CommonSingleTitleInverted");
+        layout->addItem(label);
+        layout->setAlignment(label, Qt::AlignLeft | Qt::AlignVCenter);
+        layout->addStretch();
+        item->setLayout(layout);
+    }
+};
 
 class NfcApplicationSelectionDialogPrivate    // sizeof 0x10
 {
@@ -43,36 +81,6 @@ public:
     MList *list;                    // 0x8
     QString selectedApplication;    // 0xc
 };
-
-void ApplicationItemCreator::updateCell(const QModelIndex &index, MWidget *cell) const
-{
-    MListItem *item = qobject_cast<MListItem *>(cell);
-    QVariant value = index.data();
-    QStringList data = value.value<QStringList>();
-
-    item->setStyleName("CommonPanelInverted");
-    QGraphicsLinearLayout *layout = new QGraphicsLinearLayout(Qt::Horizontal);
-    layout->setContentsMargins(0, 0, 0, 0);
-    layout->setSpacing(0);
-
-    QString iconName = data[0];
-    MImageWidget *icon = new MImageWidget;
-    if (QFileInfo(iconName).isRelative()) {
-        icon->setImage(iconName);
-    } else {
-        icon->setPixmap(QPixmap(iconName));
-    }
-    icon->setStyleName("CommonMainIcon");
-    layout->addItem(icon);
-    layout->setAlignment(icon, Qt::AlignCenter);
-
-    MLabel *label = new MLabel(data[1]);
-    label->setStyleName("CommonSingleTitleInverted");
-    layout->addItem(label);
-    layout->setAlignment(label, Qt::AlignLeft | Qt::AlignVCenter);
-    layout->addStretch();
-    item->setLayout(layout);
-}
 
 NfcApplicationSelectionDialog::NfcApplicationSelectionDialog(const QStringList &applications, int selected)
     : MDialog(qtTrId("qtn_nfc_tags_selapp_tit"), M::OkButton),

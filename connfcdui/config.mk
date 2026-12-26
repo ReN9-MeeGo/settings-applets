@@ -8,3 +8,4 @@ NAMESPACE := ConnUi
 SONAME := libconnfcdui.so.0
 XFLAGS := -fno-exceptions
 XINC = -I$(CURDIR)/../conbtdui/src -I$(CURDIR)/../conndui/src -I$(I)/conndui -I$(I)/connsettings
+LDFLAGS := -Wl,--as-needed

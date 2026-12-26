@@ -1,25 +1,13 @@
 #ifndef NFCAPPLICATIONSELECTIONDIALOG_H
 #define NFCAPPLICATIONSELECTIONDIALOG_H
 
-#include <MAbstractCellCreator>
 #include <MDialog>
-#include <MListItem>
-#include <QModelIndex>
 #include <QString>
 #include <QStringList>
-
-class MWidget;
 
 namespace ConnUi {
 
 class NfcApplicationSelectionDialogPrivate;
-
-class ApplicationItemCreator : public MAbstractCellCreator<MListItem>
-{
-
-public:
-    virtual void updateCell(const QModelIndex &, MWidget *) const;
-};
 
 class NfcApplicationSelectionDialog : public MDialog    // sizeof 0x20
 {
