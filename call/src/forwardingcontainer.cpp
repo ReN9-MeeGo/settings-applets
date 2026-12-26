@@ -28,6 +28,24 @@ void ForwardingContainer::sheetAccepted()
     m_sheet = 0;
 }
 
+void ForwardingContainer::widgetToggled(bool toggle)
+{
+    ForwardingItem *item = static_cast<ForwardingItem *>(sender());
+    CellularAction::DivertType type = m_items.key(item);
+    TRACE << toggle << type;
+    if (!toggle) {
+        item->showSpinner(true);
+        emit itemDeactivated(type);
+    } else {
+        launchNumberSheet(item, item->numberContentItemText());
+    }
+    if (type == CellularAction::Unconditional) {
+        if (!toggle)
+            updateConditionalUi();
+        hideConditionalItems(toggle);
+    }
+}
+
 ForwardingContainer::ForwardingContainer(MWidget *parent) :
     MWidgetController(parent),
     m_policy(0),
@@ -47,6 +65,19 @@ ForwardingContainer::ForwardingContainer(MWidget *parent) :
     m_order.append(CellularAction::NotReachable);
 }
 
+void ForwardingContainer::updateConditionalUi()
+{
+    TRACE;
+    QHashIterator<CellularAction::DivertType, ForwardingItem *> i(m_items);
+    while (i.hasNext()) {
+        i.next();
+        if (i.key() != CellularAction::Unconditional) {
+            addDivertToUpdateList(i.key());
+            i.value()->showSpinner(true);
+        }
+    }
+}
+
 void ForwardingContainer::updateUnconditionalUi()
 {
     TRACE;
@@ -58,48 +89,47 @@ void ForwardingContainer::updateUnconditionalUi()
     }
 }
 
-void ForwardingContainer::retranslateUi()
-{
-    TRACE;
-    if (m_items.contains(CellularAction::Unconditional))
-        m_items[CellularAction::Unconditional]->setLabel(qtTrId(DcpCall::ForwUnconditional));
-    if (m_items.contains(CellularAction::Busy))
-        m_items[CellularAction::Busy]->setLabel(qtTrId(DcpCall::ForwBusy));
-    if (m_items.contains(CellularAction::NoReply))
-        m_items[CellularAction::NoReply]->setLabel(qtTrId(DcpCall::ForwNoReply));
-    if (m_items.contains(CellularAction::NotReachable))
-        m_items[CellularAction::NotReachable]->setLabel(qtTrId(DcpCall::ForwNotReachable));
-}
-
-void ForwardingContainer::widgetToggled(bool toggle)
-{
-    ForwardingItem *item = static_cast<ForwardingItem *>(sender());
-    CellularAction::DivertType type = m_items.key(item);
-    TRACE << toggle << type;
-    if (!toggle) {
-        item->showSpinner(true);
-        emit itemDeactivated(type);
-    } else {
-        launchNumberSheet(item, item->numberContentItemText());
-    }
-    if (type == CellularAction::Unconditional) {
-        if (!toggle)
-            updateConditionalUi();
-        hideConditionalItems(toggle);
-    }
-}
-
 ForwardingContainer::~ForwardingContainer()
 {
     TRACE;
     delete m_sheet;
 }
 
-void ForwardingContainer::ppDetailDisappear(int result)
+void ForwardingContainer::updateItem(CellularAction::DivertType type, bool active, const QString &number, int delay, bool keepNumber)
 {
-    TRACE << result;
-    if (result == M::CancelButton)
-        launchNumberSheet(m_currentItem);
+    TRACE << type << active << number << delay;
+    if (!m_items.contains(type)) {
+        TRACE << "invalid item";
+        return;
+    }
+    ForwardingItem *item = m_items[type];
+    item->showSpinner(false);
+    if (type == CellularAction::Unconditional) {
+        hideItem(false, item);
+        if (!active) {
+            hideConditionalItems(false);
+            checkConditionalDiverts();
+        }
+    } else {
+        hideItem(itemToggleState(CellularAction::Unconditional), item);
+    }
+    if (keepNumber)
+        item->update(active, item->numberContentItemText());
+    else
+        item->update(active, number);
+    removeDivertFromUpdateList(type);
+    if (type == CellularAction::NoReply && active && delay > 0)
+        item->setDelay(delay);
+}
+
+void ForwardingContainer::clearItems()
+{
+    TRACE;
+    QHashIterator<CellularAction::DivertType, ForwardingItem *> i(m_items);
+    while (i.hasNext()) {
+        i.next();
+        removeItem(i.key());
+    }
 }
 
 void ForwardingContainer::handleNumberSheetInput(const QString &number, ForwardingItem *item, CellularAction::DivertType type)
@@ -147,93 +177,21 @@ void ForwardingContainer::sheetRejected()
     m_sheet = 0;
 }
 
-void ForwardingContainer::ppDone(QList<QContactId> a)
+void ForwardingContainer::ppDetailDisappear(int result)
 {
-    TRACE << a;
-    if (a.isEmpty()) {
+    TRACE << result;
+    if (result == M::CancelButton)
         launchNumberSheet(m_currentItem);
-    } else {
-        QContactManager manager;
-        QContact contact = manager.contact(a.at(0).localId());
-        QList<QContactDetail> details = contact.details(QContactPhoneNumber::FieldNumber);
-        if (details.count() > 1) {
-            ContactDetailSelector *selector = new ContactDetailSelector(contact, details, ContactDetailSelector::SingleSelection);
-            connect(selector, SIGNAL(detailsSelected(const QList<QContactDetail> &)),
-                    this, SLOT(ppDetailDone(const QList<QContactDetail>&)));
-            connect(selector, SIGNAL(finished(int)), this, SLOT(ppDetailDisappear(int)));
-            selector->appear(MApplication::instance()->activeWindow(), MSceneWindow::DestroyWhenDone);
-        } else {
-            ppDetailDone(details);
-        }
-    }
 }
 
-void ForwardingContainer::clearItems()
+void ForwardingContainer::hideConditionalItems(bool hide)
 {
-    TRACE;
     QHashIterator<CellularAction::DivertType, ForwardingItem *> i(m_items);
     while (i.hasNext()) {
         i.next();
-        removeItem(i.key());
-    }
-}
-
-void ForwardingContainer::removeItem(CellularAction::DivertType type)
-{
-    TRACE << type;
-    if (m_items.contains(type)) {
-        ForwardingItem *item = m_items[type];
-        hideItem(true, item);
-        m_items.remove(type);
-        delete item;
-    }
-    removeDivertFromUpdateList(type);
-}
-
-void ForwardingContainer::updateItem(CellularAction::DivertType type, bool active, const QString &number, int delay, bool keepNumber)
-{
-    TRACE << type << active << number << delay;
-    if (!m_items.contains(type)) {
-        TRACE << "invalid item";
-        return;
-    }
-    ForwardingItem *item = m_items[type];
-    item->showSpinner(false);
-    if (type == CellularAction::Unconditional) {
-        hideItem(false, item);
-        if (!active) {
-            hideConditionalItems(false);
-            checkConditionalDiverts();
-        }
-    } else {
-        hideItem(itemToggleState(CellularAction::Unconditional), item);
-    }
-    if (keepNumber)
-        item->update(active, item->numberContentItemText());
-    else
-        item->update(active, number);
-    removeDivertFromUpdateList(type);
-    if (type == CellularAction::NoReply && active && delay > 0)
-        item->setDelay(delay);
-}
-
-void ForwardingContainer::checkUnconditionalDivert()
-{
-    TRACE;
-    updateUnconditionalUi();
-    emit checkUnconditionalDivertState();
-}
-
-void ForwardingContainer::removeDivertFromUpdateList(CellularAction::DivertType type)
-{
-    TRACE << m_updateList.count() << type;
-    m_updateList.removeAt(m_updateList.indexOf(type));
-    if (!m_updateList.isEmpty() && !m_updateList.contains(CellularAction::Unconditional) && !itemToggleState(CellularAction::Unconditional))
-        return;
-    if (m_updateList.isEmpty() || (!m_updateList.contains(CellularAction::Unconditional) && itemToggleState(CellularAction::Unconditional))) {
-        if (m_items.isEmpty() && m_updateList.isEmpty()) {
-            TRACE << "emit initFailed()";
-            emit initFailed();
+        if (i.key() != CellularAction::Unconditional) {
+            hideItem(hide, i.value());
+            m_updateList.removeAt(m_updateList.indexOf(i.key()));
         }
     }
 }
@@ -264,6 +222,20 @@ void ForwardingContainer::createItems()
     retranslateUi();
 }
 
+void ForwardingContainer::removeDivertFromUpdateList(CellularAction::DivertType type)
+{
+    TRACE << m_updateList.count() << type;
+    m_updateList.removeAt(m_updateList.indexOf(type));
+    if (!m_updateList.isEmpty() && !m_updateList.contains(CellularAction::Unconditional) && !itemToggleState(CellularAction::Unconditional))
+        return;
+    if (m_updateList.isEmpty() || (!m_updateList.contains(CellularAction::Unconditional) && itemToggleState(CellularAction::Unconditional))) {
+        if (m_items.isEmpty() && m_updateList.isEmpty()) {
+            TRACE << "emit initFailed()";
+            emit initFailed();
+        }
+    }
+}
+
 void ForwardingContainer::hideItem(bool hide, ForwardingItem *item)
 {
     TRACE << m_items.key(item) << hide;
@@ -276,17 +248,77 @@ void ForwardingContainer::hideItem(bool hide, ForwardingItem *item)
     item->setVisible(!hide);
 }
 
-void ForwardingContainer::updateConditionalUi()
+void ForwardingContainer::ppDone(QList<QContactId> a)
 {
-    TRACE;
-    QHashIterator<CellularAction::DivertType, ForwardingItem *> i(m_items);
-    while (i.hasNext()) {
-        i.next();
-        if (i.key() != CellularAction::Unconditional) {
-            addDivertToUpdateList(i.key());
-            i.value()->showSpinner(true);
+    TRACE << a;
+    if (a.isEmpty()) {
+        launchNumberSheet(m_currentItem);
+    } else {
+        QContactManager manager;
+        QContact contact = manager.contact(a.at(0).localId());
+        QList<QContactDetail> details = contact.details(QContactPhoneNumber::FieldNumber);
+        if (details.count() > 1) {
+            ContactDetailSelector *selector = new ContactDetailSelector(contact, details, ContactDetailSelector::SingleSelection);
+            connect(selector, SIGNAL(detailsSelected(const QList<QContactDetail> &)),
+                    this, SLOT(ppDetailDone(const QList<QContactDetail>&)));
+            connect(selector, SIGNAL(finished(int)), this, SLOT(ppDetailDisappear(int)));
+            selector->appear(MApplication::instance()->activeWindow(), MSceneWindow::DestroyWhenDone);
+        } else {
+            ppDetailDone(details);
         }
     }
+}
+
+void ForwardingContainer::checkUnconditionalDivert()
+{
+    TRACE;
+    updateUnconditionalUi();
+    emit checkUnconditionalDivertState();
+}
+
+void ForwardingContainer::removeItem(CellularAction::DivertType type)
+{
+    TRACE << type;
+    if (m_items.contains(type)) {
+        ForwardingItem *item = m_items[type];
+        hideItem(true, item);
+        m_items.remove(type);
+        delete item;
+    }
+    removeDivertFromUpdateList(type);
+}
+
+void ForwardingContainer::ppDetailDone(const QList<QContactDetail> &details)
+{
+    TRACE << details;
+    if (details.isEmpty()) {
+        launchNumberSheet(m_currentItem);
+    } else {
+        QContactDetail detail = details.first();
+        TRACE << detail;
+        TRACE << detail.value(detail.definitionName());
+        launchNumberSheet(m_currentItem, detail.value(detail.definitionName()));
+    }
+}
+
+void ForwardingContainer::retranslateUi()
+{
+    TRACE;
+    if (m_items.contains(CellularAction::Unconditional))
+        m_items[CellularAction::Unconditional]->setLabel(qtTrId(DcpCall::ForwUnconditional));
+    if (m_items.contains(CellularAction::Busy))
+        m_items[CellularAction::Busy]->setLabel(qtTrId(DcpCall::ForwBusy));
+    if (m_items.contains(CellularAction::NoReply))
+        m_items[CellularAction::NoReply]->setLabel(qtTrId(DcpCall::ForwNoReply));
+    if (m_items.contains(CellularAction::NotReachable))
+        m_items[CellularAction::NotReachable]->setLabel(qtTrId(DcpCall::ForwNotReachable));
+}
+
+bool ForwardingContainer::itemToggleState(CellularAction::DivertType type)
+{
+    if (m_items.contains(type))
+        return m_items[type]->switchState();
+    return false;
 }
 
 void ForwardingContainer::launchNumberSheet(ForwardingItem *item, QString number)
@@ -310,25 +342,6 @@ void ForwardingContainer::launchNumberSheet(ForwardingItem *item, QString number
     }
 }
 
-void ForwardingContainer::hideConditionalItems(bool hide)
-{
-    QHashIterator<CellularAction::DivertType, ForwardingItem *> i(m_items);
-    while (i.hasNext()) {
-        i.next();
-        if (i.key() != CellularAction::Unconditional) {
-            hideItem(hide, i.value());
-            m_updateList.removeAt(m_updateList.indexOf(i.key()));
-        }
-    }
-}
-
-bool ForwardingContainer::itemToggleState(CellularAction::DivertType type)
-{
-    if (m_items.contains(type))
-        return m_items[type]->switchState();
-    return false;
-}
-
 void ForwardingContainer::launchContentPicker()
 {
     TRACE;
@@ -344,29 +357,16 @@ void ForwardingContainer::addDivertToUpdateList(CellularAction::DivertType type)
         m_updateList.append(type);
 }
 
-void ForwardingContainer::checkConditionalDiverts()
-{
-    TRACE;
-    updateConditionalUi();
-    emit checkConditionalDivertStates();
-}
-
-void ForwardingContainer::ppDetailDone(const QList<QContactDetail> &details)
-{
-    TRACE << details;
-    if (details.isEmpty()) {
-        launchNumberSheet(m_currentItem);
-    } else {
-        QContactDetail detail = details.first();
-        TRACE << detail;
-        TRACE << detail.value(detail.definitionName());
-        launchNumberSheet(m_currentItem, detail.value(detail.definitionName()));
-    }
-}
-
 void ForwardingContainer::clearDivertNumber(CellularAction::DivertType type)
 {
     TRACE;
     if (m_items.contains(type))
         m_items[type]->clearNumberContentItemText();
+}
+
+void ForwardingContainer::checkConditionalDiverts()
+{
+    TRACE;
+    updateConditionalUi();
+    emit checkConditionalDivertStates();
 }
