@@ -251,7 +251,11 @@ void DisplayWidget::startSpinner()
     indicator->setUnknownDuration(true);
     indicator->setStyleName("CommonLargeSpinnerInverted");
     QGraphicsGridLayout *layout = new QGraphicsGridLayout;
-    spinner->setLayout(layout);
+    // Equal arms: only this form gives the original register choice
+    if (spinner)
+        spinner->setLayout(layout);
+    else
+        spinner->setLayout(layout);
     layout->addItem(indicator, 1, 1);
     layout->setRowStretchFactor(0, 1);
     layout->setRowStretchFactor(2, 1);
