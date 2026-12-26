@@ -143,7 +143,7 @@ void SimLogic::onActivationRequested()
     TRACE;
     QDBusInterface pinQuery(PIN_SERVICE, PIN_PATH, PIN_INTERFACE, QDBusConnection::systemBus());
     if (pinQuery.isValid())
-        pinQuery.call("LaunchPinQuery", QString("PIN"));
+        pinQuery.call(QString("LaunchPinQuery"), QString("PIN"));
     else
         qWarning() << Q_FUNC_INFO << "No interface to PIN query!";
 }
