@@ -180,7 +180,8 @@ void DataCounterWidget::retranslateUi()
     while (it.hasNext()) {
         it.next();
         QVariant date = storage()->value(it.value()->resetKey(), QString(DataCounters::DefaultResetDate));
-        it.value()->setResetDate(localDateString(date.toString()));
+        QString local = localDateString(date.toString());
+        it.value()->setResetDate(local);
     }
 }
 
