@@ -156,7 +156,7 @@ void ConnectionListPrivate::connectionLongTapped(const QModelIndex &proxyIndex, 
     bool autoConnectable = model->data(model->index(row, ConnectionModel::AutoConnectableColumn)).toBool();
     int status = model->data(model->index(row, ConnectionModel::StatusColumn)).toInt();
     bool known = model->data(model->index(row, ConnectionModel::KnownColumn)).toBool();
-    bool manual = !model->data(model->index(row, ConnectionModel::AutoConnectColumn)).toBool();
+    bool automatic = model->data(model->index(row, ConnectionModel::AutoConnectColumn)).toBool();
     QList<QVariant> configurations = model->data(model->index(row, ConnectionModel::ConfigurationColumn)).toList();
     QString type = model->data(model->index(row, ConnectionModel::TypeColumn)).toString();
     bool readOnly = model->data(model->index(row, ConnectionModel::ReadOnlyColumn)).toBool();
@@ -167,10 +167,10 @@ void ConnectionListPrivate::connectionLongTapped(const QModelIndex &proxyIndex, 
             createAction(qtTrId("qtn_conn_disconnect"), disconnectMapper, row);
         }
         if (autoConnectable) {
-            if (automaticMapper && manual) {
+            if (automaticMapper && !automatic) {
                 createAction(qtTrId("qtn_conn_use_automatically"), automaticMapper, row);
             }
-            if (manualMapper && !manual) {
+            if (manualMapper && automatic) {
                 createAction(qtTrId("qtn_conn_use_manually"), manualMapper, row);
             }
         }
