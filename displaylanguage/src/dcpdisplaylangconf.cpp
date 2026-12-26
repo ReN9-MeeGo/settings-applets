@@ -211,7 +211,7 @@ QStringList DcpDisplayLangConfPrivate::availableDisplayLanguages()
         qDebug() << "have locale" << language << "script" << script;
     }
 
-    int current = scriptClass();
+    DcpDisplayLangConf::ScriptClass current = scriptClass();
     QStringList result;
     QList<int> scripts;
     scripts.append(current);
