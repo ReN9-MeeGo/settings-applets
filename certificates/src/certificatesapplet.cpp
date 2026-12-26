@@ -205,8 +205,8 @@ void CertificatesApplet::settingsChanged(QStringList purposes, int idx)
             QDBusMessage message = QDBusMessage::createMethodCall(
                 "com.nokia.certman", "/request", "com.nokia.certman", "InstallCertificateToDomains");
             QList<QVariant> arguments;
-            arguments.append(base64);
-            arguments.append(added);
+            arguments << base64;
+            arguments << added;
             message.setArguments(arguments);
             QDBusReply<bool> reply = bus.call(message, QDBus::Block, 40000);
             if (!reply.isValid()) {
@@ -228,13 +228,7 @@ void CertificatesApplet::settingsChanged(QStringList purposes, int idx)
             added.clear();
             removed.clear();
             aegis_crypto_free(base64);
-            if (purposes.contains("common") || purposes.contains("common-ca")
-                || purposes.contains("common-codesigning") || purposes.contains("common-codesigning-ca")
-                || purposes.contains("server"))
-                ci->m_hidden = 0;
-            else
-                ci->m_hidden = 1;
-            ci->m_purposes = purposes;
+            ci->setPurposes(purposes);
             ci->m_installed = true;
     }
 }

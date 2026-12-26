@@ -32,6 +32,16 @@ public:
 
     QString keyId() const { return m_keyId; }
     QStringList purposes() const { return m_purposes; }
+    void setPurposes(const QStringList &purposes)
+    {
+        if (purposes.contains("common") || purposes.contains("common-ca")
+            || purposes.contains("common-codesigning") || purposes.contains("common-codesigning-ca")
+            || purposes.contains("server"))
+            m_hidden = 0;
+        else
+            m_hidden = 1;
+        m_purposes = purposes;
+    }
 
     X509 *m_certificate;
     char m_unknown[20];
