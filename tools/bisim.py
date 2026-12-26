@@ -106,7 +106,7 @@ def show(t, d=6):
     if not d: return '..'
     return a[0] + '(' + ','.join(show(x, d - 1) if i in KIDS.get(a[0], ()) else str(x) for i, x in enumerate(a) if i) + ')'
 # which elements of a tuple are terms
-KIDS = {'+': (1,), 'op': (2, 3), 'ld': (2, 3), 'st': (2, 3, 4), 'ext': (3,), 'ins': (3, 4), 'eq': (1, 2), 'lt': (1, 2), 'ltu': (1, 2), 'gotoff': (1,), 'gotsl': (1,), 'slot': (1,), 'fc': (2, 3)}
+KIDS = {'+': (1,), 'op': (2, 3), 'ld': (2, 3), 'st': (2, 3, 4), 'ext': (3,), 'ins': (3, 4), 'eq': (1, 2), 'lt': (1, 2), 'ltu': (1, 2), 'gotoff': (1,), 'gotsl': (1,), 'slot': (1,), 'feq': (1, 2), 'flt': (1, 2), 'fge': (1, 2), 'fun': (1, 2)}
 
 # ---- code -----------------------------------------------------------------------------
 cs = capstone.Cs(capstone.CS_ARCH_ARM, capstone.CS_MODE_ARM); cs.detail = True
@@ -294,9 +294,13 @@ class Side:
         """(atom, polarity) of a condition code"""
         k, a, b, r = s.st[s.n, 'FL']
         if TAB[a][:2] == ('op', 'pair') and cc in (ARM_CC_EQ, ARM_CC_NE, ARM_CC_MI, ARM_CC_PL): raise Stop('flags of sbcs')
-        if k == 'vcmp':       # float compare: every condition is its own unknown, NaN included
-            for p, q in ((ARM_CC_EQ, ARM_CC_NE), (ARM_CC_MI, ARM_CC_PL), (ARM_CC_GT, ARM_CC_LE), (ARM_CC_GE, ARM_CC_LT), (ARM_CC_HI, ARM_CC_LS), (ARM_CC_HS, ARM_CC_LO), (ARM_CC_VS, ARM_CC_VC)):
-                if cc in (p, q): return (mk('fc', p, a, b), True), cc == p
+        if k == 'vcmp':       # float compare, false for NaN: x < y is flt, x >= y is fge; GT and LS swap the operands
+            if cc in (ARM_CC_EQ, ARM_CC_NE): return mk('feq', a, b), cc == ARM_CC_EQ
+            if cc in (ARM_CC_VS, ARM_CC_VC): return mk('fun', a, b), cc == ARM_CC_VS
+            n, x, y, pol = {ARM_CC_MI: ('flt', a, b, True), ARM_CC_PL: ('flt', a, b, False), ARM_CC_LO: ('flt', a, b, True), ARM_CC_HS: ('flt', a, b, False),
+                            ARM_CC_GT: ('flt', b, a, True), ARM_CC_LE: ('flt', b, a, False), ARM_CC_GE: ('fge', a, b, True), ARM_CC_LT: ('fge', a, b, False),
+                            ARM_CC_LS: ('fge', b, a, True), ARM_CC_HI: ('fge', b, a, False)}[cc]
+            return mk(n, x, y), pol
         Z = C(0)
         def eqa(x, y):
             return eqatom(x, y)
@@ -352,7 +356,7 @@ class Side:
             if e: return e
     def step(s, x, tok, fn, i, ctx):
         x._fn, x._i = fn, i
-        m = re.sub(r'(eq|ne|hs|lo|mi|pl|hi|ls|ge|lt|gt|le)$', '', x.mnemonic) if x.cc not in (ARM_CC_AL, ARM_CC_INVALID) else x.mnemonic
+        m = re.sub(r'(eq|ne|hs|lo|mi|pl|hi|ls|ge|lt|gt|le)(?=\.|$)', '', x.mnemonic) if x.cc not in (ARM_CC_AL, ARM_CC_INVALID) else x.mnemonic
         o = x.operands; nx = fn, i + 1, ctx
         mem = next((q for q in o if q.type == ARM_OP_MEM), None)
         if o and o[0].type == ARM_OP_REG and o[0].reg == ARM_REG_PC and m in ('add', 'ldr'): return s.switch(x, m, fn, i, ctx)
