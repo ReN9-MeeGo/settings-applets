@@ -544,8 +544,20 @@ def main():
                         rels.append((defined[f['name']], t - lo, R_ARM_ABS32))
                         t += 4
 
-            def first_use(reg, b):
-                # Kind of the first instruction reading reg from b on, or ('spill', fp offset).
+            def first_use(reg, b, cc=carm.ARM_CC_AL):
+                """Kind of the first instruction reading reg from b on, or ('spill', fp offset).
+                Falls back to the targets of the conditional branches on the way."""
+                todo, seen = [b], set()
+                while todo:
+                    b = todo.pop(0)
+                    if b not in seen:
+                        seen.add(b)
+                        kind = first_use_from(reg, b, cc, todo)
+                        if kind:
+                            return kind
+                return None
+
+            def first_use_from(reg, b, cc, todo):
                 kind = None
                 steps = 0
                 while b < fe and steps < 256:
@@ -583,8 +595,12 @@ def main():
                             kind = ('const', None)
                         break
                     # a conditional return pops the register only when it leaves
-                    if reg in regs_written and not (j.cc != carm.ARM_CC_AL and carm.ARM_REG_PC in regs_written):
+                    # and a conditional load is not replaced under another condition
+                    if reg in regs_written and not (j.cc != carm.ARM_CC_AL and (
+                            carm.ARM_REG_PC in regs_written or cc not in (carm.ARM_CC_AL, j.cc))):
                         break
+                    if j.cc != carm.ARM_CC_AL and j.id == carm.ARM_INS_B and fa <= j.operands[0].imm < fe:
+                        todo.append(j.operands[0].imm)
                     if j.cc == carm.ARM_CC_AL and j.mnemonic == 'b' and fa <= j.operands[0].imm < fe:
                         b = j.operands[0].imm; continue
                     if j.cc == carm.ARM_CC_AL and (j.mnemonic in ('b', 'bx') or (
@@ -609,7 +625,7 @@ def main():
                     continue
                 reg = i.operands[0].reg
                 (val,) = struct.unpack('<I', elf.read(lit, 4))
-                kind = first_use(reg, a + 4)
+                kind = first_use(reg, a + 4, i.cc)
                 if kind and kind[0] == 'spill':
                     # Literal kept in a stack slot: classify by the reload's first use.
                     slot, kind = kind[1], None
