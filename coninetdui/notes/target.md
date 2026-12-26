@@ -51,6 +51,7 @@ Access point and connection classes, used by the internet applet, conwlandui and
 
 ## Results
 
+- The unit table calls internetaddressvalidator a skeleton only because its largest function differs; the source is complete.
 - 827 of 831 functions equal in the linked library (relcmp), 217836 of 224892 bytes. quickreport says 826: at object level
   `InternetAccessPointFactory::create(ScanResult)` only has two GOT words without a name.
 - mocdata: 35 classes equal. moccheck reports ConnectionModel, ConnectionUiModel and InetSettingsModel, because it does not read enum
@@ -85,7 +86,8 @@ Open, bisim does not prove them:
 - InternetAccessPointFactory::restoreBackup: one loop over the keys is a guess, it gives equal code.
 - ConnectionListPrivate::connectConnectionTriggered calls OfflineMode::currentStatus() and drops the result; the comparison
   that gcc removed is a guess.
-- Functions stand in address order reversed: gcc 4.4 writes them last to first.
+- Functions stand in address order reversed: gcc 4.4 writes them last to first. scanresult still has another order, and
+  internetaccesspoint_p keeps its order because operator== is no longer equal with the original one.
 
 ## Nokia bugs and oddities that are kept
 
