@@ -11,19 +11,23 @@
 
 namespace ConnUi {
 
+// NONMATCHING: r4 and r5 swapped
 void ConnectionWatcherPrivate::signalReceived(const QString &interface, const QString &signal, const QList<QVariant> &args)
 {
     if (interface == ICD_DBUS_API_INTERFACE && signal == ICD_DBUS_API_STATE_SIG) {
         if (args.size() == 2) {
             return;
-        } else if (args.size() == 1) {
-            emit q_ptr->disconnected(InternetAccessPoint());
-        } else if (args.size() == 8) {
-            stateSignal(args.at(0).toString(), args.at(1).toUInt(), args.at(2).toString(), args.at(3).toString(),
-                        args.at(4).toUInt(), args.at(5).toByteArray(), args.at(6).toString(), args.at(7).toUInt());
-        } else {
-            qWarning("State signal from ICd2 contained wrong number of arguments: %d", args.size());
         }
+        if (args.size() == 1) {
+            emit q_ptr->disconnected(InternetAccessPoint());
+            return;
+        }
+        if (args.size() != 8) {
+            qWarning("State signal from ICd2 contained wrong number of arguments: %d", args.size());
+            return;
+        }
+        stateSignal(args.at(0).toString(), args.at(1).toUInt(), args.at(2).toString(), args.at(3).toString(),
+                    args.at(4).toUInt(), args.at(5).toByteArray(), args.at(6).toString(), args.at(7).toUInt());
     }
 }
 
