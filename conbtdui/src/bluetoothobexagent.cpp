@@ -41,11 +41,12 @@ BluetoothObexAgentPrivate::~BluetoothObexAgentPrivate()
     }
 }
 
-// NONMATCHING: block order (bisim equal)
 void BluetoothObexAgentPrivate::obexServiceRegistered(const QString &service)
 {
     if (service == "org.openobex") {
-        delete obexManager;
+        if (obexManager) {
+            delete obexManager;
+        }
         obexManager =
             new QDBusInterface("org.openobex", "/", "org.openobex.Manager", QDBusConnection::sessionBus());
         if (!obexManager->isValid()) {
