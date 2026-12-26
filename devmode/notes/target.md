@@ -24,13 +24,26 @@ Page "Developer mode".
 7 units with 22288 bytes; left: 0 units with 0 bytes. Generated units: 5, all functions equal in 5.
 <!-- /UNITS -->
 
-## Guesses and facts to keep in mind
+## Results
 
-- Return types marked `// ?` in the draft headers, all member names and types, and all enum values are not known yet.
-- Unit names come from the class names; the borders come from the order of the functions and the static data.
-- Unit names globals and run are guesses.
+- 127 of 127 functions equal (24884 bytes), relcmp the same, .rodata identical, 6 of 6 moc tables equal, mocdiff without differences, 105 strings with none missing or extra, function order equal in all units.
+- .text is 28 bytes longer: start-up code of the toolchain, as in the other applets.
+- Only compiled and compared, never run.
+
+## Guesses
+
+- Unit names globals and run; the other unit names are class names.
+- Static functions xstrdup, createInstalledLabel, nextPackage and vrun: their names are not in the binary.
+- All member, parameter and local names, and the fields of LineRead. Class, function and object names come from exports, moc, RTTI and strings.
 - DevModeStatus has an MGConfItem at 0x8 and no destructor of its own.
+
+## Nokia bugs that are kept
+
+- The descriptor that `runFg("toolpkgs")` returns is never closed.
+- The pid file is read with readlink.
+- `installComplete()` is called on the result of a dynamic_cast that can be null.
+- Some members are never used.
 
 ## Open points
 
-- Nothing but the generated units is written. The library has not been linked.
+- None in the code.
