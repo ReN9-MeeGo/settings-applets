@@ -1,18 +1,9 @@
 #ifndef APPLET_H
 #define APPLET_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
+#include "viewid.h"
 #include <DcpAppletIf>
 #include <QObject>
-#include <QString>
-#include <QVector>
-#include "viewid.h"
-
-class DcpBrief;
-class DcpStylableWidget;
-class MAction;
-class MSheet;
 
 class Applet : public QObject, public DcpAppletIf    // sizeof 0x14
 {
@@ -21,20 +12,21 @@ class Applet : public QObject, public DcpAppletIf    // sizeof 0x14
 
 public:
     Applet();
-    virtual ~Applet() {}
+
     virtual void init();
-    virtual DcpStylableWidget *constructStylableWidget(int);
-    virtual MSheet *constructSheet(int);
+    virtual DcpStylableWidget *constructStylableWidget(int widgetId);
+    virtual MSheet *constructSheet(int widgetId);
     virtual QString title() const;
-    virtual QVector <MAction *> viewMenuItems();
-    virtual DcpBrief *constructBrief(int);
-    virtual int partID(const QString &);
+    virtual QVector<MAction *> viewMenuItems();
+    virtual DcpBrief *constructBrief(int partId);
+    virtual int partID(const QString &partStr);
 
 private slots:
     void refererToChangeWidgetSlot(View::Id);
 
 private:
-    // members: see notes
+    int currentView;    // 0xc
+    int referer;        // 0x10, never read
 };
 
 #endif

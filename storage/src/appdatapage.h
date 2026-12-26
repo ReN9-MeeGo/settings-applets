@@ -1,23 +1,21 @@
 #ifndef APPDATAPAGE_H
 #define APPDATAPAGE_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
-#include <DcpWidget>
 #include "appdatalist.h"
+#include <DcpWidget>
 
-class QGraphicsWidget;
-
+//! Page with the data size of each application.
 class AppDataPage : public DcpWidget    // sizeof 0x24
 {
     Q_OBJECT
 
 public:
-    AppDataPage(AppDataList::Model *, QGraphicsWidget *);
+    explicit AppDataPage(AppDataList::Model *model, QGraphicsWidget *parent = 0);
     virtual ~AppDataPage();
 
 private:
-    // members: see notes
+    class Private;
+    Private *d;     // 0x20
 };
 
 #endif

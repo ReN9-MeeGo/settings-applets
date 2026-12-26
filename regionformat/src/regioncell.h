@@ -1,19 +1,26 @@
 #ifndef REGIONCELL_H
 #define REGIONCELL_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <MBasicListItem>
+#include <MLabel>
 
-class RegionCell : public MBasicListItem
+//! A region in the list.
+class RegionCell : public MBasicListItem    // sizeof 0x20
 {
     Q_OBJECT
 
 public:
-    virtual ~RegionCell() {}
+    RegionCell() :
+        MBasicListItem(MBasicListItem::SingleTitle)
+    {
+        init();
+    }
 
-private:
-    // members: see notes
+    void init()
+    {
+        titleLabelWidget()->setStyleName("CommonSingleTitleInverted");
+        setStyleName("CommonPanelInverted");
+    }
 };
 
 #endif

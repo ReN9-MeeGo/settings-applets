@@ -1,17 +1,37 @@
 #ifndef DISPLAYWIDGET_H
 #define DISPLAYWIDGET_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
+#include "displaylangitem.h"
+#include "systemcontrol.h"
 #include <MAbstractCellCreator>
 #include <MSheet>
 #include <QModelIndex>
-#include <QString>
-#include "displaylangitem.h"
 
 class MDismissEvent;
-class MWidget;
+class MLabel;
+class MList;
+class MMessageBox;
+class MModalSceneWindow;
+class QGraphicsLinearLayout;
 
+//! Creates the languages, with the text of the live filter highlighted.
+class DisplayLangCellCreator : public MAbstractCellCreator<DisplayLangItem>    // sizeof 0x1c
+{
+public:
+    DisplayLangCellCreator();
+
+    virtual void updateCell(const QModelIndex &index, MWidget *cell) const;
+
+    void setHighlightText(QString text) { highlightText = text; }
+
+private:
+    QString formatText(QString text) const;
+
+    QString highlightText;      // 0x14
+    QString highlightStyle;     // 0x18
+};
+
+//! Sheet to select a language.
 class DisplayWidget : public MSheet    // sizeof 0x40
 {
     Q_OBJECT
@@ -19,9 +39,14 @@ class DisplayWidget : public MSheet    // sizeof 0x40
 public:
     DisplayWidget();
     virtual ~DisplayWidget();
+
+    QString title() const;
+
     virtual void polishEvent();
     virtual void retranslateUi();
-    virtual void dismissEvent(MDismissEvent *);
+
+protected:
+    virtual void dismissEvent(MDismissEvent *event);
 
 protected slots:
     virtual void onLanguageSelected();
@@ -42,37 +67,28 @@ protected slots:
     void cancelSheet();
     void hideVKB();
 
-public:
-    void initWidget();    // ?
-    void selectCurrentLanguage();    // ?
-    void currentLanguageProxyIndex();    // ?
-    void langIdProxyIdx(const QString &);    // ?
-    void translateModelIndex(const QModelIndex &);    // ?
-    void changeLanguageDialog();    // ?
-    void retranslateUiWidgets();    // ?
-    void addHeader();    // ?
-    void selectItem(const QModelIndex &);    // ?
-    void setDoneButtonEnabled(bool);
-    void getLayout();    // ?
-    void title() const;    // ?
-
 private:
-    // members: see notes
-};
+    void initWidget();
+    void addHeader();
+    void retranslateUiWidgets();
+    void setDoneButtonEnabled(bool enabled);
+    void selectCurrentLanguage();
+    void selectItem(const QModelIndex &index);
+    QModelIndex currentLanguageProxyIndex();
+    QModelIndex langIdProxyIdx(const QString &language);
+    //! Maps an index of the language model through the proxy models of the list
+    QModelIndex translateModelIndex(const QModelIndex &index);
+    MMessageBox *changeLanguageDialog();
+    QGraphicsLinearLayout *getLayout();
 
-class DisplayLangCellCreator : public MAbstractCellCreator<DisplayLangItem>    // sizeof 0x1c
-{
-
-public:
-    DisplayLangCellCreator();
-    virtual ~DisplayLangCellCreator();
-    virtual void updateCell(const QModelIndex &, MWidget *) const;    // ?
-
-public:
-    void formatText(QString) const;    // ?
-
-private:
-    // members: see notes
+    DisplayLangCellCreator *cellCreator;    // 0x1c
+    MList *list;                            // 0x20
+    MMessageBox *dialog;                    // 0x24
+    MModalSceneWindow *spinner;             // 0x28
+    SystemControl systemControl;            // 0x2c
+    bool selectable;                        // 0x34, false during a change
+    MLabel *titleLabel;                     // 0x38
+    QString selectedLanguage;               // 0x3c
 };
 
 #endif

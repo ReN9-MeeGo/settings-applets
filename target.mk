@@ -114,9 +114,10 @@ report: all
 	@python3 $(TOOLS)/report.py build/report.json $(V)
 
 # Link order = .text order of the original; EXTRA units have no code there. They come last,
-# or behind the unit U with `AFTER_U := unit` in config.mk (see the order of their strings).
-PLACED   := $(foreach u,$(UNITS),$(AFTER_$(u)))
-LIBOBJS  := $(foreach u,$(UNITS),$(filter build/base/$(u).o,$(BASE)) $(AFTER_$(u):%=build/base/%.o)) \
+# behind the unit U with `AFTER_U := unit` in config.mk, or first with `FIRST := unit`
+# (see the order of their strings).
+PLACED   := $(FIRST) $(foreach u,$(UNITS),$(AFTER_$(u)))
+LIBOBJS  := $(FIRST:%=build/base/%.o) $(foreach u,$(UNITS),$(filter build/base/$(u).o,$(BASE)) $(AFTER_$(u):%=build/base/%.o)) \
   $(patsubst %,build/base/%.o,$(filter-out $(PLACED),$(EXTRA)))
 lib: build/$(LIB)
 build/$(LIB): $(BASE) $(TOOLS)/linklibs.py config.mk

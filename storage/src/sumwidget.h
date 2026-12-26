@@ -1,31 +1,31 @@
 #ifndef SUMWIDGET_H
 #define SUMWIDGET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <MStylableWidget>
 
-class QGraphicsItem;
 class StorageData;
 
+//! Total size of the storages that were added.
 class SumWidget : public MStylableWidget    // sizeof 0x20
 {
     Q_OBJECT
 
 public:
-    explicit SumWidget(QGraphicsItem *);
+    explicit SumWidget(QGraphicsItem *parent = 0);
     virtual ~SumWidget();
-    virtual void enterDisplayEvent();
+
+    void addStorageWidget(StorageData *data);
+    void removeStorageWidget(StorageData *data);
 
 public slots:
     void updateContent();
 
-public:
-    void addStorageWidget(StorageData *);    // ?
-    void removeStorageWidget(StorageData *);    // ?
+protected:
+    virtual void enterDisplayEvent();
 
 private:
-    // members: see notes
+    class Private;
+    Private *d;     // 0x1c
 };
 
 #endif

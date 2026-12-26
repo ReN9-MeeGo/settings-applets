@@ -1,11 +1,13 @@
 #ifndef DATEVIEW_H
 #define DATEVIEW_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
-#include <MLabel>
 #include <MSheet>
 
+class DatePicker;
+class MLabel;
+class MLocale;
+
+//! The page that sets the date.
 class DateView : public MSheet    // sizeof 0x38
 {
     Q_OBJECT
@@ -13,9 +15,10 @@ class DateView : public MSheet    // sizeof 0x38
 public:
     DateView();
     virtual ~DateView();
+
     virtual void enterDisplayEvent();
-    virtual void retranslateUi();
     virtual bool pagePans() const { return false; }
+    QString title() const;
 
 private slots:
     void cancelSlot();
@@ -24,26 +27,21 @@ private slots:
     void finishView();
     void acceptDate();
 
-public:
-    void initWidget();    // ?
-    void addHeader();    // ?
-    void displayDate();    // ?
-    void setDoneButtonEnabled(bool);
-    void title() const;    // ?
-    void isViewCreated();    // ?
-
 private:
-    // members: see notes
-};
+    virtual void retranslateUi();
+    void initWidget();
+    void addHeader();
+    void displayDate();
+    void setDoneButtonEnabled(bool enabled);
+    bool isViewCreated();
 
-class TitleWidget : public MLabel
-{
-
-public:
-    virtual ~TitleWidget();
-
-private:
-    // members: see notes
+    int year;               // 0x1c
+    int month;              // 0x20
+    int day;                // 0x24
+    DatePicker *picker;     // 0x28
+    MLocale *locale;        // 0x2c
+    MLabel *dateLabel;      // 0x30
+    bool viewCreated;       // 0x34
 };
 
 #endif

@@ -1,19 +1,28 @@
 #ifndef TIMEZONECELL_H
 #define TIMEZONECELL_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <MBasicListItem>
+#include <MLabel>
 
-class TimeZoneCell : public MBasicListItem
+//! A time zone in the list.
+class TimeZoneCell : public MBasicListItem    // sizeof 0x20
 {
     Q_OBJECT
 
 public:
+    TimeZoneCell() :
+        MBasicListItem(MBasicListItem::TitleWithSubtitle)
+    {
+        init();
+    }
     virtual ~TimeZoneCell() {}
 
-private:
-    // members: see notes
+    void init()
+    {
+        titleLabelWidget()->setStyleName("CommonTitleInverted");
+        subtitleLabelWidget()->setStyleName("CommonSubTitleInverted");
+        setStyleName("CommonPanelInverted");
+    }
 };
 
 #endif

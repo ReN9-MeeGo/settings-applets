@@ -1,32 +1,20 @@
 #ifndef DISPLAYLANGAPPLET_H
 #define DISPLAYLANGAPPLET_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <DcpAppletIf>
 #include <QObject>
-#include <QString>
-#include <QVector>
 
-class DcpBrief;
-class MAction;
-class MSheet;
-
-class DisplayLangApplet : public QObject, public DcpAppletIf
+class DisplayLangApplet : public QObject, public DcpAppletIf    // sizeof 0xc
 {
     Q_OBJECT
     Q_INTERFACES(DcpAppletIf)
 
 public:
-    virtual ~DisplayLangApplet() {}
     virtual void init();
-    virtual MSheet *constructSheet(int);
+    virtual MSheet *constructSheet(int widgetId);
     virtual QString title() const;
-    virtual QVector <MAction *> viewMenuItems();
-    virtual DcpBrief *constructBrief(int);
-
-private:
-    // members: see notes
+    virtual QVector<MAction *> viewMenuItems();
+    virtual DcpBrief *constructBrief(int partId);
 };
 
 #endif

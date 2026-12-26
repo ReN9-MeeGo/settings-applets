@@ -1,27 +1,26 @@
 #ifndef DRILLLISTITEM_H
 #define DRILLLISTITEM_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <MBasicListItem>
 
-class QGraphicsLayout;
-class QGraphicsWidget;
+class MImageWidget;
 
+//! An item with an arrow that opens another page.
 class DrillListItem : public MBasicListItem    // sizeof 0x24
 {
     Q_OBJECT
 
 public:
-    explicit DrillListItem(QGraphicsWidget *);
+    explicit DrillListItem(QGraphicsWidget *parent = 0);
     virtual ~DrillListItem();
+
+    void setDisabled(bool disabled);
+
+protected:
     virtual QGraphicsLayout *createLayout();
 
-public:
-    void setDisabled(bool);
-
 private:
-    // members: see notes
+    MImageWidget *arrow;        // 0x20
 };
 
 #endif

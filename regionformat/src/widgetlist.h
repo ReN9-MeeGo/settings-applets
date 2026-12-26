@@ -1,28 +1,29 @@
 #ifndef WIDGETLIST_H
 #define WIDGETLIST_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <MStylableWidget>
 
-class MWidget;
-class QGraphicsWidget;
+class MGridLayoutPolicy;
+class MLayout;
+class MLinearLayoutPolicy;
 
+//! Widgets in one column in portrait and in two columns in landscape.
 class WidgetList : public MStylableWidget    // sizeof 0x28
 {
     Q_OBJECT
 
 public:
-    explicit WidgetList(QGraphicsWidget *);
+    explicit WidgetList(QGraphicsWidget *parent = 0);
     virtual ~WidgetList();
 
-public:
-    void addWidget(MWidget *);    // ?
-    void removeWidget(MWidget *);    // ?
-    void setLayoutMargins(float, float, float, float);
+    void addWidget(MWidget *widget);
+    void removeWidget(MWidget *widget);
+    void setLayoutMargins(qreal left, qreal top, qreal right, qreal bottom);
 
 private:
-    // members: see notes
+    MLayout *layout;                        // 0x1c
+    MLinearLayoutPolicy *portraitPolicy;    // 0x20
+    MGridLayoutPolicy *landscapePolicy;     // 0x24
 };
 
 #endif

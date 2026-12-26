@@ -1,59 +1,29 @@
 #ifndef REGIONCONF_H
 #define REGIONCONF_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
+#include <QPair>
 #include <QString>
+#include <QVector>
 
 class FuncBase;
 
-class RegionConf
+//! The regions that the system supports, read from the configuration file.
+class RegionConf    // sizeof 0x8
 {
-
 public:
     RegionConf();
     virtual ~RegionConf();
 
-public:
-    void getAvailableRegions();    // ?
-    void fillRegionList();    // ?
-    void fastRegionName(const QString &);    // ?
-    void readRegionConfig(FuncBase &);    // ?
+    //! Translated names and codes
+    QVector<QPair<QString, QString> > getAvailableRegions();
+    //! Translated name of one region, without filling the list
+    QString fastRegionName(const QString &code);
 
 private:
-    // members: see notes
-};
+    void fillRegionList();
+    void readRegionConfig(FuncBase &func);
 
-class FuncBase
-{
-
-public:
-    virtual ~FuncBase();
-
-private:
-    // members: see notes
-};
-
-class ListFillerFunc : public FuncBase
-{
-
-public:
-    virtual ~ListFillerFunc();
-    virtual void operator()(QString &, QString &);    // ?
-
-private:
-    // members: see notes
-};
-
-class FinderFunc : public FuncBase
-{
-
-public:
-    virtual ~FinderFunc();
-    virtual void operator()(QString &, QString &);    // ?
-
-private:
-    // members: see notes
+    QVector<QPair<QString, QString> > regions;  // 0x4
 };
 
 #endif

@@ -1,28 +1,60 @@
 #ifndef SETTINGS_H
 #define SETTINGS_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <CellularQt/SIM>
+#include <CellularQt/SystemControl>
 #include <QDateTime>
 #include <QObject>
 #include <QString>
+#include <QTimer>
 #include <qmdisplaystate.h>
 #include <qmtime.h>
+
+class MGConfItem;
+class MLocale;
 
 using namespace Cellular;
 using namespace Cellular::SIM;
 
-enum TimeFormatId { TimeFormatId_0 };    // values unknown
-enum ClockTypeId { ClockTypeId_0 };
+enum TimeFormatId { TimeFormatDefault, TimeFormat12, TimeFormat24 };
+enum ClockTypeId { ClockTypeAnalog, ClockTypeDigital };
 
-class Settings : public QObject
+//! Date, time and time zone of the phone and the settings about them.
+class Settings : public QObject    // sizeof 0x88
 {
     Q_OBJECT
 
 public:
-    explicit Settings(QObject *);
+    explicit Settings(QObject *parent = 0);
     virtual ~Settings();
+
+    static Settings *instance();
+
+    bool setTime(int hour, int minute);
+    bool setDate(int year, int month, int day);
+    bool setDateTime(const QDateTime &dateTime);
+    void getTime(int &hour, int &minute) const;
+    void getDate(int &year, int &month, int &day) const;
+
+    bool getAutoSync();
+    bool setAutoSync(bool enable);
+    bool autoSystemTime();
+    bool setAutoSystemTime(bool enable);
+    bool autoTimeZone();
+    bool setAutoTimeZone(bool enable);
+
+    bool setTimezone(QString timezone);
+    QString getTimezone();
+
+    TimeFormatId getTimeFormat();
+    TimeFormatId getEffectiveTimeFormat();
+    void setTimeFormat(TimeFormatId format);
+    ClockTypeId getClockType();
+    void setClockType(ClockTypeId type);
+
+    bool cellularNetworkIsAvailable();
+    bool isSimInserted();
+    QString listSeparator() const;
 
 signals:
     void datetimeSettingsChanged();
@@ -39,33 +71,23 @@ private slots:
     void onSimStatusChanged(SIMStatus::Status status);
     void localeChangedSlot();
 
-public:
-    void setTime(int, int);
-    void setDate(int, int, int);
-    void setDateTime(const QDateTime &);
-    void getAutoSync();    // ?
-    void autoSystemTime();    // ?
-    void autoTimeZone();    // ?
-    void setAutoSync(bool);
-    void setAutoTimeZone(bool);
-    void setTimezone(QString);
-    void getTimezone();    // ?
-    void getEffectiveTimeFormat();    // ?
-    void getTimeFormat();    // ?
-    void getClockType();    // ?
-    void instance();    // ?
-    void updateListSeparator();    // ?
-    void setAutoSystemTime(bool);
-    void cellularNetworkIsAvailable();    // ?
-    void getDate(int &, int &, int &) const;    // ?
-    void getTime(int &, int &) const;    // ?
-    void setTimeFormat(TimeFormatId);
-    void setClockType(ClockTypeId);
-    void listSeparator() const;    // ?
-    void isSimInserted();    // ?
-
 private:
-    // members: see notes
+    void updateListSeparator();
+
+    SIMStatus sim;                          // 0x8
+    SIMStatus::Status simStatus;            // 0x14
+    SystemControl systemControl;            // 0x18
+    MeeGo::QmTime qmTime;                   // 0x24
+    QTimer timer;                           // 0x30
+    QTimer localeTimer;                     // 0x48
+    QTime lastTime;                         // 0x60
+    QDate lastDate;                         // 0x64
+    MeeGo::QmDisplayState displayState;     // 0x68
+    QString unused;                         // 0x74
+    MGConfItem *timeFormatItem;             // 0x78
+    MGConfItem *clockTypeItem;              // 0x7c
+    MLocale *locale;                        // 0x80
+    QString separator;                      // 0x84
 };
 
 #endif

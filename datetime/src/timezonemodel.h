@@ -1,27 +1,49 @@
 #ifndef TIMEZONEMODEL_H
 #define TIMEZONEMODEL_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <MAbstractItemModel>
-#include <QModelIndex>
-#include <QObject>
+#include <mcity.h>
+#include <MLocale>
+#include <QHash>
 #include <QString>
-#include <QVariant>
+#include <QStringList>
+#include <QVector>
 
-class MCity;
+class GmtCacher;
+class MLocaleBuckets;
+class MLocationDatabase;
+class Settings;
 
-class TimeZoneModel : public MAbstractItemModel
+struct tRegionData    // sizeof 0x14
+{
+    QString name;           // 0x0
+    QString country;        // 0x4
+    MCity city;             // 0x8
+    QString timezone;       // 0x10
+};
+
+//! The time zones grouped by the first letter of the country.
+class TimeZoneModel : public MAbstractItemModel    // sizeof 0x2c
 {
     Q_OBJECT
 
 public:
-    explicit TimeZoneModel(QObject *);
+    enum { FilterRole = Qt::UserRole + 1, TimezoneRole };
+
+    explicit TimeZoneModel(QObject *parent = 0);
     virtual ~TimeZoneModel();
+
+    static TimeZoneModel *instance();
+
     virtual int groupCount() const;
-    virtual int rowCountInGroup(int) const;
-    virtual QString groupTitle(int) const;
-    virtual QVariant itemData(int, int, int) const;
+    virtual int rowCountInGroup(int group) const;
+    virtual QString groupTitle(int group) const;
+    virtual QVariant itemData(int row, int group, int role) const;
+
+    QModelIndex getIndex(const QString &timezone) const;
+    QString timeZoneSubtitle(QString timezone);
+    QString toGmt(const QString &timezone) const;
+    void updateData(const QModelIndex &first, const QModelIndex &last);
 
 public slots:
     void populateModel();
@@ -31,32 +53,23 @@ private slots:
     void retranslateList();
     void doRetranslateList();
 
-public:
-    void getIndex(const QString &) const;    // ?
-    void checkBuckets() const;    // ?
-    void toGmt(const QString &) const;    // ?
-    void timeZoneSubtitle(QString);    // ?
-    void subtitleStr(int) const;    // ?
-    void subtitleStr(const QString &, const MCity &) const;    // ?
-    void toGmt(int) const;    // ?
-    void filterStr(int) const;    // ?
-    void instance();    // ?
-    void subtitleFromCityDb(const QString &, MCity &);    // ?
-    void constructCityDb();    // ?
-    void updateData(const QModelIndex &, const QModelIndex &);    // ?
-
 private:
-    // members: see notes
-};
+    void constructCityDb();
+    void checkBuckets() const;
+    QString subtitleFromCityDb(const QString &timezone, MCity &city);
+    QString subtitleStr(int row) const;
+    QString subtitleStr(const QString &name, const MCity &city) const;
+    QString toGmt(int offset) const;
+    QString filterStr(int row) const;
 
-class GmtCacher
-{
-
-public:
-    void toGmt(int);    // ?
-
-private:
-    // members: see notes
+    MLocationDatabase *cityDb;          // 0xc
+    QList<MCity> cities;                // 0x10
+    MLocaleBuckets *buckets;            // 0x14
+    GmtCacher *gmtCacher;               // 0x18
+    QStringList names;                  // 0x1c
+    QVector<tRegionData> regions;       // 0x20
+    QHash<QString, int> rows;           // 0x24
+    Settings *settings;                 // 0x28
 };
 
 #endif

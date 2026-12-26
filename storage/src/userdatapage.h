@@ -1,22 +1,20 @@
 #ifndef USERDATAPAGE_H
 #define USERDATAPAGE_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <DcpWidget>
 
-class QGraphicsWidget;
-
+//! Unfinished page for the user's data, no text of it is translated.
 class UserDataPage : public DcpWidget    // sizeof 0x24
 {
     Q_OBJECT
 
 public:
-    explicit UserDataPage(QGraphicsWidget *);
+    explicit UserDataPage(QGraphicsWidget *parent = 0);
     virtual ~UserDataPage();
 
 private:
-    // members: see notes
+    class Private;
+    Private *d;     // 0x20
 };
 
 #endif

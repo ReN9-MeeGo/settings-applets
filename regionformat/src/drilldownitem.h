@@ -1,24 +1,19 @@
 #ifndef DRILLDOWNITEM_H
 #define DRILLDOWNITEM_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <MBasicListItem>
 
-class QGraphicsItem;
-class QGraphicsLayout;
-
+//! List item with title, subtitle and a drill down arrow.
 class DrillDownItem : public MBasicListItem    // sizeof 0x20
 {
     Q_OBJECT
 
 public:
-    explicit DrillDownItem(QGraphicsItem *);
+    explicit DrillDownItem(QGraphicsItem *parent = 0);
     virtual ~DrillDownItem();
-    virtual QGraphicsLayout *createLayout();
 
-private:
-    // members: see notes
+protected:
+    virtual QGraphicsLayout *createLayout();
 };
 
 #endif

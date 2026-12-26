@@ -548,7 +548,7 @@ def main():
                 # Kind of the first instruction reading reg from b on, or ('spill', fp offset).
                 kind = None
                 steps = 0
-                while b < fe and steps < 64:
+                while b < fe and steps < 256:
                     if b in data_words:
                         b += 4
                         continue
@@ -582,7 +582,8 @@ def main():
                         else:
                             kind = ('const', None)
                         break
-                    if reg in regs_written:
+                    # a conditional return pops the register only when it leaves
+                    if reg in regs_written and not (j.cc != carm.ARM_CC_AL and carm.ARM_REG_PC in regs_written):
                         break
                     if j.cc == carm.ARM_CC_AL and j.mnemonic == 'b' and fa <= j.operands[0].imm < fe:
                         b = j.operands[0].imm; continue
