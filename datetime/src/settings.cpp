@@ -8,8 +8,8 @@ static const struct {
     const char *timeFormat;
     const char *clockType;
 } keys = {
-    "/meegotouch/i18n/time_format_24h",
-    "/meegotouch/i18n/clock_type"
+    "/meegotouch/i18n/lc_timeformat24h",
+    "/apps/clock/clocktype"
 };
 
 bool Settings::setTime(int hour, int minute)

@@ -8,25 +8,22 @@
 #include <QMap>
 #include <QRegExp>
 #include <QSet>
+#include <QStringBuilder>
 #include <QTimer>
 #include <time.h>
-
-// Separates the variants of different length in a translated text
-static const QChar Separator(156);
 
 static inline void timestamp(const QString &)
 {
 }
 
-QString GmtCacher::toGmt(int offset)
+inline QString GmtCacher::toGmt(int offset)
 {
     QString text = gmts[offset];
     if (text.isEmpty()) {
         int minutes = offset / 60000;
         QString timezone;
         timezone.sprintf("GMT%+d:%02d", minutes / 60, qAbs(minutes % 60));
-        MCalendar calendar(*locale, timezone);
-        text = locale->formatDateTimeICU(calendar, "zzzz");
+        text = locale->formatDateTimeICU(MCalendar(*locale, timezone), "zzzz");
         gmts[offset] = text;
     }
     return text;
@@ -54,26 +51,32 @@ QModelIndex TimeZoneModel::getIndex(const QString &timezone) const
     int row = rows.value(timezone);
     int group = buckets->bucketIndex(buckets->bucketName(names[row]));
     QModelIndex parent = index(group, 0);
-    return index(buckets->bucketContent(group).indexOf(names[row]), 0, parent);
+    QStringList content = buckets->bucketContent(group);
+    QModelIndex result = index(content.indexOf(names[row]), 0, parent);
+    return result;
 }
 
 QVariant TimeZoneModel::itemData(int row, int group, int role) const
 {
+    int i = row;
     if (row >= 0 && group >= 0) {
         checkBuckets();
-        row = buckets->origItemIndex(group, row);
+        i = buckets->origItemIndex(group, row);
     }
-    if (row >= 0 && row < regions.count()) {
-        switch (role) {
-        case Qt::DisplayRole: {
+    if (i < 0) {
+        return QVariant();
+    }
+    if (i < regions.count()) {
+        if (role == Qt::DisplayRole) {
             QStringList data;
-            data << regions[row].country << subtitleStr(row);
+            data << regions[i].country << subtitleStr(i);
             return data;
         }
-        case FilterRole:
-            return filterStr(row);
-        case TimezoneRole:
-            return QVariant::fromValue(regions[row].city.timeZone());
+        if (role == FilterRole) {
+            return filterStr(i);
+        }
+        if (role == TimezoneRole) {
+            return QVariant::fromValue(regions[i].city.timeZone());
         }
     }
     return QVariant();
@@ -115,9 +118,9 @@ void TimeZoneModel::doRetranslateList()
     delete buckets;
     delete gmtCacher;
     gmtCacher = new GmtCacher;
-    names = QStringList();
-    regions = QVector<tRegionData>();
-    rows = QHash<QString, int>();
+    names.clear();
+    regions.clear();
+    rows.clear();
     populateModel();
     reset();
 }
@@ -131,25 +134,27 @@ void TimeZoneModel::populateModel()
     QHash<QString, QSet<QString> > countries;
     cities = cityDb->cities();
     foreach (MCity city, cities) {
-        QString country = qtTrId(qPrintable(city.country().key())).split(Separator).last();
+        QString country = qtTrId(qPrintable(city.country().key())).split(QChar(156)).last();
         countries[country].insert(city.timeZone());
     }
     regions.reserve(cities.count());
 
     QMap<QString, tRegionData> sorted;
     foreach (QString country, countries.keys()) {
-        foreach (QString timezone, countries.value(country)) {
+        QSet<QString> timezones = countries.value(country);
+        foreach (QString timezone, timezones) {
             MCity city;
             QString name = subtitleFromCityDb(timezone, city);
-            if (!name.isEmpty()) {
-                QString key = country + " " + name;
-                tRegionData data;
-                data.name = name;
-                data.city = city;
-                data.country = country;
-                data.timezone = timezone;
-                sorted.insert(key, data);
+            if (name.isEmpty()) {
+                continue;
             }
+            QString key = country % " " % name;
+            tRegionData data;
+            data.name = name;
+            data.city = city;
+            data.country = country;
+            data.timezone = timezone;
+            sorted.insert(key, data);
         }
     }
 
@@ -198,8 +203,7 @@ QString TimeZoneModel::subtitleStr(int row) const
 
 QString TimeZoneModel::subtitleStr(const QString &name, const MCity &city) const
 {
-    QDateTime now = QDateTime::currentDateTimeUtc();
-    return toGmt(city.timeZoneTotalOffset(now)) + " " + name;
+    return toGmt(city.timeZoneTotalOffset(QDateTime::currentDateTimeUtc())) % " " % name;
 }
 
 QString TimeZoneModel::toGmt(int offset) const
@@ -210,7 +214,7 @@ QString TimeZoneModel::toGmt(int offset) const
 QString TimeZoneModel::filterStr(int row) const
 {
     int offset = regions[row].city.timeZoneTotalOffset(QDateTime::currentDateTimeUtc());
-    return gmtCacher->toFilter(offset) + " " + names[row];
+    return gmtCacher->toFilter(offset) % " " % names[row];
 }
 
 TimeZoneModel::TimeZoneModel(QObject *parent) :
@@ -242,11 +246,11 @@ QString TimeZoneModel::subtitleFromCityDb(const QString &timezone, MCity &city)
     }
     QString name;
     if (cities.count() > 1) {
-        name = qtTrId(qPrintable(cities[0].key())).split(Separator).last()
-               + settings->listSeparator()
-               + qtTrId(qPrintable(cities[1].key())).split(Separator).last();
+        name = qtTrId(qPrintable(cities[0].key())).split(QChar(156)).last()
+               % settings->listSeparator()
+               % qtTrId(qPrintable(cities[1].key())).split(QChar(156)).last();
     } else {
-        name = qtTrId(qPrintable(cities[0].key())).split(Separator).last();
+        name = qtTrId(qPrintable(cities[0].key())).split(QChar(156)).last();
     }
     city = cities[0];
     return name;

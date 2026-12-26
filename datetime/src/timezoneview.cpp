@@ -152,10 +152,6 @@ TimezoneContentItemCreator::TimezoneContentItemCreator()
     }
 }
 
-TimezoneContentItemCreator::~TimezoneContentItemCreator()
-{
-}
-
 void TimezoneContentItemCreator::updateCell(const QModelIndex &index, MWidget *cell) const
 {
     if (cell && index.isValid()) {
