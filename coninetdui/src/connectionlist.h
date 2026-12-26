@@ -49,7 +49,7 @@ class ConnectionList : public MList    // sizeof 0x20
     Q_PROPERTY(bool internetAccessPointCreationEnabled READ isInternetAccessPointCreationEnabled WRITE setInternetAccessPointCreationEnabled)
 
 public:
-    explicit ConnectionList(MWidget *);
+    explicit ConnectionList(MWidget *parent = 0);
     virtual ~ConnectionList();
     virtual void enterDisplayEvent();
     virtual void exitDisplayEvent();
@@ -64,8 +64,8 @@ public slots:
     void scrollToSelected();
 
 public:
-    void setConnectionModel(ConnectionModel *, QAbstractProxyModel *);
-    void selectedInternetAccessPoints();    // ?
+    void setConnectionModel(ConnectionModel *model, QAbstractProxyModel *proxyModel = 0);
+    QList<InternetAccessPoint> selectedInternetAccessPoints();
     void selectedScanResults() const;    // ?
     void setEditActionEnabled(bool);
     void setConnectActionEnabled(bool);
@@ -84,7 +84,7 @@ public:
     bool isEditActionEnabled() const;
 
 private:
-    // members: see notes
+    ConnectionListPrivate *d_ptr;
 };
 
 }

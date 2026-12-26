@@ -11,11 +11,13 @@ namespace ConnUi {
 
 class InternetAccessPoint;
 
+class ScanResultPrivate;
+
 class ScanResult    // sizeof 0x8
 {
 
 public:
-    explicit ScanResult(const ScanResult &);
+    ScanResult(const ScanResult &);
     ScanResult();
     explicit ScanResult(const InternetAccessPoint &);
     explicit ScanResult(QList<QVariant> const &);
@@ -45,7 +47,7 @@ public:
     bool isValid() const;
 
 private:
-    // members: see notes
+    ScanResultPrivate *d_ptr;
 };
 
 }

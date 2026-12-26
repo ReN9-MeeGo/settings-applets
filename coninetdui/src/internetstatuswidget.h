@@ -9,18 +9,20 @@ class QGraphicsItem;
 
 namespace ConnUi {
 
+class InternetStatusWidgetPrivate;
+
 class InternetStatusWidget : public MListItem    // sizeof 0x20
 {
     Q_OBJECT
 
 public:
-    explicit InternetStatusWidget(QGraphicsItem *);
+    explicit InternetStatusWidget(QGraphicsItem *parent = 0);
     virtual ~InternetStatusWidget();
     virtual void enterDisplayEvent();
     virtual void exitDisplayEvent();
 
 private:
-    // members: see notes
+    InternetStatusWidgetPrivate *d_ptr;
 };
 
 }

@@ -7,6 +7,8 @@
 
 namespace ConnUi {
 
+class InetSettingsModelPrivate;
+
 class InetSettingsModel : public QObject    // sizeof 0xc
 {
     Q_OBJECT
@@ -21,7 +23,7 @@ public:
     enum TxPower { TxPower100mw = 0, TxPower10mw = 1 };
 
 public:
-    explicit InetSettingsModel(QObject *);
+    explicit InetSettingsModel(QObject *parent = 0);
     virtual ~InetSettingsModel();
 
 signals:
@@ -46,7 +48,7 @@ public:
     bool internetEnabled() const;
 
 private:
-    // members: see notes
+    InetSettingsModelPrivate *d_ptr;
 };
 
 }

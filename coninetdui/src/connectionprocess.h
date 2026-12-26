@@ -10,12 +10,14 @@
 
 namespace ConnUi {
 
+class ConnectionProcessPrivate;
+
 class ConnectionProcess : public QObject
 {
     Q_OBJECT
 
 public:
-    ConnectionProcess(const InternetAccessPoint &, QObject *);
+    ConnectionProcess(const InternetAccessPoint &iap, QObject *parent = 0);
     explicit ConnectionProcess(QObject *);
     ConnectionProcess(QList<InternetAccessPoint> const &, QObject *);
     virtual ~ConnectionProcess();
@@ -31,7 +33,7 @@ public:
     void addInternetAccessPoint(const InternetAccessPoint &);    // ?
 
 private:
-    // members: see notes
+    ConnectionProcessPrivate *d_ptr;
 };
 
 }

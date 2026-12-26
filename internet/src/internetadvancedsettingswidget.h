@@ -1,29 +1,32 @@
 #ifndef INTERNETADVANCEDSETTINGSWIDGET_H
 #define INTERNETADVANCEDSETTINGSWIDGET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
+#include "internetaccesspoint.h"
 #include <DcpWidget>
 
 namespace ConnUi {
 
-class InternetAccessPoint;
 class InternetAccessPointEditorInterface;
+class InternetAddressEditorWidget;
+class ProxyEditorWidget;
 
 class InternetAdvancedSettingsWidget : public DcpWidget
 {
     Q_OBJECT
 
 public:
-    InternetAdvancedSettingsWidget(const InternetAccessPoint &, InternetAccessPointEditorInterface *);
+    InternetAdvancedSettingsWidget(const InternetAccessPoint &iap, InternetAccessPointEditorInterface *editor);
     virtual ~InternetAdvancedSettingsWidget();
     virtual bool back();
 
 public:
-    void initWidget();    // ?
+    void initWidget();
 
 private:
-    // members: see notes
+    InternetAccessPoint accessPoint;    // 0x20
+    InternetAccessPointEditorInterface *editor;    // 0x2c
+    ProxyEditorWidget *proxyEditor;    // 0x30
+    InternetAddressEditorWidget *addressEditor;    // 0x34
 };
 
 }

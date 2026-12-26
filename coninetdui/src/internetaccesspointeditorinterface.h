@@ -16,13 +16,15 @@ class InternetAccessPointEditorInterface : public QObject
     Q_OBJECT
 
 public:
+    enum ValidationResult { Valid = 0, Invalid = 1, CannotSave = 2 };
+
     virtual ~InternetAccessPointEditorInterface() {}
     // names from the plugins in /usr/lib/conniaptype, return types are guesses
     virtual QString editorTitle() = 0;
     virtual MWidget *editorWidget(MWidget *parent) const = 0;
     virtual QList<MWidget *> advancedSettingsEditorWidgets(MWidget *parent) const = 0;
-    virtual bool validate(bool, bool) const { return false; }
-    virtual bool validateAdvancedSettings(bool) const { return false; }
+    virtual ValidationResult validate(bool, bool) const { return Valid; }
+    virtual ValidationResult validateAdvancedSettings(bool) const { return Valid; }
     virtual bool mandatoryValuesProvided() const { return true; }
 
 signals:

@@ -1,13 +1,19 @@
 #ifndef INTERNETEDITORSHEET_H
 #define INTERNETEDITORSHEET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
+#include "internetaccesspoint.h"
 #include "simplesheet.h"
+#include <QMap>
+#include <QPointer>
+#include <QString>
+#include <QVariant>
+
+class MWidget;
 
 namespace ConnUi {
 
-class InternetAccessPoint;
+class AdvancedSettingsSheet;
+class ConnectionWatcher;
 class InternetAccessPointEditorInterface;
 
 class InternetEditorSheet : public SimpleSheet    // sizeof 0x44
@@ -15,10 +21,10 @@ class InternetEditorSheet : public SimpleSheet    // sizeof 0x44
     Q_OBJECT
 
 public:
-    InternetEditorSheet(InternetAccessPoint, InternetAccessPointEditorInterface *);
+    InternetEditorSheet(InternetAccessPoint iap, InternetAccessPointEditorInterface *editor);
     virtual ~InternetEditorSheet();
-    virtual void accept();    // ?
-    virtual void reject();    // ?
+    virtual void accept();
+    virtual void reject();
 
 signals:
     void connecting();
@@ -32,12 +38,20 @@ private slots:
     void changeToManualDialogFinished(int result);
 
 public:
-    void setEditor(InternetAccessPointEditorInterface *);
-    void setInternetAccessPoint(const InternetAccessPoint &);
-    void initWidget();    // ?
+    void setEditor(InternetAccessPointEditorInterface *newEditor);
+    void setInternetAccessPoint(const InternetAccessPoint &iap);
+    void initWidget();
 
 private:
-    // members: see notes
+    InternetAccessPoint accessPoint;    // 0x20
+    InternetAccessPointEditorInterface *editor;    // 0x2c
+    QMap<QString, QVariant> savedProperties;    // 0x30
+    MWidget *editorWidget;    // 0x34
+    ConnectionWatcher *watcher;    // 0x38
+    bool isConnected;    // 0x3c
+    bool changedToManual;    // 0x3d
+    bool forgotten;    // 0x3e
+    QPointer<AdvancedSettingsSheet> advancedSheet;    // 0x40
 };
 
 }

@@ -35,10 +35,10 @@ protected slots:
 
 public:
     bool isValid() const;
-    void properties() const;    // ?
+    QMap<QString, QVariant> properties() const;
 
 private:
-    // members: see notes
+    InternetAddressEditorWidgetPrivate *d_ptr;
 };
 
 }

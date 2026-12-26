@@ -37,10 +37,10 @@ protected slots:
     void refreshLayout();
 
 public:
-    void properties() const;    // ?
+    QMap<QString, QVariant> properties() const;
 
 private:
-    // members: see notes
+    ProxyEditorWidgetPrivate *d_ptr;
 };
 
 }

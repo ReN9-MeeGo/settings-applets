@@ -14,6 +14,8 @@ namespace ConnUi {
 class InternetAccessPoint;
 class ScanResult;
 
+class ConnectionModelPrivate;
+
 class ConnectionModel : public QAbstractTableModel    // sizeof 0xc
 {
     Q_OBJECT
@@ -28,7 +30,7 @@ public:
 public:
     explicit ConnectionModel(QObject *);
     virtual ~ConnectionModel();
-    virtual int rowCount(const QModelIndex &) const;
+    virtual int rowCount(const QModelIndex &parent = QModelIndex()) const;
     virtual int columnCount(const QModelIndex &) const;
     virtual QVariant data(const QModelIndex &, int) const;
     virtual QVariant headerData(int, Qt::Orientation, int) const;
@@ -56,7 +58,7 @@ public:
     void filterNewConnection(bool);    // ?
 
 private:
-    // members: see notes
+    ConnectionModelPrivate *d_ptr;
 };
 
 }

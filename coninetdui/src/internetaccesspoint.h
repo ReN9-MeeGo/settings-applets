@@ -55,8 +55,8 @@ public:
     bool isAutoConnect() const;
     bool isKnown() const;
     int priority() const;
-    void property(const QString &) const;    // ?
-    void properties() const;    // ?
+    QVariant property(const QString &) const;
+    QMap<QString, QVariant> properties() const;
     void setPropertyAliases(QHash<QString, QString> const &);
     void imageName(int) const;    // ?
     void securityImageName() const;    // ?

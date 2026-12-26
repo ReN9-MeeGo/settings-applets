@@ -11,12 +11,14 @@ namespace ConnUi {
 
 class InetSettingsModel;
 
+class InternetSettingsViewPrivate;
+
 class InternetSettingsView : public MWidget
 {
     Q_OBJECT
 
 public:
-    InternetSettingsView(InetSettingsModel *, QGraphicsItem *);
+    InternetSettingsView(InetSettingsModel *model, QGraphicsItem *parent = 0);
     virtual ~InternetSettingsView();
     virtual void initWidget();    // ?
 
@@ -27,7 +29,7 @@ signals:
     void dataCountersClicked();
 
 private:
-    // members: see notes
+    InternetSettingsViewPrivate *d_ptr;
 };
 
 }

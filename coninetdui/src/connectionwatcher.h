@@ -10,13 +10,15 @@ namespace ConnUi {
 
 class InternetAccessPoint;
 
+class ConnectionWatcherPrivate;
+
 class ConnectionWatcher : public QObject    // sizeof 0xc
 {
     Q_OBJECT
     Q_PROPERTY(InternetAccessPoint internetAccessPoint READ internetAccessPoint WRITE setInternetAccessPoint)
 
 public:
-    ConnectionWatcher(const InternetAccessPoint &, QObject *);
+    ConnectionWatcher(const InternetAccessPoint &iap, QObject *parent = 0);
     explicit ConnectionWatcher(QObject *);
     virtual ~ConnectionWatcher();
 
@@ -31,7 +33,7 @@ public:
     void setInternetAccessPoint(const InternetAccessPoint &);
 
 private:
-    // members: see notes
+    ConnectionWatcherPrivate *d_ptr;
 };
 
 }

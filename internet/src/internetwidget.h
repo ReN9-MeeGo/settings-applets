@@ -1,16 +1,16 @@
 #ifndef INTERNETWIDGET_H
 #define INTERNETWIDGET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
+#include "internetaccesspoint.h"
 #include <DcpWidget>
 #include <QString>
 
+class MButton;
 class QGraphicsWidget;
 
 namespace ConnUi {
 
-class InternetAccessPoint;
+class ConnectionWatcher;
 class InternetApplet;
 
 class InternetWidget : public DcpWidget    // sizeof 0x38
@@ -18,7 +18,7 @@ class InternetWidget : public DcpWidget    // sizeof 0x38
     Q_OBJECT
 
 public:
-    InternetWidget(InternetApplet *, QGraphicsWidget *);
+    InternetWidget(InternetApplet *applet, QGraphicsWidget *parent = 0);
     virtual ~InternetWidget();
     virtual QString title() const;
 
@@ -33,10 +33,13 @@ protected slots:
     void changeToManualDialogFinished(int result);
 
 public:
-    void initWidget();    // ?
+    void initWidget();
 
 private:
-    // members: see notes
+    InternetApplet *applet;    // 0x20
+    ConnectionWatcher *watcher;    // 0x24
+    InternetAccessPoint accessPoint;    // 0x28
+    MButton *connectButton;    // 0x34
 };
 
 }

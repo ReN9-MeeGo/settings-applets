@@ -1,10 +1,10 @@
 #ifndef NEWCONNECTIONSHEET_H
 #define NEWCONNECTIONSHEET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include "internetaccesspoint.h"
 #include "simplesheet.h"
+
+class MWidget;
 
 namespace ConnUi {
 
@@ -15,19 +15,21 @@ class NewConnectionSheet : public SimpleSheet    // sizeof 0x34
     Q_OBJECT
 
 public:
-    NewConnectionSheet(InternetAccessPoint, InternetAccessPointEditorInterface *);
+    NewConnectionSheet(InternetAccessPoint iap, InternetAccessPointEditorInterface *editor);
     virtual ~NewConnectionSheet();
-    virtual void accept();    // ?
-    virtual void reject();    // ?
+    virtual void accept();
+    virtual void reject();
 
 private slots:
     void advancedSettingsActivated();
 
 public:
-    void initWidget();    // ?
+    void initWidget();
 
 private:
-    // members: see notes
+    InternetAccessPoint accessPoint;    // 0x20
+    InternetAccessPointEditorInterface *editor;    // 0x2c
+    MWidget *editorWidget;    // 0x30
 };
 
 }
