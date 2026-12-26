@@ -13,18 +13,18 @@ Page "Regional format".
 <!-- UNITS -->
 | unit | start | bytes | functions | unnamed | equal | state |
 |---|---|---|---|---|---|---|
-| drilldownitem | 1116c | 1652 | 11 |  |  | draft header |
-| regionconf | 117e0 | 7860 | 25 | 1 |  | draft header |
-| regionmodel | 13694 | 5000 | 20 | 1 |  | draft header |
-| businesslogic | 14a1c | 5428 | 26 | 1 |  | draft header |
-| infoitem | 15f50 | 3120 | 11 |  |  | draft header |
-| widgetlist | 16b80 | 1124 | 12 |  |  | draft header |
-| regionview | 16fe4 | 19652 | 68 | 1 |  | draft header |
-| mainview | 1bca8 | 6376 | 25 |  |  | draft header |
-| brief | 1d590 | 512 | 4 |  |  | draft header |
-| applet | 1d790 | 3864 | 36 | 3 |  | draft header |
+| drilldownitem | 1116c | 1652 | 11 |  | 11 | source written |
+| regionconf | 117e0 | 7860 | 25 |  | 25 | source written |
+| regionmodel | 13694 | 5000 | 20 |  | 20 | source written |
+| businesslogic | 14a1c | 5428 | 26 | 1 | 26 | source written |
+| infoitem | 15f50 | 3120 | 11 |  | 11 | source written |
+| widgetlist | 16b80 | 1124 | 12 |  | 12 | source written |
+| regionview | 16fe4 | 19652 | 68 | 1 | 68 | source written |
+| mainview | 1bca8 | 6376 | 25 |  | 23 | source, not all equal |
+| brief | 1d590 | 512 | 4 |  | 4 | source written |
+| applet | 1d790 | 3864 | 36 | 1 | 36 | source written |
 
-10 units with 54588 bytes; left: 10 units with 54588 bytes. Generated units: 11, all functions equal in 11.
+10 units with 54588 bytes; left: 0 units with 0 bytes. Generated units: 11, all functions equal in 11.
 <!-- /UNITS -->
 
 ## Guesses and facts to keep in mind

@@ -22,7 +22,7 @@ public:
     virtual int partID(const QString &partStr);
 
 private slots:
-    void refererToChangeWidgetSlot(View::Id referer);
+    void refererToChangeWidgetSlot(View::Id);
 
 private:
     int currentView;    // 0xc

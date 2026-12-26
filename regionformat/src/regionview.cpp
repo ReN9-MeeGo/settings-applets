@@ -52,6 +52,10 @@ RegionView::RegionView() :
     initWidget();
 }
 
+RegionView::~RegionView()
+{
+}
+
 void RegionView::initWidget()
 {
     QGraphicsLinearLayout *layout = new QGraphicsLinearLayout(Qt::Vertical);
@@ -233,19 +237,19 @@ void RegionView::addHeader()
     setHeaderWidget(header);
 }
 
-void RegionView::onItemClicked(const QModelIndex &index)
-{
-    if (!(index == getCurrentRegionIdx())) {
-        setDoneButtonEnabled(true);
-    }
-}
-
 void RegionView::initListView()
 {
     scrollToSelected();
     selectCurrentRegion();
     list->setFocus();
     setDoneButtonEnabled(false);
+}
+
+void RegionView::onItemClicked(const QModelIndex &index)
+{
+    if (!(index == getCurrentRegionIdx())) {
+        setDoneButtonEnabled(true);
+    }
 }
 
 void RegionView::selectCurrentRegion()
@@ -332,10 +336,6 @@ QModelIndex RegionView::translateModelIndex(const QModelIndex &index)
         result = proxies[i]->mapFromSource(result);
     }
     return result;
-}
-
-RegionView::~RegionView()
-{
 }
 
 void RegionView::setDoneButtonEnabled(bool enabled)

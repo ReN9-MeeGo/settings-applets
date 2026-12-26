@@ -3,6 +3,10 @@
 #include <MLabel>
 #include <QGraphicsGridLayout>
 
+DrillDownItem::~DrillDownItem()
+{
+}
+
 DrillDownItem::DrillDownItem(QGraphicsItem *parent) :
     MBasicListItem(MBasicListItem::TitleWithSubtitle, parent)
 {
@@ -30,8 +34,4 @@ QGraphicsLayout *DrillDownItem::createLayout()
     layout->addItem(imageWidget(), 0, 1, 3, 1);
     layout->setAlignment(imageWidget(), Qt::AlignCenter);
     return layout;
-}
-
-DrillDownItem::~DrillDownItem()
-{
 }

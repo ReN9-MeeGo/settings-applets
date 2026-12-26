@@ -24,6 +24,10 @@ int Applet::partID(const QString &partStr)
     return id ? id : View::Main;
 }
 
+void Applet::init()
+{
+}
+
 // The start-up wizard shows the list at once, so it is filled here
 Applet::Applet() :
     currentView(View::None),
@@ -34,20 +38,6 @@ Applet::Applet() :
             RegionModel::instance();
         }
     }
-}
-
-QString Applet::title() const
-{
-    QString text;
-    switch (currentView) {
-    case View::Region:
-        text = qtTrId(TextId::RegionViewTitle);
-        break;
-    default:
-        text = qtTrId(TextId::AppletTitle);
-        break;
-    }
-    return text;
 }
 
 DcpStylableWidget *Applet::constructStylableWidget(int widgetId)
@@ -76,16 +66,26 @@ DcpBrief *Applet::constructBrief(int)
     return new Brief;
 }
 
-QVector<MAction *> Applet::viewMenuItems()
-{
-    return QVector<MAction *>();
-}
-
 void Applet::refererToChangeWidgetSlot(View::Id id)
 {
     referer = id;
 }
 
-void Applet::init()
+QString Applet::title() const
 {
+    QString text;
+    switch (currentView) {
+    case View::Region:
+        text = qtTrId(TextId::RegionViewTitle);
+        break;
+    default:
+        text = qtTrId(TextId::AppletTitle);
+        break;
+    }
+    return text;
+}
+
+QVector<MAction *> Applet::viewMenuItems()
+{
+    return QVector<MAction *>();
 }

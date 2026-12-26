@@ -14,12 +14,98 @@
 
 static const double exampleNumber = 1234.56;
 
+void MainView::regionChangedSlot()
+{
+    BusinessLogic *logic = BusinessLogic::instance();
+    QTimer::singleShot(0, this, SLOT(refreshRegionButton()));
+    if (logic->getRegion().left(2) == "ar") {
+        settingList->addWidget(numberCBox);
+    } else {
+        settingList->removeWidget(numberCBox);
+    }
+}
+
+void MainView::refreshNumberFormatCBox()
+{
+    BusinessLogic *logic = BusinessLogic::instance();
+    numberCBox->clear();
+    numberCBox->addItems(logic->getNumberFormatEndonymList());
+    if (logic->getLcNumeric().left(2) == "ar") {
+        numberCBox->setCurrentIndex(1);
+    } else {
+        numberCBox->setCurrentIndex(0);
+    }
+}
+
+bool MainView::pagePans() const
+{
+    return false;
+}
+
+MainView::~MainView()
+{
+}
+
+void MainView::settingsChangedSlot()
+{
+    lcTimeChangedSlot();
+    lcNumericChangedSlot();
+    lcMonetaryChangedSlot();
+    lcCollateChangedSlot();
+    refreshNumberFormatCBox();
+}
+
+void MainView::lcTimeChangedSlot()
+{
+    BusinessLogic *logic = BusinessLogic::instance();
+    dateInfoItem->setContent(logic->dateExample());
+    timeInfoItem->setContent(logic->timeExample());
+}
+
+void MainView::lcCollateChangedSlot()
+{
+}
+
 MainView::MainView(QGraphicsWidget *parent) :
     DcpStylableWidget(parent),
     regionModel(0)
 {
     initWidget();
     QTimer::singleShot(400, this, SLOT(createRegionModel()));
+}
+
+void MainView::createRegionModel()
+{
+    regionModel = RegionModel::instance();
+}
+
+QString MainView::title() const
+{
+    return qtTrId(TextId::AppletTitle);
+}
+
+void MainView::lcNumericChangedSlot()
+{
+    BusinessLogic *logic = BusinessLogic::instance();
+    numberInfoItem->setContent(logic->numberExample(exampleNumber));
+}
+
+void MainView::lcMonetaryChangedSlot()
+{
+    BusinessLogic *logic = BusinessLogic::instance();
+    currencyInfoItem->setContent(logic->currencyExample(exampleNumber));
+}
+
+QString MainView::regionName()
+{
+    QString region = BusinessLogic::instance()->getRegion();
+    if (regionModel) {
+        return regionModel->getRegionName(region);
+    } else {
+        RegionConf conf;
+        QString name = conf.fastRegionName(region);
+        return name;
+    }
 }
 
 void MainView::initWidget()
@@ -79,13 +165,22 @@ void MainView::initWidget()
     regionChangedSlot();
 }
 
-void MainView::settingsChangedSlot()
+void MainView::regionCItemClickedSlot()
 {
-    lcTimeChangedSlot();
-    lcNumericChangedSlot();
-    lcMonetaryChangedSlot();
-    lcCollateChangedSlot();
-    refreshNumberFormatCBox();
+    emit refererToChangeWidget(View::Main);
+    changeWidget(View::Region);
+}
+
+void MainView::refreshRegionButton()
+{
+    regionCItem->setSubtitle(regionName());
+}
+
+void MainView::numberCBoxActivatedSlot(int index)
+{
+    if (index >= 0) {
+        BusinessLogic::instance()->setNumberFormat(index ? BusinessLogic::Arabic : BusinessLogic::Latin);
+    }
 }
 
 void MainView::retranslateUi()
@@ -103,99 +198,4 @@ void MainView::retranslateUi()
     numberInfoItem->setContent(logic->numberExample(exampleNumber));
     currencyInfoItem->setTitle(qtTrId(TextId::CurrencyTitle));
     currencyInfoItem->setContent(logic->currencyExample(exampleNumber));
-}
-
-void MainView::refreshNumberFormatCBox()
-{
-    BusinessLogic *logic = BusinessLogic::instance();
-    numberCBox->clear();
-    numberCBox->addItems(logic->getNumberFormatEndonymList());
-    if (logic->getLcNumeric().left(2) == "ar") {
-        numberCBox->setCurrentIndex(1);
-    } else {
-        numberCBox->setCurrentIndex(0);
-    }
-}
-
-void MainView::refreshRegionButton()
-{
-    regionCItem->setSubtitle(regionName());
-}
-
-QString MainView::regionName()
-{
-    QString region = BusinessLogic::instance()->getRegion();
-    if (regionModel) {
-        return regionModel->getRegionName(region);
-    } else {
-        RegionConf conf;
-        QString name = conf.fastRegionName(region);
-        return name;
-    }
-}
-
-void MainView::regionChangedSlot()
-{
-    BusinessLogic *logic = BusinessLogic::instance();
-    QTimer::singleShot(0, this, SLOT(refreshRegionButton()));
-    if (logic->getRegion().left(2) == "ar") {
-        settingList->addWidget(numberCBox);
-    } else {
-        settingList->removeWidget(numberCBox);
-    }
-}
-
-void MainView::lcTimeChangedSlot()
-{
-    BusinessLogic *logic = BusinessLogic::instance();
-    dateInfoItem->setContent(logic->dateExample());
-    timeInfoItem->setContent(logic->timeExample());
-}
-
-void MainView::lcNumericChangedSlot()
-{
-    BusinessLogic *logic = BusinessLogic::instance();
-    numberInfoItem->setContent(logic->numberExample(exampleNumber));
-}
-
-void MainView::lcMonetaryChangedSlot()
-{
-    BusinessLogic *logic = BusinessLogic::instance();
-    currencyInfoItem->setContent(logic->currencyExample(exampleNumber));
-}
-
-MainView::~MainView()
-{
-}
-
-void MainView::createRegionModel()
-{
-    regionModel = RegionModel::instance();
-}
-
-void MainView::regionCItemClickedSlot()
-{
-    emit refererToChangeWidget(View::Main);
-    changeWidget(View::Region);
-}
-
-void MainView::numberCBoxActivatedSlot(int index)
-{
-    if (index >= 0) {
-        BusinessLogic::instance()->setNumberFormat(index ? BusinessLogic::Arabic : BusinessLogic::Latin);
-    }
-}
-
-QString MainView::title() const
-{
-    return qtTrId(TextId::AppletTitle);
-}
-
-void MainView::lcCollateChangedSlot()
-{
-}
-
-bool MainView::pagePans() const
-{
-    return false;
 }
