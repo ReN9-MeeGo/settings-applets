@@ -12,23 +12,33 @@ Page "Internet connections".
 <!-- UNITS -->
 | unit | start | bytes | functions | unnamed | equal | state |
 |---|---|---|---|---|---|---|
-| internetapplet | d670 | 6072 | 43 |  |  | draft header |
-| internetbrief | ee28 | 296 | 5 |  |  | draft header |
-| internetwidget | ef50 | 4392 | 19 |  |  | draft header |
-| internetknownnetworkswidget | 10078 | 4608 | 20 |  |  | draft header |
-| interneteditorsheet | 11278 | 4952 | 21 |  |  | draft header |
-| internetadvancedsettingswidget | 125d0 | 2344 | 11 |  |  | draft header |
-| newconnectionsheet | 12ef8 | 1840 | 13 |  |  | draft header |
-| advancedsettingssheet | 13628 | 2712 | 13 |  |  | draft header |
+| internetapplet | d670 | 6072 | 43 |  | 43 | source written |
+| internetbrief | ee28 | 296 | 5 |  | 5 | source written |
+| internetwidget | ef50 | 4392 | 19 |  | 19 | source written |
+| internetknownnetworkswidget | 10078 | 4608 | 20 |  | 20 | source written |
+| interneteditorsheet | 11278 | 4952 | 21 |  | 21 | source written |
+| internetadvancedsettingswidget | 125d0 | 2344 | 11 |  | 11 | source written |
+| newconnectionsheet | 12ef8 | 1840 | 13 |  | 13 | source written |
+| advancedsettingssheet | 13628 | 2712 | 13 |  | 13 | source written |
 
-8 units with 27216 bytes; left: 8 units with 27216 bytes. Generated units: 9, all functions equal in 9.
+8 units with 27216 bytes; left: 0 units with 0 bytes. Generated units: 9, all functions equal in 9.
 <!-- /UNITS -->
 
 ## Guesses and facts to keep in mind
 
-- Draft headers: return types marked `// ?`, members and enum values without a moc entry are not known yet.
 - Unit names come from the class names; `_p` for the headers and units of private classes is a guess.
 
 ## Open points
 
-- Scaffold: only the generated units are done. The library has not been linked.
+- Complete: every function equal, .rodata, .data and .data.rel.ro identical, linked. The start-up code differs:
+  the original has the crt objects of the PR1.3 glibc, ours those of the SDK (.text is 28 bytes longer).
+- Only compiled and compared, never run.
+- Guesses: all member and variable names, InternetApplet::Page and ValidationResult (0 to 2) of
+  InternetAccessPointEditorInterface. Parameter names in the slots come from moc.
+- The friend declaration in InternetKnownNetworksWidget is a guess: the applet calls the protected slot
+  editorStartedConnecting().
+- Headers of coninetdui: only what this applet calls has final types, the d_ptr members are placeholders with the right size.
+- Seen in the original: the "cannot save" boxes have Yes and No. AdvancedSettingsSheet accepts OK or Yes,
+  InternetEditorSheet and InternetAdvancedSettingsWidget test Cancel or No. InternetEditorSheet::reject() runs from the
+  destructor. openCreateNewConnection() does not test newConnectionWindow() for null.
+- InternetAdvancedSettingsWidget has no caller in this library.

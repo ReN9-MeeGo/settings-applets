@@ -29,6 +29,11 @@ InternetApplet::InternetApplet()
 {
 }
 
+DcpBrief *InternetApplet::constructBrief(int)
+{
+    return new InternetBrief(0);
+}
+
 InternetApplet::~InternetApplet()
 {
     if (dbusRegistered) {
@@ -203,11 +208,6 @@ InternetAccessPoint InternetApplet::currentInternetAccessPoint()
         }
     }
     return InternetAccessPoint();
-}
-
-DcpBrief *InternetApplet::constructBrief(int)
-{
-    return new InternetBrief(0);
 }
 
 void InternetApplet::connectActivated()

@@ -45,7 +45,7 @@ public slots:
 private slots:
     void registerDBusService();
     void connectionFinished();
-    void connectionError(const QString &error);
+    void connectionError(const QString &);
 
 public:
     void launchEditor(const QString &iap);
