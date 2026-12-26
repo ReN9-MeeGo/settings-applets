@@ -17,20 +17,19 @@ namespace ConnUi {
 static QString createPinCode(const BluetoothDevice &device)
 {
     QString pinCode;
-    if (device.majorClass() != BluetoothDevice::AudioVideo) {
-        QFile file("/dev/urandom");
-        if (file.open(QIODevice::ReadOnly)) {
-            QByteArray bytes = file.read(4);
-            if (bytes.size() == 4) {
-                foreach (uchar byte, bytes) {
-                    char digit = byte % 10 + '0';
-                    pinCode.append(digit);
-                }
-            }
-            file.close();
-        }
-    } else {
+    if (device.majorClass() == BluetoothDevice::AudioVideo) {
         pinCode = "0000";
+        return pinCode;
+    }
+    QFile file("/dev/urandom");
+    if (file.open(QIODevice::ReadOnly)) {
+        QByteArray bytes = file.read(4);
+        if (bytes.size() == 4) {
+            foreach (uchar byte, bytes) {
+                pinCode.append(QChar(uchar(byte % 10 + '0')));
+            }
+        }
+        file.close();
     }
     return pinCode;
 }
