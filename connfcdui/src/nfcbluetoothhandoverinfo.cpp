@@ -35,16 +35,19 @@ NfcBluetoothHandoverInfoPrivate::~NfcBluetoothHandoverInfoPrivate()
 BluetoothDevice NfcBluetoothHandoverInfo::device() const
 {
     NfcBluetoothHandoverInfoPrivate *d = d_ptr;
-    if (!d->device && !d->creating) {
-        d->startCreatingDevice();
+    if (!d->device) {
+        switch (d->creating) {
+        case true: break;
+        default: d->startCreatingDevice();
+        }
     }
     if (d->creating) {
         d->eventLoop.exec();
     }
-    if (d->device) {
-        return *d->device;
+    if (!d->device) {
+        return BluetoothDevice();
     }
-    return BluetoothDevice();
+    return *d->device;
 }
 
 bool NfcBluetoothHandoverInfoPrivate::startCreatingDevice()

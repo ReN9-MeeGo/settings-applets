@@ -44,7 +44,7 @@ bool NdefMessageHandler::isRunningOnForeground() const
 void NdefMessageHandler::forwardData(const QDBusObjectPath &target, const QByteArray &data)
 {
     QDBusInterface handler(d_ptr->service, d_ptr->path.path(), "com.nokia.nfc.NDEFHandler",
-                           d_ptr->busType == "system" ? QDBusConnection::systemBus() : QDBusConnection::sessionBus());
+                           d_ptr->busType != "system" ? QDBusConnection::sessionBus() : QDBusConnection::systemBus());
     QDBusReply<void> reply = handler.call("NDEFData", qVariantFromValue(target), data);
     if (!reply.isValid()) {
         QDBusError error = reply.error();
@@ -53,7 +53,7 @@ void NdefMessageHandler::forwardData(const QDBusObjectPath &target, const QByteA
     }
     if (!(d_ptr->busType == "system")) {
         // bring the application to the front
-        QDBusInterface application(d_ptr->service, "/org/maemo/m", "com.nokia.MApplicationIf",
+        QDBusInterface application(d_ptr->service, QString("/org/maemo/m"), QString("com.nokia.MApplicationIf"),
                                    QDBusConnection::sessionBus());
         application.call(QDBus::NoBlock, "launch");
     }
