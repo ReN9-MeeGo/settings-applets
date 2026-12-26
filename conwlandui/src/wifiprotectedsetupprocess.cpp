@@ -20,29 +20,9 @@ namespace ConnUi {
 static const int WpsTimeout = 120;    // seconds
 static const int PinLength = 8;
 
-void WifiProtectedSetupProcessPrivate::start()
+QString WifiProtectedSetupProcess::pinCode() const
 {
-    switch (method) {
-    case WifiProtectedSetupProcess::PinMethod: {
-        InternetAccessPointFactory factory;
-        InternetAccessPoint iap;
-        iap = factory.create(iapId);
-        iap.setProperty("EAP_SIMPLE_CONFIG_device_password", pinCode);
-        break;
-    }
-    case WifiProtectedSetupProcess::UnknownMethod:
-        errorMessage = "Unknown WPS method";
-        emit error();
-        return;
-    default:
-        break;
-    }
-    if (!QDBusConnection::systemBus().connect("", "/com/nokia/eap/signal", "com.nokia.eap.signal", "wps_success", "as",
-                                              this, SLOT(eapSuccess(QStringList)))) {
-        qWarning("Unable to connect EAP signal handler!");
-        errorMessage = "Signal handler connection failed";
-        emit error();
-    }
+    return d_ptr->pinCode;
 }
 
 // NONMATCHING: the original tests i < pin.size() again when it reads pin[i]. With i != pin.size() in the loop
@@ -79,8 +59,45 @@ void WifiProtectedSetupProcess::setMethod(WifiProtectedSetupProcess::Method meth
     }
 }
 
-WifiProtectedSetupProcessPrivate::~WifiProtectedSetupProcessPrivate()
+void WifiProtectedSetupProcessPrivate::cleanup()
 {
+    if (q_ptr->state() != WifiProtectedSetupProcess::Finished) {
+        QDBusInterface icd(ICD_DBUS_API_INTERFACE, ICD_DBUS_API_PATH, ICD_DBUS_API_INTERFACE, QDBusConnection::systemBus());
+        icd.call(QDBus::NoBlock, ICD_DBUS_API_DISCONNECT_REQ, (uint) ICD_CONNECTION_FLAG_UI_EVENT);
+    }
+    QDBusConnection::systemBus().disconnect("", "/com/nokia/eap/signal", "com.nokia.eap.signal", "wps_success",
+                                            this, SLOT(eapSuccess(QStringList)));
+    iapIds.clear();
+    errorMessage.clear();
+    wpsTimer->stop();
+    secondsTimer->stop();
+    scanDelayTimer->stop();
+}
+
+void WifiProtectedSetupProcessPrivate::scanCompleted()
+{
+    InternetAccessPointFactory factory;
+    InternetAccessPoint iap;
+    int row = 0;
+    int strength = 0;
+    for (; row < connectionModel->rowCount(); ++row) {
+        ScanResult result = connectionModel->connectionsAt(row)[0];
+        QModelIndex index = connectionModel->index(row, ConnectionModel::SignalStrengthColumn);
+        int resultStrength = connectionModel->data(index).toInt();
+        if (result.isSaved() && resultStrength > strength) {
+            QString id = QString::fromAscii(result.id());
+            if (iapIds.contains(id)) {
+                strength = resultStrength;
+                iap = factory.create(result);
+            }
+        }
+    }
+    if (!iap.isValid()) {
+        emit error();
+        return;
+    }
+    connectionProcess->addInternetAccessPoint(iap);
+    emit connectionSelected();
 }
 
 WifiProtectedSetupProcessPrivate::WifiProtectedSetupProcessPrivate(WifiProtectedSetupProcess *q, QString iapId)
@@ -167,30 +184,33 @@ WifiProtectedSetupProcessPrivate::WifiProtectedSetupProcessPrivate(WifiProtected
     machine->setInitialState(initialState);
 }
 
-void WifiProtectedSetupProcessPrivate::scanCompleted()
+void WifiProtectedSetupProcessPrivate::start()
 {
-    InternetAccessPointFactory factory;
-    InternetAccessPoint iap;
-    int row = 0;
-    int strength = 0;
-    for (; row < connectionModel->rowCount(); ++row) {
-        ScanResult result = connectionModel->connectionsAt(row)[0];
-        QModelIndex index = connectionModel->index(row, ConnectionModel::SignalStrengthColumn);
-        int resultStrength = connectionModel->data(index).toInt();
-        if (result.isSaved() && resultStrength > strength) {
-            QString id = QString::fromAscii(result.id());
-            if (iapIds.contains(id)) {
-                strength = resultStrength;
-                iap = factory.create(result);
-            }
-        }
+    switch (method) {
+    case WifiProtectedSetupProcess::PinMethod: {
+        InternetAccessPointFactory factory;
+        InternetAccessPoint iap;
+        iap = factory.create(iapId);
+        iap.setProperty("EAP_SIMPLE_CONFIG_device_password", pinCode);
+        break;
     }
-    if (!iap.isValid()) {
+    case WifiProtectedSetupProcess::UnknownMethod:
+        errorMessage = "Unknown WPS method";
         emit error();
         return;
+    default:
+        break;
     }
-    connectionProcess->addInternetAccessPoint(iap);
-    emit connectionSelected();
+    if (!QDBusConnection::systemBus().connect("", "/com/nokia/eap/signal", "com.nokia.eap.signal", "wps_success", "as",
+                                              this, SLOT(eapSuccess(QStringList)))) {
+        qWarning("Unable to connect EAP signal handler!");
+        errorMessage = "Signal handler connection failed";
+        emit error();
+    }
+}
+
+WifiProtectedSetupProcessPrivate::~WifiProtectedSetupProcessPrivate()
+{
 }
 
 void WifiProtectedSetupProcessPrivate::updateSeconds()
@@ -206,23 +226,8 @@ void WifiProtectedSetupProcessPrivate::connectionFinished()
     cleanup();
 }
 
-void WifiProtectedSetupProcessPrivate::errorHappened()
+WifiProtectedSetupProcess::~WifiProtectedSetupProcess()
 {
-    q_ptr->setState(WifiProtectedSetupProcess::ErrorOccurred);
-    emit q_ptr->error(errorMessage);
-    cleanup();
-}
-
-void WifiProtectedSetupProcessPrivate::wpsTimeout()
-{
-    errorMessage = "WPS timeout";
-    SimpleNotification::show("x-nokia.internet", QString(), qtTrId("qtn_conn_error_ic_failed_network"));
-    emit wpsTimeoutSignal();
-}
-
-QString WifiProtectedSetupProcess::pinCode() const
-{
-    return d_ptr->pinCode;
 }
 
 void WifiProtectedSetupProcess::setPinCode(const QString &pinCode)
@@ -238,29 +243,11 @@ void WifiProtectedSetupProcessPrivate::eapSuccess(const QStringList &ids)
     }
 }
 
-WifiProtectedSetupProcess::~WifiProtectedSetupProcess()
+void WifiProtectedSetupProcessPrivate::wpsTimeout()
 {
-}
-
-void WifiProtectedSetupProcessPrivate::cleanup()
-{
-    if (q_ptr->state() != WifiProtectedSetupProcess::Finished) {
-        QDBusInterface icd(ICD_DBUS_API_INTERFACE, ICD_DBUS_API_PATH, ICD_DBUS_API_INTERFACE, QDBusConnection::systemBus());
-        icd.call(QDBus::NoBlock, ICD_DBUS_API_DISCONNECT_REQ, (uint) ICD_CONNECTION_FLAG_UI_EVENT);
-    }
-    QDBusConnection::systemBus().disconnect("", "/com/nokia/eap/signal", "com.nokia.eap.signal", "wps_success",
-                                            this, SLOT(eapSuccess(QStringList)));
-    iapIds.clear();
-    errorMessage.clear();
-    wpsTimer->stop();
-    secondsTimer->stop();
-    scanDelayTimer->stop();
-}
-
-WifiProtectedSetupProcess::WifiProtectedSetupProcess(QString iapId, QObject *parent)
-    : QObject(parent),
-      d_ptr(new WifiProtectedSetupProcessPrivate(this, iapId))
-{
+    errorMessage = "WPS timeout";
+    SimpleNotification::show("x-nokia.internet", QString(), qtTrId("qtn_conn_error_ic_failed_network"));
+    emit wpsTimeoutSignal();
 }
 
 void WifiProtectedSetupProcess::start()
@@ -268,12 +255,6 @@ void WifiProtectedSetupProcess::start()
     if (!d_ptr->machine->isRunning()) {
         d_ptr->machine->start();
     }
-}
-
-void WifiProtectedSetupProcess::abort()
-{
-    d_ptr->machine->stop();
-    d_ptr->cleanup();
 }
 
 void WifiProtectedSetupProcess::setState(WifiProtectedSetupProcess::State state)
@@ -287,9 +268,28 @@ WifiProtectedSetupProcess::Method WifiProtectedSetupProcess::method() const
     return d_ptr->method;
 }
 
+void WifiProtectedSetupProcessPrivate::errorHappened()
+{
+    q_ptr->setState(WifiProtectedSetupProcess::ErrorOccurred);
+    emit q_ptr->error(errorMessage);
+    cleanup();
+}
+
+void WifiProtectedSetupProcess::abort()
+{
+    d_ptr->machine->stop();
+    d_ptr->cleanup();
+}
+
 WifiProtectedSetupProcess::State WifiProtectedSetupProcess::state() const
 {
     return d_ptr->state;
+}
+
+WifiProtectedSetupProcess::WifiProtectedSetupProcess(QString iapId, QObject *parent)
+    : QObject(parent),
+      d_ptr(new WifiProtectedSetupProcessPrivate(this, iapId))
+{
 }
 
 void WifiProtectedSetupProcess::resetTimer()

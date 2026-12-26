@@ -51,9 +51,11 @@ WLAN security sheets and widgets, used by the WLAN dialogs and the access point 
 
 ## Results
 
-- 600 of 604 functions equal in the linked library (relcmp), 203584 of 206960 bytes. The unit table calls wifiprotectedsetupsheet
-  and wifiprotectedsetupprocess a skeleton or not all equal only because of the functions below; all sources are complete.
+- 600 of 604 functions equal in the linked library (relcmp), 203584 of 206960 bytes. All sources are
+  complete. The unit table shows less for some units ("skeleton", "not all equal"), because it counts functions that call a helper
+  without a name, like a merged QList template, as not equal.
 - `.rodata`, `.data`, `.data.rel.ro` and `.init_array` are identical. `.text` is 12 bytes shorter.
+- symorder: some units have another function order, see `./run conwlandui symorder`. It does not change `.rodata`.
 - mocdata: 39 classes equal; mocdiff: 0 of 56 methods differ; strdiff: 454 strings, 0 missing, 0 extra.
 - moccheck reports WapiCertificateModel, WapiSheet and WifiProtectedSetupProcess, because it does not read enum values that moc
   writes as names. mocdata compares them in the libraries.
@@ -107,7 +109,6 @@ Proven with bisim (`RESULT: equal`), marked NONMATCHING. semcheck finds the same
 - WlanWpaEap::isAutoConnectable is false for tunneled method 0. WLANProperties::Passphrase and WepKey1 are both "wlan_wepkey1".
 - WpaEapSheetPrivate keeps the GTC and MSCHAPv2 user name and password equal by setting each from the other one's signal.
 - WlanConnectionSettingWidget::nameChanged copies the connection name to the SSID only for plain ASCII and at most 32 characters.
-- "qtn_comm_cancel" is used where the other sheets have a conn text.
 
 ## Open points
 
