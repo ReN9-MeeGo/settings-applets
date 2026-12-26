@@ -87,48 +87,7 @@ MWidget *ConnectionListCellCreator::createCell(const QModelIndex &index, MWidget
     QString securityImageName = factory.dataSecurityImageName(configuration);
     int status = values.at(ConnectionModel::StatusColumn).toInt();
     bool active = values.at(ConnectionModel::ActiveConnectionColumn).toBool();
-
-    ConnectionListItem *item;
-    if (securityImageName.isEmpty() && !active && !list->drillDownIconShown) {
-        item = createListItem(recycler, "NormalCell");
-    } else {
-        QString identifier("ImageCell");
-        if (active) {
-            identifier.append("Progress");
-        }
-        if (!securityImageName.isEmpty()) {
-            identifier.append("Security");
-        }
-        if (list->drillDownIconShown) {
-            identifier.append("DrillDown");
-        }
-        item = createListItem(recycler, identifier);
-    }
-    if (!item) {
-        qWarning("ConnectionListCellCreator::createCell couldn't create cell");
-        return item;
-    }
-    item->setTypeImageName(typeImageName);
-    if (!securityImageName.isEmpty()) {
-        item->setSecurityImageName(securityImageName);
-    }
-    if (status == ConnectionModel::Connected && selectionModel) {
-        selectionModel->select(index, QItemSelectionModel::ClearAndSelect);
-    } else if (!selectionModel) {
-        QItemSelectionModel *listSelection = list->q_ptr->selectionModel();
-        if (status == ConnectionModel::Connected && list->selectedResults.isEmpty()) {
-            listSelection->select(index, QItemSelectionModel::ClearAndSelect);
-            list->selectedResults.append(ScanResult(configuration));
-        } else if (!list->selectedResults.isEmpty()) {
-            ScanResult selected = list->selectedResults[0];
-            if (configuration == selected.configuration()) {
-                listSelection->select(index, QItemSelectionModel::ClearAndSelect);
-            }
-        }
-    }
-    item->setLabel(name);
-    updateListItemMode(index, item);
-    return item;
+    ConnectionListItem *item; if (!(securityImageName.isEmpty() && !active && !list->drillDownIconShown)) { QString identifier("ImageCell"); if (active) identifier.append("Progress"); if (!securityImageName.isEmpty()) identifier.append("Security"); if (list->drillDownIconShown) identifier.append("DrillDown"); item = createListItem(recycler, identifier); } else { item = createListItem(recycler, "NormalCell"); } if (!item) { qWarning("ConnectionListCellCreator::createCell couldn't create cell"); return item; } item->setTypeImageName(typeImageName); if (!securityImageName.isEmpty()) item->setSecurityImageName(securityImageName); if (status == ConnectionModel::Connected && selectionModel) { selectionModel->select(index, QItemSelectionModel::ClearAndSelect); } else if (!selectionModel) { QItemSelectionModel *listSelection = list->q_ptr->selectionModel(); if (status == ConnectionModel::Connected && list->selectedResults.isEmpty()) { listSelection->select(index, QItemSelectionModel::ClearAndSelect); list->selectedResults.append(ScanResult(configuration)); } else if (!list->selectedResults.isEmpty()) { ScanResult selected = list->selectedResults[0]; if (configuration == selected.configuration()) listSelection->select(index, QItemSelectionModel::ClearAndSelect); } } item->setLabel(name); updateListItemMode(index, item); return item;
 }
 
 void ConnectionListPrivate::connectionLongTapped(const QModelIndex &proxyIndex, const QPointF &position)
