@@ -29,7 +29,8 @@ void MainView::initWidget()
     layout->setContentsMargins(0, 0, 0, 0);
     setLayout(layout);
 
-    layout->addItem(new TitleWidget(qtTrId(TextId::AppletTitle)));
+    TitleWidget *title = new TitleWidget(qtTrId(TextId::AppletTitle));
+    layout->addItem(title);
 
     MSeparator *divider = new MSeparator(0, Qt::Horizontal);
     divider->setContentsMargins(0, 0, 0, 0);

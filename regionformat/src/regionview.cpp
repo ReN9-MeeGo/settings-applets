@@ -65,14 +65,17 @@ void RegionView::initWidget()
     container->setContentsMargins(0, 0, 0, 0);
     viewport->setContentsMargins(0, 0, 0, 0);
 
-    layout->addItem(new TitleWidget(qtTrId(TextId::RegionViewTitle)));
+    TitleWidget *title = new TitleWidget(qtTrId(TextId::RegionViewTitle));
+    layout->addItem(title);
 
     list = new MList;
     list->setContentsMargins(0, 0, 0, 0);
     list->setObjectName("RegionViewMList");
     list->setStyleName("CommonListInverted");
-    list->setCellCreator(new RegionContentItemCreator);
-    list->setHeaderCreator(new RegionContentHeaderCreator);
+    RegionContentItemCreator *itemCreator = new RegionContentItemCreator;
+    list->setCellCreator(itemCreator);
+    RegionContentHeaderCreator *headerCreator = new RegionContentHeaderCreator();
+    list->setHeaderCreator(headerCreator);
     list->setSelectionMode(MList::SingleSelection);
     RegionModel *model = RegionModel::instance();
     model->setGrouped(true);
@@ -94,7 +97,7 @@ void RegionView::initWidget()
     connect(this, SIGNAL(displayEntered()), this, SLOT(displayEnteredSlot()));
     addHeader();
     connect(list, SIGNAL(itemClicked (QModelIndex)), this, SLOT(onItemClicked (QModelIndex)));
-    list->setIndexDisplayMode(MList::Auto);
+    list->setIndexDisplayMode(MList::Floating);
 }
 
 void RegionView::hideVKB()
@@ -303,9 +306,13 @@ void RegionView::itemAcceptedSlot(const QModelIndex &index)
 
 QModelIndex RegionView::translateModelIndex(const QModelIndex &index)
 {
+    const QAbstractItemModel *target = index.model();
     QList<const MSortFilterProxyModel *> proxies;
     const QAbstractItemModel *model = list->itemModel();
-    for (int i = 0; i < 3 && model != index.model(); i++) {
+    for (int i = 0; i < 3; i++) {
+        if (model == target) {
+            break;
+        }
         const MSortFilterProxyModel *proxy = qobject_cast<const MSortFilterProxyModel *>(model);
         if (!proxy) {
             break;
@@ -313,7 +320,7 @@ QModelIndex RegionView::translateModelIndex(const QModelIndex &index)
         proxies.append(proxy);
         model = proxy->sourceModel();
     }
-    if (model != index.model()) {
+    if (model != target) {
         return QModelIndex();
     }
     if (proxies.isEmpty()) {
