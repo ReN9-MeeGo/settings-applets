@@ -15,7 +15,9 @@ public:
     virtual void updateCell(const QModelIndex &index, MWidget *cell) const;
 };
 
-MWidget *ContentItemCreator::createCell(const QModelIndex &index, MWidgetRecycler &recycler) const
+}
+
+MWidget *CellularAdaptationUI::ContentItemCreator::createCell(const QModelIndex &index, MWidgetRecycler &recycler) const
 {
     MWidget *cell = recycler.take(OperatorItem::staticMetaObject.className());
     if (!cell)
@@ -24,7 +26,7 @@ MWidget *ContentItemCreator::createCell(const QModelIndex &index, MWidgetRecycle
     return cell;
 }
 
-void ContentItemCreator::updateCell(const QModelIndex &index, MWidget *cell) const
+void CellularAdaptationUI::ContentItemCreator::updateCell(const QModelIndex &index, MWidget *cell) const
 {
     TRACE;
     if (!index.isValid())
@@ -35,8 +37,6 @@ void ContentItemCreator::updateCell(const QModelIndex &index, MWidget *cell) con
     item->setIconId(data[1]);
     item->setSpinner(!data[2].isEmpty());
     item->setEnabled(data[3].isEmpty());
-}
-
 }
 
 OperatorList::OperatorList(QGraphicsItem *parent) :
