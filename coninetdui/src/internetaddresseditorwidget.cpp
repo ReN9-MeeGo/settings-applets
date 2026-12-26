@@ -22,7 +22,7 @@ bool InternetAddressEditorWidget::isValid() const
 {
     QMap<QString, QVariant> values = d_ptr->manager->properties();
     bool valid = true;
-    if (values["ipv4_type"].toString() == "STATIC") {
+    if ("STATIC" == values["ipv4_type"].toString()) {
         InternetAddressValidator validator(0);
         QString address = values["ipv4_address"].toString();
         QString gateway = values["ipv4_gateway"].toString();
@@ -55,8 +55,9 @@ bool InternetAddressEditorWidget::isValid() const
     }
     if (!valid) {
         SimpleInformationBanner::show(qtTrId("qtn_conn_error_ic_invalid_ip"));
+        return false;
     }
-    return valid;
+    return true;
 }
 
 InternetAddressEditorWidget::InternetAddressEditorWidget(const InternetAccessPoint &iap)
@@ -145,7 +146,7 @@ void InternetAddressEditorWidgetPrivate::createPropertyEditorManager()
 
     QMap<QString, QVariant> values;
     if (iap.isValid()) {
-        foreach (const QString &property, allProperties) {
+        foreach (QString property, allProperties) {
             values[property] = iap.property(property);
         }
     } else {
@@ -158,7 +159,7 @@ void InternetAddressEditorWidgetPrivate::createPropertyEditorManager()
     if (!manager->propertyValue(AUTOMATIC_DNS).isValid()) {
         manager->setPropertyValue(AUTOMATIC_DNS, true);
     }
-    foreach (const QString &property, addressProperties) {
+    foreach (QString property, addressProperties) {
         if (!manager->propertyValue(property).isValid()) {
             manager->setPropertyValue(property, "0.0.0.0");
         }
@@ -167,7 +168,7 @@ void InternetAddressEditorWidgetPrivate::createPropertyEditorManager()
 
 void InternetAddressEditorWidget::propertyChanged(const QString &property)
 {
-    if (property == ConnectionProperties::Ipv4AddressType || property == AUTOMATIC_DNS) {
+    if (property == ConnectionProperties::Ipv4AddressType || AUTOMATIC_DNS == property) {
         refreshLayout();
     }
 }
