@@ -189,8 +189,9 @@ void CertificatesApplet::settingsChanged(QStringList purposes, int idx)
             else if (!purposes.contains(p->name) && oldPurposes.contains(p->name))
                 removed.append(p->name + suffix);
         }
-        bool domainsChanged = !removed.isEmpty() || purposes.size() != oldPurposes.size();
-        if ((domainsChanged || changed) && (!added.isEmpty() || !removed.isEmpty())) {
+        changed |= !removed.isEmpty() || purposes.size() != oldPurposes.size();
+        if (!changed || (added.isEmpty() && removed.isEmpty()))
+ continue;
             if (!ci->serialize(certificate)) {
                 LOG_ERROR(454, "could not serialize the certificate");
                 return;
@@ -235,7 +236,6 @@ void CertificatesApplet::settingsChanged(QStringList purposes, int idx)
                 ci->m_hidden = 1;
             ci->m_purposes = purposes;
             ci->m_installed = true;
-        }
     }
 }
 
