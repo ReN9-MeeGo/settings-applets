@@ -3,6 +3,7 @@
 
 #include <QByteArray>
 #include <QDebug>
+#include <QHash>
 #include <QList>
 #include <QString>
 #include <QVariant>
@@ -49,6 +50,13 @@ public:
 private:
     ScanResultPrivate *d_ptr;    // 0x4
 };
+
+inline uint qHash(const ScanResult &result)
+{
+    QList<QVariant> data = result.configuration();
+    return qHash(data[0].toString()) ^ data[1].toUInt() ^ qHash(data[2].toString())
+        ^ qHash(data[3].toString()) ^ qHash(data[5].toString());
+}
 
 }
 

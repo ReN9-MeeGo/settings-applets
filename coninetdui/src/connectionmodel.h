@@ -1,18 +1,16 @@
 #ifndef CONNECTIONMODEL_H
 #define CONNECTIONMODEL_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QAbstractTableModel>
 #include <QModelIndex>
 #include <QObject>
 #include <QVariant>
 #include <Qt>
+#include "scanresult.h"
 
 namespace ConnUi {
 
 class InternetAccessPoint;
-class ScanResult;
 
 class ConnectionModelPrivate;
 
@@ -51,14 +49,15 @@ public slots:
     void removeRow(int idx);
 
 public:
-    void unsetActiveConnection(const ScanResult &, bool);    // ?
-    void connectionsAt(int) const;    // ?
+    void unsetActiveConnection(const ScanResult &, bool);
+    QList<ScanResult> connectionsAt(int row) const;
     void setActiveConnection(const ScanResult &, InternetAccessPoint &);
     bool isScanning() const;
     void filterNewConnection(bool);
 
 private:
-    ConnectionModelPrivate *d_ptr;
+    friend class ConnectionModelPrivate;
+    ConnectionModelPrivate *d_ptr;    // 0x8
 };
 
 }
