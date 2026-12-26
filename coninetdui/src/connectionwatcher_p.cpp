@@ -113,7 +113,6 @@ void ConnectionWatcherPrivate::sendStateRequest()
     dispatcher->callAsynchronous(ICD_DBUS_API_STATE_REQ, uint(ICD_CONNECTION_FLAG_UI_EVENT));
 }
 
-// NONMATCHING: r4 and r5 swapped
 // NONMATCHING: r4 and r5 are swapped
 void ConnectionWatcherPrivate::signalReceived(const QString &interface, const QString &signal, const QList<QVariant> &args)
 {

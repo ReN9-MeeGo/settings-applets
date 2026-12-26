@@ -85,6 +85,15 @@ QString InternetAccessPointPrivate::type() const
     return "";
 }
 
+int InternetAccessPointPrivate::priority() const
+{
+    QVariant priority = property("priority");
+    if (priority.isValid()) {
+        return priority.toInt();
+    }
+    return 0;
+}
+
 QVariant InternetAccessPointPrivate::property(const QString &key) const
 {
     QString realKey = aliases.value(key);
@@ -161,32 +170,12 @@ void InternetAccessPointPrivate::disconnect()
     }
 }
 
-int InternetAccessPointPrivate::priority() const
-{
-    QVariant priority = property("priority");
-    if (priority.isValid()) {
-        return priority.toInt();
-    }
-    return 0;
-}
-
 InternetAccessPointPrivate::~InternetAccessPointPrivate()
 {
     if (ownSettings) {
         delete settings;
         settings = 0;
     }
-}
-
-QString InternetAccessPointPrivate::id() const
-{
-    if (settings) {
-        return iapId;
-    }
-    if (data.size() == 6 && !data.at(5).toString().isEmpty()) {
-        return data.at(5).toString();
-    }
-    return QString();
 }
 
 void InternetAccessPointPrivate::connect()
@@ -210,6 +199,17 @@ QMap<QString, QVariant> InternetAccessPointPrivate::properties() const
         properties[key] = settings->get(key);
     }
     return properties;
+}
+
+QString InternetAccessPointPrivate::id() const
+{
+    if (settings) {
+        return iapId;
+    }
+    if (data.size() == 6 && !data.at(5).toString().isEmpty()) {
+        return data.at(5).toString();
+    }
+    return QString();
 }
 
 void InternetAccessPointPrivate::setProperty(const QString &key, const QVariant &value)

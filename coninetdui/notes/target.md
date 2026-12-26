@@ -38,7 +38,7 @@ Access point and connection classes, used by the internet applet, conwlandui and
 | switchwlanonconfirmation | 4e0ae27c | 952 | 11 |  | 11 | source written |
 | changetomanualdialog | 4e0ae634 | 680 | 8 |  | 8 | source written |
 | scanresult_p | 4e0ae8dc | 5096 | 22 | 1 | 22 | source written |
-| internetaccesspoint_p | 4e0afcc4 | 13752 | 25 |  | 24 | source, not all equal |
+| internetaccesspoint_p | 4e0afcc4 | 13752 | 25 |  | 25 | source written |
 | icdscanresultprovider | 4e0b327c | 9096 | 20 |  | 20 | source written |
 | settingsscanresultprovider | 4e0b5604 | 2304 | 8 |  | 8 | source written |
 | internetstatisticsreporter_p | 4e0b5f04 | 2508 | 10 |  | 10 | source written |
