@@ -13,7 +13,7 @@ class SatellitePositioningContainer : public MContainer    // sizeof 0x6c
     Q_OBJECT
 
 public:
-    explicit SatellitePositioningContainer(QGraphicsItem *);
+    explicit SatellitePositioningContainer(QGraphicsItem *parent = 0);
     virtual ~SatellitePositioningContainer();
     virtual void createContent();    // ?
 

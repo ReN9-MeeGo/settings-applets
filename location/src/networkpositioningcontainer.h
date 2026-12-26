@@ -13,7 +13,7 @@ class NetworkPositioningContainer : public MContainer    // sizeof 0x4c
     Q_OBJECT
 
 public:
-    explicit NetworkPositioningContainer(QGraphicsItem *);
+    explicit NetworkPositioningContainer(QGraphicsItem *parent = 0);
     virtual ~NetworkPositioningContainer();
     virtual void createContent();    // ?
 

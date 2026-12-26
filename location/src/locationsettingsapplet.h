@@ -1,8 +1,6 @@
 #ifndef LOCATIONSETTINGSAPPLET_H
 #define LOCATIONSETTINGSAPPLET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <DcpAppletIf>
 #include <QObject>
 #include <QPointer>
@@ -11,28 +9,30 @@
 
 class DcpBrief;
 class DcpStylableWidget;
+class LocationSettingsBrief;
+class LocationSettingsWidget;
 class MAction;
 
-class LocationSettingsApplet : public QObject, public DcpAppletIf
+class LocationSettingsApplet : public QObject, public DcpAppletIf    // sizeof 0x18
 {
     Q_OBJECT
     Q_INTERFACES(DcpAppletIf)
 
 public:
-    virtual ~LocationSettingsApplet() {}
     virtual void init();
-    virtual DcpStylableWidget *constructStylableWidget(int);
-    virtual void pageMain();    // ?
+    virtual DcpStylableWidget *constructStylableWidget(int widgetId);
+    virtual LocationSettingsWidget *pageMain();
     virtual QString title() const;
-    virtual QVector <MAction *> viewMenuItems();
-    virtual DcpBrief *constructBrief(int);
+    virtual QVector<MAction *> viewMenuItems();
+    virtual DcpBrief *constructBrief(int partId);
 
 private slots:
     void activate();
 
 private:
-    QPointer<QObject> member_c;    // 0xc, real type unknown
-    // members: see notes
+    QPointer<LocationSettingsWidget> m_mainWidget;    // 0xc, never set
+    void *m_unused;                                   // 0x10, never set
+    LocationSettingsBrief *m_brief;                   // 0x14
 };
 
 #endif

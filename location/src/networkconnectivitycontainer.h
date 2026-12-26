@@ -13,7 +13,7 @@ class NetworkConnectivityContainer : public MContainer    // sizeof 0x3c
     Q_OBJECT
 
 public:
-    explicit NetworkConnectivityContainer(QGraphicsItem *);
+    explicit NetworkConnectivityContainer(QGraphicsItem *parent = 0);
     virtual ~NetworkConnectivityContainer();
     virtual void createContent();    // ?
 
