@@ -6,3 +6,5 @@ UNITS_END := 0x27744
 MOC_START := 0x263a0
 SHARED := ../common-cellular
 SONAME := libdatacounterdialog.so.1
+EXTRA := datacounters
+AFTER_storageif := datacounters

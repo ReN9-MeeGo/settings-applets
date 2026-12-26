@@ -1,21 +1,31 @@
 #ifndef SIMCONTAINER_H
 #define SIMCONTAINER_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <MWidgetController>
+#include <QPointer>
 #include <QString>
+#include "drilldownlistitem.h"
+#include "infowidget.h"
+#include "settingsitem.h"
 
 class MWidget;
+class QGraphicsLinearLayout;
 
+// The items of the page; an item is created when it is shown for the first time.
 class SimContainer : public MWidgetController    // sizeof 0x34
 {
     Q_OBJECT
 
 public:
-    explicit SimContainer(MWidget *);
+    explicit SimContainer(MWidget *parent = 0);
     virtual ~SimContainer();
-    virtual void retranslateUi();
+
+    void showErrorItem(const QString &text);
+    void showActivateSimItem(bool show);
+    void showUnlockSimItem(bool show);
+    void showPinRequestItem(bool show);
+    void setPinRequestState(bool enabled);
+    bool pinSwitchState();
 
 signals:
     void activationRequested();
@@ -23,18 +33,19 @@ signals:
     void pinRequestToggled(bool);
     void changePinRequested();
 
-public:
-    void showErrorItem(const QString &);    // ?
-    void showActivateSimItem(bool);    // ?
-    void showUnlockSimItem(bool);    // ?
-    void showPinRequestItem(bool);    // ?
-    void setPinRequestState(bool);
-    void pinSwitchState();    // ?
-    void removeItem(MWidget *);    // ?
-    void itemIndex(MWidget *);    // ?
+protected:
+    virtual void retranslateUi();
 
 private:
-    // members: see notes
+    void removeItem(MWidget *item);
+    int itemIndex(MWidget *item);
+
+    QPointer<InfoWidget> m_errorItem;             // 0x1c
+    QPointer<DrillDownListItem> m_activateItem;   // 0x20
+    QPointer<DrillDownListItem> m_unlockItem;     // 0x24
+    QPointer<DrillDownListItem> m_changePinItem;  // 0x28
+    QPointer<SettingsItem> m_pinRequestItem;      // 0x2c
+    QGraphicsLinearLayout *m_layout;              // 0x30
 };
 
 #endif

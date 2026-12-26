@@ -1,24 +1,27 @@
 #ifndef DATACOUNTERWIDGET_H
 #define DATACOUNTERWIDGET_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <DcpWidget>
+#include <QHash>
 #include <QString>
 #include <QVariant>
 
+class CallTimersContainer;
 class CounterContainer;
 class DataCounterValue;
-class QGraphicsWidget;
+class MLabel;
+class MLinearLayoutPolicy;
+class StorageIf;
 
+// Page with the call timers and the data counters.
 class DataCounterWidget : public DcpWidget    // sizeof 0x34
 {
     Q_OBJECT
 
 public:
-    DataCounterWidget(bool, QGraphicsWidget *);
+    DataCounterWidget(bool showTitle, QGraphicsWidget *parent = 0);
     virtual ~DataCounterWidget();
-    virtual void retranslateUi();
+
     virtual bool back();
 
 signals:
@@ -32,15 +35,21 @@ private slots:
     void warningSwitchToggled(bool state);
     void valueChanged(int key, QVariant value);
 
-public:
-    void initContainer(CounterContainer *);    // ?
-    void updateWarningPeriodUi(CounterContainer *, const DataCounterValue *);    // ?
-    void localDateString(const QString &);    // ?
-    void currentGenericDate();    // ?
-    void storage();    // ?
+protected:
+    virtual void retranslateUi();
 
 private:
-    // members: see notes
+    void initContainer(CounterContainer *container);
+    void updateWarningPeriodUi(CounterContainer *container, const DataCounterValue *limit);
+    QString localDateString(const QString &date);
+    QString currentGenericDate();
+    StorageIf *storage();
+
+    MLinearLayoutPolicy *m_policy;                 // 0x20
+    CallTimersContainer *m_callTimers;             // 0x24
+    QHash<int, CounterContainer *> m_containers;   // 0x28, by CounterContainer::Type
+    StorageIf *m_storage;                          // 0x2c
+    MLabel *m_title;                               // 0x30
 };
 
 #endif

@@ -1,12 +1,25 @@
 #ifndef STORAGEKEYS_H
 #define STORAGEKEYS_H
 
-// DRAFT made by tools/genheaders.py. Values are unknown, class or namespace too.
+namespace StorageKeys {
 
-class StorageKeys
-{
-public:
-    enum KeyId { KeyId_0 };
+// Names after the constants of datacountersettings.h that StorageIf maps them to.
+enum KeyId {
+    RoamingPermission,
+    RestrictedMode,
+    RestrictedModeRoaming,
+    HomeTxBytes,
+    HomeRxBytes,
+    HomePeriod,
+    HomePeriodUi,
+    HomeLastReset,
+    RoamingTxBytes,
+    RoamingRxBytes,
+    RoamingPeriod,
+    RoamingPeriodUi,
+    RoamingLastReset
 };
+
+}
 
 #endif

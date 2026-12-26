@@ -1,25 +1,29 @@
 #ifndef CALLTIMERSCONTAINER_H
 #define CALLTIMERSCONTAINER_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <CellularQt/CallTimers>
 #include <MContainer>
 #include <QDateTime>
 
+class MButton;
+class MGConfItem;
+class MWidgetController;
+class SettingsItem;
+
 using namespace Cellular;
 
-class QGraphicsItem;
-
+// Duration of the calls, with a button to clear it.
 class CallTimersContainer : public MContainer    // sizeof 0x40
 {
     Q_OBJECT
 
 public:
-    explicit CallTimersContainer(QGraphicsItem *);
+    explicit CallTimersContainer(QGraphicsItem *parent);
     virtual ~CallTimersContainer() {}
+
+protected:
     virtual void retranslateUi();
-    virtual void resetWidget();    // ?
+    virtual MWidgetController *resetWidget();
 
 private slots:
     void updateTimers();
@@ -28,13 +32,18 @@ private slots:
     void clearTimersAccepted();
     void resetDateChanged();
 
-public:
-    void createContent();    // ?
-
 private:
-    void *unknown_1c[8];    // 0x1c
-    QDateTime member_3c;    // 0x3c
-    // members: see notes
+    void createContent();
+
+    void *m_unused;                // 0x1c, never read or written
+    SettingsItem *m_dialled;       // 0x20
+    SettingsItem *m_received;      // 0x24
+    SettingsItem *m_all;           // 0x28
+    SettingsItem *m_resetItem;     // 0x2c
+    MButton *m_resetButton;        // 0x30
+    CallTimers *m_timers;          // 0x34
+    MGConfItem *m_resetDateConf;   // 0x38
+    QDateTime m_resetDate;         // 0x3c
 };
 
 #endif
