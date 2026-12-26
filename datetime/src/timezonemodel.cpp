@@ -161,20 +161,41 @@ QString TimeZoneModel::timeZoneSubtitle(QString timezone)
     return QString();
 }
 
+QString TimeZoneModel::toGmt(int offset) const
+{
+    return gmtCacher->toGmt(offset);
+}
+
 QString TimeZoneModel::subtitleStr(int row) const
 {
     return subtitleStr(regions[row].name, regions[row].city);
 }
 
-QString TimeZoneModel::toGmt(int offset) const
+TimeZoneModel *TimeZoneModel::instance()
 {
-    return gmtCacher->toGmt(offset);
+    static TimeZoneModel model;
+    model.setObjectName("TimeZoneModel");
+    return &model;
 }
 
 QString TimeZoneModel::filterStr(int row) const
 {
     int offset = regions[row].city.timeZoneTotalOffset(QDateTime::currentDateTimeUtc());
     return gmtCacher->toFilter(offset) % " " % names[row];
+}
+
+QString TimeZoneModel::subtitleStr(const QString &name, const MCity &city) const
+{
+    return toGmt(city.timeZoneTotalOffset(QDateTime::currentDateTimeUtc())) % " " % name;
+}
+
+TimeZoneModel::TimeZoneModel(QObject *parent) :
+    MAbstractItemModel(parent),
+    gmtCacher(new GmtCacher)
+{
+    settings = Settings::instance();
+    connect(settings, SIGNAL(localeChanged()), this, SLOT(retranslateList()));
+    QTimer::singleShot(300, this, SLOT(populateModel()));
 }
 
 QString TimeZoneModel::subtitleFromCityDb(const QString &timezone, MCity &city)
@@ -193,6 +214,11 @@ QString TimeZoneModel::subtitleFromCityDb(const QString &timezone, MCity &city)
     }
     city = cities[0];
     return name;
+}
+
+TimeZoneModel::~TimeZoneModel()
+{
+    delete gmtCacher;
 }
 
 void TimeZoneModel::populateModel()
@@ -240,32 +266,6 @@ void TimeZoneModel::populateModel()
     timestamp("populate_timezonemodel_stop");
 }
 
-QString TimeZoneModel::subtitleStr(const QString &name, const MCity &city) const
-{
-    return toGmt(city.timeZoneTotalOffset(QDateTime::currentDateTimeUtc())) % " " % name;
-}
-
-TimeZoneModel::TimeZoneModel(QObject *parent) :
-    MAbstractItemModel(parent),
-    gmtCacher(new GmtCacher)
-{
-    settings = Settings::instance();
-    connect(settings, SIGNAL(localeChanged()), this, SLOT(retranslateList()));
-    QTimer::singleShot(300, this, SLOT(populateModel()));
-}
-
-TimeZoneModel::~TimeZoneModel()
-{
-    delete gmtCacher;
-}
-
-TimeZoneModel *TimeZoneModel::instance()
-{
-    static TimeZoneModel model;
-    model.setObjectName("TimeZoneModel");
-    return &model;
-}
-
 void TimeZoneModel::fillBuckets()
 {
     timestamp("fill_buckets_start");
@@ -273,18 +273,6 @@ void TimeZoneModel::fillBuckets()
         buckets->setItems(names);
     }
     timestamp("fill_buckets_stop");
-}
-
-void TimeZoneModel::doRetranslateList()
-{
-    delete buckets;
-    delete gmtCacher;
-    gmtCacher = new GmtCacher;
-    names.clear();
-    regions.clear();
-    rows.clear();
-    populateModel();
-    reset();
 }
 
 void TimeZoneModel::constructCityDb()
@@ -297,6 +285,18 @@ void TimeZoneModel::constructCityDb()
 void TimeZoneModel::updateData(const QModelIndex &first, const QModelIndex &last)
 {
     emit dataChanged(first, last);
+}
+
+void TimeZoneModel::doRetranslateList()
+{
+    delete buckets;
+    delete gmtCacher;
+    gmtCacher = new GmtCacher;
+    names.clear();
+    regions.clear();
+    rows.clear();
+    populateModel();
+    reset();
 }
 
 void TimeZoneModel::retranslateList()

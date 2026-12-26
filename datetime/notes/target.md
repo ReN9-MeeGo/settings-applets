@@ -13,7 +13,7 @@ Page "Date and time".
 <!-- UNITS -->
 | unit | start | bytes | functions | unnamed | equal | state |
 |---|---|---|---|---|---|---|
-| timezonemodel | 145fc | 27752 | 56 |  | 55 | source, not all equal |
+| timezonemodel | 145fc | 27752 | 56 |  | 56 | source written |
 | settings | 1b264 | 11940 | 34 |  | 34 | source written |
 | autosyncbutton | 1e108 | 4212 | 17 | 1 | 17 | source written |
 | dateview | 1f17c | 5128 | 33 | 1 | 33 | source written |
@@ -46,7 +46,7 @@ Page "Date and time".
 ## Forms that matter for equal code
 
 - `-fno-strict-overflow`, as in regionformat.
-- The function order of timezonemodel: with another order QVector<tRegionData>::realloc gets one store in another place.
+- The function order of timezonemodel: with another order QVector<tRegionData>::realloc gets one store in another place. The same happens when a header gets new declarations (seen with toLocalizedNumbers in include/compat/mlocale.h): search for another order then.
 - TimeZoneModel::itemData: two separate tests of the row, then an `if` for each role.
 - QStringBuilder (`%`) where the original appends without temporaries.
 - Applet::title picks the id in a switch with the order TimeZone, Date, Time.
