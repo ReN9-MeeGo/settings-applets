@@ -11,7 +11,7 @@ M_LIBRARY
 
 Q_EXPORT_PLUGIN2(simapplet, SimApplet)
 
-SimWidget *SimApplet::pageMain()
+DcpWidget *SimApplet::pageMain()
 {
     TRACE;
     if (m_widget.isNull())

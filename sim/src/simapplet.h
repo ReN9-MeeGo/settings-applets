@@ -23,7 +23,7 @@ public:
 
     virtual void init();
     virtual DcpWidget *constructWidget(int widgetId);
-    virtual SimWidget *pageMain();
+    virtual DcpWidget *pageMain();
     virtual QString title() const;
     virtual QVector<MAction *> viewMenuItems() { return QVector<MAction *>(); }
     virtual DcpBrief *constructBrief(int partId);

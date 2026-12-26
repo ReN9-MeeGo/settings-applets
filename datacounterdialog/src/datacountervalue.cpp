@@ -36,15 +36,15 @@ DataCounterValue &DataCounterValue::operator=(const QVariant &value)
     return *this;
 }
 
-DataCounterValue &DataCounterValue::operator=(const unsigned long long &bytes)
-{
-    m_bytes = bytes;
-    return *this;
-}
-
 DataCounterValue &DataCounterValue::operator=(const DataCounterValue &other)
 {
     if (this != &other)
         m_bytes = other.m_bytes;
+    return *this;
+}
+
+DataCounterValue &DataCounterValue::operator=(const unsigned long long &bytes)
+{
+    m_bytes = bytes;
     return *this;
 }
