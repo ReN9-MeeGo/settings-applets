@@ -21,47 +21,6 @@ public:
     ConnectivitySettings *q_ptr;    // 0xc
 };
 
-inline ConnectivitySettingsPrivate::ConnectivitySettingsPrivate(ConnectivitySettings::Type type, const QString &id,
-                                                                ConnectivitySettings *q)
-    : id(id),
-      type(type),
-      q_ptr(q)
-{
-    if (id.isEmpty()) {
-        context = conn_settings_open((ConnSettingsType)type, 0);
-    } else {
-        context = conn_settings_open((ConnSettingsType)type, id.toUtf8().constData());
-    }
-    if (!context) {
-        qWarning() << "Failed to open connsettings for " << id;
-    }
-    if (!conn_settings_add_notify(context, notify, this)) {
-        qWarning("Unable to add notify for connectivity settings");
-    }
-}
-
-ConnectivitySettings::ConnectivitySettings(Type type)
-    : QObject(),
-      d_ptr(new ConnectivitySettingsPrivate(type, QString(), this))
-{
-}
-
-ConnectivitySettings::ConnectivitySettings(Type type, const QString &id)
-    : QObject(),
-      d_ptr(new ConnectivitySettingsPrivate(type, id, this))
-{
-}
-
-ConnectivitySettings::~ConnectivitySettings()
-{
-    if (d_ptr->context) {
-        conn_settings_del_notify(d_ptr->context);
-        conn_settings_close(d_ptr->context);
-        d_ptr->context = 0;
-    }
-    delete d_ptr;
-}
-
 QVariant ConnectivitySettings::get(const QString &key) const
 {
     ConnSettingsValue *value = conn_settings_get(d_ptr->context, key.toUtf8().constData());
@@ -126,6 +85,120 @@ QVariant ConnectivitySettings::get(const QString &key) const
     }
     conn_settings_value_destroy(value);
     return result;
+}
+
+void ConnectivitySettings::remove()
+{
+    if (conn_settings_remove(d_ptr->context)) {
+        qWarning("Unable to remove IAP %s", d_ptr->id.toUtf8().constData());
+    }
+}
+
+QStringList ConnectivitySettings::getAllKeys() const
+{
+    QStringList result;
+    if (d_ptr->context) {
+        char **keys = conn_settings_list_keys(d_ptr->context);
+        if (keys) {
+            for (int i = 0; keys[i]; i++) {
+                result.append(keys[i]);
+                free(keys[i]);
+            }
+            free(keys);
+        }
+    }
+    return result;
+}
+
+ConnectivitySettings::ConnectivitySettings(Type type)
+    : QObject(),
+      d_ptr(new ConnectivitySettingsPrivate(type, QString(), this))
+{
+}
+
+QVariant ConnectivitySettingsPrivate::convertList(const QVariantList &list) const
+{
+    if (list.isEmpty()) {
+        return list;
+    }
+    switch (list.at(0).type()) {
+    case QVariant::Int:
+    case QVariant::UInt: {
+        QByteArray bytes;
+        foreach (QVariant value, list) {
+            unsigned char byte = value.toInt();
+            if ((value.type() != QVariant::Int && value.type() != QVariant::UInt) || byte != value.toInt()) {
+                return list;
+            }
+            bytes.append(byte);
+        }
+        return bytes;
+    }
+    case QVariant::String: {
+        QStringList strings;
+        foreach (QVariant value, list) {
+            if (value.type() != QVariant::String) {
+                return list;
+            }
+            strings.append(value.toString());
+        }
+        return strings;
+    }
+    default:
+        return list;
+    }
+}
+
+void ConnectivitySettingsPrivate::notify(ConnSettingsType type, const char *, const char *key, ConnSettingsValue *,
+                                         void *userData)
+{
+    ConnectivitySettingsPrivate *d = static_cast<ConnectivitySettingsPrivate *>(userData);
+    if (d && d->type == (ConnectivitySettings::Type)type) {
+        emit d->q_ptr->valueChanged(key);
+    }
+}
+
+inline ConnectivitySettingsPrivate::ConnectivitySettingsPrivate(ConnectivitySettings::Type type, const QString &id,
+                                                                ConnectivitySettings *q)
+    : id(id),
+      type(type),
+      q_ptr(q)
+{
+    if (id.isEmpty()) {
+        context = conn_settings_open((ConnSettingsType)type, 0);
+    } else {
+        context = conn_settings_open((ConnSettingsType)type, id.toUtf8().constData());
+    }
+    if (!context) {
+        qWarning() << "Failed to open connsettings for " << id;
+    }
+    if (!conn_settings_add_notify(context, (ConnSettingsNotifyFunc *)notify, this)) {
+        qWarning("Unable to add notify for connectivity settings");
+    }
+}
+
+ConnectivitySettings::ConnectivitySettings(Type type, const QString &id)
+    : QObject(),
+      d_ptr(new ConnectivitySettingsPrivate(type, id, this))
+{
+}
+
+ConnectivitySettings::~ConnectivitySettings()
+{
+    if (d_ptr->context) {
+        conn_settings_del_notify(d_ptr->context);
+        conn_settings_close(d_ptr->context);
+        d_ptr->context = 0;
+    }
+    delete d_ptr;
+}
+
+bool ConnectivitySettings::idExists(const QString &id)
+{
+    if (d_ptr->id.isEmpty()) {
+        return conn_settings_id_exists((ConnSettingsType)d_ptr->type, id.toUtf8().data());
+    }
+    return get(id).isValid();
 }
 
 ConnectivitySettings::Error ConnectivitySettings::set(const QString &key, QVariant value)
@@ -203,14 +276,6 @@ ConnectivitySettings::Error ConnectivitySettings::set(const QString &key, QVaria
     return NotSupported;
 }
 
-bool ConnectivitySettings::idExists(const QString &id)
-{
-    if (d_ptr->id.isEmpty()) {
-        return conn_settings_id_exists((ConnSettingsType)d_ptr->type, id.toUtf8().data());
-    }
-    return get(id).isValid();
-}
-
 QStringList ConnectivitySettings::getAllIds() const
 {
     QStringList result;
@@ -223,71 +288,6 @@ QStringList ConnectivitySettings::getAllIds() const
         free(ids);
     }
     return result;
-}
-
-QStringList ConnectivitySettings::getAllKeys() const
-{
-    QStringList result;
-    if (d_ptr->context) {
-        char **keys = conn_settings_list_keys(d_ptr->context);
-        if (keys) {
-            for (int i = 0; keys[i]; i++) {
-                result.append(keys[i]);
-                free(keys[i]);
-            }
-            free(keys);
-        }
-    }
-    return result;
-}
-
-void ConnectivitySettings::remove()
-{
-    if (conn_settings_remove(d_ptr->context)) {
-        qWarning("Unable to remove IAP %s", d_ptr->id.toUtf8().constData());
-    }
-}
-
-void ConnectivitySettingsPrivate::notify(ConnSettingsType type, const char *, const char *key, ConnSettingsValue *,
-                                         void *userData)
-{
-    ConnectivitySettingsPrivate *d = static_cast<ConnectivitySettingsPrivate *>(userData);
-    if (d && d->type == (ConnectivitySettings::Type)type) {
-        emit d->q_ptr->valueChanged(key);
-    }
-}
-
-QVariant ConnectivitySettingsPrivate::convertList(const QVariantList &list) const
-{
-    if (list.isEmpty()) {
-        return list;
-    }
-    switch (list.at(0).type()) {
-    case QVariant::Int:
-    case QVariant::UInt: {
-        QByteArray bytes;
-        foreach (QVariant value, list) {
-            unsigned char byte = value.toInt();
-            if ((value.type() != QVariant::Int && value.type() != QVariant::UInt) || byte != value.toInt()) {
-                return list;
-            }
-            bytes.append(byte);
-        }
-        return bytes;
-    }
-    case QVariant::String: {
-        QStringList strings;
-        foreach (QVariant value, list) {
-            if (value.type() != QVariant::String) {
-                return list;
-            }
-            strings.append(value.toString());
-        }
-        return strings;
-    }
-    default:
-        return list;
-    }
 }
 
 }

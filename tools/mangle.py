@@ -202,6 +202,8 @@ _OPEN = set('NIFX')
 
 def _skip_name(s, i):
     """Index after one <unqualified-name> (+ template args) starting at s[i]."""
+    if s[i] == 'L' and s[i + 1].isdigit():      # static function of a namespace
+        i += 1
     if s[i].isdigit():
         j = i
         while s[j].isdigit():

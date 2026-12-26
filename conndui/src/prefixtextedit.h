@@ -1,46 +1,28 @@
 #ifndef PREFIXTEXTEDIT_H
 #define PREFIXTEXTEDIT_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
-#include "connduicommon_export.h"
 #include <MTextEdit>
-#include <QObject>
-#include <QString>
-
-class QGraphicsItem;
+#include "connduicommon_export.h"
 
 namespace ConnUi {
 
-class PrefixTextEditPrivate : public QObject
-{
-    Q_OBJECT
+class PrefixTextEditPrivate;
 
-public:
-    virtual ~PrefixTextEditPrivate();
-
-public slots:
-    void updateTextLeftMargin();
-
-private:
-    // members: see notes
-};
-
-class CONNDUICOMMON_EXPORT PrefixTextEdit : public MTextEdit
+class CONNDUICOMMON_EXPORT PrefixTextEdit : public MTextEdit    // sizeof 0x20
 {
     Q_OBJECT
     Q_PROPERTY(QString prefix READ prefix WRITE setPrefix)
 
 public:
-    explicit PrefixTextEdit(QGraphicsItem *);
+    explicit PrefixTextEdit(QGraphicsItem *parent = 0);
     virtual ~PrefixTextEdit();
 
-public:
-    void setPrefix(const QString &);
+    void setPrefix(const QString &prefix);
     QString prefix() const;
 
 private:
-    // members: see notes
+    friend class PrefixTextEditPrivate;
+    PrefixTextEditPrivate *d_ptr;    // 0x1c
 };
 
 }

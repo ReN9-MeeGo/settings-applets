@@ -8,11 +8,17 @@ namespace ConnUi {
 class DividerHeaderPrivate
 {
 public:
-    DividerHeaderPrivate() : label(0), layout(0) {}
+    DividerHeaderPrivate();
 
     MLabel *label;
     QGraphicsLinearLayout *layout;    // 0x4
 };
+
+DividerHeaderPrivate::DividerHeaderPrivate()
+    : label(0),
+      layout(0)
+{
+}
 
 DividerHeader::DividerHeader(QString title, QGraphicsItem *parent)
     : MWidgetController(parent),

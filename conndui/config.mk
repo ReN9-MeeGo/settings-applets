@@ -8,7 +8,8 @@ NAMESPACE := ConnUi
 SONAME := libconndui.so.0
 IMAGEBASE := 0x4e188000
 SDKHDRS = $(I)/conndui
-XINC = -I$(I)/connsettings
+XINC = -I$(I)/connsettings -I$(Q)/QtVersit -I$(I)/dbus-1.0 -I$(SYSROOT)/usr/lib/dbus-1.0/include -I$(I)/glib-2.0 \
+       -I$(SYSROOT)/usr/lib/glib-2.0/include
 XFLAGS := -fno-exceptions -fvisibility=hidden -fvisibility-inlines-hidden
 XDEFS := -DCONNDUICOMMON_LIBRARY
 EXPORT := CONNDUICOMMON_EXPORT
