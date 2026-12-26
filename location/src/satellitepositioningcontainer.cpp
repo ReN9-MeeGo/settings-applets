@@ -16,6 +16,17 @@
 
 M_REGISTER_WIDGET(SatellitePositioningContainer)
 
+void SatellitePositioningContainer::buildLandscapeLayout()
+{
+    qDebug() << "SatellitePositioningContainer::buildlandscapeLayout" << "\n";
+}
+
+void SatellitePositioningContainer::onLocationSettingsButtonCurrentIndexChanged(int index)
+{
+    qDebug() << "SatellitePositioningContainer::onLocationSettingsButtonCurrentIndexChanged( index = " << index
+             << " )  QObject::sender() = " << QObject::sender() << "\n";
+}
+
 void SatellitePositioningContainer::onPairNewDeviceDone(QString address, QString name)
 {
     qDebug() << "SatellitePositioningContainer::onPairNewDeviceDone(" << "address = " << address
@@ -149,16 +160,20 @@ void SatellitePositioningContainer::onLocationSettingsButtonActivated(int index)
     }
 }
 
-void SatellitePositioningContainer::onPairNewDeviceButtonClicked()
+void SatellitePositioningContainer::init()
 {
-    qDebug() << "SatellitePositioningContainer::onPairNewDeviceButtonClic ked" << "\n";
-    qDebug() << "SatellitePositioningContainer::onPairNewDeviceButtonClicked systemBus.call(" << m_searchMessage << ")" << "\n";
-    m_systemBus.call(m_searchMessage);
-}
+    // The braces are missing in the original too: the messages come always.
+    if (!m_systemBus.isConnected())
+        QDBusMessage();
+    qDebug() << "Cannot connect to the D-Bus system bus.";
+    qWarning() << "Cannot connect to the D-Bus system bus.";
 
-void SatellitePositioningContainer::onLocationSettingsChanged(QString key)
-{
-    qDebug() << "SatellitePositioningContainer::onLocationSettingsChanged( key = " << key << ")" << "\n";
+    qDebug() << "SatellitePositioningContainer::onPairNewDeviceButtonClicked systemBus.connect(...)" << "\n";
+    m_systemBus.connect("com.nokia.bt_ui", "/com/nokia/bt_ui", "com.nokia.bt_ui", "search_result",
+                        this, SLOT(onPairNewDeviceDone(QString, QString)));
+    m_searchMessage = QDBusMessage::createMethodCall("com.nokia.bt_ui", "/com/nokia/bt_ui", "com.nokia.bt_ui",
+                                                     "show_search_dlg");
+    m_searchMessage << "" << "" << QStringList() << "require";
 }
 
 SatellitePositioningContainer::SatellitePositioningContainer(QGraphicsItem *parent)
@@ -202,25 +217,24 @@ SatellitePositioningContainer::SatellitePositioningContainer(QGraphicsItem *pare
     init();
 }
 
-void SatellitePositioningContainer::buildLandscapeLayout()
+void SatellitePositioningContainer::buildPortraitLayout()
 {
-    qDebug() << "SatellitePositioningContainer::buildlandscapeLayout" << "\n";
+    qDebug() << "SatellitePositioningContainer::buildPortraitLayout" << "\n";
+    m_portraitPolicy->setOrientation(Qt::Vertical);
+    m_portraitSwitchPolicy->setOrientation(Qt::Horizontal);
+    m_portraitComboBoxPolicy->insertItem(0, m_comboBoxes[0]);
+    m_portraitPolicy->insertItem(0, m_comboBoxLayout);
 }
 
-void SatellitePositioningContainer::init()
+void SatellitePositioningContainer::onLocationSettingsChanged(QString key)
 {
-    // The braces are missing in the original too: the messages come always.
-    if (!m_systemBus.isConnected())
-        QDBusMessage();
-    qDebug() << "Cannot connect to the D-Bus system bus.";
-    qWarning() << "Cannot connect to the D-Bus system bus.";
+    qDebug() << "SatellitePositioningContainer::onLocationSettingsChanged( key = " << key << ")" << "\n";
+}
 
-    qDebug() << "SatellitePositioningContainer::onPairNewDeviceButtonClicked systemBus.connect(...)" << "\n";
-    m_systemBus.connect("com.nokia.bt_ui", "/com/nokia/bt_ui", "com.nokia.bt_ui", "search_result",
-                        this, SLOT(onPairNewDeviceDone(QString, QString)));
-    m_searchMessage = QDBusMessage::createMethodCall("com.nokia.bt_ui", "/com/nokia/bt_ui", "com.nokia.bt_ui",
-                                                     "show_search_dlg");
-    m_searchMessage << "" << "" << QStringList() << "require";
+void SatellitePositioningContainer::onLocationSettingsButtonClicked()
+{
+    qDebug() << "SatellitePositioningContainer::onLocationSettingsButtonClicked( )  QObject::sender() = "
+             << QObject::sender() << "\n";
 }
 
 void SatellitePositioningContainer::createContent()
@@ -290,10 +304,18 @@ void SatellitePositioningContainer::createContent()
     m_portraitComboBoxPolicy = new MLinearLayoutPolicy(m_comboBoxLayout, Qt::Horizontal);
 }
 
-void SatellitePositioningContainer::onLocationSettingsButtonCurrentIndexChanged(int index)
+SatellitePositioningContainer::~SatellitePositioningContainer()
 {
-    qDebug() << "SatellitePositioningContainer::onLocationSettingsButtonCurrentIndexChanged( index = " << index
-             << " )  QObject::sender() = " << QObject::sender() << "\n";
+    qDebug() << "SatellitePositioningContainer::~SatellitePositioningContainer()" << "\n";
+    delete m_settingsInterface;
+    m_settingsInterface = 0;
+}
+
+void SatellitePositioningContainer::onPairNewDeviceButtonClicked()
+{
+    qDebug() << "SatellitePositioningContainer::onPairNewDeviceButtonClic ked" << "\n";
+    qDebug() << "SatellitePositioningContainer::onPairNewDeviceButtonClicked systemBus.call(" << m_searchMessage << ")" << "\n";
+    m_systemBus.call(m_searchMessage);
 }
 
 void SatellitePositioningContainer::onLocationSettingsSwitchButtonToggled(bool checked)
@@ -310,26 +332,4 @@ void SatellitePositioningContainer::onLocationSettingsSwitchButtonToggled(bool c
             m_switchButtons[0]->setChecked(!checked);
         }
     }
-}
-
-void SatellitePositioningContainer::onLocationSettingsButtonClicked()
-{
-    qDebug() << "SatellitePositioningContainer::onLocationSettingsButtonClicked( )  QObject::sender() = "
-             << QObject::sender() << "\n";
-}
-
-void SatellitePositioningContainer::buildPortraitLayout()
-{
-    qDebug() << "SatellitePositioningContainer::buildPortraitLayout" << "\n";
-    m_portraitPolicy->setOrientation(Qt::Vertical);
-    m_portraitSwitchPolicy->setOrientation(Qt::Horizontal);
-    m_portraitComboBoxPolicy->insertItem(0, m_comboBoxes[0]);
-    m_portraitPolicy->insertItem(0, m_comboBoxLayout);
-}
-
-SatellitePositioningContainer::~SatellitePositioningContainer()
-{
-    qDebug() << "SatellitePositioningContainer::~SatellitePositioningContainer()" << "\n";
-    delete m_settingsInterface;
-    m_settingsInterface = 0;
 }
