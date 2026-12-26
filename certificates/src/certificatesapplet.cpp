@@ -142,11 +142,11 @@ DcpStylableWidget *CertificatesApplet::constructStylableWidget(int page)
     default:
         foreach (QModelIndex mi, m_path)
             mi.data(CertificateItemRole).value<CertificateItem *>();
-        if (!m_path.isEmpty()) {
+        if (m_path.isEmpty()) {
+            m_selected.data(CertificateItemRole).value<CertificateItem *>();
+        } else {
             m_path.last().data(CertificateItemRole).value<CertificateItem *>();
             m_selected = m_path.last();
-        } else {
-            m_selected.data(CertificateItemRole).value<CertificateItem *>();
         }
         widget = m_detailsDialog = new CertificateDetailsDialog(m_depth, 0);
         m_detailsDialog->certificateSelected(m_selected);
@@ -314,11 +314,11 @@ void CertificatesApplet::deleteCertificate()
 {
     QDBusInterface *certman = new QDBusInterface("com.nokia.certman", "/request", "com.nokia.certman",
                                                  QDBusConnection::systemBus());
-    if (!m_path.isEmpty()) {
+    if (m_path.isEmpty()) {
+        m_selected.data(CertificateItemRole).value<CertificateItem *>();
+    } else {
         m_path.last().data(CertificateItemRole).value<CertificateItem *>();
         m_selected = m_path.last();
-    } else {
-        m_selected.data(CertificateItemRole).value<CertificateItem *>();
     }
     CertificateItem *ci = m_selected.data(CertificateItemRole).value<CertificateItem *>();
     if (!ci || ci->keyId() == "")
@@ -528,8 +528,8 @@ DcpBrief *CertificatesApplet::constructBrief(int)
 
 void CertificatesApplet::mainWidgetExited()
 {
-    m_page = MainPage;
     m_mainWidget = 0;
+    m_page = MainPage;
     MWindow *window = MComponentData::activeWindow();
     if (window) {
         if (window->isOrientationLocked())
