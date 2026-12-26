@@ -44,7 +44,7 @@ public:
 };
 
 // digits of the locale instead of latin ones
-static QString toLocalizedDigits(const QString &text)
+static inline QString toLocalizedDigits(const QString &text)
 {
     MLocale locale;
     QString result;
@@ -136,7 +136,6 @@ QString BluetoothPinCodeSheet::pinCode() const
     return toLatinDigits(d_ptr->pinCodeEdit->text());
 }
 
-// NONMATCHING: three spill slots in another order (bisim equal)
 void BluetoothPinCodeSheet::setPinCode(const QString &pinCode)
 {
     d_ptr->pinCodeEdit->setText(toLocalizedDigits(pinCode));
