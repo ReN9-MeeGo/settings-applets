@@ -15,10 +15,8 @@ void CertificateInstallDialog::openSettingsPage(const QModelIndexList &mil)
 
     foreach (QModelIndex mi, mil) {
         CertificateItem *ci = mi.data(CertificateItemRole).value<CertificateItem *>();
-        MMessageBox *box;
-
         if (X509_get_serialNumber(ci->m_certificate)->type == V_ASN1_NEG_INTEGER) {
-            box = new MMessageBox(qtTrId("qtn_certman_corruptdialog_title"),
+            MMessageBox *box = new MMessageBox(qtTrId("qtn_certman_corruptdialog_title"),
                                   qtTrId("qtn_certman_corruptdialog_text")
                                       .arg(ci->data(Qt::DisplayRole).toStringList()[0]),
                                   M::OkButton);
@@ -28,30 +26,30 @@ void CertificateInstallDialog::openSettingsPage(const QModelIndexList &mil)
         }
 
         int validity = ci->check_time();
-        if (validity == 0) {
-            accepted.append(mi);
-            continue;
+        if (validity != 0) {
+            MMessageBox *box;
+            if (validity < 0) {
+                box = new MMessageBox(qtTrId("qtn_certman_expdialog_title"),
+                                      qtTrId("qtn_certman_expdialog_text")
+                                          .arg(ci->data(Qt::DisplayRole).toStringList()[0]),
+                                      M::YesButton | M::NoButton);
+                box->setObjectName("certificateExpiredDialog");
+            } else {
+                QStringList dates = ci->data(ValidityRole).toStringList();
+                MLocale locale;
+                box = new MMessageBox(qtTrId("qtn_certman_notvaliddialog_title"),
+                                      qtTrId("qtn_certman_notvaliddialog_text")
+                                          .arg(ci->data(Qt::DisplayRole).toStringList()[0])
+                                          .arg(locale.formatDateTime(
+                                              QDateTime::fromString(dates[0], "yyyyMMddHHmmss'Z'"),
+                                              MLocale::DateShort, MLocale::TimeNone)),
+                                      M::YesButton | M::NoButton);
+                box->setObjectName("certificateInvalidDialog");
+            }
+            if (box->exec() != M::YesButton)
+                continue;
         }
-        if (validity < 0) {
-            box = new MMessageBox(qtTrId("qtn_certman_expdialog_title"),
-                                  qtTrId("qtn_certman_expdialog_text")
-                                      .arg(ci->data(Qt::DisplayRole).toStringList()[0]),
-                                  M::YesButton | M::NoButton);
-            box->setObjectName("certificateExpiredDialog");
-        } else {
-            QStringList dates = ci->data(ValidityRole).toStringList();
-            MLocale locale;
-            box = new MMessageBox(qtTrId("qtn_certman_notvaliddialog_title"),
-                                  qtTrId("qtn_certman_notvaliddialog_text")
-                                      .arg(ci->data(Qt::DisplayRole).toStringList()[0])
-                                      .arg(locale.formatDateTime(
-                                          QDateTime::fromString(dates[0], "yyyyMMddHHmmss'Z'"),
-                                          MLocale::DateShort, MLocale::TimeNone)),
-                                  M::YesButton | M::NoButton);
-            box->setObjectName("certificateInvalidDialog");
-        }
-        if (box->exec() == M::YesButton)
-            accepted.append(mi);
+        accepted.append(mi);
     }
 
     if (!accepted.isEmpty()) {
