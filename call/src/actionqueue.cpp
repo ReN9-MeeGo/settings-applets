@@ -13,6 +13,18 @@
 #include "networkchecker.h"
 
 
+ActionQueue::ActionQueue(MWidget *parent) :
+    QObject(parent),
+    m_cellular(0),
+    m_network(0),
+    m_initializing(false),
+    m_checkFailed(false)
+{
+    TRACE;
+    connect(this->parent(), SIGNAL(displayEntered()), this, SLOT(processQueue()));
+    connect(this->parent(), SIGNAL(parentChanged()), this, SLOT(connectToPageAppearedSignal()));
+}
+
 void ActionQueue::serviceCheckFailed()
 {
     if (m_initializing)
@@ -40,13 +52,6 @@ void ActionQueue::checkCallSettings()
     m_queue.enqueue(CellularAction(CellularAction::Waiting, CellularAction::Check));
     m_queue.enqueue(CellularAction(CellularAction::Clir, CellularAction::Check));
     m_queue.enqueue(CellularAction(CellularAction::Clip, CellularAction::Check));
-    processQueue();
-}
-
-void ActionQueue::setWaiting(bool activate)
-{
-    TRACE;
-    m_queue.prepend(CellularAction(CellularAction::Waiting, activate ? CellularAction::Activate : CellularAction::Cancel));
     processQueue();
 }
 
@@ -112,6 +117,13 @@ void ActionQueue::clearQueue()
     m_queue.clear();
     m_checkFailed = false;
     m_errors.clear();
+}
+
+void ActionQueue::setWaiting(bool activate)
+{
+    TRACE;
+    m_queue.prepend(CellularAction(CellularAction::Waiting, activate ? CellularAction::Activate : CellularAction::Cancel));
+    processQueue();
 }
 
 void ActionQueue::requeueCellularAction()
@@ -270,18 +282,6 @@ void ActionQueue::doBarringCancelCompleted(bool success)
         m_current.clear();
         processQueue();
     }
-}
-
-ActionQueue::ActionQueue(MWidget *parent) :
-    QObject(parent),
-    m_cellular(0),
-    m_network(0),
-    m_initializing(false),
-    m_checkFailed(false)
-{
-    TRACE;
-    connect(this->parent(), SIGNAL(displayEntered()), this, SLOT(processQueue()));
-    connect(this->parent(), SIGNAL(parentChanged()), this, SLOT(connectToPageAppearedSignal()));
 }
 
 void ActionQueue::playSound()
