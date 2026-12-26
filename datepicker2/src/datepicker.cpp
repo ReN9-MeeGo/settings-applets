@@ -122,17 +122,18 @@ public:
             return;
 
         QRectF parentRect = parentItem()->boundingRect();
-        if (pos().x() < parentRect.width() && pos().y() < parentRect.height()) {
-            if (m_pixmap.isNull()) {
-                m_pixmap = QPixmap(boundingRect().size().toSize());
-                m_pixmap.fill(Qt::transparent);
-                QPainter pixmapPainter(&m_pixmap);
-                pixmapPainter.setRenderHints(QPainter::TextAntialiasing | QPainter::HighQualityAntialiasing);
-                drawMonth(&pixmapPainter);
-            }
-            painter->setRenderHints(QPainter::SmoothPixmapTransform | QPainter::HighQualityAntialiasing);
-            painter->drawPixmap(QPointF(0, 0), m_pixmap);
+        if (pos().x() >= parentRect.width() || pos().y() >= parentRect.height())
+            return;
+
+        if (m_pixmap.isNull()) {
+            m_pixmap = QPixmap(boundingRect().size().toSize());
+            m_pixmap.fill(Qt::transparent);
+            QPainter pixmapPainter(&m_pixmap);
+            pixmapPainter.setRenderHints(QPainter::TextAntialiasing | QPainter::HighQualityAntialiasing);
+            drawMonth(&pixmapPainter);
         }
+        painter->setRenderHints(QPainter::SmoothPixmapTransform | QPainter::HighQualityAntialiasing);
+        painter->drawPixmap(QPointF(0, 0), m_pixmap);
     }
 
     void setDate(const QDate &date)
@@ -147,7 +148,7 @@ public:
         d->contentChanged = false;
     }
 
-    const QDate &date() const { return m_date; }
+    QDate date() const { return m_date; }
 
 private:
     void drawMonth(QPainter *painter)
@@ -175,13 +176,13 @@ private:
             painter->setFont(font);
             QRect rect(d->leftOffset(), 0, cellWidth, style->dayNameCellHeight());
             for (int i = 0; i < daysInWeek; ++i) {
-                int day = d->textDirection == Qt::RightToLeft ? d->firstDayOfWeek + daysInWeek - i - 1
+                int day = d->textDirection == Qt::RightToLeft ? d->firstDayOfWeek + daysInWeek - (i + 1)
                                                              : d->firstDayOfWeek + i;
                 QString name = d->weekDayName(day % daysInWeek);
-                if (d->workingDays.testBit((day - 1) % daysInWeek))
-                    painter->setPen(style->weekDayNameColor());
-                else
+                if (!d->workingDays.testBit((day - 1) % daysInWeek))
                     painter->setPen(style->weekDayNameWeekendColor());
+                else
+                    painter->setPen(style->weekDayNameColor());
                 painter->drawText(rect, name, textOption);
                 rect.translate(cellWidth, 0);
             }
@@ -210,27 +211,27 @@ private:
                 if (date.month() == m_date.month() && date.year() == m_date.year())
                     background = currentMonthImage;
 
-                const MScalableImage *highlightImage;
-                const MScalableImage *dayImage = NULL;
+                const MScalableImage *highlightImage = NULL;
                 bool specialDay = false;
+                const MScalableImage *dayImage = NULL;
                 if (d->markToday && date == today) {
                     if (d->selectedDay == today) {
                         painter->setFont(style->selectedCurrentDayFont());
                         painter->setPen(style->selectedCurrentDayColor());
-                        dayImage = selectedCurrentDayImage;
                         highlightImage = selectedDayHighlightImage;
+                        dayImage = selectedCurrentDayImage;
                     } else {
                         painter->setFont(style->currentDayFont());
                         painter->setPen(style->currentDayColor());
-                        dayImage = currentDayImage;
                         highlightImage = currentDayHighlightImage;
+                        dayImage = currentDayImage;
                     }
                     specialDay = true;
                 } else if (d->selectedDay == date) {
                     painter->setFont(style->selectedDayFont());
                     painter->setPen(style->selectedDayColor());
-                    dayImage = selectedDayImage;
                     highlightImage = selectedDayHighlightImage;
+                    dayImage = selectedDayImage;
                     specialDay = true;
                 } else {
                     bool weekend = !d->workingDays.testBit(date.dayOfWeek() - 1);
@@ -300,7 +301,7 @@ public:
         m_prevButton = new MButton(this);
         m_nextButton = new MButton(this);
         m_monthButton = new MButton(this);
-        m_delegate = new MonthGridDelegate(picker, d);
+        m_delegate = new MonthGridDelegate(picker, dd);
 
         QObject::connect(m_prevButton, SIGNAL(clicked()), m_picker, SLOT(prevMonth()));
         QObject::connect(m_nextButton, SIGNAL(clicked()), m_picker, SLOT(nextMonth()));
@@ -351,7 +352,7 @@ public:
     {
         d->formatCalendar.setDateTime(QDateTime(m_delegate->date()));
         QString text = d->locale.formatDateTime(d->formatCalendar, MLocale::DateYearAndMonth);
-        if (d->locale.language() == "fi" && text.length() > 0)
+        if (d->locale.language() == QLatin1String("fi") && text.length() > 0)
             text[0] = text[0].toLower();
         m_monthButton->setText(text);
     }
@@ -373,21 +374,21 @@ public:
 class MonthListModel : public QAbstractListModel    // sizeof 0x28
 {
 public:
-    MonthListModel(const QDate &firstDay, int monthCount)
-        : m_firstDay(firstDay), m_monthCount(monthCount), m_firstMonth(m_firstDay.month() - 1), m_yearCount(0),
-          m_lastYearMonths(0)
+    MonthListModel(const QDate &firstDay, int months, QObject *parent)
+        : QAbstractListModel(parent), m_firstDay(firstDay), m_monthCount(months + 1),
+          m_firstMonth(firstDay.month() - 1), m_yearCount(0), m_lastYearMonths(0)
     {
         m_yearCount = m_monthCount / 12;
         if (m_firstMonth > 0 || m_monthCount % 12 > 0) {
-            if (m_monthCount == m_yearCount * 12)
+            if (m_monthCount % 12 == 0)
                 m_yearCount--;
-            int rest = m_firstMonth + m_monthCount - 12 - m_yearCount * 12;
+            int rest = m_monthCount - 12 + m_firstMonth - m_yearCount * 12;
             if (rest > 0) {
                 m_lastYearMonths = rest;
                 m_yearCount += 2;
             } else {
-                m_yearCount += 1;
                 m_lastYearMonths = rest + 12;
+                m_yearCount += 1;
             }
         }
     }
@@ -445,11 +446,11 @@ public:
                 QVariant result;
                 QString text;
                 if (month == -1)
-                    text = m_locale.formatDateTimeICU(QDateTime(m_firstDay.addMonths(year * 12)), "yyyy");
+                    text = m_locale.formatDateTimeICU(QDateTime(m_firstDay.addMonths(year * 12)), QLatin1String("yyyy"));
                 else
                     text = m_locale.formatDateTime(QDateTime(m_firstDay.addMonths(year * 12 - m_firstMonth + month)),
                                                    MLocale::DateYearAndMonth);
-                if (m_locale.language() == "fi" && text.length() > 0)
+                if (m_locale.language() == QLatin1String("fi") && text.length() > 0)
                     text[0] = text[0].toLower();
                 result.setValue(text);
                 return result;
@@ -524,33 +525,31 @@ DatePickerPrivate::~DatePickerPrivate()
 
 void DatePickerPrivate::init()
 {
-    Q_Q(DatePicker);
-    MonthGridWidget *first = new MonthGridWidget(q, this);
-    MonthGridWidget *second = new MonthGridWidget(q, this);
-    monthWidgets.append(first);
-    monthWidgets.append(second);
+    MonthGridWidget *first = new MonthGridWidget(q_ptr, this);
+    MonthGridWidget *second = new MonthGridWidget(q_ptr, this);
+    monthWidgets << first << second;
     canvas = new ScrollCanvas(monthWidgets, 0, NULL, NULL);
 
-    QGraphicsGridLayout *layout = new QGraphicsGridLayout(q);
+    QGraphicsGridLayout *layout = new QGraphicsGridLayout(q_ptr);
     layout->setContentsMargins(0, 0, 0, 0);
     layout->setSpacing(0);
-    q->setLayout(layout);
+    q_ptr->setLayout(layout);
     layout->addItem(canvas, 0, 0);
 
-    QObject::connect(canvas, SIGNAL(scrollingStarted()), q, SLOT(scrollingStarted()));
-    QObject::connect(canvas, SIGNAL(scrollingStopped()), q, SLOT(scrollingStopped()));
-    QObject::connect(canvas, SIGNAL(itemAboutToReappear(QGraphicsWidget*, bool)), q,
+    QObject::connect(canvas, SIGNAL(scrollingStarted()), q_ptr, SLOT(scrollingStarted()));
+    QObject::connect(canvas, SIGNAL(scrollingStopped()), q_ptr, SLOT(scrollingStopped()));
+    QObject::connect(canvas, SIGNAL(itemAboutToReappear(QGraphicsWidget*, bool)), q_ptr,
                      SLOT(itemAboutToReappear(QGraphicsWidget*, bool)));
-    QObject::connect(canvas, SIGNAL(mousePressed(QGraphicsSceneMouseEvent*)), q,
+    QObject::connect(canvas, SIGNAL(mousePressed(QGraphicsSceneMouseEvent*)), q_ptr,
                      SLOT(mousePressed(QGraphicsSceneMouseEvent*)));
-    QObject::connect(canvas, SIGNAL(mouseMoved(QGraphicsSceneMouseEvent*)), q,
+    QObject::connect(canvas, SIGNAL(mouseMoved(QGraphicsSceneMouseEvent*)), q_ptr,
                      SLOT(mouseMoved(QGraphicsSceneMouseEvent*)));
-    QObject::connect(canvas, SIGNAL(mouseReleased(QGraphicsSceneMouseEvent*)), q,
+    QObject::connect(canvas, SIGNAL(mouseReleased(QGraphicsSceneMouseEvent*)), q_ptr,
                      SLOT(mouseReleased(QGraphicsSceneMouseEvent*)));
-    QObject::connect(canvas, SIGNAL(panGestureRecognized()), q, SLOT(panGestureRecognized()));
-    QObject::connect(MApplication::activeWindow(), SIGNAL(orientationChanged(const M::Orientation&)), q,
+    QObject::connect(canvas, SIGNAL(panGestureRecognized()), q_ptr, SLOT(panGestureRecognized()));
+    QObject::connect(MApplication::activeWindow(), SIGNAL(orientationChanged(const M::Orientation&)), q_ptr,
                      SLOT(orientationChanged(const M::Orientation&)));
-    QObject::connect(&locale, SIGNAL(localeSettingsChanged ()), q, SLOT(flushCache()), Qt::UniqueConnection);
+    QObject::connect(&locale, SIGNAL(localeSettingsChanged ()), q_ptr, SLOT(flushCache()), Qt::UniqueConnection);
 
     readCalendarDefaults();
     updateGridSize(orientation());
@@ -625,10 +624,8 @@ bool DatePickerPrivate::isInsideGrid(const QPoint &point) const
 {
     QGraphicsWidget *widget = canvas->centerItem();
     QPointF pos = canvas->mapToItem(widget, point);
-    if (pos.x() < leftOffset() || pos.x() >= widget->size().width() || pos.y() < dayNameCellHeight()
-        || pos.y() >= widget->size().height())
-        return false;
-    return true;
+    return !(pos.x() < leftOffset() || pos.x() >= widget->size().width() || pos.y() < dayNameCellHeight()
+             || pos.y() >= widget->size().height());
 }
 
 void DatePickerPrivate::hideMagnifier()
@@ -681,16 +678,16 @@ void DatePickerPrivate::notifyHighlighter()
 void DatePickerPrivate::setCurrentMonth(const QDate &date)
 {
     currentMonth = date;
-    bool prevAllowed = false;
-    bool nextAllowed = false;
     int direction = ScrollCanvas::NoPanning;
+    bool prevAllowed = false;
     if (earliestDay <= date.addMonths(-1)) {
-        prevAllowed = true;
         direction |= ScrollCanvas::LeftPanning;
+        prevAllowed = true;
     }
+    bool nextAllowed = false;
     if (latestDay >= date.addMonths(1)) {
-        nextAllowed = true;
         direction |= ScrollCanvas::RightPanning;
+        nextAllowed = true;
     }
     canvas->setPanningDirection(ScrollCanvas::PanningDirection(direction));
     for (int i = 0; i < monthWidgets.count(); ++i) {
@@ -748,14 +745,16 @@ QPoint DatePickerPrivate::pointToCell(const QPoint &point) const
 {
     MonthGridWidget *widget = dynamic_cast<MonthGridWidget*>(canvas->centerItem());
     MonthGridDelegate *delegate = widget->m_delegate;
+    int row = 0;
+    int column = 0;
     if (delegate) {
         QPointF pos = delegate->mapFromItem(canvas, point);
-        int row = (pos.y() - dayNameCellHeight()) / cellHeight();
-        int column = (pos.x() - leftOffset()) / cellWidth();
-        return QPoint(column, row);
+        row = (pos.y() - dayNameCellHeight()) / cellHeight();
+        column = (pos.x() - leftOffset()) / cellWidth();
+    } else {
+        qWarning() << __PRETTY_FUNCTION__ << "delegate is NULL. Row and Col are 0";
     }
-    qWarning() << __PRETTY_FUNCTION__ << "delegate is NULL. Row and Col are 0";
-    return QPoint(0, 0);
+    return QPoint(column, row);
 }
 
 QPoint DatePickerPrivate::centerPointForCell(const QPoint &cell) const
@@ -775,7 +774,7 @@ QDate DatePickerPrivate::dateAtPoint(const QPoint &point) const
     QPoint cell = pointToCell(point);
     int column = cell.x();
     if (textDirection == Qt::RightToLeft)
-        column = calendar.daysInWeek() - 1 - column;
+        column = calendar.daysInWeek() - (column + 1);
     int days = cell.y() * calendar.daysInWeek() + column;
     return firstVisibleDate(currentMonth).addDays(days);
 }
@@ -1140,13 +1139,13 @@ void DatePicker::monthButtonClicked()
         int months = DatePickerPrivate::monthsBetween(d->earliestDay, d->latestDay);
         MList *list = new MList(viewport);
         list->setStyleName(style()->monthDialogListStyle());
-        MonthListModel *model = new MonthListModel(d->earliestDay, months + 1);
+        MonthListModel *model = new MonthListModel(d->earliestDay, months, list);
         model->setParent(list);
         QItemSelectionModel *selectionModel = new QItemSelectionModel(model);
         list->setItemModel(model);
         list->setSelectionModel(selectionModel);
         list->setSelectionMode(MList::SingleSelection);
-        ItemCreator *creator = new ItemCreator;
+        ItemCreator *creator = new ItemCreator();
         creator->itemStyle = style()->monthDialogListItemStyle();
         creator->titleStyle = style()->monthDialogListItemTitleStyle();
         list->setCellCreator(creator);
@@ -1173,7 +1172,8 @@ void DatePicker::monthButtonClicked()
         year = 0;
     if (row < 0)
         row = 0;
-    QModelIndex index = list->itemModel()->index(row, 0, list->itemModel()->index(year, 0));
+    QModelIndex yearIndex = list->itemModel()->index(year, 0);
+    QModelIndex index = list->itemModel()->index(row, 0, yearIndex);
     list->scrollTo(index, MList::PositionAtCenterHint);
     list->selectionModel()->clearSelection();
     list->selectionModel()->select(index, QItemSelectionModel::Select);
