@@ -5,9 +5,9 @@
 #include "debug.h"
 #include "settingsitem.h"
 
-void NetworkModeHandler::refresh()
+bool NetworkModeHandler::forcedMode()
 {
-    refresh(m_radioAccess->mode());
+    return forcedMode(m_radioAccess->mode());
 }
 
 NetworkModeHandler::NetworkModeHandler(QObject *parent) :
@@ -25,9 +25,9 @@ NetworkModeHandler::NetworkModeHandler(QObject *parent) :
     connect(m_radioAccess, SIGNAL(modeChanged(int)), this, SLOT(modeValueChanged(int)));
 }
 
-bool NetworkModeHandler::forcedMode()
+void NetworkModeHandler::refresh()
 {
-    return forcedMode(m_radioAccess->mode());
+    refresh(m_radioAccess->mode());
 }
 
 NetworkModeHandler::~NetworkModeHandler()
@@ -89,6 +89,16 @@ void NetworkModeHandler::retranslateUi()
     }
 }
 
+void NetworkModeHandler::modeIndexChanged(int value)
+{
+    bool enabled = false;
+    if (m_combo)
+        enabled = m_combo->isEnabled();
+    TRACE << m_modeIndexes.key(value) << "-" << m_combo->currentText() << "enabled:" << enabled;
+    if (enabled)
+        m_radioAccess->setMode(m_modeIndexes.key(value));
+}
+
 void NetworkModeHandler::disableChanges(bool disable)
 {
     TRACE << "current:" << (m_combo && !m_combo->isEnabled()) << "new:" << disable;
@@ -104,19 +114,7 @@ void NetworkModeHandler::dismissModeWidget()
     emit closeCombo();
 }
 
-void NetworkModeHandler::modeIndexChanged(int value)
-{
-    bool enabled = false;
-    if (m_combo)
-        enabled = m_combo->isEnabled();
-    TRACE << m_modeIndexes.key(value) << "-" << m_combo->currentText() << "enabled:" << enabled;
-    if (enabled)
-        m_radioAccess->setMode(m_modeIndexes.key(value));
-}
-
 bool NetworkModeHandler::forcedMode(Cellular::RadioAccess::Mode mode)
 {
     return mode == RadioAccess::Unknown || mode == RadioAccess::ForcedDualMode;
 }
-
-
