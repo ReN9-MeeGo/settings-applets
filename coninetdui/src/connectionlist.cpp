@@ -31,12 +31,12 @@ void ConnectionList::scrollToSelected()
         return;
     }
     QItemSelection selected = selection->selection();
-    if (!selected.indexes().isEmpty() && selected.indexes().first().isValid()) {
-        d_ptr->scrollPauseTimer.start();
-        scrollTo(selected.indexes().first());
-    } else {
+    if (selected.indexes().isEmpty() || !selected.indexes().at(0).isValid()) {
         qWarning("%s: Selection not valid", Q_FUNC_INFO);
+        return;
     }
+    d_ptr->scrollPauseTimer.start();
+    scrollTo(selected.indexes().at(0), MList::EnsureVisibleHint, MList::NonAnimated);
 }
 
 void ConnectionList::setConnectionModel(ConnectionModel *model, QAbstractProxyModel *proxyModel)
@@ -51,7 +51,7 @@ void ConnectionList::setConnectionModel(ConnectionModel *model, QAbstractProxyMo
     }
     QItemSelectionModel *selectionModel = 0;
     if (d_ptr->accessPointCreationEnabled) {
-        selectionModel = new QItemSelectionModel(d_ptr->proxyModel);
+        selectionModel = new QItemSelectionModel(d_ptr->proxyModel, d_ptr->proxyModel);
     }
     setCellCreator(new ConnectionListCellCreator(selectionModel, d_ptr));
     setItemModel(d_ptr->proxyModel);
@@ -79,14 +79,14 @@ MWidget *ConnectionListCellCreator::createCell(const QModelIndex &index, MWidget
         return item;
     }
     QList<QVariant> values = data.toList();
-    QList<QVariant> configurations = values[ConnectionModel::ConfigurationColumn].toList();
-    QList<QVariant> configuration = configurations[0].toList();
-    QString name = values[ConnectionModel::NameColumn].toString();
-    int signalStrength = values[ConnectionModel::SignalStrengthColumn].toInt();
+    QList<QVariant> configurations = values.at(ConnectionModel::ConfigurationColumn).toList();
+    QList<QVariant> configuration = configurations.at(0).toList();
+    QString name = values.at(ConnectionModel::NameColumn).toString();
+    int signalStrength = values.at(ConnectionModel::SignalStrengthColumn).toInt();
     QString typeImageName = factory.dataImageName(configuration, signalStrength);
     QString securityImageName = factory.dataSecurityImageName(configuration);
-    int status = values[ConnectionModel::StatusColumn].toInt();
-    bool active = values[ConnectionModel::ActiveConnectionColumn].toBool();
+    int status = values.at(ConnectionModel::StatusColumn).toInt();
+    bool active = values.at(ConnectionModel::ActiveConnectionColumn).toBool();
 
     ConnectionListItem *item;
     if (securityImageName.isEmpty() && !active && !list->drillDownIconShown) {
@@ -155,22 +155,21 @@ void ConnectionListPrivate::connectionLongTapped(const QModelIndex &proxyIndex, 
     bool autoConnectable = model->data(model->index(row, ConnectionModel::AutoConnectableColumn)).toBool();
     int status = model->data(model->index(row, ConnectionModel::StatusColumn)).toInt();
     bool known = model->data(model->index(row, ConnectionModel::KnownColumn)).toBool();
-    bool autoConnect = model->data(model->index(row, ConnectionModel::AutoConnectColumn)).toBool();
+    bool manual = !model->data(model->index(row, ConnectionModel::AutoConnectColumn)).toBool();
     QList<QVariant> configurations = model->data(model->index(row, ConnectionModel::ConfigurationColumn)).toList();
     QString type = model->data(model->index(row, ConnectionModel::TypeColumn)).toString();
     bool readOnly = model->data(model->index(row, ConnectionModel::ReadOnlyColumn)).toBool();
-    if (known && configurations[0].toString().isEmpty()) {
+    if (known && configurations.at(0).toString().isEmpty()) {
         if (connectMapper && status == ConnectionModel::Disconnected) {
             createAction(qtTrId("qtn_conn_connect"), connectMapper, row);
-        }
-        if (disconnectMapper && status == ConnectionModel::Connected) {
+        } else if (disconnectMapper && status == ConnectionModel::Connected) {
             createAction(qtTrId("qtn_conn_disconnect"), disconnectMapper, row);
         }
         if (autoConnectable) {
-            if (automaticMapper && !autoConnect) {
+            if (automaticMapper && manual) {
                 createAction(qtTrId("qtn_conn_use_automatically"), automaticMapper, row);
             }
-            if (manualMapper && autoConnect) {
+            if (manualMapper && !manual) {
                 createAction(qtTrId("qtn_conn_use_manually"), manualMapper, row);
             }
         }
@@ -236,15 +235,17 @@ void ConnectionListPrivate::connectConnectionTriggered(int row)
     if (!offlineMode) {
         offlineMode = new OfflineMode(this);
     }
-    if (!settings->internetEnabled()) {
+    bool wlanOff = !settings->internetEnabled();
+    // the original asks for the status too, and does not use it
+    bool offline = !wlanOff && offlineMode->currentStatus() == OfflineMode::On;
+    Q_UNUSED(offline);
+    if (wlanOff) {
         SwitchWlanOnConfirmation dialog;
         int result = dialog.exec();
         if (result == M::CancelButton || result == M::NoButton) {
             return;
         }
         settings->setInternetEnabled(true);
-    } else {
-        offlineMode->currentStatus();
     }
     if (createSelectedAccessPoints(index, true, accessPointCreationEnabled)) {
         emit q_ptr->internetAccessPointConnectSelected();
@@ -285,26 +286,27 @@ bool ConnectionListPrivate::createSelectedAccessPoints(const QModelIndex &index,
         selectedResults.clear();
         return false;
     }
-    if (createAccessPoints) {
-        InternetAccessPointFactory factory;
-        selectedAccessPoints.clear();
-        bool failed = true;
-        foreach (const ScanResult &result, selectedResults) {
-            InternetAccessPoint accessPoint = factory.create(result);
-            if (!accessPoint.isValid()) {
-                qWarning("Unable to create iap from scan result");
-                continue;
-            }
-            failed = false;
-            selectedAccessPoints.append(accessPoint);
-            if (activate) {
-                model->setActiveConnection(result, selectedAccessPoints[0]);
-            }
+    if (!createAccessPoints) {
+        return true;
+    }
+    InternetAccessPointFactory factory;
+    selectedAccessPoints.clear();
+    bool failed = true;
+    foreach (const ScanResult &result, selectedResults) {
+        InternetAccessPoint accessPoint = factory.create(result);
+        if (!accessPoint.isValid()) {
+            qWarning("Unable to create iap from scan result");
+            continue;
         }
-        if (failed) {
-            qWarning("No valid IAPs found");
-            return false;
+        failed = false;
+        selectedAccessPoints.append(accessPoint);
+        if (activate) {
+            model->setActiveConnection(result, selectedAccessPoints[0]);
         }
+    }
+    if (failed) {
+        qWarning("No valid IAPs found");
+        return false;
     }
     return true;
 }
@@ -346,17 +348,16 @@ void ConnectionListPrivate::updateScan()
     } else {
         qWarning("get current active window for ConnectionList failed!");
     }
-    if (displayed && !inSwitcher && settings->internetEnabled()) {
-        if (!scanStarted) {
-            if (!model->isScanning() && clearModelOnEnterDisplayEvent) {
-                model->clear();
-                selectedResults.clear();
-                selectedAccessPoints.clear();
-            }
-            scanStarted = true;
-            model->startScan();
+    bool enable = displayed && !inSwitcher && settings->internetEnabled();
+    if (enable && !scanStarted) {
+        if (!model->isScanning() && clearModelOnEnterDisplayEvent) {
+            model->clear();
+            selectedResults.clear();
+            selectedAccessPoints.clear();
         }
-    } else if (scanStarted) {
+        scanStarted = true;
+        model->startScan();
+    } else if (!enable && scanStarted) {
         scanStarted = false;
         model->stopScan();
     }
@@ -390,14 +391,15 @@ ConnectionListItem *ConnectionListCellCreator::createListItem(MWidgetRecycler &r
 
 void ConnectionListCellCreator::updateListItemMode(const QModelIndex &index, MListItem *item) const
 {
+    int row = index.row();
     int rows = index.model()->rowCount(index.parent());
     if (rows > 1) {
-        if (index.row() == 0) {
+        if (row == 0) {
             item->setLayoutPosition(M::VerticalTopPosition);
-        } else if (index.row() >= rows - 1) {
-            item->setLayoutPosition(M::VerticalBottomPosition);
+        } else if (row < rows - 1) {
+            item->setLayoutPosition(M::VerticalCenterPosition);
         } else {
-            item->setLayoutPosition(M::DefaultPosition);
+            item->setLayoutPosition(M::VerticalBottomPosition);
         }
     } else {
         item->setLayoutPosition(M::DefaultPosition);
@@ -418,7 +420,8 @@ void ConnectionList::enterDisplayEvent()
 }
 
 ConnectionListPrivate::ConnectionListPrivate(ConnectionList *list)
-    : q_ptr(list),
+    : QObject(list),
+      q_ptr(list),
       model(0),
       proxyModel(0),
       settings(new InetSettingsModel(this)),
