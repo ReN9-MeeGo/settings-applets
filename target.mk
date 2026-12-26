@@ -112,8 +112,8 @@ report: all
 	$(OBJDIFF) report generate -p . -o build/report.json
 	@python3 $(TOOLS)/report.py build/report.json $(V)
 
-# Link order = .text order of the original; EXTRA units have no code there.
-LIBOBJS  := $(foreach u,$(UNITS),$(filter build/base/$(u).o,$(BASE))) $(EXTRA:%=build/base/%.o)
+# Link order = .text order of the original; EXTRA units have no code there, their strings come first.
+LIBOBJS  := $(EXTRA:%=build/base/%.o) $(foreach u,$(UNITS),$(filter build/base/$(u).o,$(BASE)))
 lib: build/$(LIB)
 build/$(LIB): $(BASE) $(TOOLS)/linklibs.py config.mk
 	@echo link $@
