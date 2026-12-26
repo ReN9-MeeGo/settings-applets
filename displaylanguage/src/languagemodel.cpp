@@ -3,11 +3,20 @@
 #include <QDebug>
 #include <QVariant>
 
-LanguageModel *LanguageModel::instance()
+int LanguageModel::groupCount() const
 {
-    static LanguageModel model;
-    model.setObjectName("LanguageModel");
-    return &model;
+    return titles.count();
+}
+
+LangData::LangData(const QString &id)
+{
+    this->id = id;
+    name = DcpDisplayLangConf::instance()->fullName(id);
+}
+
+void LanguageModel::updateData(const QModelIndex &first, const QModelIndex &last)
+{
+    emit dataChanged(first, last);
 }
 
 LanguageModel::LanguageModel(QObject *parent) :
@@ -16,6 +25,13 @@ LanguageModel::LanguageModel(QObject *parent) :
 {
     script = DcpDisplayLangConf::instance()->scriptClass();
     populateModel();
+}
+
+LanguageModel *LanguageModel::instance()
+{
+    static LanguageModel model;
+    model.setObjectName("LanguageModel");
+    return &model;
 }
 
 void LanguageModel::retranslateModel()
@@ -28,16 +44,43 @@ void LanguageModel::retranslateModel()
     }
 }
 
-void LanguageModel::doRetranslateModel()
+QModelIndex LanguageModel::getIndex(const QString &name) const
 {
-    beginResetModel();
-    positions.clear();
-    languages.clear();
-    titles.clear();
-    groups.clear();
-    populateModel();
-    reset();
-    endResetModel();
+    if (!positions.contains(name)) {
+        qWarning() << "language not in model:" << name;
+        return QModelIndex();
+    }
+    QVector<int> position = positions.value(name);
+    QModelIndex group = index(position[0], 0);
+    QModelIndex result = index(position[1], 0, group);
+    return result;
+}
+
+int LanguageModel::rowCountInGroup(int group) const
+{
+    if (group == -1) {
+        return languages.count();
+    }
+    return groups.value(group).count();
+}
+
+QVariant LanguageModel::itemData(int row, int group, int role) const
+{
+    LangData language("");
+    if (group >= 0 && row >= 0) {
+        language = groups.value(group).at(row);
+    } else {
+        language = languages.at(row);
+    }
+    QStringList data;
+    switch (role) {
+    case DataRole:
+        data.append(language.id);
+        data.append(language.name);
+        return data;
+    default:
+        return language.name;
+    }
 }
 
 void LanguageModel::populateModel()
@@ -67,60 +110,6 @@ void LanguageModel::populateModel()
     }
 }
 
-QVariant LanguageModel::itemData(int row, int group, int role) const
-{
-    LangData language("");
-    if (group >= 0 && row >= 0) {
-        language = groups.value(group).at(row);
-    } else {
-        language = languages.at(row);
-    }
-    QStringList data;
-    switch (role) {
-    case DataRole:
-        data.append(language.id);
-        data.append(language.name);
-        return data;
-    default:
-        return language.name;
-    }
-}
-
-int LanguageModel::rowCountInGroup(int group) const
-{
-    if (group == -1) {
-        return languages.count();
-    }
-    return groups.value(group).count();
-}
-
-LanguageModel::~LanguageModel()
-{
-}
-
-QModelIndex LanguageModel::getIndex(const QString &name) const
-{
-    if (!positions.contains(name)) {
-        qWarning() << "language not in model:" << name;
-        return QModelIndex();
-    }
-    QVector<int> position = positions.value(name);
-    QModelIndex group = index(position[0], 0);
-    QModelIndex result = index(position[1], 0, group);
-    return result;
-}
-
-LangData::LangData(const QString &id)
-{
-    this->id = id;
-    name = DcpDisplayLangConf::instance()->fullName(id);
-}
-
-void LanguageModel::updateData(const QModelIndex &first, const QModelIndex &last)
-{
-    emit dataChanged(first, last);
-}
-
 QString LanguageModel::groupTitle(int group) const
 {
     if (group >= 0 && group < titles.count()) {
@@ -129,7 +118,18 @@ QString LanguageModel::groupTitle(int group) const
     return QString();
 }
 
-int LanguageModel::groupCount() const
+void LanguageModel::doRetranslateModel()
 {
-    return titles.count();
+    beginResetModel();
+    positions.clear();
+    languages.clear();
+    titles.clear();
+    groups.clear();
+    populateModel();
+    reset();
+    endResetModel();
+}
+
+LanguageModel::~LanguageModel()
+{
 }

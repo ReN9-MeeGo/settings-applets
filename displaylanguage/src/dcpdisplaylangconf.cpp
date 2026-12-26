@@ -73,6 +73,14 @@ DcpDisplayLangConfPrivate::~DcpDisplayLangConfPrivate()
     DCP_FUNC_END
 }
 
+DcpDisplayLangConf::DcpDisplayLangConf() :
+    d_ptr(new DcpDisplayLangConfPrivate)
+{
+    DCP_FUNC_START
+    connect(d_ptr->languageItem, SIGNAL(valueChanged()), this, SIGNAL(displayLanguageChanged()));
+    DCP_FUNC_END
+}
+
 void DcpDisplayLangConfPrivate::setDisplayLanguage(QString language)
 {
     QString lang = language;
@@ -121,6 +129,14 @@ void DcpDisplayLangConfPrivate::updateRegionFormat(const QString &language)
         }
         setRegionFormat(region);
     }
+}
+
+bool DcpDisplayLangConf::isLanguagesSet()
+{
+    DCP_FUNC_START
+    bool isSet = d_ptr->isLanguagesSet();
+    DCP_FUNC_END
+    return isSet;
 }
 
 QString DcpDisplayLangConfPrivate::getNewRegionId(const QString &language)
@@ -322,14 +338,6 @@ QString DcpDisplayLangConfPrivate::displayLanguage()
     return language;
 }
 
-QString DcpDisplayLangConf::displayLanguage()
-{
-    DCP_FUNC_START
-    QString language = d_ptr->displayLanguage();
-    DCP_FUNC_END
-    return language;
-}
-
 QStringList DcpDisplayLangConfPrivate::defaultLanguages()
 {
     DCP_FUNC_START
@@ -347,14 +355,6 @@ bool DcpDisplayLangConfPrivate::isLanguagesSet()
     return isSet;
 }
 
-bool DcpDisplayLangConf::isLanguagesSet()
-{
-    DCP_FUNC_START
-    bool isSet = d_ptr->isLanguagesSet();
-    DCP_FUNC_END
-    return isSet;
-}
-
 DcpDisplayLangConf *DcpDisplayLangConf::instance()
 {
     DCP_FUNC_START
@@ -365,20 +365,20 @@ DcpDisplayLangConf *DcpDisplayLangConf::instance()
     return sm_Instance;
 }
 
-DcpDisplayLangConf::DcpDisplayLangConf() :
-    d_ptr(new DcpDisplayLangConfPrivate)
-{
-    DCP_FUNC_START
-    connect(d_ptr->languageItem, SIGNAL(valueChanged()), this, SIGNAL(displayLanguageChanged()));
-    DCP_FUNC_END
-}
-
 DcpDisplayLangConf::~DcpDisplayLangConf()
 {
     DCP_FUNC_START
     delete d_ptr;
     d_ptr = 0;
     DCP_FUNC_END
+}
+
+QString DcpDisplayLangConf::displayLanguage()
+{
+    DCP_FUNC_START
+    QString language = d_ptr->displayLanguage();
+    DCP_FUNC_END
+    return language;
 }
 
 void DcpDisplayLangConf::freeSingleton()
