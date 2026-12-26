@@ -1,24 +1,20 @@
 #ifndef SCROLLCANVAS_H
 #define SCROLLCANVAS_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <MPannableWidget>
-#include <QGraphicsWidget>
 #include <QObject>
 #include <QPoint>
+#include <QPointF>
 #include <QTimeLine>
 #include <QVector>
-#include <Qt>
 
+class MPannableViewport;
 class QEvent;
 class QGestureEvent;
 class QGraphicsItem;
 class QGraphicsSceneMouseEvent;
+class QGraphicsWidget;
 class QPanGesture;
-class QPointF;
-class QRectF;
-class QSizeF;
 class ScrollCanvasPrivate;
 
 class Q_DECL_EXPORT LinearPanningEngine : public QObject    // sizeof 0x1c
@@ -29,22 +25,23 @@ public:
     LinearPanningEngine();
     virtual ~LinearPanningEngine();
 
+    void start(const QPointF &startPos, const QPointF &endPos);
+    void cancel();
+    bool scrollingInProgress();
+    QPointF endPos();
+
 signals:
     void updatePosition(const QPointF &pos);
     void scrollingStopped();
 
 private slots:
-    void valueChanged(qreal);
-    void stateChanged(QTimeLine::State);
-
-public:
-    void start(const QPointF &, const QPointF &);    // ?
-    void cancel();    // ?
-    void scrollingInProgress();    // ?
-    void endPos();    // ?
+    void valueChanged(qreal value);
+    void stateChanged(QTimeLine::State state);
 
 private:
-    // members: see notes
+    QPointF m_startPos;       // 0x08
+    QPointF m_endPos;         // 0x10
+    QTimeLine *m_timeLine;    // 0x18
 };
 
 class Q_DECL_EXPORT ScrollCanvas : public MPannableWidget    // sizeof 0x20
@@ -52,25 +49,25 @@ class Q_DECL_EXPORT ScrollCanvas : public MPannableWidget    // sizeof 0x20
     Q_OBJECT
 
 public:
-    enum PanningDirection { PanningDirection_0 };    // values unknown
+    enum PanningDirection { NoPanning = 0, LeftPanning = 1, RightPanning = 2, BothPanning = 3 };
 
-public:
-    ScrollCanvas(QVector<QGraphicsWidget*> const &, int, ScrollCanvasPrivate *, QGraphicsItem *);
+    ScrollCanvas(const QVector<QGraphicsWidget*> &widgets, int verticalOffset, ScrollCanvasPrivate *dd,
+                 QGraphicsItem *parent);
     virtual ~ScrollCanvas();
-    virtual bool event(QEvent *);
-    virtual void setGeometry(const QRectF &);
-    virtual QSizeF sizeHint(Qt::SizeHint, const QSizeF &) const;
+
+    virtual bool event(QEvent *event);
+    virtual void setGeometry(const QRectF &rect);
+    virtual QSizeF sizeHint(Qt::SizeHint which, const QSizeF &constraint) const;
     virtual void updateGeometry();
-    virtual void panGestureEvent(QGestureEvent *, QPanGesture *);
-    virtual void mousePressEvent(QGraphicsSceneMouseEvent *);
-    virtual void mouseReleaseEvent(QGraphicsSceneMouseEvent *);
-    virtual void mouseMoveEvent(QGraphicsSceneMouseEvent *);
-    virtual void setVerticalOffset(int);    // ?
-    virtual void setInitialScrollPosition(int);    // ?
-    virtual void scrollHorizontally(bool, bool);    // ?
-    virtual QPointF unknownSlot77() { return QPointF(); }    // name and parameters are unknown
-    virtual void scrollWidget(int, QPointF);    // ?
-    virtual void scroll(QPointF);
+    virtual void panGestureEvent(QGestureEvent *event, QPanGesture *panGesture);
+    virtual void mousePressEvent(QGraphicsSceneMouseEvent *event);
+    virtual void mouseReleaseEvent(QGraphicsSceneMouseEvent *event);
+    virtual void mouseMoveEvent(QGraphicsSceneMouseEvent *event);
+
+    QGraphicsWidget *centerItem();
+    MPannableViewport *parentViewport();
+    void setPanningEnabled(bool enabled);
+    void setPanningDirection(ScrollCanvas::PanningDirection direction);
 
 signals:
     void itemAboutToReappear(QGraphicsWidget *item, bool fromLeft);
@@ -88,23 +85,18 @@ private slots:
     void updatePosition2(const QPointF &pos);
 
 public:
-    void centerItem();    // ?
-    void parentViewport();    // ?
-    void setPanningEnabled(bool);
-    void setPanningDirection(ScrollCanvas::PanningDirection);
+    virtual void setVerticalOffset(int offset);
+    virtual void setInitialScrollPosition(int position);
+    virtual void scrollHorizontally(bool left, bool notify);
+    virtual QPointF unknownSlot77() { return QPointF(); }    // name and parameters are unknown
+    virtual void scrollWidget(int index, QPointF pos);
+    virtual void scroll(QPointF distance);
+
+protected:
+    ScrollCanvasPrivate *d_ptr;    // 0x1c
 
 private:
-    // members: see notes
-};
-
-class ScrollCanvasPrivate
-{
-
-public:
-    virtual ~ScrollCanvasPrivate();
-
-private:
-    // members: see notes
+    Q_DECLARE_PRIVATE(ScrollCanvas)
 };
 
 #endif
