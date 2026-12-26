@@ -21,7 +21,7 @@ void NetworkConnectivityContainer::onLocationSettingsSwitchButtonToggled(bool ch
         if (m_settingsInterface->setValue("NetworkConnectivity", checked))
             emit networkConnectivitySwitchButtonClicked(checked);
         else
-            qDebug() << "NetworkConnectivityContainer::onLocationSettingsTextEdittextChanged ls_network_connectivity_switch_button value not set";
+            qWarning() << "NetworkConnectivityContainer::onLocationSettingsTextEdittextChanged ls_network_connectivity_switch_button value not set";
     } else {
         qDebug() << "LocationSettingsPage::onLocationSettingsSwitchButtonClicked QObject::sender not recognized" << "\n";
         qWarning() << "LocationSettingsPage::onLocationSettingsSwitchButtonClicked QObject::sender not recognized";
@@ -119,8 +119,6 @@ void NetworkConnectivityContainer::onLocationSettingsChanged(QString key)
 NetworkConnectivityContainer::~NetworkConnectivityContainer()
 {
     qDebug() << "NetworkConnectivityContainer::~NetworkConnectivityContainer()" << "\n";
-    if (m_settingsInterface) {
-        delete m_settingsInterface;
-        m_settingsInterface = 0;
-    }
+    delete m_settingsInterface;
+    m_settingsInterface = 0;
 }

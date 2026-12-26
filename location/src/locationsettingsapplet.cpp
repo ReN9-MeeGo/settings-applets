@@ -10,6 +10,12 @@
 
 M_LIBRARY
 
+LocationSettingsWidget *LocationSettingsApplet::pageMain()
+{
+    qDebug() << "LocationSettingsApplet::pageMain() " << "\n";
+    return new LocationSettingsWidget(0);
+}
+
 DcpStylableWidget *LocationSettingsApplet::constructStylableWidget(int widgetId)
 {
     qDebug() << "LocationSettingsApplet::constructStylableWidget( widgetId = " << widgetId << " ) " << "\n";
@@ -22,23 +28,15 @@ DcpStylableWidget *LocationSettingsApplet::constructStylableWidget(int widgetId)
     }
 }
 
-DcpBrief *LocationSettingsApplet::constructBrief(int partId)
-{
-    qDebug() << "LocationSettingsApplet::constructBrief( partId = " << partId << " ) " << "\n";
-    m_brief = new LocationSettingsBrief;
-    return m_brief;
-}
-
 void LocationSettingsApplet::init()
 {
     qDebug() << "LocationSettingsApplet::init() " << "\n";
 }
 
-QVector<MAction *> LocationSettingsApplet::viewMenuItems()
+QString LocationSettingsApplet::title() const
 {
-    qDebug() << "LocationSettingsApplet::viewMenuItems() " << "\n";
-    QVector<MAction *> items;
-    return items;
+    qDebug() << "LocationSettingsApplet::title() " << "\n";
+    return qtTrId("qtn_locfw_positioning");
 }
 
 void LocationSettingsApplet::activate()
@@ -48,16 +46,18 @@ void LocationSettingsApplet::activate()
         m_brief->activate();
 }
 
-QString LocationSettingsApplet::title() const
-{
-    qDebug() << "LocationSettingsApplet::title() " << "\n";
-    return qtTrId("qtn_locfw_positioning");
-}
-
-LocationSettingsWidget *LocationSettingsApplet::pageMain()
-{
-    qDebug() << "LocationSettingsApplet::pageMain() " << "\n";
-    return new LocationSettingsWidget(0);
-}
-
 Q_EXPORT_PLUGIN2(locationsettingsapplet, LocationSettingsApplet)
+
+DcpBrief *LocationSettingsApplet::constructBrief(int partId)
+{
+    qDebug() << "LocationSettingsApplet::constructBrief( partId = " << partId << " ) " << "\n";
+    m_brief = new LocationSettingsBrief;
+    return m_brief;
+}
+
+QVector<MAction *> LocationSettingsApplet::viewMenuItems()
+{
+    qDebug() << "LocationSettingsApplet::viewMenuItems() " << "\n";
+    QVector<MAction *> items;
+    return items;
+}

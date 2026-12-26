@@ -33,7 +33,7 @@ void NetworkPositioningContainer::onLocationSettingsSwitchButtonToggled(bool che
         if (m_settingsInterface->setValue("Positioning", checked))
             emit positioningSwitchButtonClicked(checked);
         else
-            qDebug() << "NetworkPositioningContainer::onLocationSettingsSwitchButtonToggled ls_positioning_switch_button value not set";
+            qWarning() << "NetworkPositioningContainer::onLocationSettingsSwitchButtonToggled ls_positioning_switch_button value not set";
     } else {
         qDebug() << "LocationSettingsPage::onLocationSettingsSwitchButtonClicked QObject::sender not recognized" << "\n";
         qWarning() << "LocationSettingsPage::onLocationSettingsSwitchButtonClicked QObject::sender not recognized";
@@ -43,10 +43,8 @@ void NetworkPositioningContainer::onLocationSettingsSwitchButtonToggled(bool che
 NetworkPositioningContainer::~NetworkPositioningContainer()
 {
     qDebug() << "NetworkPositioningContainer::~NetworkPositioningContainer()" << "\n";
-    if (m_settingsInterface) {
-        delete m_settingsInterface;
-        m_settingsInterface = 0;
-    }
+    delete m_settingsInterface;
+    m_settingsInterface = 0;
 }
 
 NetworkPositioningContainer::NetworkPositioningContainer(QGraphicsItem *parent)

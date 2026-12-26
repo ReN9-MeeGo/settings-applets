@@ -4,6 +4,15 @@
 #include <MLayout>
 #include <MLinearLayoutPolicy>
 
+void LocationSettingsListItem::clearLayout()
+{
+}
+
+MLabel *LocationSettingsListItem::titleLabelWidget()
+{
+    return m_titleLabel;
+}
+
 LocationSettingsListItem::LocationSettingsListItem(QGraphicsItem *parent)
     : MStylableWidget(parent)
 {
@@ -18,6 +27,11 @@ LocationSettingsListItem::LocationSettingsListItem(QGraphicsItem *parent)
 LocationSettingsListItem::~LocationSettingsListItem()
 {
     clearLayout();
+}
+
+QString LocationSettingsListItem::title()
+{
+    return m_titleLabel->text();
 }
 
 void LocationSettingsListItem::createLayout()
@@ -40,9 +54,9 @@ void LocationSettingsListItem::createLayout()
     m_landscapePolicy->setSpacing(0);
 }
 
-QString LocationSettingsListItem::title()
+MLabel *LocationSettingsListItem::subtitleLabelWidget()
 {
-    return m_titleLabel->text();
+    return m_subtitleLabel;
 }
 
 QString LocationSettingsListItem::subtitle()
@@ -58,18 +72,4 @@ void LocationSettingsListItem::setTitle(QString title)
 void LocationSettingsListItem::setSubtitle(QString subtitle)
 {
     m_subtitleLabel->setText(subtitle);
-}
-
-MLabel *LocationSettingsListItem::subtitleLabelWidget()
-{
-    return m_subtitleLabel;
-}
-
-MLabel *LocationSettingsListItem::titleLabelWidget()
-{
-    return m_titleLabel;
-}
-
-void LocationSettingsListItem::clearLayout()
-{
 }

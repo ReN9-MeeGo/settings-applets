@@ -60,10 +60,8 @@ SatellitePositioningContainer::SatellitePositioningContainer(QGraphicsItem *pare
 SatellitePositioningContainer::~SatellitePositioningContainer()
 {
     qDebug() << "SatellitePositioningContainer::~SatellitePositioningContainer()" << "\n";
-    if (m_settingsInterface) {
-        delete m_settingsInterface;
-        m_settingsInterface = 0;
-    }
+    delete m_settingsInterface;
+    m_settingsInterface = 0;
 }
 
 void SatellitePositioningContainer::onPairNewDeviceDone(QString address, QString name)
@@ -312,10 +310,10 @@ void SatellitePositioningContainer::onLocationSettingsSwitchButtonToggled(bool c
     if (QObject::sender()->objectName() == QString("ls_satellite_positioning_switch_button")) {
         m_comboBoxes[0]->setEnabled(true);
         if (m_settingsInterface->setValue("SatellitePositioning", checked)) {
-            m_switchButtons[0]->setChecked(checked);
             emit satellitePositioningSwitchButtonClicked(checked);
         } else {
-            qDebug() << "SatellitePositioningContainer::onLocationSettingsSwitchButtonToggled ls_satellite_positioning_switch_button value not set";
+            qWarning() << "SatellitePositioningContainer::onLocationSettingsSwitchButtonToggled ls_satellite_positioning_switch_button value not set";
+            m_switchButtons[0]->setChecked(!checked);
         }
     }
 }
