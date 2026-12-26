@@ -63,7 +63,7 @@ void LanguageModel::populateModel()
         QVector<int> position(2);
         position[0] = group;
         position[1] = groups[group].count() - 1;
-        positions.insert(language.name, position);
+        positions[language.name] = position;
     }
 }
 
@@ -76,12 +76,14 @@ QVariant LanguageModel::itemData(int row, int group, int role) const
         language = languages.at(row);
     }
     QStringList data;
-    if (role == DataRole) {
+    switch (role) {
+    case DataRole:
         data.append(language.id);
         data.append(language.name);
         return data;
+    default:
+        return language.name;
     }
-    return language.name;
 }
 
 int LanguageModel::rowCountInGroup(int group) const
@@ -98,13 +100,14 @@ LanguageModel::~LanguageModel()
 
 QModelIndex LanguageModel::getIndex(const QString &name) const
 {
-    if (positions.contains(name)) {
-        QVector<int> position = positions.value(name);
-        QModelIndex group = index(position[0], 0);
-        return index(position[1], 0, group);
+    if (!positions.contains(name)) {
+        qWarning() << "language not in model:" << name;
+        return QModelIndex();
     }
-    qWarning() << "language not in model:" << name;
-    return QModelIndex();
+    QVector<int> position = positions.value(name);
+    QModelIndex group = index(position[0], 0);
+    QModelIndex result = index(position[1], 0, group);
+    return result;
 }
 
 LangData::LangData(const QString &id)
