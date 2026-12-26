@@ -5,12 +5,6 @@
 #include <MBanner>
 #include <QGraphicsLinearLayout>
 
-bool CertificateSettingsDialog::back()
-{
-    emit newSettings(m_widget->getPurposes(), m_widget->getPreference());
-    return true;
-}
-
 void CertificateSettingsDialog::setCertificates(const QModelIndexList &mil)
 {
     QStringList purposes;
@@ -48,4 +42,10 @@ CertificateSettingsDialog::CertificateSettingsDialog(QGraphicsWidget *parent)
 
 CertificateSettingsDialog::~CertificateSettingsDialog()
 {
+}
+
+bool CertificateSettingsDialog::back()
+{
+    emit newSettings(m_widget->getPurposes(), m_widget->getPreference());
+    return true;
 }

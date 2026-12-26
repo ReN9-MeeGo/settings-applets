@@ -58,12 +58,6 @@ void CertificateInstallDialog::openSettingsPage(const QModelIndexList &mil)
     }
 }
 
-bool CertificateInstallDialog::certificateFileSelected(const QModelIndex &mi)
-{
-    CertificateFile *file = mi.data(CertificateItemRole).value<CertificateFile *>();
-    return m_widget->setFile(file);
-}
-
 CertificateInstallDialog::CertificateInstallDialog(QGraphicsWidget *parent)
     : DcpStylableWidget(parent)
 {
@@ -85,6 +79,12 @@ void CertificateInstallDialog::openDetailsPage(const QModelIndex &mi)
 {
     emit certificateSelected(mi);
     emit changeWidget(DetailsPage);
+}
+
+bool CertificateInstallDialog::certificateFileSelected(const QModelIndex &mi)
+{
+    CertificateFile *file = mi.data(CertificateItemRole).value<CertificateFile *>();
+    return m_widget->setFile(file);
 }
 
 void CertificateInstallDialog::operationCancelled()
