@@ -31,12 +31,13 @@ void BluetoothFileSendProcessPrivate::callFinished(QDBusPendingCallWatcher *call
 
 void BluetoothFileSendProcessPrivate::progress(const QString &transfer, qulonglong transfered, qulonglong total)
 {
-if (!(currentTransfer == transfer)) {
-qWarning("Progress for wrong transfer %s received! (expected: %s)", transfer.toUtf8().constData(), currentTransfer.toUtf8().constData());
-return;
-}
-int elapsed = speedTimer.elapsed();
-if (elapsed >= 1000) {
+    if (!(currentTransfer == transfer)) {
+        qWarning("Progress for wrong transfer %s received! (expected: %s)", transfer.toUtf8().constData(),
+                 currentTransfer.toUtf8().constData());
+        return;
+    }
+    int elapsed = speedTimer.elapsed();
+    if (elapsed >= 1000) {
         speed = elapsed > 0 ? (transfered - currentBytes) * 1000 / elapsed : 0;
         speedTimer.start();
         currentTotal = total;
@@ -53,7 +54,7 @@ if (elapsed >= 1000) {
         }
         tracker->updateStatus(float(doneBytes) / allBytes, seconds, speed);
         emit process->progress();
-}
+    }
 }
 
 void BluetoothFileSendProcess::addFile(const QString &file)

@@ -171,7 +171,6 @@ BluetoothTransferTracker::State BluetoothTransferTracker::transferState(const QS
     return d_ptr->states[file];
 }
 
-// NONMATCHING: block order (bisim equal)
 void BluetoothTransferTrackerPrivate::updateTransferIcon(const QString &fileName, const QString &mimeType)
 {
     const QStringList parts = mimeType.toLower().split("/");
@@ -181,7 +180,9 @@ void BluetoothTransferTrackerPrivate::updateTransferIcon(const QString &fileName
         iconId = "icon-m-content-bluetooth-inverse";
     }
     CALL_TRANSFER_UI(tuiTransfer->setIcon(iconId));
-    if ((type == BluetoothTransferTracker::Upload || isEverythingDone()) && (mainType == "image" || mainType == "video")) {
+    if ((type == BluetoothTransferTracker::Upload ||
+         (type == BluetoothTransferTracker::Download && isEverythingDone())) &&
+        (mainType == "image" || mainType == "video")) {
         CALL_TRANSFER_UI(tuiTransfer->setThumbnailForFile(fileName, mimeType));
     }
 }
