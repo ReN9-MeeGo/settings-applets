@@ -6,6 +6,22 @@
 
 namespace ConnUi {
 
+void ConnectionModelPrivate::scanResultExpired(const QString &id)
+{
+    if (mode != SavedConnections) {
+        return;
+    }
+    foreach (ScanResult result, results) {
+        if (QString(result.id()) == id) {
+            if (result.isSaved() && sender() == icdProvider && results.contains(result)) {
+                return;
+            }
+            removeScanResult(result);
+            break;
+        }
+    }
+}
+
 void ConnectionModel::setAllConnectionsMode()
 {
     d_ptr->changeConnectionsMode(ConnectionModelPrivate::AllConnections);
@@ -193,23 +209,6 @@ void ConnectionModelPrivate::scanResultUpdated(const ScanResult &result)
         addScanResult(updated);
     } else {
         addScanResult(result);
-    }
-}
-
-void ConnectionModelPrivate::scanResultExpired(const ScanResult &result)
-{
-    int row = results.indexOf(result);
-    if (row >= 0) {
-        ScanResult expired = results[row];
-        expired.expire();
-        removeScanResult(result);
-        addScanResult(expired);
-    }
-    if (mode == SavedConnections) {
-        if (result.isSaved() && sender() == icdProvider && results.contains(result)) {
-            return;
-        }
-        removeScanResult(result);
     }
 }
 
@@ -407,19 +406,20 @@ ConnectionModelPrivate::ConnectionModelPrivate(ConnectionModel &model)
     connect(&radioState, SIGNAL(enabledChanged(bool)), this, SLOT(internetEnabledChanged(bool)));
 }
 
-void ConnectionModelPrivate::scanResultExpired(const QString &id)
+void ConnectionModelPrivate::scanResultExpired(const ScanResult &result)
 {
-    if (mode != SavedConnections) {
-        return;
+    int row = results.indexOf(result);
+    if (row >= 0) {
+        ScanResult expired = results[row];
+        expired.expire();
+        removeScanResult(result);
+        addScanResult(expired);
     }
-    foreach (ScanResult result, results) {
-        if (QString(result.id()) == id) {
-            if (result.isSaved() && sender() == icdProvider && results.contains(result)) {
-                return;
-            }
-            removeScanResult(result);
-            break;
+    if (mode == SavedConnections) {
+        if (result.isSaved() && sender() == icdProvider && results.contains(result)) {
+            return;
         }
+        removeScanResult(result);
     }
 }
 
@@ -550,14 +550,12 @@ void ConnectionModelPrivate::pauseScan()
     icdProvider->pause();
 }
 
-bool ConnectionModel::isScanning() const
+int ConnectionModel::rowCount(const QModelIndex &parent) const
 {
-    return d_ptr->scanning;
-}
-
-void ConnectionModel::filterNewConnection(bool filter)
-{
-    d_ptr->newConnectionFiltered = filter;
+    if (parent.isValid()) {
+        return 0;
+    }
+    return d_ptr->results.size();
 }
 
 int ConnectionModel::columnCount(const QModelIndex &parent) const
@@ -568,12 +566,14 @@ int ConnectionModel::columnCount(const QModelIndex &parent) const
     return d_ptr->headers.size();
 }
 
-int ConnectionModel::rowCount(const QModelIndex &parent) const
+void ConnectionModel::filterNewConnection(bool filter)
 {
-    if (parent.isValid()) {
-        return 0;
-    }
-    return d_ptr->results.size();
+    d_ptr->newConnectionFiltered = filter;
+}
+
+bool ConnectionModel::isScanning() const
+{
+    return d_ptr->scanning;
 }
 
 }

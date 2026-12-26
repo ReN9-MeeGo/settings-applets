@@ -19,6 +19,12 @@ public:
     QList<Certificate> certificates;
 };
 
+Certificate::Certificate(QString certName, QString certId)
+    : name(certName),
+      id(certId)
+{
+}
+
 int CertificateModelPrivate::addCertToList(int, X509 *cert, void *data)
 {
     CertificateModelPrivate **d = static_cast<CertificateModelPrivate **>(data);
@@ -112,12 +118,6 @@ bool Certificate::operator==(const Certificate &other) const
 Certificate::Certificate(const Certificate &other)
     : name(other.name),
       id(other.id)
-{
-}
-
-Certificate::Certificate(QString certName, QString certId)
-    : name(certName),
-      id(certId)
 {
 }
 

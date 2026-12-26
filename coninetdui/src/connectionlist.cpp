@@ -23,6 +23,32 @@ Q_DECLARE_METATYPE(QModelIndex)
 
 namespace ConnUi {
 
+MWidget *ConnectionListCellCreator::createCell(const QModelIndex &index, MWidgetRecycler &recycler) const
+{
+    if (!index.isValid()) {
+        qWarning("ConnectionListCellCreator::createCell index is not valid!");
+        return createListItem(recycler, TEXT_CELL);
+    }
+    QVariant data = index.data();
+    if (data.type() == QVariant::String) {
+        ConnectionListItem *item = createListItem(recycler, TEXT_CELL);
+        item->setLabel(data.toString());
+        item->setAcceptedMouseButtons(0);
+        updateListItemMode(index, item);
+        return item;
+    }
+    QList<QVariant> values = data.toList();
+    QList<QVariant> configurations = values.at(ConnectionModel::ConfigurationColumn).toList();
+    QList<QVariant> configuration = configurations.at(0).toList();
+    QString name = values.at(ConnectionModel::NameColumn).toString();
+    int signalStrength = values.at(ConnectionModel::SignalStrengthColumn).toInt();
+    QString typeImageName = factory.dataImageName(configuration, signalStrength);
+    QString securityImageName = factory.dataSecurityImageName(configuration);
+    int status = values.at(ConnectionModel::StatusColumn).toInt();
+    bool active = values.at(ConnectionModel::ActiveConnectionColumn).toBool();
+    ConnectionListItem *item; if (!(securityImageName.isEmpty() && !active && !list->drillDownIconShown)) { QString identifier("ImageCell"); if (active) identifier.append("Progress"); if (!securityImageName.isEmpty()) identifier.append("Security"); if (list->drillDownIconShown) identifier.append("DrillDown"); item = createListItem(recycler, identifier); } else { item = createListItem(recycler, "NormalCell"); } if (!item) { qWarning("ConnectionListCellCreator::createCell couldn't create cell"); return item; } item->setTypeImageName(typeImageName); if (!securityImageName.isEmpty()) item->setSecurityImageName(securityImageName); if (status == ConnectionModel::Connected && selectionModel) { selectionModel->select(index, QItemSelectionModel::ClearAndSelect); } else if (!selectionModel) { QItemSelectionModel *listSelection = list->q_ptr->selectionModel(); if (status == ConnectionModel::Connected && list->selectedResults.isEmpty()) { listSelection->select(index, QItemSelectionModel::ClearAndSelect); list->selectedResults.append(ScanResult(configuration)); } else if (!list->selectedResults.isEmpty()) { ScanResult selected = list->selectedResults[0]; if (configuration == selected.configuration()) listSelection->select(index, QItemSelectionModel::ClearAndSelect); } } item->setLabel(name); updateListItemMode(index, item); return item;
+}
+
 void ConnectionList::scrollToSelected()
 {
     d_ptr->scrollTimer.stop();
@@ -62,32 +88,6 @@ void ConnectionList::setConnectionModel(ConnectionModel *model, QAbstractProxyMo
     }
     d_ptr->followSelection();
     connect(this, SIGNAL(itemClicked(QModelIndex)), d_ptr, SLOT(followSelection()), Qt::UniqueConnection);
-}
-
-MWidget *ConnectionListCellCreator::createCell(const QModelIndex &index, MWidgetRecycler &recycler) const
-{
-    if (!index.isValid()) {
-        qWarning("ConnectionListCellCreator::createCell index is not valid!");
-        return createListItem(recycler, TEXT_CELL);
-    }
-    QVariant data = index.data();
-    if (data.type() == QVariant::String) {
-        ConnectionListItem *item = createListItem(recycler, TEXT_CELL);
-        item->setLabel(data.toString());
-        item->setAcceptedMouseButtons(0);
-        updateListItemMode(index, item);
-        return item;
-    }
-    QList<QVariant> values = data.toList();
-    QList<QVariant> configurations = values.at(ConnectionModel::ConfigurationColumn).toList();
-    QList<QVariant> configuration = configurations.at(0).toList();
-    QString name = values.at(ConnectionModel::NameColumn).toString();
-    int signalStrength = values.at(ConnectionModel::SignalStrengthColumn).toInt();
-    QString typeImageName = factory.dataImageName(configuration, signalStrength);
-    QString securityImageName = factory.dataSecurityImageName(configuration);
-    int status = values.at(ConnectionModel::StatusColumn).toInt();
-    bool active = values.at(ConnectionModel::ActiveConnectionColumn).toBool();
-    ConnectionListItem *item; if (!(securityImageName.isEmpty() && !active && !list->drillDownIconShown)) { QString identifier("ImageCell"); if (active) identifier.append("Progress"); if (!securityImageName.isEmpty()) identifier.append("Security"); if (list->drillDownIconShown) identifier.append("DrillDown"); item = createListItem(recycler, identifier); } else { item = createListItem(recycler, "NormalCell"); } if (!item) { qWarning("ConnectionListCellCreator::createCell couldn't create cell"); return item; } item->setTypeImageName(typeImageName); if (!securityImageName.isEmpty()) item->setSecurityImageName(securityImageName); if (status == ConnectionModel::Connected && selectionModel) { selectionModel->select(index, QItemSelectionModel::ClearAndSelect); } else if (!selectionModel) { QItemSelectionModel *listSelection = list->q_ptr->selectionModel(); if (status == ConnectionModel::Connected && list->selectedResults.isEmpty()) { listSelection->select(index, QItemSelectionModel::ClearAndSelect); list->selectedResults.append(ScanResult(configuration)); } else if (!list->selectedResults.isEmpty()) { ScanResult selected = list->selectedResults[0]; if (configuration == selected.configuration()) listSelection->select(index, QItemSelectionModel::ClearAndSelect); } } item->setLabel(name); updateListItemMode(index, item); return item;
 }
 
 void ConnectionListPrivate::connectionLongTapped(const QModelIndex &proxyIndex, const QPointF &position)
@@ -495,59 +495,8 @@ void ConnectionListPrivate::followSelection()
     connect(q_ptr, SIGNAL(panningStarted()), this, SLOT(unfollowSelection()));
 }
 
-void ConnectionList::setFollowSelectionEnabled(bool enabled)
+void ConnectionListCellCreator::updateCell(const QModelIndex &, MWidget *) const
 {
-    d_ptr->followSelectionEnabled = enabled;
-}
-
-bool ConnectionList::isFollowSelectionEnabled() const
-{
-    return d_ptr->followSelectionEnabled;
-}
-
-void ConnectionList::setInternetAccessPointCreationEnabled(bool enabled)
-{
-    d_ptr->accessPointCreationEnabled = enabled;
-}
-
-bool ConnectionList::isInternetAccessPointCreationEnabled() const
-{
-    return d_ptr->accessPointCreationEnabled;
-}
-
-void ConnectionList::setClearModelOnEnterDisplayEvent(bool enabled)
-{
-    d_ptr->clearModelOnEnterDisplayEvent = enabled;
-}
-
-bool ConnectionList::isClearModelOnEnterDisplayEvent() const
-{
-    return d_ptr->clearModelOnEnterDisplayEvent;
-}
-
-void ConnectionList::setShowDrillDownIcon(bool show)
-{
-    d_ptr->drillDownIconShown = show;
-}
-
-void ConnectionList::setHeaderSuppressionEnabled(bool enabled)
-{
-    d_ptr->headerSuppressionEnabled = enabled;
-}
-
-bool ConnectionList::isHeaderSuppressionEnabled()
-{
-    return d_ptr->headerSuppressionEnabled;
-}
-
-bool ConnectionList::isForgetActionEnabled() const
-{
-    return d_ptr->forgetMapper != 0;
-}
-
-bool ConnectionList::isConnectActionEnabled() const
-{
-    return d_ptr->connectMapper != 0;
 }
 
 bool ConnectionList::isEditActionEnabled() const
@@ -555,8 +504,59 @@ bool ConnectionList::isEditActionEnabled() const
     return d_ptr->editMapper != 0;
 }
 
-void ConnectionListCellCreator::updateCell(const QModelIndex &, MWidget *) const
+bool ConnectionList::isConnectActionEnabled() const
 {
+    return d_ptr->connectMapper != 0;
+}
+
+bool ConnectionList::isForgetActionEnabled() const
+{
+    return d_ptr->forgetMapper != 0;
+}
+
+bool ConnectionList::isHeaderSuppressionEnabled()
+{
+    return d_ptr->headerSuppressionEnabled;
+}
+
+void ConnectionList::setHeaderSuppressionEnabled(bool enabled)
+{
+    d_ptr->headerSuppressionEnabled = enabled;
+}
+
+void ConnectionList::setShowDrillDownIcon(bool show)
+{
+    d_ptr->drillDownIconShown = show;
+}
+
+bool ConnectionList::isClearModelOnEnterDisplayEvent() const
+{
+    return d_ptr->clearModelOnEnterDisplayEvent;
+}
+
+void ConnectionList::setClearModelOnEnterDisplayEvent(bool enabled)
+{
+    d_ptr->clearModelOnEnterDisplayEvent = enabled;
+}
+
+bool ConnectionList::isInternetAccessPointCreationEnabled() const
+{
+    return d_ptr->accessPointCreationEnabled;
+}
+
+void ConnectionList::setInternetAccessPointCreationEnabled(bool enabled)
+{
+    d_ptr->accessPointCreationEnabled = enabled;
+}
+
+bool ConnectionList::isFollowSelectionEnabled() const
+{
+    return d_ptr->followSelectionEnabled;
+}
+
+void ConnectionList::setFollowSelectionEnabled(bool enabled)
+{
+    d_ptr->followSelectionEnabled = enabled;
 }
 
 }

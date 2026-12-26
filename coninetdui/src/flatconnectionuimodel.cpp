@@ -14,6 +14,21 @@ public:
     bool empty;
 };
 
+void FlatConnectionUiModel::sourceRowsInserted(const QModelIndex &, int start, int end)
+{
+    FlatConnectionUiModelPrivate *d = d_ptr;
+    if (d->empty) {
+        beginRemoveRows(QModelIndex(), 0, 0);
+        endRemoveRows();
+        d->empty = false;
+    }
+    for (int row = start; row <= end; row++) {
+        QModelIndex index = mapFromSource(d->model->index(row, 0));
+        beginInsertRows(index.parent(), index.row(), index.row());
+        endInsertRows();
+    }
+}
+
 void FlatConnectionUiModel::sourceRowsRemoved(const QModelIndex &, int start, int end)
 {
     FlatConnectionUiModelPrivate *d = d_ptr;
@@ -28,21 +43,6 @@ void FlatConnectionUiModel::sourceRowsRemoved(const QModelIndex &, int start, in
     d_ptr->empty = d_ptr->model->rowCount() <= 0;
     if (!wasEmpty && d_ptr->empty) {
         beginInsertRows(QModelIndex(), 0, 0);
-        endInsertRows();
-    }
-}
-
-void FlatConnectionUiModel::sourceRowsInserted(const QModelIndex &, int start, int end)
-{
-    FlatConnectionUiModelPrivate *d = d_ptr;
-    if (d->empty) {
-        beginRemoveRows(QModelIndex(), 0, 0);
-        endRemoveRows();
-        d->empty = false;
-    }
-    for (int row = start; row <= end; row++) {
-        QModelIndex index = mapFromSource(d->model->index(row, 0));
-        beginInsertRows(index.parent(), index.row(), index.row());
         endInsertRows();
     }
 }
@@ -96,30 +96,24 @@ void FlatConnectionUiModel::sourceDataChanged(const QModelIndex &topLeft, const 
     emit dataChanged(mapFromSource(topLeft), mapFromSource(bottomRight));
 }
 
-QModelIndex FlatConnectionUiModel::mapToSource(const QModelIndex &proxyIndex) const
+QModelIndex FlatConnectionUiModel::index(int row, int column, const QModelIndex &parent) const
 {
     FlatConnectionUiModelPrivate *d = d_ptr;
-    if (!proxyIndex.isValid()) {
+    if (parent.isValid()) {
         return QModelIndex();
     }
-    const bool &empty = d->empty;
-    if (!empty) {
-        return d->model->index(proxyIndex.row(), 1);
+    if (column != 0) {
+        return QModelIndex();
     }
-    return QModelIndex();
+    if (row >= d->model->rowCount()) {
+        return QModelIndex();
+    }
+    return createIndex(row, 0);
 }
 
-QModelIndex FlatConnectionUiModel::mapFromSource(const QModelIndex &sourceIndex) const
+QModelIndex FlatConnectionUiModel::parent(const QModelIndex &) const
 {
-    if (sourceIndex.isValid()) {
-        return createIndex(sourceIndex.row(), 0);
-    }
     return QModelIndex();
-}
-
-int FlatConnectionUiModel::columnCount(const QModelIndex &) const
-{
-    return 1;
 }
 
 int FlatConnectionUiModel::rowCount(const QModelIndex &parent) const
@@ -134,24 +128,30 @@ int FlatConnectionUiModel::rowCount(const QModelIndex &parent) const
     return d->model->rowCount();
 }
 
-QModelIndex FlatConnectionUiModel::parent(const QModelIndex &) const
+int FlatConnectionUiModel::columnCount(const QModelIndex &) const
 {
+    return 1;
+}
+
+QModelIndex FlatConnectionUiModel::mapFromSource(const QModelIndex &sourceIndex) const
+{
+    if (sourceIndex.isValid()) {
+        return createIndex(sourceIndex.row(), 0);
+    }
     return QModelIndex();
 }
 
-QModelIndex FlatConnectionUiModel::index(int row, int column, const QModelIndex &parent) const
+QModelIndex FlatConnectionUiModel::mapToSource(const QModelIndex &proxyIndex) const
 {
     FlatConnectionUiModelPrivate *d = d_ptr;
-    if (parent.isValid()) {
+    if (!proxyIndex.isValid()) {
         return QModelIndex();
     }
-    if (column != 0) {
-        return QModelIndex();
+    const bool &empty = d->empty;
+    if (!empty) {
+        return d->model->index(proxyIndex.row(), 1);
     }
-    if (row >= d->model->rowCount()) {
-        return QModelIndex();
-    }
-    return createIndex(row, 0);
+    return QModelIndex();
 }
 
 }

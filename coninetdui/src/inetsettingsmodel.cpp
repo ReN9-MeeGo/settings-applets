@@ -135,14 +135,14 @@ bool InetSettingsModel::keepMeConnected() const
     return types.size() != 0;
 }
 
-InetSettingsModel::TxPower InetSettingsModel::wlanTxPower() const
-{
-    return d_ptr->wlanSettings->get(WLAN_TX_POWER).toInt() == 4 ? TxPower10mw : TxPower100mw;
-}
-
 bool InetSettingsModel::allowBackgroundConnections() const
 {
     return !d_ptr->networkSettings->get(RESTRICTED_MODE).toBool();
+}
+
+InetSettingsModel::TxPower InetSettingsModel::wlanTxPower() const
+{
+    return d_ptr->wlanSettings->get(WLAN_TX_POWER).toInt() == 4 ? TxPower10mw : TxPower100mw;
 }
 
 InetSettingsModelPrivate::InetSettingsModelPrivate()

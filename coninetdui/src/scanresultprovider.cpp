@@ -22,19 +22,13 @@ ScanResultProvider::~ScanResultProvider()
     delete d_ptr;
 }
 
-void ScanResultProvider::resume()
+void ScanResultProvider::start()
 {
-    if (d_ptr->paused && d_ptr->started) {
-        d_ptr->paused = false;
-        scanStarted();
-    }
-}
-
-void ScanResultProvider::pause()
-{
-    if (!d_ptr->paused && d_ptr->started) {
-        scanStopped();
-        d_ptr->paused = true;
+    if (!d_ptr->started) {
+        d_ptr->started = true;
+        if (!d_ptr->paused) {
+            scanStarted();
+        }
     }
 }
 
@@ -49,13 +43,19 @@ void ScanResultProvider::stop()
     }
 }
 
-void ScanResultProvider::start()
+void ScanResultProvider::pause()
 {
-    if (!d_ptr->started) {
-        d_ptr->started = true;
-        if (!d_ptr->paused) {
-            scanStarted();
-        }
+    if (!d_ptr->paused && d_ptr->started) {
+        scanStopped();
+        d_ptr->paused = true;
+    }
+}
+
+void ScanResultProvider::resume()
+{
+    if (d_ptr->paused && d_ptr->started) {
+        d_ptr->paused = false;
+        scanStarted();
     }
 }
 

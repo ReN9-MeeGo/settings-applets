@@ -23,6 +23,32 @@ InternetAccessPoint::InternetAccessPoint(const QString &id, ConnectivitySettings
 {
 }
 
+bool InternetAccessPoint::operator<(const InternetAccessPoint &other) const
+{
+    return d_ptr->id() < other.d_ptr->id();
+}
+
+void InternetAccessPoint::setProperties(const QMap<QString, QVariant> &properties)
+{
+    foreach (QString key, properties.keys()) {
+        setProperty(key, properties.value(key));
+    }
+}
+
+void InternetAccessPoint::setProperty(const QString &key, const QVariant &value)
+{
+    QString realKey = d_ptr->aliases[key];
+    if (realKey.isEmpty()) {
+        realKey = key;
+    }
+    d_ptr->setProperty(realKey, value);
+}
+
+void InternetAccessPoint::setDefaults(const QMap<QString, QVariant> &defaults)
+{
+    d_ptr->defaults = defaults;
+}
+
 InternetAccessPoint::~InternetAccessPoint()
 {
     delete d_ptr;
@@ -47,11 +73,6 @@ InternetAccessPoint &InternetAccessPoint::operator=(const InternetAccessPoint &o
 bool InternetAccessPoint::operator==(const InternetAccessPoint &other) const
 {
     return *d_ptr == *other.d_ptr;
-}
-
-bool InternetAccessPoint::operator<(const InternetAccessPoint &other) const
-{
-    return d_ptr->id() < other.d_ptr->id();
 }
 
 void InternetAccessPoint::setData(const QList<QVariant> &data)
@@ -95,30 +116,9 @@ QVariant InternetAccessPoint::property(const QString &key) const
     return d_ptr->property(key);
 }
 
-void InternetAccessPoint::setProperty(const QString &key, const QVariant &value)
-{
-    QString realKey = d_ptr->aliases[key];
-    if (realKey.isEmpty()) {
-        realKey = key;
-    }
-    d_ptr->setProperty(realKey, value);
-}
-
 QMap<QString, QVariant> InternetAccessPoint::properties() const
 {
     return d_ptr->properties();
-}
-
-void InternetAccessPoint::setProperties(const QMap<QString, QVariant> &properties)
-{
-    foreach (QString key, properties.keys()) {
-        setProperty(key, properties.value(key));
-    }
-}
-
-void InternetAccessPoint::setDefaults(const QMap<QString, QVariant> &defaults)
-{
-    d_ptr->defaults = defaults;
 }
 
 void InternetAccessPoint::setPropertyAliases(const QHash<QString, QString> &aliases)
@@ -159,14 +159,14 @@ QString InternetAccessPoint::securityImageName() const
     return factory.dataSecurityImageName(d_ptr->data);
 }
 
-bool InternetAccessPoint::isValid() const
-{
-    return d_ptr->valid;
-}
-
 const QList<QVariant> &InternetAccessPoint::data() const
 {
     return d_ptr->data;
+}
+
+bool InternetAccessPoint::isValid() const
+{
+    return d_ptr->valid;
 }
 
 }

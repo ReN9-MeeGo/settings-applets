@@ -9,28 +9,6 @@ namespace ConnUi {
 
 const QString ScanResultPrivate::NETWORK_TYPE_HIDDEN("WLAN_HIDDEN");
 
-ScanResultPrivate::ScanResultPrivate()
-    : networkType(""),
-      networkId(""),
-      serviceType(""),
-      serviceId(""),
-      signalStrength(0),
-      priority(0),
-      serviceAttributes(0),
-      networkAttributes(0),
-      serviceName(""),
-      networkName(""),
-      servicePriority(0),
-      networkPriority(0),
-      found(false),
-      unknown(false)
-{
-}
-
-ScanResultPrivate::~ScanResultPrivate()
-{
-}
-
 bool ScanResultPrivate::operator==(const ScanResultPrivate &other) const
 {
     if (isSaved() && other.isSaved()) {
@@ -149,6 +127,10 @@ void ScanResultPrivate::updateAutoConnectFromSettings()
     }
 }
 
+ScanResultPrivate::~ScanResultPrivate()
+{
+}
+
 bool ScanResultPrivate::operator<(const ScanResultPrivate &other) const
 {
     if (isCellular() && !other.isCellular()) {
@@ -186,6 +168,24 @@ QList<QVariant> ScanResultPrivate::configuration() const
     return configuration;
 }
 
+ScanResultPrivate::ScanResultPrivate()
+    : networkType(""),
+      networkId(""),
+      serviceType(""),
+      serviceId(""),
+      signalStrength(0),
+      priority(0),
+      serviceAttributes(0),
+      networkAttributes(0),
+      serviceName(""),
+      networkName(""),
+      servicePriority(0),
+      networkPriority(0),
+      found(false),
+      unknown(false)
+{
+}
+
 QString ScanResultPrivate::name() const
 {
     if (!serviceName.isEmpty()) {
@@ -197,28 +197,9 @@ QString ScanResultPrivate::name() const
     return QString::fromUtf8(networkId);
 }
 
-bool ScanResultPrivate::isAutoConnect() const
+void ScanResultPrivate::setFound(bool isFound)
 {
-    bool autoConnect = networkAttributes & ICD_NW_ATTR_AUTOCONNECT;
-    if (serviceType.isEmpty()) {
-        autoConnect = isSaved() ? autoConnect : false;
-    }
-    return autoConnect;
-}
-
-bool ScanResultPrivate::isFound() const
-{
-    return found;
-}
-
-bool ScanResultPrivate::isSaved() const
-{
-    return unknown ? false : networkAttributes & ICD_NW_ATTR_IAPNAME;
-}
-
-void ScanResultPrivate::expire()
-{
-    signalStrength = 0;
+    found = isFound;
 }
 
 void ScanResultPrivate::setUnknown(bool isUnknown)
@@ -226,9 +207,28 @@ void ScanResultPrivate::setUnknown(bool isUnknown)
     unknown = isUnknown;
 }
 
-void ScanResultPrivate::setFound(bool isFound)
+void ScanResultPrivate::expire()
 {
-    found = isFound;
+    signalStrength = 0;
+}
+
+bool ScanResultPrivate::isSaved() const
+{
+    return unknown ? false : networkAttributes & ICD_NW_ATTR_IAPNAME;
+}
+
+bool ScanResultPrivate::isFound() const
+{
+    return found;
+}
+
+bool ScanResultPrivate::isAutoConnect() const
+{
+    bool autoConnect = networkAttributes & ICD_NW_ATTR_AUTOCONNECT;
+    if (serviceType.isEmpty()) {
+        autoConnect = isSaved() ? autoConnect : false;
+    }
+    return autoConnect;
 }
 
 }

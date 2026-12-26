@@ -71,14 +71,14 @@ InternetAddressValidator::~InternetAddressValidator()
     d_ptr = 0;
 }
 
-bool InternetAddressValidator::isDomainNameAllowed() const
-{
-    return d_ptr->domainNameAllowed;
-}
-
 void InternetAddressValidator::setDomainNameAllowed(bool allowed)
 {
     d_ptr->domainNameAllowed = allowed;
+}
+
+bool InternetAddressValidator::isDomainNameAllowed() const
+{
+    return d_ptr->domainNameAllowed;
 }
 
 }
