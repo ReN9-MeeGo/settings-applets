@@ -5,7 +5,6 @@
 
 namespace ConnUi {
 
-// NONMATCHING: block order (bisim equal)
 QVariant BluetoothDeviceUiModel::data(const QModelIndex &proxyIndex, int role) const
 {
     Q_D(const BluetoothDeviceUiModel);
@@ -18,9 +17,8 @@ QVariant BluetoothDeviceUiModel::data(const QModelIndex &proxyIndex, int role) c
         if (row == d->otherGroupRow()) {
             if (d_ptr->isPairedDevicesGroupVisible()) {
                 return qtTrId("qtn_conn_bt_other_devices");
-            } else {
-                return qtTrId("qtn_conn_bt_devices_in_range");
             }
+            return qtTrId("qtn_conn_bt_devices_in_range");
         } else if (row == 0) {
             return qtTrId("qtn_conn_bt_paired_devices");
         } else if (row == d->blockedGroupRow()) {
@@ -28,8 +26,7 @@ QVariant BluetoothDeviceUiModel::data(const QModelIndex &proxyIndex, int role) c
         }
         return QVariant();
     } else if (proxyIndex.internalPointer() == d->pairedGroup) {
-        // always a device
-    } else if (proxyIndex.internalPointer() == d->otherGroup) {
+    } else if (proxyIndex.isValid() && proxyIndex.internalPointer() == d->otherGroup) {
         if (row == 0) {
             if (d->firstNotPairedDevice < 0) {
                 if (!d_ptr->scanFinished) {
@@ -37,9 +34,8 @@ QVariant BluetoothDeviceUiModel::data(const QModelIndex &proxyIndex, int role) c
                 }
                 if (d_ptr->sourceModel->adapter() && !d_ptr->sourceModel->adapter()->isPowered()) {
                     return qtTrId("qtn_conn_bt_is_off");
-                } else {
-                    return qtTrId("qtn_conn_no_devices_found");
                 }
+                return qtTrId("qtn_conn_no_devices_found");
             }
         }
     }
