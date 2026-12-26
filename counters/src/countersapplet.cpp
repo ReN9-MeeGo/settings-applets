@@ -16,18 +16,18 @@ void CountersApplet::init()
     m_brief = 0;
 }
 
-QString CountersApplet::title() const
-{
-    TRACE;
-    return qtTrId("qtn_comm_cellular_counters");
-}
-
 DcpWidget *CountersApplet::constructWidget(int widgetId)
 {
     TRACE << widgetId;
     if (!m_widget)
         m_widget = new DataCounterWidget(true);
     return m_widget;
+}
+
+QString CountersApplet::title() const
+{
+    TRACE;
+    return qtTrId("qtn_comm_cellular_counters");
 }
 
 DcpBrief *CountersApplet::constructBrief(int partId)
