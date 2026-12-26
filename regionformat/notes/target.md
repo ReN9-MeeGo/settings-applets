@@ -20,20 +20,33 @@ Page "Regional format".
 | infoitem | 15f50 | 3120 | 11 |  | 11 | source written |
 | widgetlist | 16b80 | 1124 | 12 |  | 12 | source written |
 | regionview | 16fe4 | 19652 | 68 | 1 | 68 | source written |
-| mainview | 1bca8 | 6376 | 25 |  | 23 | source, not all equal |
+| mainview | 1bca8 | 6376 | 25 |  | 25 | source written |
 | brief | 1d590 | 512 | 4 |  | 4 | source written |
 | applet | 1d790 | 3864 | 36 | 1 | 36 | source written |
 
 10 units with 54588 bytes; left: 0 units with 0 bytes. Generated units: 11, all functions equal in 11.
 <!-- /UNITS -->
 
-## Guesses and facts to keep in mind
+## Results
 
-- Return types marked `// ?` in the draft headers, all member names and types, and all enum values are not known yet.
-- Unit names come from the class names; the borders come from the order of the functions and the static data.
-- RegionHeaderCell::createLayout is inline in the header; its source is written and equal.
-- viewid.h holds View::Id; its values are not known.
+- 293 of 293 functions equal (58404 bytes), relcmp the same, .rodata identical, 11 of 11 moc tables equal, mocdiff without differences, 155 strings with none missing or extra.
+- .text is 24 bytes longer: 28 bytes of start-up code of the toolchain minus alignment.
+- Function order equal in all units but regionview: onItemClicked is emitted before scrollToSelected instead of after initListView. No order of the source that was tried changes it.
+- Only compiled and compared, never run.
+
+## Guesses
+
+- Unit names textid, titlewidget and viewid, and the names of the constants in View::Id. The texts in textid are exported, their names are real.
+- All member and local names, the function translate() and the struct with the two paths of the region list.
+- textid has only data. Its strings stand behind those of businesslogic, see AFTER_businesslogic in config.mk.
+- RegionHeaderCell::createLayout is inline in the header.
+- Members that nothing uses: InfoItem 0x1c and 0x20, RegionView 0x20. Applet stores the referer and never reads it.
+
+## Nokia bugs that are kept
+
+- readRegionConfig reads `fields[0]` and `fields[1]` without a check of the number of fields.
+- fastRegionName returns an empty string when the list is already filled.
 
 ## Open points
 
-- Nothing but the generated units is written. The library has not been linked.
+- None in the code.
