@@ -171,13 +171,6 @@ QModelIndex BluetoothDeviceUiModel::mapFromSource(int sourceRow) const
     return QModelIndex();
 }
 
-void BluetoothDeviceUiModel::sourceDataChanged(const QModelIndex &topLeft, const QModelIndex &bottomRight)
-{
-    Q_D(BluetoothDeviceUiModel);
-    d->findFirstNotPairedDevice();
-    emit dataChanged(mapFromSource(topLeft), mapFromSource(bottomRight));
-}
-
 QModelIndex BluetoothDeviceUiModel::mapFromSource(const QModelIndex &sourceIndex) const
 {
     return mapFromSource(sourceIndex.row());
@@ -241,6 +234,13 @@ void BluetoothDeviceUiModelPrivate::findFirstBlockedDevice() const
             }
         }
     }
+}
+
+void BluetoothDeviceUiModel::sourceDataChanged(const QModelIndex &topLeft, const QModelIndex &bottomRight)
+{
+    Q_D(BluetoothDeviceUiModel);
+    d->findFirstNotPairedDevice();
+    emit dataChanged(mapFromSource(topLeft), mapFromSource(bottomRight));
 }
 
 BluetoothDeviceUiModel::~BluetoothDeviceUiModel()

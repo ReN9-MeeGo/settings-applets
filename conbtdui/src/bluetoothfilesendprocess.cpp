@@ -347,13 +347,6 @@ void BluetoothFileSendProcessPrivate::progress(const QString &transfer, qulonglo
     }
 }
 
-BluetoothFileSendProcess::BluetoothFileSendProcess(ConnectivityDialogServerInterface *dialogServer, QObject *parent)
-    : QObject(parent),
-      d_ptr(new BluetoothFileSendProcessPrivate(this))
-{
-    d_ptr->dialogServer = dialogServer;
-}
-
 BluetoothFileSendProcessPrivate::BluetoothFileSendProcessPrivate(BluetoothFileSendProcess *process)
     : QObject(process),
       process(process),
@@ -371,6 +364,13 @@ BluetoothFileSendProcessPrivate::BluetoothFileSendProcessPrivate(BluetoothFileSe
       tracker(0),
       nfcTransfer(false)
 {
+}
+
+BluetoothFileSendProcess::BluetoothFileSendProcess(ConnectivityDialogServerInterface *dialogServer, QObject *parent)
+    : QObject(parent),
+      d_ptr(new BluetoothFileSendProcessPrivate(this))
+{
+    d_ptr->dialogServer = dialogServer;
 }
 
 BluetoothFileSendProcess::~BluetoothFileSendProcess()

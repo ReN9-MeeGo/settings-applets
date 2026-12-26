@@ -146,12 +146,6 @@ BluetoothConnectionManagerPrivate::~BluetoothConnectionManagerPrivate()
     delete audioInterface;
 }
 
-BluetoothConnectionManager::BluetoothConnectionManager(const BluetoothDevice &device, QObject *parent)
-    : QObject(parent),
-      d_ptr(new BluetoothConnectionManagerPrivate(device, this))
-{
-}
-
 BluetoothConnectionManagerPrivate::BluetoothConnectionManagerPrivate(const BluetoothDevice &device,
                                                                      BluetoothConnectionManager *manager)
     : QObject(manager),
@@ -161,6 +155,12 @@ BluetoothConnectionManagerPrivate::BluetoothConnectionManagerPrivate(const Bluet
       manager(manager)
 {
     connect(&this->device, SIGNAL(propertyChanged(QString)), this, SLOT(devicePropertyChanged(QString)));
+}
+
+BluetoothConnectionManager::BluetoothConnectionManager(const BluetoothDevice &device, QObject *parent)
+    : QObject(parent),
+      d_ptr(new BluetoothConnectionManagerPrivate(device, this))
+{
 }
 
 void BluetoothConnectionManagerPrivate::deviceDisconnected()

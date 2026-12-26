@@ -270,18 +270,6 @@ void BluetoothPairingProcessHandler::sheetFinished()
     }
 }
 
-BluetoothPairingProcess::~BluetoothPairingProcess()
-{
-    if (d_ptr) {
-        if (d_ptr->handler) {
-            delete d_ptr->handler;
-            d_ptr->handler = 0;
-        }
-        delete d_ptr;
-        d_ptr = 0;
-    }
-}
-
 void BluetoothPairingProcessHandler::cancel()
 {
     hideWindows();
@@ -319,6 +307,18 @@ BluetoothPairingProcessHandler::~BluetoothPairingProcessHandler()
     delete adapter;
 }
 
+BluetoothPairingProcess::~BluetoothPairingProcess()
+{
+    if (d_ptr) {
+        if (d_ptr->handler) {
+            delete d_ptr->handler;
+            d_ptr->handler = 0;
+        }
+        delete d_ptr;
+        d_ptr = 0;
+    }
+}
+
 void BluetoothPairingProcessHandler::autoConnect(const BluetoothDevice &device)
 {
     if (process->isAutoConnected()) {
@@ -330,12 +330,6 @@ void BluetoothPairingProcessHandler::autoConnect(const BluetoothDevice &device)
     }
 }
 
-void BluetoothPairingProcessHandler::startLegacyPairingWithProvidedPinCode()
-{
-    trusted = true;
-    startPairing();
-}
-
 void BluetoothPairingProcessHandler::startSspPairing()
 {
     startPairing();
@@ -344,6 +338,12 @@ void BluetoothPairingProcessHandler::startSspPairing()
 void BluetoothPairingProcessHandler::startAutoPairing()
 {
     autoPairing = true;
+    trusted = true;
+    startPairing();
+}
+
+void BluetoothPairingProcessHandler::startLegacyPairingWithProvidedPinCode()
+{
     trusted = true;
     startPairing();
 }

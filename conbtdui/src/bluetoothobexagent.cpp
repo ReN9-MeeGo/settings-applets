@@ -30,6 +30,17 @@ void BluetoothObexAgent::registerToObexService()
     }
 }
 
+BluetoothObexAgentPrivate::~BluetoothObexAgentPrivate()
+{
+    if (obexManager) {
+        QDBusObjectPath agentPath(agent->path());
+        QDBusReply<void> reply = obexManager->call("UnregisterAgent", qVariantFromValue(agentPath));
+        if (!reply.isValid()) {
+            qWarning() << "BluetoothObexAgentPrivate: DBus error when unregistering obexd agent:" << reply.error();
+        }
+    }
+}
+
 void BluetoothObexAgentPrivate::obexServiceRegistered(const QString &service)
 {
     if (service == "org.openobex") {
@@ -46,17 +57,6 @@ void BluetoothObexAgentPrivate::obexServiceRegistered(const QString &service)
             qWarning() << "BluetoothObexAgentPrivate: dbus error: " << reply.error();
         } else {
             emit agent->serviceRegistered();
-        }
-    }
-}
-
-BluetoothObexAgentPrivate::~BluetoothObexAgentPrivate()
-{
-    if (obexManager) {
-        QDBusObjectPath agentPath(agent->path());
-        QDBusReply<void> reply = obexManager->call("UnregisterAgent", qVariantFromValue(agentPath));
-        if (!reply.isValid()) {
-            qWarning() << "BluetoothObexAgentPrivate: DBus error when unregistering obexd agent:" << reply.error();
         }
     }
 }

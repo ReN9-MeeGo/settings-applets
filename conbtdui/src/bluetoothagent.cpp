@@ -94,6 +94,12 @@ void BluetoothAgent::rejectModeChange()
     d->replyModeConfirmationMessage("org.bluez.Error.Rejected");
 }
 
+BluetoothAgent::~BluetoothAgent()
+{
+    delete d_ptr;
+    d_ptr = 0;
+}
+
 void BluetoothAgentPrivate::replyModeConfirmationMessage(const QString &error)
 {
     if (!modeChangeMessage) {
@@ -116,12 +122,6 @@ BluetoothAgent::BluetoothAgent(QObject *parent)
       d_ptr(new BluetoothAgentPrivate(this))
 {
     QDBusConnection::systemBus().registerObject(path(), this);
-}
-
-BluetoothAgent::~BluetoothAgent()
-{
-    delete d_ptr;
-    d_ptr = 0;
 }
 
 QString BluetoothAgent::path() const

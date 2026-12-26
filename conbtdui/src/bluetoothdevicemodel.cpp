@@ -103,6 +103,20 @@ void BluetoothDeviceModelPrivate::loadPairedDevices()
     }
 }
 
+void BluetoothDeviceModelPrivate::deviceDiscovered(const BluetoothDevice &device)
+{
+    foreach (BluetoothDevice *known, devices) {
+        if (*known == device) {
+            bool same = !known->path().isEmpty() || !hasDeviceChanged(*known, device);
+            if (same) {
+                return;
+            }
+            break;
+        }
+    }
+    updateDevice(device, true, false);
+}
+
 void BluetoothDeviceModelPrivate::deviceCreated(const BluetoothDevice &device)
 {
     bool found = false;
@@ -118,29 +132,6 @@ void BluetoothDeviceModelPrivate::deviceCreated(const BluetoothDevice &device)
         hiddenDevices.append(created);
     }
     updateDevice(device, found, false);
-}
-
-void BluetoothDeviceModel::setFilter(QMap<QString, QVariant> filter)
-{
-    d_ptr->filter = filter;
-    foreach (BluetoothDevice *known, d_ptr->devices) {
-        BluetoothDevice device(*known);
-        d_ptr->updateDevice(device, true, false);
-    }
-}
-
-void BluetoothDeviceModelPrivate::deviceDiscovered(const BluetoothDevice &device)
-{
-    foreach (BluetoothDevice *known, devices) {
-        if (*known == device) {
-            bool same = !known->path().isEmpty() || !hasDeviceChanged(*known, device);
-            if (same) {
-                return;
-            }
-            break;
-        }
-    }
-    updateDevice(device, true, false);
 }
 
 void BluetoothDeviceModelPrivate::updateDevice(const BluetoothDevice &device, bool foundInScan, bool onlyUpdate)
@@ -187,6 +178,15 @@ void BluetoothDeviceModelPrivate::updateDevice(const BluetoothDevice &device, bo
     model->beginInsertRows(QModelIndex(), row, row);
     devices.insert(row, added);
     model->endInsertRows();
+}
+
+void BluetoothDeviceModel::setFilter(QMap<QString, QVariant> filter)
+{
+    d_ptr->filter = filter;
+    foreach (BluetoothDevice *known, d_ptr->devices) {
+        BluetoothDevice device(*known);
+        d_ptr->updateDevice(device, true, false);
+    }
 }
 
 bool BluetoothDeviceModelPrivate::filterDevice(const BluetoothDevice &device)
@@ -265,18 +265,6 @@ bool BluetoothDeviceModelPrivate::hasDeviceChanged(const BluetoothDevice &known,
         || known.uuids() != device.uuids();
 }
 
-void BluetoothDeviceModel::setPairingDevice(const BluetoothDevice *device)
-{
-    if (device) {
-        delete d_ptr->pairingDevice;
-        d_ptr->pairingDevice = new BluetoothDevice(*device);
-        QModelIndex index = d_ptr->activeDeviceIndex();
-        if (index.isValid()) {
-            emit dataChanged(index, index);
-        }
-    }
-}
-
 QModelIndex BluetoothDeviceModelPrivate::activeDeviceIndex() const
 {
     if (pairingDevice) {
@@ -290,17 +278,6 @@ QModelIndex BluetoothDeviceModelPrivate::activeDeviceIndex() const
     return QModelIndex();
 }
 
-BluetoothDeviceModelPrivate::~BluetoothDeviceModelPrivate()
-{
-    foreach (BluetoothDevice *device, devices) {
-        delete device;
-    }
-    foreach (BluetoothDevice *device, hiddenDevices) {
-        delete device;
-    }
-    delete pairingDevice;
-}
-
 void BluetoothDeviceModelPrivate::deletePairingDevice()
 {
     deletingPairingDevice = true;
@@ -311,6 +288,18 @@ void BluetoothDeviceModelPrivate::deletePairingDevice()
         emit model->dataChanged(index, index);
     }
     deletingPairingDevice = false;
+}
+
+void BluetoothDeviceModel::setPairingDevice(const BluetoothDevice *device)
+{
+    if (device) {
+        delete d_ptr->pairingDevice;
+        d_ptr->pairingDevice = new BluetoothDevice(*device);
+        QModelIndex index = d_ptr->activeDeviceIndex();
+        if (index.isValid()) {
+            emit dataChanged(index, index);
+        }
+    }
 }
 
 void BluetoothDeviceModelPrivate::adapterDisappeared()
@@ -365,6 +354,17 @@ QVariant BluetoothDeviceModel::data(const QModelIndex &index, int role) const
         return device->address();
     }
     return QVariant();
+}
+
+BluetoothDeviceModelPrivate::~BluetoothDeviceModelPrivate()
+{
+    foreach (BluetoothDevice *device, devices) {
+        delete device;
+    }
+    foreach (BluetoothDevice *device, hiddenDevices) {
+        delete device;
+    }
+    delete pairingDevice;
 }
 
 // Blocked devices come last, paired devices first. The others are sorted by signal strength, then by name.
