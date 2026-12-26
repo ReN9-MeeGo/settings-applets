@@ -34,7 +34,7 @@ if __name__ == '__main__':
         inc = re.findall(r'^#include.*\n', s, re.M); i = s.index(inc[0]); rest = s
         for l in inc: rest = rest.replace(l, '', 1)
         def tryit(L):
-            f = '%s/_so_%s.cpp' % (d, u); open(f, 'w').write(rest[:i] + ''.join(L) + rest[i:]); o = os.path.abspath('build/_so.o')
+            f = '%s/_so_%s.cpp' % (d, u); open(f, 'w').write(rest[:i] + ''.join(L) + rest[i:]); o = os.path.abspath("build/_so_%s.o" % u)
             r = subprocess.run('cd %s && %s -o %s %s' % (d, project.cxx().replace(' -g ', ' '), o, os.path.basename(f)), shell=True, capture_output=True, text=True)
             if r.returncode: return None
             t, o = diff(u, o); return t == o

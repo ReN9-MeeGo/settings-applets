@@ -13,7 +13,7 @@ print(len(B), 'functions'); random.seed(); cur, best, n = B, -1, 0; c = project.
 while time.time() < end and best != 1:
     L = list(cur)
     if n: x = L.pop(random.randrange(len(L))); L.insert(random.randrange(len(L) + 1), x)
-    f, o = '%s/_so_%s.cpp' % (d, u), os.path.abspath('build/_so.o'); open(f, 'w').write(head + '\n'.join(L) + tail); n += 1
+    f, o = '%s/_so_%s.cpp' % (d, u), os.path.abspath("build/_so_%s.o" % u); open(f, 'w').write(head + '\n'.join(L) + tail); n += 1
     if subprocess.run('cd %s && %s -o %s %s' % (d, c, o, os.path.basename(f)), shell=True, capture_output=True).returncode: continue
     k = difflib.SequenceMatcher(None, *symorder.diff(u, o), autojunk=False).ratio()
     if k > best: print('%d tries: %.3f' % (n, k), flush=True)
