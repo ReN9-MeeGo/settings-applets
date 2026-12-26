@@ -22,22 +22,6 @@ const QString WlanWpaEap::MethodEapGtc("EAP_GTC");
 const QString WlanWpaEap::MethodEapMsChapV2("EAP_MSCHAPV2");
 const QString WlanWpaEap::MethodMsChapV2("MSCHAPV2");
 
-// The directory names are "<number>_<type>" or "<type>"; the number is for the order.
-void WlanWpaEapPrivate::readTypes()
-{
-    MGConfItem item("/system/osso/connectivity/ui/wpaeap/type");
-    QStringList directories = item.listDirs();
-    directories.sort();
-    foreach (QString directory, directories) {
-        QString type = directory.right(directory.size() - (directory.lastIndexOf("/") + 1));
-        if (type.contains("_")) {
-            type = type.section("_", -1);
-        }
-        paths[type] = directory;
-        types << type;
-    }
-}
-
 bool WlanWpaEap::isAutoConnectable(const QMap<QString, QVariant> &properties)
 {
     QString security = properties[WLANProperties::Security].toString();
@@ -141,6 +125,22 @@ QVariant WlanWpaEap::typeValue(QString type) const
         return item.value();
     }
     return QVariant();
+}
+
+// The directory names are "<number>_<type>" or "<type>"; the number is for the order.
+inline void WlanWpaEapPrivate::readTypes()
+{
+    MGConfItem item("/system/osso/connectivity/ui/wpaeap/type");
+    QStringList directories = item.listDirs();
+    directories.sort();
+    foreach (QString directory, directories) {
+        QString type = directory.right(directory.size() - (directory.lastIndexOf("/") + 1));
+        if (type.contains("_")) {
+            type = type.section("_", -1);
+        }
+        paths[type] = directory;
+        types << type;
+    }
 }
 
 WlanWpaEap::WlanWpaEap()

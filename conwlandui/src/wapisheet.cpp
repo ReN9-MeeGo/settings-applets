@@ -29,21 +29,22 @@ public:
     }
 
 public slots:
-    void rootCertificateSelectionChanged(int index)
+    void rootCertificateSelectionChanged(int row)
     {
         WapiSheet *q = q_ptr;
         if (rootCertificate->currentIndex() == 0) {
             q->setAcceptEnabled(false);
         }
         userCertificate->setCurrentIndex(0);
-        QModelIndex idIndex = rootCertificates->index(index, WapiCertificateModel::Id);
+        QModelIndex idIndex = rootCertificates->index(row, WapiCertificateModel::Id);
         QByteArray id = rootCertificates->data(idIndex).toByteArray();
         userCertificates->setUserCertificateFilter(id);
         userCertificate->setCurrentIndex(0);
     }
 
-    void userCertificateSelectionChanged(int)
+    void userCertificateSelectionChanged(int row)
     {
+        Q_UNUSED(row)
         WapiSheet *q = q_ptr;
         if (userCertificate->currentIndex() == 0 || rootCertificate->currentIndex() == 0) {
             q->setAcceptEnabled(false);
@@ -52,11 +53,11 @@ public slots:
         }
     }
 
-    void wapiKeyTypeChanged(int index)
+    void wapiKeyTypeChanged(int modelIndex)
     {
         if (edit) {
             edit->clear();
-            if (index == 1) {
+            if (modelIndex == 1) {
                 edit->setHexMode();
             } else {
                 edit->setAsciiMode();
