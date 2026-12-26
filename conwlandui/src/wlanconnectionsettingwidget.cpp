@@ -23,25 +23,26 @@ namespace ConnUi {
 
 QMap<QString, QVariant> WlanConnectionSettingWidget::properties() const
 {
-    if (d_ptr && d_ptr->manager) {
-        QMap<QString, QVariant> properties = d_ptr->manager->properties();
-        if (!properties["wlan_wepkey1"].toString().isEmpty()
-            && (!properties["wlan_wepdefkey"].isValid() || properties["wlan_wepdefkey"].toInt() < 1)) {
-            properties["wlan_wepdefkey"] = 1;
-        }
-        if (!d_ptr->autoConnectVisible) {
-            properties["autoconnect"] = false;
-        }
-        return properties;
+    if (!d_ptr || !d_ptr->manager) {
+        qWarning("WlanConnectionSettingWidget: Unable to return properties");
+        return QMap<QString, QVariant>();
     }
-    qWarning("WlanConnectionSettingWidget: Unable to return properties");
-    return QMap<QString, QVariant>();
+    QMap<QString, QVariant> properties = d_ptr->manager->properties();
+    if (!properties["wlan_wepkey1"].toString().isEmpty()
+        && (!properties["wlan_wepdefkey"].isValid() || properties["wlan_wepdefkey"].toInt() < 1)) {
+        properties["wlan_wepdefkey"] = 1;
+    }
+    if (!d_ptr->autoConnectVisible) {
+        properties["autoconnect"] = false;
+    }
+    return properties;
 }
 
 WlanConnectionSettingWidget::WlanConnectionSettingWidget(InternetAccessPoint *iap, PropertyEditorManager *manager, MWidget *parent)
     : MWidget(parent),
-      d_ptr(new WlanConnectionSettingWidgetPrivate(iap))
+      d_ptr(new WlanConnectionSettingWidgetPrivate)
 {
+    d_ptr->iap = iap;
     if (!iap) {
         qWarning("WlanConnectionSettingWidget initialized without IAP");
     }
@@ -213,13 +214,17 @@ void WlanConnectionSettingWidget::propertyChanged(const QString &property)
     }
 }
 
+// NONMATCHING: the comparison with WLAN_ADHOC stands in another place, with its branch the other way round.
 void WlanConnectionSettingWidgetPrivate::updateAutoConnectVisibility()
 {
     QMap<QString, QVariant> properties = manager->properties();
     WlanWpaEap eap;
     if (policy) {
-        const bool autoConnectable = eap.isAutoConnectable(properties);
-        if (properties[WLANProperties::Type] != "WLAN_ADHOC" && autoConnectable) {
+        bool autoConnectable = eap.isAutoConnectable(properties);
+        if (properties[WLANProperties::Type] == "WLAN_ADHOC") {
+            autoConnectable = false;
+        }
+        if (autoConnectable) {
             if (!autoConnectVisible) {
                 policy->insertItem(1, autoConnectWidget);
                 autoConnectVisible = true;
@@ -229,9 +234,11 @@ void WlanConnectionSettingWidgetPrivate::updateAutoConnectVisibility()
             } else {
                 autoConnectLabel->setText(qtTrId("qtn_conn_info_manually"));
             }
-        } else if (autoConnectVisible) {
-            policy->removeItem(autoConnectWidget);
-            autoConnectVisible = false;
+        } else {
+            if (autoConnectVisible) {
+                policy->removeItem(autoConnectWidget);
+                autoConnectVisible = false;
+            }
         }
     }
 }
@@ -255,10 +262,13 @@ void WlanConnectionSettingWidgetPrivate::updateNetworkModeVisibility()
 void WlanConnectionSettingWidget::nameChanged()
 {
     if (d_ptr->ssidEdit && d_ptr->nameEdit) {
-        static QRegExp nonAscii("[^\\x0000-\\x007F]");
+        static const QRegExp nonAscii("[^\\x0000-\\x007F]");
         const bool usable = !d_ptr->nameEdit->text().contains(nonAscii);
-        if (usable && d_ptr->nameEdit->text().size() <= 32 && d_ptr->followName) {
-            d_ptr->ssidEdit->setText(d_ptr->nameEdit->text());
+        if (usable) {
+            const int size = d_ptr->nameEdit->text().size();
+            if (size <= 32 && d_ptr->followName) {
+                d_ptr->ssidEdit->setText(d_ptr->nameEdit->text());
+            }
         }
     }
 }
@@ -302,6 +312,10 @@ MWidget *WlanConnectionSettingWidgetPrivate::wrapWithHelpButton(QGraphicsWidget 
 
 WlanConnectionSettingWidget::~WlanConnectionSettingWidget()
 {
+    delete d_ptr->autoConnectWidget;
+    d_ptr->autoConnectWidget = 0;
+    delete d_ptr->networkModeWidget;
+    d_ptr->networkModeWidget = 0;
     delete d_ptr;
     d_ptr = 0;
 }

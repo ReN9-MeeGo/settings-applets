@@ -22,8 +22,8 @@ class WlanSecurityWidget;
 class WlanConnectionSettingWidgetPrivate    // sizeof 0x2c
 {
 public:
-    explicit WlanConnectionSettingWidgetPrivate(InternetAccessPoint *iap)
-        : iap(iap),
+    WlanConnectionSettingWidgetPrivate()
+        : iap(0),
           manager(0),
           securityWidget(0),
           policy(0),
@@ -36,14 +36,6 @@ public:
           followName(false),
           autoConnectLabel(0)
     {
-    }
-
-    ~WlanConnectionSettingWidgetPrivate()
-    {
-        delete autoConnectWidget;
-        autoConnectWidget = 0;
-        delete networkModeWidget;
-        networkModeWidget = 0;
     }
 
     void updateAutoConnectVisibility();
