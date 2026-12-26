@@ -20,17 +20,16 @@ void CertificateSettingsDialog::setCertificates(const QModelIndexList &mil)
     foreach (QModelIndex mi, mil) {
         CertificateItem *ci = mi.data(CertificateItemRole).value<CertificateItem *>();
         m_items.append(ci);
-        if (purposes.isEmpty()) {
+        if (purposes.isEmpty())
             purposes = ci->purposes();
-            if (purposes.isEmpty()) {
-                for (int i = 0; certificatePurposes[i].title; i++)
-                    purposes.append(certificatePurposes[i].name);
-            }
+        if (purposes.isEmpty()) {
+            for (CertificatePurpose *p = certificatePurposes; p && p->name; p++)
+                purposes << p->name;
         }
-        if (hasKey || ci->m_hasPrivateKey) {
-            hasKey = true;
+        if (!hasKey)
+            hasKey = ci->m_hasPrivateKey;
+        if (hasKey)
             preference = ci->m_preference;
-        }
     }
     if (hasKey)
         m_widget->purposesAndPreferenceDialog(purposes, preference);
