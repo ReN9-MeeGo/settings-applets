@@ -28,13 +28,13 @@ public:
 
 public:
     InternetAccessPoint create(const ScanResult &);
-    void dataImageName(QList<QVariant> const &, int) const;    // ?
+    QString dataImageName(const QList<QVariant> &, int) const;
     void restoreBackup(const QString &);    // ?
     void launchEditor(const InternetAccessPoint &) const;    // ?
     void getAccessPoints(QList<InternetAccessPoint> &);    // ?
     InternetAccessPoint create(const QString &);
-    void dataSecurityImageName(QList<QVariant> const &) const;    // ?
-    void configureForConnection(InternetAccessPoint *) const;    // ?
+    QString dataSecurityImageName(const QList<QVariant> &) const;
+    bool configureForConnection(InternetAccessPoint *) const;
     ScanResult filterScanResult(const ScanResult &) const;
     bool isAutoconnectable(const ScanResult &) const;
     void backupExists(const QString &);    // ?

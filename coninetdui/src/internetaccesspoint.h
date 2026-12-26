@@ -1,8 +1,6 @@
 #ifndef INTERNETACCESSPOINT_H
 #define INTERNETACCESSPOINT_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QHash>
 #include <QList>
 #include <QMap>
@@ -58,10 +56,10 @@ public:
     QVariant property(const QString &) const;
     QMap<QString, QVariant> properties() const;
     void setPropertyAliases(QHash<QString, QString> const &);
-    void imageName(int) const;    // ?
-    void securityImageName() const;    // ?
+    QString imageName(int) const;
+    QString securityImageName() const;
     bool isValid() const;
-    void data() const;    // ?
+    const QList<QVariant> &data() const;
 
 private:
     InternetAccessPointPrivate *d_ptr;    // 0x8
