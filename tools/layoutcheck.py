@@ -27,7 +27,8 @@ for h in [project.source(x, '.h') for x in sys.argv[1:]] or project.headers():
         if m and cls: chk.append((cls + '::' + m.group(1), '__builtin_offsetof(%s, %s)' % (cls, m.group(1)), int(m.group(2), 16)))
     if not chk: continue
     x = os.path.basename(h)[:-2]
-    open('%s/build/try/lc_%s.cpp' % (R, x), 'w').write('#include "%s.h"\nextern const unsigned chk[] __attribute__((section(".chk"))) = {\n%s};\n' % (x, ''.join('    %s,\n' % c[1] for c in chk)))
+    ns = ''.join('using namespace %s;\n' % n for n in sorted(set(re.findall(r'^namespace (\w+)', open(h).read(), re.M))))
+    open('%s/build/try/lc_%s.cpp' % (R, x), 'w').write('#include "%s.h"\n' % x + ns + 'extern const unsigned chk[] __attribute__((section(".chk"))) = {\n%s};\n' % (''.join('    %s,\n' % c[1] for c in chk)))
     o = '%s/build/try/lc_%s.o' % (R, x)
     r = subprocess.run(cc + ' -fno-access-control -w -o %s %scpp' % (o, o[:-1]), shell=True, cwd=R, capture_output=True, text=True)
     if r.returncode:

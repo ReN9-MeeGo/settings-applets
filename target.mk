@@ -48,7 +48,7 @@ SRCS     := $(filter-out moc_% gen_%,$(UNITS)) $(EXTRA)
 HAVE     := $(foreach u,$(SRCS),$(if $(call find1,$(u).cpp),$(u)))
 MOCS     := $(foreach u,$(patsubst moc_%,%,$(filter moc_%,$(UNITS))),$(if $(call find1,$(u).h),$(u)))
 GENS     := $(foreach u,$(patsubst gen_%data,%,$(filter gen_%,$(UNITS))),$(if $(call find1,$(u).h),$(u)))
-HDRS     := $(foreach d,$(DIRS) ../include/compat,$(wildcard $(d)/*.h))
+HDRS     := $(foreach d,$(DIRS) ../include/compat $(patsubst -I%,%,$(filter -I$(CURDIR)/../%,$(XINC))),$(wildcard $(d)/*.h))
 BASE     := $(HAVE:%=build/base/%.o) $(GENS:%=build/base/gen_%data.o) $(MOCS:%=build/base/moc_%.o)
 
 all: $(BASE)
