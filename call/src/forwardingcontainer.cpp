@@ -267,11 +267,12 @@ void ForwardingContainer::createItems()
 void ForwardingContainer::hideItem(bool hide, ForwardingItem *item)
 {
     TRACE << m_items.key(item) << hide;
-    if (hide)
+    if (hide) {
         m_policy->removeItem(item);
-    else if (m_policy->indexOf(item) < 0)
+        item->showSpinner(false);
+    } else if (m_policy->indexOf(item) < 0) {
         m_policy->insertItem(m_order.indexOf(m_items.key(item)), item);
-    item->showSpinner(false);
+    }
     item->setVisible(!hide);
 }
 
@@ -365,7 +366,7 @@ void ForwardingContainer::ppDetailDone(const QList<QContactDetail> &details)
 
 void ForwardingContainer::clearDivertNumber(CellularAction::DivertType type)
 {
-    TRACE << QString("%1:").arg(type);
+    TRACE;
     if (m_items.contains(type))
         m_items[type]->clearNumberContentItemText();
 }
