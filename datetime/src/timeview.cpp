@@ -134,6 +134,61 @@ void TimeView::timeOrDateChangedSlot()
     updating = false;
 }
 
+void TimeView::pickerPressedSlot(bool hour, bool minute)
+{
+    if (hour) {
+        hourLabel->setStyleName("TimeLabelChanged");
+    }
+    if (minute) {
+        minuteLabel->setStyleName("TimeLabelChanged");
+    }
+}
+
+void TimeView::createTimeLabelsLayout()
+{
+    hourLabel = new MLabel;
+    separatorLabel = new MLabel(":");
+    separatorLabel->setStyleName("TimeLabel");
+    minuteLabel = new MLabel;
+    ampmLabel = new MLabel;
+    ampmLabel->setStyleName("AmPmLabel");
+
+    hourLabel->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
+    separatorLabel->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
+    minuteLabel->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
+    ampmLabel->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
+    hourLabel->setContentsMargins(0, 0, 0, 0);
+    separatorLabel->setContentsMargins(0, 0, 0, 0);
+    minuteLabel->setContentsMargins(0, 0, 0, 0);
+    ampmLabel->setContentsMargins(0, 0, 0, 0);
+
+    labelsLayout = new MLayout;
+    labelsLayout->setContentsMargins(0, 0, 0, 0);
+    ampmFirstPolicy = new MLinearLayoutPolicy(labelsLayout, Qt::Horizontal);
+    ampmFirstPolicy->setSpacing(0);
+    ampmFirstPolicy->setContentsMargins(0, 0, 0, 0);
+    ampmLastPolicy = new MLinearLayoutPolicy(labelsLayout, Qt::Horizontal);
+    ampmLastPolicy->setSpacing(0);
+    ampmLastPolicy->setContentsMargins(0, 0, 0, 0);
+    noAmpmPolicy = new MLinearLayoutPolicy(labelsLayout, Qt::Horizontal);
+    noAmpmPolicy->setSpacing(0);
+    noAmpmPolicy->setContentsMargins(0, 0, 0, 0);
+
+    ampmFirstPolicy->addItem(ampmLabel, Qt::AlignCenter);
+    ampmFirstPolicy->addItem(hourLabel, Qt::AlignVCenter);
+    ampmFirstPolicy->addItem(separatorLabel, Qt::AlignVCenter);
+    ampmFirstPolicy->addItem(minuteLabel, Qt::AlignVCenter);
+
+    ampmLastPolicy->addItem(hourLabel, Qt::AlignVCenter);
+    ampmLastPolicy->addItem(separatorLabel, Qt::AlignVCenter);
+    ampmLastPolicy->addItem(minuteLabel, Qt::AlignVCenter);
+    ampmLastPolicy->addItem(ampmLabel, Qt::AlignCenter);
+
+    noAmpmPolicy->addItem(hourLabel, Qt::AlignVCenter);
+    noAmpmPolicy->addItem(separatorLabel, Qt::AlignVCenter);
+    noAmpmPolicy->addItem(minuteLabel, Qt::AlignVCenter);
+}
+
 void TimeView::displayTime()
 {
     int hours = picker->hours();
@@ -190,61 +245,6 @@ void TimeView::displayTime()
     setDoneButtonEnabled(true);
 }
 
-void TimeView::pickerPressedSlot(bool hour, bool minute)
-{
-    if (hour) {
-        hourLabel->setStyleName("TimeLabelChanged");
-    }
-    if (minute) {
-        minuteLabel->setStyleName("TimeLabelChanged");
-    }
-}
-
-void TimeView::createTimeLabelsLayout()
-{
-    hourLabel = new MLabel;
-    separatorLabel = new MLabel(":");
-    separatorLabel->setStyleName("TimeLabel");
-    minuteLabel = new MLabel;
-    ampmLabel = new MLabel;
-    ampmLabel->setStyleName("AmPmLabel");
-
-    hourLabel->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
-    separatorLabel->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
-    minuteLabel->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
-    ampmLabel->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
-    hourLabel->setContentsMargins(0, 0, 0, 0);
-    separatorLabel->setContentsMargins(0, 0, 0, 0);
-    minuteLabel->setContentsMargins(0, 0, 0, 0);
-    ampmLabel->setContentsMargins(0, 0, 0, 0);
-
-    labelsLayout = new MLayout;
-    labelsLayout->setContentsMargins(0, 0, 0, 0);
-    ampmFirstPolicy = new MLinearLayoutPolicy(labelsLayout, Qt::Horizontal);
-    ampmFirstPolicy->setSpacing(0);
-    ampmFirstPolicy->setContentsMargins(0, 0, 0, 0);
-    ampmLastPolicy = new MLinearLayoutPolicy(labelsLayout, Qt::Horizontal);
-    ampmLastPolicy->setSpacing(0);
-    ampmLastPolicy->setContentsMargins(0, 0, 0, 0);
-    noAmpmPolicy = new MLinearLayoutPolicy(labelsLayout, Qt::Horizontal);
-    noAmpmPolicy->setSpacing(0);
-    noAmpmPolicy->setContentsMargins(0, 0, 0, 0);
-
-    ampmFirstPolicy->addItem(ampmLabel, Qt::AlignCenter);
-    ampmFirstPolicy->addItem(hourLabel, Qt::AlignVCenter);
-    ampmFirstPolicy->addItem(separatorLabel, Qt::AlignVCenter);
-    ampmFirstPolicy->addItem(minuteLabel, Qt::AlignVCenter);
-
-    ampmLastPolicy->addItem(hourLabel, Qt::AlignVCenter);
-    ampmLastPolicy->addItem(separatorLabel, Qt::AlignVCenter);
-    ampmLastPolicy->addItem(minuteLabel, Qt::AlignVCenter);
-    ampmLastPolicy->addItem(ampmLabel, Qt::AlignCenter);
-
-    noAmpmPolicy->addItem(hourLabel, Qt::AlignVCenter);
-    noAmpmPolicy->addItem(separatorLabel, Qt::AlignVCenter);
-    noAmpmPolicy->addItem(minuteLabel, Qt::AlignVCenter);
-}
-
 void TimeView::addHeader()
 {
     MBasicSheetHeader *header = new MBasicSheetHeader;
@@ -285,11 +285,11 @@ QString TimeView::title() const
     return qtTrId(QtnCommTimeTimepickerTitle);
 }
 
-void TimeView::retranslateUi()
-{
-}
-
 bool TimeView::isViewCreated()
 {
     return viewCreated;
+}
+
+void TimeView::retranslateUi()
+{
 }

@@ -11,30 +11,6 @@
 #include <QGraphicsLinearLayout>
 #include <QTimer>
 
-void AutoSyncButton::toggledSlot(bool checked)
-{
-    Settings *settings = Settings::instance();
-    if (updating) {
-        return;
-    }
-    bool ok = settings->setAutoSync(checked);
-    if (!ok && checked) {
-        if (!settings->isSimInserted()) {
-            MBanner *banner = new MBanner;
-            banner->setTitle(qtTrId(QtnDateNoSim));
-            banner->setStyleName("InformationBanner");
-            banner->appear(MSceneWindow::DestroyWhenDone);
-        } else {
-            MBanner *banner = new MBanner;
-            banner->setTitle(qtTrId(QtnDateTryLater));
-            banner->setStyleName("InformationBanner");
-            banner->appear(MSceneWindow::DestroyWhenDone);
-        }
-        button->setChecked(false);
-    }
-    qDebug() << "toggled" << (checked ? "on" : "off");
-}
-
 AutoSyncButton::AutoSyncButton(MWidget *parent) :
     MStylableWidget(parent)
 {
@@ -109,6 +85,30 @@ void AutoSyncButton::setLayoutMaxWidth(M::Orientation orientation)
             layout->setMaximumWidth(qMax(size.width(), size.height()));
         }
     }
+}
+
+void AutoSyncButton::toggledSlot(bool checked)
+{
+    Settings *settings = Settings::instance();
+    if (updating) {
+        return;
+    }
+    bool ok = settings->setAutoSync(checked);
+    if (!ok && checked) {
+        if (!settings->isSimInserted()) {
+            MBanner *banner = new MBanner;
+            banner->setTitle(qtTrId(QtnDateNoSim));
+            banner->setStyleName("InformationBanner");
+            banner->appear(MSceneWindow::DestroyWhenDone);
+        } else {
+            MBanner *banner = new MBanner;
+            banner->setTitle(qtTrId(QtnDateTryLater));
+            banner->setStyleName("InformationBanner");
+            banner->appear(MSceneWindow::DestroyWhenDone);
+        }
+        button->setChecked(false);
+    }
+    qDebug() << "toggled" << (checked ? "on" : "off");
 }
 
 void AutoSyncButton::datetimeSettingsChangedSlot()

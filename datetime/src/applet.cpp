@@ -100,12 +100,12 @@ DcpBrief *Applet::constructBrief(int partId)
     return new Brief(partId);
 }
 
-QVector<MAction *> Applet::viewMenuItems()
-{
-    return QVector<MAction *>();
-}
-
 void Applet::refererToChangeWidgetSlot(View::Id id)
 {
     referer = id;
+}
+
+QVector<MAction *> Applet::viewMenuItems()
+{
+    return QVector<MAction *>();
 }

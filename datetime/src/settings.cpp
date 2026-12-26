@@ -61,15 +61,6 @@ bool Settings::autoSystemTime()
     return status == MeeGo::QmTime::AutoSystemTimeOn;
 }
 
-bool Settings::autoTimeZone()
-{
-    MeeGo::QmTime::AutoTimeZoneStatus status = qmTime.autoTimeZone();
-    if (status == MeeGo::QmTime::AutoTimeZoneUnknown) {
-        qWarning() << "There is an error getting auto timezone";
-    }
-    return status == MeeGo::QmTime::AutoTimeZoneOn;
-}
-
 bool Settings::setAutoSync(bool enable)
 {
     if (setAutoSystemTime(enable) && setAutoTimeZone(enable)) {
@@ -109,6 +100,20 @@ bool Settings::setTimezone(QString timezone)
     return true;
 }
 
+void Settings::onSimStatusChanged(SIMStatus::Status status)
+{
+    simStatus = status;
+}
+
+bool Settings::autoTimeZone()
+{
+    MeeGo::QmTime::AutoTimeZoneStatus status = qmTime.autoTimeZone();
+    if (status == MeeGo::QmTime::AutoTimeZoneUnknown) {
+        qWarning() << "There is an error getting auto timezone";
+    }
+    return status == MeeGo::QmTime::AutoTimeZoneOn;
+}
+
 QString Settings::getTimezone()
 {
     QString timezone;
@@ -135,17 +140,6 @@ TimeFormatId Settings::getEffectiveTimeFormat()
         qWarning("MLocale::defaultTimeFormat24h() returned %d", localeFormat);
         return TimeFormat24;
     }
-}
-
-TimeFormatId Settings::getTimeFormat()
-{
-    QString value = timeFormatItem->value().toString();
-    if (value == "12") {
-        return TimeFormat12;
-    } else if (value == "24") {
-        return TimeFormat24;
-    }
-    return TimeFormatDefault;
 }
 
 ClockTypeId Settings::getClockType()
@@ -291,6 +285,22 @@ void Settings::getTime(int &hour, int &minute) const
     minute = time.minute();
 }
 
+bool Settings::isSimInserted()
+{
+    return simStatus == SIMStatus::Ok;
+}
+
+TimeFormatId Settings::getTimeFormat()
+{
+    QString value = timeFormatItem->value().toString();
+    if (value == "12") {
+        return TimeFormat12;
+    } else if (value == "24") {
+        return TimeFormat24;
+    }
+    return TimeFormatDefault;
+}
+
 void Settings::setTimeFormat(TimeFormatId format)
 {
     switch (format) {
@@ -340,14 +350,4 @@ void Settings::displayStateChangedSlot(MeeGo::QmDisplayState::DisplayState state
 QString Settings::listSeparator() const
 {
     return separator;
-}
-
-bool Settings::isSimInserted()
-{
-    return simStatus == SIMStatus::Ok;
-}
-
-void Settings::onSimStatusChanged(SIMStatus::Status status)
-{
-    simStatus = status;
 }
