@@ -126,7 +126,25 @@ QModelIndex ConnectionUiModel::mapFromSource(int sourceRow) const
 
 QModelIndex ConnectionUiModel::mapToSource(const QModelIndex &proxyIndex) const
 {
-    ConnectionUiModelPrivate *d = d_ptr; if (!proxyIndex.isValid()) return QModelIndex(); void *g = proxyIndex.internalPointer(); if (g == d->root) return QModelIndex(); d->findFirstManualConnection(); int row = -1; if (g == d->knownGroup && d->model->rowCount() > 0 && d->firstManual > 0) row = proxyIndex.row(); else if (g == d->manualGroup && d->firstManual < d->model->rowCount()) row = proxyIndex.row() + d->firstManual; if (row >= 0) return d->model->index(row, 1); return QModelIndex();
+    ConnectionUiModelPrivate *d = d_ptr;
+    if (!proxyIndex.isValid()) {
+        return QModelIndex();
+    }
+    void *group = proxyIndex.internalPointer();
+    if (group == d->root) {
+        return QModelIndex();
+    }
+    d->findFirstManualConnection();
+    int row = -1;
+    if (group == d->knownGroup && d->model->rowCount() > 0 && d->firstManual > 0) {
+        row = proxyIndex.row();
+    } else if (group == d->manualGroup && d->firstManual < d->model->rowCount()) {
+        row = proxyIndex.row() + d->firstManual;
+    }
+    if (row >= 0) {
+        return d->model->index(row, 1);
+    }
+    return QModelIndex();
 }
 
 void ConnectionUiModel::sourceDataChanged(const QModelIndex &topLeft, const QModelIndex &bottomRight)
@@ -145,7 +163,8 @@ void ConnectionUiModel::sourceRowsInserted(const QModelIndex &, int start, int e
         beginRemoveRows(index(0, 0), 0, 0);
         endRemoveRows();
     }
-    int inserted = end - start + 1; if (d->model->rowCount() - inserted == oldFirstManual
+    int inserted = end - start + 1;
+    if (d->model->rowCount() - inserted == oldFirstManual
         && d->firstManual < d->model->rowCount()) {
         beginRemoveRows(index(1, 0), 0, 0);
         endRemoveRows();
@@ -217,7 +236,30 @@ QModelIndex ConnectionUiModel::parent(const QModelIndex &index) const
 
 QModelIndex ConnectionUiModel::index(int row, int column, const QModelIndex &parent) const
 {
-    ConnectionUiModelPrivate *d = d_ptr; if (column != 0) return QModelIndex(); if (d->model->rowCount() == 0) return createIndex(row, 0, d->root); if (!parent.isValid()) { if (row >= 0 && row < 2) return createIndex(row, 0, d->root); } else if (parent.internalPointer() == d->root) { if (parent.row() == 0 && row >= 0) { if (row < d->firstManual) return createIndex(row, 0, d->knownGroup); if (row == 0) return createIndex(row, 0, d->knownGroup); } else if (parent.row() == 1 && row >= 0) { if (row < d->model->rowCount() - d->firstManual || row == 0) return createIndex(row, 0, d->manualGroup); } } return QModelIndex();
+    ConnectionUiModelPrivate *d = d_ptr;
+    if (column != 0) {
+        return QModelIndex();
+    }
+    if (d->model->rowCount() == 0) {
+        return createIndex(row, 0, d->root);
+    }
+    void *group = parent.internalPointer();
+    if (!parent.isValid()) {
+        if (row >= 0 && row < 2) {
+            return createIndex(row, 0, d->root);
+        }
+    } else if (group == d->root) {
+        if (parent.row() == 0) {
+if ((row >= 0 && row < d->firstManual) || row == 0) {
+                return createIndex(row, 0, d->knownGroup);
+            }
+        } else if (parent.row() == 1) {
+if ((row >= 0 && row < d->model->rowCount() - d->firstManual) || row == 0) {
+                return createIndex(row, 0, d->manualGroup);
+            }
+        }
+    }
+    return QModelIndex();
 }
 
 }
