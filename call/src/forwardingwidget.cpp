@@ -53,14 +53,14 @@ void ForwardingWidget::doActivateDivert(CellularAction::DivertType divertType, c
 void ForwardingWidget::doCheckCompleted(CellularAction::DivertType divertType, bool active, const QString &number, int delay, bool success)
 {
     TRACE << divertType << active << number << delay << success;
-    if (success) {
-        m_container->updateItem(divertType, active, number, delay, false);
-    } else {
+    if (!success) {
         if (divertType == CellularAction::Unconditional) {
             m_container->checkConditionalDiverts();
             m_container->hideConditionalItems(false);
         }
         m_container->removeItem(divertType);
+    } else {
+        m_container->updateItem(divertType, active, number, delay, false);
     }
 }
 
@@ -104,9 +104,9 @@ ForwardingWidget::ForwardingWidget(QGraphicsWidget *parent) :
             this, SLOT(doDeactivateDivert(CellularAction::DivertType)));
     connect(m_container, SIGNAL(itemActivated(CellularAction::DivertType, QString, int)),
             this, SLOT(doActivateDivert(CellularAction::DivertType, QString, int)));
-    connect(m_container, SIGNAL(initFailed()), m_actions, SLOT(serviceCheckFailed()), Qt::QueuedConnection);
+    connect(m_container, SIGNAL(initFailed()), m_actions, SLOT(serviceCheckFailed()));
     connect(m_container, SIGNAL(checkConditionalDivertStates()), m_actions, SLOT(checkConditionalDiverts()));
-    connect(m_container, SIGNAL(checkUnconditionalDivertState()), this, SLOT(checkUnconditionalDivertState()), Qt::QueuedConnection);
+    connect(m_container, SIGNAL(checkUnconditionalDivertState()), this, SLOT(checkUnconditionalDivertState()));
     connect(this, SIGNAL(initContainer()), m_container, SLOT(checkUnconditionalDivert()), Qt::QueuedConnection);
 
     MLayout *layout = new MLayout(this);

@@ -4,6 +4,35 @@
 #include "debug.h"
 
 
+void CellularIf::cellularClipCheckComplete(bool result, SupplementaryServices::Error error)
+{
+    TRACE << result << error;
+    m_services->disconnect();
+    if (tryLater(error))
+        return;
+    handleError(error);
+    emit clipCheckComplete(result, mapSSError(error));
+}
+
+CellularIf::CellularIf(QObject *parent) :
+    QObject(parent),
+    m_services(0)
+{
+    TRACE;
+    m_services = new SupplementaryServices(this);
+}
+
+void CellularIf::handleAction(CellularAction action)
+{
+    TRACE << action.type;
+    m_action = action;
+    if (m_services->isBusy())
+        connect(m_services, SIGNAL(statusChanged(bool)), this, SLOT(handleAction()));
+    else
+        handleAction();
+    TRACE << "out";
+}
+
 Cellular::SupplementaryServices::DivertServiceCode CellularIf::mapDivertType(CellularAction::DivertType type)
 {
     TRACE << type;
@@ -19,10 +48,9 @@ Cellular::SupplementaryServices::DivertServiceCode CellularIf::mapDivertType(Cel
     }
 }
 
-Cellular::SupplementaryServices::DivertServiceCode CellularIf::mapDivertType()
+CellularIf::~CellularIf()
 {
-    TRACE << m_action.divertType;
-    return mapDivertType(m_action.divertType);
+    TRACE;
 }
 
 void CellularIf::handleAction()
@@ -89,6 +117,65 @@ void CellularIf::handleAction()
     TRACE << "out";
 }
 
+CellularIfConstants::ClirStatus CellularIf::mapClirStatus(Cellular::SupplementaryServices::ClirStatus status)
+{
+    TRACE << status;
+    switch (status) {
+    case SupplementaryServices::ClirUnknown:
+        return CellularIfConstants::ClirUnknown;
+    case SupplementaryServices::ClirPermanent:
+        return CellularIfConstants::ClirPermanent;
+    case SupplementaryServices::ClirOn:
+        return CellularIfConstants::ClirOn;
+    default:
+        return CellularIfConstants::ClirOff;
+    }
+}
+
+CellularIfConstants::SSError CellularIf::mapSSError(Cellular::SupplementaryServices::Error error)
+{
+    TRACE << error;
+    switch (error) {
+    case SupplementaryServices::Success:
+        return CellularIfConstants::Success;
+    case SupplementaryServices::Failure:
+        return CellularIfConstants::Failure;
+    case SupplementaryServices::NotProvisioned:
+        return CellularIfConstants::NotProvisioned;
+    case SupplementaryServices::WrongPassword:
+        return CellularIfConstants::WrongPassword;
+    case SupplementaryServices::InvalidTelephoneNumber:
+        return CellularIfConstants::InvalidTelephoneNumber;
+    case SupplementaryServices::OverridenError:
+        return CellularIfConstants::OverridenError;
+    case SupplementaryServices::Incompatibility:
+        return CellularIfConstants::Incompatibility;
+    case SupplementaryServices::NotAvailable:
+        return CellularIfConstants::NotAvailable;
+    case SupplementaryServices::TooManyPasswordAttempts:
+        return CellularIfConstants::TooManyPasswordAttempts;
+    case SupplementaryServices::SubscriptionViolation:
+        return CellularIfConstants::SubscriptionViolation;
+    case SupplementaryServices::FixedDialNumbers:
+        return CellularIfConstants::FixedDialNumbers;
+    case SupplementaryServices::Busy:
+        return CellularIfConstants::Busy;
+    case SupplementaryServices::Suspended:
+        return CellularIfConstants::Suspended;
+    default:
+        return CellularIfConstants::UnknownError;
+    }
+}
+
+bool CellularIf::tryLater(Cellular::SupplementaryServices::Error error)
+{
+    if (error == SupplementaryServices::Busy || error == SupplementaryServices::Suspended) {
+        emit requeueCellularAction();
+        return true;
+    }
+    return false;
+}
+
 void CellularIf::cellularCallForwardingCheckComplete(SupplementaryServices::DivertServiceList list, SupplementaryServices::Error error)
 {
     TRACE;
@@ -146,142 +233,16 @@ void CellularIf::cellularCallWaitingCheckComplete(SupplementaryServices::BasicSe
     emit callWaitingCheckComplete(active, ok);
 }
 
-void CellularIf::cellularCallWaitingChangeComplete(SupplementaryServices::Error error)
-{
-    TRACE;
-    m_services->disconnect();
-    if (tryLater(error))
-        return;
-    bool ok = handleError(error);
-    if (m_action.operation == CellularAction::Activate)
-        emit callWaitingActivateComplete(ok);
-    else
-        emit callWaitingCancelComplete(ok);
-}
-
-void CellularIf::cellularClirCheckComplete(SupplementaryServices::ClirStatus clirStatus, SupplementaryServices::Error error)
-{
-    TRACE << clirStatus << error;
-    m_services->disconnect();
-    if (tryLater(error))
-        return;
-    handleError(error);
-    emit clirCheckComplete(mapClirStatus(clirStatus), mapSSError(error));
-}
-
-void CellularIf::cellularClipCheckComplete(bool result, SupplementaryServices::Error error)
-{
-    TRACE << result << error;
-    m_services->disconnect();
-    if (tryLater(error))
-        return;
-    handleError(error);
-    emit clipCheckComplete(result, mapSSError(error));
-}
-
-CellularIf::CellularIf(QObject *parent) :
-    QObject(parent),
-    m_services(0)
-{
-    TRACE;
-    m_services = new SupplementaryServices(this);
-}
-
-CellularIfConstants::ClirStatus CellularIf::mapClirStatus(Cellular::SupplementaryServices::ClirStatus status)
-{
-    TRACE << status;
-    switch (status) {
-    case SupplementaryServices::ClirUnknown:
-        return CellularIfConstants::ClirUnknown;
-    case SupplementaryServices::ClirPermanent:
-        return CellularIfConstants::ClirPermanent;
-    case SupplementaryServices::ClirOn:
-        return CellularIfConstants::ClirOn;
-    default:
-        return CellularIfConstants::ClirOff;
-    }
-}
-
-CellularIf::~CellularIf()
-{
-    TRACE;
-}
-
-bool CellularIf::tryLater(Cellular::SupplementaryServices::Error error)
-{
-    if (error == SupplementaryServices::Busy || error == SupplementaryServices::Suspended) {
-        emit requeueCellularAction();
-        return true;
-    }
-    return false;
-}
-
-CellularIfConstants::SSError CellularIf::mapSSError(Cellular::SupplementaryServices::Error error)
-{
-    TRACE << error;
-    switch (error) {
-    case SupplementaryServices::Success:
-        return CellularIfConstants::Success;
-    case SupplementaryServices::Failure:
-        return CellularIfConstants::Failure;
-    case SupplementaryServices::NotProvisioned:
-        return CellularIfConstants::NotProvisioned;
-    case SupplementaryServices::WrongPassword:
-        return CellularIfConstants::WrongPassword;
-    case SupplementaryServices::InvalidTelephoneNumber:
-        return CellularIfConstants::InvalidTelephoneNumber;
-    case SupplementaryServices::OverridenError:
-        return CellularIfConstants::OverridenError;
-    case SupplementaryServices::Incompatibility:
-        return CellularIfConstants::Incompatibility;
-    case SupplementaryServices::NotAvailable:
-        return CellularIfConstants::NotAvailable;
-    case SupplementaryServices::TooManyPasswordAttempts:
-        return CellularIfConstants::TooManyPasswordAttempts;
-    case SupplementaryServices::SubscriptionViolation:
-        return CellularIfConstants::SubscriptionViolation;
-    case SupplementaryServices::FixedDialNumbers:
-        return CellularIfConstants::FixedDialNumbers;
-    case SupplementaryServices::Busy:
-        return CellularIfConstants::Busy;
-    case SupplementaryServices::Suspended:
-        return CellularIfConstants::Suspended;
-    default:
-        return CellularIfConstants::UnknownError;
-    }
-}
-
-// not called; a leftover of Nokia's own testing
-Cellular::SupplementaryServices::Error CellularIf::simulateError(Cellular::SupplementaryServices::Error error)
-{
-    if (m_action.type == CellularAction::Divert && m_action.divertType == CellularAction::Unconditional)
-        return SupplementaryServices::NotProvisioned;
-    return error;
-}
-
-void CellularIf::handleAction(CellularAction action)
-{
-    TRACE << action.type;
-    m_action = action;
-    if (m_services->isBusy())
-        connect(m_services, SIGNAL(statusChanged(bool)), this, SLOT(handleAction()));
-    else
-        handleAction();
-    TRACE << "out";
-}
-
 bool CellularIf::handleError(Cellular::SupplementaryServices::Error error)
 {
     TRACE << error << m_action.operation << m_action.type;
+    bool ignore = false;
     switch (error) {
-    case SupplementaryServices::NotProvisioned:
-        if (m_action.type == CellularAction::Clir && m_action.operation == CellularAction::Check)
-            return true;
-        break;
     case SupplementaryServices::Success:
     case SupplementaryServices::Busy:
     case SupplementaryServices::Suspended:
-        return true;
+        ignore = true;
+        break;
     case SupplementaryServices::InvalidTelephoneNumber:
         if (m_action.type == CellularAction::Divert && m_action.operation == CellularAction::Activate)
             emit errorOccured(qtTrId(DcpCall::InvalidNumberError));
@@ -293,9 +254,15 @@ bool CellularIf::handleError(Cellular::SupplementaryServices::Error error)
     case SupplementaryServices::NotAvailable:
         emit errorOccured(qtTrId(DcpCall::NoServiceError));
         break;
+    case SupplementaryServices::NotProvisioned:
+        if (m_action.type == CellularAction::Clir && m_action.operation == CellularAction::Check)
+            ignore = true;
+        break;
     default:
         break;
     }
+    if (ignore)
+        return true;
     if (m_action.operation != CellularAction::Check) {
         switch (m_action.type) {
         case CellularAction::Barring:
@@ -318,4 +285,41 @@ bool CellularIf::handleError(Cellular::SupplementaryServices::Error error)
         emit checkFailed();
     }
     return false;
+}
+
+void CellularIf::cellularCallWaitingChangeComplete(SupplementaryServices::Error error)
+{
+    TRACE;
+    m_services->disconnect();
+    if (tryLater(error))
+        return;
+    bool ok = handleError(error);
+    if (m_action.operation == CellularAction::Activate)
+        emit callWaitingActivateComplete(ok);
+    else
+        emit callWaitingCancelComplete(ok);
+}
+
+Cellular::SupplementaryServices::DivertServiceCode CellularIf::mapDivertType()
+{
+    TRACE << m_action.divertType;
+    return mapDivertType(m_action.divertType);
+}
+
+void CellularIf::cellularClirCheckComplete(SupplementaryServices::ClirStatus clirStatus, SupplementaryServices::Error error)
+{
+    TRACE << clirStatus << error;
+    m_services->disconnect();
+    if (tryLater(error))
+        return;
+    handleError(error);
+    emit clirCheckComplete(mapClirStatus(clirStatus), mapSSError(error));
+}
+
+// not called; a leftover of Nokia's own testing
+Cellular::SupplementaryServices::Error CellularIf::simulateError(Cellular::SupplementaryServices::Error error)
+{
+    if (m_action.type == CellularAction::Divert && m_action.divertType == CellularAction::Unconditional)
+        return SupplementaryServices::NotProvisioned;
+    return error;
 }

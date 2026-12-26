@@ -57,7 +57,7 @@ private:
     void updateInitPhase(CallContainer::WidgetIndex index);
 
     ClirHandler *m_clirHandler;         // 0x1c
-    MWidgetController *m_clirWidget;    // 0x20, owned by m_clirHandler
+    QGraphicsWidget *m_clirWidget;      // 0x20, owned by m_clirHandler
     MLabel *m_clipItem;                 // 0x24
     MLinearLayoutPolicy *m_policy;      // 0x28
     SettingsItem *m_callWaiting;        // 0x2c

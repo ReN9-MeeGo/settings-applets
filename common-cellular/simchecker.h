@@ -16,6 +16,7 @@ class SimChecker : public QObject    // sizeof 0x10
 public:
     // the names are guesses, the values are not
     enum Status {
+        Unknown = -1,
         NoSim = 0,
         CodeRequired = 1,
         Ready = 2,
