@@ -113,7 +113,9 @@ report: all
 	@python3 $(TOOLS)/report.py build/report.json $(V)
 
 # Link order = .text order of the original; EXTRA units have no code there.
-LIBOBJS  := $(foreach u,$(UNITS),$(filter build/base/$(u).o,$(BASE))) $(EXTRA:%=build/base/%.o)
+# EXTRA_BEFORE_<unit> puts one of them in front of that unit, for units with data only.
+EXTRA_IN := $(foreach u,$(UNITS),$(EXTRA_BEFORE_$(u)))
+LIBOBJS  := $(foreach u,$(UNITS),$(EXTRA_BEFORE_$(u):%=build/base/%.o) $(filter build/base/$(u).o,$(BASE))) $(patsubst %,build/base/%.o,$(filter-out $(EXTRA_IN),$(EXTRA)))
 lib: build/$(LIB)
 build/$(LIB): $(BASE) $(TOOLS)/linklibs.py config.mk
 	@echo link $@
