@@ -16,11 +16,11 @@ void DataCounterValue::fromUiMegas(const QString &megas)
     QString text = megas.trimmed();
     QRegExp decimalPoint("[\\.|\\,|\\" + MLocale().decimalPoint() + "]", Qt::CaseInsensitive);
     int index = text.indexOf(decimalPoint);
-    if (index < 0) {
-        m_bytes = text.toULongLong() * 1000000 * (text.toLongLong() >= 0);
-    } else {
+    if (index >= 0) {
         double tenths = text.replace(index, 1, '.').toDouble() * 10;
         m_bytes = tenths < 0 ? 0 : (unsigned long long)(tenths + 0.5) * 100000;
+    } else {
+        m_bytes = text.toULongLong() * 1000000 * (text.toLongLong() >= 0);
     }
 }
 
