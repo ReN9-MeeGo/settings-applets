@@ -70,60 +70,20 @@ CounterContainer::Type CounterContainer::widgetType()
     return m_type;
 }
 
-void CounterContainer::createContent()
+void CounterContainer::handleText(bool emitChange)
 {
-    m_sent = new DataAmountWidget(DataAmountWidget::Sent, centralWidget());
-    m_received = new DataAmountWidget(DataAmountWidget::Received, centralWidget());
-    m_resetButton = new MButton(centralWidget());
-    m_resetButton->setStyleName("CommonListButtonInverted");
-    m_resetButton->setObjectName(QString("resetButton_%1").arg(m_type));
-    connect(m_resetButton, SIGNAL(clicked()), this, SLOT(openResetDialog()));
-    m_resetItem = new SettingsItem(SettingsItem::TitleWithSubtitle, centralWidget());
-    m_resetItem->setObjectName(QString("resetItem_%1").arg(m_type));
-    m_subTitle = new MLabel(centralWidget());
-    m_subTitle->setObjectName(QString("subTitle_%1").arg(m_type));
-    m_subTitle->setStyleName("CommonGroupHeaderInverted");
-    m_subTitle->setAlignment(Qt::AlignRight);
-    m_warningItem = new SettingsItem(SettingsItem::SwitchWithTitle, centralWidget());
-    m_warningItem->setObjectName(QString("warningItem_%1").arg(m_type));
-    m_warningItem->infoButton()->setPageID("CTX_IDUG_MEEGO_DATA_COSTS.html");
-    m_warningItem->infoButton()->setObjectName(QString("warningInfo_%1").arg(m_type));
-    m_warningItem->button()->setObjectName(QString("warningSwitch_%1").arg(m_type));
-    connect(m_warningItem->button(), SIGNAL(toggled(bool)), this, SIGNAL(warningSwitchToggled(bool)));
-    m_periodLabel = new MLabel(centralWidget());
-    m_periodLabel->setStyleName("CommonFieldLabelInverted");
-    m_periodLabel->setObjectName(QString("warningPeriodLabel_%1").arg(m_type));
-    m_periodEdit = new MTextEdit(MTextEditModel::SingleLine);
-    m_periodEdit->setStyleName("CommonSingleInputFieldInverted");
-    m_periodEdit->setObjectName(QString("warningPeriodIput_%1").arg(m_type));
-    m_periodEdit->setContentType(M::NumberContentType);
-    QString pattern("\\b(\\d{1,9}\\b([\\.|\\,|\\" + MLocale().decimalPoint() + "])\\b\\d{1}|\\d{1,9})\\b");
-    QRegExp megas(pattern, Qt::CaseInsensitive);
-    m_periodEdit->setValidator(new QRegExpValidator(megas, this));
-    connect(m_periodEdit, SIGNAL(returnPressed()), this, SLOT(closeVKB()));
-    connect(m_periodEdit, SIGNAL(textChanged()), this, SLOT(handleTextAndEmitChange()));
-    connect(m_periodEdit, SIGNAL(gainedFocus(Qt::FocusReason)), this, SLOT(handleTextAndEmitChange()));
-    connect(MInputMethodState::instance(), SIGNAL(inputMethodAreaChanged(QRect)), this, SLOT(inputMethodAreaChanged(QRect)));
-    m_toolbarId = MInputMethodState::instance()->registerAttributeExtension();
-    MInputMethodState::instance()->setExtendedAttribute(m_toolbarId, "/keys", "actionKey", "icon", "");
-    MInputMethodState::instance()->setExtendedAttribute(m_toolbarId, "/keys", "actionKey", "label", qtTrId(DataCounters::Done));
-    MInputMethodState::instance()->setExtendedAttribute(m_toolbarId, "/keys", "actionKey", "highlighted", true);
-    m_periodEdit->attachToolbar(m_toolbarId);
-}
-
-void CounterContainer::retranslateUi()
-{
-    TRACE;
-    setTitle(qtTrId(DataCounters::DataTitle));
-    if (m_type == Home)
-        m_subTitle->setText(qtTrId(DataCounters::HomeTitle));
-    else
-        m_subTitle->setText(qtTrId(DataCounters::RoamingTitle));
-    m_resetButton->setText(qtTrId(DataCounters::ResetText));
-    m_resetItem->setTitle(qtTrId(DataCounters::LastResetText));
-    m_warningItem->setTitle(qtTrId(DataCounters::LimitWarningText));
-    m_periodLabel->setText(qtTrId(DataCounters::LimitText));
-    MInputMethodState::instance()->setExtendedAttribute(m_toolbarId, "/keys", "actionKey", "label", qtTrId(DataCounters::Done));
+    bool ok;
+    double megas = MLocale().toLatinNumbers(m_periodEdit->text()).toDouble(&ok);
+    TRACE << ok << megas;
+    if (!ok) {
+        m_periodEdit->blockSignals(true);
+        m_periodEdit->clear();
+        m_periodEdit->blockSignals(false);
+    } else if (emitChange) {
+        emitWarningPeriodChanged();
+    }
+    bool enabled = !m_periodEdit->text().isEmpty();
+    MInputMethodState::instance()->setExtendedAttribute(m_toolbarId, "/keys", "actionKey", "enabled", enabled);
 }
 
 DataCounterValue CounterContainer::defaultPeriod()
@@ -286,20 +246,60 @@ MWidgetController *CounterContainer::limitWidget()
     return panel;
 }
 
-void CounterContainer::handleText(bool emitChange)
+void CounterContainer::createContent()
 {
-    bool ok;
-    double megas = MLocale().toLatinNumbers(m_periodEdit->text()).toDouble(&ok);
-    TRACE << ok << megas;
-    if (!ok) {
-        m_periodEdit->blockSignals(true);
-        m_periodEdit->clear();
-        m_periodEdit->blockSignals(false);
-    } else if (emitChange) {
-        emitWarningPeriodChanged();
-    }
-    bool enabled = !m_periodEdit->text().isEmpty();
-    MInputMethodState::instance()->setExtendedAttribute(m_toolbarId, "/keys", "actionKey", "enabled", enabled);
+    m_sent = new DataAmountWidget(DataAmountWidget::Sent, centralWidget());
+    m_received = new DataAmountWidget(DataAmountWidget::Received, centralWidget());
+    m_resetButton = new MButton(centralWidget());
+    m_resetButton->setStyleName("CommonListButtonInverted");
+    m_resetButton->setObjectName(QString("resetButton_%1").arg(m_type));
+    connect(m_resetButton, SIGNAL(clicked()), this, SLOT(openResetDialog()));
+    m_resetItem = new SettingsItem(SettingsItem::TitleWithSubtitle, centralWidget());
+    m_resetItem->setObjectName(QString("resetItem_%1").arg(m_type));
+    m_subTitle = new MLabel(centralWidget());
+    m_subTitle->setObjectName(QString("subTitle_%1").arg(m_type));
+    m_subTitle->setStyleName("CommonGroupHeaderInverted");
+    m_subTitle->setAlignment(Qt::AlignRight);
+    m_warningItem = new SettingsItem(SettingsItem::SwitchWithTitle, centralWidget());
+    m_warningItem->setObjectName(QString("warningItem_%1").arg(m_type));
+    m_warningItem->infoButton()->setPageID("CTX_IDUG_MEEGO_DATA_COSTS.html");
+    m_warningItem->infoButton()->setObjectName(QString("warningInfo_%1").arg(m_type));
+    m_warningItem->button()->setObjectName(QString("warningSwitch_%1").arg(m_type));
+    connect(m_warningItem->button(), SIGNAL(toggled(bool)), this, SIGNAL(warningSwitchToggled(bool)));
+    m_periodLabel = new MLabel(centralWidget());
+    m_periodLabel->setStyleName("CommonFieldLabelInverted");
+    m_periodLabel->setObjectName(QString("warningPeriodLabel_%1").arg(m_type));
+    m_periodEdit = new MTextEdit(MTextEditModel::SingleLine);
+    m_periodEdit->setStyleName("CommonSingleInputFieldInverted");
+    m_periodEdit->setObjectName(QString("warningPeriodIput_%1").arg(m_type));
+    m_periodEdit->setContentType(M::NumberContentType);
+    QString pattern("\\b(\\d{1,9}\\b([\\.|\\,|\\" + MLocale().decimalPoint() + "])\\b\\d{1}|\\d{1,9})\\b");
+    QRegExp megas(pattern, Qt::CaseInsensitive);
+    m_periodEdit->setValidator(new QRegExpValidator(megas, this));
+    connect(m_periodEdit, SIGNAL(returnPressed()), this, SLOT(closeVKB()));
+    connect(m_periodEdit, SIGNAL(textChanged()), this, SLOT(handleTextAndEmitChange()));
+    connect(m_periodEdit, SIGNAL(gainedFocus(Qt::FocusReason)), this, SLOT(handleTextAndEmitChange()));
+    connect(MInputMethodState::instance(), SIGNAL(inputMethodAreaChanged(QRect)), this, SLOT(inputMethodAreaChanged(QRect)));
+    m_toolbarId = MInputMethodState::instance()->registerAttributeExtension();
+    MInputMethodState::instance()->setExtendedAttribute(m_toolbarId, "/keys", "actionKey", "icon", "");
+    MInputMethodState::instance()->setExtendedAttribute(m_toolbarId, "/keys", "actionKey", "label", qtTrId(DataCounters::Done));
+    MInputMethodState::instance()->setExtendedAttribute(m_toolbarId, "/keys", "actionKey", "highlighted", true);
+    m_periodEdit->attachToolbar(m_toolbarId);
+}
+
+void CounterContainer::retranslateUi()
+{
+    TRACE;
+    setTitle(qtTrId(DataCounters::DataTitle));
+    if (m_type == Home)
+        m_subTitle->setText(qtTrId(DataCounters::HomeTitle));
+    else
+        m_subTitle->setText(qtTrId(DataCounters::RoamingTitle));
+    m_resetButton->setText(qtTrId(DataCounters::ResetText));
+    m_resetItem->setTitle(qtTrId(DataCounters::LastResetText));
+    m_warningItem->setTitle(qtTrId(DataCounters::LimitWarningText));
+    m_periodLabel->setText(qtTrId(DataCounters::LimitText));
+    MInputMethodState::instance()->setExtendedAttribute(m_toolbarId, "/keys", "actionKey", "label", qtTrId(DataCounters::Done));
 }
 
 void CounterContainer::openResetDialog()
