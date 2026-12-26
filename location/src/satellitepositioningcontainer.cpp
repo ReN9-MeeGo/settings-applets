@@ -13,14 +13,26 @@
 
 #include "settingsinterface.h"
 
-
-
 // exported and never used
 bool testInternalGPSDisabled = true;
 
-
 M_REGISTER_WIDGET(SatellitePositioningContainer)
 
+void SatellitePositioningContainer::onLocationSettingsChanged(QString key)
+{
+    qDebug() << "SatellitePositioningContainer::onLocationSettingsChanged( key = " << key << ")" << "\n";
+}
+
+void SatellitePositioningContainer::buildLandscapeLayout()
+{
+    qDebug() << "SatellitePositioningContainer::buildlandscapeLayout" << "\n";
+}
+
+void SatellitePositioningContainer::onLocationSettingsButtonClicked()
+{
+    qDebug() << "SatellitePositioningContainer::onLocationSettingsButtonClicked( )  QObject::sender() = "
+             << QObject::sender() << "\n";
+}
 
 void SatellitePositioningContainer::onLocationSettingsButtonActivated(int index)
 {
@@ -202,6 +214,15 @@ void SatellitePositioningContainer::onLocationSettingsSwitchButtonToggled(bool c
     }
 }
 
+void SatellitePositioningContainer::buildPortraitLayout()
+{
+    qDebug() << "SatellitePositioningContainer::buildPortraitLayout" << "\n";
+    m_portraitPolicy->setOrientation(Qt::Vertical);
+    m_portraitSwitchPolicy->setOrientation(Qt::Horizontal);
+    m_portraitComboBoxPolicy->insertItem(0, m_comboBoxes[0]);
+    m_portraitPolicy->insertItem(0, m_comboBoxLayout);
+}
+
 void SatellitePositioningContainer::onPairNewDeviceDone(QString address, QString name)
 {
     qDebug() << "SatellitePositioningContainer::onPairNewDeviceDone(" << "address = " << address
@@ -314,29 +335,4 @@ void SatellitePositioningContainer::onPairNewDeviceButtonClicked()
     qDebug() << "SatellitePositioningContainer::onPairNewDeviceButtonClic ked" << "\n";
     qDebug() << "SatellitePositioningContainer::onPairNewDeviceButtonClicked systemBus.call(" << m_searchMessage << ")" << "\n";
     m_systemBus.call(m_searchMessage);
-}
-
-void SatellitePositioningContainer::onLocationSettingsChanged(QString key)
-{
-    qDebug() << "SatellitePositioningContainer::onLocationSettingsChanged( key = " << key << ")" << "\n";
-}
-
-void SatellitePositioningContainer::buildLandscapeLayout()
-{
-    qDebug() << "SatellitePositioningContainer::buildlandscapeLayout" << "\n";
-}
-
-void SatellitePositioningContainer::onLocationSettingsButtonClicked()
-{
-    qDebug() << "SatellitePositioningContainer::onLocationSettingsButtonClicked( )  QObject::sender() = "
-             << QObject::sender() << "\n";
-}
-
-void SatellitePositioningContainer::buildPortraitLayout()
-{
-    qDebug() << "SatellitePositioningContainer::buildPortraitLayout" << "\n";
-    m_portraitPolicy->setOrientation(Qt::Vertical);
-    m_portraitSwitchPolicy->setOrientation(Qt::Horizontal);
-    m_portraitComboBoxPolicy->insertItem(0, m_comboBoxes[0]);
-    m_portraitPolicy->insertItem(0, m_comboBoxLayout);
 }

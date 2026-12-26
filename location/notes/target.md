@@ -47,4 +47,8 @@ Page "Location" (/usr/lib/duicontrolpanel/applets/liblocationsettingsapplet.so).
 
 ## Open points
 
+- satellitepositioningcontainer: all functions are equal, but they are not in the original order, so its strings in .rodata are not
+  either (`./run location symorder`, same strings, same size). Orders that give the right calls are rare.
+  The original source probably began with the constructor and the destructor, then onPairNewDeviceDone() and the others in reverse
+  address order; with that order ours has other inlined `<<` in four functions.
 - Only compiled and compared, never run.

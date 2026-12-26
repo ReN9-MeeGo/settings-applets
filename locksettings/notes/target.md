@@ -43,7 +43,8 @@ Page "Device lock" (/usr/lib/duicontrolpanel/applets/liblocksettingsui.so). All 
 | SettingsApplet::init() | registers, one `mov` less | `./run locksettings bisim settingsapplet _ZN14SettingsApplet4initEv` |
 | SettingsWidget::requestChangeSetting() | registers, one `mov` less in QSet::insert | `./run locksettings bisim settingswidget _ZN14SettingsWidget20requestChangeSettingERK7QStringRK12QDBusVariantbb -xregisterType=3` |
 
-Both say `RESULT: equal`. Tried without a gain: other loops, conditions, types of the window id, iterators, includes, compiler flags.
+Both say `RESULT: equal`; the second needs the bisim change of this branch (facts for values loaded again). A changed word in
+requestChangeSetting() is noticed: `bisimtest settingswidget NAME 5 -xregisterType=3`, 56 found, 0 not found. Tried without a gain: other loops, conditions, types of the window id, iterators, includes, compiler flags.
 
 ## Bugs of the original, kept
 
