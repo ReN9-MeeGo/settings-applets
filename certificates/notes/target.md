@@ -5,6 +5,7 @@ Page "Certificates".
 ## Evidence
 
 - Compiler: Madde gcc 4.4.1, `-O2 -fno-omit-frame-pointer -fPIC`. Every generated unit is equal with these flags.
+- Other flags on the same generated units (`./run certificates flagtest`), functions still equal of 29: -Os 5, -O1 0, -O3 2, -fomit-frame-pointer 0, -fno-exceptions 26, without QT_NO_DEBUG 21, not PIC 3, -fvisibility=hidden 14, -fvisibility-inlines-hidden 29, -fno-strict-overflow 29, -fno-strict-aliasing 23, -fstack-protector 29.
 
 ## Units
 

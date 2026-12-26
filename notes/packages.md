@@ -76,4 +76,6 @@ Only the owner of a library changes its headers. A class layout that another tar
 Open sources looked for: Nokia's PR1.2 DVD has libconninet, libconnsettings, aegis-certman, aegis-crypto, bluez, libcontentaction and
 libthumbnailer, but nothing of conn-dui-*, devicelock or locationsettings. The SDK sysroot has headers of conndui 0.120.1,
 devicelock, aegis_certman, TUIClient and contentaction. A search of GitHub (sailfishos and all repositories) for conndui and conn-dui
-found nothing. The Software Heritage copy of Gitorious has not been searched yet.
+found nothing. Software Heritage (names searched: conndui, conn-dui, meegotouchcp, connman-applet, libconninet) has
+no copy either. Its Gitorious part and nemomobile-graveyard do have meegotouchcp-connman and meegotouchcp-bluetooth,
+but those are Intel's applets for the MeeGo handset release: other code, for connman and plain BlueZ (Apache 2.0).

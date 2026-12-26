@@ -6,6 +6,7 @@ Page "Internet connections".
 
 - Compiler: Madde gcc 4.4.1, `-O2 -fno-omit-frame-pointer -fPIC -fno-exceptions`. Every generated unit is equal with these flags.
 - The library does not import __gxx_personality_v0: no exceptions in the whole family.
+- Other flags on the same generated units (`./run internet flagtest`), functions still equal of 30: -Os 8, -O1 0, -O3 3, -fomit-frame-pointer 0, -fno-exceptions 30, without QT_NO_DEBUG 21, not PIC 5, -fvisibility=hidden 18, -fvisibility-inlines-hidden 30, -fno-strict-overflow 30, -fno-strict-aliasing 21, -fstack-protector 30.
 
 ## Units
 

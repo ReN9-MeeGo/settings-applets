@@ -5,6 +5,7 @@ Page "Location".
 ## Evidence
 
 - Compiler: Madde gcc 4.4.1, `-O2 -fno-omit-frame-pointer -fPIC`. Every generated unit is equal with these flags.
+- Other flags on the same generated units (`./run location flagtest`), functions still equal of 37: -Os 9, -O1 2, -O3 3, -fomit-frame-pointer 2, -fno-exceptions 30, without QT_NO_DEBUG 25, not PIC 10, -fvisibility=hidden 20, -fvisibility-inlines-hidden 37, -fno-strict-overflow 37, -fno-strict-aliasing 29, -fstack-protector 37.
 
 ## Units
 

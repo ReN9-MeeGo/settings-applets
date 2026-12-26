@@ -6,6 +6,7 @@ Base library of the connection UI: sheets, notifications, D-Bus helper, radio an
 
 - Compiler: Madde gcc 4.4.1, `-O2 -fno-omit-frame-pointer -fPIC -fno-exceptions -fvisibility=hidden -fvisibility-inlines-hidden`. Every generated unit is equal with these flags.
 - The library does not import __gxx_personality_v0: no exceptions in the whole family.
+- Other flags on the same generated units (`./run conndui flagtest`), functions still equal of 101: -Os 29, -O1 4, -O3 6, -fomit-frame-pointer 4, -fno-exceptions 101, without QT_NO_DEBUG 73, not PIC 27, -fvisibility=hidden 101, -fvisibility-inlines-hidden 101, -fno-strict-overflow 101, -fno-strict-aliasing 75, -fstack-protector 101.
 
 ## Units
 

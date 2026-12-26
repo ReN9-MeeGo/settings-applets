@@ -6,6 +6,7 @@ NFC classes and dialogs.
 
 - Compiler: Madde gcc 4.4.1, `-O2 -fno-omit-frame-pointer -fPIC -fno-exceptions`. Every generated unit is equal with these flags.
 - The library does not import __gxx_personality_v0: no exceptions in the whole family.
+- Other flags on the same generated units (`./run connfcdui flagtest`), functions still equal of 108: -Os 30, -O1 9, -O3 8, -fomit-frame-pointer 8, -fno-exceptions 108, without QT_NO_DEBUG 81, not PIC 28, -fvisibility=hidden 59, -fvisibility-inlines-hidden 108, -fno-strict-overflow 108, -fno-strict-aliasing 84, -fstack-protector 108.
 
 ## Units
 

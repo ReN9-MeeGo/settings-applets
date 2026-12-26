@@ -6,6 +6,7 @@ WLAN security sheets and widgets, used by the WLAN dialogs and the access point 
 
 - Compiler: Madde gcc 4.4.1, `-O2 -fno-omit-frame-pointer -fPIC -fno-exceptions`. Every generated unit is equal with these flags.
 - The library does not import __gxx_personality_v0: no exceptions in the whole family.
+- Other flags on the same generated units (`./run conwlandui flagtest`), functions still equal of 105: -Os 31, -O1 0, -O3 1, -fomit-frame-pointer 0, -fno-exceptions 105, without QT_NO_DEBUG 73, not PIC 25, -fvisibility=hidden 62, -fvisibility-inlines-hidden 105, -fno-strict-overflow 105, -fno-strict-aliasing 74, -fstack-protector 105.
 
 ## Units
 

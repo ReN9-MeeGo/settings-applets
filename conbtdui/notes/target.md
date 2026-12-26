@@ -6,6 +6,7 @@ Bluetooth classes and widgets, used by the bluetooth applet, connfcdui and the d
 
 - Compiler: Madde gcc 4.4.1, `-O2 -fno-omit-frame-pointer -fPIC -fno-exceptions`. Every generated unit is equal with these flags.
 - The library does not import __gxx_personality_v0: no exceptions in the whole family.
+- Other flags on the same generated units (`./run conbtdui flagtest`), functions still equal of 198: -Os 51, -O1 8, -O3 8, -fomit-frame-pointer 8, -fno-exceptions 198, without QT_NO_DEBUG 147, not PIC 32, -fvisibility=hidden 98, -fvisibility-inlines-hidden 198, -fno-strict-overflow 198, -fno-strict-aliasing 153, -fstack-protector 198.
 
 ## Units
 

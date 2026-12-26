@@ -6,6 +6,7 @@ Access point and connection classes, used by the internet applet, conwlandui and
 
 - Compiler: Madde gcc 4.4.1, `-O2 -fno-omit-frame-pointer -fPIC -fno-exceptions`. Every generated unit is equal with these flags.
 - The library does not import __gxx_personality_v0: no exceptions in the whole family.
+- Other flags on the same generated units (`./run coninetdui flagtest`), functions still equal of 139: -Os 33, -O1 0, -O3 2, -fomit-frame-pointer 0, -fno-exceptions 139, without QT_NO_DEBUG 106, not PIC 20, -fvisibility=hidden 69, -fvisibility-inlines-hidden 139, -fno-strict-overflow 139, -fno-strict-aliasing 106, -fstack-protector 139.
 
 ## Units
 
