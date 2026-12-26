@@ -131,7 +131,6 @@ void BluetoothDeviceList::setBluetoothDeviceModel(BluetoothDeviceModel *model)
     }
 }
 
-// NONMATCHING: the !blocked test is computed twice instead of once (bisim equal)
 void BluetoothDeviceListPrivate::deviceLongTapped(const QModelIndex &proxyIndex, const QPointF &position)
 {
     QList<QAction *> actions = list->actions();
@@ -152,18 +151,33 @@ void BluetoothDeviceListPrivate::deviceLongTapped(const QModelIndex &proxyIndex,
     bool trusted = deviceModel->data(deviceModel->index(row, BluetoothDeviceModel::TrustedColumn)).toBool();
     bool paired = deviceModel->data(deviceModel->index(row, BluetoothDeviceModel::PairedColumn)).toBool();
     bool blocked = deviceModel->data(deviceModel->index(row, BluetoothDeviceModel::BlockedColumn)).toBool();
-    bool connected = deviceModel->data(deviceModel->index(row, BluetoothDeviceModel::ConnectedColumn)).toBool();
-    bool connectable = deviceModel->data(deviceModel->index(row, BluetoothDeviceModel::ConnectableColumn)).toBool();
-    if (connectable && !blocked) {
-        if (!connected) {
-            if (connectMapper && deviceModel->adapter()->isPowered()) {
-                createAction(qtTrId("qtn_conn_bt_connect"), connectMapper, row);
+    bool connected =
+        deviceModel->data(deviceModel->index(row, BluetoothDeviceModel::ConnectedColumn)).toBool();
+    bool connectable =
+        deviceModel->data(deviceModel->index(row, BluetoothDeviceModel::ConnectableColumn)).toBool();
+    bool usable;
+    bool can = connectable;
+    if (!can) {
+        usable = !blocked;
+    } else {
+        can = usable = !blocked;
+    }
+    if (can) {
+        if (usable) {
+            bool idle = !connected;
+            if (idle) {
+                if (connectMapper && deviceModel->adapter()->isPowered()) {
+                    createAction(qtTrId("qtn_conn_bt_connect"), connectMapper, row);
+                }
             }
-        } else if (disconnectMapper) {
-            createAction(qtTrId("qtn_conn_bt_disconnect"), disconnectMapper, row);
+            if (!idle) {
+                if (disconnectMapper) {
+                    createAction(qtTrId("qtn_conn_bt_disconnect"), disconnectMapper, row);
+                }
+            }
         }
     }
-    if (paired && !blocked) {
+    if (paired && usable) {
         if (removeMapper) {
             createAction(qtTrId("qtn_conn_bt_remove_pairing"), removeMapper, row);
         }
@@ -171,11 +185,11 @@ void BluetoothDeviceListPrivate::deviceLongTapped(const QModelIndex &proxyIndex,
             if (untrustMapper) {
                 createAction(qtTrId("qtn_conn_bt_set_untrusted"), untrustMapper, row);
             }
-        } else if (trustMapper) {
+        } else if (!trusted && trustMapper) {
             createAction(qtTrId("qtn_conn_bt_set_trusted"), trustMapper, row);
         }
     }
-    if (!blocked) {
+    if (usable) {
         createAction(qtTrId("qtn_conn_bt_block"), blockMapper, row);
     } else {
         selectedRow = sourceIndex.row();

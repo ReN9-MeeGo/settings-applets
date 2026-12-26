@@ -26,6 +26,7 @@ QVariant BluetoothDeviceUiModel::data(const QModelIndex &proxyIndex, int role) c
         }
         return QVariant();
     } else if (proxyIndex.internalPointer() == d->pairedGroup) {
+        // always a device
     } else if (proxyIndex.isValid() && proxyIndex.internalPointer() == d->otherGroup) {
         if (row == 0) {
             if (d->firstNotPairedDevice < 0) {
