@@ -17,18 +17,19 @@ void AutoSyncButton::toggledSlot(bool checked)
     if (updating) {
         return;
     }
-    if (!settings->setAutoSync(checked) && checked) {
-        MBanner *banner;
-        if (settings->isSimInserted()) {
-            banner = new MBanner;
-            banner->setTitle(qtTrId(QtnDateTryLater));
-            banner->setStyleName("InformationBanner");
-        } else {
-            banner = new MBanner;
+    bool ok = settings->setAutoSync(checked);
+    if (!ok && checked) {
+        if (!settings->isSimInserted()) {
+            MBanner *banner = new MBanner;
             banner->setTitle(qtTrId(QtnDateNoSim));
             banner->setStyleName("InformationBanner");
+            banner->appear(MSceneWindow::DestroyWhenDone);
+        } else {
+            MBanner *banner = new MBanner;
+            banner->setTitle(qtTrId(QtnDateTryLater));
+            banner->setStyleName("InformationBanner");
+            banner->appear(MSceneWindow::DestroyWhenDone);
         }
-        banner->appear(MSceneWindow::DestroyWhenDone);
         button->setChecked(false);
     }
     qDebug() << "toggled" << (checked ? "on" : "off");
@@ -67,7 +68,7 @@ void AutoSyncButton::initWidget()
     button->setViewType(MButton::switchType);
 
     layout = new QGraphicsLinearLayout(Qt::Horizontal);
-    layout->setContentsMargins(0, 0, 0, 0);
+    layout->setContentsMargins(0, 0, 20, 0);
     setLayout(layout);
     layout->addItem(label);
     layout->addItem(button);
@@ -101,14 +102,12 @@ void AutoSyncButton::setLayoutMaxWidth(M::Orientation orientation)
 {
     MDeviceProfile *profile = MDeviceProfile::instance();
     if (profile) {
-        QSize size = profile->resolution();
-        int width;
-        if (orientation == M::Landscape) {
-            width = qMax(size.width(), size.height());
+        const QSize size = profile->resolution();
+        if (orientation == M::Portrait) {
+            layout->setMaximumWidth(qMin(size.width(), size.height()));
         } else {
-            width = qMin(size.width(), size.height());
+            layout->setMaximumWidth(qMax(size.width(), size.height()));
         }
-        layout->setMaximumWidth(width);
     }
 }
 

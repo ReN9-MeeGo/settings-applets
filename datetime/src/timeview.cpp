@@ -30,9 +30,9 @@ void TimeView::acceptTime()
 
 TimeView::TimeView() :
     updating(false),
-    viewCreated(false),
     timeChanged(false)
 {
+    viewCreated = false;
     initWidget();
     QTimer::singleShot(0, this, SLOT(finishView()));
 }
@@ -59,19 +59,19 @@ void TimeView::initWidget()
 
     TitleWidget *title = new TitleWidget(qtTrId(QtnCommTimeTimepickerTitle));
     portrait->addItem(title);
-    landscape->addItem(title, 0, 0);
+    landscape->addItem(title, 0, 0, 1, 1);
 
     MStylableWidget *spacer = new MStylableWidget;
     spacer->setContentsMargins(0, 0, 0, 0);
     spacer->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Expanding);
     spacer->setStyleName("BigSpacer");
     portrait->addItem(spacer);
-    landscape->addItem(spacer, 1, 0);
+    landscape->addItem(spacer, 1, 0, 1, 1);
 
     locale = MLocale::createSystemMLocale();
     createTimeLabelsLayout();
     portrait->addItem(labelsLayout, Qt::AlignCenter);
-    landscape->addItem(labelsLayout, 3, 0, Qt::AlignHCenter);
+    landscape->addItem(labelsLayout, 3, 0, 1, 1, Qt::AlignHCenter);
     pickerReleasedSlot();
 
     picker = new TimePicker;
@@ -82,7 +82,7 @@ void TimeView::initWidget()
     filler->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
     portrait->addStretch();
     portrait->addItem(picker, Qt::AlignHCenter | Qt::AlignBottom);
-    landscape->addItem(filler, 4, 0);
+    landscape->addItem(filler, 4, 0, 1, 1);
     landscape->addItem(picker, 0, 1, 4, 1, Qt::AlignCenter);
 
     displayTime();
@@ -95,8 +95,8 @@ void TimeView::pickerTimeChangedSlot(int hour, int min)
     if (updating) {
         return;
     }
-    timeChanged = true;
     updating = true;
+    timeChanged = true;
     QDateTime dateTime = QDateTime::currentDateTime();
     dateTime.setTime(QTime(hour, min));
     displayTime();
@@ -136,7 +136,9 @@ void TimeView::timeOrDateChangedSlot()
 
 void TimeView::displayTime()
 {
-    QDateTime dateTime(QDate(1970, 1, 3), QTime(picker->hours(), picker->minutes()));
+    int hours = picker->hours();
+    int minutes = picker->minutes();
+    QDateTime dateTime(QDate(1970, 1, 3), QTime(hours, minutes));
     QString time = locale->formatDateTime(dateTime, MLocale::DateNone, MLocale::TimeShort);
     QString hour;
     QString separator;

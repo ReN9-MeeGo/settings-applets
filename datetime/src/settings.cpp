@@ -1,6 +1,7 @@
 #include "settings.h"
 #include <MGConfItem>
 #include <MLocale>
+#include <QStringBuilder>
 #include <QDebug>
 
 static const struct {
@@ -80,32 +81,32 @@ bool Settings::setAutoSync(bool enable)
 
 bool Settings::setAutoTimeZone(bool enable)
 {
-    if (!enable) {
-        return setTimezone(getTimezone());
-    }
-    if (!cellularNetworkIsAvailable()) {
+    if (enable && !cellularNetworkIsAvailable()) {
         qCritical("Cellular network is not available: could not turn on auto timezone");
         return false;
     }
-    if (!qmTime.setAutoTimeZone(MeeGo::QmTime::AutoTimeZoneOn)) {
-        qCritical("Could not turn %s auto system time", enable ? "on" : "off");
-        return false;
+    if (!enable) {
+        return setTimezone(getTimezone());
     }
-    bool result = qmTime.autoTimeZone();
-    if (result != enable) {
-        qCritical("QmTime::setAutoTimeZone(%s) returned true but autoTimeZone() returned %s",
-                  enable ? "true" : "false", result ? "true" : "false");
+    if (qmTime.setAutoTimeZone(MeeGo::QmTime::AutoTimeZoneOn)) {
+        bool result = qmTime.autoTimeZone();
+        if (result != enable) {
+            qCritical("QmTime::setAutoTimeZone(%s) returned true but autoTimeZone() returned %s",
+                      enable ? "true" : "false", result ? "true" : "false");
+        }
+        return true;
     }
-    return true;
+    qCritical("Could not turn %s auto system time", enable ? "on" : "off");
+    return false;
 }
 
 bool Settings::setTimezone(QString timezone)
 {
-    bool result = qmTime.setTimezone(timezone);
-    if (!result) {
+    if (!qmTime.setTimezone(timezone)) {
         qCritical() << "Could not set timezone " << timezone;
+        return false;
     }
-    return result;
+    return true;
 }
 
 QString Settings::getTimezone()
@@ -214,7 +215,7 @@ void Settings::localeChangedSlot()
 void Settings::updateListSeparator()
 {
     // U+060C, the comma of the Arabic script
-    QString arabicSeparator = QString(QChar(0x60c)) + " ";
+    QString arabicSeparator = QString(QChar(0x60c)) % " ";
     separator = (locale->language() == "ar" || locale->language() == "fa") ? arabicSeparator : QString(", ");
 }
 
@@ -240,16 +241,16 @@ bool Settings::setAutoSystemTime(bool enable)
         qCritical("Cellular network is not available: could not turn on network time autosync");
         return false;
     }
-    if (!qmTime.setAutoSystemTime(enable ? MeeGo::QmTime::AutoSystemTimeOn : MeeGo::QmTime::AutoSystemTimeOff)) {
-        qCritical("Could not turn %s auto system time", enable ? "on" : "off");
-        return false;
+    if (qmTime.setAutoSystemTime(enable ? MeeGo::QmTime::AutoSystemTimeOn : MeeGo::QmTime::AutoSystemTimeOff)) {
+        bool result = qmTime.autoSystemTime();
+        if (result != enable) {
+            qCritical("QmTime::setAutoSystemTime(%s) returned true but autoSystemTime() returned %s",
+                      enable ? "true" : "false", result ? "true" : "false");
+        }
+        return true;
     }
-    bool result = qmTime.autoSystemTime();
-    if (result != enable) {
-        qCritical("QmTime::setAutoSystemTime(%s) returned true but autoSystemTime() returned %s",
-                  enable ? "true" : "false", result ? "true" : "false");
-    }
-    return true;
+    qCritical("Could not turn %s auto system time", enable ? "on" : "off");
+    return false;
 }
 
 bool Settings::cellularNetworkIsAvailable()

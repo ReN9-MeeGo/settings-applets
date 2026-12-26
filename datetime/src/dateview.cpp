@@ -39,7 +39,7 @@ void DateView::initWidget()
     layout->setContentsMargins(0, 0, 0, 0);
     MGridLayoutPolicy *landscape = new MGridLayoutPolicy(layout);
     MLinearLayoutPolicy *portrait = new MLinearLayoutPolicy(layout, Qt::Vertical);
-    portrait->setContentsMargins(0, 0, 0, 0);
+    portrait->setContentsMargins(0, 0, 0, 5);
     landscape->setContentsMargins(0, 0, 0, 0);
     landscape->setSpacing(0);
     portrait->setSpacing(0);
@@ -49,25 +49,25 @@ void DateView::initWidget()
 
     TitleWidget *title = new TitleWidget(qtTrId(QtnCommTimeDatepickerTitle));
     portrait->addItem(title);
-    landscape->addItem(title, 0, 0);
+    landscape->addItem(title, 0, 0, 1, 1);
 
     MStylableWidget *spacer = new MStylableWidget;
     spacer->setContentsMargins(0, 0, 0, 0);
     spacer->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Expanding);
     spacer->setStyleName("BigSpacer");
     portrait->addItem(spacer);
-    landscape->addItem(spacer, 1, 0);
+    landscape->addItem(spacer, 1, 0, 1, 1);
 
     dateLabel = new MLabel;
     dateLabel->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
     dateLabel->setAlignment(Qt::AlignCenter);
     dateLabel->setObjectName("DateLabel");
-    landscape->addItem(dateLabel, 2, 0, Qt::AlignCenter);
+    landscape->addItem(dateLabel, 2, 0, 1, 1, Qt::AlignCenter);
     portrait->addItem(dateLabel, Qt::AlignCenter);
 
     QGraphicsWidget *filler = new QGraphicsWidget;
     filler->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
-    landscape->addItem(filler, 3, 0);
+    landscape->addItem(filler, 3, 0, 1, 1);
     portrait->addStretch();
 
     picker = new DatePicker(0, true);
@@ -112,7 +112,7 @@ void DateView::finishView()
     if (isViewCreated()) {
         return;
     }
-    connect(picker, SIGNAL(daySelected(int, int, int)), this, SLOT(daySelected(int, int, int)));
+    connect(picker, SIGNAL(daySelected(int,int,int)), this, SLOT(daySelected(int,int,int)));
     picker->updateContent();
     picker->setEarliestAllowedDay(2011, 1, 1);
     picker->setLatestAllowedDay(2037, 12, 31);
@@ -155,7 +155,7 @@ void DateView::displayDate()
     QDate date = picker->selectedDay();
     QDateTime dateTime = QDateTime::currentDateTime();
     dateTime.setDate(date);
-    QString text = locale->formatDateTime(dateTime, MLocale::DateFull, MLocale::TimeNone);
+    QString text = locale->formatDateTime(dateTime, MLocale::DateShort, MLocale::TimeNone);
     if (!(dateLabel->text() == text)) {
         dateLabel->setText(text);
         setDoneButtonEnabled(true);
