@@ -35,7 +35,8 @@ void NfcFileReceiveSheet::setProgress(const QString &transfer, qulonglong transf
         qulonglong received = transferred - d_ptr->transferred;
         if (elapsed > 0 && received > 0) {
             float speed = d_ptr->calculateMedianSpeed(float(received) / elapsed);
-            d_ptr->setTimeRemaining(QTime().addMSecs((total - transferred) / speed));
+            QTime remaining = QTime().addMSecs((total - transferred) / speed);
+            d_ptr->setTimeRemaining(remaining);
         }
     }
     d_ptr->transferred = transferred;
@@ -49,9 +50,9 @@ void NfcFileReceiveSheetPrivate::setTimeRemaining(const QTime &time)
     }
     QString format;
     if (time.hour() > 0) {
-        format = QString::fromAscii("h:mm:ss");
+        format = "h:mm:ss";
     } else {
-        format = QString::fromAscii("mm:ss");
+        format = "mm:ss";
     }
     timeLabel->setText(qtTrId("qtn_nfc_receive_time_remaining").arg(time.toString(format)));
 }
