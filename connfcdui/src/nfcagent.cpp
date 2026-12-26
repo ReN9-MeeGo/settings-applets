@@ -49,22 +49,22 @@ NfcAgent::NfcAgent(QObject *parent)
 
 void NfcAgent::btPairingRequestGranted(const QDBusObjectPath &target)
 {
-    d_ptr->replyRequest(NfcAgentPrivate::PairingRequest, target.path(), QVariant(), "");
+    d_ptr->replyRequest(NfcAgentPrivate::PairingRequest, QVariant(target.path()), QVariant(), "");
 }
 
 void NfcAgent::btConnectionRequestGranted(const QDBusObjectPath &target)
 {
-    d_ptr->replyRequest(NfcAgentPrivate::ConnectionRequest, target.path(), QVariant(), "");
+    d_ptr->replyRequest(NfcAgentPrivate::ConnectionRequest, QVariant(target.path()), QVariant(), "");
 }
 
 void NfcAgent::btDisconnectionRequestGranted(const QDBusObjectPath &target)
 {
-    d_ptr->replyRequest(NfcAgentPrivate::DisconnectionRequest, target.path(), QVariant(), "");
+    d_ptr->replyRequest(NfcAgentPrivate::DisconnectionRequest, QVariant(target.path()), QVariant(), "");
 }
 
 void NfcAgent::dataDeliveryGranted(const QDBusObjectPath &target)
 {
-    d_ptr->replyRequest(NfcAgentPrivate::DataDeliveryRequest, target.path(), QVariant(), "");
+    d_ptr->replyRequest(NfcAgentPrivate::DataDeliveryRequest, QVariant(target.path()), QVariant(), "");
 }
 
 void NfcAgent::rejectDevice(const QDBusObjectPath &target)
