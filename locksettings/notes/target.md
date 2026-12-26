@@ -12,12 +12,13 @@ Page "Device lock" (/usr/lib/duicontrolpanel/applets/liblocksettingsui.so). All 
 <!-- UNITS -->
 | unit | start | bytes | functions | unnamed | equal | state |
 |---|---|---|---|---|---|---|
-| drilldownitem | 7474 | 3088 | 17 | 11 |  | draft header |
-| settingsapplet | 8084 | 3596 | 30 | 6 |  | draft header |
-| settingsbrief | 8e90 | 2440 | 13 | 9 |  | draft header |
-| settingswidget | 9818 | 45516 | 79 | 54 |  | draft header |
+| drilldownitem | 7474 | 3088 | 17 |  | 17 | source written |
+| settingsapplet | 8084 | 3596 | 30 | 1 | 29 | source, not all equal |
+| settingsbrief | 8e90 | 1868 | 10 | 1 | 10 | source written |
+| uihelpers | 95dc | 572 | 3 |  | 3 | source written |
+| settingswidget | 9818 | 45516 | 79 | 1 | 78 | source, not all equal |
 
-4 units with 54640 bytes; left: 4 units with 54640 bytes. Generated units: 2, all functions equal in 2.
+5 units with 54640 bytes; left: 0 units with 0 bytes. Generated units: 2, all functions equal in 2.
 <!-- /UNITS -->
 
 ## Guesses and facts to keep in mind

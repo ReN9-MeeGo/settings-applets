@@ -28,28 +28,6 @@ M_REGISTER_WIDGET_NO_CREATE(SettingsWidget)
 
 #define LEFT_TO_RIGHT_OVERRIDE QChar(0x202d)
 
-SettingsWidget::SettingsWidget(const QList<RemotePluginInterface *> &plugins, QGraphicsWidget *parent)
-    : DcpStylableWidget(parent),
-      m_timeouts(QList<int>() << INT_MAX << 0 << 5 << 10 << 30 << 60),
-      m_attempts(QList<uint>() << UINT_MAX << 10 << 20 << 50),
-      m_wipeTypes(QList<int>() << DeviceLockEnums::CleanDeviceWipe << DeviceLockEnums::FullSecureWipe),
-      m_promptVisible(false)
-{
-    setStyleName(PageStyle);
-    setVisible(false);
-
-    qDBusRegisterMetaType<QVariantHash>();
-    qRegisterMetaType<QModelIndex>("QModelIndex");
-
-    m_deviceLock = new DeviceLock::DeviceLockIf(this);
-    connect(m_deviceLock, SIGNAL(settingsChanged(QVariantHash)),
-            this, SLOT(settingsChanged(QVariantHash)), Qt::QueuedConnection);
-    m_deviceLock->setState(DeviceLockEnums::Device, DeviceLockEnums::Configuration);
-
-    createContents(plugins);
-    connect(qApp, SIGNAL(aboutToQuit()), this, SLOT(stopRequestChangeSetting()));
-}
-
 void SettingsWidget::retranslateUi()
 {
     if (m_header)
@@ -115,6 +93,70 @@ void SettingsWidget::retranslateUi()
     }
 }
 
+void SettingsWidget::createContents(const QList<RemotePluginInterface *> &plugins)
+{
+    setContentsMargins(0, 0, 0, 0);
+
+    QGraphicsLinearLayout *layout = new QGraphicsLinearLayout(Qt::Vertical, this);
+    layout->setSpacing(0);
+    layout->setContentsMargins(0, 0, 0, 0);
+    layout->addItem(createSpacer(SpacerStyle));
+
+    MHelpButton *helpButton = new MHelpButton(QLatin1String("CTX_IDUG_MEEGO_LOCK_SETT.html"), this);
+    helpButton->setViewType(MButton::iconType);
+    helpButton->setIconID(QLatin1String("icon-s-description-inverse"));
+    m_header = createHeader(this, layout, LargeHeaderPanelStyle, HeaderStyle, helpButton);
+
+    m_optionsContainer = createOptionsContainer();
+    layout->addItem(m_optionsContainer);
+    m_recoveryContainer = createRecoveryContainer();
+    layout->addItem(m_recoveryContainer);
+    m_remoteContainer = createRemoteContainer(plugins);
+    if (m_remoteContainer)
+        layout->addItem(m_remoteContainer);
+    layout->addItem(createSpacer(QString()));
+
+    retranslateUi();
+}
+
+QString SettingsWidget::localizedContact(const QString &contact)
+{
+    int position = contact.lastIndexOf(LEFT_TO_RIGHT_OVERRIDE);
+    if (position < 0)
+        return contact;
+
+    QString text = contact;
+    text.remove(position + 1, text.size());
+    QString number = contact.mid(position + 1);
+    number = m_locale.toLocalizedNumbers(number);
+    text.append(number);
+    return text;
+}
+
+void SettingsWidget::setPasswordPrompt()
+{
+    if (!m_promptVisible) {
+        m_promptVisible = true;
+        MMessageBox *box = new MMessageBox(qtTrId("qtn_devicelock_lockcodenotdefined_title"),
+                                           qtTrId("qtn_devicelock_lockcodenotdefined"),
+                                           M::YesButton | M::NoButton);
+        box->setParent(this);
+        box->setAttribute(Qt::WA_DeleteOnClose, true);
+        box->setModal(true);
+        connect(box, SIGNAL(finished(int)), this, SLOT(setPasswordPromptFinished(int)), Qt::QueuedConnection);
+        connect(box, SIGNAL(destroyed()), this, SLOT(setPasswordPromptFinished()), Qt::QueuedConnection);
+        box->appear(MSceneWindow::DestroyWhenDone);
+    }
+}
+
+void SettingsWidget::changePassword()
+{
+    if (!m_settings.value(PasswordStr::IsPasswordSet).toBool())
+        setPasswordPrompt();
+    else
+        requestChangeSetting(PasswordStr::NewPassword, QDBusVariant(QString()));
+}
+
 void SettingsWidget::changeEraseType()
 {
     if (!m_settings.value(PasswordStr::IsPasswordSet).toBool())
@@ -139,12 +181,110 @@ void SettingsWidget::changeAllowedAttempts()
         createPopupList(FailedAttemptPopup);
 }
 
+MContainer *SettingsWidget::createRemoteContainer(const QList<RemotePluginInterface *> &plugins)
+{
+    // without a translation there is nothing to show
+    if (plugins.isEmpty())
+        return 0;
+    if (qtTrId("qtn_devicelock_remote_lock_options") == QLatin1String("qtn_devicelock_remote_lock_options"))
+        return 0;
+
+    MContainer *container = createContainer(this, ContainerStyle, true);
+    container->setObjectName(QLatin1String("RemoteContainer"));
+    QGraphicsLinearLayout *layout = new QGraphicsLinearLayout(Qt::Vertical, container->centralWidget());
+    layout->setSpacing(0);
+    layout->setContentsMargins(0, 0, 0, 0);
+    foreach (RemotePluginInterface *plugin, plugins) {
+        QGraphicsLayoutItem *item = plugin->item();
+        if (item) {
+            layout->addItem(createSpacer(SpacerStyle));
+            layout->addItem(item);
+            layout->setAlignment(item, Qt::AlignCenter);
+        }
+    }
+    return container;
+}
+
 void SettingsWidget::changeTrustedContact()
 {
     if (!m_settings.value(PasswordStr::IsPasswordSet).toBool())
         setPasswordPrompt();
     else
         createPopupList(TrustedContactPopup);
+}
+
+void SettingsWidget::stopRequestChangeSetting()
+{
+    int count = m_windowIds.size();
+    if (count == 0)
+        return;
+    for (int i = 0; i < count; i++)
+        requestChangeSetting(ConfigurationsStr::DeviceState,
+                             QDBusVariant(DeviceLockEnums::CancelChainedPrompt), true, true);
+}
+
+MContainer *SettingsWidget::createOptionsContainer()
+{
+    MContainer *container = createContainer(this, ContainerStyle, true);
+    container->setObjectName(QLatin1String("OptionsContainer"));
+
+    m_timeoutItem = new DrillDownItem(DrillDownItem::ComboBoxIcon);
+    m_timeoutItem->setVisible(true);
+    m_timeoutItem->setObjectName(QLatin1String("AutomaticTimeout"));
+    connect(m_timeoutItem, SIGNAL(clicked()), this, SLOT(changeAutolockTimeout()));
+
+    m_passwordItem = new DrillDownItem(DrillDownItem::DrillDownIcon);
+    m_passwordItem->setVisible(true);
+    m_passwordItem->setObjectName(QLatin1String("Password"));
+    connect(m_passwordItem, SIGNAL(clicked()), this, SLOT(changePassword()));
+
+    m_attemptsItem = new DrillDownItem(DrillDownItem::ComboBoxIcon);
+    m_attemptsItem->setVisible(true);
+    m_attemptsItem->setObjectName(QLatin1String("Attempts"));
+    connect(m_attemptsItem, SIGNAL(clicked()), this, SLOT(changeAllowedAttempts()));
+
+    QGraphicsLinearLayout *layout = new QGraphicsLinearLayout(Qt::Vertical, container->centralWidget());
+    layout->setSpacing(0);
+    layout->setContentsMargins(0, 0, 0, 0);
+    layout->addItem(m_timeoutItem);
+    layout->addItem(m_passwordItem);
+    layout->addItem(m_attemptsItem);
+    return container;
+}
+
+SettingsWidget::SettingsWidget(const QList<RemotePluginInterface *> &plugins, QGraphicsWidget *parent)
+    : DcpStylableWidget(parent),
+      m_timeouts(QList<int>() << INT_MAX << 0 << 5 << 10 << 30 << 60),
+      m_attempts(QList<uint>() << UINT_MAX << 10 << 20 << 50),
+      m_wipeTypes(QList<int>() << DeviceLockEnums::CleanDeviceWipe << DeviceLockEnums::FullSecureWipe),
+      m_promptVisible(false)
+{
+    setStyleName(PageStyle);
+    setVisible(false);
+
+    qDBusRegisterMetaType<QVariantHash>();
+    qRegisterMetaType<QModelIndex>("QModelIndex");
+
+    m_deviceLock = new DeviceLock::DeviceLockIf(this);
+    connect(m_deviceLock, SIGNAL(settingsChanged(QVariantHash)),
+            this, SLOT(settingsChanged(QVariantHash)), Qt::QueuedConnection);
+    m_deviceLock->setState(DeviceLockEnums::Device, DeviceLockEnums::Configuration);
+
+    createContents(plugins);
+    connect(qApp, SIGNAL(aboutToQuit()), this, SLOT(stopRequestChangeSetting()));
+}
+
+SettingsWidget::~SettingsWidget()
+{
+    stopRequestChangeSetting();
+}
+
+void SettingsWidget::requestChangeTrustedPerson(const QString &name, const QString &phone)
+{
+    // the number is written from left to right after the last bracket
+    QString contact = QString(QLatin1String("%1 %2(%3)")).arg(name).arg(LEFT_TO_RIGHT_OVERRIDE)
+                          .arg(MLocale::toLatinNumbers(phone));
+    requestChangeSetting(ConfigurationsStr::TrustedContact, QDBusVariant(contact));
 }
 
 void SettingsWidget::createPopupList(PopupType type)
@@ -263,12 +403,21 @@ void SettingsWidget::createPopupList(PopupType type)
     m_popup->appear(MSceneWindow::DestroyWhenDone);
 }
 
-void SettingsWidget::setPasswordPromptFinished(int result)
+MContainer *SettingsWidget::createRecoveryContainer()
 {
-    m_promptVisible = false;
-    // the box has the buttons Yes and No, so this is never true
-    if (result == M::OkButton)
-        requestChangeSetting(PasswordStr::NewPassword, QDBusVariant(QString()));
+    MContainer *container = createContainer(this, ContainerStyle, true);
+    container->setObjectName(QLatin1String("RecoveryContainer"));
+
+    m_contactItem = new DrillDownItem(DrillDownItem::ComboBoxIcon, true);
+    m_contactItem->setVisible(true);
+    m_contactItem->setObjectName(QLatin1String("TrustedContact"));
+    connect(m_contactItem, SIGNAL(clicked()), this, SLOT(changeTrustedContact()));
+
+    QGraphicsLinearLayout *layout = new QGraphicsLinearLayout(Qt::Vertical, container->centralWidget());
+    layout->setSpacing(0);
+    layout->setContentsMargins(0, 0, 0, 0);
+    layout->addItem(m_contactItem);
+    return container;
 }
 
 void SettingsWidget::popupSelectionMade(const QModelIndex &index)
@@ -306,140 +455,22 @@ void SettingsWidget::popupSelectionMade(const QModelIndex &index)
     m_popupValues.clear();
 }
 
-void SettingsWidget::createContents(const QList<RemotePluginInterface *> &plugins)
+MWidgetController *SettingsWidget::createSpacer(const QString &styleName)
 {
-    setContentsMargins(0, 0, 0, 0);
-
-    QGraphicsLinearLayout *layout = new QGraphicsLinearLayout(Qt::Vertical, this);
-    layout->setSpacing(0);
-    layout->setContentsMargins(0, 0, 0, 0);
-    layout->addItem(createSpacer(SpacerStyle));
-
-    MHelpButton *helpButton = new MHelpButton(QLatin1String("CTX_IDUG_MEEGO_LOCK_SETT.html"), this);
-    helpButton->setViewType(MButton::iconType);
-    helpButton->setIconID(QLatin1String("icon-s-description-inverse"));
-    m_header = createHeader(this, layout, LargeHeaderPanelStyle, HeaderStyle, helpButton);
-
-    m_optionsContainer = createOptionsContainer();
-    layout->addItem(m_optionsContainer);
-    m_recoveryContainer = createRecoveryContainer();
-    layout->addItem(m_recoveryContainer);
-    m_remoteContainer = createRemoteContainer(plugins);
-    if (m_remoteContainer)
-        layout->addItem(m_remoteContainer);
-    layout->addItem(createSpacer(QString()));
-
-    retranslateUi();
-}
-
-MContainer *SettingsWidget::createRemoteContainer(const QList<RemotePluginInterface *> &plugins)
-{
-    // without a translation there is nothing to show
-    if (plugins.isEmpty())
-        return 0;
-    if (qtTrId("qtn_devicelock_remote_lock_options") == QLatin1String("qtn_devicelock_remote_lock_options"))
-        return 0;
-
-    MContainer *container = createContainer(this, ContainerStyle, true);
-    container->setObjectName(QLatin1String("RemoteContainer"));
-    QGraphicsLinearLayout *layout = new QGraphicsLinearLayout(Qt::Vertical, container->centralWidget());
-    layout->setSpacing(0);
-    layout->setContentsMargins(0, 0, 0, 0);
-    foreach (RemotePluginInterface *plugin, plugins) {
-        QGraphicsLayoutItem *item = plugin->item();
-        if (item) {
-            layout->addItem(createSpacer(SpacerStyle));
-            layout->addItem(item);
-            layout->setAlignment(item, Qt::AlignCenter);
-        }
-    }
-    return container;
-}
-
-void SettingsWidget::changePassword()
-{
-    if (!m_settings.value(PasswordStr::IsPasswordSet).toBool())
-        setPasswordPrompt();
+    MWidgetController *spacer = new MWidgetController();
+    spacer->setViewType(QLatin1String("background"));
+    if (!styleName.isEmpty())
+        spacer->setStyleName(styleName);
     else
-        requestChangeSetting(PasswordStr::NewPassword, QDBusVariant(QString()));
+        spacer->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    return spacer;
 }
 
-void SettingsWidget::setPasswordPrompt()
+void SettingsWidget::settingsChanged(const QVariantHash &settings)
 {
-    if (!m_promptVisible) {
-        m_promptVisible = true;
-        MMessageBox *box = new MMessageBox(qtTrId("qtn_devicelock_lockcodenotdefined_title"),
-                                           qtTrId("qtn_devicelock_lockcodenotdefined"),
-                                           M::YesButton | M::NoButton);
-        box->setParent(this);
-        box->setAttribute(Qt::WA_DeleteOnClose, true);
-        box->setModal(true);
-        connect(box, SIGNAL(finished(int)), this, SLOT(setPasswordPromptFinished(int)), Qt::QueuedConnection);
-        connect(box, SIGNAL(destroyed()), this, SLOT(setPasswordPromptFinished()), Qt::QueuedConnection);
-        box->appear(MSceneWindow::DestroyWhenDone);
-    }
-}
-
-void SettingsWidget::requestChangeTrustedPerson(const QString &name, const QString &phone)
-{
-    // the number is written from left to right after the last bracket
-    QString contact = QString(QLatin1String("%1 %2(%3)")).arg(name).arg(LEFT_TO_RIGHT_OVERRIDE)
-                          .arg(MLocale::toLatinNumbers(phone));
-    requestChangeSetting(ConfigurationsStr::TrustedContact, QDBusVariant(contact));
-}
-
-SettingsWidget::~SettingsWidget()
-{
-    stopRequestChangeSetting();
-}
-
-void SettingsWidget::stopRequestChangeSetting()
-{
-    int count = m_windowIds.size();
-    if (count == 0)
-        return;
-    for (int i = 0; i < count; i++)
-        requestChangeSetting(ConfigurationsStr::DeviceState,
-                             QDBusVariant(DeviceLockEnums::CancelChainedPrompt), true, true);
-}
-
-// NONMATCHING: registers in the inlined QSet insert, bisim says equal
-void SettingsWidget::requestChangeSetting(const QString &name, const QDBusVariant &value,
-                                          bool waitReply, bool cancelRequest)
-{
-    if (!m_deviceLock)
-        return;
-
-    MWindow *window = MApplication::instance()->activeWindow();
-    WId windowId = 0;
-    if (!cancelRequest) {
-        windowId = window ? window->effectiveWinId() : 0;
-        if (windowId) {
-            connect(window, SIGNAL(destroyed(QObject *)), this, SLOT(stopRequestChangeSetting()));
-            m_windowIds.insert(windowId);
-        }
-    } else if (!m_windowIds.isEmpty()) {
-        windowId = *m_windowIds.constBegin();
-        m_windowIds.remove(windowId);
-    }
-
-    QDBusPendingReply<bool> reply = m_deviceLock->changeSetting(name, value, windowId);
-    if (waitReply)
-        reply.waitForFinished();
-}
-
-QString SettingsWidget::localizedContact(const QString &contact)
-{
-    int position = contact.lastIndexOf(LEFT_TO_RIGHT_OVERRIDE);
-    if (position < 0)
-        return contact;
-
-    QString text = contact;
-    text.remove(position + 1, text.size());
-    QString number = contact.mid(position + 1);
-    number = m_locale.toLocalizedNumbers(number);
-    text.append(number);
-    return text;
+    m_settings.clear();
+    m_settings = settings;
+    retranslateUi();
 }
 
 void SettingsWidget::contactPicked(const QList<QContactId> &contacts)
@@ -467,66 +498,35 @@ void SettingsWidget::contactPicked(const QList<QContactId> &contacts)
     }
 }
 
-MContainer *SettingsWidget::createOptionsContainer()
+// NONMATCHING: registers in the inlined QSet insert, bisim says equal
+void SettingsWidget::requestChangeSetting(const QString &name, const QDBusVariant &value,
+                                          bool waitReply, bool cancelRequest)
 {
-    MContainer *container = createContainer(this, ContainerStyle, true);
-    container->setObjectName(QLatin1String("OptionsContainer"));
+    if (!m_deviceLock)
+        return;
 
-    m_timeoutItem = new DrillDownItem(DrillDownItem::ComboBoxIcon);
-    m_timeoutItem->setVisible(true);
-    m_timeoutItem->setObjectName(QLatin1String("AutomaticTimeout"));
-    connect(m_timeoutItem, SIGNAL(clicked()), this, SLOT(changeAutolockTimeout()));
+    MWindow *window = MApplication::instance()->activeWindow();
+    WId windowId = 0;
+    if (!cancelRequest) {
+        windowId = window ? window->effectiveWinId() : 0;
+        if (windowId) {
+            connect(window, SIGNAL(destroyed(QObject *)), this, SLOT(stopRequestChangeSetting()));
+            m_windowIds.insert(windowId);
+        }
+    } else if (!m_windowIds.isEmpty()) {
+        windowId = *m_windowIds.constBegin();
+        m_windowIds.remove(windowId);
+    }
 
-    m_passwordItem = new DrillDownItem(DrillDownItem::DrillDownIcon);
-    m_passwordItem->setVisible(true);
-    m_passwordItem->setObjectName(QLatin1String("Password"));
-    connect(m_passwordItem, SIGNAL(clicked()), this, SLOT(changePassword()));
-
-    m_attemptsItem = new DrillDownItem(DrillDownItem::ComboBoxIcon);
-    m_attemptsItem->setVisible(true);
-    m_attemptsItem->setObjectName(QLatin1String("Attempts"));
-    connect(m_attemptsItem, SIGNAL(clicked()), this, SLOT(changeAllowedAttempts()));
-
-    QGraphicsLinearLayout *layout = new QGraphicsLinearLayout(Qt::Vertical, container->centralWidget());
-    layout->setSpacing(0);
-    layout->setContentsMargins(0, 0, 0, 0);
-    layout->addItem(m_timeoutItem);
-    layout->addItem(m_passwordItem);
-    layout->addItem(m_attemptsItem);
-    return container;
+    QDBusPendingReply<bool> reply = m_deviceLock->changeSetting(name, value, windowId);
+    if (waitReply)
+        reply.waitForFinished();
 }
 
-MContainer *SettingsWidget::createRecoveryContainer()
+void SettingsWidget::setPasswordPromptFinished(int result)
 {
-    MContainer *container = createContainer(this, ContainerStyle, true);
-    container->setObjectName(QLatin1String("RecoveryContainer"));
-
-    m_contactItem = new DrillDownItem(DrillDownItem::ComboBoxIcon, true);
-    m_contactItem->setVisible(true);
-    m_contactItem->setObjectName(QLatin1String("TrustedContact"));
-    connect(m_contactItem, SIGNAL(clicked()), this, SLOT(changeTrustedContact()));
-
-    QGraphicsLinearLayout *layout = new QGraphicsLinearLayout(Qt::Vertical, container->centralWidget());
-    layout->setSpacing(0);
-    layout->setContentsMargins(0, 0, 0, 0);
-    layout->addItem(m_contactItem);
-    return container;
-}
-
-MWidgetController *SettingsWidget::createSpacer(const QString &styleName)
-{
-    MWidgetController *spacer = new MWidgetController();
-    spacer->setViewType(QLatin1String("background"));
-    if (!styleName.isEmpty())
-        spacer->setStyleName(styleName);
-    else
-        spacer->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
-    return spacer;
-}
-
-void SettingsWidget::settingsChanged(const QVariantHash &settings)
-{
-    m_settings.clear();
-    m_settings = settings;
-    retranslateUi();
+    m_promptVisible = false;
+    // the box has the buttons Yes and No, so this is never true
+    if (result == M::OkButton)
+        requestChangeSetting(PasswordStr::NewPassword, QDBusVariant(QString()));
 }
