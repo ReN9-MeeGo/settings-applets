@@ -13,7 +13,6 @@ class Q_DECL_EXPORT DateTimePanelView : public MWidgetView    // sizeof 0x10
 {
     Q_OBJECT
     M_VIEW(DateTimePanelModel, MWidgetStyle)
-    friend class DateTimePanelViewPrivate;
 
 public:
     explicit DateTimePanelView(DateTimePanel *controller);

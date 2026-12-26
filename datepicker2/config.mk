@@ -8,4 +8,4 @@ MOC_START := 0x489099f4
 IMAGEBASE := 0x488e0000
 SONAME := libdatepicker2.so.0
 XDEFS := '-DM_LIBRARY_NAME="libdatepicker2"'
-XFLAGS := -fvisibility=hidden -fvisibility-inlines-hidden
+XFLAGS := -fvisibility=hidden -fvisibility-inlines-hidden -fno-strict-overflow

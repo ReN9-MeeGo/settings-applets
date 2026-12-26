@@ -10,6 +10,16 @@
 #include <QTimer>
 #include "debug.h"
 
+MLabel *SettingsItem::titleLabelWidget()
+{
+    if (!m_titleLabel) {
+        m_titleLabel = new MLabel(this);
+        m_titleLabel->setTextElide(true);
+        m_titleLabel->setObjectName("CommonTitle");
+    }
+    return m_titleLabel;
+}
+
 QGraphicsLinearLayout *SettingsItem::helpPlaceHolder()
 {
     if (!m_helpPlaceHolder) {
@@ -19,6 +29,70 @@ QGraphicsLinearLayout *SettingsItem::helpPlaceHolder()
         m_helpPlaceHolder = layout;
     }
     return m_helpPlaceHolder;
+}
+
+SettingsItem::ItemStyle SettingsItem::itemStyle() const
+{
+    return m_style;
+}
+
+bool SettingsItem::isSpinning()
+{
+    TRACE << (m_spinner ? m_spinner->unknownDuration() : false);
+    return m_spinner ? m_spinner->unknownDuration() : false;
+}
+
+void SettingsItem::setSubtitle(const QString &subtitle)
+{
+    subtitleLabelWidget()->setText(subtitle);
+}
+
+SettingsItem::SettingsItem(SettingsItem::ItemStyle style, QGraphicsItem *parent) :
+    MWidgetController(parent),
+    m_style(style),
+    m_titleLabel(0),
+    m_subtitleLabel(0),
+    m_image(0),
+    m_button(0),
+    m_spinner(0),
+    m_spinnerPlaceHolder(0),
+    m_infoButton(0),
+    m_helpPlaceHolder(0)
+{
+    setStyleName("CommonPanelInverted");
+    setLayout(createLayout());
+}
+
+MHelpButton *SettingsItem::infoButton()
+{
+    if (!m_infoButton) {
+        m_infoButton = new MHelpButton("", this);
+        m_infoButton->setObjectName("helpButton");
+        m_infoButton->setViewType(MButton::iconType);
+        m_infoButton->setIconID("icon-s-description-inverse");
+        helpPlaceHolder()->addItem(m_infoButton);
+        m_infoButton->setVisible(true);
+    }
+    return m_infoButton;
+}
+
+void SettingsItem::deleteSpinner()
+{
+    delete m_spinner;
+    m_spinner = 0;
+}
+
+MButton *SettingsItem::button()
+{
+    if (!m_button) {
+        m_button = new MButton(this);
+        m_button->setVisible(false);
+        m_button->setViewType(MButton::switchType);
+        m_button->setCheckable(true);
+        m_button->setObjectName("CommonSwitch");
+        m_button->setStyleName("CommonRightSwitchInverted");
+    }
+    return m_button;
 }
 
 QGraphicsLayout *SettingsItem::createLayout()
@@ -55,21 +129,9 @@ QGraphicsLayout *SettingsItem::createLayout()
     return layout;
 }
 
-bool SettingsItem::isSpinning()
+QString SettingsItem::title()
 {
-    TRACE << (m_spinner ? m_spinner->unknownDuration() : false);
-    return m_spinner ? m_spinner->unknownDuration() : false;
-}
-
-void SettingsItem::setTitle(const QString &title)
-{
-    titleLabelWidget()->setText(title);
-}
-
-void SettingsItem::showButton()
-{
-    if (m_button)
-        button()->setVisible(true);
+    return m_titleLabel ? m_titleLabel->text() : "";
 }
 
 void SettingsItem::setSpinner(bool on)
@@ -114,74 +176,6 @@ void SettingsItem::setSpinner(bool on)
     setTitleStretchFactor(1);
 }
 
-MButton *SettingsItem::button()
-{
-    if (!m_button) {
-        m_button = new MButton(this);
-        m_button->setVisible(false);
-        m_button->setViewType(MButton::switchType);
-        m_button->setCheckable(true);
-        m_button->setObjectName("CommonSwitch");
-        m_button->setStyleName("CommonRightSwitchInverted");
-    }
-    return m_button;
-}
-
-QString SettingsItem::title()
-{
-    return m_titleLabel ? m_titleLabel->text() : "";
-}
-
-MHelpButton *SettingsItem::infoButton()
-{
-    if (!m_infoButton) {
-        m_infoButton = new MHelpButton("", this);
-        m_infoButton->setObjectName("helpButton");
-        m_infoButton->setViewType(MButton::iconType);
-        m_infoButton->setIconID("icon-s-description-inverse");
-        helpPlaceHolder()->addItem(m_infoButton);
-        m_infoButton->setVisible(true);
-    }
-    return m_infoButton;
-}
-
-bool SettingsItem::hasIcon()
-{
-    return itemStyle() == IconWithTitle || itemStyle() == IconWithTitleAndSubtitle
-           || itemStyle() == IconSwitchWithTitle || itemStyle() == IconSwitchWithTitleAndSubtitle;
-}
-
-MLabel *SettingsItem::titleLabelWidget()
-{
-    if (!m_titleLabel) {
-        m_titleLabel = new MLabel(this);
-        m_titleLabel->setTextElide(true);
-        m_titleLabel->setObjectName("CommonTitle");
-    }
-    return m_titleLabel;
-}
-
-void SettingsItem::setSubtitle(const QString &subtitle)
-{
-    subtitleLabelWidget()->setText(subtitle);
-}
-
-SettingsItem::SettingsItem(SettingsItem::ItemStyle style, QGraphicsItem *parent) :
-    MWidgetController(parent),
-    m_style(style),
-    m_titleLabel(0),
-    m_subtitleLabel(0),
-    m_image(0),
-    m_button(0),
-    m_spinner(0),
-    m_spinnerPlaceHolder(0),
-    m_infoButton(0),
-    m_helpPlaceHolder(0)
-{
-    setStyleName("CommonPanelInverted");
-    setLayout(createLayout());
-}
-
 QGraphicsLinearLayout *SettingsItem::spinnerPlaceHolder()
 {
     if (!m_spinnerPlaceHolder) {
@@ -191,6 +185,11 @@ QGraphicsLinearLayout *SettingsItem::spinnerPlaceHolder()
         m_spinnerPlaceHolder = layout;
     }
     return m_spinnerPlaceHolder;
+}
+
+QString SettingsItem::subtitle()
+{
+    return m_subtitleLabel ? m_subtitleLabel->text() : "";
 }
 
 SettingsItem::~SettingsItem()
@@ -204,11 +203,6 @@ SettingsItem::~SettingsItem()
     delete m_helpPlaceHolder;
 }
 
-QString SettingsItem::subtitle()
-{
-    return m_subtitleLabel ? m_subtitleLabel->text() : "";
-}
-
 MImageWidget *SettingsItem::imageWidget()
 {
     if (!m_image) {
@@ -220,16 +214,6 @@ MImageWidget *SettingsItem::imageWidget()
             m_image->setStyleName("CommonRightIconInverted");
     }
     return m_image;
-}
-
-MLabel *SettingsItem::subtitleLabelWidget()
-{
-    if (!m_subtitleLabel) {
-        m_subtitleLabel = new MLabel(this);
-        m_subtitleLabel->setTextElide(true);
-        m_subtitleLabel->setObjectName("CommonSubTitle");
-    }
-    return m_subtitleLabel;
 }
 
 void SettingsItem::setImageWidget(MImageWidget *imageWidget)
@@ -264,16 +248,20 @@ void SettingsItem::startSpinning()
     }
 }
 
-void SettingsItem::setTitleStretchFactor(int factor)
-{
-    QGraphicsGridLayout *grid = static_cast<QGraphicsGridLayout *>(layout());
-    if (grid)
-        grid->setColumnStretchFactor(0, factor);
-}
-
 bool SettingsItem::hasSwitch()
 {
     return itemStyle() == SwitchWithTitle || itemStyle() == SwitchWithTitleAndSubtitle
+           || itemStyle() == IconSwitchWithTitle || itemStyle() == IconSwitchWithTitleAndSubtitle;
+}
+
+void SettingsItem::setTitle(const QString &title)
+{
+    titleLabelWidget()->setText(title);
+}
+
+bool SettingsItem::hasIcon()
+{
+    return itemStyle() == IconWithTitle || itemStyle() == IconWithTitleAndSubtitle
            || itemStyle() == IconSwitchWithTitle || itemStyle() == IconSwitchWithTitleAndSubtitle;
 }
 
@@ -289,10 +277,27 @@ void SettingsItem::wrapSingleTitle()
     }
 }
 
-void SettingsItem::deleteSpinner()
+MLabel *SettingsItem::subtitleLabelWidget()
 {
-    delete m_spinner;
-    m_spinner = 0;
+    if (!m_subtitleLabel) {
+        m_subtitleLabel = new MLabel(this);
+        m_subtitleLabel->setTextElide(true);
+        m_subtitleLabel->setObjectName("CommonSubTitle");
+    }
+    return m_subtitleLabel;
+}
+
+void SettingsItem::setTitleStretchFactor(int factor)
+{
+    QGraphicsGridLayout *grid = static_cast<QGraphicsGridLayout *>(layout());
+    if (grid)
+        grid->setColumnStretchFactor(0, factor);
+}
+
+void SettingsItem::showButton()
+{
+    if (m_button)
+        button()->setVisible(true);
 }
 
 QGraphicsWidget *SettingsItem::createSpacer()
@@ -300,9 +305,4 @@ QGraphicsWidget *SettingsItem::createSpacer()
     QGraphicsWidget *spacer = new QGraphicsWidget(this);
     spacer->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
     return spacer;
-}
-
-SettingsItem::ItemStyle SettingsItem::itemStyle() const
-{
-    return m_style;
 }

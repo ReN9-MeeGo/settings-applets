@@ -10,18 +10,10 @@
 #include "debug.h"
 #include "forwardingcontainer.h"
 
-void ForwardingWidget::doInitFinished()
+void ForwardingWidget::checkUnconditionalDivertState()
 {
     TRACE;
-    disconnect(m_actions, SIGNAL(queueProcessed()), this, SLOT(doInitFinished()));
-    setProgressIndicatorVisible(false);
-    m_initRunning = false;
-}
-
-void ForwardingWidget::checkConditionalDivertStates()
-{
-    TRACE;
-    m_actions->checkConditionalDiverts();
+    m_actions->checkDivert(CellularAction::Unconditional);
 }
 
 bool ForwardingWidget::back()
@@ -36,10 +28,40 @@ void ForwardingWidget::doDeactivateDivert(CellularAction::DivertType divertType)
     m_actions->setDivert(divertType, false, "", 0);
 }
 
-void ForwardingWidget::checkUnconditionalDivertState()
+void ForwardingWidget::doInitFinished()
 {
     TRACE;
-    m_actions->checkDivert(CellularAction::Unconditional);
+    disconnect(m_actions, SIGNAL(queueProcessed()), this, SLOT(doInitFinished()));
+    setProgressIndicatorVisible(false);
+    m_initRunning = false;
+}
+
+void ForwardingWidget::checkConditionalDivertStates()
+{
+    TRACE;
+    m_actions->checkConditionalDiverts();
+}
+
+void ForwardingWidget::doActivateDivert(CellularAction::DivertType divertType, const QString &number, int delay)
+{
+    TRACE << divertType;
+    if (divertType == CellularAction::Unconditional)
+        m_actions->clearQueue();
+    m_actions->setDivert(divertType, true, MLocale::toLatinNumbers(number), delay);
+}
+
+void ForwardingWidget::doCheckCompleted(CellularAction::DivertType divertType, bool active, const QString &number, int delay, bool success)
+{
+    TRACE << divertType << active << number << delay << success;
+    if (success) {
+        m_container->updateItem(divertType, active, number, delay, false);
+    } else {
+        if (divertType == CellularAction::Unconditional) {
+            m_container->checkConditionalDiverts();
+            m_container->hideConditionalItems(false);
+        }
+        m_container->removeItem(divertType);
+    }
 }
 
 void ForwardingWidget::doActivateCompleted(bool success, CellularAction action)
@@ -62,40 +84,6 @@ void ForwardingWidget::doCancelCompleted(bool success, CellularAction action)
         if (action.divertType == CellularAction::Unconditional)
             m_container->hideConditionalItems(true);
         m_actions->checkDivert(action.divertType);
-    }
-}
-
-void ForwardingWidget::doCheckCompleted(CellularAction::DivertType divertType, bool active, const QString &number, int delay, bool success)
-{
-    TRACE << divertType << active << number << delay << success;
-    if (success) {
-        m_container->updateItem(divertType, active, number, delay, false);
-    } else {
-        if (divertType == CellularAction::Unconditional) {
-            m_container->checkConditionalDiverts();
-            m_container->hideConditionalItems(false);
-        }
-        m_container->removeItem(divertType);
-    }
-}
-
-void ForwardingWidget::doActivateDivert(CellularAction::DivertType divertType, const QString &number, int delay)
-{
-    TRACE << divertType;
-    if (divertType == CellularAction::Unconditional)
-        m_actions->clearQueue();
-    m_actions->setDivert(divertType, true, MLocale::toLatinNumbers(number), delay);
-}
-
-void ForwardingWidget::initActions()
-{
-    TRACE;
-    if (!m_actions) {
-        m_actions = new ActionQueue(this);
-        connect(m_actions, SIGNAL(forwardingCheckComplete(CellularAction::DivertType, bool, QString, int, bool)),
-                this, SLOT(doCheckCompleted(CellularAction::DivertType, bool, QString, int, bool)));
-        connect(m_actions, SIGNAL(forwardingActivateComplete(bool, CellularAction)), this, SLOT(doActivateCompleted(bool, CellularAction)));
-        connect(m_actions, SIGNAL(forwardingCancelComplete(bool, CellularAction)), this, SLOT(doCancelCompleted(bool, CellularAction)));
     }
 }
 
@@ -135,6 +123,18 @@ ForwardingWidget::ForwardingWidget(QGraphicsWidget *parent) :
 void ForwardingWidget::retranslateUi()
 {
     m_header->setText(qtTrId(DcpCall::CallForwardingText));
+}
+
+void ForwardingWidget::initActions()
+{
+    TRACE;
+    if (!m_actions) {
+        m_actions = new ActionQueue(this);
+        connect(m_actions, SIGNAL(forwardingCheckComplete(CellularAction::DivertType, bool, QString, int, bool)),
+                this, SLOT(doCheckCompleted(CellularAction::DivertType, bool, QString, int, bool)));
+        connect(m_actions, SIGNAL(forwardingActivateComplete(bool, CellularAction)), this, SLOT(doActivateCompleted(bool, CellularAction)));
+        connect(m_actions, SIGNAL(forwardingCancelComplete(bool, CellularAction)), this, SLOT(doCancelCompleted(bool, CellularAction)));
+    }
 }
 
 void ForwardingWidget::doInitStarted()

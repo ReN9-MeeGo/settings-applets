@@ -10,13 +10,26 @@
 #include <QPanGesture>
 #include "scrollcanvas_p.h"
 
+ScrollCanvasPrivate::~ScrollCanvasPrivate()
+{
+    delete engine;
+    engine = 0;
+}
+
+void ScrollCanvas::setVerticalOffset(int offset)
+{
+    Q_D(ScrollCanvas);
+    d->verticalOffset = offset;
+    setGeometry(geometry());
+}
+
 void ScrollCanvas::setGeometry(const QRectF &rect)
 {
-    if (geometry() == rect)
+    if (rect == geometry())
         return;
     Q_D(ScrollCanvas);
-    QPointF offset = unknownSlot77();
-    int width = rect.width() - offset.x();
+    QSizeF offset = unknownSlot77();
+    int width = rect.width() - offset.width();
     if (d->engine->scrollingInProgress()) {
         d->engine->cancel();
         updatePosition2(d->engine->endPos());
@@ -26,7 +39,7 @@ void ScrollCanvas::setGeometry(const QRectF &rect)
         index = 0;
     for (int i = 0; i < d->widgets.count(); ++i) {
         QGraphicsWidget *widget = d->widgets.at(index);
-        widget->setGeometry(QRectF(offset.x() + i * width, d->verticalOffset - d->initialScrollPosition,
+        widget->setGeometry(QRectF(offset.width() + i * width, d->verticalOffset - d->initialScrollPosition,
                                    width, rect.height() - widget->effectiveSizeHint(Qt::PreferredSize).height()));
         index = (index + 1) % d->widgets.count();
     }
@@ -44,12 +57,6 @@ void ScrollCanvas::mousePressEvent(QGraphicsSceneMouseEvent *event)
     emit mousePressed(event);
 }
 
-ScrollCanvasPrivate::~ScrollCanvasPrivate()
-{
-    delete engine;
-    engine = 0;
-}
-
 void LinearPanningEngine::valueChanged(qreal value)
 {
     emit updatePosition((m_startPos + value * (m_endPos - m_startPos)).toPoint());
@@ -58,15 +65,18 @@ void LinearPanningEngine::valueChanged(qreal value)
 void ScrollCanvas::updatePosition(const QPointF &pos)
 {
     Q_D(ScrollCanvas);
-    updatePosition2(QPointF(d->position.x() + pos.x(), pos.y()));
+    QPointF newPos = pos;
+    newPos.setX(newPos.x() + d->position.x());
+    updatePosition2(newPos);
 }
 
+// NONMATCHING: one float compare has its operands swapped (bisim equal)
 void ScrollCanvas::updatePosition2(const QPointF &pos)
 {
     Q_D(ScrollCanvas);
     QPointF distance = d->position - pos;
     d->position = pos;
-    QPointF offset = unknownSlot77();
+    QSizeF offset = unknownSlot77();
     for (int i = 0; i < d->widgets.count(); ++i) {
         QGraphicsWidget *widget = d->widgets[i];
         QPointF newPos = widget->pos() + distance;
@@ -74,21 +84,21 @@ void ScrollCanvas::updatePosition2(const QPointF &pos)
         int previous = i - 1;
         if (previous == -1)
             previous = count - 1;
-        if (distance.x() < 0 && newPos.x() + widget->size().width() <= offset.x()) {
-            newPos.setX(d->widgets[previous]->pos().x() + d->widgets[previous]->size().width());
+        int next = (i + 1) % count;
+        if (distance.x() < 0 && offset.width() >= newPos.x() + widget->size().width()) {
+            newPos.rx() = d->widgets[previous]->x() + d->widgets[previous]->size().width();
             if (previous > i)
-                newPos.setX(newPos.x() + distance.x());
+                newPos.rx() += distance.x();
         } else if (distance.x() > 0 && newPos.x() >= size().width()) {
-            int next = (i + 1) % count;
-            newPos.setX(d->widgets[next]->pos().x() - widget->size().width());
+            newPos.rx() = d->widgets[next]->x() - widget->size().width();
             if (next > i)
-                newPos.setX(newPos.x() + distance.x());
+                newPos.rx() += distance.x();
         }
         int x = qRound(widget->pos().x());
         int width = qRound(widget->size().width());
-        bool wasVisible = x + width > offset.x() && x < size().width();
-        bool visible = int(newPos.x() + width) > offset.x() && newPos.x() < size().width();
-        if (visible && !wasVisible && d->notifyReappear)
+        bool wasVisible = offset.width() < x + width && x < size().width();
+        if (offset.width() < int(newPos.x() + width) && newPos.x() < size().width() && !wasVisible
+            && d->notifyReappear)
             emit itemAboutToReappear(widget, distance.x() > 0);
         scrollWidget(i, newPos);
     }
@@ -100,8 +110,10 @@ void ScrollCanvas::mouseReleaseEvent(QGraphicsSceneMouseEvent *event)
 {
     Q_D(ScrollCanvas);
     if (!d->pressPos.isNull()) {
-        if (!physics()->inMotion())
-            emit tapped(centerItem()->mapFromScene(d->pressPos).toPoint());
+        if (!physics()->inMotion()) {
+            QPointF pos = centerItem()->mapFromScene(d->pressPos);
+            emit tapped(pos.toPoint());
+        }
         d->pressPos = QPoint();
     }
     emit mouseReleased(event);
@@ -119,41 +131,6 @@ void ScrollCanvas::scrollWidget(int index, QPointF pos)
     d->widgets[index]->setPos(pos);
 }
 
-ScrollCanvasPrivate::ScrollCanvasPrivate(ScrollCanvas *q) :
-    engine(new LinearPanningEngine),
-    verticalOffset(0),
-    initialScrollPosition(0),
-    panning(false),
-    panCount(1),
-    notifyReappear(true),
-    panningEnabled(true),
-    direction(ScrollCanvas::BothPanning),
-    axis(NoAxis),
-    q_ptr(q)
-{
-}
-
-ScrollCanvas::ScrollCanvas(const QVector<QGraphicsWidget*> &widgets, int verticalOffset, ScrollCanvasPrivate *dd,
-                           QGraphicsItem *parent) :
-    MPannableWidget(parent),
-    d_ptr(dd)
-{
-    if (!d_ptr)
-        d_ptr = new ScrollCanvasPrivate(this);
-    Q_D(ScrollCanvas);
-    d->widgets = widgets;
-    for (int i = 0; i < widgets.count(); ++i) {
-        d->widgets[i]->setParentItem(this);
-        d->widgets[i]->setZValue(1);
-    }
-    setFlags(QGraphicsItem::ItemClipsToShape);
-    connect(d->engine, SIGNAL(scrollingStopped()), this, SIGNAL(scrollingStopped()));
-    connect(d->engine, SIGNAL(updatePosition(const QPointF&)), this, SLOT(updatePosition2(const QPointF&)));
-    setVerticalOffset(verticalOffset);
-    setPanDirection(0);
-    grabGesture(Qt::PanGesture);
-}
-
 LinearPanningEngine::LinearPanningEngine() :
     QObject(0),
     m_timeLine(new QTimeLine(1000))
@@ -169,20 +146,18 @@ LinearPanningEngine::~LinearPanningEngine()
     m_timeLine = 0;
 }
 
-void ScrollCanvas::scrollHorizontally(bool left, bool notify)
+ScrollCanvasPrivate::ScrollCanvasPrivate(ScrollCanvas *q) :
+    engine(new LinearPanningEngine),
+    verticalOffset(0),
+    initialScrollPosition(0),
+    panning(false),
+    panCount(1),
+    notifyReappear(true),
+    panningEnabled(true),
+    direction(ScrollCanvas::BothPanning),
+    axis(NoAxis),
+    q_ptr(q)
 {
-    Q_D(ScrollCanvas);
-    emit panGestureRecognized();
-    if (d->engine->scrollingInProgress())
-        return;
-    if (left ? d->direction & LeftPanning : d->direction & RightPanning) {
-        int distance = d->widgets[0]->size().width();
-        if (left)
-            distance = -distance;
-        emit scrollingStarted(left);
-        d->engine->start(d->position, QPointF(d->position.x() + distance, d->position.y()));
-        d->notifyReappear = notify;
-    }
 }
 
 void LinearPanningEngine::start(const QPointF &startPos, const QPointF &endPos)
@@ -192,6 +167,27 @@ void LinearPanningEngine::start(const QPointF &startPos, const QPointF &endPos)
     m_timeLine->setDuration(400);
     m_timeLine->setEasingCurve(QEasingCurve::OutQuint);
     m_timeLine->start();
+}
+
+ScrollCanvas::ScrollCanvas(const QVector<QGraphicsWidget*> &widgets, int verticalOffset, ScrollCanvasPrivate *dd,
+                           QGraphicsItem *parent) :
+    MPannableWidget(parent),
+    d_ptr(dd)
+{
+    if (!d_ptr)
+        d_ptr = new ScrollCanvasPrivate(this);
+    Q_D(ScrollCanvas);
+    d->widgets = widgets;
+    for (int i = 0; i < widgets.count(); ++i) {
+        d->widgets[i]->setParentItem(this);
+        d->widgets[i]->setZValue(0);
+    }
+    setFlags(QGraphicsItem::ItemClipsChildrenToShape);
+    connect(d->engine, SIGNAL(scrollingStopped()), this, SIGNAL(scrollingStopped()));
+    connect(d->engine, SIGNAL(updatePosition(const QPointF&)), this, SLOT(updatePosition2(const QPointF&)));
+    setVerticalOffset(verticalOffset);
+    setPanDirection(0);
+    grabGesture(Qt::PanGesture);
 }
 
 void LinearPanningEngine::cancel()
@@ -228,13 +224,6 @@ MPannableViewport *ScrollCanvas::parentViewport()
         parent = parent->parentWidget();
     }
     return viewport;
-}
-
-void ScrollCanvas::setVerticalOffset(int offset)
-{
-    Q_D(ScrollCanvas);
-    d->verticalOffset = offset;
-    setGeometry(geometry());
 }
 
 void ScrollCanvas::setInitialScrollPosition(int position)
@@ -292,10 +281,30 @@ void ScrollCanvas::panGestureEvent(QGestureEvent *event, QPanGesture *panGesture
     if (qAbs(distance) > 10) {
         if (d->panCount <= 0)
             d->panCount = 1;
-        if (qAbs(distance / d->panCount) > 10)
-            scrollHorizontally(distance >= 0, true);
+        if (qAbs(distance / d->panCount) > 10) {
+            if (distance < 0)
+                scrollHorizontally(false, true);
+            else
+                scrollHorizontally(true, true);
+        }
     }
     ++d->panCount;
+}
+
+void ScrollCanvas::scrollHorizontally(bool left, bool notify)
+{
+    Q_D(ScrollCanvas);
+    emit panGestureRecognized();
+    if (d->engine->scrollingInProgress())
+        return;
+    if ((!left && d->direction & RightPanning) || (left && d->direction & LeftPanning)) {
+        int distance = d->widgets[0]->size().width();
+        if (left)
+            distance = -distance;
+        emit scrollingStarted(left);
+        d->engine->start(d->position, QPointF(d->position.x() + distance, d->position.y()));
+        d->notifyReappear = notify;
+    }
 }
 
 bool ScrollCanvas::event(QEvent *event)
@@ -311,7 +320,8 @@ QSizeF ScrollCanvas::sizeHint(Qt::SizeHint which, const QSizeF &constraint) cons
 {
     Q_UNUSED(which);
     Q_UNUSED(constraint);
-    return preferredSize();
+    Q_D(const ScrollCanvas);
+    return d->widgets.at(0)->preferredSize();
 }
 
 void ScrollCanvas::mouseMoveEvent(QGraphicsSceneMouseEvent *event)
@@ -324,17 +334,19 @@ int ScrollCanvasPrivate::centerIndex() const
     Q_Q(const ScrollCanvas);
     QPointF center(q->size().width() / 2, q->size().height() / 2);
     for (int i = 0; i < widgets.count(); ++i) {
-        if (widgets.at(i)->pos().x() <= center.x()
-            && (widgets.at(i)->size().width() + widgets.at(i)->pos().x() >= center.x()
-                || widgets.at(i)->pos().x() > center.x()))
-            return i;
+        if (widgets.at(i)->x() <= center.x()) {
+            if (center.x() <= widgets.at(i)->size().width() + widgets.at(i)->x())
+                return i;
+            if (center.x() < widgets.at(i + 1)->x())
+                return i;
+        }
     }
     return -1;
 }
 
-void ScrollCanvas::scroll(QPointF distance)
+QPointF LinearPanningEngine::endPos()
 {
-    Q_UNUSED(distance);
+    return m_endPos;
 }
 
 void ScrollCanvas::setPanningDirection(ScrollCanvas::PanningDirection direction)
@@ -343,7 +355,7 @@ void ScrollCanvas::setPanningDirection(ScrollCanvas::PanningDirection direction)
     d->direction = direction;
 }
 
-QPointF LinearPanningEngine::endPos()
+void ScrollCanvas::scroll(QPointF distance)
 {
-    return m_endPos;
+    Q_UNUSED(distance);
 }

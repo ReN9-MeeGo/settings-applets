@@ -29,8 +29,8 @@ public:
     virtual DcpBrief *constructBrief(int partId);
 
 private:
-    QPointer<CallWidget> m_callWidget;                // 0xc
-    QPointer<ForwardingWidget> m_forwardingWidget;    // 0x10
+    QPointer<DcpWidget> m_callWidget;                // 0xc
+    QPointer<DcpWidget> m_forwardingWidget;    // 0x10
     CallBrief *m_brief;                               // 0x14
 };
 
