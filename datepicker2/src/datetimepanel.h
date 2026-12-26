@@ -1,28 +1,40 @@
 #ifndef DATETIMEPANEL_H
 #define DATETIMEPANEL_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <MLocale>
 #include <MWidgetController>
 #include <QDateTime>
-#include <QFlags>
 #include <QList>
 #include <QString>
-#include <Qt>
+#include "datetimepanelmodel.h"
 
+class DateTimePanelPrivate;
 class QGraphicsItem;
 
 class Q_DECL_EXPORT DateTimePanel : public MWidgetController    // sizeof 0x20
 {
     Q_OBJECT
+    M_CONTROLLER(DateTimePanel)
 
 public:
-    explicit DateTimePanel(QGraphicsItem *);
+    DateTimePanel(const QDateTime &dateTime, MLocale::DateType dateType, MLocale::TimeType timeType);
+    DateTimePanel(const QDateTime &dateTime, MLocale::DateType dateType, MLocale::TimeType timeType,
+                  QGraphicsItem *parent);
     DateTimePanel();
-    DateTimePanel(const QDateTime &, MLocale::DateType, MLocale::TimeType, QGraphicsItem *);
-    DateTimePanel(const QDateTime &, MLocale::DateType, MLocale::TimeType);
+    explicit DateTimePanel(QGraphicsItem *parent);
     virtual ~DateTimePanel();
+
+    void setTime(const QDateTime &dateTime);
+    void setAm(bool am);
+    const QDateTime &time();
+    bool isAm();
+    void setAmStyle(QString style);
+    void setPmStyle(QString style);
+    void setTimeStyle(QString style);
+    void setAmAlignment(Qt::Alignment alignment);
+    void setCustomDateFormat(const QString &format);
+    void setIcuCustomDateFormat(bool icu);
+    bool isClock12h();
 
 signals:
     void clicked();
@@ -35,21 +47,10 @@ protected slots:
 private slots:
     void qmTimeOrSettingsChanged();
 
-public:
-    void setTime(const QDateTime &);
-    void setAm(bool);
-    void time();    // ?
-    void isAm();    // ?
-    void setAmStyle(QString);
-    void setPmStyle(QString);
-    void setTimeStyle(QString);
-    void setAmAlignment(QFlags<Qt::AlignmentFlag>);
-    void setCustomDateFormat(const QString &);
-    void setIcuCustomDateFormat(bool);
-    void isClock12h();    // ?
-
 private:
-    // members: see notes
+    Q_DECLARE_PRIVATE(DateTimePanel)
+
+    DateTimePanelPrivate *d_ptr;    // 0x1c, not set by the constructors without a time
 };
 
 #endif
