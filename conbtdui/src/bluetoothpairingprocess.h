@@ -11,6 +11,8 @@ namespace ConnUi {
 class BluetoothDevice;
 class ConnectivityDialogServerInterface;
 
+class BluetoothPairingProcessPrivate;
+
 class BluetoothPairingProcess : public QObject    // sizeof 0xc
 {
     Q_OBJECT
@@ -49,7 +51,7 @@ public:
     bool isFinished() const;
 
 private:
-    // members: see notes
+    BluetoothPairingProcessPrivate *d_ptr;
 };
 
 }

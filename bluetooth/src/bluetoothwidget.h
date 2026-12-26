@@ -1,8 +1,6 @@
 #ifndef BLUETOOTHWIDGET_H
 #define BLUETOOTHWIDGET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <DcpWidget>
 #include <QString>
 
@@ -18,7 +16,7 @@ class BluetoothWidget : public DcpWidget    // sizeof 0x24
     Q_OBJECT
 
 public:
-    BluetoothWidget(BluetoothApplet *, BluetoothAdapter *, QGraphicsWidget *);
+    BluetoothWidget(BluetoothApplet *applet, BluetoothAdapter *adapter, QGraphicsWidget *parent = 0);
     virtual ~BluetoothWidget();
     virtual QString title() const;
 
@@ -27,10 +25,10 @@ private slots:
     void showDeviceListPage();
 
 public:
-    void initWidget(BluetoothAdapter *);    // ?
+    void initWidget(BluetoothAdapter *adapter);
 
 private:
-    // members: see notes
+    BluetoothApplet *applet;    // 0x20
 };
 
 }

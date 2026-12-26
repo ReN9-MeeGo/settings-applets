@@ -16,6 +16,8 @@ namespace ConnUi {
 class BluetoothAdapter;
 class BluetoothDevice;
 
+class BluetoothDeviceModelPrivate;
+
 class BluetoothDeviceModel : public QAbstractTableModel    // sizeof 0xc
 {
     Q_OBJECT
@@ -33,11 +35,11 @@ public:
     void setPairingDevice(const BluetoothDevice *);
     bool isDeletingPairingDevice() const;
     void adapter();    // ?
-    void pairingDevice() const;    // ?
+    const BluetoothDevice *pairingDevice() const;
     void deviceFromList(int);    // ?
 
 private:
-    // members: see notes
+    BluetoothDeviceModelPrivate *d_ptr;
 };
 
 }

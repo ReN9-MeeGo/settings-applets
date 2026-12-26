@@ -9,6 +9,8 @@ namespace ConnUi {
 
 class BluetoothAdapter;
 
+class MyDeviceSettingsViewPrivate;
+
 class MyDeviceSettingsView : public MWidget
 {
     Q_OBJECT
@@ -22,10 +24,10 @@ signals:
     void mandatoryValuesProvided(bool provided);
 
 public:
-    void save();    // ?
+    bool save();
 
 private:
-    // members: see notes
+    MyDeviceSettingsViewPrivate *d_ptr;
 };
 
 }

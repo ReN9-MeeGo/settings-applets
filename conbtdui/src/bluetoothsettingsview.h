@@ -12,12 +12,14 @@ namespace ConnUi {
 
 class BluetoothAdapter;
 
+class BluetoothSettingsViewPrivate;
+
 class BluetoothSettingsView : public MWidget
 {
     Q_OBJECT
 
 public:
-    BluetoothSettingsView(BluetoothAdapter *, QGraphicsItem *);
+    BluetoothSettingsView(BluetoothAdapter *adapter, QGraphicsItem *parent = 0);
     virtual ~BluetoothSettingsView();
     virtual void enterDisplayEvent();
     virtual void initWidget();    // ?
@@ -28,7 +30,7 @@ signals:
     void deviceListSelected();
 
 private:
-    // members: see notes
+    BluetoothSettingsViewPrivate *d_ptr;
 };
 
 }

@@ -12,6 +12,8 @@ namespace ConnUi {
 class BluetoothAgent;
 class BluetoothDevice;
 
+class BluetoothAdapterPrivate;
+
 class BluetoothAdapter : public QObject    // sizeof 0xc
 {
     Q_OBJECT
@@ -47,7 +49,7 @@ public slots:
 
 public:
     void setPowered(bool);
-    void deviceForAddress(const QString &) const;    // ?
+    BluetoothDevice deviceForAddress(const QString &) const;
     bool isDiscoverable() const;
     void setDiscoverable(bool);
     bool isPowered() const;
@@ -57,7 +59,7 @@ public:
     void classOfDevice() const;    // ?
     void restoreVisibility();    // ?
     void setName(const QString &);
-    void defaultAdapter();    // ?
+    static BluetoothAdapter *defaultAdapter();
     void listDevices() const;    // ?
     void unregisterAgent(const BluetoothAgent &);    // ?
     void releaseSession();    // ?
@@ -68,7 +70,7 @@ public:
     bool isDiscoverableSync() const;
 
 private:
-    // members: see notes
+    BluetoothAdapterPrivate *d_ptr;
 };
 
 }

@@ -7,3 +7,4 @@ MOC_START := 0xd75c
 NAMESPACE := ConnUi
 XFLAGS := -fno-exceptions
 XINC = -I$(CURDIR)/../conbtdui/src -I$(CURDIR)/../conndui/src -I$(I)/conndui -I$(I)/connsettings
+LDFLAGS := -Wl,--as-needed

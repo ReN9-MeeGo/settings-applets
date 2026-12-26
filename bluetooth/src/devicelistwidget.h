@@ -1,8 +1,6 @@
 #ifndef DEVICELISTWIDGET_H
 #define DEVICELISTWIDGET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <DcpWidget>
 #include <QString>
 
@@ -13,13 +11,16 @@ namespace ConnUi {
 class BluetoothAdapter;
 class BluetoothApplet;
 class BluetoothDevice;
+class BluetoothDeviceList;
+class BluetoothDeviceModel;
+class BluetoothPairingProcess;
 
 class DeviceListWidget : public DcpWidget    // sizeof 0x3c
 {
     Q_OBJECT
 
 public:
-    DeviceListWidget(BluetoothApplet *, BluetoothAdapter *, QGraphicsWidget *);
+    DeviceListWidget(BluetoothApplet *applet, BluetoothAdapter *adapter, QGraphicsWidget *parent = 0);
     virtual ~DeviceListWidget();
     virtual void enterDisplayEvent();
     virtual void exitDisplayEvent();
@@ -39,11 +40,19 @@ private slots:
     void nfcPairingFinished();
 
 public:
-    void initWidget();    // ?
-    void selectedDevice() const;    // ?
+    void initWidget();
+    BluetoothDevice selectedDevice() const;
 
 private:
-    // members: see notes
+    BluetoothApplet *applet;    // 0x20
+    BluetoothAdapter *adapter;    // 0x24
+    BluetoothDevice *device;    // 0x28
+    BluetoothDeviceModel *model;    // 0x2c
+    BluetoothDeviceList *list;    // 0x30
+    BluetoothPairingProcess *pairingProcess;    // 0x34
+    bool connecting;    // 0x38
+    bool discovering;    // 0x39
+    bool nfcPairing;    // 0x3a
 };
 
 }

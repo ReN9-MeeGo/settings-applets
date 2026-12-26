@@ -60,7 +60,7 @@ public:
     bool immediateSelectionEnabled() const;
 
 private:
-    // members: see notes
+    BluetoothDeviceListPrivate *d_ptr;
 };
 
 }

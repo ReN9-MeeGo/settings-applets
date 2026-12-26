@@ -1,21 +1,20 @@
 #ifndef PAIREDDEVICESETTINGSSHEET_H
 #define PAIREDDEVICESETTINGSSHEET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include "bluetoothdevice.h"
 #include "simplesheet.h"
 
 namespace ConnUi {
 
 class BluetoothAdapter;
+class PairedDeviceSettingsView;
 
 class PairedDeviceSettingsSheet : public SimpleSheet    // sizeof 0x34
 {
     Q_OBJECT
 
 public:
-    PairedDeviceSettingsSheet(BluetoothDevice, BluetoothAdapter *);
+    PairedDeviceSettingsSheet(BluetoothDevice device, BluetoothAdapter *adapter);
     virtual ~PairedDeviceSettingsSheet();
 
 public slots:
@@ -23,10 +22,12 @@ public slots:
     virtual void reject();
 
 public:
-    void initWidget();    // ?
+    void initWidget();
 
 private:
-    // members: see notes
+    BluetoothDevice device;    // 0x20
+    BluetoothAdapter *adapter;    // 0x2c
+    PairedDeviceSettingsView *view;    // 0x30
 };
 
 }
