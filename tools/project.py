@@ -2,7 +2,7 @@
 import os, re, subprocess, sys
 if not os.path.exists("config.mk"):
     sys.exit("run this in a target directory, or as: ./run TARGET TOOL ARGS")
-V = dict(re.findall(r"^(\w+)\s*:=\s*(.*?)\s*(?:#.*)?$", open("config.mk").read(), re.M))
+V = dict(re.findall(r"^(\w+)\s*:?=\s*(.*?)\s*(?:#.*)?$", open("config.mk").read(), re.M))
 _hex = lambda k: int(V[k], 16) if V.get(k) else None
 BINARY = "target/" + V["LIB"]
 IMAGEBASE = _hex("IMAGEBASE") or 0
@@ -24,6 +24,13 @@ def headers():
 
 def source(unit, ext=".cpp"):
     return next((p for p in (d + "/" + unit + ext for d in SRCDIRS) if os.path.exists(p)), None)
+
+
+def sdkheader(unit):
+    """the header of SDKHDRS that has the unit's class"""
+    d = V.get("SDKHDRS", "").replace("$(I)", os.path.expanduser("~/QtSDK/Madde/sysroots/harmattan_sysroot_10.2011.34-1_slim/usr/include"))
+    p = d + "/" + unit + ".h"
+    return p if d and os.path.exists(p) else None
 
 
 def moc(header, out):

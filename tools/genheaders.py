@@ -11,6 +11,22 @@ import project
 from newsizes import scan
 J = lambda n: json.load(open('data/%s.json' % n))
 CI, FI, U = J('classinfo'), J('funcinfo'), J('units')
+RAW = set(CI) | {f.get('class') for f in FI.values()}
+NS = project.V.get('NAMESPACE')      # classes of this namespace lose the prefix and get a namespace block
+if NS:
+    st = lambda t: t.replace(NS + '::', '') if t else t
+    for f in FI.values():
+        for k in ('class', 'demangled'):
+            if f.get(k): f[k] = st(f[k])
+    CI = {st(c): d for c, d in CI.items()}
+    for d in CI.values(): d['bases'] = [[st(b), o] for b, o in d['bases']]
+# classes of the targets this one links with: name -> header, from the -I directories of XINC
+DEP = {}
+if NS:
+    for d in re.findall(r'-I(\S+)', project.V.get('XINC', '')):
+        d = d.replace('$(CURDIR)', '.').replace('$(I)', os.path.expanduser('~/QtSDK/Madde/sysroots/harmattan_sysroot_10.2011.34-1_slim/usr/include'))
+        for h in glob.glob(d + '/*.h'):
+            for c in re.findall(r'^class (?:\w+_EXPORT )?(\w+)\b[^;]*?\{', open(h, errors='replace').read(), re.M | re.S): DEP.setdefault(c, os.path.basename(h)[:-2])
 # library types: name -> (include, namespaces the source must have opened, seen in the moc strings)
 LIB = {'NetworkCell': ('CellularQt/NetworkCell', ['Cellular']), 'SupplementaryServices': ('CellularQt/SupplementaryServices', ['Cellular']),
        'RadioAccess': ('CellularQt/RadioAccess', ['Cellular']), 'CallTimers': ('CellularQt/CallTimers', ['Cellular']),
@@ -24,15 +40,16 @@ SYS = [os.path.expanduser('~/QtSDK/Madde/sysroots/harmattan_sysroot_10.2011.34-1
 MOC = {}; cur = None
 for l in subprocess.run([sys.executable, os.path.dirname(os.path.abspath(__file__)) + '/metatxt.py', '-p'], capture_output=True, text=True).stdout.split('\n'):
     m = re.match(r'class (\S+) :', l)
-    if m: cur = MOC.setdefault(m.group(1), []); continue
+    if m: cur = MOC.setdefault(re.sub('^%s::' % NS, '', m.group(1)) if NS else m.group(1), []); continue
     m = re.match(r'\s+(private|protected|public)\s+(method|signal|slot|constructor)\s+(.*?) ?(\w+)\((.*?)\)  \[params "(.*?)"', l)
     if m: cur.append(m.groups())
     elif l.strip(): cur.append(('//', l.strip()))
 
 
 HID = 'visibility=hidden' in open('config.mk').read()
+EXPORT = project.V.get('EXPORT', 'Q_DECL_EXPORT')
 VT = {f['name'][4:] for f in FI.values()} if 0 else set(re.findall(r' _ZTV\d+(\w+)', subprocess.run(['readelf', '--dyn-syms', '-W', project.BINARY], capture_output=True, text=True).stdout))
-def export(c): return 'Q_DECL_EXPORT ' if HID and c in VT else ''
+def export(c): return EXPORT + ' ' if HID and c in VT else ''
 
 
 def styleof(cls):
@@ -108,7 +125,7 @@ for c in BY:        # classes without a vtable
         L = collections.Counter(unit_of(a) for a, f in BY[c]); UNIT[c] = L.most_common(1)[0][0]
 SIZE = collections.defaultdict(set)
 for u in U:
-    for k, v in scan('build/target/%s.o' % u).items(): SIZE[k] |= {n for n, f in v if n}
+    for k, v in scan('build/target/%s.o' % u).items(): SIZE[re.sub('^%s::' % NS, '', k) if NS else k] |= {n for n, f in v if n}
 
 
 CACHE = {}
@@ -264,6 +281,7 @@ def write(unit, classes):
     p = '%s/%s.h' % (d, unit)
     old = project.source(unit, '.h')
     if old and not (force and 'DRAFT made ' 'by' in open(old).read()): return None    # never touch a finished header
+    if not old and unit not in only and project.sdkheader(unit): return None       # a unit named on the command line gets a draft anyway
     if re.search('(style|model)$', unit) and 'gen_%sdata' % unit in U:
         open(p, 'w').write(macros(unit, classes)); return p
     order = []; todo = sorted(classes, key=lambda c: min([a for a, f in BY[c]] or [0]))
@@ -279,6 +297,9 @@ def write(unit, classes):
         if w in UNIT and w in CI or w in UNIT:
             if val and UNIT[w] != unit: loc.add(UNIT[w])
             elif UNIT[w] != unit: fwd.add(w)
+        elif w in DEP:
+            if val: loc.add(DEP[w])
+            else: fwd.add(w)
         elif any(os.path.exists(x + '/' + w) for x in SYS):
             (inc if val or w.startswith('Q') and w in ('QString', 'QVariant', 'QModelIndex', 'QStringList', 'QDateTime', 'QDate', 'QTime', 'QObject') else fwd).add(w)
         elif w in OWN: loc.add(OWN[w])
@@ -290,7 +311,10 @@ def write(unit, classes):
     o += ['#include <%s>' % x for x in sorted(inc)] + ['#include "%s.h"' % x for x in sorted(loc)] + ['']
     if use: o += ['using namespace %s;' % x for x in sorted(use)] + ['']
     fwd |= {c for i, c in enumerate(order) if re.search(r'\b%s\b' % c, '\n'.join(sum([body(x) for x in order[:i]], [])))}
-    o += ['class %s;' % x for x in sorted(fwd)] + ([''] if fwd else [])
+    known = {c for c in fwd if c in UNIT or c in DEP} if NS else set()
+    o += ['class %s;' % x for x in sorted(fwd - known)] + ([''] if fwd - known else [])
+    if NS and any('%s::%s' % (NS, c) in RAW for c in order): o += ['namespace %s {' % NS, ''] + ['class %s;' % x for x in sorted(known)] + ([''] if known else []); text = text + ['}', '']
+    elif NS: o += ['namespace %s { class %s; }' % (NS, x) for x in sorted(known)] + ([''] if known else [])
     os.makedirs(d, exist_ok=True)
     open(p, 'w').write('\n'.join(o + text + ['#endif']) + '\n')
     return p

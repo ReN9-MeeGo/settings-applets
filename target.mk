@@ -36,13 +36,14 @@ Q        := $(SYSROOT)/usr/include/qt4
 I        := $(SYSROOT)/usr/include
 DIRS     := src include $(SHARED)
 DCPINC   ?= $(SETTINGS)/src/duicontrolpanel_0.14.7.1+0m7/duicontrolpanel-0.14.7.1+0m7/lib/src/include
-INCLUDES := $(foreach d,$(DIRS),-I$(CURDIR)/$(d)) -I$(CURDIR)/build/moc $(XINC) -I$(CURDIR)/../include/compat \
+INCLUDES := $(foreach d,$(DIRS),-I$(CURDIR)/$(d)) $(SDKHDRS:%=-I%) -I$(CURDIR)/build/moc $(XINC) -I$(CURDIR)/../include/compat \
             -I$(Q) $(foreach m,QtCore QtGui QtDBus QtXml QtNetwork QtDeclarative QtSql QtSystemInfo QtMobility QtContacts,-I$(Q)/$(m)) \
             -I$(DCPINC) -I$(I)/meegotouch -I$(I)/qmsystem2 -I$(I)/cellular-qt -I$(TELHDRS) -I$(I)/telepathy-1.0 -I$(I)
 
 # unit -> source: <dir>/<unit>.cpp; gen_<x>data comes from mgen on <x>.h
 UNITS    := $(shell python3 $(TOOLS)/unitlist.py)
-find1     = $(firstword $(wildcard $(foreach d,$(DIRS),$(d)/$(1))))
+# SDKHDRS: a directory of the sysroot whose headers go through moc too; they are not copied into git
+find1     = $(firstword $(wildcard $(foreach d,$(DIRS) $(SDKHDRS),$(d)/$(1))))
 SRCS     := $(filter-out moc_% gen_%,$(UNITS)) $(EXTRA)
 HAVE     := $(foreach u,$(SRCS),$(if $(call find1,$(u).cpp),$(u)))
 MOCS     := $(foreach u,$(patsubst moc_%,%,$(filter moc_%,$(UNITS))),$(if $(call find1,$(u).h),$(u)))
