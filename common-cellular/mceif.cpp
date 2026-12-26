@@ -58,28 +58,25 @@ void MceIf::setOnline()
     }
 }
 
-// NONMATCHING: two stack slots (this and a temporary) are swapped; bisim says equal.
 void MceIf::checkOffline()
 {
     TRACE;
     initIf();
     bool ok = false;
-    bool offline = false;
+    uint states = MCE_RADIO_STATE_MASTER;
     QDBusMessage reply = m_mce->call(MCE_RADIO_STATES_GET);
     ok = false;
     if (reply.type() == QDBusMessage::ErrorMessage) {
         WARNING << "Can't get offline status! Error:" << reply.errorName() << reply.errorMessage();
     } else if (reply.type() == QDBusMessage::ReplyMessage && reply.arguments().count() > 0) {
-        uint states = reply.arguments().at(0).toUInt(&ok);
-        if ((states & MCE_RADIO_STATE_MASTER) == 0)
-            offline = true;
+        states = reply.arguments().at(0).toUInt(&ok);
     } else {
         TRACE << "reply type:" << reply.type();
     }
-    if (offline)
-        m_offline = 1;
-    else
+    if (states & MCE_RADIO_STATE_MASTER)
         m_offline = 0;
+    else
+        m_offline = 1;
 }
 
 void MceIf::doOfflineChanged(unsigned int s)
