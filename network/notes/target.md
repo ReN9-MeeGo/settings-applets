@@ -13,7 +13,7 @@ Page "Mobile network" (operator, network mode, data). Package cellular-adaptatio
 <!-- UNITS -->
 | unit | start | bytes | functions | unnamed | equal | state |
 |---|---|---|---|---|---|---|
-| networkwidget | 18f5c | 19724 | 32 | 1 | 29 | source, not all equal |
+| networkwidget | 18f5c | 19724 | 32 | 1 | 32 | source written |
 | networkcontainer | 1dc68 | 19444 | 18 |  | 18 | source written |
 | switchitem | 2285c | 3892 | 7 |  | 7 | source written |
 | networkdatacontainer | 23790 | 17044 | 29 | 1 | 29 | source written |
@@ -23,7 +23,7 @@ Page "Mobile network" (operator, network mode, data). Package cellular-adaptatio
 | selectionmodewidget | 2f5bc | 7772 | 17 |  | 17 | source written |
 | operatoritem | 31418 | 5568 | 20 |  | 20 | source written |
 | operatorlist | 329d8 | 18100 | 43 |  | 43 | source written |
-| networkmodehandler | 3708c | 20408 | 18 |  | 8 | skeleton |
+| networkmodehandler | 3708c | 20408 | 18 |  | 18 | source written |
 | storageif | 3c044 | 18688 | 13 | 1 | 11 | source, not all equal; same code in datacounterdialog |
 | drilldownlistitem | 40944 | 2280 | 18 | 1 | 18 | source written; same code in call, sim |
 | settingsitem | 4122c | 9488 | 33 |  | 33 | source written; same code in call, datacounterdialog, sim |
@@ -32,10 +32,10 @@ Page "Mobile network" (operator, network mode, data). Package cellular-adaptatio
 | headerwidget | 469c8 | 3512 | 4 |  | 4 | source written; same code in sim |
 | simchecker | 47780 | 11424 | 9 |  | 9 | source written; same code in call, sim |
 | networkapplet | 4a420 | 1364 | 22 | 1 | 22 | source written |
-| networkbrief | 4a974 | 5640 | 9 | 3 | 6 | source, not all equal |
+| networkbrief | 4a974 | 5640 | 9 | 1 | 9 | source written |
 | mceif | 4bf7c | 17260 | 13 |  | 13 | source written; same code in call, sim |
 
-21 units with 226188 bytes; left: 1 units with 20408 bytes. Generated units: 22, all functions equal in 22.
+21 units with 226188 bytes; left: 0 units with 0 bytes. Generated units: 22, all functions equal in 22.
 <!-- /UNITS -->
 
 ## Guesses and facts to keep in mind
@@ -60,5 +60,5 @@ Page "Mobile network" (operator, network mode, data). Package cellular-adaptatio
 ## Open points
 
 - NONMATCHING: StorageIf::StorageIf (C1 and C2, 2584 bytes each): same instructions, but this, i and the GOT address are in other registers.
-  bisim says equal. About 60 source variants (loop forms, foreach, helper functions, locals, keyPath variants) do not change it.
+  bisim says equal. About 60 source variants (loop forms, foreach, helper functions, locals, keyPath variants) and all 120 function orders do not change it.
 - The library is compiled, linked and compared; it was not run.

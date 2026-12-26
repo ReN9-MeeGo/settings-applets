@@ -49,5 +49,5 @@ Library with the call timers and data counters. Used by call, network and counte
 ## Open points
 
 - NONMATCHING: StorageIf::StorageIf (C1 and C2, 2584 bytes each): same instructions, but this, i and the GOT address are in other registers.
-  bisim says equal. About 60 source variants (loop forms, foreach, helper functions, locals, keyPath variants) do not change it.
+  bisim says equal. About 60 source variants (loop forms, foreach, helper functions, locals, keyPath variants) and all 120 function orders do not change it.
 - The library is compiled, linked and compared; it was not run.
