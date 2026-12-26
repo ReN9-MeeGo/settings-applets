@@ -370,6 +370,7 @@ void CertificatesApplet::saveSelection(const QModelIndexList &mil)
 
 bool CertificatesApplet::preferenceChanged(CertificateItem *ci, int idx)
 {
+    int oldIdx = ci->m_preference;
     EVP_PKEY *key;
     aegis_key_id keyId;
     QString oldPassword;
@@ -388,81 +389,81 @@ bool CertificatesApplet::preferenceChanged(CertificateItem *ci, int idx)
 
     newPassword = keyPreferences[idx].password;
 
-    if (ci->m_preference >= 0) {
-        oldPassword = keyPreferences[ci->m_preference].password;
-        for (;;) {
-            if (oldPassword == 0) {
-                if (newPassword == 0) {
-                    if (!changeDialog.exec())
-                        return false;
-                    oldPassword = changeDialog.password();
-                    newPassword = changeDialog.changedPassword();
-                    if (newPassword.isNull())
-                        continue;
-                } else {
-                    if (!askDialog.exec())
-                        return false;
-                    oldPassword = askDialog.password();
-                }
-            } else if (newPassword == 0) {
-                if (!newDialog.exec())
-                    return false;
-                newPassword = newDialog.changedPassword();
-                if (newPassword.isNull())
-                    continue;
-            }
-
-            buffer = oldPassword.toUtf8();
-            if (aegis_certman_retrieve_key(keyId, &key, buffer.data()) == 0)
-                break;
-            if (keyPreferences[ci->m_preference].password) {
-                MBanner *banner = new MBanner();
-                banner->setStyleName("InformationBanner");
-                banner->setTitle("Retrieving key failed");
-                banner->appear(MSceneWindow::DestroyWhenDone);
+    if (oldIdx < 0) {
+        if (newPassword == 0) {
+            if (!newDialog.exec())
                 return false;
-            }
-            oldPassword = keyPreferences[ci->m_preference].password;
-            newPassword = keyPreferences[idx].password;
-            MBanner *banner = new MBanner();
-            banner->setStyleName("InformationBanner");
-            banner->setTitle(qtTrId("qtn_certman_incorrectpassword"));
-            banner->appear(MSceneWindow::DestroyWhenDone);
+            newPassword = newDialog.changedPassword();
+            if (newPassword.isNull())
+                return false;
         }
-
         buffer = newPassword.toUtf8();
-        if (aegis_certman_store_key(keyId, key, buffer.data()) != 0) {
+        int result = aegis_certman_store_key(keyId, ci->m_key, buffer.data());
+        if (result != 0) {
+            LOG_ERROR(549, "storing key failed (%d)", result);
             MBanner *banner = new MBanner();
             banner->setStyleName("InformationBanner");
             banner->setTitle("Storing key failed");
             banner->appear(MSceneWindow::DestroyWhenDone);
-            EVP_PKEY_free(key);
             return false;
         }
+        ci->m_preference = idx;
+        return true;
+    }
+
+    oldPassword = keyPreferences[oldIdx].password;
+    for (;;) {
+        if (oldPassword == 0) {
+            if (newPassword == 0) {
+                if (!changeDialog.exec())
+                    return false;
+                oldPassword = changeDialog.password();
+                newPassword = changeDialog.changedPassword();
+                if (newPassword.isNull())
+                    continue;
+            } else {
+                if (!askDialog.exec())
+                    return false;
+                oldPassword = askDialog.password();
+            }
+        } else if (newPassword == 0) {
+            if (!newDialog.exec())
+                return false;
+            newPassword = newDialog.changedPassword();
+            if (newPassword.isNull())
+                continue;
+        }
+
+        buffer = oldPassword.toUtf8();
+        if (aegis_certman_retrieve_key(keyId, &key, buffer.data()) == 0)
+            break;
+        if (keyPreferences[oldIdx].password) {
+            MBanner *banner = new MBanner();
+            banner->setStyleName("InformationBanner");
+            banner->setTitle("Retrieving key failed");
+            banner->appear(MSceneWindow::DestroyWhenDone);
+            return false;
+        }
+        oldPassword = keyPreferences[oldIdx].password;
+        newPassword = keyPreferences[idx].password;
+        MBanner *banner = new MBanner();
+        banner->setStyleName("InformationBanner");
+        banner->setTitle(qtTrId("qtn_certman_incorrectpassword"));
+        banner->appear(MSceneWindow::DestroyWhenDone);
+    }
+
+    buffer = newPassword.toUtf8();
+    if (aegis_certman_store_key(keyId, key, buffer.data()) == 0) {
         ci->m_preference = idx;
         EVP_PKEY_free(key);
         return true;
     }
-
-    if (newPassword == 0) {
-        if (!newDialog.exec())
-            return false;
-        newPassword = newDialog.changedPassword();
-        if (newPassword.isNull())
-            return false;
-    }
-    buffer = newPassword.toUtf8();
-    int result = aegis_certman_store_key(keyId, ci->m_key, buffer.data());
-    if (result != 0) {
-        LOG_ERROR(549, "storing key failed (%d)", result);
-        MBanner *banner = new MBanner();
-        banner->setStyleName("InformationBanner");
-        banner->setTitle("Storing key failed");
-        banner->appear(MSceneWindow::DestroyWhenDone);
-        return false;
-    }
-    ci->m_preference = idx;
-    return true;
+    MBanner *banner = new MBanner();
+    banner->setStyleName("InformationBanner");
+    banner->setTitle("Storing key failed");
+    banner->appear(MSceneWindow::DestroyWhenDone);
+    EVP_PKEY_free(key);
+    return false;
 }
 
 QString CertificatesApplet::title() const
