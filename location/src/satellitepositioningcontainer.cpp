@@ -1,7 +1,5 @@
 #include "satellitepositioningcontainer.h"
 
-#include "settingsinterface.h"
-
 #include <MButton>
 #include <MComboBox>
 #include <MLabel>
@@ -11,72 +9,18 @@
 #include <MWidgetCreator>
 #include <QDebug>
 #include <iostream>
-
 #include <stdlib.h>
+
+#include "settingsinterface.h"
+
+
 
 // exported and never used
 bool testInternalGPSDisabled = true;
 
+
 M_REGISTER_WIDGET(SatellitePositioningContainer)
 
-void SatellitePositioningContainer::onLocationSettingsChanged(QString key)
-{
-    qDebug() << "SatellitePositioningContainer::onLocationSettingsChanged( key = " << key << ")" << "\n";
-}
-
-void SatellitePositioningContainer::onLocationSettingsButtonCurrentIndexChanged(int index)
-{
-    qDebug() << "SatellitePositioningContainer::onLocationSettingsButtonCurrentIndexChanged( index = " << index
-             << " )  QObject::sender() = " << QObject::sender() << "\n";
-}
-
-void SatellitePositioningContainer::onLocationSettingsSwitchButtonToggled(bool checked)
-{
-    qDebug() << "SatellitePositioningContainer::onLocationSettingsSwitchButtonToggled( checked = " << checked << "  )"
-             << "  QObject::sender() = " << QObject::sender() << "\n";
-
-    if (QObject::sender()->objectName() == QString("ls_satellite_positioning_switch_button")) {
-        m_comboBoxes[0]->setEnabled(true);
-        if (m_settingsInterface->setValue("SatellitePositioning", checked)) {
-            emit satellitePositioningSwitchButtonClicked(checked);
-        } else {
-            qWarning() << "SatellitePositioningContainer::onLocationSettingsSwitchButtonToggled ls_satellite_positioning_switch_button value not set";
-            m_switchButtons[0]->setChecked(!checked);
-        }
-    }
-}
-
-void SatellitePositioningContainer::buildPortraitLayout()
-{
-    qDebug() << "SatellitePositioningContainer::buildPortraitLayout" << "\n";
-    m_portraitPolicy->setOrientation(Qt::Vertical);
-    m_portraitSwitchPolicy->setOrientation(Qt::Horizontal);
-    m_portraitComboBoxPolicy->insertItem(0, m_comboBoxes[0]);
-    m_portraitPolicy->insertItem(0, m_comboBoxLayout);
-}
-
-void SatellitePositioningContainer::init()
-{
-    // The braces are missing in the original too: the messages come always.
-    if (!m_systemBus.isConnected())
-        QDBusMessage();
-    qDebug() << "Cannot connect to the D-Bus system bus.";
-    qWarning() << "Cannot connect to the D-Bus system bus.";
-
-    qDebug() << "SatellitePositioningContainer::onPairNewDeviceButtonClicked systemBus.connect(...)" << "\n";
-    m_systemBus.connect("com.nokia.bt_ui", "/com/nokia/bt_ui", "com.nokia.bt_ui", "search_result",
-                        this, SLOT(onPairNewDeviceDone(QString, QString)));
-    m_searchMessage = QDBusMessage::createMethodCall("com.nokia.bt_ui", "/com/nokia/bt_ui", "com.nokia.bt_ui",
-                                                     "show_search_dlg");
-    m_searchMessage << "" << "" << QStringList() << "require";
-}
-
-SatellitePositioningContainer::~SatellitePositioningContainer()
-{
-    qDebug() << "SatellitePositioningContainer::~SatellitePositioningContainer()" << "\n";
-    delete m_settingsInterface;
-    m_settingsInterface = 0;
-}
 
 void SatellitePositioningContainer::onLocationSettingsButtonActivated(int index)
 {
@@ -102,6 +46,70 @@ void SatellitePositioningContainer::onLocationSettingsButtonActivated(int index)
     } else if (index == m_comboBoxes[0]->count() - 1) {
         onPairNewDeviceButtonClicked();
     }
+}
+
+SatellitePositioningContainer::SatellitePositioningContainer(QGraphicsItem *parent)
+    : MContainer(parent),
+      m_systemBus(QDBusConnection::systemBus()),
+      m_unused(0),
+      m_gpsDeviceLabel(0),
+      m_layout(0),
+      m_switchLayout(0),
+      m_comboBoxLayout(0),
+      m_landscapePolicy(0),
+      m_portraitPolicy(0),
+      m_landscapeSwitchPolicy(0),
+      m_portraitSwitchPolicy(0),
+      m_landscapeComboBoxPolicy(0),
+      m_portraitComboBoxPolicy(0),
+      m_settingsInterface(0)
+{
+    qDebug() << "SatellitePositioningContainer::SatellitePositioningContainer()" << "\n";
+
+    m_settingsInterface = new SettingsInterface;
+    m_settingsInterface->setObjectName("ls_settings_interface");
+    createContent();
+
+    connect(m_settingsInterface, SIGNAL(valueChanged(QString)), this, SLOT(onLocationSettingsChanged(QString)));
+    for (int i = 0; i < m_comboBoxes.count(); ++i)
+        connect(m_comboBoxes[i], SIGNAL(activated(int)), this, SLOT(onLocationSettingsButtonActivated(int)));
+    for (int i = 0; i < m_switchButtons.count(); ++i)
+        connect(m_switchButtons[i], SIGNAL(toggled( bool )), this, SLOT(onLocationSettingsSwitchButtonToggled( bool )));
+
+    buildLandscapeLayout();
+    m_layout->setLandscapePolicy(m_landscapePolicy);
+    m_switchLayout->setLandscapePolicy(m_landscapeSwitchPolicy);
+    m_comboBoxLayout->setLandscapePolicy(m_landscapeComboBoxPolicy);
+    buildPortraitLayout();
+    m_layout->setPortraitPolicy(m_portraitPolicy);
+    m_switchLayout->setPortraitPolicy(m_portraitSwitchPolicy);
+    m_comboBoxLayout->setPortraitPolicy(m_portraitComboBoxPolicy);
+    centralWidget()->setLayout(m_layout);
+
+    init();
+}
+
+SatellitePositioningContainer::~SatellitePositioningContainer()
+{
+    qDebug() << "SatellitePositioningContainer::~SatellitePositioningContainer()" << "\n";
+    delete m_settingsInterface;
+    m_settingsInterface = 0;
+}
+
+void SatellitePositioningContainer::init()
+{
+    // The braces are missing in the original too: the messages come always.
+    if (!m_systemBus.isConnected())
+        QDBusMessage();
+    qDebug() << "Cannot connect to the D-Bus system bus.";
+    qWarning() << "Cannot connect to the D-Bus system bus.";
+
+    qDebug() << "SatellitePositioningContainer::onPairNewDeviceButtonClicked systemBus.connect(...)" << "\n";
+    m_systemBus.connect("com.nokia.bt_ui", "/com/nokia/bt_ui", "com.nokia.bt_ui", "search_result",
+                        this, SLOT(onPairNewDeviceDone(QString, QString)));
+    m_searchMessage = QDBusMessage::createMethodCall("com.nokia.bt_ui", "/com/nokia/bt_ui", "com.nokia.bt_ui",
+                                                     "show_search_dlg");
+    m_searchMessage << "" << "" << QStringList() << "require";
 }
 
 void SatellitePositioningContainer::createContent()
@@ -172,45 +180,26 @@ void SatellitePositioningContainer::createContent()
     m_portraitComboBoxPolicy = new MLinearLayoutPolicy(m_comboBoxLayout, Qt::Horizontal);
 }
 
-SatellitePositioningContainer::SatellitePositioningContainer(QGraphicsItem *parent)
-    : MContainer(parent),
-      m_systemBus(QDBusConnection::systemBus()),
-      m_unused(0),
-      m_gpsDeviceLabel(0),
-      m_layout(0),
-      m_switchLayout(0),
-      m_comboBoxLayout(0),
-      m_landscapePolicy(0),
-      m_portraitPolicy(0),
-      m_landscapeSwitchPolicy(0),
-      m_portraitSwitchPolicy(0),
-      m_landscapeComboBoxPolicy(0),
-      m_portraitComboBoxPolicy(0),
-      m_settingsInterface(0)
+void SatellitePositioningContainer::onLocationSettingsButtonCurrentIndexChanged(int index)
 {
-    qDebug() << "SatellitePositioningContainer::SatellitePositioningContainer()" << "\n";
+    qDebug() << "SatellitePositioningContainer::onLocationSettingsButtonCurrentIndexChanged( index = " << index
+             << " )  QObject::sender() = " << QObject::sender() << "\n";
+}
 
-    m_settingsInterface = new SettingsInterface;
-    m_settingsInterface->setObjectName("ls_settings_interface");
-    createContent();
+void SatellitePositioningContainer::onLocationSettingsSwitchButtonToggled(bool checked)
+{
+    qDebug() << "SatellitePositioningContainer::onLocationSettingsSwitchButtonToggled( checked = " << checked << "  )"
+             << "  QObject::sender() = " << QObject::sender() << "\n";
 
-    connect(m_settingsInterface, SIGNAL(valueChanged(QString)), this, SLOT(onLocationSettingsChanged(QString)));
-    for (int i = 0; i < m_comboBoxes.count(); ++i)
-        connect(m_comboBoxes[i], SIGNAL(activated(int)), this, SLOT(onLocationSettingsButtonActivated(int)));
-    for (int i = 0; i < m_switchButtons.count(); ++i)
-        connect(m_switchButtons[i], SIGNAL(toggled( bool )), this, SLOT(onLocationSettingsSwitchButtonToggled( bool )));
-
-    buildLandscapeLayout();
-    m_layout->setLandscapePolicy(m_landscapePolicy);
-    m_switchLayout->setLandscapePolicy(m_landscapeSwitchPolicy);
-    m_comboBoxLayout->setLandscapePolicy(m_landscapeComboBoxPolicy);
-    buildPortraitLayout();
-    m_layout->setPortraitPolicy(m_portraitPolicy);
-    m_switchLayout->setPortraitPolicy(m_portraitSwitchPolicy);
-    m_comboBoxLayout->setPortraitPolicy(m_portraitComboBoxPolicy);
-    centralWidget()->setLayout(m_layout);
-
-    init();
+    if (QObject::sender()->objectName() == QString("ls_satellite_positioning_switch_button")) {
+        m_comboBoxes[0]->setEnabled(true);
+        if (m_settingsInterface->setValue("SatellitePositioning", checked)) {
+            emit satellitePositioningSwitchButtonClicked(checked);
+        } else {
+            qWarning() << "SatellitePositioningContainer::onLocationSettingsSwitchButtonToggled ls_satellite_positioning_switch_button value not set";
+            m_switchButtons[0]->setChecked(!checked);
+        }
+    }
 }
 
 void SatellitePositioningContainer::onPairNewDeviceDone(QString address, QString name)
@@ -327,13 +316,27 @@ void SatellitePositioningContainer::onPairNewDeviceButtonClicked()
     m_systemBus.call(m_searchMessage);
 }
 
+void SatellitePositioningContainer::onLocationSettingsChanged(QString key)
+{
+    qDebug() << "SatellitePositioningContainer::onLocationSettingsChanged( key = " << key << ")" << "\n";
+}
+
+void SatellitePositioningContainer::buildLandscapeLayout()
+{
+    qDebug() << "SatellitePositioningContainer::buildlandscapeLayout" << "\n";
+}
+
 void SatellitePositioningContainer::onLocationSettingsButtonClicked()
 {
     qDebug() << "SatellitePositioningContainer::onLocationSettingsButtonClicked( )  QObject::sender() = "
              << QObject::sender() << "\n";
 }
 
-void SatellitePositioningContainer::buildLandscapeLayout()
+void SatellitePositioningContainer::buildPortraitLayout()
 {
-    qDebug() << "SatellitePositioningContainer::buildlandscapeLayout" << "\n";
+    qDebug() << "SatellitePositioningContainer::buildPortraitLayout" << "\n";
+    m_portraitPolicy->setOrientation(Qt::Vertical);
+    m_portraitSwitchPolicy->setOrientation(Qt::Horizontal);
+    m_portraitComboBoxPolicy->insertItem(0, m_comboBoxes[0]);
+    m_portraitPolicy->insertItem(0, m_comboBoxLayout);
 }
