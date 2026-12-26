@@ -11,9 +11,9 @@
 #include "certificateslistwidget.h"
 #include <DcpBrief>
 #include <MAction>
-#include <MApplication>
 #include <MBanner>
 #include <MComboBox>
+#include <MComponentData>
 #include <MLibrary>
 #include <MLocale>
 #include <MMessageBox>
@@ -83,16 +83,20 @@ void CertificatesApplet::changePassword()
     arguments.append(ci->keyId());
     message.setArguments(arguments);
     QDBusReply<bool> reply = bus.call(message, QDBus::Block, 40000);
-    if (!reply.isValid())
+    if (!reply.isValid()) {
         LOG_ERROR(386, "dbus error: %s", reply.error().message().toUtf8().data());
-    else if (!reply.value())
+        return;
+    }
+    if (!reply.value()) {
         LOG_ERROR(391, "changing password failed");
+        return;
+    }
 }
 
 DcpStylableWidget *CertificatesApplet::constructStylableWidget(int page)
 {
     DcpStylableWidget *widget = 0;
-    MWindow *window = MApplication::activeWindow();
+    MWindow *window = MComponentData::activeWindow();
 
     if (window) {
         if (!window->isOrientationLocked()) {
@@ -108,9 +112,10 @@ DcpStylableWidget *CertificatesApplet::constructStylableWidget(int page)
         m_depth = 0;
         if (!m_mainWidget)
             m_mainWidget = new CertificatesListWidget(0);
-        widget = m_mainWidget;
-        connect(widget, SIGNAL(certificateSelected(QModelIndex)), this, SLOT(saveSelection(QModelIndex)));
+        connect(m_mainWidget, SIGNAL(certificateSelected(QModelIndex)),
+                this, SLOT(saveSelection(QModelIndex)));
         connect(m_mainWidget, SIGNAL(destroyed(QObject*)), this, SLOT(mainWidgetExited()));
+        widget = m_mainWidget;
         break;
     case SettingsPage:
         m_depth = 0;
@@ -236,6 +241,8 @@ void CertificatesApplet::settingsChanged(QStringList purposes, int idx)
 
 QVector<MAction *> CertificatesApplet::viewMenuItems()
 {
+    MAction *action;
+
     switch (m_page) {
     case MainPage:
         if (m_mainMenu.isEmpty()) {
@@ -255,7 +262,7 @@ QVector<MAction *> CertificatesApplet::viewMenuItems()
             connect(comboBox, SIGNAL(clicked()), comboAction, SLOT(trigger()));
             m_mainMenu.append(comboAction);
 
-            MAction *action = new MAction(qtTrId("qtn_certman_command_addcertificate"), this);
+            action = new MAction(qtTrId("qtn_certman_command_addcertificate"), this);
             action->setObjectName("importNew");
             action->setLocation(MAction::ApplicationMenuLocation);
             connect(action, SIGNAL(triggered()), this, SLOT(openFileListPage()));
@@ -274,7 +281,7 @@ QVector<MAction *> CertificatesApplet::viewMenuItems()
             m_keyMenu = QVector<MAction *>();
             m_certificateMenu = QVector<MAction *>();
 
-            MAction *action = new MAction(qtTrId("qtn_certman_certsettings"), this);
+            action = new MAction(qtTrId("qtn_certman_certsettings"), this);
             action->setLocation(MAction::ApplicationMenuLocation);
             action->setObjectName("certificateSettings");
             connect(action, SIGNAL(triggered()), this, SLOT(openSettingsPage()));
@@ -307,15 +314,13 @@ void CertificatesApplet::deleteCertificate()
 {
     QDBusInterface *certman = new QDBusInterface("com.nokia.certman", "/request", "com.nokia.certman",
                                                  QDBusConnection::systemBus());
-    CertificateItem *ci;
-
     if (!m_path.isEmpty()) {
-        ci = m_path.last().data(CertificateItemRole).value<CertificateItem *>();
+        m_path.last().data(CertificateItemRole).value<CertificateItem *>();
         m_selected = m_path.last();
     } else {
-        ci = m_selected.data(CertificateItemRole).value<CertificateItem *>();
+        m_selected.data(CertificateItemRole).value<CertificateItem *>();
     }
-    ci = m_selected.data(CertificateItemRole).value<CertificateItem *>();
+    CertificateItem *ci = m_selected.data(CertificateItemRole).value<CertificateItem *>();
     if (!ci || ci->keyId() == "")
         return;
 
@@ -340,6 +345,7 @@ void CertificatesApplet::deleteCertificate()
                 m_path.clear();
                 m_mainWidget->removeCert(m_selected);
                 m_mainWidget->gotoPage(MainPage);
+                return;
             }
         }
     }
@@ -486,10 +492,10 @@ void CertificatesApplet::saveSelection(CertificateItem *ci)
 {
     if (m_path.isEmpty())
         m_path.append(m_selected);
-    if (!ci->m_installed)
-        m_selected = m_installDialog->index(ci);
-    else
+    if (ci->m_installed)
         m_selected = m_mainWidget->index(ci);
+    else
+        m_selected = m_installDialog->index(ci);
     m_path.append(m_selected);
     m_depth++;
 }
@@ -524,7 +530,7 @@ void CertificatesApplet::mainWidgetExited()
 {
     m_page = MainPage;
     m_mainWidget = 0;
-    MWindow *window = MApplication::activeWindow();
+    MWindow *window = MComponentData::activeWindow();
     if (window) {
         if (window->isOrientationLocked())
             window->unlockOrientation();
