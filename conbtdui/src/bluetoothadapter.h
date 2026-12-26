@@ -55,15 +55,15 @@ public:
     bool isDiscovering() const;
     QString address() const;
     QString name() const;
-    void classOfDevice() const;    // ?
-    void restoreVisibility();    // ?
+    uint classOfDevice() const;
+    void restoreVisibility();
     void setName(const QString &);
     static BluetoothAdapter *defaultAdapter();
     QList<BluetoothDevice> listDevices() const;
-    void unregisterAgent(const BluetoothAgent &);    // ?
-    void releaseSession();    // ?
-    void registerAgent(const BluetoothAgent &);    // ?
-    void requestSession();    // ?
+    void unregisterAgent(const BluetoothAgent &);
+    void releaseSession();
+    void registerAgent(const BluetoothAgent &);
+    void requestSession();
     bool isValid() const;
     void setDiscoverableSync(bool);
     bool isDiscoverableSync() const;
