@@ -147,31 +147,6 @@ void SettingsWidget::changeTrustedContact()
         createPopupList(TrustedContactPopup);
 }
 
-void SettingsWidget::contactPicked(const QList<QContactId> &contacts)
-{
-    if (contacts.isEmpty())
-        return;
-
-    m_phoneNumbers.clear();
-    m_contactName.clear();
-
-    QContactManager manager;
-    QContact contact = manager.contact(contacts.first().localId());
-    QContactName name = contact.detail<QContactName>();
-    QString fullName = QString(QLatin1String("%1 %2")).arg(name.firstName()).arg(name.lastName());
-    QStringList numbers;
-    foreach (QContactPhoneNumber number, contact.details<QContactPhoneNumber>())
-        numbers.append(number.number());
-
-    if (numbers.size() == 1) {
-        requestChangeTrustedPerson(fullName, numbers.first());
-    } else if (numbers.size() > 1) {
-        m_phoneNumbers = numbers;
-        m_contactName = fullName;
-        createPopupList(PhoneSelectorPopup);
-    }
-}
-
 void SettingsWidget::createPopupList(PopupType type)
 {
     if (!m_popup) {
@@ -464,6 +439,31 @@ QString SettingsWidget::localizedContact(const QString &contact)
     number = m_locale.toLocalizedNumbers(number);
     text.append(number);
     return text;
+}
+
+void SettingsWidget::contactPicked(const QList<QContactId> &contacts)
+{
+    if (contacts.isEmpty())
+        return;
+
+    m_phoneNumbers.clear();
+    m_contactName.clear();
+
+    QContactManager manager;
+    QContact contact = manager.contact(contacts.first().localId());
+    QContactName name = contact.detail<QContactName>();
+    QString fullName = QString(QLatin1String("%1 %2")).arg(name.firstName()).arg(name.lastName());
+    QStringList numbers;
+    foreach (QContactPhoneNumber number, contact.details<QContactPhoneNumber>())
+        numbers.append(number.number());
+
+    if (numbers.size() == 1) {
+        requestChangeTrustedPerson(fullName, numbers.first());
+    } else if (numbers.size() > 1) {
+        m_phoneNumbers = numbers;
+        m_contactName = fullName;
+        createPopupList(PhoneSelectorPopup);
+    }
 }
 
 MContainer *SettingsWidget::createOptionsContainer()

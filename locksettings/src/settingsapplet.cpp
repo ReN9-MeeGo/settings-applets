@@ -48,9 +48,9 @@ DcpBrief *SettingsApplet::constructBrief(int)
     return new SettingsBrief();
 }
 
-Q_EXPORT_PLUGIN2(locksettingsui, SettingsApplet)
-
 QVector<MAction *> SettingsApplet::viewMenuItems()
 {
     return QVector<MAction *>();
 }
+
+Q_EXPORT_PLUGIN2(locksettingsui, SettingsApplet)
