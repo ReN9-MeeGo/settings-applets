@@ -150,12 +150,11 @@ void InternetAccessPointFactory::launchEditor(const InternetAccessPoint &accessP
         if (bus->isServiceRegistered(CONTROL_PANEL_SERVICE)) {
             bus->startService(CONTROL_PANEL_SERVICE);
         }
-        QDBusInterface interface(CONTROL_PANEL_SERVICE, "/", CONTROL_PANEL_INTERFACE, QDBusConnection::sessionBus());
+        QDBusInterface interface(QString(CONTROL_PANEL_SERVICE), QString("/"), QString(CONTROL_PANEL_INTERFACE), QDBusConnection::sessionBus());
         if (!d_ptr->serviceWatcher) {
             d_ptr->serviceWatcher = new QDBusServiceWatcher(InternetAccessPointFactoryPrivate::internetSettingsService,
                                                             QDBusConnection::sessionBus(),
-                                                            QDBusServiceWatcher::WatchForOwnerChange,
-                                                            d_ptr->serviceWatcher);
+                                                            QDBusServiceWatcher::WatchForOwnerChange);
             connect(d_ptr->serviceWatcher, SIGNAL(serviceRegistered(QString)),
                     d_ptr, SLOT(serviceRegistered(QString)));
         }
@@ -191,10 +190,10 @@ void InternetAccessPointFactoryPrivate::serviceRegistered(const QString &service
         pendingAccessPoint = InternetAccessPoint();
         return;
     }
-    QDBusError error = interface.call("launchEditor", pendingAccessPoint.id());
-    if (error.isValid()) {
+    QDBusReply<void> reply = interface.call("launchEditor", pendingAccessPoint.id());
+    if (!reply.isValid()) {
         qWarning("Unable to launch IAP editor in System Settings: %s, %s",
-                 error.name().toUtf8().constData(), error.message().toUtf8().constData());
+                 reply.error().name().toUtf8().constData(), reply.error().message().toUtf8().constData());
     }
     pendingAccessPoint = InternetAccessPoint();
 }
