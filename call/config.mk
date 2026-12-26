@@ -8,3 +8,5 @@ SHARED := ../common-cellular
 RPATH := /usr/lib
 XINC := -I$(CURDIR)/../datacounterdialog/src
 XDEFS := '-DM_LIBRARY_NAME="libcallapplet"'
+EXTRA := dcpcall
+EXTRA_BEFORE_clirhandler := dcpcall
