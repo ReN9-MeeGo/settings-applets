@@ -620,10 +620,12 @@ def main():
                                 and j.operands[1].mem.base == carm.ARM_REG_R11 \
                                 and j.operands[1].mem.index == 0 \
                                 and j.operands[1].mem.disp == slot:
-                            kind = first_use(j.operands[0].reg, c + 4)
-                            if kind and kind[0] != 'spill':
+                            k = first_use(j.operands[0].reg, c + 4)
+                            # the slot can be shared with another variable: prefer an address use
+                            if k and k[0] != 'spill' and (kind is None or kind[0] == 'const'):
+                                kind = k
+                            if kind and kind[0] != 'const':
                                 break
-                            kind = None
                 if kind is None:
                     kind = ('const', None)
                 literal_kind[lit] = (kind, val)
