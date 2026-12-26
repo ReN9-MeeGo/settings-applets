@@ -3,7 +3,7 @@
 
 moc's string order depends on the compiler that built moc, so .rodata itself
 cannot be equal. The original has no symbols for hidden classes: its tables
-are found at the same offset in .data.rel.ro as ours."""
+are found at the same offset as ours, or by class name."""
 import re, struct, subprocess, sys
 
 class Elf:
@@ -40,9 +40,9 @@ def decode(e, mo):
         table('ctor', w(10), w(11), 5, meth)
     return r
 
-def find(e, name):
-    # executables keep staticMetaObject in .rodata: search it by class name
-    v, o, z = e.sec['.rodata']
+def find(e, name, sec):
+    # not at the same offset: search the section by class name
+    v, o, z = e.sec[sec]
     for a in range(v, v + z - 15, 4):
         try:
             if decode(e, a)[0][2] == name: return a
@@ -61,7 +61,10 @@ def main():
             va, _, sz = b.sec.get(sec, (0, 0, 0))
             if va <= v < va + sz:
                 y = decode(b, v)
-                at = exp.get(n) or (v - va + a.sec[sec][0] if sec != '.rodata' else find(a, y[0][2]))
+                at = exp.get(n) or v - va + a.sec[sec][0]
+                try: ok = decode(a, at)[0][2] == y[0][2]
+                except (ValueError, struct.error, IndexError): ok = False
+                if not ok: at = find(a, y[0][2], sec)
         if y is None:        # copied from a library
             skip += 1; continue
         x = decode(a, at) if at else []
