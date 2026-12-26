@@ -21,10 +21,9 @@
 
 namespace ConnUi {
 
-// NONMATCHING: registers and block order (bisim equal)
 MWidget *BluetoothDeviceListCellCreator::createCell(const QModelIndex &index, MWidgetRecycler &recycler) const
 {
-    if (!index.isValid()) {
+    if (!index.isValid() || !index.model()) {
         qWarning("BluetoothDeviceListCellCreator::createCell index is not valid!");
         return createContentItem(recycler, "TextCell");
     }
@@ -190,13 +189,12 @@ void BluetoothDeviceListPrivate::deviceLongTapped(const QModelIndex &proxyIndex,
     }
 }
 
-// NONMATCHING: registers (bisim equal)
 void BluetoothDeviceListCellCreator::updateCell(const QModelIndex &index, MWidget *cell) const
 {
-    if (!index.isValid()) {
-        qWarning("BluetoothDeviceListCellCreator::updateCell index is not valid!");
-        return;
-    }
+if (!index.isValid() || !index.model()) {
+qWarning("BluetoothDeviceListCellCreator::updateCell index is not valid!");
+return;
+}
     BluetoothDeviceContentItem *item = qobject_cast<BluetoothDeviceContentItem *>(cell);
     if (!item) {
         return;
