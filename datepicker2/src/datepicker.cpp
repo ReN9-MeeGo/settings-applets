@@ -39,6 +39,8 @@ class MonthGridWidget;
 
 class DatePickerPrivate    // sizeof 0xd0
 {
+    Q_DECLARE_PUBLIC(DatePicker)
+
 public:
     DatePickerPrivate(DatePicker *q, const QDate &date, const MCalendar &calendar, bool markToday);
     virtual ~DatePickerPrivate();
@@ -188,7 +190,7 @@ private:
         QDate firstDate = d->firstVisibleDate(m_date);
         QDate date = firstDate;
 
-        if (d->weekNumbersVisible && d->orientation() == M::Portrait) {
+        if (d->weekNumbersVisible && d->orientation() == M::Landscape) {
             painter->setFont(style->weekNumberFont());
             painter->setPen(style->weekNumberColor());
             QRect rect(0, d->dayNameCellHeight(), style->weekNumberCellWidth(), cellHeight);
@@ -523,32 +525,33 @@ DatePickerPrivate::~DatePickerPrivate()
 
 void DatePickerPrivate::init()
 {
-    MonthGridWidget *first = new MonthGridWidget(q_ptr, this);
-    MonthGridWidget *second = new MonthGridWidget(q_ptr, this);
+    Q_Q(DatePicker);
+    MonthGridWidget *first = new MonthGridWidget(q, this);
+    MonthGridWidget *second = new MonthGridWidget(q, this);
     monthWidgets.append(first);
     monthWidgets.append(second);
     canvas = new ScrollCanvas(monthWidgets, 0, NULL, NULL);
 
-    QGraphicsGridLayout *layout = new QGraphicsGridLayout(q_ptr);
+    QGraphicsGridLayout *layout = new QGraphicsGridLayout(q);
     layout->setContentsMargins(0, 0, 0, 0);
     layout->setSpacing(0);
-    q_ptr->setLayout(layout);
+    q->setLayout(layout);
     layout->addItem(canvas, 0, 0);
 
-    QObject::connect(canvas, SIGNAL(scrollingStarted()), q_ptr, SLOT(scrollingStarted()));
-    QObject::connect(canvas, SIGNAL(scrollingStopped()), q_ptr, SLOT(scrollingStopped()));
-    QObject::connect(canvas, SIGNAL(itemAboutToReappear(QGraphicsWidget*, bool)), q_ptr,
+    QObject::connect(canvas, SIGNAL(scrollingStarted()), q, SLOT(scrollingStarted()));
+    QObject::connect(canvas, SIGNAL(scrollingStopped()), q, SLOT(scrollingStopped()));
+    QObject::connect(canvas, SIGNAL(itemAboutToReappear(QGraphicsWidget*, bool)), q,
                      SLOT(itemAboutToReappear(QGraphicsWidget*, bool)));
-    QObject::connect(canvas, SIGNAL(mousePressed(QGraphicsSceneMouseEvent*)), q_ptr,
+    QObject::connect(canvas, SIGNAL(mousePressed(QGraphicsSceneMouseEvent*)), q,
                      SLOT(mousePressed(QGraphicsSceneMouseEvent*)));
-    QObject::connect(canvas, SIGNAL(mouseMoved(QGraphicsSceneMouseEvent*)), q_ptr,
+    QObject::connect(canvas, SIGNAL(mouseMoved(QGraphicsSceneMouseEvent*)), q,
                      SLOT(mouseMoved(QGraphicsSceneMouseEvent*)));
-    QObject::connect(canvas, SIGNAL(mouseReleased(QGraphicsSceneMouseEvent*)), q_ptr,
+    QObject::connect(canvas, SIGNAL(mouseReleased(QGraphicsSceneMouseEvent*)), q,
                      SLOT(mouseReleased(QGraphicsSceneMouseEvent*)));
-    QObject::connect(canvas, SIGNAL(panGestureRecognized()), q_ptr, SLOT(panGestureRecognized()));
-    QObject::connect(MApplication::activeWindow(), SIGNAL(orientationChanged(const M::Orientation&)), q_ptr,
+    QObject::connect(canvas, SIGNAL(panGestureRecognized()), q, SLOT(panGestureRecognized()));
+    QObject::connect(MApplication::activeWindow(), SIGNAL(orientationChanged(const M::Orientation&)), q,
                      SLOT(orientationChanged(const M::Orientation&)));
-    QObject::connect(&locale, SIGNAL(localeSettingsChanged ()), q_ptr, SLOT(flushCache()), Qt::UniqueConnection);
+    QObject::connect(&locale, SIGNAL(localeSettingsChanged ()), q, SLOT(flushCache()), Qt::UniqueConnection);
 
     readCalendarDefaults();
     updateGridSize(orientation());
@@ -590,60 +593,66 @@ M::Orientation DatePickerPrivate::orientation() const
 {
     if (MApplication::activeApplicationWindow() && MApplication::activeApplicationWindow()->sceneManager())
         return MApplication::activeApplicationWindow()->sceneManager()->orientation();
-    return M::Landscape;
+    return M::Portrait;
 }
 
 int DatePickerPrivate::dayNameCellHeight() const
 {
-    return weekDayNamesVisible ? q_ptr->style()->dayNameCellHeight() : 0;
+    Q_Q(const DatePicker);
+    return weekDayNamesVisible ? q->style()->dayNameCellHeight() : 0;
 }
 
 int DatePickerPrivate::leftOffset() const
 {
-    if (weekNumbersVisible && orientation() == M::Portrait)
-        return q_ptr->style()->weekNumberCellWidth();
-    return q_ptr->style()->leftOffset();
+    Q_Q(const DatePicker);
+    if (weekNumbersVisible && orientation() == M::Landscape)
+        return q->style()->weekNumberCellWidth();
+    return q->style()->leftOffset();
 }
 
 int DatePickerPrivate::cellHeight() const
 {
-    return q_ptr->style()->cellHeight();
+    Q_Q(const DatePicker);
+    return q->style()->cellHeight();
 }
 
 int DatePickerPrivate::cellWidth() const
 {
-    return q_ptr->style()->cellWidth();
+    Q_Q(const DatePicker);
+    return q->style()->cellWidth();
 }
 
 bool DatePickerPrivate::isInsideGrid(const QPoint &point) const
 {
     QGraphicsWidget *widget = canvas->centerItem();
     QPointF pos = canvas->mapToItem(widget, point);
-    return pos.x() >= leftOffset() && pos.x() < widget->size().width() && pos.y() >= dayNameCellHeight()
+    return leftOffset() <= pos.x() && pos.x() < widget->size().width() && dayNameCellHeight() <= pos.y()
            && pos.y() < widget->size().height();
 }
 
 void DatePickerPrivate::hideMagnifier()
 {
+    Q_Q(DatePicker);
     if (magnifier) {
         delete magnifier;
-        q_ptr->updateContent();
+        q->updateContent();
         canvas->setPanningEnabled(true);
     }
 }
 
 void DatePickerPrivate::showMagnifier(const QPoint &point, const QString &text)
 {
+    Q_Q(DatePicker);
     canvas->setPanningEnabled(false);
     if (!magnifier) {
-        magnifier = new MLabel(q_ptr);
-        magnifier->setStyleName(q_ptr->style()->magnifierStyle());
+        magnifier = new MLabel(q);
+        magnifier->setStyleName(q->style()->magnifierStyle());
         magnifier->setAlignment(Qt::AlignCenter);
     }
     magnifier->setText(text);
     int x = point.x() - magnifier->preferredSize().width() / 2;
     int y = point.y() - magnifier->preferredSize().height() - cellHeight() / 2;
-    magnifier->setPos(q_ptr->mapFromItem(canvas->centerItem(), QPointF(x, y)));
+    magnifier->setPos(q->mapFromItem(canvas->centerItem(), QPointF(x, y)));
 }
 
 QDate DatePickerPrivate::firstVisibleDate(const QDate &date) const
@@ -654,7 +663,8 @@ QDate DatePickerPrivate::firstVisibleDate(const QDate &date) const
     if (days <= 0)
         days += calendar.daysInWeek();
     first = first.addMonths(-1);
-    first.setDate(first.year(), first.month(), first.daysInMonth() + 1 - days);
+    int day = first.daysInMonth() + 1 - days;
+    first.setDate(first.year(), first.month(), day);
     return first;
 }
 
@@ -662,7 +672,8 @@ void DatePickerPrivate::notifyHighlighter()
 {
     if (highlighter) {
         QDate first = firstVisibleDate(currentMonth);
-        highlighter->visibleDatesChanged(first, first.addDays(calendar.daysInWeek() * 6));
+        QDate last = first.addDays(calendar.daysInWeek() * 6);
+        highlighter->visibleDatesChanged(first, last);
     }
 }
 
@@ -712,8 +723,9 @@ void DatePickerPrivate::updateGridSize(const M::Orientation &orientation)
 
 void DatePickerPrivate::readCalendarDefaults()
 {
+    Q_Q(DatePicker);
     MCalendar localeCalendar(locale);
-    q_ptr->setFirstDayOfWeek(localeCalendar.firstDayOfWeek());
+    q->setFirstDayOfWeek(localeCalendar.firstDayOfWeek());
     if (!workingDaysSet) {
         int days = 0;
         for (int day = 1; day < localeCalendar.daysInWeek() + 1; ++day) {
@@ -817,82 +829,97 @@ DatePicker::~DatePicker()
 
 int DatePicker::firstDayOfWeek() const
 {
-    return d_ptr->firstDayOfWeek;
+    Q_D(const DatePicker);
+    return d->firstDayOfWeek;
 }
 
 bool DatePicker::workingDay(int day) const
 {
-    return d_ptr->workingDays.testBit(day);
+    Q_D(const DatePicker);
+    return d->workingDays.testBit(day);
 }
 
 QDate DatePicker::selectedDay() const
 {
-    return d_ptr->selectedDay;
+    Q_D(const DatePicker);
+    return d->selectedDay;
 }
 
 bool DatePicker::weekDayNamesVisible()
 {
-    return d_ptr->weekDayNamesVisible;
+    Q_D(DatePicker);
+    return d->weekDayNamesVisible;
 }
 
 void DatePicker::setWeekDayNamesVisible(bool visible)
 {
-    d_ptr->weekDayNamesVisible = visible;
+    Q_D(DatePicker);
+    d->weekDayNamesVisible = visible;
 }
 
 bool DatePicker::weekNumbersVisible()
 {
-    return d_ptr->weekNumbersVisible;
+    Q_D(DatePicker);
+    return d->weekNumbersVisible;
 }
 
 void DatePicker::setWeekNumbersVisible(bool visible)
 {
-    d_ptr->weekNumbersVisible = visible;
+    Q_D(DatePicker);
+    d->weekNumbersVisible = visible;
 }
 
 void DatePicker::hideMonthDialog()
 {
-    if (d_ptr->monthSheet)
-        d_ptr->monthSheet->disappear();
+    Q_D(DatePicker);
+    if (d->monthSheet)
+        d->monthSheet->disappear();
 }
 
 void DatePicker::prevMonth()
 {
-    d_ptr->canvas->scrollHorizontally(true, true);
+    Q_D(DatePicker);
+    d->canvas->scrollHorizontally(true, true);
 }
 
 void DatePicker::nextMonth()
 {
-    d_ptr->canvas->scrollHorizontally(false, true);
+    Q_D(DatePicker);
+    d->canvas->scrollHorizontally(false, true);
 }
 
 void DatePicker::setHighlighter(DatePickerHighlighter *highlighter)
 {
-    d_ptr->highlighter = highlighter;
+    Q_D(DatePicker);
+    d->highlighter = highlighter;
     QTimer::singleShot(0, this, SLOT(delayedNotifyHighlighter()));
 }
 
 QDate DatePicker::currentMonth() const
 {
-    return QDate(d_ptr->currentMonth.year(), d_ptr->currentMonth.month(), 1);
+    Q_D(const DatePicker);
+    return QDate(d->currentMonth.year(), d->currentMonth.month(), 1);
 }
 
 QDate DatePicker::firstVisibleDate() const
 {
-    return d_ptr->firstVisibleDate(d_ptr->currentMonth);
+    Q_D(const DatePicker);
+    return d->firstVisibleDate(d->currentMonth);
 }
 
 void DatePicker::delayedUpdate()
 {
-    if (d_ptr->contentChanged) {
-        d_ptr->clearCenterWidget();
+    Q_D(DatePicker);
+    if (d->contentChanged) {
+        d->clearCenterWidget();
         update();
     }
 }
 
 void DatePicker::updateContent()
 {
-    d_ptr->contentChanged = true;
+    Q_D(DatePicker);
+    d->contentChanged = true;
     delayedUpdate();
 }
 
@@ -904,7 +931,8 @@ void DatePicker::resizeEvent(QGraphicsSceneResizeEvent *event)
 
 void DatePicker::setFirstDayOfWeek(int day)
 {
-    d_ptr->firstDayOfWeek = day;
+    Q_D(DatePicker);
+    d->firstDayOfWeek = day;
     updateContent();
 }
 
@@ -924,27 +952,30 @@ void DatePicker::monthSheetCanceled()
 
 void DatePicker::setLatestAllowedDay(int year, int month, int day)
 {
+    Q_D(DatePicker);
     QDate date(year, month, day);
     if (date.isValid())
-        d_ptr->latestDay = date;
+        d->latestDay = date;
 }
 
 void DatePicker::setEarliestAllowedDay(int year, int month, int day)
 {
+    Q_D(DatePicker);
     QDate date(year, month, day);
     if (date.isValid())
-        d_ptr->earliestDay = date;
+        d->earliestDay = date;
 }
 
 void DatePicker::setSelectedDay(const QDate &date)
 {
-    if (d_ptr->selectedDay == date)
+    Q_D(DatePicker);
+    if (d->selectedDay == date)
         return;
-    if (d_ptr->earliestDay.isValid() && date < d_ptr->earliestDay)
+    if (d->earliestDay.isValid() && date < d->earliestDay)
         return;
-    if (d_ptr->latestDay.isValid() && date > d_ptr->latestDay)
+    if (d->latestDay.isValid() && date > d->latestDay)
         return;
-    d_ptr->selectedDay = date;
+    d->selectedDay = date;
     updateContent();
 }
 
@@ -955,71 +986,80 @@ void DatePicker::setSelectedDay(int year, int month, int day)
 
 void DatePicker::panGestureRecognized()
 {
-    d_ptr->magnifierTimer.stop();
-    d_ptr->hideMagnifier();
+    Q_D(DatePicker);
+    d->magnifierTimer.stop();
+    d->hideMagnifier();
 }
 
 void DatePicker::magnifierTimerExpired()
 {
-    d_ptr->showMagnifier(d_ptr->pressedPoint, d_ptr->pressedText);
+    Q_D(DatePicker);
+    d->showMagnifier(d->pressedPoint, d->pressedText);
 }
 
 void DatePicker::delayedNotifyHighlighter()
 {
-    d_ptr->notifyHighlighter();
+    Q_D(DatePicker);
+    d->notifyHighlighter();
     updateContent();
 }
 
 void DatePicker::applyStyle()
 {
-    for (int i = 0; i < d_ptr->monthWidgets.count(); ++i)
-        static_cast<MonthGridWidget*>(d_ptr->monthWidgets[i])->applyStyle();
-    if (d_ptr->magnifier)
-        d_ptr->magnifier->setStyleName(style()->magnifierStyle());
+    Q_D(DatePicker);
+    for (int i = 0; i < d->monthWidgets.count(); ++i)
+        static_cast<MonthGridWidget*>(d->monthWidgets[i])->applyStyle();
+    if (d->magnifier)
+        d->magnifier->setStyleName(style()->magnifierStyle());
     MStylableWidget::applyStyle();
 }
 
 void DatePicker::scrollingStopped()
 {
-    d_ptr->scrolling = false;
-    for (int i = 0; i < d_ptr->monthWidgets.count(); ++i)
-        static_cast<MonthGridWidget*>(d_ptr->monthWidgets[i])->m_monthButton->setEnabled(true);
-    emit monthChanged(d_ptr->currentMonth.year(), d_ptr->currentMonth.month());
+    Q_D(DatePicker);
+    d->scrolling = false;
+    for (int i = 0; i < d->monthWidgets.count(); ++i)
+        static_cast<MonthGridWidget*>(d->monthWidgets[i])->m_monthButton->setEnabled(true);
+    emit monthChanged(d->currentMonth.year(), d->currentMonth.month());
     QTimer::singleShot(0, this, SLOT(delayedNotifyHighlighter()));
 }
 
 void DatePicker::scrollingStarted()
 {
-    d_ptr->scrolling = true;
-    d_ptr->magnifierTimer.stop();
-    d_ptr->hideMagnifier();
-    for (int i = 0; i < d_ptr->monthWidgets.count(); ++i)
-        static_cast<MonthGridWidget*>(d_ptr->monthWidgets[i])->m_monthButton->setEnabled(false);
+    Q_D(DatePicker);
+    d->scrolling = true;
+    d->magnifierTimer.stop();
+    d->hideMagnifier();
+    for (int i = 0; i < d->monthWidgets.count(); ++i)
+        static_cast<MonthGridWidget*>(d->monthWidgets[i])->m_monthButton->setEnabled(false);
 }
 
 void DatePicker::setWorkingDay(int day, bool working)
 {
-    d_ptr->setWorkingDay(day, working);
-    d_ptr->workingDaysSet = true;
+    Q_D(DatePicker);
+    d->setWorkingDay(day, working);
+    d->workingDaysSet = true;
     updateContent();
 }
 
 void DatePicker::setWorkingDays(int days)
 {
-    d_ptr->setWorkingDays(days);
-    d_ptr->workingDaysSet = true;
+    Q_D(DatePicker);
+    d->setWorkingDays(days);
+    d->workingDaysSet = true;
     updateContent();
 }
 
 void DatePicker::orientationChanged(const M::Orientation &orientation)
 {
-    d_ptr->updateGridSize(orientation);
+    Q_D(DatePicker);
+    d->updateGridSize(orientation);
     updateContent();
 }
 
 void DatePicker::mousePressed(QGraphicsSceneMouseEvent *event)
 {
-    DatePickerPrivate *d = d_ptr;
+    Q_D(DatePicker);
     QDate date = d->dateAtPoint(event->pos().toPoint());
     d->pressedPoint = d->centerPointForCell(d->pointToCell(event->pos().toPoint()));
     d->pressedText = d->dayText(date);
@@ -1030,7 +1070,7 @@ void DatePicker::mousePressed(QGraphicsSceneMouseEvent *event)
 
 void DatePicker::mouseMoved(QGraphicsSceneMouseEvent *event)
 {
-    DatePickerPrivate *d = d_ptr;
+    Q_D(DatePicker);
     d->magnifierTimer.stop();
     if (d->isInsideGrid(event->pos().toPoint())) {
         if (!d->scrolling && d->magnifierVisible()) {
@@ -1045,7 +1085,7 @@ void DatePicker::mouseMoved(QGraphicsSceneMouseEvent *event)
 
 void DatePicker::mouseReleased(QGraphicsSceneMouseEvent *event)
 {
-    DatePickerPrivate *d = d_ptr;
+    Q_D(DatePicker);
     d->magnifierTimer.stop();
     if (d->scrolling)
         return;
@@ -1076,7 +1116,7 @@ void DatePicker::mouseReleased(QGraphicsSceneMouseEvent *event)
 
 void DatePicker::monthButtonClicked()
 {
-    DatePickerPrivate *d = d_ptr;
+    Q_D(DatePicker);
     if (!monthDialog()->centralWidget()) {
         MBasicSheetHeader *header = new MBasicSheetHeader(d->monthSheet);
         header->setNegativeAction(new QAction(qtTrId("qtn_comm_cancel"), header));
@@ -1130,7 +1170,7 @@ void DatePicker::monthButtonClicked()
 
 void DatePicker::flushCache()
 {
-    DatePickerPrivate *d = d_ptr;
+    Q_D(DatePicker);
     if (!d)
         return;
     d->locale = MLocale();
@@ -1145,7 +1185,8 @@ void DatePicker::flushCache()
 
 void DatePicker::retranslateUi()
 {
-    if (d_ptr) {
+    Q_D(DatePicker);
+    if (d) {
         flushCache();
         updateContent();
     }
@@ -1153,7 +1194,7 @@ void DatePicker::retranslateUi()
 
 void DatePicker::scrollToDate(int year, int month, int day)
 {
-    DatePickerPrivate *d = d_ptr;
+    Q_D(DatePicker);
     if (d->scrolling)
         return;
     QDate date(year, month, day);
@@ -1202,7 +1243,7 @@ void DatePicker::monthSelected(const QModelIndex &index)
 
 void DatePicker::itemAboutToReappear(QGraphicsWidget *widget, bool fromLeft)
 {
-    DatePickerPrivate *d = d_ptr;
+    Q_D(DatePicker);
     int months = fromLeft ? -1 : 1;
     if (d->textDirection == Qt::RightToLeft)
         months = -months;

@@ -86,7 +86,7 @@ private slots:
     void delayedNotifyHighlighter();
 
 private:
-    friend class DatePickerPrivate;
+    Q_DECLARE_PRIVATE(DatePicker)
     friend class MonthGridWidget;
     friend class MonthGridDelegate;
 

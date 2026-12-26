@@ -75,13 +75,13 @@ void CallContainer::initCallWaiting()
 void CallContainer::removeCallWaiting()
 {
     TRACE;
-    if (m_callWaiting) {
+    if (!m_callWaiting) {
+        TRACE << "callWaiting not initialized. Network off?";
+    } else {
         m_policy->removeItem(m_callWaiting);
         m_callWaiting->setVisible(false);
         m_callWaiting->setSpinner(false);
         updateInitPhase(CallWaitingIndex);
-    } else {
-        TRACE << "callWaiting not initialized. Network off?";
     }
 }
 
@@ -178,9 +178,7 @@ void CallContainer::clirChanged()
 void CallContainer::updateInitPhase(CallContainer::WidgetIndex index)
 {
     TRACE << "widgets left " << m_initList.count();
-    int i = m_initList.indexOf(index);
-    if (i >= 0 && i < m_initList.count())
-        m_initList.removeAt(i);
+    m_initList.removeAt(m_initList.indexOf(index));
     if (m_initList.isEmpty())
         emit initDone();
 }

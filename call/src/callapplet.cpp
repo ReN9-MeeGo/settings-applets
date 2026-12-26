@@ -20,16 +20,20 @@ DcpWidget *CallApplet::constructWidget(int widgetId)
 {
     TRACE << widgetId;
     DcpWidget *widget;
-    if (widgetId == 1) {
+    switch (widgetId) {
+    case 1:
         if (!m_forwardingWidget)
             m_forwardingWidget = new ForwardingWidget();
         widget = m_forwardingWidget;
-    } else {
+        break;
+    default:
         if (!m_callWidget)
             m_callWidget = new CallWidget();
         widget = m_callWidget;
+        widgetId = 0;
+        break;
     }
-    widget->setReferer(widgetId == 1);
+    widget->setReferer(widgetId);
     return widget;
 }
 
