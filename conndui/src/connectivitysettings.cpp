@@ -121,9 +121,8 @@ QVariant ConnectivitySettingsPrivate::convertList(const QVariantList &list) cons
     if (list.isEmpty()) {
         return list;
     }
-    switch (list.at(0).type()) {
-    case QVariant::Int:
-    case QVariant::UInt: {
+    QVariant::Type type = list.at(0).type();
+    if (type == QVariant::Int || type == QVariant::UInt) {
         QByteArray bytes;
         foreach (QVariant value, list) {
             unsigned char byte = value.toInt();
@@ -133,8 +132,7 @@ QVariant ConnectivitySettingsPrivate::convertList(const QVariantList &list) cons
             bytes.append(byte);
         }
         return bytes;
-    }
-    case QVariant::String: {
+    } else if (type == QVariant::String) {
         QStringList strings;
         foreach (QVariant value, list) {
             if (value.type() != QVariant::String) {
@@ -144,9 +142,7 @@ QVariant ConnectivitySettingsPrivate::convertList(const QVariantList &list) cons
         }
         return strings;
     }
-    default:
-        return list;
-    }
+    return list;
 }
 
 void ConnectivitySettingsPrivate::notify(ConnSettingsType type, const char *, const char *key, ConnSettingsValue *,
@@ -154,7 +150,8 @@ void ConnectivitySettingsPrivate::notify(ConnSettingsType type, const char *, co
 {
     ConnectivitySettingsPrivate *d = static_cast<ConnectivitySettingsPrivate *>(userData);
     if (d && d->type == (ConnectivitySettings::Type)type) {
-        emit d->q_ptr->valueChanged(key);
+        QString changedKey(key);
+        emit d->q_ptr->valueChanged(changedKey);
     }
 }
 
@@ -201,6 +198,7 @@ bool ConnectivitySettings::idExists(const QString &id)
     return get(id).isValid();
 }
 
+// NONMATCHING: two stack slots are swapped, two shared tails split elsewhere (bisim equal)
 ConnectivitySettings::Error ConnectivitySettings::set(const QString &key, QVariant value)
 {
     if (!value.isValid()) {
@@ -208,19 +206,15 @@ ConnectivitySettings::Error ConnectivitySettings::set(const QString &key, QVaria
     }
 
     switch (value.type()) {
-    case QVariant::Bool:
-        return (Error)conn_settings_set_bool(d_ptr->context, key.toUtf8().constData(), value.toBool());
+    case QVariant::String:
+        return (Error)conn_settings_set_string(d_ptr->context, key.toUtf8().constData(),
+                                               value.toString().toUtf8().data());
     case QVariant::Int:
         return (Error)conn_settings_set_int(d_ptr->context, key.toUtf8().constData(), value.toInt());
     case QVariant::Double:
         return (Error)conn_settings_set_double(d_ptr->context, key.toUtf8().constData(), value.toDouble());
-    case QVariant::String:
-        return (Error)conn_settings_set_string(d_ptr->context, key.toUtf8().constData(),
-                                               value.toString().toUtf8().data());
-    case QVariant::ByteArray:
-        return (Error)conn_settings_set_byte_array(d_ptr->context, key.toUtf8().constData(),
-                                                   (unsigned char *)value.toByteArray().data(),
-                                                   value.toByteArray().size());
+    case QVariant::Bool:
+        return (Error)conn_settings_set_bool(d_ptr->context, key.toUtf8().constData(), value.toBool());
     case QVariant::StringList: {
         if (value.toStringList().isEmpty()) {
             return (Error)conn_settings_set_list(d_ptr->context, key.toUtf8().constData(), 0, 0,
@@ -244,6 +238,10 @@ ConnectivitySettings::Error ConnectivitySettings::set(const QString &key, QVaria
         delete[] list;
         return error;
     }
+    case QVariant::ByteArray:
+        return (Error)conn_settings_set_byte_array(d_ptr->context, key.toUtf8().constData(),
+                                                   (unsigned char *)value.toByteArray().data(),
+                                                   value.toByteArray().size());
     case QVariant::List: {
         QVariantList values = value.toList();
         if (values.count() > 0) {

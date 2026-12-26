@@ -268,6 +268,7 @@ QVariant PropertyEditorManagerPrivate::value(const QString &property) const
     return properties.value(property);
 }
 
+// NONMATCHING: other registers (bisim equal)
 void PropertyEditorManagerPrivate::setValue(const QString &property, const QVariant &value)
 {
     QVariant newValue = value;

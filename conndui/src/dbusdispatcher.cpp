@@ -222,7 +222,6 @@ static bool appendVariantToDBusMessage(const QVariant& argument,
             {
             QVariantList variantList = argument.toList();
             bool constantList = constantVariantList(variantList);
-            DBusMessageIter array_iter;
 
             // List is mapped either as an DBUS array (all items same type)
             // DBUS struct (variable types) depending on constantList

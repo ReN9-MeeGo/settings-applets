@@ -65,9 +65,10 @@ void DialogHelperWidgetPrivate::invert(QGraphicsItem *item)
     }
 }
 
+// NONMATCHING: the blocks are in another order (bisim equal)
 bool DialogHelperWidgetPrivate::hasInvertedStyle(const QString &styleName)
 {
-    return styleName.length() > 0 && !styleName.endsWith("Inverted") && !styleName.endsWith("Spacer")
+    return !styleName.isEmpty() && !styleName.endsWith("Inverted") && !styleName.endsWith("Spacer")
         && !styleName.endsWith("Bar") && !styleName.endsWith("Icon") && !styleName.endsWith("Thumbnail");
 }
 
