@@ -206,6 +206,7 @@ void ActionQueue::doClirCheckCompleted(CellularIfConstants::ClirStatus s, Cellul
     }
 }
 
+// NONMATCHING: two stack slots of the traces are swapped; bisim says equal
 void ActionQueue::processQueue()
 {
     TRACE << ">>>>>>>> count:" << m_queue.count() << m_current.type << canUpdate();
