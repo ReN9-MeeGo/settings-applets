@@ -1,25 +1,20 @@
 #ifndef DISPLAYLANGITEM_H
 #define DISPLAYLANGITEM_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <MBasicListItem>
 
-class QGraphicsItem;
-class QGraphicsLayout;
-
+//! A language in the list.
 class DisplayLangItem : public MBasicListItem    // sizeof 0x20
 {
     Q_OBJECT
 
 public:
-    explicit DisplayLangItem(QGraphicsItem *);
+    explicit DisplayLangItem(QGraphicsItem *parent = 0);
     virtual ~DisplayLangItem();
+
+protected:
     virtual QGraphicsLayout *createLayout();
     virtual void clearLayout();
-
-private:
-    // members: see notes
 };
 
 #endif

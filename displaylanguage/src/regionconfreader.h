@@ -1,17 +1,13 @@
 #ifndef REGIONCONFREADER_H
 #define REGIONCONFREADER_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
+#include <QStringList>
 
-
+//! Reads the codes of the regions that the system supports.
 class RegionConfReader
 {
-
 public:
-    void availableRegions();    // ?
-
-private:
-    // members: see notes
+    QStringList availableRegions();
 };
 
 #endif
