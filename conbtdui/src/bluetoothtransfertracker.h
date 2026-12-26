@@ -36,13 +36,13 @@ public slots:
 
 public:
     void setFileState(const QString &file, BluetoothTransferTracker::State state);
-    void addFile(const QString &file, const QString &mimeType, const QString &name);
-    static QString filePath(const QString &file);
+    void addFile(const QString &file, const QString &mimeType, const QString &uri);
+    QString filePath(const QString &file);
     State transferState(const QString &file) const;
     static QString filePath(const QString &name, const QString &mimeType);
     QStringList files() const;
     int calculateMedianSpeed(int speed);
-    void setTargetName(const QString &name);
+    void setTargetName(const QString &targetName);
     void setNfcTransfer(bool nfcTransfer);
     QString targetName() const;
 

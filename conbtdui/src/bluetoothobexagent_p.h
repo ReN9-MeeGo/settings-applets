@@ -45,10 +45,9 @@ public:
     QVariant transferProperty(const QDBusObjectPath &transfer, const QString &name);
     QString uniqueFileName(const QString &name, const QString &mimeType);
 
-private:
-    Q_DECLARE_PUBLIC(BluetoothObexAgent)
+public:
     BluetoothObexAgent::Type type;                                    // 0x8
-    BluetoothObexAgent *q_ptr;                                        // 0xc
+    BluetoothObexAgent *agent;                                        // 0xc
     QString path;                                                     // 0x10
     QString remoteDeviceAddress;                                      // 0x14
     QString fileName;                                                 // 0x18

@@ -17,46 +17,43 @@ namespace ConnUi {
 
 void BluetoothObexAgent::registerToObexService()
 {
-    Q_D(BluetoothObexAgent);
-
     QDBusServiceWatcher *watcher = new QDBusServiceWatcher("org.openobex", QDBusConnection::sessionBus());
     watcher->setParent(this);
-    connect(watcher, SIGNAL(serviceRegistered(QString)), d, SLOT(obexServiceRegistered(QString)));
-    connect(watcher, SIGNAL(serviceUnregistered(QString)), d, SLOT(obexServiceUnregistered(QString)));
+    connect(watcher, SIGNAL(serviceRegistered(QString)), d_ptr, SLOT(obexServiceRegistered(QString)));
+    connect(watcher, SIGNAL(serviceUnregistered(QString)), d_ptr, SLOT(obexServiceUnregistered(QString)));
 
-    if (QDBusConnection::sessionBus().interface()->isServiceRegistered("org.openobex")) {
-        d->obexServiceRegistered("org.openobex");
+    QDBusConnectionInterface *interface = QDBusConnection::sessionBus().interface();
+    if (!interface->isServiceRegistered("org.openobex")) {
+        d_ptr->obexServiceUnregistered("org.openobex");
     } else {
-        d->obexServiceUnregistered("org.openobex");
+        d_ptr->obexServiceRegistered("org.openobex");
     }
 }
 
 void BluetoothObexAgentPrivate::obexServiceRegistered(const QString &service)
 {
-    Q_Q(BluetoothObexAgent);
-
     if (service == "org.openobex") {
         delete obexManager;
-        obexManager = new QDBusInterface("org.openobex", "/", "org.openobex.Manager", QDBusConnection::sessionBus());
-        if (obexManager->isValid()) {
-            QDBusReply<void> reply = obexManager->call("RegisterAgent", qVariantFromValue(QDBusObjectPath(q->path())));
-            if (!reply.isValid()) {
-                qWarning() << "BluetoothObexAgentPrivate: dbus error: " << reply.error();
-            } else {
-                emit q->serviceRegistered();
-            }
-        } else {
+        obexManager =
+            new QDBusInterface("org.openobex", "/", "org.openobex.Manager", QDBusConnection::sessionBus());
+        if (!obexManager->isValid()) {
             qWarning("BluetoothObexAgentPrivate: obexManager is not valid!");
+            return;
+        }
+        QDBusReply<void> reply =
+            obexManager->call("RegisterAgent", qVariantFromValue(QDBusObjectPath(agent->path())));
+        if (!reply.isValid()) {
+            qWarning() << "BluetoothObexAgentPrivate: dbus error: " << reply.error();
+        } else {
+            emit agent->serviceRegistered();
         }
     }
 }
 
 BluetoothObexAgentPrivate::~BluetoothObexAgentPrivate()
 {
-    Q_Q(BluetoothObexAgent);
-
     if (obexManager) {
-        QDBusObjectPath agentPath(q->path());
+        QDBusObjectPath agentPath(agent->path());
         QDBusReply<void> reply = obexManager->call("UnregisterAgent", qVariantFromValue(agentPath));
         if (!reply.isValid()) {
             qWarning() << "BluetoothObexAgentPrivate: DBus error when unregistering obexd agent:" << reply.error();
@@ -66,8 +63,6 @@ BluetoothObexAgentPrivate::~BluetoothObexAgentPrivate()
 
 QString BluetoothObexAgentPrivate::Authorize(const QDBusObjectPath &transfer, const QString &btAddress, const QString &name, const QString &type, int length, int time, const QDBusMessage &dbusMessage)
 {
-    Q_Q(BluetoothObexAgent);
-
     QString fileType = type;
     if (fileType.isEmpty()) {
         fileType = MimeTypeResolver::mimeTypeForFilePath(name);
@@ -79,51 +74,43 @@ QString BluetoothObexAgentPrivate::Authorize(const QDBusObjectPath &transfer, co
     transfers.append(transfer.path());
     currentTransfer = transfer;
     canceled = false;
-    emit q->authorizationRequested(transfer.path(), fileName, fileType, length, time);
+    emit agent->authorizationRequested(transfer.path(), fileName, fileType, length, time);
     return QString();
 }
 
 void BluetoothObexAgentPrivate::Complete(const QDBusObjectPath &transfer)
 {
-    Q_Q(BluetoothObexAgent);
-
     removeTransfer(transfer);
-    emit q->complete(transfer.path());
+    emit agent->complete(transfer.path());
 }
 
 void BluetoothObexAgentPrivate::Error(const QDBusObjectPath &transfer, const QString &message)
 {
-    Q_Q(BluetoothObexAgent);
-
     removeTransfer(transfer);
-    emit q->error(transfer.path(), message);
+    emit agent->error(transfer.path(), message);
 }
 
 void BluetoothObexAgentPrivate::transferCompleted(const QDBusObjectPath &transfer, bool success)
 {
-    Q_Q(BluetoothObexAgent);
-
     QDBusConnection::sessionBus().disconnect("", transfer.path(), "org.openobex.Transfer", "Progress", "ii", this, SLOT(transferProgress(int, int)));
     removeTransfer(transfer);
     if (success) {
-        emit q->complete(transfer.path());
+        emit agent->complete(transfer.path());
     } else if (canceled) {
-        emit q->error(transfer.path(), "Transfer canceled");
+        emit agent->error(transfer.path(), "Transfer canceled");
     } else {
-        emit q->error(transfer.path(), "Transfer completed unsuccessfully");
+        emit agent->error(transfer.path(), "Transfer completed unsuccessfully");
     }
 }
 
 void BluetoothObexAgentPrivate::obexServiceUnregistered(const QString &service)
 {
-    Q_Q(BluetoothObexAgent);
-
     if (service == "org.openobex") {
         if (!currentTransfer.path().isEmpty()) {
-            emit q->error(currentTransfer.path(), "");
+            emit agent->error(currentTransfer.path(), "");
             removeTransfer(currentTransfer);
         }
-        emit q->serviceUnregistered();
+        emit agent->serviceUnregistered();
 
         QDBusReply<void> reply = QDBusConnection::sessionBus().interface()->startService("org.openobex");
         if (!reply.isValid()) {
@@ -134,32 +121,28 @@ void BluetoothObexAgentPrivate::obexServiceUnregistered(const QString &service)
 
 void BluetoothObexAgent::rejectTransfer(const QString &transfer)
 {
-    Q_D(BluetoothObexAgent);
-
     QDBusObjectPath transferPath(transfer);
-    QDBusMessage request = d->requests.take(transferPath);
-    if (request.type() != QDBusMessage::InvalidMessage) {
-        QDBusMessage reply = request.createErrorReply("org.openobex.Error.Rejected", "");
-        QDBusConnection::sessionBus().send(reply);
-        d->removeTransfer(transferPath);
-    } else {
+    QDBusMessage request = d_ptr->requests.take(transferPath);
+    if (request.type() == QDBusMessage::InvalidMessage) {
         qWarning("Invalid request for transfer '%s'", transfer.toUtf8().constData());
+        return;
     }
+    QDBusMessage reply = request.createErrorReply("org.openobex.Error.Rejected", "");
+    QDBusConnection::sessionBus().send(reply);
+    d_ptr->removeTransfer(transferPath);
 }
 
 void BluetoothObexAgent::cancelTransfer(const QString &transfer)
 {
-    Q_D(BluetoothObexAgent);
-
     QDBusObjectPath transferPath(transfer);
-    QDBusMessage request = d->requests.take(transferPath);
+    QDBusMessage request = d_ptr->requests.take(transferPath);
     if (request.type() != QDBusMessage::InvalidMessage) {
         QDBusMessage reply = request.createErrorReply("org.openobex.Error.Canceled", "");
         QDBusConnection::sessionBus().send(reply);
-        d->removeTransfer(transferPath);
+        d_ptr->removeTransfer(transferPath);
     } else {
-        d->canceled = true;
-        QDBusInterface interface(d->transfers.contains(transfer) ? "org.openobex" : "org.openobex.client", transfer, "org.openobex.Transfer", QDBusConnection::sessionBus());
+        d_ptr->canceled = true;
+        QDBusInterface interface(d_ptr->transfers.contains(transfer) ? "org.openobex" : "org.openobex.client", transfer, "org.openobex.Transfer");
         QDBusReply<void> reply = interface.call("Cancel");
         if (!reply.isValid()) {
             qWarning("%s returned error '%s': %s", "Cancel", reply.error().name().toUtf8().data(), reply.error().message().toUtf8().data());
@@ -180,46 +163,40 @@ void BluetoothObexAgentPrivate::removeTransfer(const QDBusObjectPath &transfer)
 
 void BluetoothObexAgent::authorizeTransfer(const QString &transfer, const QString &fileName)
 {
-    Q_D(BluetoothObexAgent);
-
     QDBusObjectPath transferPath(transfer);
-    QDBusMessage request = d->requests.take(transferPath);
-    if (request.type() != QDBusMessage::InvalidMessage) {
-        QDBusMessage reply = request.createReply();
-        reply << fileName;
-        QDBusConnection::sessionBus().send(reply);
-        d->properties.remove(transferPath);
-        d->requests.remove(transferPath);
-    } else {
+    QDBusMessage request = d_ptr->requests.take(transferPath);
+    if (request.type() == QDBusMessage::InvalidMessage) {
         qWarning("Invalid request for transfer '%s'", transfer.toUtf8().constData());
+        return;
     }
+    QDBusMessage reply = request.createReply();
+    reply << fileName;
+    QDBusConnection::sessionBus().send(reply);
+    d_ptr->properties.remove(transferPath);
+    d_ptr->requests.remove(transferPath);
 }
 
 QString BluetoothObexAgentPrivate::Request(const QDBusObjectPath &transfer, const QDBusMessage &dbusMessage)
 {
-    Q_Q(BluetoothObexAgent);
-
     QString name = transferProperty(transfer, "Filename").toString();
     qulonglong size = transferProperty(transfer, "Size").toULongLong();
     dbusMessage.setDelayedReply(true);
     requests.insert(transfer, dbusMessage);
-    emit q->authorizationRequested(transfer.path(), name, "", size, 0);
+    emit agent->authorizationRequested(transfer.path(), name, "", size, 0);
     return QString();
 }
 
 void BluetoothObexAgentPrivate::Progress(const QDBusObjectPath &transfer, qulonglong transferred)
 {
-    Q_Q(BluetoothObexAgent);
-
     qulonglong size = transferProperty(transfer, "Size").toULongLong();
-    emit q->progress(transfer.path(), transferred, size);
+    emit agent->progress(transfer.path(), transferred, size);
 }
 
 QVariant BluetoothObexAgentPrivate::transferProperty(const QDBusObjectPath &transfer, const QString &name)
 {
     QMap<QString, QVariant> values = properties[transfer];
     if (values.isEmpty()) {
-        QDBusInterface interface("org.openobex.client", transfer.path(), "org.openobex.Transfer", QDBusConnection::sessionBus());
+        QDBusInterface interface("org.openobex.client", transfer.path(), "org.openobex.Transfer");
         if (!interface.isValid()) {
             qWarning("Unable to find transfer with path '%s'", transfer.path().toUtf8().constData());
             return QVariant();
@@ -247,7 +224,7 @@ BluetoothObexAgent::BluetoothObexAgent(BluetoothObexAgent::Type type, QObject *p
 BluetoothObexAgentPrivate::BluetoothObexAgentPrivate(BluetoothObexAgent::Type type, BluetoothObexAgent *parent)
     : QDBusAbstractAdaptor(parent),
       type(type),
-      q_ptr(parent),
+      agent(parent),
       obexManager(0),
       canceled(false)
 {
@@ -268,14 +245,12 @@ BluetoothObexAgentPrivate::BluetoothObexAgentPrivate(BluetoothObexAgent::Type ty
 
 void BluetoothObexAgentPrivate::transferProgress(int total, int transfered)
 {
-    Q_Q(BluetoothObexAgent);
-
-    if (q->calledFromDBus()) {
-        QString transfer = q->message().path();
-        emit q->progress(transfer, transfered, total);
-    } else {
+    if (!agent->calledFromDBus()) {
         qWarning("BluetoothObexAgentPrivate::transferProgress() was called outside DBus!");
+        return;
     }
+    QString transfer = agent->message().path();
+    emit agent->progress(transfer, transfered, total);
 }
 
 void BluetoothObexAgentPrivate::transferStarted(const QDBusObjectPath &transfer)
@@ -297,11 +272,9 @@ QString BluetoothObexAgentPrivate::uniqueFileName(const QString &name, const QSt
     QString directory = info.absolutePath();
     QString baseName = info.baseName();
     QString suffix = info.completeSuffix();
-    int i = 1;
-    while (info.exists()) {
+    for (int i = 1; info.exists(); ++i) {
         uniqueName = baseName % QString("_%1.").arg(i) % suffix;
         path = BluetoothTransferTracker::filePath(directory % "/" % uniqueName, mimeType);
-        ++i;
         info = QFileInfo(path);
     }
     return uniqueName;
@@ -309,9 +282,7 @@ QString BluetoothObexAgentPrivate::uniqueFileName(const QString &name, const QSt
 
 void BluetoothObexAgentPrivate::Cancel()
 {
-    Q_Q(BluetoothObexAgent);
-
-    emit q->cancel();
+    emit agent->cancel();
 }
 
 BluetoothObexAgent::~BluetoothObexAgent()
