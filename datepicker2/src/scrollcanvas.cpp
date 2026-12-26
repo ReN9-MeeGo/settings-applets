@@ -10,12 +10,6 @@
 #include <QPanGesture>
 #include "scrollcanvas_p.h"
 
-void ScrollCanvas::scrollWidget(int index, QPointF pos)
-{
-    Q_D(ScrollCanvas);
-    d->widgets[index]->setPos(pos);
-}
-
 ScrollCanvasPrivate::~ScrollCanvasPrivate()
 {
     delete engine;
@@ -63,17 +57,17 @@ void ScrollCanvas::mousePressEvent(QGraphicsSceneMouseEvent *event)
     emit mousePressed(event);
 }
 
-void ScrollCanvas::mouseReleaseEvent(QGraphicsSceneMouseEvent *event)
+void LinearPanningEngine::valueChanged(qreal value)
+{
+    emit updatePosition((m_startPos + value * (m_endPos - m_startPos)).toPoint());
+}
+
+void ScrollCanvas::updatePosition(const QPointF &pos)
 {
     Q_D(ScrollCanvas);
-    if (!d->pressPos.isNull()) {
-        if (!physics()->inMotion()) {
-            QPointF pos = centerItem()->mapFromScene(d->pressPos);
-            emit tapped(pos.toPoint());
-        }
-        d->pressPos = QPoint();
-    }
-    emit mouseReleased(event);
+    QPointF newPos = pos;
+    newPos.setX(newPos.x() + d->position.x());
+    updatePosition2(newPos);
 }
 
 void ScrollCanvas::updatePosition2(const QPointF &pos)
@@ -111,18 +105,29 @@ void ScrollCanvas::updatePosition2(const QPointF &pos)
     emit scrollingInProgress();
 }
 
+void ScrollCanvas::mouseReleaseEvent(QGraphicsSceneMouseEvent *event)
+{
+    Q_D(ScrollCanvas);
+    if (!d->pressPos.isNull()) {
+        if (!physics()->inMotion()) {
+            QPointF pos = centerItem()->mapFromScene(d->pressPos);
+            emit tapped(pos.toPoint());
+        }
+        d->pressPos = QPoint();
+    }
+    emit mouseReleased(event);
+}
+
 QGraphicsWidget *ScrollCanvas::centerItem()
 {
     Q_D(ScrollCanvas);
     return d->widgets[d->centerIndex()];
 }
 
-void ScrollCanvas::updatePosition(const QPointF &pos)
+void ScrollCanvas::scrollWidget(int index, QPointF pos)
 {
     Q_D(ScrollCanvas);
-    QPointF newPos = pos;
-    newPos.setX(newPos.x() + d->position.x());
-    updatePosition2(newPos);
+    d->widgets[index]->setPos(pos);
 }
 
 LinearPanningEngine::LinearPanningEngine() :
@@ -132,11 +137,6 @@ LinearPanningEngine::LinearPanningEngine() :
     m_timeLine->setUpdateInterval(16);
     connect(m_timeLine, SIGNAL(valueChanged(qreal)), this, SLOT(valueChanged(qreal)));
     connect(m_timeLine, SIGNAL(stateChanged(QTimeLine::State)), this, SLOT(stateChanged(QTimeLine::State)));
-}
-
-void LinearPanningEngine::valueChanged(qreal value)
-{
-    emit updatePosition((m_startPos + value * (m_endPos - m_startPos)).toPoint());
 }
 
 LinearPanningEngine::~LinearPanningEngine()

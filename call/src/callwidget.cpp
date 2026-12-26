@@ -14,39 +14,6 @@
 #include "drilldownlistitem.h"
 #include "infowidget.h"
 
-void CallWidget::updateContainers(SimChecker::Status s)
-{
-    TRACE << "New status:" << s << "old:" << m_status;
-    SimChecker::Status old = m_status;
-    if (s == old)
-        return;
-    m_status = s;
-    // counts up while it removes, so every other item stays
-    for (int i = 2; i < m_policy->count(); i++) {
-        QGraphicsLayoutItem *item = m_policy->itemAt(i);
-        m_policy->removeItem(item);
-        item->graphicsItem()->setVisible(false);
-    }
-    if (s == SimChecker::Ready) {
-        doInitStarted();
-        updateCallContainer();
-    } else {
-        if (s == SimChecker::CodeRequired || s == SimChecker::SimLocked) {
-            m_policy->addItem(simItem());
-            simItem()->setVisible(true);
-        } else {
-            m_policy->addItem(infoWidget());
-            infoWidget()->setVisible(true);
-        }
-        if (m_callContainer)
-            m_callContainer->dismissClirWidget();
-        m_actions->reset();
-        changeWidget(0);
-        emit initFinished();
-    }
-    retranslateUi();
-}
-
 void CallWidget::doInitStarted()
 {
     TRACE;
@@ -59,23 +26,6 @@ void CallWidget::doWaitingActivateComplete(bool success)
 {
     TRACE;
     setCallWaiting(success);
-}
-
-void CallWidget::barringPressed()
-{
-    TRACE;
-    changeWidget(2);
-}
-
-void CallWidget::pinQueryDone(bool ok)
-{
-    TRACE << ok;
-}
-
-void CallWidget::doWaitingCancelComplete(bool success)
-{
-    TRACE;
-    setCallWaiting(!success);
 }
 
 void CallWidget::activateSimPressed()
@@ -92,10 +42,14 @@ void CallWidget::activateSimPressed()
         qWarning() << Q_FUNC_INFO << "No interface to PIN query!";
 }
 
-void CallWidget::doCallWidgetToggled(bool state)
+void CallWidget::initCellularIf()
 {
-    TRACE;
-    m_actions->setWaiting(state);
+    m_actions->initCellularIf();
+}
+
+void CallWidget::pinQueryDone(bool ok)
+{
+    TRACE << ok;
 }
 
 void CallWidget::updateCallContainer()
@@ -117,6 +71,12 @@ void CallWidget::updateCallContainer()
     emit initContainers();
 }
 
+void CallWidget::doCallWidgetToggled(bool state)
+{
+    TRACE;
+    m_actions->setWaiting(state);
+}
+
 void CallWidget::doWaitingCheckComplete(bool active, bool success)
 {
     TRACE << active << success;
@@ -127,6 +87,28 @@ void CallWidget::doWaitingCheckComplete(bool active, bool success)
     if (!success)
         WARNING << "Check failed!! Show call waiting anyway, just mark as" << active;
     m_callContainer->toggleCallWaiting(active);
+}
+
+QString CallWidget::infoText()
+{
+    QString text = "";
+    switch (m_status) {
+    case SimChecker::Rejected:
+    case SimChecker::NotReady:
+        text = qtTrId(DcpCall::SimErrorText);
+        break;
+    case SimChecker::NoSim:
+        text = qtTrId(DcpCall::NoSimInfo);
+        break;
+    case SimChecker::Offline:
+        text = qtTrId(DcpCall::FlightModeText);
+        break;
+    case SimChecker::CodeRequired:
+    case SimChecker::Ready:
+    case SimChecker::SimLocked:
+        break;
+    }
+    return text;
 }
 
 CallWidget::CallWidget(QGraphicsWidget *parent) :
@@ -163,39 +145,10 @@ CallWidget::CallWidget(QGraphicsWidget *parent) :
             this, SLOT(updateContainers(SimChecker::Status)), Qt::QueuedConnection);
 }
 
-void CallWidget::setCallWaiting(bool active)
+void CallWidget::doWaitingCancelComplete(bool success)
 {
     TRACE;
-    if (m_callContainer)
-        m_callContainer->toggleCallWaiting(active);
-}
-
-void CallWidget::forwardingPressed()
-{
-    TRACE;
-    changeWidget(1);
-}
-
-QString CallWidget::infoText()
-{
-    QString text = "";
-    switch (m_status) {
-    case SimChecker::Rejected:
-    case SimChecker::NotReady:
-        text = qtTrId(DcpCall::SimErrorText);
-        break;
-    case SimChecker::NoSim:
-        text = qtTrId(DcpCall::NoSimInfo);
-        break;
-    case SimChecker::Offline:
-        text = qtTrId(DcpCall::FlightModeText);
-        break;
-    case SimChecker::CodeRequired:
-    case SimChecker::Ready:
-    case SimChecker::SimLocked:
-        break;
-    }
-    return text;
+    setCallWaiting(!success);
 }
 
 MWidget *CallWidget::simItem()
@@ -207,6 +160,46 @@ MWidget *CallWidget::simItem()
         connect(m_simItem, SIGNAL(clicked()), this, SLOT(activateSimPressed()));
     }
     return m_simItem;
+}
+
+void CallWidget::updateContainers(SimChecker::Status s)
+{
+    TRACE << "New status:" << s << "old:" << m_status;
+    SimChecker::Status old = m_status;
+    if (s == old)
+        return;
+    m_status = s;
+    // counts up while it removes, so every other item stays
+    for (int i = 2; i < m_policy->count(); i++) {
+        QGraphicsLayoutItem *item = m_policy->itemAt(i);
+        m_policy->removeItem(item);
+        item->graphicsItem()->setVisible(false);
+    }
+    if (s == SimChecker::Ready) {
+        doInitStarted();
+        updateCallContainer();
+    } else {
+        if (s == SimChecker::CodeRequired || s == SimChecker::SimLocked) {
+            m_policy->addItem(simItem());
+            simItem()->setVisible(true);
+        } else {
+            m_policy->addItem(infoWidget());
+            infoWidget()->setVisible(true);
+        }
+        if (m_callContainer)
+            m_callContainer->dismissClirWidget();
+        m_actions->reset();
+        changeWidget(0);
+        emit initFinished();
+    }
+    retranslateUi();
+}
+
+void CallWidget::setCallWaiting(bool active)
+{
+    TRACE;
+    if (m_callContainer)
+        m_callContainer->toggleCallWaiting(active);
 }
 
 void CallWidget::initActions()
@@ -229,6 +222,27 @@ void CallWidget::doInitFinished()
     m_initRunning = false;
 }
 
+void CallWidget::retranslateUi()
+{
+    m_header->setText(qtTrId(DcpCall::CallText));
+    if (m_simItem)
+        m_simItem->setTitle(qtTrId(DcpCall::ActivateSimText));
+    if (m_infoWidget)
+        m_infoWidget->setText(infoText());
+}
+
+void CallWidget::barringPressed()
+{
+    TRACE;
+    changeWidget(2);
+}
+
+void CallWidget::forwardingPressed()
+{
+    TRACE;
+    changeWidget(1);
+}
+
 MWidget *CallWidget::infoWidget()
 {
     TRACE;
@@ -237,18 +251,4 @@ MWidget *CallWidget::infoWidget()
         m_infoWidget->setObjectName("CallInfoWidget");
     }
     return m_infoWidget;
-}
-
-void CallWidget::initCellularIf()
-{
-    m_actions->initCellularIf();
-}
-
-void CallWidget::retranslateUi()
-{
-    m_header->setText(qtTrId(DcpCall::CallText));
-    if (m_simItem)
-        m_simItem->setTitle(qtTrId(DcpCall::ActivateSimText));
-    if (m_infoWidget)
-        m_infoWidget->setText(infoText());
 }
