@@ -7,3 +7,5 @@ MOC_START := 0x149e4
 XFLAGS := -fvisibility=hidden -fvisibility-inlines-hidden
 RPATH := /usr/lib
 XDEFS := '-DM_LIBRARY_NAME="liblocksettingsui"'
+# devicelockif.h of the SDK includes <devicelock.h>
+XINC = -I$(I)/devicelock

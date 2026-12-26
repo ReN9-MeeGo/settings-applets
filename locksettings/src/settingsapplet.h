@@ -1,21 +1,32 @@
 #ifndef SETTINGSAPPLET_H
 #define SETTINGSAPPLET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <DcpAppletIf>
+#include <QList>
 #include <QObject>
+#include <QPointer>
+#include <QVector>
 
-class SettingsApplet : public QObject, public DcpAppletIf
+class DcpBrief;
+class DcpStylableWidget;
+class MAction;
+class RemotePluginInterface;
+
+class SettingsApplet : public QObject, public DcpAppletIf    // sizeof 0x14
 {
     Q_OBJECT
     Q_INTERFACES(DcpAppletIf)
 
 public:
     virtual ~SettingsApplet();
+    virtual void init();
+    virtual DcpStylableWidget *constructStylableWidget(int widgetId);
+    virtual QVector<MAction *> viewMenuItems();
+    virtual DcpBrief *constructBrief(int partId);
 
 private:
-    // members: see notes
+    QPointer<DcpStylableWidget> m_widget;    // 0xc
+    QList<RemotePluginInterface *> m_plugins;    // 0x10
 };
 
 #endif
