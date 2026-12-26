@@ -1,35 +1,40 @@
 #ifndef INTERNETACCESSPOINTFACTORY_P_H
 #define INTERNETACCESSPOINTFACTORY_P_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
+#include <QHash>
 #include <QObject>
 #include <QString>
+#include "internetaccesspoint.h"
 
-class InternetAccessPointTypeInterface;
+class QDBusServiceWatcher;
 
 namespace ConnUi {
 
-class InternetAccessPoint;
+class InternetAccessPointTypeInterface;
+class ServicedConnectionHandler;
 
 class InternetAccessPointFactoryPrivate : public QObject    // sizeof 0x20
 {
     Q_OBJECT
 
 public:
-    explicit InternetAccessPointFactoryPrivate(QObject *);
+    explicit InternetAccessPointFactoryPrivate(QObject *parent);
     virtual ~InternetAccessPointFactoryPrivate();
 
 public slots:
     void serviceRegistered(const QString &serviceName);
 
 public:
-    void loadTypes();    // ?
-    void registerNewInternetAccessPoint(InternetAccessPoint *);    // ?
-    void addType(InternetAccessPointTypeInterface *);    // ?
+    void loadTypes();
+    void registerNewInternetAccessPoint(InternetAccessPoint *accessPoint);
+    void addType(InternetAccessPointTypeInterface *type);
 
-private:
-    // members: see notes
+    static const QString internetSettingsService;
+
+    QHash<QString, InternetAccessPointTypeInterface *> types;    // 0x8
+    ServicedConnectionHandler *serviceHandler;
+    InternetAccessPoint pendingAccessPoint;    // 0x10, edited when the settings service comes up
+    QDBusServiceWatcher *serviceWatcher;    // 0x1c
 };
 
 }
