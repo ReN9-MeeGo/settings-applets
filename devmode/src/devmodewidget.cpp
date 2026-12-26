@@ -27,6 +27,88 @@ bool getConfirmDialogState(QObject *sender);
 void showConfirmDialog(QObject *receiver, const char *slot, QString title, QString text);
 int splitLine(char *line, char **package, char **installed, char **dependencies, char **titleId);
 
+DevModeWidget::DevModeWidget(DevModeMain *main, QGraphicsWidget *parent) :
+    MWidgetController(parent),
+    main(main),
+    masterSwitch(0),
+    separator(0),
+    taintedIcon(0)
+{
+    setStyleName("CommonPanelInverted");
+
+    QDBusConnection::sessionBus().registerService("com.nokia.devmodeapplet");
+    QDBusConnection::sessionBus().connect("", "", "com.nokia.devmodeapplet", "devmode_signal",
+                                          this, SLOT(dbusDevmodeSignal(QString, QString)));
+    QDBusConnection::systemBus().connect("", "", "com.nokia.package_manager", "operation_progress",
+                                         this, SLOT(dbusOperationProgress(QString, QString, QString, int)));
+    QDBusConnection::systemBus().connect("", "", "com.nokia.package_manager", "operation_complete",
+                                         this, SLOT(dbusOperationComplete(QString, QString, QString, QString, bool)));
+
+    initWidget();
+    retranslateUi();
+}
+
+void DevModeWidget::retranslateUi()
+{
+    masterLabel->setText(qtTrId("qtn_devmode_devmodeswitch"));
+    retranslateSwitches();
+}
+
+// Reads up to the next complete line of the package list
+static inline bool nextPackage(char **line, char **package, char **installed, char **dependencies, char **titleId)
+{
+    int length;
+    while ((length = lineread(&G_lr, line)) >= 0) {
+        if (length == 0) {
+            continue;
+        }
+        if (splitLine(*line, package, installed, dependencies, titleId)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+void MousePressLabel::itemButtonNotificationClosed()
+{
+    if (getConfirmDialogState(sender())) {
+        widget->runDetached(this, SLOT(installAborted()), "install", package, 0);
+    } else {
+        MButton *button = dynamic_cast<MButton *>(item);
+        if (button) {
+            button->blockSignals(true);
+            button->setChecked(false);
+            button->blockSignals(false);
+        }
+    }
+}
+
+void DevModeWidget::retranslateSwitches()
+{
+    if (!separator) {
+        return;
+    }
+
+    for (int i = layout->count() - 1; i >= 0; i--) {
+        QGraphicsLayoutItem *item = layout->itemAt(i);
+        if (item == separator) {
+            break;
+        }
+        MousePressLabel *label = dynamic_cast<MousePressLabel *>(item);
+        if (label) {
+            label->setText(qtTrId(label->titleId));
+        }
+    }
+}
+
+void DevModeWidget::checkTainted()
+{
+    struct stat st;
+    if (stat("/var/lib/developer-mode/activation.log", &st) >= 0) {
+        addTainted();
+    }
+}
+
 void DevModeWidget::dbusDevmodeSignal(QString type, QString text)
 {
     if (type == "message") {
@@ -61,33 +143,46 @@ void DevModeWidget::dbusDevmodeSignal(QString type, QString text)
     progress->setValue(-5);
 }
 
-void MousePressLabel::mousePressEvent(QGraphicsSceneMouseEvent *)
+DevModeWidget::~DevModeWidget()
 {
-    if (!installed) {
-        return;
-    }
-
-    QString name = QString("<br/><center>").append(package).append("</center><br/>");
-    QString packages = QString("<br/><center>").append(QString(dependencies).replace(",", "<br/>")).append("</center>");
-    QString text = qtTrId("qtn_devmode_metapackage_info").arg(name).arg(packages);
-    showConfirmDialog(0, 0, "", text);
 }
 
-void MousePressLabel::itemButtonPressed(bool)
+void DevModeWidget::insertText(const char *, QString)
 {
-    QString packages = QString("<br/><center>").append(QString(dependencies).replace(",", "<br/>")).append("</center>");
-    QString text = qtTrId("qtn_devmode_installdialog_text").append("<br/><center>").append(package).append("</center><br/>")
-                   .append(qtTrId("qtn_devmode_packages_coinstalled").arg(packages));
-    showConfirmDialog(this, SLOT(itemButtonNotificationClosed()), qtTrId("qtn_devmode_installdialog_title"), text);
 }
 
-static char *xstrdup(const char *s)
+void DevModeWidget::devmodeSwitchToggled(bool on)
 {
-    char *copy = strdup(s);
-    if (!copy) {
-        exit(1);
+    if (on) {
+        int fd = runFg(DevMode::command, "needreboot", 0);
+        const char *answer = read_first_line(fd);
+        ::close(fd);
+        wait(0);
+
+        QString text = qtTrId("qtn_devmode_enabledialog_text");
+        if (*answer == '1' || *answer == 'y') {
+            text.append("\n\n").append(qtTrId("qtn_devmode_reboot_required"));
+        }
+        showConfirmDialog(this, SLOT(masterSwitchNotificationClosed()), qtTrId("qtn_devmode_enabledialog_title"), text);
+    } else {
+        runDetached(this, SLOT(disableAborted()), "disable", 0);
     }
-    return copy;
+}
+
+bool getConfirmDialogState(QObject *sender)
+{
+    if (!sender) {
+        return false;
+    }
+    MDialog *dialog = qobject_cast<MDialog *>(sender);
+    if (!dialog) {
+        return false;
+    }
+    MButtonModel *button = dialog->clickedButton();
+    if (!button) {
+        return false;
+    }
+    return button->role() == M::AcceptRole;
 }
 
 MousePressLabel::MousePressLabel(const char *package, const char *dependencies, const char *titleId,
@@ -116,77 +211,81 @@ MousePressLabel::MousePressLabel(const char *package, const char *dependencies, 
     setMinimumSize(QSizeF(200, 10));
 }
 
-DevModeWidget::DevModeWidget(DevModeMain *main, QGraphicsWidget *parent) :
-    MWidgetController(parent),
-    main(main),
-    masterSwitch(0),
-    separator(0),
-    taintedIcon(0)
+MousePressLabel::~MousePressLabel()
 {
-    setStyleName("CommonPanelInverted");
-
-    QDBusConnection::sessionBus().registerService("com.nokia.devmodeapplet");
-    QDBusConnection::sessionBus().connect("", "", "com.nokia.devmodeapplet", "devmode_signal",
-                                          this, SLOT(dbusDevmodeSignal(QString, QString)));
-    QDBusConnection::systemBus().connect("", "", "com.nokia.package_manager", "operation_progress",
-                                         this, SLOT(dbusOperationProgress(QString, QString, QString, int)));
-    QDBusConnection::systemBus().connect("", "", "com.nokia.package_manager", "operation_complete",
-                                         this, SLOT(dbusOperationComplete(QString, QString, QString, QString, bool)));
-
-    initWidget();
-    retranslateUi();
+    free(titleId);
+    free(dependencies);
+    free(package);
 }
 
-void DevModeWidget::initWidget()
+bool DevModeWidget::checkNotInProgress()
 {
-    bool idle = checkNotInProgress();
+    char target[20];
+    if (readlink(DevMode::pidfile, target, sizeof(target)) <= 0) {
+        return true;
+    }
 
-    masterLabel = new MLabel;
-    masterLabel->setStyleName("CommonSingleTitleInverted");
-    masterLabel->setSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::Fixed);
+    int fd = runFg(DevMode::command, "chkpid", 0);
+    const char *answer = read_first_line(fd);
+    ::close(fd);
+    wait(0);
+    return *answer == '0';
+}
 
-    bool enabled = DevModeStatus::instance().getStatus();
+void showConfirmDialog(QObject *receiver, const char *slot, QString title, QString text)
+{
+    MMessageBox *dialog = new MMessageBox(title, text, M::NoStandardButton);
+    dialog->addButton(qtTrId("qtn_comm_ok"), M::AcceptRole);
+    if (slot) {
+        dialog->addButton(qtTrId("qtn_comm_cancel"));
+        QObject::connect(dialog, SIGNAL(finished(int)), receiver, slot);
+    }
+    dialog->appear(MSceneWindow::DestroyWhenDone);
+}
 
-    masterSwitch = new MButton;
-    masterSwitch->setViewType(MButton::switchType);
-    masterSwitch->setCheckable(true);
-    masterSwitch->setChecked(enabled);
-    masterSwitch->setEnabled(idle);
-    masterSwitch->setStyleName("CommonRightSwitchInverted");
-    connect(masterSwitch, SIGNAL(toggled(bool)), this, SLOT(devmodeSwitchToggled(bool)));
-
-    layout = new QGraphicsGridLayout(this);
-    layout->setContentsMargins(0, 0, 0, 0);
-    layout->setVerticalSpacing(16);
-    layout->addItem(masterLabel, 0, 0, Qt::AlignLeft | Qt::AlignVCenter);
-    layout->addItem(masterSwitch, 0, 2, Qt::AlignRight | Qt::AlignVCenter);
-
-    progress = new MProgressIndicator(0, MProgressIndicator::barType);
-    progress->setStyleName("CommonProgressBarInverted");
-    progress->setRange(-5, 100);
-    progress->setValue(idle ? -5 : 0);
-
-    if (enabled) {
-        addSwitches();
-        activateSwitches(idle);
-    } else {
-        checkTainted();
+void MousePressLabel::installComplete()
+{
+    QGraphicsGridLayout *layout = widget->layout;
+    for (int i = layout->count() - 1; i >= 0; i--) {
+        QGraphicsLayoutItem *layoutItem = layout->itemAt(i);
+        if (layoutItem == item) {
+            layout->removeAt(i);
+            layoutItem->setParentLayoutItem(0);
+            delete item;
+            item = createInstalledLabel();
+            layout->addItem(item, row, 2, Qt::AlignRight);
+            installed = true;
+            break;
+        }
     }
 }
 
-// Reads up to the next complete line of the package list
-static inline bool nextPackage(char **line, char **package, char **installed, char **dependencies, char **titleId)
+void DevModeWidget::dbusOperationComplete(QString, QString, QString, QString, bool)
 {
+}
+
+char *read_first_line(int fd)
+{
+    char *line;
     int length;
-    while ((length = lineread(&G_lr, line)) >= 0) {
+
+    lineread_init(&G_lr, fd);
+    while ((length = lineread(&G_lr, &line)) >= 0) {
         if (length == 0) {
             continue;
         }
-        if (splitLine(*line, package, installed, dependencies, titleId)) {
-            return true;
-        }
+        break;
     }
-    return false;
+
+    char rest[512];
+    while (read(fd, rest, sizeof(rest)) > 0) {
+    }
+
+    if (length <= 0) {
+        line = G_lr.buf;
+        *line = 0;
+    }
+    return line;
 }
 
 void DevModeWidget::addSwitches()
@@ -244,291 +343,41 @@ void DevModeWidget::addSwitches()
     wait(0);
 }
 
-void MousePressLabel::installComplete()
+void DevModeWidget::initWidget()
 {
-    QGraphicsGridLayout *layout = widget->layout;
-    for (int i = layout->count() - 1; i >= 0; i--) {
-        QGraphicsLayoutItem *layoutItem = layout->itemAt(i);
-        if (layoutItem == item) {
-            layout->removeAt(i);
-            layoutItem->setParentLayoutItem(0);
-            delete item;
-            item = createInstalledLabel();
-            layout->addItem(item, row, 2, Qt::AlignRight);
-            installed = true;
-            break;
-        }
-    }
-}
+    bool idle = checkNotInProgress();
 
-static MLabel *createInstalledLabel()
-{
-    static const QColor color("#444");
-    MLabel *label = new MLabel(qtTrId("qtn_devmode_installedpackage").append("  "));
-    label->setColor(color);
-    label->setAlignment(Qt::AlignRight);
-    label->setWindowFrameMargins(20, 20, 20, 20);
-    return label;
-}
+    masterLabel = new MLabel;
+    masterLabel->setStyleName("CommonSingleTitleInverted");
+    masterLabel->setSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::Fixed);
 
-void DevModeWidget::devmodeSwitchToggled(bool on)
-{
-    if (on) {
-        int fd = runFg(DevMode::command, "needreboot", 0);
-        const char *answer = read_first_line(fd);
-        ::close(fd);
-        wait(0);
+    bool enabled = DevModeStatus::instance().getStatus();
 
-        QString text = qtTrId("qtn_devmode_enabledialog_text");
-        if (*answer == '1' || *answer == 'y') {
-            text.append("\n\n").append(qtTrId("qtn_devmode_reboot_required"));
-        }
-        showConfirmDialog(this, SLOT(masterSwitchNotificationClosed()), qtTrId("qtn_devmode_enabledialog_title"), text);
+    masterSwitch = new MButton;
+    masterSwitch->setViewType(MButton::switchType);
+    masterSwitch->setCheckable(true);
+    masterSwitch->setChecked(enabled);
+    masterSwitch->setEnabled(idle);
+    masterSwitch->setStyleName("CommonRightSwitchInverted");
+    connect(masterSwitch, SIGNAL(toggled(bool)), this, SLOT(devmodeSwitchToggled(bool)));
+
+    layout = new QGraphicsGridLayout(this);
+    layout->setContentsMargins(0, 0, 0, 0);
+    layout->setVerticalSpacing(16);
+    layout->addItem(masterLabel, 0, 0, Qt::AlignLeft | Qt::AlignVCenter);
+    layout->addItem(masterSwitch, 0, 2, Qt::AlignRight | Qt::AlignVCenter);
+
+    progress = new MProgressIndicator(0, MProgressIndicator::barType);
+    progress->setStyleName("CommonProgressBarInverted");
+    progress->setRange(-5, 100);
+    progress->setValue(idle ? -5 : 0);
+
+    if (enabled) {
+        addSwitches();
+        activateSwitches(idle);
     } else {
-        runDetached(this, SLOT(disableAborted()), "disable", 0);
+        checkTainted();
     }
-}
-
-void showConfirmDialog(QObject *receiver, const char *slot, QString title, QString text)
-{
-    MMessageBox *dialog = new MMessageBox(title, text, M::NoStandardButton);
-    dialog->addButton(qtTrId("qtn_comm_ok"), M::AcceptRole);
-    if (slot) {
-        dialog->addButton(qtTrId("qtn_comm_cancel"));
-        QObject::connect(dialog, SIGNAL(finished(int)), receiver, slot);
-    }
-    dialog->appear(MSceneWindow::DestroyWhenDone);
-}
-
-void DevModeWidget::retranslateUi()
-{
-    masterLabel->setText(qtTrId("qtn_devmode_devmodeswitch"));
-    retranslateSwitches();
-}
-
-void DevModeWidget::dbusOperationProgress(QString, QString, QString, int percentage)
-{
-    progress->setValue(percentage);
-    insertText("progress: ", QString::number(percentage));
-}
-
-void DevModeWidget::checkTainted()
-{
-    struct stat st;
-    if (stat("/var/lib/developer-mode/activation.log", &st) >= 0) {
-        addTainted();
-    }
-}
-
-void DevModeWidget::removeSwitches()
-{
-    if (!separator) {
-        return;
-    }
-
-    for (int i = layout->count() - 1; i >= 0; i--) {
-        QGraphicsLayoutItem *item = layout->itemAt(i);
-        layout->removeAt(i);
-        if (item) {
-            item->setParentLayoutItem(0);
-            delete item;
-        }
-        if (item == separator) {
-            separator = 0;
-            break;
-        }
-    }
-    addTainted();
-    haxMinimumHeight();
-}
-
-void DevModeWidget::addTainted()
-{
-    taintedIcon = new MImageWidget;
-    taintedIcon->setImage("icon-m-transfer-error", QSize(30, 30));
-    taintedIcon->setPreferredWidth(52);
-    taintedIcon->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Fixed);
-    layout->addItem(taintedIcon, 0, 1, Qt::AlignRight | Qt::AlignVCenter);
-}
-
-void DevModeWidget::retranslateSwitches()
-{
-    if (!separator) {
-        return;
-    }
-
-    for (int i = layout->count() - 1; i >= 0; i--) {
-        QGraphicsLayoutItem *item = layout->itemAt(i);
-        if (item == separator) {
-            break;
-        }
-        MousePressLabel *label = dynamic_cast<MousePressLabel *>(item);
-        if (label) {
-            label->setText(qtTrId(label->titleId));
-        }
-    }
-}
-
-DevModeWidget::~DevModeWidget()
-{
-}
-
-void MousePressLabel::itemButtonNotificationClosed()
-{
-    if (getConfirmDialogState(sender())) {
-        widget->runDetached(this, SLOT(installAborted()), "install", package, 0);
-    } else {
-        MButton *button = dynamic_cast<MButton *>(item);
-        if (button) {
-            button->blockSignals(true);
-            button->setChecked(false);
-            button->blockSignals(false);
-        }
-    }
-}
-
-void DevModeWidget::masterSwitchNotificationClosed()
-{
-    if (getConfirmDialogState(sender())) {
-        runDetached(this, SLOT(enableAborted()), "enable", 0);
-    } else {
-        enableAborted();
-    }
-}
-
-bool getConfirmDialogState(QObject *sender)
-{
-    if (!sender) {
-        return false;
-    }
-    MDialog *dialog = qobject_cast<MDialog *>(sender);
-    if (!dialog) {
-        return false;
-    }
-    MButtonModel *button = dialog->clickedButton();
-    if (!button) {
-        return false;
-    }
-    return button->role() == M::AcceptRole;
-}
-
-MousePressLabel::~MousePressLabel()
-{
-    free(titleId);
-    free(dependencies);
-    free(package);
-}
-
-bool DevModeWidget::checkNotInProgress()
-{
-    char target[20];
-    if (readlink(DevMode::pidfile, target, sizeof(target)) <= 0) {
-        return true;
-    }
-
-    int fd = runFg(DevMode::command, "chkpid", 0);
-    const char *answer = read_first_line(fd);
-    ::close(fd);
-    wait(0);
-    return *answer == '0';
-}
-
-char *read_first_line(int fd)
-{
-    char *line;
-    int length;
-
-    lineread_init(&G_lr, fd);
-    while ((length = lineread(&G_lr, &line)) >= 0) {
-        if (length == 0) {
-            continue;
-        }
-        break;
-    }
-
-    char rest[512];
-    while (read(fd, rest, sizeof(rest)) > 0) {
-    }
-
-    if (length <= 0) {
-        line = G_lr.buf;
-        *line = 0;
-    }
-    return line;
-}
-
-void DevModeWidget::runDetached(QObject *receiver, const char *abortSlot, ...)
-{
-    masterSwitch->setEnabled(false);
-    activateSwitches(false);
-    disconnect(SIGNAL(operationAborted()));
-    connect(this, SIGNAL(operationAborted()), receiver, abortSlot);
-    operation = receiver;
-    progress->setValue(0);
-
-    va_list ap;
-    va_start(ap, abortSlot);
-    vrunBg(DevMode::command, ap);
-    va_end(ap);
-}
-
-void MousePressLabel::installAborted()
-{
-    MButton *button = dynamic_cast<MButton *>(item);
-    if (button) {
-        button->blockSignals(true);
-        button->setChecked(false);
-        button->blockSignals(false);
-    }
-}
-
-void DevModeWidget::disableAborted()
-{
-    masterSwitch->blockSignals(true);
-    masterSwitch->setChecked(true);
-    masterSwitch->blockSignals(false);
-}
-
-void DevModeWidget::enableAborted()
-{
-    masterSwitch->blockSignals(true);
-    masterSwitch->setChecked(false);
-    masterSwitch->blockSignals(false);
-}
-
-void DevModeWidget::haxMinimumHeight()
-{
-    layout->updateGeometry();
-    QSizeF own = sizeHint(Qt::PreferredSize);
-    QSizeF needed = layout->sizeHint(Qt::PreferredSize);
-    setMinimumHeight(own.height() + needed.height());
-}
-
-void DevModeWidget::activateSwitches(bool on)
-{
-    main->setProgressIndicatorVisible(!on);
-    if (!separator) {
-        return;
-    }
-
-    for (int i = layout->count() - 1; i >= 0; i--) {
-        QGraphicsLayoutItem *item = layout->itemAt(i);
-        if (item == separator) {
-            break;
-        }
-        MButton *button = dynamic_cast<MButton *>(item);
-        if (button) {
-            button->setEnabled(on);
-        }
-    }
-}
-
-void DevModeWidget::insertText(const char *, QString)
-{
-}
-
-void DevModeWidget::dbusOperationComplete(QString, QString, QString, QString, bool)
-{
 }
 
 int splitLine(char *line, char **package, char **installed, char **dependencies, char **titleId)
@@ -560,4 +409,155 @@ int splitLine(char *line, char **package, char **installed, char **dependencies,
     while (*p != '\n' && *p) p++;
     if (*p == '\n') *p = 0;
     return 1;
+}
+
+void MousePressLabel::installAborted()
+{
+    MButton *button = dynamic_cast<MButton *>(item);
+    if (button) {
+        button->blockSignals(true);
+        button->setChecked(false);
+        button->blockSignals(false);
+    }
+}
+
+void DevModeWidget::masterSwitchNotificationClosed()
+{
+    if (getConfirmDialogState(sender())) {
+        runDetached(this, SLOT(enableAborted()), "enable", 0);
+    } else {
+        enableAborted();
+    }
+}
+
+void MousePressLabel::itemButtonPressed(bool)
+{
+    QString packages = QString("<br/><center>").append(QString(dependencies).replace(",", "<br/>")).append("</center>");
+    QString text = qtTrId("qtn_devmode_installdialog_text").append("<br/><center>").append(package).append("</center><br/>")
+                   .append(qtTrId("qtn_devmode_packages_coinstalled").arg(packages));
+    showConfirmDialog(this, SLOT(itemButtonNotificationClosed()), qtTrId("qtn_devmode_installdialog_title"), text);
+}
+
+void DevModeWidget::dbusOperationProgress(QString, QString, QString, int percentage)
+{
+    progress->setValue(percentage);
+    insertText("progress: ", QString::number(percentage));
+}
+
+void DevModeWidget::disableAborted()
+{
+    masterSwitch->blockSignals(true);
+    masterSwitch->setChecked(true);
+    masterSwitch->blockSignals(false);
+}
+
+void MousePressLabel::mousePressEvent(QGraphicsSceneMouseEvent *)
+{
+    if (!installed) {
+        return;
+    }
+
+    QString name = QString("<br/><center>").append(package).append("</center><br/>");
+    QString packages = QString("<br/><center>").append(QString(dependencies).replace(",", "<br/>")).append("</center>");
+    QString text = qtTrId("qtn_devmode_metapackage_info").arg(name).arg(packages);
+    showConfirmDialog(0, 0, "", text);
+}
+
+void DevModeWidget::removeSwitches()
+{
+    if (!separator) {
+        return;
+    }
+
+    for (int i = layout->count() - 1; i >= 0; i--) {
+        QGraphicsLayoutItem *item = layout->itemAt(i);
+        layout->removeAt(i);
+        if (item) {
+            item->setParentLayoutItem(0);
+            delete item;
+        }
+        if (item == separator) {
+            separator = 0;
+            break;
+        }
+    }
+    addTainted();
+    haxMinimumHeight();
+}
+
+static char *xstrdup(const char *s)
+{
+    char *copy = strdup(s);
+    if (!copy) {
+        exit(1);
+    }
+    return copy;
+}
+
+void DevModeWidget::runDetached(QObject *receiver, const char *abortSlot, ...)
+{
+    masterSwitch->setEnabled(false);
+    activateSwitches(false);
+    disconnect(SIGNAL(operationAborted()));
+    connect(this, SIGNAL(operationAborted()), receiver, abortSlot);
+    operation = receiver;
+    progress->setValue(0);
+
+    va_list ap;
+    va_start(ap, abortSlot);
+    vrunBg(DevMode::command, ap);
+    va_end(ap);
+}
+
+void DevModeWidget::enableAborted()
+{
+    masterSwitch->blockSignals(true);
+    masterSwitch->setChecked(false);
+    masterSwitch->blockSignals(false);
+}
+
+void DevModeWidget::haxMinimumHeight()
+{
+    layout->updateGeometry();
+    QSizeF own = sizeHint(Qt::PreferredSize);
+    QSizeF needed = layout->sizeHint(Qt::PreferredSize);
+    setMinimumHeight(own.height() + needed.height());
+}
+
+void DevModeWidget::addTainted()
+{
+    taintedIcon = new MImageWidget;
+    taintedIcon->setImage("icon-m-transfer-error", QSize(30, 30));
+    taintedIcon->setPreferredWidth(52);
+    taintedIcon->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Fixed);
+    layout->addItem(taintedIcon, 0, 1, Qt::AlignRight | Qt::AlignVCenter);
+}
+
+void DevModeWidget::activateSwitches(bool on)
+{
+    main->setProgressIndicatorVisible(!on);
+    if (!separator) {
+        return;
+    }
+
+    for (int i = layout->count() - 1; i >= 0; i--) {
+        QGraphicsLayoutItem *item = layout->itemAt(i);
+        if (item == separator) {
+            break;
+        }
+        MButton *button = dynamic_cast<MButton *>(item);
+        if (button) {
+            button->setEnabled(on);
+        }
+    }
+}
+
+static MLabel *createInstalledLabel()
+{
+    static const QColor color("#444");
+    MLabel *label = new MLabel(qtTrId("qtn_devmode_installedpackage").append("  "));
+    label->setColor(color);
+    label->setAlignment(Qt::AlignRight);
+    label->setWindowFrameMargins(20, 20, 20, 20);
+    return label;
 }
