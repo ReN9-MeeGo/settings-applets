@@ -29,6 +29,7 @@ public:
     bool save() const;
 
 private:
+    Q_DECLARE_PRIVATE(PairedDeviceSettingsView)
     PairedDeviceSettingsViewPrivate *d_ptr;
 };
 

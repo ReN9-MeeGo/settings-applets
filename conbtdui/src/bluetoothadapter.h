@@ -70,6 +70,7 @@ public:
     bool isDiscoverableSync() const;
 
 private:
+    Q_DECLARE_PRIVATE(BluetoothAdapter)
     BluetoothAdapterPrivate *d_ptr;
 };
 

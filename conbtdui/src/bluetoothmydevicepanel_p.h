@@ -1,14 +1,16 @@
 #ifndef BLUETOOTHMYDEVICEPANEL_P_H
 #define BLUETOOTHMYDEVICEPANEL_P_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QObject>
 #include <QString>
+
+class MButton;
 
 namespace ConnUi {
 
 class BluetoothAdapter;
+class DrillDownItem;
+class SimpleCheckBoxLabel;
 
 class BluetoothMyDevicePanelPrivate : public QObject    // sizeof 0x18
 {
@@ -23,11 +25,13 @@ public slots:
     void adapterPropertyChanged(const QString &property);
 
 public:
-    void updateName();    // ?
-    void updateDiscoverable();    // ?
+    void updateName();
+    void updateDiscoverable();
 
-private:
-    // members: see notes
+    BluetoothAdapter *adapter;    // 0x8
+    DrillDownItem *nameItem;    // 0xc
+    MButton *discoverableButton;    // 0x10
+    SimpleCheckBoxLabel *discoverableLabel;    // 0x14
 };
 
 }

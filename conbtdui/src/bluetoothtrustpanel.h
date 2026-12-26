@@ -1,8 +1,6 @@
 #ifndef BLUETOOTHTRUSTPANEL_H
 #define BLUETOOTHTRUSTPANEL_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <MWidgetController>
 #include <QObject>
 
@@ -11,14 +9,16 @@ class QGraphicsItem;
 
 namespace ConnUi {
 
+class BluetoothTrustPanelPrivate;
+
 class BluetoothTrustPanel : public MWidgetController    // sizeof 0x20
 {
     Q_OBJECT
     Q_PROPERTY(bool trusted READ isTrusted WRITE setTrusted)
 
 public:
-    explicit BluetoothTrustPanel(QGraphicsItem *);
-    BluetoothTrustPanel(bool, QGraphicsItem *);
+    explicit BluetoothTrustPanel(QGraphicsItem *parent = 0);
+    BluetoothTrustPanel(bool trusted, QGraphicsItem *parent = 0);
     virtual ~BluetoothTrustPanel();
     virtual bool eventFilter(QObject *, QEvent *);
 
@@ -26,13 +26,14 @@ signals:
     void valueChanged();
 
 public:
-    void initPanel();    // ?
+    void initPanel();
     bool isTrusted() const;
     void setTrusted(bool);
     void setEnabled(bool);
 
 private:
-    // members: see notes
+    Q_DECLARE_PRIVATE(BluetoothTrustPanel)
+    BluetoothTrustPanelPrivate *d_ptr;    // 0x1c
 };
 
 }

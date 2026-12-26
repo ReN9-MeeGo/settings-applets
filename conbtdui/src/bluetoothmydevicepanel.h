@@ -1,13 +1,13 @@
 #ifndef BLUETOOTHMYDEVICEPANEL_H
 #define BLUETOOTHMYDEVICEPANEL_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include "simpleframe.h"
 
 namespace ConnUi {
 
 class BluetoothAdapter;
+
+class BluetoothMyDevicePanelPrivate;
 
 class BluetoothMyDevicePanel : public SimpleFrame    // sizeof 0x24
 {
@@ -21,7 +21,8 @@ signals:
     void deviceNameChangeRequested();
 
 private:
-    // members: see notes
+    Q_DECLARE_PRIVATE(BluetoothMyDevicePanel)
+    BluetoothMyDevicePanelPrivate *d_ptr;    // 0x20
 };
 
 }

@@ -1,8 +1,6 @@
 #ifndef UNKNOWNFILETYPEDIALOG_H
 #define UNKNOWNFILETYPEDIALOG_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <MMessageBox>
 #include <QString>
 
@@ -10,7 +8,9 @@ class QUrl;
 
 namespace ConnUi {
 
-class UnknownFileTypeDialog : public MMessageBox
+class UnknownFileTypeDialogPrivate;
+
+class UnknownFileTypeDialog : public MMessageBox    // sizeof 0x20
 {
     Q_OBJECT
 
@@ -19,10 +19,11 @@ public:
     virtual ~UnknownFileTypeDialog();
 
 public:
-    void filePath();    // ?
+    QString filePath();
 
 private:
-    // members: see notes
+    Q_DECLARE_PRIVATE(UnknownFileTypeDialog)
+    UnknownFileTypeDialogPrivate *d_ptr;    // 0x1c
 };
 
 }

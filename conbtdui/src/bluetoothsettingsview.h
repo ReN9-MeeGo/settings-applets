@@ -30,6 +30,7 @@ signals:
     void deviceListSelected();
 
 private:
+    Q_DECLARE_PRIVATE(BluetoothSettingsView)
     BluetoothSettingsViewPrivate *d_ptr;
 };
 

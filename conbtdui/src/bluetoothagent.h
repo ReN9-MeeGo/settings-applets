@@ -44,7 +44,7 @@ public:
     QString path() const;
 
 private:
-    friend class BluetoothAgentPrivate;
+    Q_DECLARE_PRIVATE(BluetoothAgent)
     BluetoothAgentPrivate *d_ptr;    // 0x8
 };
 

@@ -1,12 +1,12 @@
 #ifndef BLUETOOTHCONFIRMATIONSHEET_H
 #define BLUETOOTHCONFIRMATIONSHEET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QString>
 #include "simplesheet.h"
 
 namespace ConnUi {
+
+class BluetoothConfirmationSheetPrivate;
 
 class BluetoothConfirmationSheet : public SimpleSheet    // sizeof 0x24
 {
@@ -15,13 +15,14 @@ class BluetoothConfirmationSheet : public SimpleSheet    // sizeof 0x24
 public:
     BluetoothConfirmationSheet(QString, unsigned int, bool);
     virtual ~BluetoothConfirmationSheet();
-    virtual void createContent();    // ?
+    virtual void createContent();
 
 public:
     bool isTrusted() const;
 
 private:
-    // members: see notes
+    Q_DECLARE_PRIVATE(BluetoothConfirmationSheet)
+    BluetoothConfirmationSheetPrivate *d_ptr;    // 0x20
 };
 
 }

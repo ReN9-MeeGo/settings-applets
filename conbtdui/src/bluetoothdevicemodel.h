@@ -39,6 +39,7 @@ public:
     void deviceFromList(int);    // ?
 
 private:
+    Q_DECLARE_PRIVATE(BluetoothDeviceModel)
     BluetoothDeviceModelPrivate *d_ptr;
 };
 

@@ -70,6 +70,7 @@ public:
     bool isValid() const;
 
 private:
+    Q_DECLARE_PRIVATE(BluetoothDevice)
     BluetoothDevicePrivate *d_ptr;    // 0x8
 };
 

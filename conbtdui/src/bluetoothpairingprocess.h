@@ -51,6 +51,7 @@ public:
     bool isFinished() const;
 
 private:
+    Q_DECLARE_PRIVATE(BluetoothPairingProcess)
     BluetoothPairingProcessPrivate *d_ptr;
 };
 

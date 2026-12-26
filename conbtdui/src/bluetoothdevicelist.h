@@ -60,6 +60,7 @@ public:
     bool immediateSelectionEnabled() const;
 
 private:
+    Q_DECLARE_PRIVATE(BluetoothDeviceList)
     BluetoothDeviceListPrivate *d_ptr;
 };
 

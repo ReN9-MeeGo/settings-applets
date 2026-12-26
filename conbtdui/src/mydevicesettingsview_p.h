@@ -1,9 +1,9 @@
 #ifndef MYDEVICESETTINGSVIEW_P_H
 #define MYDEVICESETTINGSVIEW_P_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QObject>
+
+class MTextEdit;
 
 namespace ConnUi {
 
@@ -21,8 +21,11 @@ public:
 public slots:
     void nameEditChanged();
 
-private:
-    // members: see notes
+public:
+    BluetoothAdapter &adapter;    // 0x8
+    int unused;    // 0xc
+    MTextEdit *nameEdit;    // 0x10
+    MyDeviceSettingsView *view;    // 0x14
 };
 
 }

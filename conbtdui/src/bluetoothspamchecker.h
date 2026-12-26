@@ -1,20 +1,20 @@
 #ifndef BLUETOOTHSPAMCHECKER_H
 #define BLUETOOTHSPAMCHECKER_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QObject>
 
 namespace ConnUi {
 
 class BluetoothDevice;
 
-class BluetoothSpamChecker : public QObject
+class BluetoothSpamCheckerPrivate;
+
+class BluetoothSpamChecker : public QObject    // sizeof 0xc
 {
     Q_OBJECT
 
 public:
-    explicit BluetoothSpamChecker(QObject *);
+    explicit BluetoothSpamChecker(QObject *parent = 0);
     virtual ~BluetoothSpamChecker();
 
 public slots:
@@ -24,7 +24,8 @@ public:
     bool isDeviceSpamming(const BluetoothDevice &) const;
 
 private:
-    // members: see notes
+    Q_DECLARE_PRIVATE(BluetoothSpamChecker)
+    BluetoothSpamCheckerPrivate *d_ptr;    // 0x8
 };
 
 }
