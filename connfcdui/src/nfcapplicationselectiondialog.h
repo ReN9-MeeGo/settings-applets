@@ -1,27 +1,27 @@
 #ifndef NFCAPPLICATIONSELECTIONDIALOG_H
 #define NFCAPPLICATIONSELECTIONDIALOG_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <MAbstractCellCreator>
 #include <MDialog>
 #include <MListItem>
 #include <QModelIndex>
+#include <QStandardItemModel>
 #include <QString>
 #include <QStringList>
 
+class MList;
 class MWidget;
 
 namespace ConnUi {
 
-class NfcApplicationSelectionDialogPrivate    // sizeof 0x10
+class NfcApplicationSelectionDialogPrivate : public QStandardItemModel    // sizeof 0x10
 {
 
 public:
     explicit NfcApplicationSelectionDialogPrivate(const QStringList &);
 
-private:
-    // members: see notes
+    MList *list;                    // 0x8
+    QString selectedApplication;    // 0xc
 };
 
 class ApplicationItemCreator : public MAbstractCellCreator<MListItem>
@@ -29,10 +29,7 @@ class ApplicationItemCreator : public MAbstractCellCreator<MListItem>
 
 public:
     virtual ~ApplicationItemCreator();
-    virtual void updateCell(const QModelIndex &, MWidget *) const;    // ?
-
-private:
-    // members: see notes
+    virtual void updateCell(const QModelIndex &, MWidget *) const;
 };
 
 class NfcApplicationSelectionDialog : public MDialog    // sizeof 0x20
@@ -51,7 +48,7 @@ public:
     QString selectedApplication() const;
 
 private:
-    // members: see notes
+    NfcApplicationSelectionDialogPrivate *d_ptr;    // 0x1c
 };
 
 }

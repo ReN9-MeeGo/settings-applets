@@ -1,8 +1,6 @@
 #ifndef NFCTAGREADPERMISSIONDIALOG_H
 #define NFCTAGREADPERMISSIONDIALOG_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <MMessageBox>
 #include <QString>
 #include <QStringList>
@@ -11,6 +9,8 @@ class QFileInfo;
 class URINDEFRecord;
 
 namespace ConnUi {
+
+class NfcTagReadPermissionDialogPrivate;
 
 class NfcTagReadPermissionDialog : public MMessageBox
 {
@@ -26,19 +26,19 @@ public:
     NfcTagReadPermissionDialog(const QString &, const QFileInfo &);
     virtual ~NfcTagReadPermissionDialog();
     virtual void done(int);
-    virtual void createContent(const URINDEFRecord *, const QString &);    // ?
-    virtual void createContent(const QString &, const QFileInfo &);    // ?
-    virtual void createContent(const QString &);    // ?
-    virtual void createContent(const QString &, const QString &);    // ?
-    virtual void createContent(const QStringList &);    // ?
+    virtual void createContent(const URINDEFRecord *, const QString &);
+    virtual void createContent(const QString &, const QFileInfo &);
+    virtual void createContent(const QString &);
+    virtual void createContent(const QString &, const QString &);
+    virtual void createContent(const QStringList &);
 
 public:
-    void applicationSelected();    // ?
+    void applicationSelected();
     bool isDirectActionSelected() const;
     QString selectedApplication() const;
 
 private:
-    // members: see notes
+    NfcTagReadPermissionDialogPrivate *d_ptr;    // 0x1c
 };
 
 }

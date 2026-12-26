@@ -1,44 +1,59 @@
 #ifndef NDEFGENERATOR_H
 #define NDEFGENERATOR_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
+#include <QByteArray>
+#include <QList>
 #include <QObject>
 #include <QString>
 
-class QByteArray;
+class NDEFGeneratorPrivate;
 
-class NDEFGeneratorPrivate
-{
-
-public:
-    void generateUriRecord(const QString &, bool, bool, const QByteArray &) const;    // ?
-    void generateRecord(const QByteArray &, const QByteArray &, bool, bool, const QByteArray &) const;    // ?
-
-private:
-    // members: see notes
-};
-
-class NDEFGenerator : public QObject
+class NDEFGenerator : public QObject    // sizeof 0xc
 {
     Q_OBJECT
 
-public:
-    enum Record { Record_0 };    // values unknown
+    class RecordPrivate;
 
 public:
-    explicit NDEFGenerator(QObject *);
+    // Either a URI or MIME data.
+    class Record
+    {
+    public:
+        explicit Record(const QString &uri);
+        Record(const QString &mimeType, const QByteArray &mimeData);
+        Record(const NDEFGenerator::Record &other);
+        virtual ~Record();
+        QString uri() const;
+        QString mimeType() const;
+        QByteArray mimeData() const;
+        bool operator==(const NDEFGenerator::Record &other) const;
+
+    private:
+        RecordPrivate *d_ptr;    // 0x4
+    };
+
+    explicit NDEFGenerator(QObject *parent = 0);
     virtual ~NDEFGenerator();
 
 public slots:
     void clear();
 
 public:
-    void data() const;    // ?
-    void addRecord(const NDEFGenerator::Record &);    // ?
+    QByteArray data() const;
+    void addRecord(const NDEFGenerator::Record &record);
 
 private:
-    // members: see notes
+    NDEFGeneratorPrivate *d_ptr;    // 0x8
+};
+
+class NDEFGeneratorPrivate
+{
+public:
+    QByteArray generateUriRecord(const QString &uri, bool first, bool last, const QByteArray &id) const;
+    QByteArray generateRecord(const QByteArray &type, const QByteArray &payload, bool first, bool last,
+                              const QByteArray &id) const;
+
+    QList<NDEFGenerator::Record> records;    // 0x0
 };
 
 #endif
