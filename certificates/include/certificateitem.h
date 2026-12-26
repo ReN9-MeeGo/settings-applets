@@ -47,6 +47,6 @@ public:
     EVP_PKEY *m_key;
 };
 
-Q_DECLARE_METATYPE(CertificateItem *)
+Q_DECLARE_METATYPE(CertificateItem*)
 
 #endif

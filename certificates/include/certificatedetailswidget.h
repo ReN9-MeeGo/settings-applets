@@ -20,7 +20,7 @@ signals:
     void certificateSelected(CertificateItem *item);
 
 private:
-    void *m_unknown[5];
+    void *m_unknown[4];
 };
 
 #endif

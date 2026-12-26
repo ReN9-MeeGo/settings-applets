@@ -26,11 +26,12 @@ static const struct {
 QModelIndex CertificatesListWidget::index(CertificateItem *ci)
 {
     QModelIndexList found = m_model->match(m_model->index(0), KeyIdRole, ci->data(KeyIdRole));
-    if (!found.isEmpty())
-        return found[0];
-    syslog(LOG_ERR, "%s(%d): ERROR %s: %s not found in model", __FILE__, 214, __func__,
-           ci->data(Qt::DisplayRole).toStringList().join(" ").toUtf8().data());
-    return QModelIndex();
+    if (found.isEmpty()) {
+        syslog(LOG_ERR, "%s(%d): ERROR %s: %s not found in model", __FILE__, 214, __func__,
+               ci->data(Qt::DisplayRole).toStringList().join(" ").toUtf8().data());
+        return QModelIndex();
+    }
+    return found[0];
 }
 
 CertificatesListWidget::CertificatesListWidget(QGraphicsWidget *parent)
@@ -87,47 +88,49 @@ void CertificatesListWidget::addCert(QModelIndex mi)
 {
     m_model->populate(mi.data(CertificateItemRole).value<CertificateItem *>());
     m_filter->invalidate();
-    if (m_filter->rowCount())
-        m_layout->setPolicy(listPolicy(m_layout));
-    else
+    if (!m_filter->rowCount())
         m_layout->setPolicy(emptyPolicy(m_layout));
+    else
+        m_layout->setPolicy(listPolicy(m_layout));
 }
 
 void CertificatesListWidget::removeCert(QModelIndex mi)
 {
     if (m_filter->mapToSource(mi).isValid())
-        m_model->removeRow(m_filter->mapToSource(mi).row());
+        m_model->removeRows(m_filter->mapToSource(mi).row(), 1);
     else
-        m_model->removeRow(mi.row());
+        m_model->removeRows(mi.row(), 1);
     m_filter->invalidate();
-    if (m_filter->rowCount())
-        m_layout->setPolicy(listPolicy(m_layout));
-    else
+    if (!m_filter->rowCount())
         m_layout->setPolicy(emptyPolicy(m_layout));
+    else
+        m_layout->setPolicy(listPolicy(m_layout));
 }
 
 void CertificatesListWidget::selectShowCertificates(int idx)
 {
+    int oldType = m_type;
+
     if (idx >= 0 && idx < 5) {
         m_type = certificateTypes[idx].type;
         m_filter->selectCertificates((CertificateType)m_type);
-        if (m_type != 4) {
-            if (m_filter->rowCount())
-                m_layout->setPolicy(listPolicy(m_layout));
-            else
+        if (oldType != 4) {
+            if (!m_filter->rowCount())
                 m_layout->setPolicy(emptyPolicy(m_layout));
+            else
+                m_layout->setPolicy(listPolicy(m_layout));
         }
     }
 }
 
 void CertificatesListWidget::modelPopulated()
 {
-    if (m_filter->rowCount()) {
+    if (!m_filter->rowCount()) {
+        m_layout->setPolicy(emptyPolicy(m_layout));
+    } else {
         m_filter->sort(0);
         m_filter->invalidate();
         m_layout->setPolicy(listPolicy(m_layout));
-    } else {
-        m_layout->setPolicy(emptyPolicy(m_layout));
     }
 }
 
@@ -157,14 +160,16 @@ MLinearLayoutPolicy *CertificatesListWidget::emptyPolicy(MLayout *layout)
 
 MLabel *CertificatesListWidget::titleLabelWidget(bool create)
 {
-    MLabel *title = m_title;
-    if (create || !title) {
+    MLabel *title;
+    if (create || !m_title) {
         title = new MLabel();
         title->setStyleName("CommonHeaderInverted");
         //% "Certificates"
         title->setText(qtTrId("qtn_certman_certificatemanagertitle"));
         if (!create)
             m_title = title;
+    } else {
+        title = m_title;
     }
     return title;
 }
@@ -196,10 +201,10 @@ void CertificatesListWidget::listItemSelected(const QModelIndex &mi)
 {
     emit certificateSelected(mi);
     listWidget()->selectionModel()->clearSelection();
-    if (mi.data(RemovableRole).toInt())
-        emit changeWidget(DetailsPage);
-    else
+    if (!mi.data(RemovableRole).toInt())
         emit changeWidget(RootDetailsPage);
+    else
+        emit changeWidget(DetailsPage);
 }
 
 CertificatesList *CertificatesListWidget::listWidget()

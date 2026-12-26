@@ -15,6 +15,6 @@ public:
     virtual ~CertificateFile();
 };
 
-Q_DECLARE_METATYPE(CertificateFile *)
+Q_DECLARE_METATYPE(CertificateFile*)
 
 #endif

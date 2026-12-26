@@ -66,10 +66,10 @@ CertificateFileListDialog::~CertificateFileListDialog()
 void CertificateFileListDialog::modelPopulated()
 {
     setProgressIndicatorVisible(false);
-    if (m_model->rowCount())
-        m_layout->setPolicy(listPolicy(m_layout));
-    else
+    if (!m_model->rowCount())
         m_layout->setPolicy(emptyPolicy(m_layout));
+    else
+        m_layout->setPolicy(listPolicy(m_layout));
 }
 
 MLinearLayoutPolicy *CertificateFileListDialog::listPolicy(MLayout *layout)
@@ -97,14 +97,16 @@ MLinearLayoutPolicy *CertificateFileListDialog::emptyPolicy(MLayout *layout)
 
 MLabel *CertificateFileListDialog::titleLabelWidget(bool create)
 {
-    MLabel *title = m_title;
-    if (create || !title) {
+    MLabel *title;
+    if (create || !m_title) {
         title = new MLabel();
         title->setStyleName("CommonHeaderInverted");
         //% "Add certificate"
         title->setText(qtTrId("qtn_certman_addcert_title"));
         if (!create)
             m_title = title;
+    } else {
+        title = m_title;
     }
     return title;
 }

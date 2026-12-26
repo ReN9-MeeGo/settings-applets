@@ -12,9 +12,6 @@ class CertificatesList : public MList
 public:
     explicit CertificatesList(MWidget *parent);
     virtual ~CertificatesList();
-
-private:
-    void *m_unknown;
 };
 
 #endif

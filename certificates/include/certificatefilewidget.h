@@ -25,7 +25,7 @@ signals:
     void operationCancelled();
 
 private:
-    void *m_unknown[9];
+    void *m_unknown[8];
 };
 
 #endif

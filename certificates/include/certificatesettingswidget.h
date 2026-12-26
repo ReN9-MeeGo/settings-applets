@@ -19,7 +19,7 @@ public:
     int getPreference();
 
 private:
-    void *m_unknown[11];
+    void *m_unknown[10];
 };
 
 #endif
