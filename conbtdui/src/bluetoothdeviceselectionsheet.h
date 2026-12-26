@@ -1,8 +1,6 @@
 #ifndef BLUETOOTHDEVICESELECTIONSHEET_H
 #define BLUETOOTHDEVICESELECTIONSHEET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QMap>
 #include <QString>
 #include <QVariant>
@@ -12,6 +10,7 @@ namespace ConnUi {
 
 class BluetoothAdapter;
 class BluetoothDevice;
+class BluetoothDeviceSelectionSheetPrivate;
 
 class BluetoothDeviceSelectionSheet : public SimpleSheet    // sizeof 0x24
 {
@@ -19,26 +18,27 @@ class BluetoothDeviceSelectionSheet : public SimpleSheet    // sizeof 0x24
     Q_PROPERTY(bool pending READ isPending WRITE setPending)
 
 public:
-    BluetoothDeviceSelectionSheet(BluetoothAdapter *, QMap<QString, QVariant>);
+    BluetoothDeviceSelectionSheet(BluetoothAdapter *adapter, QMap<QString, QVariant> filter);
     virtual ~BluetoothDeviceSelectionSheet();
-    virtual void enterDisplayEvent();    // ?
-    virtual void exitDisplayEvent();    // ?
-    virtual void done(bool);    // ?
-    virtual void createContent();    // ?
+    virtual void enterDisplayEvent();
+    virtual void exitDisplayEvent();
+    virtual void done(bool accepted);
+    virtual void createContent();
 
 signals:
-    void deviceSelectionFinished(const BluetoothDevice &);
+    void deviceSelectionFinished(const BluetoothDevice &device);
 
 public slots:
     void setPending(bool pending);
 
 public:
     bool isPending() const;
-    void setScanFinished(bool);
+    void setScanFinished(bool finished);
     bool isInSwitcher() const;
 
 private:
-    // members: see notes
+    Q_DECLARE_PRIVATE(BluetoothDeviceSelectionSheet)
+    BluetoothDeviceSelectionSheetPrivate *d_ptr;    // 0x20
 };
 
 }

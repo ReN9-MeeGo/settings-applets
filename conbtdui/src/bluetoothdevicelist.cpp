@@ -27,31 +27,31 @@ MWidget *BluetoothDeviceListCellCreator::createCell(const QModelIndex &index, MW
         qWarning("BluetoothDeviceListCellCreator::createCell index is not valid!");
         return createContentItem(recycler, "TextCell");
     }
-    QVariant content = index.data();
+    MWidget *cell = 0;
+    QVariant content = index.model()->data(index);
     if (!content.isValid()) {
         qWarning("BluetoothDeviceListCellCreator::createCell content is not valid! row=%i", index.row());
-        return createContentItem(recycler, "TextCell");
-    }
-    BluetoothDeviceContentItem *item;
-    if (content.type() == QVariant::String) {
-        item = createContentItem(recycler, "TextCell");
+        cell = createContentItem(recycler, "TextCell");
+    } else if (content.type() == QVariant::String) {
+        BluetoothDeviceContentItem *item = createContentItem(recycler, "TextCell");
+        cell = item;
         item->setLabel(content.toString());
         item->setAcceptedMouseButtons(0);
         updateContentItemMode(index, item);
     } else {
-        QVariantList values = content.toList();
+        const QVariantList values = content.toList();
         bool trusted = values[BluetoothDeviceModel::TrustedColumn].toBool();
         bool active = values[BluetoothDeviceModel::ActiveColumn].toBool();
         if (active) {
-            item = createContentItem(recycler, "ProgressCell");
+            cell = createContentItem(recycler, "ProgressCell");
         } else if (trusted) {
-            item = createContentItem(recycler, "TrustedCell");
+            cell = createContentItem(recycler, "TrustedCell");
         } else {
-            item = createContentItem(recycler, "NormalCell");
+            cell = createContentItem(recycler, "NormalCell");
         }
-        updateCell(index, item);
+        updateCell(index, cell);
     }
-    return item;
+    return cell;
 }
 
 BluetoothDeviceContentItem *BluetoothDeviceListCellCreator::createContentItem(MWidgetRecycler &recycler, const QString &type) const
@@ -198,19 +198,23 @@ void BluetoothDeviceListCellCreator::updateCell(const QModelIndex &index, MWidge
     if (!item) {
         return;
     }
-    QVariant content = index.data();
+    QVariant content = index.model()->data(index);
     if (!content.isValid()) {
         qWarning("BluetoothDeviceListCellCreator::updateCell content is not valid! row=%i", index.row());
         return;
     }
-    QVariantList values = content.toList();
+    const QVariantList values = content.toList();
     QString name = values[BluetoothDeviceModel::NameColumn].toString();
     unsigned int classOfDevice = values[BluetoothDeviceModel::ClassOfDeviceColumn].toUInt();
     bool connected = values[BluetoothDeviceModel::ConnectedColumn].toBool();
     item->setClassOfDevice(classOfDevice);
     item->setLabel(name);
     if (selectionModel && !list->deviceModel->isDeletingPairingDevice()) {
-        selectionModel->select(index, connected ? QItemSelectionModel::Select : QItemSelectionModel::Deselect);
+        if (connected) {
+            selectionModel->select(index, QItemSelectionModel::Select);
+        } else {
+            selectionModel->select(index, QItemSelectionModel::Deselect);
+        }
     } else if (!list->deviceModel->isDeletingPairingDevice()) {
         QItemSelectionModel *model = list->list->selectionModel();
         if (list->selectedDevice) {
@@ -244,33 +248,34 @@ void BluetoothDeviceListPrivate::blockDevice(const BluetoothDevice &device)
     if (!adapter) {
         return;
     }
-    if (device.address() == addressToBlock) {
-        if (sender() == adapter) {
-            QObject::disconnect(adapter, SIGNAL(deviceCreated(BluetoothDevice)),
-                                this, SLOT(blockDevice(BluetoothDevice)));
-        }
-        if (!addressToBlock.isNull()) {
-            addressToBlock = QString();
-        }
-        delete deviceToBlock;
-        deviceToBlock = new BluetoothDevice(device);
-        if (deviceToBlock->isConnected()) {
-            connect(deviceToBlock, SIGNAL(propertyChanged(QString)), this, SLOT(blockDisconnectedDevice()));
-            deviceToBlock->disconnect();
-        } else {
-            blockDisconnectedDevice();
-        }
-    } else {
+    if (device.address() != addressToBlock) {
         qWarning("BluetoothDeviceListPrivate::blockDevice() called for wrong device %s",
                  device.address().toAscii().constData());
+        return;
     }
+    if (sender() == adapter) {
+        QObject::disconnect(adapter, SIGNAL(deviceCreated(BluetoothDevice)),
+                            this, SLOT(blockDevice(BluetoothDevice)));
+    }
+    if (!addressToBlock.isNull()) {
+        addressToBlock = QString();
+    }
+    delete deviceToBlock;
+    deviceToBlock = new BluetoothDevice(device);
+    if (deviceToBlock->isConnected()) {
+        connect(deviceToBlock, SIGNAL(propertyChanged(QString)), this, SLOT(blockDisconnectedDevice()));
+        deviceToBlock->disconnect();
+        return;
+    }
+    blockDisconnectedDevice();
 }
 
 void BluetoothDeviceListPrivate::connectionFailed(const QString &)
 {
     BluetoothConnectionManager *manager = qobject_cast<BluetoothConnectionManager *>(sender());
     if (manager) {
-        SimpleInformationBanner::show(qtTrId("qtn_conn_bt_connection_failed").arg(manager->device().name()),
+        const BluetoothDevice &device = manager->device();
+        SimpleInformationBanner::show(qtTrId("qtn_conn_bt_connection_failed").arg(device.name()),
                                       "icon-m-bluetooth");
         manager->deleteLater();
     }
@@ -337,11 +342,12 @@ void BluetoothDeviceContentItem::setLabel(const QString &text)
 
 void BluetoothDeviceListCellCreator::updateContentItemMode(const QModelIndex &index, MListItem *item) const
 {
+    int row = index.row();
     int rows = index.model()->rowCount(index.parent());
     if (rows > 1) {
-        if (index.row() == 0) {
+        if (row == 0) {
             item->setLayoutPosition(M::VerticalTopPosition);
-        } else if (index.row() < rows - 1) {
+        } else if (row < rows - 1) {
             item->setLayoutPosition(M::VerticalCenterPosition);
         } else {
             item->setLayoutPosition(M::VerticalBottomPosition);
@@ -374,7 +380,8 @@ BluetoothDevice BluetoothDeviceList::selectedBluetoothDevice() const
 }
 
 BluetoothDeviceListPrivate::BluetoothDeviceListPrivate(BluetoothDeviceList *list)
-    : list(list),
+    : QObject(list),
+      list(list),
       deviceModel(0),
       uiModel(0),
       deviceToBlock(0),
@@ -465,7 +472,7 @@ void BluetoothDeviceListPrivate::deviceSelected(const QModelIndex &proxyIndex)
     selectedRow = sourceIndex.row();
     BluetoothDevice *device = deviceModel->deviceFromList(sourceIndex.row());
     selectedDevice = new BluetoothDevice(*device);
-    emit list->bluetoothdeviceSelected(*device);
+    emit list->bluetoothdeviceSelected(*selectedDevice);
 }
 
 void BluetoothDeviceListPrivate::blockDisconnectedDevice()
