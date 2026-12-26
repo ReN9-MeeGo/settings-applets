@@ -146,24 +146,24 @@ bool BluetoothFileSendProcess::start()
 bool BluetoothFileSendProcessPrivate::start()
 {
     QStringList missingFiles;
-    totalFiles = 0;
-    totalBytes = 0;
+    canceled = false;
     currentBytes = 0;
     currentTotal = 0;
-    canceled = false;
     completedBytes = 0;
+    totalBytes = 0;
     speed = 0;
     completedFiles = 0;
+    totalFiles = 0;
     currentFile.clear();
     currentTransfer.clear();
     foreach (QString file, files) {
         QFileInfo info(file);
-        if (info.exists() && info.isFile()) {
-            ++totalFiles;
-            totalBytes += info.size();
-        } else {
+        if (!info.exists() || !info.isFile()) {
             missingFiles.append(file);
+            continue;
         }
+        ++totalFiles;
+        totalBytes += info.size();
     }
     if (totalFiles <= 0) {
         emit process->error("No files exist");
@@ -175,23 +175,27 @@ bool BluetoothFileSendProcessPrivate::start()
 
     delete agent;
     agent = new BluetoothObexAgent(BluetoothObexAgent::Client);
-    connect(agent, SIGNAL(authorizationRequested(QString, QString, QString, qulonglong, int)),
-            this, SLOT(authorizationRequested(QString, QString, QString, qulonglong, int)));
-    connect(agent, SIGNAL(progress(QString, qulonglong, qulonglong)),
-            this, SLOT(progress(QString, qulonglong, qulonglong)));
+    connect(agent, SIGNAL(authorizationRequested(QString, QString, QString, qulonglong, int)), this,
+            SLOT(authorizationRequested(QString, QString, QString, qulonglong, int)));
+    connect(agent, SIGNAL(progress(QString, qulonglong, qulonglong)), this,
+            SLOT(progress(QString, qulonglong, qulonglong)));
     connect(agent, SIGNAL(complete(QString)), this, SLOT(complete(QString)));
     connect(agent, SIGNAL(error(QString, QString)), this, SLOT(error(QString, QString)));
     if (dialogServer) {
         if (nfcTransfer) {
-            dialogServer->setProperty("SendingNfcProcess", qVariantFromValue(qobject_cast<QObject *>(process)));
+            dialogServer->setProperty("SendingNfcProcess",
+                                      qVariantFromValue(qobject_cast<QObject *>(process)));
         } else {
-            dialogServer->setProperty("SendingBluetoothProcess", qVariantFromValue(qobject_cast<QObject *>(process)));
+            dialogServer->setProperty("SendingBluetoothProcess",
+                                      qVariantFromValue(qobject_cast<QObject *>(process)));
         }
     }
 
-    QDBusServiceWatcher *watcher = new QDBusServiceWatcher("org.openobex.client", QDBusConnection::sessionBus());
-    watcher->setParent(agent);
-    connect(watcher, SIGNAL(serviceUnregistered(QString)), this, SLOT(obexClientServiceUnregistered(QString)));
+    QDBusServiceWatcher *watcher =
+        new QDBusServiceWatcher("org.openobex.client", QDBusConnection::sessionBus());
+    watcher->setParent(this);
+    connect(watcher, SIGNAL(serviceUnregistered(QString)), this,
+            SLOT(obexClientServiceUnregistered(QString)));
     QDBusConnectionInterface *bus = QDBusConnection::sessionBus().interface();
     if (!bus->isServiceRegistered("org.openobex.client")) {
         if (!bus->startService("org.openobex.client").isValid()) {
@@ -206,17 +210,19 @@ bool BluetoothFileSendProcessPrivate::start()
     }
     QVariantMap properties;
     properties["Destination"] = destination->address();
-    QDBusPendingCall call = client.asyncCall("SendFiles", properties, files,
-                                             qVariantFromValue(QDBusObjectPath(agent->path())));
-    sendCall = new QDBusPendingCallWatcher(call);
-    connect(sendCall, SIGNAL(finished(QDBusPendingCallWatcher*)), this, SLOT(callFinished(QDBusPendingCallWatcher*)));
+    QDBusPendingCall call =
+        client.asyncCall("SendFiles", properties, files, qVariantFromValue(QDBusObjectPath(agent->path())));
+    sendCall = new QDBusPendingCallWatcher(call, this);
+    connect(sendCall, SIGNAL(finished(QDBusPendingCallWatcher *)), this,
+            SLOT(callFinished(QDBusPendingCallWatcher *)));
 
     tracker = new BluetoothTransferTracker(BluetoothTransferTracker::Upload);
     if (nfcTransfer) {
         tracker->setNfcTransfer(true);
     }
     foreach (QString file, files) {
-        tracker->addFile(file, MimeTypeResolver::mimeTypeForFilePath(file), QString());
+        QString mimeType = MimeTypeResolver::mimeTypeForFilePath(file);
+        tracker->addFile(file, mimeType, QString());
     }
     tracker->setSize(totalBytes);
     if (destination) {

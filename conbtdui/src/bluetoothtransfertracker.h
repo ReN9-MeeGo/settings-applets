@@ -7,6 +7,8 @@
 
 namespace ConnUi {
 
+class BluetoothTransferTrackerPrivate;
+
 class BluetoothTransferTracker : public QObject    // sizeof 0xc
 {
     Q_OBJECT
@@ -45,7 +47,8 @@ public:
     QString targetName() const;
 
 private:
-    // members: see notes
+    Q_DECLARE_PRIVATE(BluetoothTransferTracker)
+    BluetoothTransferTrackerPrivate *d_ptr;    // 0x8
 };
 
 }
