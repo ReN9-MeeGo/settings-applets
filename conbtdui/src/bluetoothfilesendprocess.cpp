@@ -29,17 +29,15 @@ void BluetoothFileSendProcessPrivate::callFinished(QDBusPendingCallWatcher *call
     call->deleteLater();
 }
 
-// NONMATCHING: block order (bisim equal)
 void BluetoothFileSendProcessPrivate::progress(const QString &transfer, qulonglong transfered, qulonglong total)
 {
-    if (!(currentTransfer == transfer)) {
-        qWarning("Progress for wrong transfer %s received! (expected: %s)",
-                 transfer.toUtf8().constData(), currentTransfer.toUtf8().constData());
-        return;
-    }
-    int elapsed = speedTimer.elapsed();
-    if (elapsed >= 1000) {
-        speed = (transfered - currentBytes) * 1000 / elapsed;
+if (!(currentTransfer == transfer)) {
+qWarning("Progress for wrong transfer %s received! (expected: %s)", transfer.toUtf8().constData(), currentTransfer.toUtf8().constData());
+return;
+}
+int elapsed = speedTimer.elapsed();
+if (elapsed >= 1000) {
+        speed = elapsed > 0 ? (transfered - currentBytes) * 1000 / elapsed : 0;
         speedTimer.start();
         currentTotal = total;
         currentBytes = transfered;
@@ -55,7 +53,7 @@ void BluetoothFileSendProcessPrivate::progress(const QString &transfer, qulonglo
         }
         tracker->updateStatus(float(doneBytes) / allBytes, seconds, speed);
         emit process->progress();
-    }
+}
 }
 
 void BluetoothFileSendProcess::addFile(const QString &file)
@@ -128,7 +126,6 @@ void BluetoothFileSendProcessPrivate::obexClientServiceUnregistered(const QStrin
     error(currentTransfer, "");
 }
 
-// NONMATCHING: one alignment word, because progress() before it is a word longer
 void BluetoothFileSendProcessPrivate::authorizationRequested(const QString &transfer, const QString &name,
                                                              const QString &, qulonglong length, int)
 {
