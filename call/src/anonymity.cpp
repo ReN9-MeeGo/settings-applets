@@ -32,6 +32,7 @@ void Anonymity::onUpdateParametersFinished(Tp::PendingOperation *op)
     emit callerIdSendingResult(op->isError() ? Error : m_mode);
 }
 
+// NONMATCHING: other registers in the destructor loop of the QStringList; bisim says equal
 void Anonymity::setCallerIdSending(Anonymity::AnonymityMode mode)
 {
     TRACE << mode;
