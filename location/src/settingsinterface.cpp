@@ -1,13 +1,18 @@
 #include "settingsinterface.h"
 
-#include <QDBusConnection>
-#include <QDBusInterface>
-#include <QDBusReply>
+#include <QMetaType>
 #include <QDebug>
+#include <QDBusConnection>
+#include <QDBusReply>
+#include <QDBusInterface>
 
 const QString SettingsInterface::dbusService = "com.nokia.positioningd.settings";
 const QString SettingsInterface::dbusPath = "/com/nokia/positioningd/settings";
 const QString SettingsInterface::dbusIface = "com.nokia.location.settings";
+
+SettingsInterface::~SettingsInterface()
+{
+}
 
 SettingsInterface::SettingsInterface()
 {
@@ -22,14 +27,9 @@ SettingsInterface::SettingsInterface()
                                           this, SLOT(settingsChanged(QString)));
 }
 
-bool SettingsInterface::setValue(QString key, QVariant value)
+void SettingsInterface::settingsChanged(QString key)
 {
-    QDBusReply<bool> reply = m_interface->call("setSetting", key, QVariant::fromValue(QDBusVariant(value)));
-    if (reply.isValid() && reply.value())
-        return true;
-
-    qDebug() << "Error saving settings:" << reply.error().message();
-    return false;
+    emit valueChanged(key);
 }
 
 QVariant SettingsInterface::getValue(QString key)
@@ -42,11 +42,12 @@ QVariant SettingsInterface::getValue(QString key)
     return 0;
 }
 
-void SettingsInterface::settingsChanged(QString key)
+bool SettingsInterface::setValue(QString key, QVariant value)
 {
-    emit valueChanged(key);
-}
+    QDBusReply<bool> reply = m_interface->call("setSetting", key, QVariant::fromValue(QDBusVariant(value)));
+    if (reply.isValid() && reply.value())
+        return true;
 
-SettingsInterface::~SettingsInterface()
-{
+    qDebug() << "Error saving settings:" << reply.error().message();
+    return false;
 }
