@@ -37,11 +37,11 @@ void ForwardingContainer::widgetToggled(bool toggle)
 void ForwardingContainer::sheetAccepted()
 {
     TRACE;
-    if (m_items.contains(m_sheet->divertType())) {
-        ForwardingItem *item = m_items[m_sheet->divertType()];
-        if (item)
-            handleNumberSheetInput(m_sheet->number(), item, m_sheet->divertType());
-    }
+    ForwardingItem *item = 0;
+    if (m_items.contains(m_sheet->divertType()))
+        item = m_items[m_sheet->divertType()];
+    if (item)
+        handleNumberSheetInput(m_sheet->number(), item, m_sheet->divertType());
     delete m_sheet;
     m_sheet = 0;
 }
@@ -179,14 +179,14 @@ void ForwardingContainer::updateItem(CellularAction::DivertType type, bool activ
     }
     ForwardingItem *item = m_items[type];
     item->showSpinner(false);
-    if (type != CellularAction::Unconditional) {
-        hideItem(itemToggleState(CellularAction::Unconditional), item);
-    } else {
+    if (type == CellularAction::Unconditional) {
         hideItem(false, item);
         if (!active) {
             hideConditionalItems(false);
             checkConditionalDiverts();
         }
+    } else {
+        hideItem(itemToggleState(CellularAction::Unconditional), item);
     }
     if (keepNumber)
         item->update(active, item->numberContentItemText());
