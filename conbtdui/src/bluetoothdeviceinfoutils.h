@@ -1,8 +1,6 @@
 #ifndef BLUETOOTHDEVICEINFOUTILS_H
 #define BLUETOOTHDEVICEINFOUTILS_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QFlags>
 #include <QString>
 #include <QStringList>
@@ -14,7 +12,7 @@ class BluetoothDeviceInfoUtils
 {
 
 public:
-    void codIconId(unsigned int);    // ?
+    static QString codIconId(unsigned int classOfDevice);
     void stringToMajorClass(const QString &);    // ?
     void stringToBondingMode(const QString &);    // ?
     void serviceClassMap();    // ?
