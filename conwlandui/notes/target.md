@@ -63,7 +63,9 @@ WLAN security sheets and widgets, used by the WLAN dialogs and the access point 
 
 ## Functions that differ
 
-Proven with bisim (`RESULT: equal`), marked NONMATCHING. semcheck finds the same calls, fields and constants in each.
+Proven with bisim (`RESULT: equal`), marked NONMATCHING. semcheck
+  still reports three: another call order in done and updateAutoConnectVisibility, and call arguments it could not follow on one side
+  in updateAutoConnectVisibility and setMethod. Strings are the same.
 
 - `WlanConnectionSettingWidgetPrivate::updateAutoConnectVisibility`: the comparison with WLAN_ADHOC stands in another place, with its
   branch the other way round; same size. More than 80 forms were tried.
