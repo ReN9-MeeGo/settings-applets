@@ -1,38 +1,58 @@
 #ifndef DATEPICKER_H
 #define DATEPICKER_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
-#include <MSheet>
+#include <MCalendar>
+#include <MNamespace>
 #include <MStylableWidget>
-#include <QAbstractListModel>
 #include <QDate>
-#include <QGraphicsWidget>
-#include <QModelIndex>
-#include <QVariant>
 #include "datepickerstyle.h"
 
-class DatePickerHighlighter;
-class MCalendar;
-class MWidget;
-class MWidgetStyleContainer;
-class QGraphicsItem;
+class DatePickerPrivate;
+class MSheet;
 class QGraphicsSceneMouseEvent;
 class QGraphicsSceneResizeEvent;
-class QPainter;
-class QStyleOptionGraphicsItem;
-class QWidget;
+class QModelIndex;
 
-class Q_DECL_EXPORT DatePicker : public MStylableWidget
+// Marks days with an event. The names are guesses, the class is only known from its two virtual calls.
+class DatePickerHighlighter
+{
+public:
+    virtual bool isHighlighted(const QDate &date) = 0;
+    virtual void visibleDatesChanged(const QDate &first, const QDate &last) = 0;
+};
+
+class Q_DECL_EXPORT DatePicker : public MStylableWidget    // sizeof 0x24
 {
     Q_OBJECT
     M_STYLABLE_WIDGET(DatePickerStyle)
 
 public:
-    DatePicker(const QDate &, const MCalendar &, QGraphicsItem *, bool);
-    DatePicker(QGraphicsItem *, bool);
+    DatePicker(const QDate &date, const MCalendar &calendar, QGraphicsItem *parent = NULL, bool markToday = true);
+    DatePicker(QGraphicsItem *parent = NULL, bool markToday = true);
     virtual ~DatePicker();
-    virtual void resizeEvent(QGraphicsSceneResizeEvent *);
+
+    QDate currentMonth() const;
+    QDate selectedDay() const;
+    QDate firstVisibleDate() const;
+    int firstDayOfWeek() const;
+    bool workingDay(int day) const;
+    bool weekDayNamesVisible();
+    bool weekNumbersVisible();
+
+    void setSelectedDay(const QDate &date);
+    void setSelectedDay(int year, int month, int day);
+    void setEarliestAllowedDay(int year, int month, int day);
+    void setLatestAllowedDay(int year, int month, int day);
+    void setFirstDayOfWeek(int day);
+    void setWorkingDays(int days);
+    void setWorkingDay(int day, bool working);
+    void setWeekDayNamesVisible(bool visible);
+    void setWeekNumbersVisible(bool visible);
+    void setHighlighter(DatePickerHighlighter *highlighter);
+    void updateContent();
+    void hideMonthDialog();
+
+    virtual void resizeEvent(QGraphicsSceneResizeEvent *event);
     virtual void retranslateUi();
     virtual void applyStyle();
 
@@ -47,7 +67,7 @@ public slots:
     void scrollToDate(int year, int month, int day);
 
 private slots:
-    MSheet*monthDialog();
+    MSheet *monthDialog();
     void panGestureRecognized();
     void scrollingStarted();
     void scrollingStopped();
@@ -65,76 +85,12 @@ private slots:
     void magnifierTimerExpired();
     void delayedNotifyHighlighter();
 
-public:
-    void setWorkingDays(int);
-    void setWorkingDay(int, bool);
-    void firstVisibleDate() const;    // ?
-    void setSelectedDay(int, int, int);
-    void setSelectedDay(const QDate &);
-    void setEarliestAllowedDay(int, int, int);
-    void setLatestAllowedDay(int, int, int);
-    void setFirstDayOfWeek(int);
-    void updateContent();    // ?
-    void currentMonth() const;    // ?
-    void setHighlighter(DatePickerHighlighter *);
-    void hideMonthDialog();    // ?
-    void setWeekNumbersVisible(bool);
-    void weekNumbersVisible();    // ?
-    void setWeekDayNamesVisible(bool);
-    void weekDayNamesVisible();    // ?
-    void selectedDay() const;    // ?
-    void workingDay(int) const;    // ?
-    void firstDayOfWeek() const;    // ?
-
 private:
-    // members: see notes
-};
+    friend class DatePickerPrivate;
+    friend class MonthGridWidget;
+    friend class MonthGridDelegate;
 
-class DatePickerPrivate
-{
-
-public:
-    virtual ~DatePickerPrivate();
-
-private:
-    // members: see notes
-};
-
-class MonthGridWidget : public MStylableWidget
-{
-
-public:
-    virtual ~MonthGridWidget();
-    virtual void applyStyle();
-
-private:
-    // members: see notes
-};
-
-class MonthListModel : public QAbstractListModel
-{
-
-public:
-    virtual ~MonthListModel();
-    virtual QModelIndex index(int, int, const QModelIndex &) const;
-    virtual QModelIndex parent(const QModelIndex &) const;
-    virtual int rowCount(const QModelIndex &) const;
-    virtual int columnCount(const QModelIndex &) const;
-    virtual QVariant data(const QModelIndex &, int) const;
-
-private:
-    // members: see notes
-};
-
-class MonthGridDelegate : public QGraphicsWidget
-{
-
-public:
-    virtual ~MonthGridDelegate();
-    virtual void paint(QPainter *, const QStyleOptionGraphicsItem *, QWidget *);
-
-private:
-    // members: see notes
+    DatePickerPrivate *d_ptr;    // 0x20
 };
 
 #endif

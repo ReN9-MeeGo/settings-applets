@@ -88,7 +88,7 @@ public:
     virtual void setVerticalOffset(int offset);
     virtual void setInitialScrollPosition(int position);
     virtual void scrollHorizontally(bool left, bool notify);
-    virtual QPointF unknownSlot77() { return QPointF(); }    // name and parameters are unknown
+    virtual QSizeF unknownSlot77() { return QSizeF(0, 0); }    // name and parameters are unknown
     virtual void scrollWidget(int index, QPointF pos);
     virtual void scroll(QPointF distance);
 
