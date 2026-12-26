@@ -35,13 +35,47 @@ NFC classes and dialogs.
 18 units with 115088 bytes; left: 18 units with 115088 bytes. Generated units: 21, all functions equal in 21.
 <!-- /UNITS -->
 
+## Results
+
+@RES@
+- mocdata: 24 classes equal; mocdiff: 0 of 63 methods differ; strdiff: 377 strings, 0 missing, 0 extra.
+- moccheck reports NfcAgent and NfcTagNotSupportedDialog, because it does not read enum values that moc writes as names.
+- vtcheck: the 3 different slots are MCellCreator of libmeegotouch, base classes only.
+- layoutcheck: "NDEFGenerator::d_ptr" 0x4 is the one of NDEFGenerator::Record; type, key and message of nfcagent_p are members of the
+  request struct, not of NfcAgentPrivate.
+- Linking needs libndefhelper.so: package libndefhelper_0.24.1+0m8_armhf, unpacked in ~/MeeGo/settings-targets/pkg.
+
+## Functions that differ
+
+Proven with bisim (`RESULT: equal`), marked NONMATCHING. In both the systemBus() call stands in another place, and the test of its
+condition is there twice. semcheck finds the same calls, fields and constants.
+
+- `NdefMessageHandler::forwardData`:
+  `./run connfcdui bisim ndefmessagehandler _ZN6ConnUi18NdefMessageHandler11forwardDataERK15QDBusObjectPathRK10QByteArray`
+- `NdefMessageHandler::isRunningOnForeground`:
+  `./run connfcdui bisim ndefmessagehandler _ZNK6ConnUi18NdefMessageHandler21isRunningOnForegroundEv -r`
+
 ## Guesses and facts to keep in mind
 
-- Draft headers: return types marked `// ?`, members and enum values without a moc entry are not known yet.
-- Unit names come from the class names; `_p` for the headers and units of private classes is a guess.
-- The names of the RequestType values and the members of NfcAgentPrivate are guesses; offsets and types are from the code.
-- NotifyTouch logs the failure before it looks for the two known errors, as the original does.
+- The names of the members of private classes, of the RequestType values and of NfcAgentPrivate are guesses; offsets and types are from
+  the code. NfcSharingSelectionDialog's selection values ImageSelection and ContactSelection are guesses too.
+- include/thumbnailer.h and include/urindefrecord.h are written from the symbols and calls; the real headers were not found.
+- NfcTagReadPermissionDialogPrivate has an unused QStringList at 0xc.
+- The order of the functions in the sources comes from tools/permorder.py.
+
+## Nokia bugs and oddities that are kept
+
+- NfcAdapter::cancelHandoverRequest ignores the reply. NotifyTouch logs the failure before it looks for the two known errors.
+- The fail dialog also comes when the status timer ends and the adapter is off although power on was requested.
+- NdefMessageHandler::operator== ignores applicationId.
+- NDEFGenerator::Record::operator== is true whenever the URIs are equal, so two MIME records are always equal: data() then sets
+  the "first" and "last" flags on every one of them.
+- NfcApplicationSelectionDialog::done takes selectedRows().first() without a test for an empty selection.
+- NfcFileReceiveSheet::setProgress adds to a null QTime and warns "Invalid time".
+- NfcTagReadPermissionDialog::createContent(QString) fills an unused, empty text.
+- NfcSharingPermissionDialog shows no image for a contact without avatar.
+- Texts: "Unble", "Unable cast to".
 
 ## Open points
 
-- Scaffold: only the generated units are done. The library has not been linked.
+- Compiled, linked and compared only. The library was never loaded.

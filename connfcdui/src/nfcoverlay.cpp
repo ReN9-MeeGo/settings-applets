@@ -9,6 +9,16 @@
 
 namespace ConnUi {
 
+IndicationItem::IndicationItem(QGraphicsItem *parent)
+    : QGraphicsPixmapItem(parent),
+      factor(0)
+{
+    MTheme *theme = MTheme::instance();
+    landscapePixmap = theme->pixmap("meegotouch-nfc-banner-landscape");
+    portraitPixmap = theme->pixmap("meegotouch-nfc-banner-portrait");
+    setShapeMode(QGraphicsPixmapItem::BoundingRectShape);
+}
+
 void NfcOverlay::enterDisplayEvent()
 {
     if (!d_ptr->item) {
@@ -21,100 +31,12 @@ void NfcOverlay::enterDisplayEvent()
     }
 }
 
-IndicationItem::IndicationItem(QGraphicsItem *parent)
-    : QGraphicsPixmapItem(parent),
-      factor(0)
-{
-    MTheme *theme = MTheme::instance();
-    landscapePixmap = theme->pixmap("meegotouch-nfc-banner-landscape");
-    portraitPixmap = theme->pixmap("meegotouch-nfc-banner-portrait");
-    setShapeMode(QGraphicsPixmapItem::BoundingRectShape);
-}
-
 IndicationItem::~IndicationItem()
 {
     MTheme::releasePixmap(landscapePixmap);
     landscapePixmap = 0;
     MTheme::releasePixmap(portraitPixmap);
     portraitPixmap = 0;
-}
-
-void NfcOverlay::showIndication()
-{
-    d_ptr->active = true;
-    show();
-    raise();
-    d_ptr->show();
-}
-
-void NfcOverlayPrivate::show()
-{
-    if (!item) {
-        return;
-    }
-    timer->start();
-    item->setVisible(true);
-    updateWindowMask();
-    delete animation;
-    animation = new QPropertyAnimation(item, "visibilityFactor");
-    animation->setDuration(200);
-    animation->setStartValue(0.0);
-    animation->setEndValue(1.0);
-    animation->start();
-}
-
-void NfcOverlayPrivate::updateWindowMask()
-{
-    if (!active) {
-        return;
-    }
-    if (item) {
-        item->setOrientationAngle(window->sceneManager()->orientationAngle());
-    }
-    QSize size = window->sceneManager()->visibleSceneSize();
-    if (item) {
-        size.setHeight(item->pixmap().height());
-    }
-    QPoint position(0, 0);
-    switch (window->sceneManager()->orientationAngle()) {
-    case M::Angle90:
-        size.transpose();
-        position.setX(window->width() - size.width());
-        break;
-    case M::Angle180:
-        position.setY(window->rect().height() - size.height());
-        break;
-    case M::Angle270:
-        size.transpose();
-        break;
-    default:
-        break;
-    }
-    window->setMask(QRegion(QRect(position, size)));
-}
-
-void IndicationItem::setOrientationAngle(M::OrientationAngle angle)
-{
-    this->angle = angle;
-    switch (angle) {
-    case M::Angle90:
-        setPixmap(*portraitPixmap);
-        setRotation(90);
-        break;
-    case M::Angle180:
-        setPixmap(*landscapePixmap);
-        setRotation(180);
-        break;
-    case M::Angle270:
-        setPixmap(*portraitPixmap);
-        setRotation(270);
-        break;
-    default:
-        setPixmap(*landscapePixmap);
-        setRotation(0);
-        break;
-    }
-    setVisibilityFactor(visibilityFactor());
 }
 
 void IndicationItem::setVisibilityFactor(float visibilityFactor)
@@ -153,16 +75,52 @@ void IndicationItem::setVisibilityFactor(float visibilityFactor)
     setPos(position);
 }
 
-NfcOverlay::NfcOverlay()
-    : MWindow(new MSceneManager),
-      d_ptr(new NfcOverlayPrivate(this))
+void NfcOverlay::showIndication()
 {
-    setTranslucentBackground(true);
-    setAttribute(Qt::WA_X11DoNotAcceptFocus, true);
-    setAttribute(Qt::WA_X11NetWmWindowTypeNotification, true);
-    setProperty("followsCurrentApplicationWindowOrientation", 1);
-    connect(sceneManager(), SIGNAL(orientationAboutToChange(M::Orientation)), d_ptr, SLOT(clearWindowMask()));
-    connect(sceneManager(), SIGNAL(orientationChangeFinished(M::Orientation)), d_ptr, SLOT(updateWindowMask()));
+    d_ptr->active = true;
+    show();
+    raise();
+    d_ptr->show();
+}
+
+void NfcOverlayPrivate::show()
+{
+    if (!item) {
+        return;
+    }
+    timer->start();
+    item->setVisible(true);
+    updateWindowMask();
+    delete animation;
+    animation = new QPropertyAnimation(item, "visibilityFactor");
+    animation->setDuration(200);
+    animation->setStartValue(0.0);
+    animation->setEndValue(1.0);
+    animation->start();
+}
+
+void IndicationItem::setOrientationAngle(M::OrientationAngle angle)
+{
+    this->angle = angle;
+    switch (angle) {
+    case M::Angle90:
+        setPixmap(*portraitPixmap);
+        setRotation(90);
+        break;
+    case M::Angle180:
+        setPixmap(*landscapePixmap);
+        setRotation(180);
+        break;
+    case M::Angle270:
+        setPixmap(*portraitPixmap);
+        setRotation(270);
+        break;
+    default:
+        setPixmap(*landscapePixmap);
+        setRotation(0);
+        break;
+    }
+    setVisibilityFactor(visibilityFactor());
 }
 
 NfcOverlayPrivate::NfcOverlayPrivate(NfcOverlay *overlay)
@@ -185,6 +143,23 @@ void NfcOverlayPrivate::clearWindowMask()
     }
 }
 
+qreal IndicationItem::visibilityFactor() const
+{
+    return factor;
+}
+
+NfcOverlay::NfcOverlay()
+    : MWindow(new MSceneManager),
+      d_ptr(new NfcOverlayPrivate(this))
+{
+    setTranslucentBackground(true);
+    setAttribute(Qt::WA_X11DoNotAcceptFocus, true);
+    setAttribute(Qt::WA_X11NetWmWindowTypeNotification, true);
+    setProperty("followsCurrentApplicationWindowOrientation", 1);
+    connect(sceneManager(), SIGNAL(orientationAboutToChange(M::Orientation)), d_ptr, SLOT(clearWindowMask()));
+    connect(sceneManager(), SIGNAL(orientationChangeFinished(M::Orientation)), d_ptr, SLOT(updateWindowMask()));
+}
+
 void NfcOverlayPrivate::hide()
 {
     if (item) {
@@ -196,6 +171,36 @@ void NfcOverlayPrivate::hide()
         animation->deleteLater();
         animation = 0;
     }
+}
+
+void NfcOverlayPrivate::updateWindowMask()
+{
+    if (!active) {
+        return;
+    }
+    if (item) {
+        item->setOrientationAngle(window->sceneManager()->orientationAngle());
+    }
+    QSize size = window->sceneManager()->visibleSceneSize();
+    if (item) {
+        size.setHeight(item->pixmap().height());
+    }
+    QPoint position(0, 0);
+    switch (window->sceneManager()->orientationAngle()) {
+    case M::Angle90:
+        size.transpose();
+        position.setX(window->width() - size.width());
+        break;
+    case M::Angle180:
+        position.setY(window->rect().height() - size.height());
+        break;
+    case M::Angle270:
+        size.transpose();
+        break;
+    default:
+        break;
+    }
+    window->setMask(QRegion(QRect(position, size)));
 }
 
 NfcOverlay::~NfcOverlay()
@@ -219,11 +224,6 @@ void NfcOverlay::hideIndication()
     d_ptr->animation->setEndValue(-0.1);
     d_ptr->animation->start();
     connect(d_ptr->animation, SIGNAL(finished()), d_ptr, SLOT(hide()));
-}
-
-qreal IndicationItem::visibilityFactor() const
-{
-    return factor;
 }
 
 }

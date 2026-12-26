@@ -11,27 +11,6 @@ public:
     QByteArray mimeData;    // 0x8
 };
 
-QByteArray NDEFGenerator::data() const
-{
-    const NDEFGeneratorPrivate *d = d_ptr;
-    QByteArray result;
-    foreach (const Record &record, d->records) {
-        if (record.mimeType().isEmpty() && !record.mimeData().isEmpty()) {
-            qWarning("MIME data non-empty, but MIME type is not set - not writing record");
-            continue;
-        }
-        bool first = d->records.first() == record;
-        bool last = d->records.last() == record;
-        if (!record.uri().isEmpty()) {
-            result.append(d->generateUriRecord(record.uri(), first, last, QByteArray()));
-        } else if (!record.mimeType().isEmpty()) {
-            result.append(d->generateRecord(record.mimeType().toUtf8(), record.mimeData(), first, last,
-                                            QByteArray()));
-        }
-    }
-    return result;
-}
-
 QByteArray NDEFGeneratorPrivate::generateUriRecord(const QString &uri, bool first, bool last,
                                                    const QByteArray &id) const
 {
@@ -70,6 +49,88 @@ QByteArray NDEFGeneratorPrivate::generateUriRecord(const QString &uri, bool firs
     return generateRecord("U", payload, first, last, id);
 }
 
+NDEFGenerator::Record::~Record()
+{
+    delete d_ptr;
+}
+
+QByteArray NDEFGenerator::data() const
+{
+    const NDEFGeneratorPrivate *d = d_ptr;
+    QByteArray result;
+    foreach (const Record &record, d->records) {
+        if (record.mimeType().isEmpty() && !record.mimeData().isEmpty()) {
+            qWarning("MIME data non-empty, but MIME type is not set - not writing record");
+            continue;
+        }
+        bool first = d->records.first() == record;
+        bool last = d->records.last() == record;
+        if (!record.uri().isEmpty()) {
+            result.append(d->generateUriRecord(record.uri(), first, last, QByteArray()));
+        } else if (!record.mimeType().isEmpty()) {
+            result.append(d->generateRecord(record.mimeType().toUtf8(), record.mimeData(), first, last,
+                                            QByteArray()));
+        }
+    }
+    return result;
+}
+
+NDEFGenerator::Record::Record(const QString &uri)
+    : d_ptr(new RecordPrivate)
+{
+    d_ptr->uri = uri;
+}
+
+QString NDEFGenerator::Record::uri() const
+{
+    return d_ptr->uri;
+}
+
+NDEFGenerator::Record::Record(const QString &mimeType, const QByteArray &mimeData)
+    : d_ptr(new RecordPrivate)
+{
+    d_ptr->mimeType = mimeType;
+    d_ptr->mimeData = mimeData;
+}
+
+bool NDEFGenerator::Record::operator==(const NDEFGenerator::Record &other) const
+{
+    bool same = false;
+    if (uri() == other.uri()) {
+        same = true;
+    } else if (mimeType() == other.mimeType() && mimeData() == other.mimeData()) {
+        same = true;
+    }
+    return same;
+}
+
+NDEFGenerator::Record::Record(const NDEFGenerator::Record &other)
+    : d_ptr(new RecordPrivate)
+{
+    *d_ptr = *other.d_ptr;
+}
+
+QString NDEFGenerator::Record::mimeType() const
+{
+    return d_ptr->mimeType;
+}
+
+NDEFGenerator::NDEFGenerator(QObject *parent)
+    : QObject(parent),
+      d_ptr(new NDEFGeneratorPrivate)
+{
+}
+
+NDEFGenerator::~NDEFGenerator()
+{
+    delete d_ptr;
+}
+
+void NDEFGenerator::addRecord(const NDEFGenerator::Record &record)
+{
+    d_ptr->records.append(record);
+}
+
 QByteArray NDEFGeneratorPrivate::generateRecord(const QByteArray &type, const QByteArray &payload, bool first,
                                                 bool last, const QByteArray &id) const
 {
@@ -100,73 +161,12 @@ QByteArray NDEFGeneratorPrivate::generateRecord(const QByteArray &type, const QB
     return result;
 }
 
-void NDEFGenerator::addRecord(const NDEFGenerator::Record &record)
-{
-    d_ptr->records.append(record);
-}
-
-void NDEFGenerator::clear()
-{
-    d_ptr->records.clear();
-}
-
-NDEFGenerator::Record::~Record()
-{
-    delete d_ptr;
-}
-
-bool NDEFGenerator::Record::operator==(const NDEFGenerator::Record &other) const
-{
-    bool same = false;
-    if (uri() == other.uri()) {
-        same = true;
-    } else if (mimeType() == other.mimeType() && mimeData() == other.mimeData()) {
-        same = true;
-    }
-    return same;
-}
-
-NDEFGenerator::Record::Record(const QString &mimeType, const QByteArray &mimeData)
-    : d_ptr(new RecordPrivate)
-{
-    d_ptr->mimeType = mimeType;
-    d_ptr->mimeData = mimeData;
-}
-
-NDEFGenerator::Record::Record(const NDEFGenerator::Record &other)
-    : d_ptr(new RecordPrivate)
-{
-    *d_ptr = *other.d_ptr;
-}
-
-NDEFGenerator::Record::Record(const QString &uri)
-    : d_ptr(new RecordPrivate)
-{
-    d_ptr->uri = uri;
-}
-
-NDEFGenerator::NDEFGenerator(QObject *parent)
-    : QObject(parent),
-      d_ptr(new NDEFGeneratorPrivate)
-{
-}
-
-NDEFGenerator::~NDEFGenerator()
-{
-    delete d_ptr;
-}
-
 QByteArray NDEFGenerator::Record::mimeData() const
 {
     return d_ptr->mimeData;
 }
 
-QString NDEFGenerator::Record::mimeType() const
+void NDEFGenerator::clear()
 {
-    return d_ptr->mimeType;
-}
-
-QString NDEFGenerator::Record::uri() const
-{
-    return d_ptr->uri;
+    d_ptr->records.clear();
 }

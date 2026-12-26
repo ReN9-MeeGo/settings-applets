@@ -22,66 +22,6 @@
 
 namespace ConnUi {
 
-WlanSecurityWidget::WlanSecurityWidget(PropertyEditorManager *manager, QGraphicsItem *parent)
-    : MWidget(parent),
-      d_ptr(new WlanSecurityWidgetPrivate(this))
-{
-    d_ptr->manager = manager;
-    manager->setButtonGroupLimit(1);
-    d_ptr->securityCombo = 0;
-    d_ptr->eapTypeCombo = 0;
-    d_ptr->eapMethodCombo = 0;
-    d_ptr->certificateCombo = 0;
-    connect(d_ptr->manager, SIGNAL(propertyChanged(const QString &)), d_ptr, SLOT(propertyChanged(const QString &)));
-
-    QStringList names;
-    names << qtTrId("qtn_conn_none");
-    names << qtTrId("qtn_conn_wep");
-    names << qtTrId("qtn_conn_wpa_pre_shared");
-    QVariantList values;
-    values << WLANProperties::SecurityValueNone;
-    values << WLANProperties::SecurityValueWep;
-    values << WLANProperties::SecurityValueWpaPsk;
-    names << qtTrId("qtn_conn_wpa_eap");
-    values << WLANProperties::SecurityValueWpaEap;
-    ConnectivitySettings settings(ConnectivitySettings::NetworkType, "WLAN_INFRA");
-    QVariant wapiEnabled = settings.get("wapi_enabled");
-    if (wapiEnabled.isValid() && wapiEnabled.toBool()) {
-        names << qtTrId("qtn_conn_wapi_psk");
-        names << qtTrId("qtn_conn_wapi_cert");
-        values << WLANProperties::SecurityValueWapiPsk;
-        values << WLANProperties::SecurityValueWapiCert;
-    }
-
-    d_ptr->securityCombo = qobject_cast<MComboBox *>(d_ptr->manager->createEditor("wlan_security", names, values));
-    if (d_ptr->securityCombo) {
-        d_ptr->securityCombo->setTitle(qtTrId("qtn_conn_security_method"));
-        d_ptr->securityCombo->setIconVisible(false);
-        d_ptr->securityCombo->setObjectName("SecurityCombo");
-    } else {
-        qWarning("Unable to create wlan security combo box!");
-    }
-    d_ptr->infrastructureModel = d_ptr->securityCombo->itemModel();
-    QStringList adhocNames;
-    adhocNames << qtTrId("qtn_conn_none");
-    adhocNames << qtTrId("qtn_conn_wep");
-    d_ptr->adhocModel = new QStringListModel(adhocNames);
-
-    d_ptr->layout = new MLayout(this);
-    d_ptr->layout->setContentsMargins(0, 0, 0, 0);
-    setLayout(d_ptr->layout);
-    d_ptr->listPolicy = new MLinearLayoutPolicy(d_ptr->layout, Qt::Vertical);
-    d_ptr->singlePolicy = new MLinearLayoutPolicy(d_ptr->layout, Qt::Vertical);
-    d_ptr->listPolicy->addItem(d_ptr->securityCombo);
-    d_ptr->singlePolicy->addItem(d_ptr->securityCombo);
-
-    QVariant security = d_ptr->manager->propertyValue("wlan_security");
-    if (!security.isValid()) {
-        security = WLANProperties::SecurityValueNone;
-    }
-    d_ptr->securityModeChanged(security.toString());
-}
-
 void WlanSecurityWidgetPrivate::propertyChanged(const QString &property)
 {
     QString defaultKey = manager->propertyValue("wlan_wepdefkey").toString();
@@ -186,6 +126,27 @@ void WlanSecurityWidgetPrivate::securityModeChanged(const QString &mode)
     q_ptr->setVisible(true);
 }
 
+void WlanSecurityWidgetPrivate::createWpaEapWidgets()
+{
+    QStringList types = eap.types();
+    QStringList names = eap.typeNames(types);
+    QVariantList values = eap.typeValues(types);
+    if (!manager->propertyValue("EAP_default_type").isValid() && values.size() > 0) {
+        manager->setPropertyValue("EAP_default_type", values[0]);
+    }
+    eapTypeCombo = qobject_cast<MComboBox *>(manager->createEditor("EAP_default_type", names, values));
+    if (eapTypeCombo) {
+        eapTypeCombo->setTitle(qtTrId("qtn_conn_wpa_eap_type"));
+        eapTypeCombo->setIconVisible(false);
+    } else {
+        qWarning("Unable to create wpaEapTypeComboBox!");
+    }
+    addWidget(eapTypeCombo);
+    createCertificateWidgets();
+    QString type = eap.valueToType(manager->propertyValue("EAP_default_type").toInt());
+    wpaEapTypeChanged(type);
+}
+
 void WlanSecurityWidgetPrivate::createWapiPskWidgets()
 {
     QStringList names;
@@ -270,27 +231,6 @@ void WlanSecurityWidgetPrivate::createWpaPskWidgets()
     widgets.append(frame);
     singlePolicy->addItem(frame);
     singlePolicy->addItem(addSpacer());
-}
-
-void WlanSecurityWidgetPrivate::createWpaEapWidgets()
-{
-    QStringList types = eap.types();
-    QStringList names = eap.typeNames(types);
-    QVariantList values = eap.typeValues(types);
-    if (!manager->propertyValue("EAP_default_type").isValid() && values.size() > 0) {
-        manager->setPropertyValue("EAP_default_type", values[0]);
-    }
-    eapTypeCombo = qobject_cast<MComboBox *>(manager->createEditor("EAP_default_type", names, values));
-    if (eapTypeCombo) {
-        eapTypeCombo->setTitle(qtTrId("qtn_conn_wpa_eap_type"));
-        eapTypeCombo->setIconVisible(false);
-    } else {
-        qWarning("Unable to create wpaEapTypeComboBox!");
-    }
-    addWidget(eapTypeCombo);
-    createCertificateWidgets();
-    QString type = eap.valueToType(manager->propertyValue("EAP_default_type").toInt());
-    wpaEapTypeChanged(type);
 }
 
 void WlanSecurityWidgetPrivate::wpaEapTypeChanged(const QString &type)
@@ -471,12 +411,6 @@ void WlanSecurityWidgetPrivate::createPromptWidgets()
     addWidget(label);
 }
 
-void WlanSecurityWidgetPrivate::addWidget(MWidget *widget)
-{
-    listPolicy->addItem(widget);
-    widgets.append(widget);
-}
-
 void WlanSecurityWidgetPrivate::filterWidgets()
 {
     foreach (MWidget *widget, widgets) {
@@ -533,6 +467,72 @@ void WlanSecurityWidgetPrivate::wapiKeyTypeChanged(int modelIndex)
         }
         wapiKeyEdit->setFocus();
     }
+}
+
+void WlanSecurityWidgetPrivate::addWidget(MWidget *widget)
+{
+    listPolicy->addItem(widget);
+    widgets.append(widget);
+}
+
+WlanSecurityWidget::WlanSecurityWidget(PropertyEditorManager *manager, QGraphicsItem *parent)
+    : MWidget(parent),
+      d_ptr(new WlanSecurityWidgetPrivate(this))
+{
+    d_ptr->manager = manager;
+    manager->setButtonGroupLimit(1);
+    d_ptr->securityCombo = 0;
+    d_ptr->eapTypeCombo = 0;
+    d_ptr->eapMethodCombo = 0;
+    d_ptr->certificateCombo = 0;
+    connect(d_ptr->manager, SIGNAL(propertyChanged(const QString &)), d_ptr, SLOT(propertyChanged(const QString &)));
+
+    QStringList names;
+    names << qtTrId("qtn_conn_none");
+    names << qtTrId("qtn_conn_wep");
+    names << qtTrId("qtn_conn_wpa_pre_shared");
+    QVariantList values;
+    values << WLANProperties::SecurityValueNone;
+    values << WLANProperties::SecurityValueWep;
+    values << WLANProperties::SecurityValueWpaPsk;
+    names << qtTrId("qtn_conn_wpa_eap");
+    values << WLANProperties::SecurityValueWpaEap;
+    ConnectivitySettings settings(ConnectivitySettings::NetworkType, "WLAN_INFRA");
+    QVariant wapiEnabled = settings.get("wapi_enabled");
+    if (wapiEnabled.isValid() && wapiEnabled.toBool()) {
+        names << qtTrId("qtn_conn_wapi_psk");
+        names << qtTrId("qtn_conn_wapi_cert");
+        values << WLANProperties::SecurityValueWapiPsk;
+        values << WLANProperties::SecurityValueWapiCert;
+    }
+
+    d_ptr->securityCombo = qobject_cast<MComboBox *>(d_ptr->manager->createEditor("wlan_security", names, values));
+    if (d_ptr->securityCombo) {
+        d_ptr->securityCombo->setTitle(qtTrId("qtn_conn_security_method"));
+        d_ptr->securityCombo->setIconVisible(false);
+        d_ptr->securityCombo->setObjectName("SecurityCombo");
+    } else {
+        qWarning("Unable to create wlan security combo box!");
+    }
+    d_ptr->infrastructureModel = d_ptr->securityCombo->itemModel();
+    QStringList adhocNames;
+    adhocNames << qtTrId("qtn_conn_none");
+    adhocNames << qtTrId("qtn_conn_wep");
+    d_ptr->adhocModel = new QStringListModel(adhocNames);
+
+    d_ptr->layout = new MLayout(this);
+    d_ptr->layout->setContentsMargins(0, 0, 0, 0);
+    setLayout(d_ptr->layout);
+    d_ptr->listPolicy = new MLinearLayoutPolicy(d_ptr->layout, Qt::Vertical);
+    d_ptr->singlePolicy = new MLinearLayoutPolicy(d_ptr->layout, Qt::Vertical);
+    d_ptr->listPolicy->addItem(d_ptr->securityCombo);
+    d_ptr->singlePolicy->addItem(d_ptr->securityCombo);
+
+    QVariant security = d_ptr->manager->propertyValue("wlan_security");
+    if (!security.isValid()) {
+        security = WLANProperties::SecurityValueNone;
+    }
+    d_ptr->securityModeChanged(security.toString());
 }
 
 void WlanSecurityWidgetPrivate::promptPasswordChanged(bool value)

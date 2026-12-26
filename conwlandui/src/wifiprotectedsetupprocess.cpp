@@ -20,14 +20,29 @@ namespace ConnUi {
 static const int WpsTimeout = 120;    // seconds
 static const int PinLength = 8;
 
-WifiProtectedSetupProcess::WifiProtectedSetupProcess(QString iapId, QObject *parent)
-    : QObject(parent),
-      d_ptr(new WifiProtectedSetupProcessPrivate(this, iapId))
+void WifiProtectedSetupProcessPrivate::start()
 {
-}
-
-WifiProtectedSetupProcess::~WifiProtectedSetupProcess()
-{
+    switch (method) {
+    case WifiProtectedSetupProcess::PinMethod: {
+        InternetAccessPointFactory factory;
+        InternetAccessPoint iap;
+        iap = factory.create(iapId);
+        iap.setProperty("EAP_SIMPLE_CONFIG_device_password", pinCode);
+        break;
+    }
+    case WifiProtectedSetupProcess::UnknownMethod:
+        errorMessage = "Unknown WPS method";
+        emit error();
+        return;
+    default:
+        break;
+    }
+    if (!QDBusConnection::systemBus().connect("", "/com/nokia/eap/signal", "com.nokia.eap.signal", "wps_success", "as",
+                                              this, SLOT(eapSuccess(QStringList)))) {
+        qWarning("Unable to connect EAP signal handler!");
+        errorMessage = "Signal handler connection failed";
+        emit error();
+    }
 }
 
 // NONMATCHING: the original tests i < pin.size() again when it reads pin[i]. With i != pin.size() in the loop
@@ -64,50 +79,8 @@ void WifiProtectedSetupProcess::setMethod(WifiProtectedSetupProcess::Method meth
     }
 }
 
-void WifiProtectedSetupProcessPrivate::updateSeconds()
+WifiProtectedSetupProcessPrivate::~WifiProtectedSetupProcessPrivate()
 {
-    --seconds;
-    emit q_ptr->secondsRemaining(seconds);
-}
-
-void WifiProtectedSetupProcess::setPinCode(const QString &pinCode)
-{
-    d_ptr->pinCode = pinCode;
-}
-
-void WifiProtectedSetupProcess::start()
-{
-    if (!d_ptr->machine->isRunning()) {
-        d_ptr->machine->start();
-    }
-}
-
-void WifiProtectedSetupProcess::setState(WifiProtectedSetupProcess::State state)
-{
-    d_ptr->state = state;
-    emit stateChanged(state);
-}
-
-WifiProtectedSetupProcess::State WifiProtectedSetupProcess::state() const
-{
-    return d_ptr->state;
-}
-
-void WifiProtectedSetupProcess::resetTimer()
-{
-    d_ptr->seconds = WpsTimeout;
-    d_ptr->wpsTimer->start(WpsTimeout * 1000);
-}
-
-void WifiProtectedSetupProcess::abort()
-{
-    d_ptr->machine->stop();
-    d_ptr->cleanup();
-}
-
-WifiProtectedSetupProcess::Method WifiProtectedSetupProcess::method() const
-{
-    return d_ptr->method;
 }
 
 WifiProtectedSetupProcessPrivate::WifiProtectedSetupProcessPrivate(WifiProtectedSetupProcess *q, QString iapId)
@@ -194,43 +167,6 @@ WifiProtectedSetupProcessPrivate::WifiProtectedSetupProcessPrivate(WifiProtected
     machine->setInitialState(initialState);
 }
 
-WifiProtectedSetupProcessPrivate::~WifiProtectedSetupProcessPrivate()
-{
-}
-
-void WifiProtectedSetupProcessPrivate::start()
-{
-    switch (method) {
-    case WifiProtectedSetupProcess::PinMethod: {
-        InternetAccessPointFactory factory;
-        InternetAccessPoint iap;
-        iap = factory.create(iapId);
-        iap.setProperty("EAP_SIMPLE_CONFIG_device_password", pinCode);
-        break;
-    }
-    case WifiProtectedSetupProcess::UnknownMethod:
-        errorMessage = "Unknown WPS method";
-        emit error();
-        return;
-    default:
-        break;
-    }
-    if (!QDBusConnection::systemBus().connect("", "/com/nokia/eap/signal", "com.nokia.eap.signal", "wps_success", "as",
-                                              this, SLOT(eapSuccess(QStringList)))) {
-        qWarning("Unable to connect EAP signal handler!");
-        errorMessage = "Signal handler connection failed";
-        emit error();
-    }
-}
-
-void WifiProtectedSetupProcessPrivate::eapSuccess(const QStringList &ids)
-{
-    if (iapIds.isEmpty()) {
-        iapIds = ids;
-        emit configured();
-    }
-}
-
 void WifiProtectedSetupProcessPrivate::scanCompleted()
 {
     InternetAccessPointFactory factory;
@@ -257,6 +193,12 @@ void WifiProtectedSetupProcessPrivate::scanCompleted()
     emit connectionSelected();
 }
 
+void WifiProtectedSetupProcessPrivate::updateSeconds()
+{
+    --seconds;
+    emit q_ptr->secondsRemaining(seconds);
+}
+
 void WifiProtectedSetupProcessPrivate::connectionFinished()
 {
     q_ptr->setState(WifiProtectedSetupProcess::Finished);
@@ -269,6 +211,35 @@ void WifiProtectedSetupProcessPrivate::errorHappened()
     q_ptr->setState(WifiProtectedSetupProcess::ErrorOccurred);
     emit q_ptr->error(errorMessage);
     cleanup();
+}
+
+void WifiProtectedSetupProcessPrivate::wpsTimeout()
+{
+    errorMessage = "WPS timeout";
+    SimpleNotification::show("x-nokia.internet", QString(), qtTrId("qtn_conn_error_ic_failed_network"));
+    emit wpsTimeoutSignal();
+}
+
+QString WifiProtectedSetupProcess::pinCode() const
+{
+    return d_ptr->pinCode;
+}
+
+void WifiProtectedSetupProcess::setPinCode(const QString &pinCode)
+{
+    d_ptr->pinCode = pinCode;
+}
+
+void WifiProtectedSetupProcessPrivate::eapSuccess(const QStringList &ids)
+{
+    if (iapIds.isEmpty()) {
+        iapIds = ids;
+        emit configured();
+    }
+}
+
+WifiProtectedSetupProcess::~WifiProtectedSetupProcess()
+{
 }
 
 void WifiProtectedSetupProcessPrivate::cleanup()
@@ -286,16 +257,45 @@ void WifiProtectedSetupProcessPrivate::cleanup()
     scanDelayTimer->stop();
 }
 
-QString WifiProtectedSetupProcess::pinCode() const
+WifiProtectedSetupProcess::WifiProtectedSetupProcess(QString iapId, QObject *parent)
+    : QObject(parent),
+      d_ptr(new WifiProtectedSetupProcessPrivate(this, iapId))
 {
-    return d_ptr->pinCode;
 }
 
-void WifiProtectedSetupProcessPrivate::wpsTimeout()
+void WifiProtectedSetupProcess::start()
 {
-    errorMessage = "WPS timeout";
-    SimpleNotification::show("x-nokia.internet", QString(), qtTrId("qtn_conn_error_ic_failed_network"));
-    emit wpsTimeoutSignal();
+    if (!d_ptr->machine->isRunning()) {
+        d_ptr->machine->start();
+    }
+}
+
+void WifiProtectedSetupProcess::abort()
+{
+    d_ptr->machine->stop();
+    d_ptr->cleanup();
+}
+
+void WifiProtectedSetupProcess::setState(WifiProtectedSetupProcess::State state)
+{
+    d_ptr->state = state;
+    emit stateChanged(state);
+}
+
+WifiProtectedSetupProcess::Method WifiProtectedSetupProcess::method() const
+{
+    return d_ptr->method;
+}
+
+WifiProtectedSetupProcess::State WifiProtectedSetupProcess::state() const
+{
+    return d_ptr->state;
+}
+
+void WifiProtectedSetupProcess::resetTimer()
+{
+    d_ptr->seconds = WpsTimeout;
+    d_ptr->wpsTimer->start(WpsTimeout * 1000);
 }
 
 }

@@ -40,6 +40,27 @@ public:
     bool directAction;                    // 0x21
 };
 
+NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(const URINDEFRecord *record, const QString &name)
+    : MMessageBox("", M::YesButton | M::NoButton),
+      d_ptr(new NfcTagReadPermissionDialogPrivate(this))
+{
+    createContent(record, name);
+}
+
+QString NfcTagReadPermissionDialog::selectedApplication() const
+{
+    return d_ptr->selectedApplication;
+}
+
+NfcTagReadPermissionDialogPrivate::NfcTagReadPermissionDialogPrivate(NfcTagReadPermissionDialog *dialog)
+    : q_ptr(dialog),
+      image(0),
+      spacer(0),
+      changeButtonAdded(false),
+      directAction(false)
+{
+}
+
 NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(const QString &mimeType, const QFileInfo &file)
     : MMessageBox("", M::YesButton | M::NoButton),
       d_ptr(new NfcTagReadPermissionDialogPrivate(this))
@@ -79,6 +100,117 @@ void NfcTagReadPermissionDialog::createContent(const QString &mimeType, const QF
     d->createContent(title, text, QString());
 }
 
+void NfcTagReadPermissionDialog::createContent(const QString &text)
+{
+    NfcTagReadPermissionDialogPrivate *d = d_ptr;
+    button(M::YesButton)->setText(qtTrId("qtn_nfc_tags_view"));
+    button(M::NoButton)->setText(qtTrId("qtn_nfc_tags_discard"));
+
+    QString title = qtTrId("qtn_nfc_tags_text_tit");
+    QString emptyText;
+    QString details;
+    foreach (QChar c, text) {
+        ushort code = c.unicode();
+        if (code > 31 || code == '\r' || code == '\n') {
+            details.append(c);
+        }
+    }
+    d->image = new MImageWidget("icon-m-content-note-inverse");
+    d->createContent(title, emptyText, details);
+}
+
+void NfcTagReadPermissionDialog::createContent(const QStringList &applications)
+{
+    NfcTagReadPermissionDialogPrivate *d = d_ptr;
+    button(M::YesButton)->setText(qtTrId("qtn_nfc_tags_view"));
+    button(M::NoButton)->setText(qtTrId("qtn_nfc_tags_discard"));
+
+    QString text;
+    QString icon = "icon-m-content-nfc-inverse";
+    d->applications = applications;
+    if (d->selectedApplication.isEmpty() || !d->applications.contains(d->selectedApplication)) {
+        d->selectedApplication = d->applications[0];
+    }
+    if (d->applications.count() > 1 && !d->changeButtonAdded) {
+        addButton(qtTrId("qtn_nfc_tags_change_app_open"));
+        d->changeButtonAdded = true;
+    }
+    if (d->getApplicationInfo(d->selectedApplication, text, icon)) {
+        text = qtTrId("qtn_nfc_tags_app_txt").arg(text);
+        button(M::YesButton)->setText(qtTrId("qtn_nfc_tags_open"));
+    }
+    d->image = new MImageWidget;
+    if (QFileInfo(icon).isRelative()) {
+        d->image->setImage(icon);
+    } else {
+        QPixmap pixmap(icon);
+        d->image->setPixmap(pixmap);
+    }
+    d->createContent(qtTrId("qtn_nfc_tags_gen_tit"), text, QString());
+}
+
+bool NfcTagReadPermissionDialog::isDirectActionSelected() const
+{
+    return d_ptr->directAction;
+}
+
+NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(const QStringList &applications, const QString &selected)
+    : MMessageBox("", M::YesButton | M::NoButton),
+      d_ptr(new NfcTagReadPermissionDialogPrivate(this))
+{
+    d_ptr->selectedApplication = selected;
+    createContent(applications);
+}
+
+void NfcTagReadPermissionDialogPrivate::createContent(const QString &title, const QString &text,
+                                                      const QString &details)
+{
+    NfcTagReadPermissionDialog *q = q_ptr;
+    MWidget *widget = new MWidget;
+    MLayout *layout = new MLayout;
+    MLinearLayoutPolicy *policy = new MLinearLayoutPolicy(layout, Qt::Vertical);
+
+    if (image) {
+        image->setStyleName("CommonQueryIcon");
+        policy->addItem(image, Qt::AlignCenter);
+    }
+    MLabel *titleLabel = new MLabel(title);
+    titleLabel->setStyleName("CommonQueryTitle");
+    titleLabel->setAlignment(Qt::AlignCenter);
+    policy->addItem(titleLabel);
+
+    bool hasText = !text.trimmed().isEmpty();
+    if (hasText) {
+        MLabel *textLabel = new MLabel(text);
+        textLabel->setWordWrap(true);
+        textLabel->setWrapMode(QTextOption::WrapAtWordBoundaryOrAnywhere);
+        textLabel->setAlignment(Qt::AlignCenter);
+        textLabel->setStyleName("CommonQueryText");
+        policy->addItem(textLabel);
+    }
+    if (!details.isEmpty()) {
+        MLabel *detailsLabel = new MLabel(details);
+        detailsLabel->setWordWrap(true);
+        detailsLabel->setWrapMode(QTextOption::WrapAtWordBoundaryOrAnywhere);
+        detailsLabel->setAlignment(Qt::AlignCenter);
+        if (hasText) {
+            detailsLabel->setStyleName("CommonSubTitleInverted");
+        } else {
+            detailsLabel->setStyleName("CommonQueryText");
+        }
+        policy->addItem(detailsLabel);
+    }
+    if (spacer) {
+        policy->addItem(spacer);
+    }
+    widget->setLayout(layout);
+    q->setCentralWidget(widget);
+}
+
+NfcTagReadPermissionDialogPrivate::~NfcTagReadPermissionDialogPrivate()
+{
+}
+
 NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(const QString &uri, const QString &content)
     : MMessageBox("", M::YesButton | M::NoButton),
       d_ptr(new NfcTagReadPermissionDialogPrivate(this))
@@ -110,11 +242,11 @@ void NfcTagReadPermissionDialog::createContent(const QString &uri, const QString
     }
 }
 
-NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(const URINDEFRecord *record, const QString &name)
+NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(const QString &text)
     : MMessageBox("", M::YesButton | M::NoButton),
       d_ptr(new NfcTagReadPermissionDialogPrivate(this))
 {
-    createContent(record, name);
+    createContent(text);
 }
 
 void NfcTagReadPermissionDialog::createContent(const URINDEFRecord *record, const QString &name)
@@ -173,131 +305,10 @@ void NfcTagReadPermissionDialog::createContent(const URINDEFRecord *record, cons
     d->createContent(title, details, text);
 }
 
-NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(const QStringList &applications, const QString &selected)
-    : MMessageBox("", M::YesButton | M::NoButton),
-      d_ptr(new NfcTagReadPermissionDialogPrivate(this))
+void NfcTagReadPermissionDialogPrivate::addLeftToRightMark(QString &text)
 {
-    d_ptr->selectedApplication = selected;
-    createContent(applications);
-}
-
-void NfcTagReadPermissionDialog::createContent(const QStringList &applications)
-{
-    NfcTagReadPermissionDialogPrivate *d = d_ptr;
-    button(M::YesButton)->setText(qtTrId("qtn_nfc_tags_view"));
-    button(M::NoButton)->setText(qtTrId("qtn_nfc_tags_discard"));
-
-    QString text;
-    QString icon = "icon-m-content-nfc-inverse";
-    d->applications = applications;
-    if (d->selectedApplication.isEmpty() || !d->applications.contains(d->selectedApplication)) {
-        d->selectedApplication = d->applications[0];
-    }
-    if (d->applications.count() > 1 && !d->changeButtonAdded) {
-        addButton(qtTrId("qtn_nfc_tags_change_app_open"));
-        d->changeButtonAdded = true;
-    }
-    if (d->getApplicationInfo(d->selectedApplication, text, icon)) {
-        text = qtTrId("qtn_nfc_tags_app_txt").arg(text);
-        button(M::YesButton)->setText(qtTrId("qtn_nfc_tags_open"));
-    }
-    d->image = new MImageWidget;
-    if (QFileInfo(icon).isRelative()) {
-        d->image->setImage(icon);
-    } else {
-        QPixmap pixmap(icon);
-        d->image->setPixmap(pixmap);
-    }
-    d->createContent(qtTrId("qtn_nfc_tags_gen_tit"), text, QString());
-}
-
-bool NfcTagReadPermissionDialogPrivate::getApplicationInfo(const QString &application, QString &name,
-                                                           QString &icon) const
-{
-    QString fileName = QString("/usr/share/applications/%1.desktop").arg(application);
-    if (!QFileInfo(fileName).exists()) {
-        qWarning("NfcTagReadPermissionDialog: No desktop file provided for application %s",
-                 application.toUtf8().constData());
-        return false;
-    }
-    MDesktopEntry entry(fileName);
-    if (entry.name().isEmpty() || entry.icon().isEmpty()) {
-        return false;
-    }
-    name = entry.name().split(QChar(0x9c))[0];
-    icon = entry.icon();
-    return true;
-}
-
-NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(const QString &text)
-    : MMessageBox("", M::YesButton | M::NoButton),
-      d_ptr(new NfcTagReadPermissionDialogPrivate(this))
-{
-    createContent(text);
-}
-
-void NfcTagReadPermissionDialog::createContent(const QString &text)
-{
-    NfcTagReadPermissionDialogPrivate *d = d_ptr;
-    button(M::YesButton)->setText(qtTrId("qtn_nfc_tags_view"));
-    button(M::NoButton)->setText(qtTrId("qtn_nfc_tags_discard"));
-
-    QString title = qtTrId("qtn_nfc_tags_text_tit");
-    QString emptyText;
-    QString details;
-    foreach (QChar c, text) {
-        ushort code = c.unicode();
-        if (code > 31 || code == '\r' || code == '\n') {
-            details.append(c);
-        }
-    }
-    d->image = new MImageWidget("icon-m-content-note-inverse");
-    d->createContent(title, emptyText, details);
-}
-
-void NfcTagReadPermissionDialogPrivate::createContent(const QString &title, const QString &text,
-                                                      const QString &details)
-{
-    NfcTagReadPermissionDialog *q = q_ptr;
-    MWidget *widget = new MWidget;
-    MLayout *layout = new MLayout;
-    MLinearLayoutPolicy *policy = new MLinearLayoutPolicy(layout, Qt::Vertical);
-
-    if (image) {
-        image->setStyleName("CommonQueryIcon");
-        policy->addItem(image, Qt::AlignCenter);
-    }
-    MLabel *titleLabel = new MLabel(title);
-    titleLabel->setStyleName("CommonQueryTitle");
-    titleLabel->setAlignment(Qt::AlignCenter);
-    policy->addItem(titleLabel);
-
-    bool hasText = !text.trimmed().isEmpty();
-    if (hasText) {
-        MLabel *textLabel = new MLabel(text);
-        textLabel->setWordWrap(true);
-        textLabel->setWrapMode(QTextOption::WrapAtWordBoundaryOrAnywhere);
-        textLabel->setAlignment(Qt::AlignCenter);
-        textLabel->setStyleName("CommonQueryText");
-        policy->addItem(textLabel);
-    }
-    if (!details.isEmpty()) {
-        MLabel *detailsLabel = new MLabel(details);
-        detailsLabel->setWordWrap(true);
-        detailsLabel->setWrapMode(QTextOption::WrapAtWordBoundaryOrAnywhere);
-        detailsLabel->setAlignment(Qt::AlignCenter);
-        if (hasText) {
-            detailsLabel->setStyleName("CommonSubTitleInverted");
-        } else {
-            detailsLabel->setStyleName("CommonQueryText");
-        }
-        policy->addItem(detailsLabel);
-    }
-    if (spacer) {
-        policy->addItem(spacer);
-    }
-    widget->setLayout(layout);
-    q->setCentralWidget(widget);
+    text.prepend(QChar(0x202a));
+    text.append(QChar(0x202c));
 }
 
 void NfcTagReadPermissionDialogPrivate::applicationSelectionFinished(int result)
@@ -315,25 +326,6 @@ void NfcTagReadPermissionDialogPrivate::applicationSelectionFinished(int result)
         }
         q->applicationSelected();
     }
-}
-
-NfcTagReadPermissionDialogPrivate::~NfcTagReadPermissionDialogPrivate()
-{
-}
-
-NfcTagReadPermissionDialogPrivate::NfcTagReadPermissionDialogPrivate(NfcTagReadPermissionDialog *dialog)
-    : q_ptr(dialog),
-      image(0),
-      spacer(0),
-      changeButtonAdded(false),
-      directAction(false)
-{
-}
-
-void NfcTagReadPermissionDialogPrivate::addLeftToRightMark(QString &text)
-{
-    text.prepend(QChar(0x202a));
-    text.append(QChar(0x202c));
 }
 
 NfcTagReadPermissionDialog::~NfcTagReadPermissionDialog()
@@ -363,14 +355,22 @@ void NfcTagReadPermissionDialog::applicationSelected()
     MDialog::done(M::OkButton);
 }
 
-bool NfcTagReadPermissionDialog::isDirectActionSelected() const
+bool NfcTagReadPermissionDialogPrivate::getApplicationInfo(const QString &application, QString &name,
+                                                           QString &icon) const
 {
-    return d_ptr->directAction;
-}
-
-QString NfcTagReadPermissionDialog::selectedApplication() const
-{
-    return d_ptr->selectedApplication;
+    QString fileName = QString("/usr/share/applications/%1.desktop").arg(application);
+    if (!QFileInfo(fileName).exists()) {
+        qWarning("NfcTagReadPermissionDialog: No desktop file provided for application %s",
+                 application.toUtf8().constData());
+        return false;
+    }
+    MDesktopEntry entry(fileName);
+    if (entry.name().isEmpty() || entry.icon().isEmpty()) {
+        return false;
+    }
+    name = entry.name().split(QChar(0x9c))[0];
+    icon = entry.icon();
+    return true;
 }
 
 }

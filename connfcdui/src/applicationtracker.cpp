@@ -3,6 +3,11 @@
 
 namespace ConnUi {
 
+uint ApplicationTracker::currentForegroundApplicationPid() const
+{
+    return foregroundPid;
+}
+
 ApplicationTracker::ApplicationTracker(QObject *parent)
     : QObject(parent),
       interface(new QDBusInterface("org.freedesktop.ohm", "/com/nokia/ApplicationTracker",
@@ -32,11 +37,6 @@ void ApplicationTracker::notify(const QString &binary, const QString &group, con
     Q_UNUSED(group);
     Q_UNUSED(argv1);
     foregroundPid = pid;
-}
-
-uint ApplicationTracker::currentForegroundApplicationPid() const
-{
-    return foregroundPid;
 }
 
 }

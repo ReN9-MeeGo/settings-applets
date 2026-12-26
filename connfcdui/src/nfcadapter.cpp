@@ -11,113 +11,6 @@ NfcAdapterPrivate *NfcAdapterPrivate::instance = 0;
 QList<NfcAdapter *> NfcAdapterPrivate::adapters;
 bool NfcAdapterPrivate::adapterBroken = false;
 
-bool NfcAdapter::isPowered() const
-{
-    if (!isValid()) {
-        return false;
-    }
-    d_ptr->getProperties();
-    return d_ptr->properties["State"].toString() == "on";
-}
-
-void NfcAdapterPrivate::propertyChanged(const QString &property, const QDBusVariant &value)
-{
-    properties[property] = value.variant();
-    QString name = property.toLower();
-    if (name == "state") {
-        name = "powered";
-    }
-    if (NfcAdapter::staticMetaObject.indexOfProperty(name.toUtf8()) >= 0) {
-        foreach (NfcAdapter *adapter, adapters) {
-            emit adapter->propertyChanged(name);
-        }
-    }
-}
-
-void NfcAdapterPrivate::getProperties()
-{
-    if (propertiesValid || !isValid()) {
-        return;
-    }
-    QDBusReply<QVariantMap> reply = interface->call("GetProperties");
-    if (!reply.isValid()) {
-        qWarning("%s returned error '%s': %s", "GetProperties", reply.error().name().toUtf8().data(),
-                 reply.error().message().toUtf8().data());
-    } else {
-        properties = reply.value();
-        propertiesValid = true;
-    }
-}
-
-void NfcAdapter::unregisterAgent(NfcAgent *agent)
-{
-    if (!isValid() || !agent) {
-        return;
-    }
-    QDBusReply<void> reply = d_ptr->interface->call("UnregisterUIAgent",
-                                                    qVariantFromValue(QDBusObjectPath(agent->path())));
-    if (!reply.isValid()) {
-        qWarning("%s returned error '%s': %s", "UnregisterUIAgent", reply.error().name().toUtf8().data(),
-                 reply.error().message().toUtf8().data());
-    }
-}
-
-void NfcAdapter::registerAgent(NfcAgent *agent)
-{
-    if (!isValid() || !agent) {
-        return;
-    }
-    QDBusReply<void> reply = d_ptr->interface->call("RegisterUIAgent",
-                                                    qVariantFromValue(QDBusObjectPath(agent->path())));
-    if (!reply.isValid()) {
-        qWarning("%s returned error '%s': %s", "RegisterUIAgent", reply.error().name().toUtf8().data(),
-                 reply.error().message().toUtf8().data());
-    }
-}
-
-void NfcAdapter::setPowered(bool powered)
-{
-    if (powered && !d_ptr->isNfcServiceStarted()) {
-        d_ptr->startNfcService();
-        return;
-    }
-    d_ptr->radioState->setEnabled(powered);
-    QString state = "on";
-    if (!powered) {
-        state = "off";
-    }
-    d_ptr->setProperty("State", state);
-}
-
-void NfcAdapterPrivate::setProperty(const QString &name, const QVariant &value)
-{
-    if (!isValid()) {
-        return;
-    }
-    QDBusReply<void> reply = interface->call("SetProperty", name, qVariantFromValue(QDBusVariant(value)));
-    if (!reply.isValid()) {
-        qWarning("%s returned error '%s': %s", "SetProperty", reply.error().name().toUtf8().data(),
-                 reply.error().message().toUtf8().data());
-    } else {
-        propertiesValid = false;
-    }
-}
-
-NfcAdapter *NfcAdapter::defaultAdapter()
-{
-    return new NfcAdapter(0);
-}
-
-NfcAdapter::NfcAdapter(QObject *parent)
-    : QObject(parent),
-      d_ptr(NfcAdapterPrivate::instance)
-{
-    if (!d_ptr) {
-        d_ptr = NfcAdapterPrivate::instance = new NfcAdapterPrivate;
-    }
-    NfcAdapterPrivate::adapters.append(this);
-}
-
 NfcAdapterPrivate::NfcAdapterPrivate()
     : propertiesValid(false),
       interface(0),
@@ -140,6 +33,51 @@ NfcAdapterPrivate::NfcAdapterPrivate()
     }
 }
 
+void NfcAdapterPrivate::propertyChanged(const QString &property, const QDBusVariant &value)
+{
+    properties[property] = value.variant();
+    QString name = property.toLower();
+    if (name == "state") {
+        name = "powered";
+    }
+    if (NfcAdapter::staticMetaObject.indexOfProperty(name.toUtf8()) >= 0) {
+        foreach (NfcAdapter *adapter, adapters) {
+            emit adapter->propertyChanged(name);
+        }
+    }
+}
+
+void NfcAdapterPrivate::handoverCarrierSelected(const QString &carrier)
+{
+    foreach (NfcAdapter *adapter, adapters) {
+        emit adapter->handoverCarrierSelected(carrier);
+    }
+}
+
+void NfcAdapter::setPowered(bool powered)
+{
+    if (powered && !d_ptr->isNfcServiceStarted()) {
+        d_ptr->startNfcService();
+        return;
+    }
+    d_ptr->radioState->setEnabled(powered);
+    QString state = "on";
+    if (!powered) {
+        state = "off";
+    }
+    d_ptr->setProperty("State", state);
+}
+
+NfcAdapter::~NfcAdapter()
+{
+    NfcAdapterPrivate::adapters.removeAll(this);
+    d_ptr = 0;
+    if (NfcAdapterPrivate::adapters.isEmpty()) {
+        delete NfcAdapterPrivate::instance;
+        NfcAdapterPrivate::instance = 0;
+    }
+}
+
 void NfcAdapterPrivate::startNfcService()
 {
     if (adapterBroken) {
@@ -152,6 +90,21 @@ void NfcAdapterPrivate::startNfcService()
     QDBusConnectionInterface *bus = QDBusConnection::systemBus().interface();
     if (!bus->startService("com.nokia.nfc").isValid()) {
         qWarning("NfcAdapter: unable to start service com.nokia.nfc");
+    }
+}
+
+void NfcAdapterPrivate::getProperties()
+{
+    if (propertiesValid || !isValid()) {
+        return;
+    }
+    QDBusReply<QVariantMap> reply = interface->call("GetProperties");
+    if (!reply.isValid()) {
+        qWarning("%s returned error '%s': %s", "GetProperties", reply.error().name().toUtf8().data(),
+                 reply.error().message().toUtf8().data());
+    } else {
+        properties = reply.value();
+        propertiesValid = true;
     }
 }
 
@@ -195,6 +148,34 @@ void NfcAdapterPrivate::serviceRegistered()
     adapterBroken = false;
 }
 
+void NfcAdapterPrivate::setProperty(const QString &name, const QVariant &value)
+{
+    if (!isValid()) {
+        return;
+    }
+    QDBusReply<void> reply = interface->call("SetProperty", name, qVariantFromValue(QDBusVariant(value)));
+    if (!reply.isValid()) {
+        qWarning("%s returned error '%s': %s", "SetProperty", reply.error().name().toUtf8().data(),
+                 reply.error().message().toUtf8().data());
+    } else {
+        propertiesValid = false;
+    }
+}
+
+bool NfcAdapter::isPowered() const
+{
+    if (!isValid()) {
+        return false;
+    }
+    d_ptr->getProperties();
+    return d_ptr->properties["State"].toString() == "on";
+}
+
+NfcAdapterPrivate::~NfcAdapterPrivate()
+{
+    delete serviceWatcher;
+}
+
 void NfcAdapterPrivate::handoverCallFinished(QDBusPendingCallWatcher *watcher)
 {
     QDBusPendingReply<> reply = *watcher;
@@ -202,48 +183,6 @@ void NfcAdapterPrivate::handoverCallFinished(QDBusPendingCallWatcher *watcher)
         handoverFailed("Unable to start handover: " + reply.error().message());
     }
     watcher->deleteLater();
-}
-
-void NfcAdapter::cancelHandoverRequest(const QString &carrier)
-{
-    if (!isValid()) {
-        return;
-    }
-    QDBusReply<void> reply = d_ptr->interface->call(QDBus::NoBlock, "CancelHandoverRequest", carrier);
-}
-
-void NfcAdapter::requestHandover(const QString &carrier, const QString &type)
-{
-    if (!isValid()) {
-        return;
-    }
-    QDBusPendingCall call = d_ptr->interface->asyncCall("RequestHandover",
-            qVariantFromValue(QDBusObjectPath("/com/nokia/nfcHandoverRequestor")), carrier, type);
-    QDBusPendingCallWatcher *watcher = new QDBusPendingCallWatcher(call, this);
-    connect(watcher, SIGNAL(finished(QDBusPendingCallWatcher*)),
-            d_ptr, SLOT(handoverCallFinished(QDBusPendingCallWatcher*)));
-}
-
-bool NfcAdapterPrivate::isNfcServiceStarted()
-{
-    QDBusConnectionInterface *bus = QDBusConnection::systemBus().interface();
-    return bus->isServiceRegistered("com.nokia.nfc");
-}
-
-void NfcAdapter::setConfirmationEnabled(bool enabled)
-{
-    ConnectivitySettings settings(ConnectivitySettings::General);
-    settings.set("nfc_show_confirmations", enabled);
-}
-
-bool NfcAdapter::isConfirmationEnabled() const
-{
-    ConnectivitySettings settings(ConnectivitySettings::General);
-    QVariant value = settings.get("nfc_show_confirmations");
-    if (value.isValid() && value.type() == QVariant::Bool) {
-        return value.toBool();
-    }
-    return false;
 }
 
 void NfcAdapterPrivate::serviceUnregistered()
@@ -263,15 +202,16 @@ void NfcAdapterPrivate::serviceUnregistered()
     }
 }
 
-NfcAdapterPrivate::~NfcAdapterPrivate()
+void NfcAdapter::unregisterAgent(NfcAgent *agent)
 {
-    delete serviceWatcher;
-}
-
-void NfcAdapterPrivate::handoverStarted()
-{
-    foreach (NfcAdapter *adapter, adapters) {
-        emit adapter->handoverStarted();
+    if (!isValid() || !agent) {
+        return;
+    }
+    QDBusReply<void> reply = d_ptr->interface->call("UnregisterUIAgent",
+                                                    qVariantFromValue(QDBusObjectPath(agent->path())));
+    if (!reply.isValid()) {
+        qWarning("%s returned error '%s': %s", "UnregisterUIAgent", reply.error().name().toUtf8().data(),
+                 reply.error().message().toUtf8().data());
     }
 }
 
@@ -282,6 +222,17 @@ void NfcAdapterPrivate::handoverFailed(const QString &reason)
     }
 }
 
+bool NfcAdapter::isValid() const
+{
+    return d_ptr->isValid();
+}
+
+bool NfcAdapterPrivate::isNfcServiceStarted()
+{
+    QDBusConnectionInterface *bus = QDBusConnection::systemBus().interface();
+    return bus->isServiceRegistered("com.nokia.nfc");
+}
+
 void NfcAdapterPrivate::handoverCompleted(const QString &carrier, const QDBusVariant &data)
 {
     foreach (NfcAdapter *adapter, adapters) {
@@ -289,26 +240,40 @@ void NfcAdapterPrivate::handoverCompleted(const QString &carrier, const QDBusVar
     }
 }
 
-void NfcAdapterPrivate::handoverCarrierSelected(const QString &carrier)
+void NfcAdapter::requestHandover(const QString &carrier, const QString &type)
 {
-    foreach (NfcAdapter *adapter, adapters) {
-        emit adapter->handoverCarrierSelected(carrier);
+    if (!isValid()) {
+        return;
     }
+    QDBusPendingCall call = d_ptr->interface->asyncCall("RequestHandover",
+            qVariantFromValue(QDBusObjectPath("/com/nokia/nfcHandoverRequestor")), carrier, type);
+    QDBusPendingCallWatcher *watcher = new QDBusPendingCallWatcher(call, this);
+    connect(watcher, SIGNAL(finished(QDBusPendingCallWatcher*)),
+            d_ptr, SLOT(handoverCallFinished(QDBusPendingCallWatcher*)));
 }
 
-NfcAdapter::~NfcAdapter()
+NfcAdapter *NfcAdapter::defaultAdapter()
 {
-    NfcAdapterPrivate::adapters.removeAll(this);
-    d_ptr = 0;
-    if (NfcAdapterPrivate::adapters.isEmpty()) {
-        delete NfcAdapterPrivate::instance;
-        NfcAdapterPrivate::instance = 0;
-    }
+    return new NfcAdapter(0);
 }
 
-bool NfcAdapter::isValid() const
+void NfcAdapter::setConfirmationEnabled(bool enabled)
 {
-    return d_ptr->isValid();
+    ConnectivitySettings settings(ConnectivitySettings::General);
+    settings.set("nfc_show_confirmations", enabled);
+}
+
+void NfcAdapter::registerAgent(NfcAgent *agent)
+{
+    if (!isValid() || !agent) {
+        return;
+    }
+    QDBusReply<void> reply = d_ptr->interface->call("RegisterUIAgent",
+                                                    qVariantFromValue(QDBusObjectPath(agent->path())));
+    if (!reply.isValid()) {
+        qWarning("%s returned error '%s': %s", "RegisterUIAgent", reply.error().name().toUtf8().data(),
+                 reply.error().message().toUtf8().data());
+    }
 }
 
 bool NfcAdapterPrivate::isValid() const
@@ -317,6 +282,41 @@ bool NfcAdapterPrivate::isValid() const
         return false;
     }
     return interface->isValid();
+}
+
+void NfcAdapter::cancelHandoverRequest(const QString &carrier)
+{
+    if (!isValid()) {
+        return;
+    }
+    QDBusReply<void> reply = d_ptr->interface->call(QDBus::NoBlock, "CancelHandoverRequest", carrier);
+}
+
+void NfcAdapterPrivate::handoverStarted()
+{
+    foreach (NfcAdapter *adapter, adapters) {
+        emit adapter->handoverStarted();
+    }
+}
+
+bool NfcAdapter::isConfirmationEnabled() const
+{
+    ConnectivitySettings settings(ConnectivitySettings::General);
+    QVariant value = settings.get("nfc_show_confirmations");
+    if (value.isValid() && value.type() == QVariant::Bool) {
+        return value.toBool();
+    }
+    return false;
+}
+
+NfcAdapter::NfcAdapter(QObject *parent)
+    : QObject(parent),
+      d_ptr(NfcAdapterPrivate::instance)
+{
+    if (!d_ptr) {
+        d_ptr = NfcAdapterPrivate::instance = new NfcAdapterPrivate;
+    }
+    NfcAdapterPrivate::adapters.append(this);
 }
 
 }
