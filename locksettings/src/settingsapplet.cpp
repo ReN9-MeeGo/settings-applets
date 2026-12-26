@@ -12,6 +12,7 @@ M_LIBRARY
 
 static const QLatin1String PluginPath("/usr/lib/devicelock/settings/");
 
+// NONMATCHING: registers and one mov less, bisim says equal
 void SettingsApplet::init()
 {
     if (!m_plugins.isEmpty())

@@ -403,6 +403,7 @@ void SettingsWidget::stopRequestChangeSetting()
                              QDBusVariant(DeviceLockEnums::CancelChainedPrompt), true, true);
 }
 
+// NONMATCHING: registers in the inlined QSet insert, bisim says equal
 void SettingsWidget::requestChangeSetting(const QString &name, const QDBusVariant &value,
                                           bool waitReply, bool cancelRequest)
 {
