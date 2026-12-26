@@ -11,26 +11,6 @@
 
 namespace ConnUi {
 
-// NONMATCHING: r4 and r5 swapped
-void ConnectionWatcherPrivate::signalReceived(const QString &interface, const QString &signal, const QList<QVariant> &args)
-{
-    if (interface == ICD_DBUS_API_INTERFACE && signal == ICD_DBUS_API_STATE_SIG) {
-        if (args.size() == 2) {
-            return;
-        }
-        if (args.size() == 1) {
-            emit q_ptr->disconnected(InternetAccessPoint());
-            return;
-        }
-        if (args.size() != 8) {
-            qWarning("State signal from ICd2 contained wrong number of arguments: %d", args.size());
-            return;
-        }
-        stateSignal(args.at(0).toString(), args.at(1).toUInt(), args.at(2).toString(), args.at(3).toString(),
-                    args.at(4).toUInt(), args.at(5).toByteArray(), args.at(6).toString(), args.at(7).toUInt());
-    }
-}
-
 void ConnectionWatcherPrivate::stateSignal(const QString &serviceType, uint serviceAttrs, const QString &serviceId,
                                            const QString &networkType, uint networkAttrs, const QByteArray &networkId,
                                            const QString &error, uint state)
@@ -84,19 +64,6 @@ void ConnectionWatcherPrivate::callReply(const QString &method, const QList<QVar
     }
 }
 
-void ConnectionWatcherPrivate::serviceOwnerChanged(const QString &serviceName, const QString &oldOwner, const QString &newOwner)
-{
-    Q_UNUSED(oldOwner);
-
-    if (serviceName == ICD_DBUS_API_INTERFACE) {
-        if (!newOwner.isEmpty()) {
-            sendStateRequest();
-        } else if (q_ptr) {
-            emit q_ptr->disconnected(InternetAccessPoint());
-        }
-    }
-}
-
 ConnectionWatcherPrivate::ConnectionWatcherPrivate(ConnectionWatcher *watcher)
     : QObject(watcher),
       q_ptr(watcher)
@@ -128,9 +95,43 @@ ConnectionWatcherPrivate::~ConnectionWatcherPrivate()
     dispatcher->disconnect();
 }
 
+void ConnectionWatcherPrivate::serviceOwnerChanged(const QString &serviceName, const QString &oldOwner, const QString &newOwner)
+{
+    Q_UNUSED(oldOwner);
+
+    if (serviceName == ICD_DBUS_API_INTERFACE) {
+        if (!newOwner.isEmpty()) {
+            sendStateRequest();
+        } else if (q_ptr) {
+            emit q_ptr->disconnected(InternetAccessPoint());
+        }
+    }
+}
+
 void ConnectionWatcherPrivate::sendStateRequest()
 {
     dispatcher->callAsynchronous(ICD_DBUS_API_STATE_REQ, uint(ICD_CONNECTION_FLAG_UI_EVENT));
+}
+
+// NONMATCHING: r4 and r5 swapped
+// NONMATCHING: r4 and r5 are swapped
+void ConnectionWatcherPrivate::signalReceived(const QString &interface, const QString &signal, const QList<QVariant> &args)
+{
+    if (interface == ICD_DBUS_API_INTERFACE && signal == ICD_DBUS_API_STATE_SIG) {
+        if (args.size() == 2) {
+            return;
+        }
+        if (args.size() == 1) {
+            emit q_ptr->disconnected(InternetAccessPoint());
+            return;
+        }
+        if (args.size() != 8) {
+            qWarning("State signal from ICd2 contained wrong number of arguments: %d", args.size());
+            return;
+        }
+        stateSignal(args.at(0).toString(), args.at(1).toUInt(), args.at(2).toString(), args.at(3).toString(),
+                    args.at(4).toUInt(), args.at(5).toByteArray(), args.at(6).toString(), args.at(7).toUInt());
+    }
 }
 
 }

@@ -6,6 +6,11 @@
 
 namespace ConnUi {
 
+ConnectionModel::~ConnectionModel()
+{
+    delete d_ptr;
+}
+
 void ConnectionModelPrivate::scanResultExpired(const QString &id)
 {
     if (mode != SavedConnections) {
@@ -19,6 +24,37 @@ void ConnectionModelPrivate::scanResultExpired(const QString &id)
             removeScanResult(result);
             break;
         }
+    }
+}
+
+void ConnectionModelPrivate::disconnecting(const InternetAccessPoint &iap)
+{
+    setIapStatus(iap, ConnectionModel::Disconnecting);
+}
+
+void ConnectionModelPrivate::addScanResult(const ScanResult &result)
+{
+    if (results.contains(result)) {
+        return;
+    }
+    ScanResult filtered = factory.filterScanResult(result);
+    if (!filtered.isValid()) {
+        return;
+    }
+    int status = statuses[result];
+    if (mode == AllConnections
+        || (mode == FoundConnections && filtered.isFound() && status != ConnectionModel::Connected)
+        || (mode == SavedConnections && filtered.isSaved())) {
+        int row = 0;
+        foreach (const ScanResult &other, results) {
+            if (scanResultLessThan(filtered, other)) {
+                break;
+            }
+            row++;
+        }
+        q_ptr->beginInsertRows(QModelIndex(), row, row);
+        results.insert(row, filtered);
+        q_ptr->endInsertRows();
     }
 }
 
@@ -108,6 +144,15 @@ void ConnectionModelPrivate::startScan()
     icdProvider->start();
 }
 
+QList<ScanResult> ConnectionModel::connectionsAt(int row) const
+{
+    ScanResult result = d_ptr->results.at(row);
+    QList<ScanResult> connections;
+    connections.append(result);
+    connections += d_ptr->relatedResults.values(result);
+    return connections;
+}
+
 void ConnectionModelPrivate::disconnected(const InternetAccessPoint &iap)
 {
     if (iap.isValid()) {
@@ -117,6 +162,50 @@ void ConnectionModelPrivate::disconnected(const InternetAccessPoint &iap)
     }
     connectionPending = false;
     resumeScan();
+}
+
+bool ConnectionModelPrivate::scanResultLessThan(const ScanResult &a, const ScanResult &b) const
+{
+    if (mode == SavedConnections) {
+        if (a.isAutoConnect() && !b.isAutoConnect()) {
+            return true;
+        }
+        if (!a.isAutoConnect() && b.isAutoConnect()) {
+            return false;
+        }
+        if (a.priority() > b.priority()) {
+            return true;
+        }
+        if (a.priority() < b.priority()) {
+            return false;
+        }
+        if (!a.isCellular() && b.isCellular()) {
+            return a.isAutoConnect();
+        }
+        if (a.isCellular() && !b.isCellular()) {
+            return !a.isAutoConnect();
+        }
+        return QString::localeAwareCompare(a.name(), b.name()) < 0;
+    }
+    int statusA = statuses.value(a);
+    int statusB = statuses.value(b);
+    if (statusA == ConnectionModel::Connected && statusB != ConnectionModel::Connected) {
+        return true;
+    }
+    if (statusA != ConnectionModel::Connected && statusB == ConnectionModel::Connected) {
+        return false;
+    }
+    return a < b;
+}
+
+void ConnectionModel::setActiveConnection(const ScanResult &result, InternetAccessPoint &accessPoint)
+{
+    if (!d_ptr->results.contains(result)) {
+        return;
+    }
+    delete d_ptr->activeResult;
+    d_ptr->activeResult = new ScanResult(d_ptr->results.at(d_ptr->results.indexOf(result)));
+    d_ptr->activeAccessPoint = accessPoint;
 }
 
 void ConnectionModelPrivate::connected(const InternetAccessPoint &iap)
@@ -166,35 +255,6 @@ void ConnectionModelPrivate::addDefaultConnections()
     }
 }
 
-void ConnectionModelPrivate::connecting(const InternetAccessPoint &iap)
-{
-    setIapStatus(iap, ConnectionModel::Connecting);
-    connectionPending = true;
-    pauseScan();
-    if (iap == activeAccessPoint && activeResult) {
-        removeScanResult(*activeResult);
-        addScanResult(*activeResult);
-    }
-}
-
-void ConnectionModelPrivate::disconnecting(const InternetAccessPoint &iap)
-{
-    setIapStatus(iap, ConnectionModel::Disconnecting);
-}
-
-void ConnectionModelPrivate::setIapStatus(const InternetAccessPoint &iap, ConnectionModel::Status status)
-{
-    if (!iap.isValid()) {
-        return;
-    }
-    ScanResult result(iap);
-    if (status != ConnectionModel::Disconnected) {
-        result.setFound(true);
-    }
-    statuses[result] = status;
-    scanResultUpdated(result);
-}
-
 void ConnectionModelPrivate::scanResultUpdated(const ScanResult &result)
 {
     if (!result.serviceType().isEmpty()) {
@@ -209,32 +269,6 @@ void ConnectionModelPrivate::scanResultUpdated(const ScanResult &result)
         addScanResult(updated);
     } else {
         addScanResult(result);
-    }
-}
-
-void ConnectionModelPrivate::addScanResult(const ScanResult &result)
-{
-    if (results.contains(result)) {
-        return;
-    }
-    ScanResult filtered = factory.filterScanResult(result);
-    if (!filtered.isValid()) {
-        return;
-    }
-    int status = statuses[result];
-    if (mode == AllConnections
-        || (mode == FoundConnections && filtered.isFound() && status != ConnectionModel::Connected)
-        || (mode == SavedConnections && filtered.isSaved())) {
-        int row = 0;
-        foreach (const ScanResult &other, results) {
-            if (scanResultLessThan(filtered, other)) {
-                break;
-            }
-            row++;
-        }
-        q_ptr->beginInsertRows(QModelIndex(), row, row);
-        results.insert(row, filtered);
-        q_ptr->endInsertRows();
     }
 }
 
@@ -289,38 +323,17 @@ QVariant ConnectionModel::data(const QModelIndex &index, int role) const
     return QVariant();
 }
 
-bool ConnectionModelPrivate::scanResultLessThan(const ScanResult &a, const ScanResult &b) const
+void ConnectionModelPrivate::setIapStatus(const InternetAccessPoint &iap, ConnectionModel::Status status)
 {
-    if (mode == SavedConnections) {
-        if (a.isAutoConnect() && !b.isAutoConnect()) {
-            return true;
-        }
-        if (!a.isAutoConnect() && b.isAutoConnect()) {
-            return false;
-        }
-        if (a.priority() > b.priority()) {
-            return true;
-        }
-        if (a.priority() < b.priority()) {
-            return false;
-        }
-        if (!a.isCellular() && b.isCellular()) {
-            return a.isAutoConnect();
-        }
-        if (a.isCellular() && !b.isCellular()) {
-            return !a.isAutoConnect();
-        }
-        return QString::localeAwareCompare(a.name(), b.name()) < 0;
+    if (!iap.isValid()) {
+        return;
     }
-    int statusA = statuses.value(a);
-    int statusB = statuses.value(b);
-    if (statusA == ConnectionModel::Connected && statusB != ConnectionModel::Connected) {
-        return true;
+    ScanResult result(iap);
+    if (status != ConnectionModel::Disconnected) {
+        result.setFound(true);
     }
-    if (statusA != ConnectionModel::Connected && statusB == ConnectionModel::Connected) {
-        return false;
-    }
-    return a < b;
+    statuses[result] = status;
+    scanResultUpdated(result);
 }
 
 bool ConnectionModelPrivate::addRelatedScanResult(const ScanResult &result)
@@ -350,12 +363,6 @@ void ConnectionModel::unsetActiveConnection(const ScanResult &result, bool remov
         d_ptr->activeResult = 0;
         d_ptr->activeAccessPoint = InternetAccessPoint();
     }
-}
-
-ConnectionModel::ConnectionModel(QObject *parent)
-    : QAbstractTableModel(parent),
-      d_ptr(new ConnectionModelPrivate(*this))
-{
 }
 
 ConnectionModelPrivate::ConnectionModelPrivate(ConnectionModel &model)
@@ -406,6 +413,17 @@ ConnectionModelPrivate::ConnectionModelPrivate(ConnectionModel &model)
     connect(&radioState, SIGNAL(enabledChanged(bool)), this, SLOT(internetEnabledChanged(bool)));
 }
 
+void ConnectionModelPrivate::connecting(const InternetAccessPoint &iap)
+{
+    setIapStatus(iap, ConnectionModel::Connecting);
+    connectionPending = true;
+    pauseScan();
+    if (iap == activeAccessPoint && activeResult) {
+        removeScanResult(*activeResult);
+        addScanResult(*activeResult);
+    }
+}
+
 void ConnectionModelPrivate::scanResultExpired(const ScanResult &result)
 {
     int row = results.indexOf(result);
@@ -423,31 +441,10 @@ void ConnectionModelPrivate::scanResultExpired(const ScanResult &result)
     }
 }
 
-QList<ScanResult> ConnectionModel::connectionsAt(int row) const
+ConnectionModel::ConnectionModel(QObject *parent)
+    : QAbstractTableModel(parent),
+      d_ptr(new ConnectionModelPrivate(*this))
 {
-    ScanResult result = d_ptr->results.at(row);
-    QList<ScanResult> connections;
-    connections.append(result);
-    connections += d_ptr->relatedResults.values(result);
-    return connections;
-}
-
-ConnectionModelPrivate::~ConnectionModelPrivate()
-{
-}
-
-void ConnectionModel::clear()
-{
-    if (!d_ptr->results.isEmpty()) {
-        beginRemoveRows(QModelIndex(), 0, d_ptr->results.size() - 1);
-        d_ptr->results.clear();
-        endRemoveRows();
-    }
-    if (d_ptr->activeResult) {
-        delete d_ptr->activeResult;
-        d_ptr->activeResult = 0;
-    }
-    d_ptr->activeAccessPoint = InternetAccessPoint();
 }
 
 void ConnectionModelPrivate::removeScanResult(const ScanResult &result)
@@ -458,26 +455,15 @@ void ConnectionModelPrivate::removeScanResult(const ScanResult &result)
     }
 }
 
+ConnectionModelPrivate::~ConnectionModelPrivate()
+{
+}
+
 void ConnectionModel::removeRow(int idx)
 {
     beginRemoveRows(QModelIndex(), idx, idx);
     d_ptr->results.removeAt(idx);
     endRemoveRows();
-}
-
-void ConnectionModel::setActiveConnection(const ScanResult &result, InternetAccessPoint &accessPoint)
-{
-    if (!d_ptr->results.contains(result)) {
-        return;
-    }
-    delete d_ptr->activeResult;
-    d_ptr->activeResult = new ScanResult(d_ptr->results.at(d_ptr->results.indexOf(result)));
-    d_ptr->activeAccessPoint = accessPoint;
-}
-
-ConnectionModel::~ConnectionModel()
-{
-    delete d_ptr;
 }
 
 QVariant ConnectionModel::headerData(int section, Qt::Orientation, int role) const
@@ -503,6 +489,20 @@ void ConnectionModelPrivate::scanStarted()
     }
     scanning = true;
     emit q_ptr->scanStarted();
+}
+
+void ConnectionModel::clear()
+{
+    if (!d_ptr->results.isEmpty()) {
+        beginRemoveRows(QModelIndex(), 0, d_ptr->results.size() - 1);
+        d_ptr->results.clear();
+        endRemoveRows();
+    }
+    if (d_ptr->activeResult) {
+        delete d_ptr->activeResult;
+        d_ptr->activeResult = 0;
+    }
+    d_ptr->activeAccessPoint = InternetAccessPoint();
 }
 
 void ConnectionModelPrivate::scanError()

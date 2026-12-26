@@ -9,6 +9,32 @@ namespace ConnUi {
 
 const QString ScanResultPrivate::NETWORK_TYPE_HIDDEN("WLAN_HIDDEN");
 
+void ScanResultPrivate::updateFromScanResult(const ScanResultPrivate &other)
+{
+    if ((other.networkAttributes & ICD_NW_ATTR_LOCALMASK) != 0) {
+        networkAttributes = other.networkAttributes;
+    }
+    networkAttributes = (networkAttributes & ICD_NW_ATTR_LOCALMASK) | (other.networkAttributes & ~ICD_NW_ATTR_LOCALMASK);
+    if (!other.serviceName.isEmpty()) {
+        serviceName = other.serviceName;
+    }
+    if (!other.networkName.isEmpty()) {
+        networkName = other.networkName;
+    }
+    if (other.servicePriority != 0) {
+        servicePriority = other.servicePriority;
+    }
+    if (other.networkPriority != 0) {
+        networkPriority = other.networkPriority;
+    }
+    unknown = other.unknown;
+    if (other.signalStrength > 0) {
+        signalStrength = other.signalStrength;
+    }
+    updateAutoConnectFromSettings();
+    found |= other.found;
+}
+
 bool ScanResultPrivate::operator==(const ScanResultPrivate &other) const
 {
     if (isSaved() && other.isSaved()) {
@@ -32,12 +58,21 @@ bool ScanResultPrivate::operator==(const ScanResultPrivate &other) const
         && networkIdMatches(other.networkId);
 }
 
-bool ScanResultPrivate::networkIdMatches(const QByteArray &id) const
+void ScanResultPrivate::updateFromSignalArguments(const QList<QVariant> &args)
 {
-    // some modules count the terminating zero
-    return id == networkId
-        || id + '\0' == networkId
-        || id == networkId + '\0';
+    serviceType = args.at(2).toString();
+    serviceAttributes = args.at(4).toUInt();
+    serviceId = args.at(5).toString();
+    networkType = args.at(7).toString();
+    networkAttributes = args.at(9).toUInt();
+    networkId = args.at(10).toByteArray();
+    servicePriority = args.at(6).toInt();
+    networkPriority = args.at(11).toInt();
+    serviceName = args.at(3).toString();
+    networkName = args.at(8).toString();
+    signalStrength = args.at(12).toInt();
+    updateAutoConnectFromSettings();
+    setFound(true);
 }
 
 void ScanResultPrivate::setConfiguration(const QList<QVariant> &configuration, const QString &name)
@@ -72,88 +107,12 @@ void ScanResultPrivate::setConfiguration(const QList<QVariant> &configuration, c
     }
 }
 
-void ScanResultPrivate::updateFromSignalArguments(const QList<QVariant> &args)
+bool ScanResultPrivate::networkIdMatches(const QByteArray &id) const
 {
-    serviceType = args.at(2).toString();
-    serviceAttributes = args.at(4).toUInt();
-    serviceId = args.at(5).toString();
-    networkType = args.at(7).toString();
-    networkAttributes = args.at(9).toUInt();
-    networkId = args.at(10).toByteArray();
-    servicePriority = args.at(6).toInt();
-    networkPriority = args.at(11).toInt();
-    serviceName = args.at(3).toString();
-    networkName = args.at(8).toString();
-    signalStrength = args.at(12).toInt();
-    updateAutoConnectFromSettings();
-    setFound(true);
-}
-
-void ScanResultPrivate::updateFromScanResult(const ScanResultPrivate &other)
-{
-    if ((other.networkAttributes & ICD_NW_ATTR_LOCALMASK) != 0) {
-        networkAttributes = other.networkAttributes;
-    }
-    networkAttributes = (networkAttributes & ICD_NW_ATTR_LOCALMASK) | (other.networkAttributes & ~ICD_NW_ATTR_LOCALMASK);
-    if (!other.serviceName.isEmpty()) {
-        serviceName = other.serviceName;
-    }
-    if (!other.networkName.isEmpty()) {
-        networkName = other.networkName;
-    }
-    if (other.servicePriority != 0) {
-        servicePriority = other.servicePriority;
-    }
-    if (other.networkPriority != 0) {
-        networkPriority = other.networkPriority;
-    }
-    unknown = other.unknown;
-    if (other.signalStrength > 0) {
-        signalStrength = other.signalStrength;
-    }
-    updateAutoConnectFromSettings();
-    found |= other.found;
-}
-
-void ScanResultPrivate::updateAutoConnectFromSettings()
-{
-    if (!networkId.isEmpty() && (networkAttributes & ICD_NW_ATTR_IAPNAME)) {
-        ConnectivitySettings settings(ConnectivitySettings::Connection, QString(networkId));
-        if (settings.get("autoconnect").toBool()) {
-            networkAttributes |= ICD_NW_ATTR_AUTOCONNECT;
-        } else {
-            networkAttributes &= ~ICD_NW_ATTR_AUTOCONNECT;
-        }
-    }
-}
-
-ScanResultPrivate::~ScanResultPrivate()
-{
-}
-
-bool ScanResultPrivate::operator<(const ScanResultPrivate &other) const
-{
-    if (isCellular() && !other.isCellular()) {
-        return true;
-    }
-    if (!isCellular() && other.isCellular()) {
-        return false;
-    }
-    if (networkType == NETWORK_TYPE_HIDDEN && other.networkType != NETWORK_TYPE_HIDDEN) {
-        return false;
-    }
-    if (networkType != NETWORK_TYPE_HIDDEN && other.networkType == NETWORK_TYPE_HIDDEN) {
-        return true;
-    }
-    if (servicePriority != other.servicePriority) {
-        return servicePriority > other.servicePriority;
-    }
-    return name().localeAwareCompare(other.name()) < 0;
-}
-
-bool ScanResultPrivate::isCellular() const
-{
-    return networkType.startsWith("GPRS");
+    // some modules count the terminating zero
+    return id == networkId
+        || id + '\0' == networkId
+        || id == networkId + '\0';
 }
 
 QList<QVariant> ScanResultPrivate::configuration() const
@@ -186,6 +145,30 @@ ScanResultPrivate::ScanResultPrivate()
 {
 }
 
+ScanResultPrivate::~ScanResultPrivate()
+{
+}
+
+bool ScanResultPrivate::operator<(const ScanResultPrivate &other) const
+{
+    if (isCellular() && !other.isCellular()) {
+        return true;
+    }
+    if (!isCellular() && other.isCellular()) {
+        return false;
+    }
+    if (networkType == NETWORK_TYPE_HIDDEN && other.networkType != NETWORK_TYPE_HIDDEN) {
+        return false;
+    }
+    if (networkType != NETWORK_TYPE_HIDDEN && other.networkType == NETWORK_TYPE_HIDDEN) {
+        return true;
+    }
+    if (servicePriority != other.servicePriority) {
+        return servicePriority > other.servicePriority;
+    }
+    return name().localeAwareCompare(other.name()) < 0;
+}
+
 QString ScanResultPrivate::name() const
 {
     if (!serviceName.isEmpty()) {
@@ -197,9 +180,26 @@ QString ScanResultPrivate::name() const
     return QString::fromUtf8(networkId);
 }
 
+void ScanResultPrivate::updateAutoConnectFromSettings()
+{
+    if (!networkId.isEmpty() && (networkAttributes & ICD_NW_ATTR_IAPNAME)) {
+        ConnectivitySettings settings(ConnectivitySettings::Connection, QString(networkId));
+        if (settings.get("autoconnect").toBool()) {
+            networkAttributes |= ICD_NW_ATTR_AUTOCONNECT;
+        } else {
+            networkAttributes &= ~ICD_NW_ATTR_AUTOCONNECT;
+        }
+    }
+}
+
 void ScanResultPrivate::setFound(bool isFound)
 {
     found = isFound;
+}
+
+bool ScanResultPrivate::isCellular() const
+{
+    return networkType.startsWith("GPRS");
 }
 
 void ScanResultPrivate::setUnknown(bool isUnknown)

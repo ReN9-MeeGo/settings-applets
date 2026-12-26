@@ -19,40 +19,54 @@ public:
     QList<Certificate> certificates;
 };
 
+QVariant CertificateModel::headerData(int section, Qt::Orientation, int role) const
+{
+    if (role == Qt::DisplayRole && section < d_ptr->headers.size()) {
+        return d_ptr->headers.at(section);
+    }
+    return QVariant();
+}
+
+void CertificateModelPrivate::loadCertificates()
+{
+    domain_handle domain;
+    if (aegis_certman_open_domain(CERTIFICATE_DOMAIN, AEGIS_CERTMAN_DOMAIN_PRIVATE, &domain)) {
+        qWarning("Error in opening certificate storage");
+    }
+    CertificateModelPrivate *d = this;
+    aegis_certman_iterate_certs(domain, addCertToList, &d);
+    aegis_certman_close_domain(domain);
+}
+
+int CertificateModel::rowCount(const QModelIndex &parent) const
+{
+    if (parent.isValid()) {
+        return 0;
+    }
+    return d_ptr->certificates.size();
+}
+
+CertificateModel::~CertificateModel()
+{
+    delete d_ptr;
+}
+
+Certificate::~Certificate()
+{
+}
+
+int CertificateModel::columnCount(const QModelIndex &parent) const
+{
+    if (parent.isValid()) {
+        return 0;
+    }
+    return d_ptr->headers.size();
+}
+
 Certificate::Certificate(QString certName, QString certId)
     : name(certName),
       id(certId)
 {
-}
-
-int CertificateModelPrivate::addCertToList(int, X509 *cert, void *data)
-{
-    CertificateModelPrivate **d = static_cast<CertificateModelPrivate **>(data);
-    aegis_key_id keyId;
-    if (aegis_certman_get_key_id(cert, keyId) != 0) {
-        return 0;
-    }
-    char id[41];
-    if (aegis_certman_key_id_to_str(keyId, id, sizeof(id)) != 0) {
-        qWarning("Unable to convert key ID to string!");
-        return 0;
-    }
-    QString certId(id);
-    char nickname[200];
-    aegis_certman_get_nickname(cert, nickname, sizeof(nickname));
-    QString certName(nickname);
-    (*d)->certificates.append(Certificate(certName, certId));
-    return 0;
-}
-
-CertificateModel::CertificateModel(QObject *parent)
-    : QAbstractTableModel(parent),
-      d_ptr(new CertificateModelPrivate)
-{
-    d_ptr->headers.append("Certificate:Name");
-    d_ptr->headers.append("Certificate:Id");
-    d_ptr->certificates.append(Certificate(qtTrId("qtn_conn_none"), ""));
-    d_ptr->loadCertificates();
 }
 
 QVariant CertificateModel::data(const QModelIndex &index, int role) const
@@ -75,44 +89,11 @@ QVariant CertificateModel::data(const QModelIndex &index, int role) const
     return certificate.id;
 }
 
-Certificate::~Certificate()
-{
-}
-
-void CertificateModelPrivate::loadCertificates()
-{
-    domain_handle domain;
-    if (aegis_certman_open_domain(CERTIFICATE_DOMAIN, AEGIS_CERTMAN_DOMAIN_PRIVATE, &domain)) {
-        qWarning("Error in opening certificate storage");
-    }
-    CertificateModelPrivate *d = this;
-    aegis_certman_iterate_certs(domain, addCertToList, &d);
-    aegis_certman_close_domain(domain);
-}
-
-CertificateModel::~CertificateModel()
-{
-    delete d_ptr;
-}
-
-QVariant CertificateModel::headerData(int section, Qt::Orientation, int role) const
-{
-    if (role == Qt::DisplayRole && section < d_ptr->headers.size()) {
-        return d_ptr->headers.at(section);
-    }
-    return QVariant();
-}
-
 Certificate &Certificate::operator=(const Certificate &other)
 {
     name = other.name;
     id = other.id;
     return *this;
-}
-
-bool Certificate::operator==(const Certificate &other) const
-{
-    return name == other.name && id == other.id;
 }
 
 Certificate::Certificate(const Certificate &other)
@@ -121,20 +102,39 @@ Certificate::Certificate(const Certificate &other)
 {
 }
 
-int CertificateModel::columnCount(const QModelIndex &parent) const
+CertificateModel::CertificateModel(QObject *parent)
+    : QAbstractTableModel(parent),
+      d_ptr(new CertificateModelPrivate)
 {
-    if (parent.isValid()) {
-        return 0;
-    }
-    return d_ptr->headers.size();
+    d_ptr->headers.append("Certificate:Name");
+    d_ptr->headers.append("Certificate:Id");
+    d_ptr->certificates.append(Certificate(qtTrId("qtn_conn_none"), ""));
+    d_ptr->loadCertificates();
 }
 
-int CertificateModel::rowCount(const QModelIndex &parent) const
+bool Certificate::operator==(const Certificate &other) const
 {
-    if (parent.isValid()) {
+    return name == other.name && id == other.id;
+}
+
+int CertificateModelPrivate::addCertToList(int, X509 *cert, void *data)
+{
+    CertificateModelPrivate **d = static_cast<CertificateModelPrivate **>(data);
+    aegis_key_id keyId;
+    if (aegis_certman_get_key_id(cert, keyId) != 0) {
         return 0;
     }
-    return d_ptr->certificates.size();
+    char id[41];
+    if (aegis_certman_key_id_to_str(keyId, id, sizeof(id)) != 0) {
+        qWarning("Unable to convert key ID to string!");
+        return 0;
+    }
+    QString certId(id);
+    char nickname[200];
+    aegis_certman_get_nickname(cert, nickname, sizeof(nickname));
+    QString certName(nickname);
+    (*d)->certificates.append(Certificate(certName, certId));
+    return 0;
 }
 
 }

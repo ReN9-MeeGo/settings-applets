@@ -6,6 +6,41 @@ namespace ConnUi {
 
 static const int SCAN_TIMEOUT = 30000;
 
+IcdScanResultProvider::IcdScanResultProvider(QObject *parent)
+    : ScanResultProvider(parent),
+      dispatcher(ICD_DBUS_API_INTERFACE, ICD_DBUS_API_PATH, ICD_DBUS_API_INTERFACE)
+{
+    init();
+}
+
+IcdScanResultProvider::IcdScanResultProvider(const QString &type, QObject *parent)
+    : ScanResultProvider(parent),
+      dispatcher(ICD_DBUS_API_INTERFACE, ICD_DBUS_API_PATH, ICD_DBUS_API_INTERFACE),
+      networkType(type)
+{
+    init();
+}
+
+IcdScanResultProvider::~IcdScanResultProvider()
+{
+}
+
+void IcdScanResultProvider::scanStopped()
+{
+    dispatcher.call(ICD_DBUS_API_SCAN_CANCEL);
+    timer.stop();
+    emit completed();
+}
+
+void IcdScanResultProvider::init()
+{
+    connect(&dispatcher, SIGNAL(signalReceived(QString, QString, QList<QVariant>)),
+            this, SLOT(signalReceived(QString, QString, QList<QVariant>)));
+    connect(&dispatcher, SIGNAL(callReply(QString, QList<QVariant>, QString)),
+            this, SLOT(callReply(QString, QList<QVariant>, QString)));
+    connect(&timer, SIGNAL(timeout()), this, SLOT(scanTimeout()));
+}
+
 void IcdScanResultProvider::signalReceived(const QString &interface, const QString &signal, const QList<QVariant> &args)
 {
     if (interface != ICD_DBUS_API_INTERFACE || signal != ICD_DBUS_API_SCAN_SIG) {
@@ -29,22 +64,19 @@ void IcdScanResultProvider::signalReceived(const QString &interface, const QStri
     }
 }
 
-void IcdScanResultProvider::callReply(const QString &method, const QList<QVariant> &args, const QString &err)
+void IcdScanResultProvider::checkScanCompleted()
 {
-    if (ICD_DBUS_API_SCAN_REQ == method) {
-        if (err.isEmpty()) {
-            scannedTypes.clear();
-            foreach (QString type, args.at(0).toStringList()) {
-                scannedTypes.insert(type);
-            }
-            checkScanCompleted();
-        } else {
-            emit error();
-            emit completed();
-        }
-    } else if (method == ICD_DBUS_API_SCAN_CANCEL) {
+    if (completedTypes == scannedTypes) {
+        timer.stop();
         emit completed();
     }
+}
+
+void IcdScanResultProvider::scanTimeout()
+{
+    qWarning("ICd2 scan taking too long - ending scan");
+    completedTypes = scannedTypes;
+    checkScanCompleted();
 }
 
 void IcdScanResultProvider::scanStarted()
@@ -61,52 +93,20 @@ void IcdScanResultProvider::scanStarted()
     }
 }
 
-IcdScanResultProvider::IcdScanResultProvider(const QString &type, QObject *parent)
-    : ScanResultProvider(parent),
-      dispatcher(ICD_DBUS_API_INTERFACE, ICD_DBUS_API_PATH, ICD_DBUS_API_INTERFACE),
-      networkType(type)
+void IcdScanResultProvider::callReply(const QString &method, const QList<QVariant> &args, const QString &err)
 {
-    init();
-}
-
-IcdScanResultProvider::~IcdScanResultProvider()
-{
-}
-
-void IcdScanResultProvider::scanStopped()
-{
-    dispatcher.call(ICD_DBUS_API_SCAN_CANCEL);
-    timer.stop();
-    emit completed();
-}
-
-IcdScanResultProvider::IcdScanResultProvider(QObject *parent)
-    : ScanResultProvider(parent),
-      dispatcher(ICD_DBUS_API_INTERFACE, ICD_DBUS_API_PATH, ICD_DBUS_API_INTERFACE)
-{
-    init();
-}
-
-void IcdScanResultProvider::scanTimeout()
-{
-    qWarning("ICd2 scan taking too long - ending scan");
-    completedTypes = scannedTypes;
-    checkScanCompleted();
-}
-
-void IcdScanResultProvider::init()
-{
-    connect(&dispatcher, SIGNAL(signalReceived(QString, QString, QList<QVariant>)),
-            this, SLOT(signalReceived(QString, QString, QList<QVariant>)));
-    connect(&dispatcher, SIGNAL(callReply(QString, QList<QVariant>, QString)),
-            this, SLOT(callReply(QString, QList<QVariant>, QString)));
-    connect(&timer, SIGNAL(timeout()), this, SLOT(scanTimeout()));
-}
-
-void IcdScanResultProvider::checkScanCompleted()
-{
-    if (completedTypes == scannedTypes) {
-        timer.stop();
+    if (ICD_DBUS_API_SCAN_REQ == method) {
+        if (err.isEmpty()) {
+            scannedTypes.clear();
+            foreach (QString type, args.at(0).toStringList()) {
+                scannedTypes.insert(type);
+            }
+            checkScanCompleted();
+        } else {
+            emit error();
+            emit completed();
+        }
+    } else if (method == ICD_DBUS_API_SCAN_CANCEL) {
         emit completed();
     }
 }

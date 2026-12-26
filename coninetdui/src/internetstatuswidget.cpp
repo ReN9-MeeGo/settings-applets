@@ -18,71 +18,8 @@ namespace ConnUi {
 static const int STATISTICS_INTERVAL = 2;
 static const int CONNECTION_STATUS_TIMEOUT = 2000;
 
-void InternetStatusWidgetPrivate::connected(const InternetAccessPoint &newIap)
+InternetStatusWidget::~InternetStatusWidget()
 {
-    if (!newIap.isValid()) {
-        qWarning("InternetStatusWidgetPrivate: connected IAP is not valid");
-        return;
-    }
-    iap = newIap;
-    isConnecting = false;
-    updateNameLabel();
-    updateIcon();
-    updateStatusReporter();
-    delete iapSettings;
-    iapSettings = new ConnectivitySettings(ConnectivitySettings::Connection, iap.id());
-    connect(iapSettings, SIGNAL(valueChanged(QString)), this, SLOT(valueChanged(QString)));
-}
-
-void InternetStatusWidgetPrivate::disconnected(const InternetAccessPoint &oldIap)
-{
-    if (!oldIap.isValid() || oldIap == iap) {
-        delete iapSettings;
-        iapSettings = 0;
-        isConnecting = false;
-        clearWidgets();
-    }
-}
-
-void InternetStatusWidgetPrivate::clearWidgets()
-{
-    signalStrength = -1;
-    iap = InternetAccessPoint();
-    updateNameLabel();
-    updateIcon();
-    updateStatusReporter();
-}
-
-void InternetStatusWidgetPrivate::connectionStatusTimeout()
-{
-    timedOut = true;
-    updateNameLabel();
-    updateIcon();
-}
-
-void InternetStatusWidgetPrivate::statistics(uint, int signal, uint, uint)
-{
-    if (iap.isValid() && signal != signalStrength) {
-        signalStrength = signal;
-        updateIcon();
-    }
-}
-
-void InternetStatusWidgetPrivate::updateIcon()
-{
-    QString image = "icon-m-status-menu-no-internet-connection";
-    if (offlineMode->currentStatus() == OfflineMode::On) {
-        image = "icon-m-status-menu-flight-mode";
-    } else if (iap.isValid()) {
-        InternetAccessPointFactory factory;
-        image = factory.dataImageName(iap.data(), signalStrength);
-    }
-    if (image.startsWith("/")) {
-        QImage iconImage(image);
-        icon->setImage(iconImage);
-    } else {
-        icon->setImage(image);
-    }
 }
 
 void InternetStatusWidget::enterDisplayEvent()
@@ -91,60 +28,6 @@ void InternetStatusWidget::enterDisplayEvent()
     d->displayed = true;
     d->updateStatusReporter();
     d->updateNameLabel();
-}
-
-void InternetStatusWidgetPrivate::connecting(const InternetAccessPoint &newIap)
-{
-    if (!newIap.isValid()) {
-        qWarning("InternetStatusWidgetPrivate: connecting IAP is not valid");
-        return;
-    }
-    iap = newIap;
-    isConnecting = true;
-    updateNameLabel();
-}
-
-void InternetStatusWidgetPrivate::valueChanged(const QString &)
-{
-    updateNameLabel();
-}
-
-void InternetStatusWidgetPrivate::updateNameLabel()
-{
-    QString name;
-    QString status;
-
-    if (offlineMode->currentStatus() == OfflineMode::On) {
-        status = qtTrId("qtn_conn_smp_flight_mode");
-    } else if (isConnecting) {
-        status = qtTrId("qtn_conn_connecting");
-    }
-    if (iap.isValid()) {
-        name = iap.name();
-        if (status.isEmpty()) {
-            status = qtTrId("qtn_conn_smp_connected");
-        }
-    } else if (timedOut) {
-        name = qtTrId("qtn_conn_smp_no_connection");
-    }
-
-    nameLabel->setText(name);
-    if (!status.isEmpty()) {
-        statusLabel->setText(status);
-        twoLinePolicy->activate();
-        nameLabel->setStyleName("CommonTitleInverted");
-    } else {
-        singleLinePolicy->activate();
-        nameLabel->setStyleName("CommonSingleTitleInverted");
-    }
-
-    if (isConnecting || !timedOut) {
-        spinnerPolicy->activate();
-        spinner->setUnknownDuration(true);
-    } else {
-        iconPolicy->activate();
-        spinner->reset();
-    }
 }
 
 InternetStatusWidget::InternetStatusWidget(QGraphicsItem *parent)
@@ -203,8 +86,77 @@ InternetStatusWidget::InternetStatusWidget(QGraphicsItem *parent)
     QTimer::singleShot(CONNECTION_STATUS_TIMEOUT, d, SLOT(connectionStatusTimeout()));
 }
 
-InternetStatusWidget::~InternetStatusWidget()
+void InternetStatusWidgetPrivate::connected(const InternetAccessPoint &newIap)
 {
+    if (!newIap.isValid()) {
+        qWarning("InternetStatusWidgetPrivate: connected IAP is not valid");
+        return;
+    }
+    iap = newIap;
+    isConnecting = false;
+    updateNameLabel();
+    updateIcon();
+    updateStatusReporter();
+    delete iapSettings;
+    iapSettings = new ConnectivitySettings(ConnectivitySettings::Connection, iap.id());
+    connect(iapSettings, SIGNAL(valueChanged(QString)), this, SLOT(valueChanged(QString)));
+}
+
+void InternetStatusWidgetPrivate::clearWidgets()
+{
+    signalStrength = -1;
+    iap = InternetAccessPoint();
+    updateNameLabel();
+    updateIcon();
+    updateStatusReporter();
+}
+
+void InternetStatusWidgetPrivate::updateNameLabel()
+{
+    QString name;
+    QString status;
+
+    if (offlineMode->currentStatus() == OfflineMode::On) {
+        status = qtTrId("qtn_conn_smp_flight_mode");
+    } else if (isConnecting) {
+        status = qtTrId("qtn_conn_connecting");
+    }
+    if (iap.isValid()) {
+        name = iap.name();
+        if (status.isEmpty()) {
+            status = qtTrId("qtn_conn_smp_connected");
+        }
+    } else if (timedOut) {
+        name = qtTrId("qtn_conn_smp_no_connection");
+    }
+
+    nameLabel->setText(name);
+    if (!status.isEmpty()) {
+        statusLabel->setText(status);
+        twoLinePolicy->activate();
+        nameLabel->setStyleName("CommonTitleInverted");
+    } else {
+        singleLinePolicy->activate();
+        nameLabel->setStyleName("CommonSingleTitleInverted");
+    }
+
+    if (isConnecting || !timedOut) {
+        spinnerPolicy->activate();
+        spinner->setUnknownDuration(true);
+    } else {
+        iconPolicy->activate();
+        spinner->reset();
+    }
+}
+
+void InternetStatusWidgetPrivate::disconnected(const InternetAccessPoint &oldIap)
+{
+    if (!oldIap.isValid() || oldIap == iap) {
+        delete iapSettings;
+        iapSettings = 0;
+        isConnecting = false;
+        clearWidgets();
+    }
 }
 
 InternetStatusWidgetPrivate::InternetStatusWidgetPrivate(QObject *parent)
@@ -232,10 +184,27 @@ InternetStatusWidgetPrivate::~InternetStatusWidgetPrivate()
     delete iapSettings;
 }
 
-void InternetStatusWidget::exitDisplayEvent()
+void InternetStatusWidgetPrivate::connecting(const InternetAccessPoint &newIap)
 {
-    d_ptr->displayed = false;
-    d_ptr->updateStatusReporter();
+    if (!newIap.isValid()) {
+        qWarning("InternetStatusWidgetPrivate: connecting IAP is not valid");
+        return;
+    }
+    iap = newIap;
+    isConnecting = true;
+    updateNameLabel();
+}
+
+void InternetStatusWidgetPrivate::connectionStatusTimeout()
+{
+    timedOut = true;
+    updateNameLabel();
+    updateIcon();
+}
+
+void InternetStatusWidgetPrivate::valueChanged(const QString &)
+{
+    updateNameLabel();
 }
 
 void InternetStatusWidgetPrivate::updateStatusReporter()
@@ -250,6 +219,37 @@ void InternetStatusWidgetPrivate::updateStatusReporter()
         if (reporter) {
             reporter->stop();
         }
+    }
+}
+
+void InternetStatusWidgetPrivate::statistics(uint, int signal, uint, uint)
+{
+    if (iap.isValid() && signal != signalStrength) {
+        signalStrength = signal;
+        updateIcon();
+    }
+}
+
+void InternetStatusWidget::exitDisplayEvent()
+{
+    d_ptr->displayed = false;
+    d_ptr->updateStatusReporter();
+}
+
+void InternetStatusWidgetPrivate::updateIcon()
+{
+    QString image = "icon-m-status-menu-no-internet-connection";
+    if (offlineMode->currentStatus() == OfflineMode::On) {
+        image = "icon-m-status-menu-flight-mode";
+    } else if (iap.isValid()) {
+        InternetAccessPointFactory factory;
+        image = factory.dataImageName(iap.data(), signalStrength);
+    }
+    if (image.startsWith("/")) {
+        QImage iconImage(image);
+        icon->setImage(iconImage);
+    } else {
+        icon->setImage(image);
     }
 }
 

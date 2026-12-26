@@ -23,6 +23,7 @@ Q_DECLARE_METATYPE(QModelIndex)
 
 namespace ConnUi {
 
+// NONMATCHING: block order and registers
 MWidget *ConnectionListCellCreator::createCell(const QModelIndex &index, MWidgetRecycler &recycler) const
 {
     if (!index.isValid()) {
@@ -132,60 +133,29 @@ void ConnectionList::setConnectionModel(ConnectionModel *model, QAbstractProxyMo
     connect(this, SIGNAL(itemClicked(QModelIndex)), d_ptr, SLOT(followSelection()), Qt::UniqueConnection);
 }
 
-void ConnectionListPrivate::connectionLongTapped(const QModelIndex &proxyIndex, const QPointF &position)
+void ConnectionListPrivate::updateScan()
 {
-    QList<QAction *> actions = q_ptr->actions();
-    q_ptr->clearActions();
-    foreach (QAction *action, actions) {
-        delete action;
+    bool inSwitcher = false;
+    MWindow *window = MApplication::activeWindow();
+    if (window) {
+        connect(window, SIGNAL(switcherEntered()), this, SLOT(updateScan()), Qt::UniqueConnection);
+        connect(window, SIGNAL(switcherExited()), this, SLOT(updateScan()), Qt::UniqueConnection);
+        inSwitcher = window->isInSwitcher();
+    } else {
+        qWarning("get current active window for ConnectionList failed!");
     }
-    bool bootDesktopVisible = QFile(BOOT_DESKTOP_FILE).exists();
-    if (!bootDesktopVisible) {
-        return;
-    }
-    if (!proxyIndex.isValid()) {
-        qWarning(INVALID_INDEX_WARNING);
-        return;
-    }
-    QModelIndex index = proxyModel->mapToSource(proxyIndex);
-    if (!index.isValid()) {
-        qWarning("Selected proxy index did not map to ConnectionModel index");
-        return;
-    }
-    int row = index.row();
-    bool autoConnectable = model->data(model->index(row, ConnectionModel::AutoConnectableColumn)).toBool();
-    int status = model->data(model->index(row, ConnectionModel::StatusColumn)).toInt();
-    bool known = model->data(model->index(row, ConnectionModel::KnownColumn)).toBool();
-    bool automatic = model->data(model->index(row, ConnectionModel::AutoConnectColumn)).toBool();
-    QList<QVariant> configurations = model->data(model->index(row, ConnectionModel::ConfigurationColumn)).toList();
-    QString type = model->data(model->index(row, ConnectionModel::TypeColumn)).toString();
-    bool readOnly = model->data(model->index(row, ConnectionModel::ReadOnlyColumn)).toBool();
-    if (known && configurations.at(0).toString().isEmpty()) {
-        if (connectMapper && status == ConnectionModel::Disconnected) {
-            createAction(qtTrId("qtn_conn_connect"), connectMapper, row);
-        } else if (disconnectMapper && status == ConnectionModel::Connected) {
-            createAction(qtTrId("qtn_conn_disconnect"), disconnectMapper, row);
+    bool enable = displayed && !inSwitcher && settings->internetEnabled();
+    if (enable && !scanStarted) {
+        if (!model->isScanning() && clearModelOnEnterDisplayEvent) {
+            model->clear();
+            selectedResults.clear();
+            selectedAccessPoints.clear();
         }
-        if (autoConnectable) {
-            if (automaticMapper && !automatic) {
-                createAction(qtTrId("qtn_conn_use_automatically"), automaticMapper, row);
-            }
-            if (manualMapper && automatic) {
-                createAction(qtTrId("qtn_conn_use_manually"), manualMapper, row);
-            }
-        }
-        if (editMapper && !readOnly) {
-            createAction(qtTrId("qtn_conn_edit"), editMapper, row);
-        }
-        if (forgetMapper && !(type == "GPRS") && !readOnly) {
-            createAction(qtTrId("qtn_conn_forget"), forgetMapper, row);
-        }
-    }
-    actions = q_ptr->actions();
-    if (!actions.isEmpty()) {
-        MObjectMenu *menu = new MObjectMenu(q_ptr);
-        menu->setCursorPosition(position);
-        q_ptr->sceneManager()->appearSceneWindow(menu, MSceneWindow::DestroyWhenDone);
+        scanStarted = true;
+        model->startScan();
+    } else if (!enable && scanStarted) {
+        scanStarted = false;
+        model->stopScan();
     }
 }
 
@@ -253,6 +223,22 @@ void ConnectionListPrivate::connectConnectionTriggered(int row)
     }
 }
 
+ConnectionList::ConnectionList(MWidget *parent)
+    : MList(parent),
+      d_ptr(new ConnectionListPrivate(this))
+{
+    qRegisterMetaType<QModelIndex>();
+    setObjectName("ConnectionList");
+    connect(this, SIGNAL(itemClicked(QModelIndex)),
+            d_ptr, SLOT(connectionSelected(QModelIndex)), Qt::QueuedConnection);
+    connect(this, SIGNAL(itemLongTapped(QModelIndex, QPointF)),
+            d_ptr, SLOT(connectionLongTapped(QModelIndex, QPointF)));
+    d_ptr->scrollTimer.setInterval(50);
+    connect(&d_ptr->scrollTimer, SIGNAL(timeout()), this, SLOT(scrollToSelected()), Qt::QueuedConnection);
+    d_ptr->scrollPauseTimer.setSingleShot(true);
+    d_ptr->scrollPauseTimer.setInterval(50);
+}
+
 void ConnectionListPrivate::disconnectConnectionTriggered(int row)
 {
     QModelIndex index = model->index(row, 0);
@@ -312,56 +298,65 @@ bool ConnectionListPrivate::createSelectedAccessPoints(const QModelIndex &index,
     return true;
 }
 
+void ConnectionListPrivate::connectionLongTapped(const QModelIndex &proxyIndex, const QPointF &position)
+{
+    QList<QAction *> actions = q_ptr->actions();
+    q_ptr->clearActions();
+    foreach (QAction *action, actions) {
+        delete action;
+    }
+    bool bootDesktopVisible = QFile(BOOT_DESKTOP_FILE).exists();
+    if (!bootDesktopVisible) {
+        return;
+    }
+    if (!proxyIndex.isValid()) {
+        qWarning(INVALID_INDEX_WARNING);
+        return;
+    }
+    QModelIndex index = proxyModel->mapToSource(proxyIndex);
+    if (!index.isValid()) {
+        qWarning("Selected proxy index did not map to ConnectionModel index");
+        return;
+    }
+    int row = index.row();
+    bool autoConnectable = model->data(model->index(row, ConnectionModel::AutoConnectableColumn)).toBool();
+    int status = model->data(model->index(row, ConnectionModel::StatusColumn)).toInt();
+    bool known = model->data(model->index(row, ConnectionModel::KnownColumn)).toBool();
+    bool automatic = model->data(model->index(row, ConnectionModel::AutoConnectColumn)).toBool();
+    QList<QVariant> configurations = model->data(model->index(row, ConnectionModel::ConfigurationColumn)).toList();
+    QString type = model->data(model->index(row, ConnectionModel::TypeColumn)).toString();
+    bool readOnly = model->data(model->index(row, ConnectionModel::ReadOnlyColumn)).toBool();
+    if (known && configurations.at(0).toString().isEmpty()) {
+        if (connectMapper && status == ConnectionModel::Disconnected) {
+            createAction(qtTrId("qtn_conn_connect"), connectMapper, row);
+        } else if (disconnectMapper && status == ConnectionModel::Connected) {
+            createAction(qtTrId("qtn_conn_disconnect"), disconnectMapper, row);
+        }
+        if (autoConnectable) {
+            if (automaticMapper && !automatic) {
+                createAction(qtTrId("qtn_conn_use_automatically"), automaticMapper, row);
+            }
+            if (manualMapper && automatic) {
+                createAction(qtTrId("qtn_conn_use_manually"), manualMapper, row);
+            }
+        }
+        if (editMapper && !readOnly) {
+            createAction(qtTrId("qtn_conn_edit"), editMapper, row);
+        }
+        if (forgetMapper && !(type == "GPRS") && !readOnly) {
+            createAction(qtTrId("qtn_conn_forget"), forgetMapper, row);
+        }
+    }
+    actions = q_ptr->actions();
+    if (!actions.isEmpty()) {
+        MObjectMenu *menu = new MObjectMenu(q_ptr);
+        menu->setCursorPosition(position);
+        q_ptr->sceneManager()->appearSceneWindow(menu, MSceneWindow::DestroyWhenDone);
+    }
+}
+
 ConnectionListCellCreator::~ConnectionListCellCreator()
 {
-}
-
-ConnectionList::ConnectionList(MWidget *parent)
-    : MList(parent),
-      d_ptr(new ConnectionListPrivate(this))
-{
-    qRegisterMetaType<QModelIndex>();
-    setObjectName("ConnectionList");
-    connect(this, SIGNAL(itemClicked(QModelIndex)),
-            d_ptr, SLOT(connectionSelected(QModelIndex)), Qt::QueuedConnection);
-    connect(this, SIGNAL(itemLongTapped(QModelIndex, QPointF)),
-            d_ptr, SLOT(connectionLongTapped(QModelIndex, QPointF)));
-    d_ptr->scrollTimer.setInterval(50);
-    connect(&d_ptr->scrollTimer, SIGNAL(timeout()), this, SLOT(scrollToSelected()), Qt::QueuedConnection);
-    d_ptr->scrollPauseTimer.setSingleShot(true);
-    d_ptr->scrollPauseTimer.setInterval(50);
-}
-
-void ConnectionList::exitDisplayEvent()
-{
-    d_ptr->displayed = false;
-    d_ptr->updateScan();
-}
-
-void ConnectionListPrivate::updateScan()
-{
-    bool inSwitcher = false;
-    MWindow *window = MApplication::activeWindow();
-    if (window) {
-        connect(window, SIGNAL(switcherEntered()), this, SLOT(updateScan()), Qt::UniqueConnection);
-        connect(window, SIGNAL(switcherExited()), this, SLOT(updateScan()), Qt::UniqueConnection);
-        inSwitcher = window->isInSwitcher();
-    } else {
-        qWarning("get current active window for ConnectionList failed!");
-    }
-    bool enable = displayed && !inSwitcher && settings->internetEnabled();
-    if (enable && !scanStarted) {
-        if (!model->isScanning() && clearModelOnEnterDisplayEvent) {
-            model->clear();
-            selectedResults.clear();
-            selectedAccessPoints.clear();
-        }
-        scanStarted = true;
-        model->startScan();
-    } else if (!enable && scanStarted) {
-        scanStarted = false;
-        model->stopScan();
-    }
 }
 
 QList<InternetAccessPoint> ConnectionList::selectedInternetAccessPoints()
@@ -378,6 +373,12 @@ ConnectionListCellCreator::ConnectionListCellCreator(QItemSelectionModel *select
     : selectionModel(selectionModel),
       list(listPrivate)
 {
+}
+
+void ConnectionList::exitDisplayEvent()
+{
+    d_ptr->displayed = false;
+    d_ptr->updateScan();
 }
 
 ConnectionListItem *ConnectionListCellCreator::createListItem(MWidgetRecycler &recycler, const QString &identifier) const
