@@ -70,6 +70,35 @@ CounterContainer::Type CounterContainer::widgetType()
     return m_type;
 }
 
+MWidgetController *CounterContainer::counterWidget()
+{
+    MWidgetController *panel = createPanel(centralWidget());
+    MLayout *layout = new MLayout(panel);
+    layout->setContentsMargins(0, 0, 0, 0);
+    MLinearLayoutPolicy *policy = new MLinearLayoutPolicy(layout, Qt::Vertical);
+    policy->setSpacing(0);
+    policy->addItem(m_sent);
+    policy->addItem(m_received);
+    return panel;
+}
+
+void CounterContainer::setWarningPeriod(const QString &period)
+{
+    TRACE << m_type << "->" << period;
+    m_periodEdit->blockSignals(true);
+    m_periodEdit->setText(MLocale().toLocalizedNumbers(period));
+    m_periodEdit->blockSignals(false);
+    handleText(false);
+    if (!period.isEmpty())
+        m_previousPeriod = period;
+}
+
+DataCounterValue CounterContainer::defaultPeriod()
+{
+    TRACE << m_type;
+    return DataCounterValue(m_type == Roaming ? QString("10") : QString("1000"), false);
+}
+
 void CounterContainer::handleText(bool emitChange)
 {
     bool ok;
@@ -86,41 +115,6 @@ void CounterContainer::handleText(bool emitChange)
     MInputMethodState::instance()->setExtendedAttribute(m_toolbarId, "/keys", "actionKey", "enabled", enabled);
 }
 
-DataCounterValue CounterContainer::defaultPeriod()
-{
-    TRACE << m_type;
-    return DataCounterValue(m_type == Roaming ? QString("10") : QString("1000"), false);
-}
-
-CounterContainer::~CounterContainer()
-{
-    TRACE << m_type;
-}
-
-void CounterContainer::setSentDataAmount(DataCounterValue &value)
-{
-    QString megas = value.toUiMegas();
-    TRACE << m_type << "->" << megas << "MB";
-    m_sent->setDataAmount(megas);
-}
-
-bool CounterContainer::hasKey(int key) const
-{
-    TRACE << key;
-    return m_sentKey == key || m_receivedKey == key || m_limitKey == key || m_periodKey == key || m_resetKey == key;
-}
-
-void CounterContainer::emitWarningPeriodChanged()
-{
-    TRACE << m_type << m_periodEdit->text() << "emit:" << MLocale().toLatinNumbers(m_periodEdit->text());
-    emit warningPeriodChanged(MLocale().toLatinNumbers(m_periodEdit->text()));
-}
-
-void CounterContainer::handleTextAndEmitChange()
-{
-    handleText(true);
-}
-
 MWidgetController *CounterContainer::resetWidget()
 {
     MWidgetController *panel = createPanel(centralWidget());
@@ -130,6 +124,40 @@ MWidgetController *CounterContainer::resetWidget()
     policy->addItem(m_resetItem, Qt::AlignLeft);
     policy->addItem(m_resetButton, Qt::AlignRight | Qt::AlignVCenter);
     return panel;
+}
+
+void CounterContainer::handleTextAndEmitChange()
+{
+    handleText(true);
+}
+
+void CounterContainer::setSentDataAmount(DataCounterValue &value)
+{
+    QString megas = value.toUiMegas();
+    TRACE << m_type << "->" << megas << "MB";
+    m_sent->setDataAmount(megas);
+}
+
+void CounterContainer::inputMethodAreaChanged(const QRect &rect)
+{
+    if (rect.size() == QSize(0, 0)) {
+        if (checkValidity()) {
+            emitWarningPeriodChanged();
+            setWarningPeriod(m_periodEdit->text());
+        }
+        m_periodEdit->clearFocus();
+    }
+}
+
+bool CounterContainer::hasKey(int key) const
+{
+    TRACE << key;
+    return m_sentKey == key || m_receivedKey == key || m_limitKey == key || m_periodKey == key || m_resetKey == key;
+}
+
+CounterContainer::~CounterContainer()
+{
+    TRACE << m_type;
 }
 
 void CounterContainer::initLayout()
@@ -148,18 +176,6 @@ void CounterContainer::initLayout()
     centralWidget()->setLayout(layout);
 }
 
-MWidgetController *CounterContainer::counterWidget()
-{
-    MWidgetController *panel = createPanel(centralWidget());
-    MLayout *layout = new MLayout(panel);
-    layout->setContentsMargins(0, 0, 0, 0);
-    MLinearLayoutPolicy *policy = new MLinearLayoutPolicy(layout, Qt::Vertical);
-    policy->setSpacing(0);
-    policy->addItem(m_sent);
-    policy->addItem(m_received);
-    return panel;
-}
-
 void CounterContainer::setReceivedDataAmount(DataCounterValue &value)
 {
     QString megas = value.toUiMegas();
@@ -173,21 +189,33 @@ void CounterContainer::closeVKB()
     m_periodEdit->clearFocus();
 }
 
-void CounterContainer::setWarningPeriod(const QString &period)
-{
-    TRACE << m_type << "->" << period;
-    m_periodEdit->blockSignals(true);
-    m_periodEdit->setText(MLocale().toLocalizedNumbers(period));
-    m_periodEdit->blockSignals(false);
-    handleText(false);
-    if (!period.isEmpty())
-        m_previousPeriod = period;
-}
-
 void CounterContainer::setResetDate(const QString &date)
 {
     TRACE << m_type << "->" << date;
     m_resetItem->setSubtitle(date);
+}
+
+void CounterContainer::emitWarningPeriodChanged()
+{
+    TRACE << m_type << m_periodEdit->text() << "emit:" << MLocale().toLatinNumbers(m_periodEdit->text());
+    emit warningPeriodChanged(MLocale().toLatinNumbers(m_periodEdit->text()));
+}
+
+MWidgetController *CounterContainer::limitWidget()
+{
+    MWidgetController *panel = createPanel(centralWidget());
+    MLayout *layout = new MLayout(panel);
+    layout->setContentsMargins(0, 0, 0, 0);
+    MLinearLayoutPolicy *policy = new MLinearLayoutPolicy(layout, Qt::Vertical);
+    policy->setSpacing(0);
+    MLocale locale;
+    QStringList scripts = locale.localeScripts();
+    if (scripts[0] == "Arab" || scripts[0] == "Hebr")
+        m_periodLabel->setAlignment(Qt::AlignRight);
+    policy->addItem(m_periodLabel);
+    policy->addItem(m_periodEdit);
+    policy->addItem(createSpacer(centralWidget()));
+    return panel;
 }
 
 void CounterContainer::setWarningSwitch(bool on)
@@ -197,17 +225,6 @@ void CounterContainer::setWarningSwitch(bool on)
     button->blockSignals(true);
     button->setChecked(on);
     button->blockSignals(false);
-}
-
-void CounterContainer::inputMethodAreaChanged(const QRect &rect)
-{
-    if (rect.size() == QSize(0, 0)) {
-        if (checkValidity()) {
-            emitWarningPeriodChanged();
-            setWarningPeriod(m_periodEdit->text());
-        }
-        m_periodEdit->clearFocus();
-    }
 }
 
 bool CounterContainer::checkValidity()
@@ -227,23 +244,6 @@ bool CounterContainer::checkValidity()
         return false;
     }
     return true;
-}
-
-MWidgetController *CounterContainer::limitWidget()
-{
-    MWidgetController *panel = createPanel(centralWidget());
-    MLayout *layout = new MLayout(panel);
-    layout->setContentsMargins(0, 0, 0, 0);
-    MLinearLayoutPolicy *policy = new MLinearLayoutPolicy(layout, Qt::Vertical);
-    policy->setSpacing(0);
-    MLocale locale;
-    QStringList scripts = locale.localeScripts();
-    if (scripts[0] == "Arab" || scripts[0] == "Hebr")
-        m_periodLabel->setAlignment(Qt::AlignRight);
-    policy->addItem(m_periodLabel);
-    policy->addItem(m_periodEdit);
-    policy->addItem(createSpacer(centralWidget()));
-    return panel;
 }
 
 void CounterContainer::createContent()

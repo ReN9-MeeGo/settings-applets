@@ -45,26 +45,6 @@ SimLogic::SimLogic(SimContainer *container, QObject *parent) :
     connect(m_pinQuery, SIGNAL(SimLockUnlockComplete(bool)), this, SLOT(onSimLockUnlockComplete(bool)));
 }
 
-SimLogic::~SimLogic()
-{
-    TRACE;
-}
-
-void SimLogic::onSimLockStatusComplete(SIMLock::SIMLockStatus status, SIMLock::SIMLockError error)
-{
-    TRACE << status << error;
-    if (m_status == SimChecker::CodeRequired) {
-        TRACE << "Don't show the unlock button because SIM is not activated -> celluid won't allow it";
-    } else if (error != SIMLock::NoError) {
-        m_container->showErrorItem(qtTrId(DcpSim::SimErrorText));
-    } else {
-        m_locked = status != 0 && status != 1;
-        m_container->showUnlockSimItem(m_locked);
-        if (m_status == SimChecker::Ready || m_status == SimChecker::SimLocked)
-            m_simSecurity->pinQueryState(SIMSecurity::PIN);
-    }
-}
-
 void SimLogic::onUnlockRequested()
 {
     TRACE;
@@ -75,14 +55,9 @@ void SimLogic::onUnlockRequested()
     }
 }
 
-void SimLogic::onChangePinRequested()
+SimLogic::~SimLogic()
 {
     TRACE;
-    if (m_pinQuery->isValid()) {
-        named(m_pinQuery, "ChangePinCode")->ChangePinCode();
-    } else {
-        qWarning() << Q_FUNC_INFO << "No interface to PIN query!";
-    }
 }
 
 void SimLogic::onSimCheckerStatusChanged(SimChecker::Status status)
@@ -124,6 +99,21 @@ void SimLogic::onSimCheckerStatusChanged(SimChecker::Status status)
     m_simLock->simLockStatus();
 }
 
+void SimLogic::onSimLockStatusComplete(SIMLock::SIMLockStatus status, SIMLock::SIMLockError error)
+{
+    TRACE << status << error;
+    if (m_status == SimChecker::CodeRequired) {
+        TRACE << "Don't show the unlock button because SIM is not activated -> celluid won't allow it";
+    } else if (error != SIMLock::NoError) {
+        m_container->showErrorItem(qtTrId(DcpSim::SimErrorText));
+    } else {
+        m_locked = status != 0 && status != 1;
+        m_container->showUnlockSimItem(m_locked);
+        if (m_status == SimChecker::Ready || m_status == SimChecker::SimLocked)
+            m_simSecurity->pinQueryState(SIMSecurity::PIN);
+    }
+}
+
 void SimLogic::onSimSecurityStatusComplete(SIMSecurity::PINQuery secState, SIMError error)
 {
     TRACE << secState << error << "is locked:" << m_locked;
@@ -148,6 +138,16 @@ void SimLogic::onSimSecurityStatusComplete(SIMSecurity::PINQuery secState, SIMEr
     }
 }
 
+void SimLogic::onActivationRequested()
+{
+    TRACE;
+    QDBusInterface pinQuery(PIN_SERVICE, PIN_PATH, PIN_INTERFACE, QDBusConnection::systemBus());
+    if (pinQuery.isValid())
+        pinQuery.call("LaunchPinQuery", QString("PIN"));
+    else
+        qWarning() << Q_FUNC_INFO << "No interface to PIN query!";
+}
+
 void SimLogic::onEnablePinRequested(bool toggleState)
 {
     TRACE << toggleState;
@@ -158,14 +158,14 @@ void SimLogic::onEnablePinRequested(bool toggleState)
     }
 }
 
-void SimLogic::onActivationRequested()
+void SimLogic::onChangePinRequested()
 {
     TRACE;
-    QDBusInterface pinQuery(PIN_SERVICE, PIN_PATH, PIN_INTERFACE, QDBusConnection::systemBus());
-    if (pinQuery.isValid())
-        pinQuery.call("LaunchPinQuery", QString("PIN"));
-    else
+    if (m_pinQuery->isValid()) {
+        named(m_pinQuery, "ChangePinCode")->ChangePinCode();
+    } else {
         qWarning() << Q_FUNC_INFO << "No interface to PIN query!";
+    }
 }
 
 void SimLogic::onPinQueryEnabled(int queryState)
