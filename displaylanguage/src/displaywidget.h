@@ -50,7 +50,7 @@ protected:
 
 protected slots:
     virtual void onLanguageSelected();
-    void onItemClicked(const QModelIndex &index);
+    void onItemClicked(const QModelIndex &);
     void onChangeLanguageDialogAccepted();
     void onChangeLanguageDialogRejected();
     void startSpinner();

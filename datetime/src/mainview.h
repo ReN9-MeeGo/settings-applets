@@ -1,25 +1,27 @@
 #ifndef MAINVIEW_H
 #define MAINVIEW_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
-#include <DcpStylableWidget>
-#include <QString>
 #include "viewid.h"
+#include <DcpStylableWidget>
+#include <QPointer>
 
+class AutoSyncButton;
+class DateView;
 class DrillListItem;
-class QGraphicsWidget;
+class MComboBox;
+class MLocale;
 
+//! The main page of the applet.
 class MainView : public DcpStylableWidget    // sizeof 0x54
 {
     Q_OBJECT
 
 public:
-    explicit MainView(QGraphicsWidget *);
+    explicit MainView(QGraphicsWidget *parent = 0);
     virtual ~MainView();
-    virtual void retranslateUi();
-    virtual bool back();
+
     virtual QString title() const;
+    virtual bool back();
 
 signals:
     void refererToChangeWidget(View::Id);
@@ -41,13 +43,22 @@ private slots:
     void mlocaleSettingsChanged();
     void finishMainView();
 
-public:
-    void initWidget();    // ?
-    void setupItem(DrillListItem *, QString, QString);
-    void isViewCreated();    // ?
-
 private:
-    // members: see notes
+    virtual void retranslateUi();
+    void initWidget();
+    void setupItem(DrillListItem *item, QString title, QString subtitle);
+    bool isViewCreated();
+
+    DrillListItem *dateButton;          // 0x2c
+    DrillListItem *timeButton;          // 0x30
+    void *unused;                       // 0x34
+    MComboBox *timeFormatCBox;          // 0x38
+    MComboBox *clockTypeCBox;           // 0x3c
+    DrillListItem *timeZoneButton;      // 0x40
+    AutoSyncButton *autoSyncButton;     // 0x44
+    MLocale *locale;                    // 0x48
+    bool viewCreated;                   // 0x4c
+    QPointer<DateView> dateView;        // 0x50
 };
 
 #endif

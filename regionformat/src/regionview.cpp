@@ -237,19 +237,19 @@ void RegionView::addHeader()
     setHeaderWidget(header);
 }
 
+void RegionView::onItemClicked(const QModelIndex &index)
+{
+    if (!(index == getCurrentRegionIdx())) {
+        setDoneButtonEnabled(true);
+    }
+}
+
 void RegionView::initListView()
 {
     scrollToSelected();
     selectCurrentRegion();
     list->setFocus();
     setDoneButtonEnabled(false);
-}
-
-void RegionView::onItemClicked(const QModelIndex &index)
-{
-    if (!(index == getCurrentRegionIdx())) {
-        setDoneButtonEnabled(true);
-    }
 }
 
 void RegionView::selectCurrentRegion()
