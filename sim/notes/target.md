@@ -14,29 +14,39 @@ Page "SIM card" (PIN query, SIM lock). Package cellular-adaptation-ui 0.58.0.
 <!-- UNITS -->
 | unit | start | bytes | functions | unnamed | equal | state |
 |---|---|---|---|---|---|---|
-| simapplet | ddd4 | 4884 | 25 | 1 |  | draft header |
-| simwidget | f0e8 | 2532 | 3 |  |  | draft header |
-| simcontainer | facc | 10192 | 19 |  |  | draft header |
-| simbrief | 1229c | 176 | 3 |  |  | draft header |
-| simlogic | 1234c | 18432 | 21 | 1 |  | draft header |
-| drilldownlistitem | 16b4c | 2280 | 18 | 1 |  | draft header; same code in call, network |
-| styledlistitem | 17434 | 1236 | 10 |  |  | draft header; same code in call, network |
-| settingsitem | 17908 | 9488 | 33 |  |  | draft header; same code in call, datacounterdialog, network |
-| mceif | 19e18 | 17260 | 13 |  | 12 | source, not all equal; same code in call, network |
-| simchecker | 1e184 | 11424 | 9 |  |  | draft header; same code in call, network |
-| headerwidget | 20e24 | 3512 | 4 |  |  | draft header; same code in network |
+| simapplet | ddd4 | 4884 | 25 | 1 | 25 | source written |
+| simwidget | f0e8 | 2532 | 3 |  | 3 | source written |
+| simcontainer | facc | 10192 | 19 |  | 19 | source written |
+| simbrief | 1229c | 176 | 3 |  | 3 | source written |
+| simlogic | 1234c | 18432 | 21 | 1 | 21 | source written |
+| drilldownlistitem | 16b4c | 2280 | 18 | 1 | 18 | source written; same code in call, network |
+| styledlistitem | 17434 | 1236 | 10 |  | 10 | source written; same code in call, network |
+| settingsitem | 17908 | 9488 | 33 |  | 33 | source written; same code in call, datacounterdialog, network |
+| mceif | 19e18 | 17260 | 13 |  | 13 | source written; same code in call, network |
+| simchecker | 1e184 | 11424 | 9 |  | 9 | source written; same code in call, network |
+| headerwidget | 20e24 | 3512 | 4 |  | 4 | source written; same code in network |
 
-11 units with 81416 bytes; left: 10 units with 64156 bytes. Generated units: 12, all functions equal in 12.
+11 units with 81416 bytes; left: 0 units with 0 bytes. Generated units: 12, all functions equal in 12.
 <!-- /UNITS -->
 
 ## Guesses and facts to keep in mind
 
-- Return types marked `// ?` in the draft headers, all member names and types, and all enum values are not known yet.
 - Unit names come from the class names; the borders come from the order of the functions and the static data.
-- PinQueryInterface is declared before SimLogic in simlogic.h: the order of the moc strings shows it.
+- Names of private members, helpers and `named()` in simlogic.cpp are guesses. Public class, slot and signal names come from moc and strings.
+- PinQueryInterface is declared before SimLogic in simlogic.h: the order of the moc strings shows it. Its isValid() is above the constructor.
 - include/compat/simlock.h is our declaration of libSimlockQt, copied from celluid-match.
+- SimChecker::Status has no enumerator for -1, but SimLogic starts with -1 and errorText has a case for it.
+- Order: a wrong function order shows as "ORDER" (string offsets) or as another set of functions with an inlined mDebugStream. gcc 4.4 emits
+  roughly in reverse source order, but which calls are inlined depends on the whole unit, so do not move functions in a finished source.
+- `AFTER_x := y` in config.mk puts the unit y without code behind x in the link; the order of the strings in .rodata shows the place.
+- include/compat/mlocale.h is the SDK header plus toLocalizedNumbers and toLatinNumbers, copied from call-history-match.
+
+## Nokia bugs and oddities, kept
+
+- SimContainer::showErrorItem looks for the activate item instead of the error item (`sic`), so addItem runs although the error item is already in the layout.
+- SimLogic makes a QString of the D-Bus method name and does not use it; PinQueryInterface ignores its service argument.
+- MceIf::checkOffline treats a failed query as online.
 
 ## Open points
 
-- Nothing but the generated units, mceif is written. The library has not been linked.
-- NONMATCHING: MceIf::checkOffline(), two stack slots are swapped; bisim says equal.
+- None in the code. The library is compiled, linked and compared; it was not run.
