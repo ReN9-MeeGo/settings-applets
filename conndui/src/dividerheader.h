@@ -1,8 +1,6 @@
 #ifndef DIVIDERHEADER_H
 #define DIVIDERHEADER_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include "connduicommon_export.h"
 #include <MWidgetController>
 #include <QString>
@@ -12,20 +10,21 @@ class QGraphicsItem;
 
 namespace ConnUi {
 
+class DividerHeaderPrivate;
+
 class CONNDUICOMMON_EXPORT DividerHeader : public MWidgetController    // sizeof 0x20
 {
     Q_OBJECT
 
 public:
-    DividerHeader(QString, QGraphicsItem *);
+    DividerHeader(QString title, QGraphicsItem *parent = 0);
     virtual ~DividerHeader() {}
 
-public:
-    void setLabel(MLabel *);
-    void label();    // ?
+    void setLabel(MLabel *label);
+    MLabel *label();
 
 private:
-    // members: see notes
+    DividerHeaderPrivate *d_ptr;    // 0x1c
 };
 
 }
