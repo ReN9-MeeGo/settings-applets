@@ -25,8 +25,9 @@ IndicationItem::IndicationItem(QGraphicsItem *parent)
     : QGraphicsPixmapItem(parent),
       factor(0)
 {
-    landscapePixmap = MTheme::instance()->pixmap("meegotouch-nfc-banner-landscape");
-    portraitPixmap = MTheme::instance()->pixmap("meegotouch-nfc-banner-portrait");
+    MTheme *theme = MTheme::instance();
+    landscapePixmap = theme->pixmap("meegotouch-nfc-banner-landscape");
+    portraitPixmap = theme->pixmap("meegotouch-nfc-banner-portrait");
     setShapeMode(QGraphicsPixmapItem::BoundingRectShape);
 }
 
@@ -116,9 +117,9 @@ void IndicationItem::setOrientationAngle(M::OrientationAngle angle)
     setVisibilityFactor(visibilityFactor());
 }
 
-void IndicationItem::setVisibilityFactor(float factor)
+void IndicationItem::setVisibilityFactor(float visibilityFactor)
 {
-    this->factor = factor;
+    factor = visibilityFactor;
     if (!scene() || scene()->views().count() <= 0) {
         qWarning("IndicationItem: setting orientation when not yet in view!");
         return;
@@ -159,7 +160,7 @@ NfcOverlay::NfcOverlay()
     setTranslucentBackground(true);
     setAttribute(Qt::WA_X11DoNotAcceptFocus, true);
     setAttribute(Qt::WA_X11NetWmWindowTypeNotification, true);
-    setProperty("followsCurrentApplicationWindowOrientation", true);
+    setProperty("followsCurrentApplicationWindowOrientation", 1);
     connect(sceneManager(), SIGNAL(orientationAboutToChange(M::Orientation)), d_ptr, SLOT(clearWindowMask()));
     connect(sceneManager(), SIGNAL(orientationChangeFinished(M::Orientation)), d_ptr, SLOT(updateWindowMask()));
 }

@@ -52,7 +52,7 @@ void NfcSharingPermissionDialog::createContent()
         text = qtTrId("qtn_nfc_share_img").arg(info.fileName());
         QUrl url(resource);
         QString mimeType = MimeTypeResolver::mimeTypeForFilePath(url.path());
-        if (mimeType.startsWith("image") || mimeType.startsWith("video")) {
+        if (mimeType.startsWith("image", Qt::CaseInsensitive) || mimeType.startsWith("video", Qt::CaseInsensitive)) {
             d_ptr->thumbnailer = new Thumbnails::Thumbnailer(QUrl(), QPixmap());
             connect(d_ptr->thumbnailer, SIGNAL(thumbnail(QUrl, QUrl, QPixmap, QString)),
                     this, SLOT(thumbnail(QUrl, QUrl)));
@@ -92,7 +92,8 @@ void NfcSharingPermissionDialog::createContent()
 void NfcSharingPermissionDialog::thumbnail(QUrl uri, QUrl thumbnailUri)
 {
     Q_UNUSED(uri);
-    d_ptr->image->setImage(QImage(thumbnailUri.toLocalFile()));
+    QImage picture(thumbnailUri.toLocalFile());
+    d_ptr->image->setImage(picture);
 }
 
 NfcSharingPermissionDialog::~NfcSharingPermissionDialog()
