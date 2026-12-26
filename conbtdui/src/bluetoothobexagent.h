@@ -1,13 +1,13 @@
 #ifndef BLUETOOTHOBEXAGENT_H
 #define BLUETOOTHOBEXAGENT_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QDBusContext>
 #include <QObject>
 #include <QString>
 
 namespace ConnUi {
+
+class BluetoothObexAgentPrivate;
 
 class BluetoothObexAgent : public QObject, public QDBusContext    // sizeof 0x10
 {
@@ -18,10 +18,10 @@ class BluetoothObexAgent : public QObject, public QDBusContext    // sizeof 0x10
     Q_PROPERTY(QString mimeType READ mimeType)
 
 public:
-    enum Type { Type_0 };    // values unknown
+    enum Type { Server = 0, Client = 1 };
 
 public:
-    BluetoothObexAgent(BluetoothObexAgent::Type, QObject *);
+    BluetoothObexAgent(BluetoothObexAgent::Type type, QObject *parent = 0);
     virtual ~BluetoothObexAgent();
 
 signals:
@@ -39,14 +39,15 @@ public slots:
     void cancelTransfer(const QString &transfer);
 
 public:
-    void registerToObexService();    // ?
+    void registerToObexService();
     QString mimeType() const;
     QString fileName() const;
     QString remoteDeviceAddress() const;
     QString path() const;
 
 private:
-    // members: see notes
+    Q_DECLARE_PRIVATE(BluetoothObexAgent)
+    BluetoothObexAgentPrivate *d_ptr;    // 0xc
 };
 
 }

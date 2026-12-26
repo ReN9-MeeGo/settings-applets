@@ -1,8 +1,6 @@
 #ifndef BLUETOOTHTRANSFERTRACKER_H
 #define BLUETOOTHTRANSFERTRACKER_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QObject>
 #include <QString>
 #include <QStringList>
@@ -22,7 +20,7 @@ public:
     enum State { Pending = 0, Active = 1, Done = 2 };
 
 public:
-    BluetoothTransferTracker(BluetoothTransferTracker::Type, QObject *);
+    BluetoothTransferTracker(BluetoothTransferTracker::Type type, QObject *parent = 0);
     virtual ~BluetoothTransferTracker();
 
 signals:
@@ -35,15 +33,15 @@ public slots:
     void cancelTransfer();
 
 public:
-    void setFileState(const QString &, BluetoothTransferTracker::State);
-    void addFile(const QString &, const QString &, const QString &);    // ?
-    void filePath(const QString &);    // ?
-    void transferState(const QString &) const;    // ?
+    void setFileState(const QString &file, BluetoothTransferTracker::State state);
+    void addFile(const QString &file, const QString &mimeType, const QString &name);
+    QString filePath(const QString &file);
+    State transferState(const QString &file) const;
     void filePath(const QString &, const QString &);    // ?
     QStringList files() const;
-    void calculateMedianSpeed(int);    // ?
-    void setTargetName(const QString &);
-    void setNfcTransfer(bool);
+    int calculateMedianSpeed(int speed);
+    void setTargetName(const QString &name);
+    void setNfcTransfer(bool nfcTransfer);
     QString targetName() const;
 
 private:
