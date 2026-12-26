@@ -14,8 +14,10 @@ Q_EXPORT_PLUGIN2(displaylanguage, DisplayLangApplet)
 // The start-up wizard shows the list at once, so it is filled here
 void DisplayLangApplet::init()
 {
-    if (qApp && qApp->applicationName() == "Meego Startup Wizard") {
-        LanguageModel::instance();
+    if (qApp) {
+        if (qApp->applicationName() == "Meego Startup Wizard") {
+            LanguageModel::instance();
+        }
     }
 }
 

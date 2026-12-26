@@ -22,7 +22,7 @@ public:
 
     virtual void updateCell(const QModelIndex &index, MWidget *cell) const;
 
-    void setHighlightText(const QString &text) { highlightText = text; }
+    void setHighlightText(QString text) { highlightText = text; }
 
 private:
     QString formatText(QString text) const;

@@ -21,7 +21,7 @@ LanguageModel::LanguageModel(QObject *parent) :
 void LanguageModel::retranslateModel()
 {
     int newScript = DcpDisplayLangConf::instance()->scriptClass();
-    if (script != newScript) {
+    if (newScript != script) {
         qDebug() << "script changed from" << script << "to" << newScript;
         script = newScript;
         doRetranslateModel();

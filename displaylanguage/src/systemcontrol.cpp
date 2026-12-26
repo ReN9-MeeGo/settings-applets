@@ -25,7 +25,7 @@ void SystemControl::reboot()
     turnOffScreen();
     QDBusInterface dsme("com.nokia.dsme", "/com/nokia/dsme/request", "com.nokia.dsme.request",
                         QDBusConnection::systemBus());
-    dsme.call(QDBus::NoBlock, "req_reboot");
+    dsme.call("req_reboot");
 }
 
 void SystemControl::turnOffScreen()
@@ -49,5 +49,6 @@ bool SystemControl::needToRebootAfterLanguageChange()
     if (QCoreApplication::applicationName() == MStartupAppName) {
         return false;
     }
-    return !QFileInfo(NoRebootFile).exists();
+    QFileInfo noReboot(NoRebootFile);
+    return !noReboot.exists();
 }

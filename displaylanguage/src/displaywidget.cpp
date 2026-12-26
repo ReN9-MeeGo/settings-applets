@@ -62,12 +62,16 @@ QString DisplayLangCellCreator::formatText(QString text) const
 
 void DisplayLangCellCreator::updateCell(const QModelIndex &index, MWidget *cell) const
 {
-    if (cell && index.isValid()) {
-        DisplayLangItem *item = qobject_cast<DisplayLangItem *>(cell);
-        if (item) {
-            QStringList data = index.data(LanguageModel::DataRole).toStringList();
-            item->setTitle(formatText(data[1]));
-        }
+    if (!cell) {
+        return;
+    }
+    if (!index.isValid()) {
+        return;
+    }
+    DisplayLangItem *item = qobject_cast<DisplayLangItem *>(cell);
+    if (item) {
+        QStringList data = index.data(LanguageModel::DataRole).toStringList();
+        item->setTitle(formatText(data[1]));
     }
 }
 
@@ -157,21 +161,20 @@ void DisplayWidget::onLanguageSelected()
 {
     if (!selectable) {
         qDebug() << "selected during transition";
-        return;
-    }
-    if (selectedLanguage.isEmpty()) {
+    } else if (selectedLanguage.isEmpty()) {
         qWarning("Selected index is invalid");
-        return;
-    }
-    if (selectedLanguage == langId(currentLanguageProxyIndex())) {
-        dismiss();
-        return;
-    }
-    selectable = false;
-    if (SystemControl::needToRebootAfterLanguageChange()) {
-        changeLanguageDialog()->appear();
     } else {
-        onChangeLanguageDialogAccepted();
+            QString current = langId(currentLanguageProxyIndex());
+        if (selectedLanguage == current) {
+            dismiss();
+            return;
+        }
+            selectable = false;
+            if (SystemControl::needToRebootAfterLanguageChange()) {
+                changeLanguageDialog()->appear();
+            } else {
+                onChangeLanguageDialogAccepted();
+            }
     }
 }
 
@@ -187,9 +190,8 @@ void DisplayWidget::onItemClicked(const QModelIndex &index)
 MMessageBox *DisplayWidget::changeLanguageDialog()
 {
     if (!dialog) {
-        QString title = qtTrId("qtn_lang_change_title");
-        QString query = qtTrId("qtn_lang_change_query");
-        dialog = new MMessageBox(title, query, M::YesButton | M::NoButton);
+        dialog = new MMessageBox(qtTrId("qtn_lang_change_title"), qtTrId("qtn_lang_change_query"),
+                                 M::YesButton | M::NoButton);
         connect(dialog, SIGNAL(accepted()), this, SLOT(onChangeLanguageDialogAccepted()));
         connect(dialog, SIGNAL(rejected()), this, SLOT(onChangeLanguageDialogRejected()));
     }
@@ -201,7 +203,7 @@ void DisplayWidget::onChangeLanguageDialogAccepted()
     if (SystemControl::needToRebootAfterLanguageChange()) {
         if (systemControl.isUsbConnected()) {
             MBanner *banner = new MBanner;
-            banner->setStyleName(MBannerType::InformationBanner);
+            banner->setStyleName("InformationBanner");
             banner->setTitle(qtTrId("qtn_lang_usb_reboot_fail"));
             banner->appear(MApplication::activeWindow(), MSceneWindow::DestroyWhenDone);
             selectable = true;
@@ -255,7 +257,7 @@ void DisplayWidget::startSpinner()
     layout->setRowStretchFactor(2, 1);
     layout->setColumnStretchFactor(0, 1);
     layout->setColumnStretchFactor(2, 1);
-    spinner->appear(MApplication::activeWindow());
+    spinner->appear(MApplication::activeWindow(), MSceneWindow::DestroyWhenDone);
 }
 
 QString DisplayWidget::title() const
@@ -307,7 +309,7 @@ void DisplayWidget::scrollToSelected()
         QModelIndexList indexes = selection->selection().indexes();
         QModelIndex index = translateModelIndex(indexes[0]);
         if (index.isValid()) {
-            list->scrollTo(index, MList::PositionAtCenterHint);
+            list->scrollTo(index, MList::PositionAtTopHint);
             list->setFocus();
         } else {
             qWarning("selected index is not valid!");
@@ -324,7 +326,8 @@ void DisplayWidget::liveFilteringTextChangedSlot()
         showTextEdit(true);
     }
 
-    cellCreator->setHighlightText(list->filtering()->editor()->text());
+    QString text = list->filtering()->editor()->text();
+    cellCreator->setHighlightText(text);
     list->filtering()->proxy()->invalidate();
 
     if (!selectedLanguage.isEmpty()) {
@@ -453,10 +456,10 @@ void DisplayWidget::cancelSheet()
 
 void DisplayWidget::acceptLanguage()
 {
-    if (selectedLanguage.isEmpty()) {
-        dismiss();
-    } else {
+    if (!selectedLanguage.isEmpty()) {
         onLanguageSelected();
+    } else {
+        dismiss();
     }
 }
 

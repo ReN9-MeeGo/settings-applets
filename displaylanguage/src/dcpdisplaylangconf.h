@@ -14,8 +14,8 @@ class DcpDisplayLangConf : public QObject    // sizeof 0xc
 public:
     enum ScriptClass {
         Latin = 0,
-        Arabic = 1,
-        Cyrillic = 2,
+        Cyrillic = 1,
+        Arabic = 2,
         Other = 3,
         ScriptClassCount
     };

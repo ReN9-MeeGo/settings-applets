@@ -21,7 +21,7 @@ QStringList RegionConfReader::availableRegions()
     QTextStream stream(&file);
     while (!stream.atEnd()) {
         QString line = stream.readLine();
-        QStringList fields = line.split(" ");
+        QStringList fields = line.split(" ", QString::SkipEmptyParts);
         regions.append(fields[1]);
     }
     return regions;
