@@ -27,9 +27,9 @@ void ActionQueue::checkCallSettings()
 {
     TRACE;
     initCellularIf();
-    m_queue.append(CellularAction(CellularAction::Waiting, CellularAction::Check));
-    m_queue.append(CellularAction(CellularAction::Clir, CellularAction::Check));
-    m_queue.append(CellularAction(CellularAction::Clip, CellularAction::Check));
+    m_queue.enqueue(CellularAction(CellularAction::Waiting, CellularAction::Check));
+    m_queue.enqueue(CellularAction(CellularAction::Clir, CellularAction::Check));
+    m_queue.enqueue(CellularAction(CellularAction::Clip, CellularAction::Check));
     processQueue();
 }
 
@@ -38,7 +38,7 @@ void ActionQueue::showErrorNotification(const QString &error)
     TRACE << error << "errorQueue.count()" << m_errors.count();
     emit errorOccured(error);
     if (!m_errors.contains(error)) {
-        m_errors.append(error);
+        m_errors.enqueue(error);
         if (m_currentError == "")
             processErrorNotes();
     }
@@ -48,9 +48,9 @@ void ActionQueue::checkConditionalDiverts()
 {
     TRACE;
     initCellularIf();
-    m_queue.append(CellularAction(CellularAction::Divert, CellularAction::Check, CellularAction::Busy));
-    m_queue.append(CellularAction(CellularAction::Divert, CellularAction::Check, CellularAction::NoReply));
-    m_queue.append(CellularAction(CellularAction::Divert, CellularAction::Check, CellularAction::NotReachable));
+    m_queue.enqueue(CellularAction(CellularAction::Divert, CellularAction::Check, CellularAction::Busy));
+    m_queue.enqueue(CellularAction(CellularAction::Divert, CellularAction::Check, CellularAction::NoReply));
+    m_queue.enqueue(CellularAction(CellularAction::Divert, CellularAction::Check, CellularAction::NotReachable));
     processQueue();
 }
 
@@ -58,7 +58,7 @@ void ActionQueue::checkDivert(CellularAction::DivertType divertType)
 {
     TRACE;
     initCellularIf();
-    m_queue.append(CellularAction(CellularAction::Divert, CellularAction::Check, divertType));
+    m_queue.enqueue(CellularAction(CellularAction::Divert, CellularAction::Check, divertType));
     processQueue();
 }
 
@@ -74,7 +74,7 @@ void ActionQueue::requeueCellularAction()
 {
     TRACE << "count:" << m_queue.count() << m_current.type;
     if (m_current.type != CellularAction::None) {
-        m_queue.append(m_current);
+        m_queue.enqueue(m_current);
         m_current.clear();
     }
     processQueue();

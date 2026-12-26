@@ -273,15 +273,13 @@ void CellularIf::handleAction(CellularAction action)
 bool CellularIf::handleError(Cellular::SupplementaryServices::Error error)
 {
     TRACE << error << m_action.operation << m_action.type;
+    bool ignore = false;
     switch (error) {
-    case SupplementaryServices::NotProvisioned:
-        if (m_action.type == CellularAction::Clir && m_action.operation == CellularAction::Check)
-            return true;
-        break;
     case SupplementaryServices::Success:
     case SupplementaryServices::Busy:
     case SupplementaryServices::Suspended:
-        return true;
+        ignore = true;
+        break;
     case SupplementaryServices::InvalidTelephoneNumber:
         if (m_action.type == CellularAction::Divert && m_action.operation == CellularAction::Activate)
             emit errorOccured(qtTrId(DcpCall::InvalidNumberError));
@@ -293,9 +291,15 @@ bool CellularIf::handleError(Cellular::SupplementaryServices::Error error)
     case SupplementaryServices::NotAvailable:
         emit errorOccured(qtTrId(DcpCall::NoServiceError));
         break;
+    case SupplementaryServices::NotProvisioned:
+        if (m_action.type == CellularAction::Clir && m_action.operation == CellularAction::Check)
+            ignore = true;
+        break;
     default:
         break;
     }
+    if (ignore)
+        return true;
     if (m_action.operation != CellularAction::Check) {
         switch (m_action.type) {
         case CellularAction::Barring:

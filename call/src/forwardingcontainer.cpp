@@ -59,10 +59,10 @@ void ForwardingContainer::updateItem(CellularAction::DivertType type, bool activ
             checkConditionalDiverts();
         }
     }
-    if (!keepNumber)
-        item->update(active, number);
-    else
+    if (keepNumber)
         item->update(active, item->numberContentItemText());
+    else
+        item->update(active, number);
     removeDivertFromUpdateList(type);
     if (type == CellularAction::NoReply && active && delay > 0)
         item->setDelay(delay);

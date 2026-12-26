@@ -14,121 +14,6 @@
 #include "drilldownlistitem.h"
 #include "infowidget.h"
 
-void CallWidget::updateContainers(SimChecker::Status s)
-{
-    TRACE << "New status:" << s << "old:" << m_status;
-    SimChecker::Status old = m_status;
-    if (s == old)
-        return;
-    m_status = s;
-    // counts up while it removes, so every other item stays
-    for (int i = 2; i < m_policy->count(); i++) {
-        QGraphicsLayoutItem *item = m_policy->itemAt(i);
-        m_policy->removeItem(item);
-        item->graphicsItem()->setVisible(false);
-    }
-    if (s == SimChecker::Ready) {
-        doInitStarted();
-        updateCallContainer();
-    } else {
-        if (s == SimChecker::CodeRequired || s == SimChecker::SimLocked) {
-            m_policy->addItem(simItem());
-            simItem()->setVisible(true);
-        } else {
-            m_policy->addItem(infoWidget());
-            infoWidget()->setVisible(true);
-        }
-        if (m_callContainer)
-            m_callContainer->dismissClirWidget();
-        m_actions->reset();
-        changeWidget(0);
-        emit initFinished();
-    }
-    retranslateUi();
-}
-
-void CallWidget::doInitStarted()
-{
-    TRACE;
-    m_initRunning = true;
-    connect(this, SIGNAL(initFinished()), this, SLOT(doInitFinished()), Qt::UniqueConnection);
-    setProgressIndicatorVisible(true);
-}
-
-void CallWidget::doWaitingActivateComplete(bool success)
-{
-    TRACE;
-    setCallWaiting(success);
-}
-
-void CallWidget::barringPressed()
-{
-    TRACE;
-    changeWidget(2);
-}
-
-void CallWidget::pinQueryDone(bool ok)
-{
-    TRACE << ok;
-}
-
-void CallWidget::doWaitingCancelComplete(bool success)
-{
-    TRACE;
-    setCallWaiting(!success);
-}
-
-void CallWidget::activateSimPressed()
-{
-    TRACE;
-    if (!m_pinQuery) {
-        m_pinQuery = new QDBusInterface("com.nokia.cellui.pin", "/com/nokia/cellui/pin",
-                                        "com.nokia.cellui.pin.PinCodeQuery", QDBusConnection::systemBus(), this);
-        connect(m_pinQuery, SIGNAL(PinQueryDone(bool)), this, SLOT(pinQueryDone(bool)));
-    }
-    if (m_pinQuery->isValid())
-        m_pinQuery->call("LaunchPinQuery", QString("PIN"));
-    else
-        qWarning() << Q_FUNC_INFO << "No interface to PIN query!";
-}
-
-void CallWidget::doCallWidgetToggled(bool state)
-{
-    TRACE;
-    m_actions->setWaiting(state);
-}
-
-void CallWidget::updateCallContainer()
-{
-    TRACE << m_callContainer;
-    if (!m_callContainer) {
-        m_callContainer = new CallContainer(this);
-        connect(m_callContainer, SIGNAL(callWidgetToggled(bool)), this, SLOT(doCallWidgetToggled(bool)));
-        connect(m_callContainer, SIGNAL(forwardingReleased()), this, SLOT(forwardingPressed()));
-        connect(this, SIGNAL(initContainers()), m_callContainer, SLOT(checkStarted()), Qt::QueuedConnection);
-        connect(m_actions, SIGNAL(clirCheckComplete(CellularIfConstants::ClirStatus, CellularIfConstants::SSError)),
-                m_callContainer, SLOT(initClirWidget(CellularIfConstants::ClirStatus,CellularIfConstants::SSError)));
-        connect(m_actions, SIGNAL(clipCheckComplete(bool, CellularIfConstants::SSError)),
-                m_callContainer, SLOT(initClipWidget(bool,CellularIfConstants::SSError)));
-    }
-    m_policy->addItem(m_callContainer);
-    m_callContainer->setVisible(true);
-    m_actions->checkCallSettings();
-    emit initContainers();
-}
-
-void CallWidget::doWaitingCheckComplete(bool active, bool success)
-{
-    TRACE << active << success;
-    if (!m_callContainer) {
-        TRACE << "callContainer" << m_callContainer;
-        return;
-    }
-    if (!success)
-        WARNING << "Check failed!! Show call waiting anyway, just mark as" << active;
-    m_callContainer->toggleCallWaiting(active);
-}
-
 CallWidget::CallWidget(QGraphicsWidget *parent) :
     DcpWidget(parent),
     m_policy(0),
@@ -163,6 +48,111 @@ CallWidget::CallWidget(QGraphicsWidget *parent) :
             this, SLOT(updateContainers(SimChecker::Status)), Qt::QueuedConnection);
 }
 
+void CallWidget::updateCallContainer()
+{
+    TRACE << m_callContainer;
+    if (!m_callContainer) {
+        m_callContainer = new CallContainer(this);
+        connect(m_callContainer, SIGNAL(callWidgetToggled(bool)), this, SLOT(doCallWidgetToggled(bool)));
+        connect(m_callContainer, SIGNAL(forwardingReleased()), this, SLOT(forwardingPressed()));
+        connect(this, SIGNAL(initContainers()), m_callContainer, SLOT(checkStarted()), Qt::QueuedConnection);
+        connect(m_actions, SIGNAL(clirCheckComplete(CellularIfConstants::ClirStatus, CellularIfConstants::SSError)),
+                m_callContainer, SLOT(initClirWidget(CellularIfConstants::ClirStatus,CellularIfConstants::SSError)));
+        connect(m_actions, SIGNAL(clipCheckComplete(bool, CellularIfConstants::SSError)),
+                m_callContainer, SLOT(initClipWidget(bool,CellularIfConstants::SSError)));
+    }
+    m_policy->addItem(m_callContainer);
+    m_callContainer->setVisible(true);
+    m_actions->checkCallSettings();
+    emit initContainers();
+}
+
+void CallWidget::initCellularIf()
+{
+    m_actions->initCellularIf();
+}
+
+void CallWidget::doInitStarted()
+{
+    TRACE;
+    m_initRunning = true;
+    connect(this, SIGNAL(initFinished()), this, SLOT(doInitFinished()), Qt::UniqueConnection);
+    setProgressIndicatorVisible(true);
+}
+
+void CallWidget::doInitFinished()
+{
+    TRACE;
+    disconnect(this, 0, this, SLOT(doInitFinished()));
+    setProgressIndicatorVisible(false);
+    m_initRunning = false;
+}
+
+void CallWidget::doWaitingCheckComplete(bool active, bool success)
+{
+    TRACE << active << success;
+    if (!m_callContainer) {
+        TRACE << "callContainer" << m_callContainer;
+        return;
+    }
+    if (!success)
+        WARNING << "Check failed!! Show call waiting anyway, just mark as" << active;
+    m_callContainer->toggleCallWaiting(active);
+}
+
+void CallWidget::updateContainers(SimChecker::Status s)
+{
+    TRACE << "New status:" << s << "old:" << m_status;
+    SimChecker::Status old = m_status;
+    if (s == old)
+        return;
+    m_status = s;
+    // counts up while it removes, so every other item stays
+    for (int i = 2; i < m_policy->count(); i++) {
+        QGraphicsLayoutItem *item = m_policy->itemAt(i);
+        m_policy->removeItem(item);
+        item->graphicsItem()->setVisible(false);
+    }
+    if (s == SimChecker::Ready) {
+        doInitStarted();
+        updateCallContainer();
+    } else {
+        if (s == SimChecker::CodeRequired || s == SimChecker::SimLocked) {
+            m_policy->addItem(simItem());
+            simItem()->setVisible(true);
+        } else {
+            m_policy->addItem(infoWidget());
+            infoWidget()->setVisible(true);
+        }
+        if (m_callContainer)
+            m_callContainer->dismissClirWidget();
+        m_actions->reset();
+        changeWidget(0);
+        emit initFinished();
+    }
+    retranslateUi();
+}
+
+void CallWidget::barringPressed()
+{
+    TRACE;
+    changeWidget(2);
+}
+
+void CallWidget::activateSimPressed()
+{
+    TRACE;
+    if (!m_pinQuery) {
+        m_pinQuery = new QDBusInterface("com.nokia.cellui.pin", "/com/nokia/cellui/pin",
+                                        "com.nokia.cellui.pin.PinCodeQuery", QDBusConnection::systemBus(), this);
+        connect(m_pinQuery, SIGNAL(PinQueryDone(bool)), this, SLOT(pinQueryDone(bool)));
+    }
+    if (m_pinQuery->isValid())
+        m_pinQuery->call(QString("LaunchPinQuery"), QString("PIN"));
+    else
+        qWarning() << Q_FUNC_INFO << "No interface to PIN query!";
+}
+
 void CallWidget::setCallWaiting(bool active)
 {
     TRACE;
@@ -170,10 +160,28 @@ void CallWidget::setCallWaiting(bool active)
         m_callContainer->toggleCallWaiting(active);
 }
 
+void CallWidget::doWaitingActivateComplete(bool success)
+{
+    TRACE;
+    setCallWaiting(success);
+}
+
+void CallWidget::doCallWidgetToggled(bool state)
+{
+    TRACE;
+    m_actions->setWaiting(state);
+}
+
 void CallWidget::forwardingPressed()
 {
     TRACE;
     changeWidget(1);
+}
+
+void CallWidget::doWaitingCancelComplete(bool success)
+{
+    TRACE;
+    setCallWaiting(!success);
 }
 
 QString CallWidget::infoText()
@@ -198,6 +206,11 @@ QString CallWidget::infoText()
     return text;
 }
 
+void CallWidget::pinQueryDone(bool ok)
+{
+    TRACE << ok;
+}
+
 MWidget *CallWidget::simItem()
 {
     TRACE;
@@ -207,6 +220,15 @@ MWidget *CallWidget::simItem()
         connect(m_simItem, SIGNAL(clicked()), this, SLOT(activateSimPressed()));
     }
     return m_simItem;
+}
+
+void CallWidget::retranslateUi()
+{
+    m_header->setText(qtTrId(DcpCall::CallText));
+    if (m_simItem)
+        m_simItem->setTitle(qtTrId(DcpCall::ActivateSimText));
+    if (m_infoWidget)
+        m_infoWidget->setText(infoText());
 }
 
 void CallWidget::initActions()
@@ -221,14 +243,6 @@ void CallWidget::initActions()
     }
 }
 
-void CallWidget::doInitFinished()
-{
-    TRACE;
-    disconnect(this, 0, this, SLOT(doInitFinished()));
-    setProgressIndicatorVisible(false);
-    m_initRunning = false;
-}
-
 MWidget *CallWidget::infoWidget()
 {
     TRACE;
@@ -237,18 +251,4 @@ MWidget *CallWidget::infoWidget()
         m_infoWidget->setObjectName("CallInfoWidget");
     }
     return m_infoWidget;
-}
-
-void CallWidget::initCellularIf()
-{
-    m_actions->initCellularIf();
-}
-
-void CallWidget::retranslateUi()
-{
-    m_header->setText(qtTrId(DcpCall::CallText));
-    if (m_simItem)
-        m_simItem->setTitle(qtTrId(DcpCall::ActivateSimText));
-    if (m_infoWidget)
-        m_infoWidget->setText(infoText());
 }
