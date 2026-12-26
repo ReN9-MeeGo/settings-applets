@@ -1,14 +1,17 @@
 #ifndef BLUETOOTHOBEXAGENT_P_H
 #define BLUETOOTHOBEXAGENT_P_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QDBusAbstractAdaptor>
+#include <QDBusMessage>
+#include <QDBusObjectPath>
+#include <QHash>
+#include <QMap>
 #include <QString>
+#include <QStringList>
+#include <QVariant>
 #include "bluetoothobexagent.h"
 
-class QDBusMessage;
-class QDBusObjectPath;
+class QDBusInterface;
 
 namespace ConnUi {
 
@@ -18,7 +21,7 @@ class BluetoothObexAgentPrivate : public QDBusAbstractAdaptor    // sizeof 0x38
     Q_CLASSINFO("D-Bus Interface", "org.openobex.Agent")
 
 public:
-    BluetoothObexAgentPrivate(BluetoothObexAgent::Type, BluetoothObexAgent *);
+    BluetoothObexAgentPrivate(BluetoothObexAgent::Type type, BluetoothObexAgent *parent);
     virtual ~BluetoothObexAgentPrivate();
 
 public slots:
@@ -38,12 +41,24 @@ private slots:
     void transferCompleted(const QDBusObjectPath &transfer, bool success);
 
 public:
-    void removeTransfer(const QDBusObjectPath &);    // ?
-    void transferProperty(const QDBusObjectPath &, const QString &);    // ?
-    void uniqueFileName(const QString &, const QString &);    // ?
+    void removeTransfer(const QDBusObjectPath &transfer);
+    QVariant transferProperty(const QDBusObjectPath &transfer, const QString &name);
+    QString uniqueFileName(const QString &name, const QString &mimeType);
 
 private:
-    // members: see notes
+    Q_DECLARE_PUBLIC(BluetoothObexAgent)
+    BluetoothObexAgent::Type type;                                    // 0x8
+    BluetoothObexAgent *q_ptr;                                        // 0xc
+    QString path;                                                     // 0x10
+    QString remoteDeviceAddress;                                      // 0x14
+    QString fileName;                                                 // 0x18
+    QString mimeType;                                                 // 0x1c, never set
+    QMap<QDBusObjectPath, QDBusMessage> requests;                     // 0x20
+    QHash<QDBusObjectPath, QMap<QString, QVariant> > properties;      // 0x24
+    QStringList transfers;                                            // 0x28
+    QDBusInterface *obexManager;                                      // 0x2c
+    QDBusObjectPath currentTransfer;                                  // 0x30
+    bool canceled;                                                    // 0x34
 };
 
 }
