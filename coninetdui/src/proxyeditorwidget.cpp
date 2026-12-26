@@ -60,13 +60,13 @@ ProxyEditorWidget::ProxyEditorWidget(const InternetAccessPoint &iap)
     d_ptr->automaticPolicy = new MLinearLayoutPolicy(d_ptr->layout, Qt::Vertical);
 
     QStringList typeNames;
-    typeNames << qtTrId("qtn_conn_no_proxy");
-    typeNames << qtTrId("qtn_conn_manual_proxy");
-    typeNames << qtTrId("qtn_conn_automatic_proxy");
+    typeNames.append(qtTrId("qtn_conn_no_proxy"));
+    typeNames.append(qtTrId("qtn_conn_manual_proxy"));
+    typeNames.append(qtTrId("qtn_conn_automatic_proxy"));
     QList<QVariant> types;
-    types << NO_PROXY;
-    types << MANUAL_PROXY;
-    types << AUTOMATIC_PROXY;
+    types.append(NO_PROXY);
+    types.append(MANUAL_PROXY);
+    types.append(AUTOMATIC_PROXY);
     d_ptr->manager->setButtonGroupLimit(1);
     MComboBox *typeBox = qobject_cast<MComboBox *>(d_ptr->manager->createEditor(PROXY_TYPE, typeNames, types));
 
