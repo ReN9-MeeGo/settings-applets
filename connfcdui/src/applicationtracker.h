@@ -1,10 +1,10 @@
 #ifndef APPLICATIONTRACKER_H
 #define APPLICATIONTRACKER_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QObject>
 #include <QString>
+
+class QDBusInterface;
 
 namespace ConnUi {
 
@@ -20,10 +20,11 @@ private slots:
     void notify(const QString &binary, const QString &group, const QString &argv1, uint pid);
 
 public:
-    void currentForegroundApplicationPid() const;    // ?
+    uint currentForegroundApplicationPid() const;
 
 private:
-    // members: see notes
+    QDBusInterface *interface;    // 0x8
+    uint foregroundPid;           // 0xc
 };
 
 }

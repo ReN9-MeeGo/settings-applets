@@ -1,13 +1,12 @@
 #ifndef NDEFMESSAGEHANDLER_H
 #define NDEFMESSAGEHANDLER_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
+#include "applicationtracker.h"
+#include <QDBusObjectPath>
 #include <QList>
 #include <QString>
 
 class QByteArray;
-class QDBusObjectPath;
 
 namespace ConnUi {
 
@@ -24,26 +23,37 @@ public:
 
 public:
     bool isRunningOnForeground() const;
-    void forwardData(const QDBusObjectPath &, const QByteArray &);    // ?
+    void forwardData(const QDBusObjectPath &target, const QByteArray &data);
     bool operator==(const NdefMessageHandler &) const;
     NdefMessageHandler &operator=(const NdefMessageHandler &);
-    void path() const;    // ?
-    void service() const;    // ?
-    void busType() const;    // ?
-    void applicationId() const;    // ?
+    QDBusObjectPath path() const;
+    QString service() const;
+    QString busType() const;
+    QString applicationId() const;
 
 private:
     NdefMessageHandlerPrivate *d_ptr;    // 0x4
 };
 
-class NdefMessageHandlerPrivate
+class NdefMessageHandlerPrivate    // sizeof 0x14
 {
 
 public:
+    NdefMessageHandlerPrivate()
+    {
+        if (refCount == 0)
+            applicationTracker = new ApplicationTracker(0);
+        refCount++;
+    }
     virtual ~NdefMessageHandlerPrivate();
 
-private:
-    // members: see notes
+    static int refCount;
+    static ApplicationTracker *applicationTracker;    // shared by all handlers
+
+    QString busType;          // 0x4
+    QString service;          // 0x8
+    QDBusObjectPath path;     // 0xc
+    QString applicationId;    // 0x10
 };
 
 typedef QList<NdefMessageHandler> NdefMessageHandlerList;

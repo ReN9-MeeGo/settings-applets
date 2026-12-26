@@ -1,8 +1,6 @@
 #ifndef NFCAGENT_H
 #define NFCAGENT_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include "ndefmessagehandler.h"
 #include <QDBusObjectPath>
 #include <QByteArray>
@@ -41,14 +39,14 @@ signals:
     void notifyTouch(QDBusObjectPath target, int touchStatus);
 
 public:
-    void btPairingRequestGranted(const QDBusObjectPath &);    // ?
-    void btConnectionRequestGranted(const QDBusObjectPath &);    // ?
-    void btDisconnectionRequestGranted(const QDBusObjectPath &);    // ?
-    void dataDeliveryGranted(const QDBusObjectPath &);    // ?
-    void rejectDevice(const QDBusObjectPath &);    // ?
-    void replyError(const QDBusObjectPath &, const QString &);    // ?
-    void acceptSharing(const QVariant &);    // ?
-    void rejectSharing(const QVariant &);    // ?
+    void btPairingRequestGranted(const QDBusObjectPath &);
+    void btConnectionRequestGranted(const QDBusObjectPath &);
+    void btDisconnectionRequestGranted(const QDBusObjectPath &);
+    void dataDeliveryGranted(const QDBusObjectPath &);
+    void rejectDevice(const QDBusObjectPath &);
+    void replyError(const QDBusObjectPath &, const QString &);
+    void acceptSharing(const QVariant &);
+    void rejectSharing(const QVariant &);
     QString path() const;
 
 private:

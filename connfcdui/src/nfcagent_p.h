@@ -24,8 +24,25 @@ class NfcAgentPrivate : public QDBusAbstractAdaptor
 
 public:
     // the names of the values are guesses
-    enum RequestType { PairingRequest, ConnectionRequest, DisconnectionRequest, DataDeliveryRequest, SharingRequest };
-    struct Request;
+    enum RequestType { PairingRequest, ConnectionRequest, DisconnectionRequest, DataDeliveryRequest, SharingRequest, AnyRequest };
+    struct Request
+    {
+        Request(RequestType type, const QVariant &key, const QDBusMessage &message)
+            : type(type), key(key), message(message) {}
+
+        RequestType type;        // 0x0
+        QVariant key;            // 0x8
+        QDBusMessage message;    // 0x18
+    };
+
+    NfcAgentPrivate(NfcAgent *agent)
+        : QDBusAbstractAdaptor(agent),
+          agent(agent)
+    {
+        static int adapterNbr = 0;
+        path = QString("/com/nokia/nfcUIAgent/%1").arg(adapterNbr);
+        adapterNbr++;
+    }
 
     virtual ~NfcAgentPrivate() { cancelPendingRequests(); }
 
@@ -34,8 +51,8 @@ public:
     {
         addPendingRequest(type, QVariant(target.path()), message);
     }
-    void cancelPendingRequests();    // ?
-    void replyRequest(NfcAgentPrivate::RequestType, const QVariant &, const QVariant &, const QString &);    // ?
+    void cancelPendingRequests();
+    void replyRequest(NfcAgentPrivate::RequestType type, const QVariant &key, const QVariant &value, const QString &error);
 
 public slots:
     void Release() { agent->release(); }
@@ -90,7 +107,7 @@ public slots:
         agent->notifyTouch(target, touchStatus);
     }
 
-private:
+public:
     NfcAgent *agent;              // 0x8
     QList<Request *> requests;    // 0xc
     QString path;                 // 0x10

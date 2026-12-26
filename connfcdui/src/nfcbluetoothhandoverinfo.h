@@ -1,11 +1,12 @@
 #ifndef NFCBLUETOOTHHANDOVERINFO_H
 #define NFCBLUETOOTHHANDOVERINFO_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QVariant>
 
 namespace ConnUi {
+
+class BluetoothDevice;
+class NfcBluetoothHandoverInfoPrivate;
 
 class NfcBluetoothHandoverInfo
 {
@@ -15,11 +16,11 @@ public:
     ~NfcBluetoothHandoverInfo();
 
 public:
-    void device() const;    // ?
-    void deviceAddress() const;    // ?
+    BluetoothDevice device() const;
+    QString deviceAddress() const;
 
 private:
-    // members: see notes
+    NfcBluetoothHandoverInfoPrivate *d_ptr;    // 0x0
 };
 
 }
