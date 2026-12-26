@@ -25,18 +25,19 @@ WpaPskValidator::~WpaPskValidator()
 
 QValidator::State WpaPskValidator::validate(QString &input, int &) const
 {
+    WpaPskValidatorPrivate *d = d_ptr;
     static const QRegExp notAscii("[^\\x0000-\\x007F]");
     static const QRegExp hex("^([a-f]|[A-F]|[0-9])*$");
-    bool isHex = hex.exactMatch(input);
-    if ((input.size() > 63 && !isHex) || (input.size() > 64 && isHex)) {
-        if (!d_ptr->lengthBanner) {
-            d_ptr->lengthBanner = SimpleInformationBanner::show(qtTrId("qtn_conn_error_max_char"));
+    const bool isHex = hex.exactMatch(input);
+    if (input.size() > 63 && (!isHex || input.size() > 64)) {
+        if (!d->lengthBanner) {
+            d->lengthBanner = SimpleInformationBanner::show(qtTrId("qtn_conn_error_max_char"));
         }
         return Invalid;
     }
-    if (input.indexOf(notAscii) != -1) {
-        if (!d_ptr->asciiBanner) {
-            d_ptr->asciiBanner = SimpleInformationBanner::show(qtTrId("qtn_conn_error_only_ascii"));
+    if (input.contains(notAscii)) {
+        if (!d->asciiBanner) {
+            d->asciiBanner = SimpleInformationBanner::show(qtTrId("qtn_conn_error_only_ascii"));
         }
         return Invalid;
     }

@@ -22,8 +22,8 @@ EasyWlanDialog::EasyWlanDialog(const QString &ssid, QGraphicsItem *parent)
         setTitle(qtTrId("qtn_conn_connect_to_dialog_title").arg(ssid));
     }
     d_ptr->ssid = ssid;
-    d_ptr->policy = 0;
     d_ptr->layout = 0;
+    d_ptr->policy = 0;
     if (parent) {
         setParentItem(parent);
     }
@@ -43,7 +43,8 @@ void EasyWlanDialog::createContent()
     d_ptr->policy = new MLinearLayoutPolicy(d_ptr->layout, Qt::Vertical);
     d_ptr->policy->setContentsMargins(0, 0, 0, 0);
     d_ptr->policy->setSpacing(0);
-    foreach (MWidget *item, configurationWidgets()) {
+    QList<MWidget *> widgets = configurationWidgets();
+    foreach (MWidget *item, widgets) {
         d_ptr->policy->addItem(item);
     }
     setCentralWidget(new DialogHelperWidget(widget));
@@ -52,7 +53,7 @@ void EasyWlanDialog::createContent()
 void EasyWlanDialog::deleteItem(QGraphicsWidget *item)
 {
     if (d_ptr->layout) {
-        d_ptr->layout->removeItem(item);
+        d_ptr->layout->animatedDeleteItem(item);
     }
 }
 

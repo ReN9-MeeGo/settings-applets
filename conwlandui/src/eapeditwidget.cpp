@@ -4,7 +4,6 @@
 #include <MButton>
 #include <MLayout>
 #include <MLinearLayoutPolicy>
-#include <MTextEdit>
 #include <QGraphicsLinearLayout>
 
 namespace ConnUi {
@@ -12,6 +11,12 @@ namespace ConnUi {
 class EapEditWidgetPrivate
 {
 public:
+    EapEditWidgetPrivate()
+        : policy(0),
+          userName(0)
+    {
+    }
+
     PropertyEditorManager *manager;
     MLinearLayoutPolicy *policy;
     MWidget *userName;
@@ -22,8 +27,6 @@ EapEditWidget::EapEditWidget(PropertyEditorManager *manager, MWidget *parent)
       d_ptr(new EapEditWidgetPrivate)
 {
     d_ptr->manager = manager;
-    d_ptr->policy = 0;
-    d_ptr->userName = 0;
     manager->setButtonGroupLimit(5);
     connect(d_ptr->manager, SIGNAL(propertyChanged(QString)), this, SLOT(propertyChanged(QString)));
     initWidget();
@@ -62,7 +65,7 @@ void EapEditWidget::initWidget()
     button->setObjectName("ManualUserNameSwitch");
     d_ptr->policy->addItem(label);
 
-    MTextEdit *edit = qobject_cast<MTextEdit *>(d_ptr->manager->createEditor("EAP_manual_username", QVariant::String));
+    MWidgetController *edit = qobject_cast<MWidgetController *>(d_ptr->manager->createEditor("EAP_manual_username", QVariant::String));
     edit->setStyleName("CommonSingleInputFieldLabeled");
     edit->setObjectName("UserNameEdit");
     SimpleFrame *frame = new SimpleFrame(qtTrId("qtn_conn_manual_user_name"));

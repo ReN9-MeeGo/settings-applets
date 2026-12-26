@@ -29,12 +29,13 @@ public:
 EapGtcResponseSheet::EapGtcResponseSheet(const QString &challenge)
     : d_ptr(new EapGtcResponseSheetPrivate(this))
 {
+    EapGtcResponseSheetPrivate *d = d_ptr;
     setStyleName("Inverted");
     setAcceptLabel(qtTrId("qtn_conn_connect"));
     setRejectLabel(qtTrId("qtn_comm_cancel"));
     setTitle(qtTrId("qtn_conn_sic_title"));
-    d_ptr->challenge = challenge;
-    d_ptr->createContent();
+    d->challenge = challenge;
+    d->createContent();
 }
 
 void EapGtcResponseSheetPrivate::createContent()
@@ -94,8 +95,9 @@ QString EapGtcResponseSheet::response() const
 
 void EapGtcResponseSheet::setConnectionName(const QString &name)
 {
-    d_ptr->connectionName = name;
-    d_ptr->item->setLabel(name);
+    EapGtcResponseSheetPrivate *d = d_ptr;
+    d->connectionName = name;
+    d->item->setLabel(name);
 }
 
 QString EapGtcResponseSheet::connectionName() const
@@ -104,7 +106,8 @@ QString EapGtcResponseSheet::connectionName() const
 }
 
 EapGtcResponseSheetPrivate::EapGtcResponseSheetPrivate(EapGtcResponseSheet *q)
-    : edit(0),
+    : QObject(q),
+      edit(0),
       q_ptr(q)
 {
 }

@@ -18,7 +18,12 @@ public:
 public slots:
     void ssidChanged()
     {
-        q_ptr->setAcceptEnabled(!edit->text().isEmpty());
+        OtherConnectionSheet *q = q_ptr;
+        if (edit->text().isEmpty()) {
+            q->setAcceptEnabled(false);
+        } else {
+            q->setAcceptEnabled(true);
+        }
     }
 
 public:
@@ -40,7 +45,7 @@ QList<MWidget *> OtherConnectionSheet::configurationWidgets()
 {
     QList<MWidget *> widgets;
     SimpleFrame *frame = new SimpleFrame(qtTrId("qtn_conn_ssid"));
-    d_ptr->edit = new SSIDTextEdit;
+    d_ptr->edit = new SSIDTextEdit(frame);
     d_ptr->edit->setStyleName("CommonSingleInputFieldLabeled");
     frame->setContent(d_ptr->edit);
     QObject::connect(d_ptr->edit, SIGNAL(textChanged()), d_ptr, SLOT(ssidChanged()));

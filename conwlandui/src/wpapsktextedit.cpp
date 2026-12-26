@@ -21,7 +21,8 @@ WpaPskTextEdit::~WpaPskTextEdit()
 
 bool WpaPskTextEdit::validateKey() const
 {
-    if (document()->toPlainText().size() < 8) {
+    QString text = document()->toPlainText();
+    if (text.size() < 8) {
         SimpleInformationBanner::show(qtTrId("qtn_conn_error_at_least_8_chars"));
         return false;
     }

@@ -20,7 +20,8 @@ SSIDTextEdit::~SSIDTextEdit()
 
 bool SSIDTextEdit::validateKey() const
 {
-    if (document()->toPlainText().size() <= 0) {
+    QString text = document()->toPlainText();
+    if (text.size() <= 0) {
         SimpleInformationBanner::show(qtTrId("qtn_conn_error_enter_ssid"));
         return false;
     }

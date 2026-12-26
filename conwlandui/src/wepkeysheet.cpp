@@ -23,7 +23,12 @@ public:
 public slots:
     void wepKeyChanged()
     {
-        q_ptr->setAcceptEnabled(!edit->text().isEmpty());
+        WepKeySheet *q = q_ptr;
+        if (edit->text().isEmpty()) {
+            q->setAcceptEnabled(false);
+        } else {
+            q->setAcceptEnabled(true);
+        }
     }
 
 public:
@@ -63,9 +68,11 @@ QList<MWidget *> WepKeySheet::configurationWidgets()
         while (!stream.atEnd()) {
             QString line = stream.readLine();
             QStringList parts = line.split(QRegExp("\\s+"));
-            if (parts.size() > 1 && parts[0] == ssid()) {
-                d_ptr->edit->insert(parts[1]);
-                break;
+            if (parts.size() > 1) {
+                if (parts[0] == ssid()) {
+                    d_ptr->edit->insert(parts[1]);
+                    break;
+                }
             }
         }
         file.close();

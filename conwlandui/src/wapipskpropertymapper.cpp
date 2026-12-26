@@ -31,9 +31,12 @@ QVariant WapiPskPropertyMapper::value() const
 {
     QString text = d_ptr->edit->text();
     if (d_ptr->edit->isHexMode()) {
-        return QByteArray::fromHex(text.toAscii());
+        QByteArray key = QByteArray::fromHex(text.toAscii());
+        return key;
+    } else {
+        QByteArray key = text.toAscii();
+        return key;
     }
-    return text.toAscii();
 }
 
 QStringList WapiPskPropertyMapper::invalidKeys() const

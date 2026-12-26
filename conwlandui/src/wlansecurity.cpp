@@ -12,8 +12,9 @@ WlanSecurity::Security WlanSecurity::securityFromIap(const InternetAccessPoint &
     if (security.isValid()) {
         return securityFromString(security.toString());
     }
-    if (iap.data().size() > 4) {
-        return securityFromNetworkAttrs(iap.data().at(4).toUInt());
+    const QVariantList &data = iap.data();
+    if (data.size() > 4) {
+        return securityFromNetworkAttrs(data.at(4).toUInt());
     }
     return None;
 }
@@ -43,20 +44,19 @@ WlanSecurity::Security WlanSecurity::securityFromNetworkAttrs(unsigned int attrs
 
 WlanSecurity::Security WlanSecurity::securityFromNetworkCapability(unsigned int capability)
 {
-    switch (capability & WLANCOND_ENCRYPT_METHOD_MASK) {
-    case WLANCOND_WPA_EAP:
+    capability &= WLANCOND_ENCRYPT_METHOD_MASK;
+    if (capability == WLANCOND_WPA_EAP) {
         return WpaEap;
-    case WLANCOND_WPA_PSK:
+    } else if (capability == WLANCOND_WPA_PSK) {
         return WpaPsk;
-    case WLANCOND_WEP:
+    } else if (capability == WLANCOND_WEP) {
         return Wep;
-    case WLANCOND_WAPI_PSK:
+    } else if (capability == WLANCOND_WAPI_PSK) {
         return WapiPsk;
-    case WLANCOND_WAPI_CERT:
+    } else if (capability == WLANCOND_WAPI_CERT) {
         return WapiCertificate;
-    default:
-        return None;
     }
+    return None;
 }
 
 }

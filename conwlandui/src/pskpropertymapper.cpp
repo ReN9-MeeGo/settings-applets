@@ -45,7 +45,8 @@ QVariant PskPropertyMapper::value() const
 {
     QString text = d_ptr->edit->text();
     if (text.size() == 64) {
-        return QByteArray::fromHex(text.toAscii());
+        QByteArray key = QByteArray::fromHex(text.toAscii());
+        return key;
     }
     return text;
 }

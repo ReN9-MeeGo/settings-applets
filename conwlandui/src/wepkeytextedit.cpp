@@ -24,21 +24,15 @@ bool WepKeyTextEdit::validateKey()
 {
     static const QRegExp notHex("[^0-9a-fA-F]");
     QString key = document()->toPlainText();
-    switch (key.size()) {
-    case 5:
-    case 13:
-        return true;
-    case 10:
-    case 26:
-        if (key.indexOf(notHex) != -1) {
-            SimpleInformationBanner::show(qtTrId("qtn_conn_error_invalid_chars_wep"));
-            return false;
-        }
-        return true;
-    default:
+    if (!(key.size() == 5 || key.size() == 10 || key.size() == 13 || key.size() == 26)) {
         SimpleInformationBanner::show(qtTrId("qtn_conn_error_invalid_wep_length"));
         return false;
     }
+    if ((key.size() == 10 || key.size() == 26) && key.contains(notHex)) {
+        SimpleInformationBanner::show(qtTrId("qtn_conn_error_invalid_chars_wep"));
+        return false;
+    }
+    return true;
 }
 
 }
