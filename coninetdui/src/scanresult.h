@@ -54,7 +54,7 @@ private:
 inline uint qHash(const ScanResult &result)
 {
     QList<QVariant> data = result.configuration();
-    return qHash(data[0].toString()) ^ data[1].toUInt() ^ qHash(data[2].toString())
+    return qHash(data[0].toString()) ^ ::qHash(data[1].toUInt()) ^ qHash(data[2].toString())
         ^ qHash(data[3].toString()) ^ qHash(data[5].toString());
 }
 

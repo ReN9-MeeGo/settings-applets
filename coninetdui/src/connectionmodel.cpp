@@ -29,7 +29,24 @@ void ConnectionModelPrivate::changeConnectionsMode(ConnectionModelPrivate::Mode 
     bool sortingChanged = (mode == SavedConnections && newMode != SavedConnections)
         || (mode != SavedConnections && newMode == SavedConnections);
     mode = newMode;
-    if (mode == FoundConnections) {
+    switch (newMode) {
+    case SavedConnections: {
+        int row = 0;
+        foreach (const ScanResult &result, results) {
+            if (!result.isSaved()) {
+                q_ptr->removeRow(row);
+                row--;
+            }
+            row++;
+        }
+    }
+    // fall through
+    case AllConnections:
+        if (settingsProvider) {
+            settingsProvider->start();
+        }
+        break;
+    case FoundConnections: {
         if (settingsProvider) {
             settingsProvider->stop();
         }
@@ -42,18 +59,6 @@ void ConnectionModelPrivate::changeConnectionsMode(ConnectionModelPrivate::Mode 
             row++;
         }
     }
-    if (mode == SavedConnections) {
-        int row = 0;
-        foreach (const ScanResult &result, results) {
-            if (!result.isSaved()) {
-                q_ptr->removeRow(row);
-                row--;
-            }
-            row++;
-        }
-    }
-    if ((mode == AllConnections || mode == SavedConnections) && settingsProvider) {
-        settingsProvider->start();
     }
     if (sortingChanged) {
         foreach (ScanResult result, results) {
@@ -100,7 +105,7 @@ void ConnectionModelPrivate::disconnected(const InternetAccessPoint &iap)
 
 void ConnectionModelPrivate::connected(const InternetAccessPoint &iap)
 {
-    ScanResult result;
+    ScanResult result(iap);
     q_ptr->unsetActiveConnection(result, true);
     setIapStatus(iap, ConnectionModel::Connected);
     connectionPending = false;
@@ -109,10 +114,10 @@ void ConnectionModelPrivate::connected(const InternetAccessPoint &iap)
 
 void ConnectionModelPrivate::internetEnabledChanged(bool enabled)
 {
-    if (enabled) {
-        resumeScan();
-    } else {
+    if (!enabled) {
         pauseScan();
+    } else {
+        resumeScan();
     }
 }
 
@@ -176,8 +181,10 @@ void ConnectionModelPrivate::setIapStatus(const InternetAccessPoint &iap, Connec
 
 void ConnectionModelPrivate::scanResultUpdated(const ScanResult &result)
 {
-    if (!result.serviceType().isEmpty() && addRelatedScanResult(result)) {
-        return;
+    if (!result.serviceType().isEmpty()) {
+        if (addRelatedScanResult(result)) {
+            return;
+        }
     }
     if (results.contains(result)) {
         ScanResult updated = results[results.indexOf(result)];
@@ -215,7 +222,7 @@ void ConnectionModelPrivate::addScanResult(const ScanResult &result)
     if (!filtered.isValid()) {
         return;
     }
-    int &status = statuses[result];
+    int status = statuses[result];
     if (mode == AllConnections
         || (mode == FoundConnections && filtered.isFound() && status != ConnectionModel::Connected)
         || (mode == SavedConnections && filtered.isSaved())) {
@@ -234,18 +241,20 @@ void ConnectionModelPrivate::addScanResult(const ScanResult &result)
 
 QVariant ConnectionModel::data(const QModelIndex &index, int role) const
 {
+    int row = index.row();
+    int column = index.column();
     if (role != Qt::DisplayRole) {
         return QVariant();
     }
-    if (index.row() >= d_ptr->results.size()) {
+    if (row >= d_ptr->results.size()) {
         return QVariant();
     }
-    if (index.column() < 0 || index.column() >= d_ptr->headers.size()) {
+    if (column < 0 || column >= d_ptr->headers.size()) {
         return QVariant();
     }
-    const ScanResult &result = d_ptr->results[index.row()];
+    const ScanResult &result = d_ptr->results[row];
     InternetAccessPointFactory factory;
-    switch (index.column()) {
+    switch (column) {
     case TypeColumn:
         return result.networkType();
     case NameColumn:
@@ -254,7 +263,7 @@ QVariant ConnectionModel::data(const QModelIndex &index, int role) const
         return result.signalStrength();
     case ConfigurationColumn: {
         QList<QVariant> configurations;
-        QList<ScanResult> connections = connectionsAt(index.row());
+        QList<ScanResult> connections = connectionsAt(row);
         foreach (const ScanResult &connection, connections) {
             configurations.append(QVariant(connection.configuration()));
         }
@@ -333,10 +342,8 @@ bool ConnectionModelPrivate::addRelatedScanResult(const ScanResult &result)
 
 void ConnectionModel::unsetActiveConnection(const ScanResult &result, bool remove)
 {
-    if (!d_ptr->activeResult) {
-        return;
-    }
-    if (*d_ptr->activeResult == result || d_ptr->activeAccessPoint.id() == result.id()) {
+    if (d_ptr->activeResult
+        && (*d_ptr->activeResult == result || d_ptr->activeAccessPoint.id() == result.id())) {
         if (remove) {
             d_ptr->removeScanResult(*d_ptr->activeResult);
         }
@@ -406,12 +413,13 @@ void ConnectionModelPrivate::scanResultExpired(const QString &id)
         return;
     }
     foreach (ScanResult result, results) {
-        if (QString(result.id()) == id) {
-            if (result.isSaved() && sender() == icdProvider && results.contains(result)) {
-                return;
-            }
-            removeScanResult(result);
+        if (!(QString(result.id()) == id)) {
+            continue;
         }
+        if (result.isSaved() && sender() == icdProvider && results.contains(result)) {
+            return;
+        }
+        removeScanResult(result);
     }
 }
 
@@ -463,8 +471,7 @@ void ConnectionModel::setActiveConnection(const ScanResult &result, InternetAcce
         return;
     }
     delete d_ptr->activeResult;
-    int row = d_ptr->results.indexOf(result);
-    d_ptr->activeResult = new ScanResult(d_ptr->results.at(row));
+    d_ptr->activeResult = new ScanResult(d_ptr->results.at(d_ptr->results.indexOf(result)));
     d_ptr->activeAccessPoint = accessPoint;
 }
 
@@ -475,15 +482,17 @@ ConnectionModel::~ConnectionModel()
 
 QVariant ConnectionModel::headerData(int section, Qt::Orientation, int role) const
 {
-    if (role != Qt::DisplayRole || section < 0 || section >= d_ptr->headers.size()) {
-        return QVariant();
+    if (role == Qt::DisplayRole) {
+        if (section >= 0 && section < d_ptr->headers.size()) {
+            return d_ptr->headers.at(section);
+        }
     }
-    return d_ptr->headers.at(section);
+    return QVariant();
 }
 
 void ConnectionModelPrivate::scanStarted()
 {
-    if (icdProvider != qobject_cast<ScanResultProvider *>(sender())) {
+    if (qobject_cast<ScanResultProvider *>(sender()) != icdProvider) {
         return;
     }
     if (scanning) {
@@ -505,7 +514,7 @@ void ConnectionModelPrivate::scanError()
 
 void ConnectionModelPrivate::scanCompleted()
 {
-    if (icdProvider != qobject_cast<ScanResultProvider *>(sender())) {
+    if (qobject_cast<ScanResultProvider *>(sender()) != icdProvider) {
         return;
     }
     if (!scanning) {
