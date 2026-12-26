@@ -1,14 +1,17 @@
 #ifndef FORWARDINGWIDGET_H
 #define FORWARDINGWIDGET_H
 
-// DRAFT made by tools/genheaders.py. "?" marks a return type that is not known yet.
-
 #include <DcpWidget>
 #include <QString>
 #include "cellularaction.h"
 
+class ActionQueue;
+class ForwardingContainer;
+class MLabel;
+class MLinearLayoutPolicy;
 class QGraphicsWidget;
 
+// call forwarding page
 class ForwardingWidget : public DcpWidget    // sizeof 0x38
 {
     Q_OBJECT
@@ -40,7 +43,12 @@ private slots:
     void initActions();
 
 private:
-    // members: see notes
+    MLinearLayoutPolicy *m_policy;       // 0x20, only cleared
+    MLabel *m_header;                    // 0x24
+    void *m_unused;                      // 0x28, never touched
+    ForwardingContainer *m_container;    // 0x2c
+    ActionQueue *m_actions;              // 0x30
+    bool m_initRunning;                  // 0x34, not cleared in the constructor
 };
 
 #endif
