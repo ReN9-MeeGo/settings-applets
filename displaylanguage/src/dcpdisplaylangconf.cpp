@@ -198,17 +198,17 @@ QStringList DcpDisplayLangConfPrivate::availableDisplayLanguages()
 
     foreach (QString file, dir.entryList()) {
         QRegExp expression("^[a-z]+(_\\w+)?$");
-        if (expression.exactMatch(file)) {
-            QString language = file;
-            if (language == "en") {
-                language = "en_GB";
-            }
-            int script = scriptClass(language);
-            languages[script].append(language);
-            qDebug() << "have locale" << language << "script" << script;
-        } else {
+        if (!expression.exactMatch(file)) {
             qDebug() << "ignoring" << file;
+            continue;
         }
+        QString language = file;
+        if (language == "en") {
+            language = "en_GB";
+        }
+        int script = scriptClass(language);
+        languages[script].append(language);
+        qDebug() << "have locale" << language << "script" << script;
     }
 
     int current = scriptClass();
