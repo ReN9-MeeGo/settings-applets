@@ -10,15 +10,7 @@ namespace ConnUi {
 
 class ConnectionModel;
 
-class ConnectionUiModelPrivate
-{
-
-public:
-    void findFirstManualConnection() const;    // ?
-
-private:
-    // members: see notes
-};
+class ConnectionUiModelPrivate;
 
 class ConnectionUiModel : public QAbstractProxyModel    // sizeof 0xc
 {
@@ -31,10 +23,10 @@ public:
 public:
     ConnectionUiModel(ConnectionModel *, QObject *);
     virtual ~ConnectionUiModel();
-    virtual QModelIndex index(int, int, const QModelIndex &) const;
+    virtual QModelIndex index(int row, int column, const QModelIndex &parent = QModelIndex()) const;
     virtual QModelIndex parent(const QModelIndex &) const;
-    virtual int rowCount(const QModelIndex &) const;
-    virtual int columnCount(const QModelIndex &) const;
+    virtual int rowCount(const QModelIndex &parent = QModelIndex()) const;
+    virtual int columnCount(const QModelIndex &parent = QModelIndex()) const;
     virtual QVariant data(const QModelIndex &, int) const;
     virtual QModelIndex mapToSource(const QModelIndex &) const;
     virtual QModelIndex mapFromSource(const QModelIndex &) const;
@@ -45,7 +37,7 @@ private slots:
     void sourceRowsRemoved(const QModelIndex &parent, int start, int end);
 
 public:
-    void mapFromSource(int) const;    // ?
+    QModelIndex mapFromSource(int sourceRow) const;
 
 private:
     ConnectionUiModelPrivate *d_ptr;

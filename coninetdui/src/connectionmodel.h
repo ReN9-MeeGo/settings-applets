@@ -28,11 +28,11 @@ public:
     enum Status { Disconnected = 0, Connecting = 1, Connected = 2, Disconnecting = 3 };
 
 public:
-    explicit ConnectionModel(QObject *);
+    explicit ConnectionModel(QObject *parent = 0);
     virtual ~ConnectionModel();
     virtual int rowCount(const QModelIndex &parent = QModelIndex()) const;
-    virtual int columnCount(const QModelIndex &) const;
-    virtual QVariant data(const QModelIndex &, int) const;
+    virtual int columnCount(const QModelIndex &parent = QModelIndex()) const;
+    virtual QVariant data(const QModelIndex &, int role = Qt::DisplayRole) const;
     virtual QVariant headerData(int, Qt::Orientation, int) const;
 
 signals:
@@ -55,7 +55,7 @@ public:
     void connectionsAt(int) const;    // ?
     void setActiveConnection(const ScanResult &, InternetAccessPoint &);
     bool isScanning() const;
-    void filterNewConnection(bool);    // ?
+    void filterNewConnection(bool);
 
 private:
     ConnectionModelPrivate *d_ptr;
