@@ -195,6 +195,7 @@ if (!index.isValid() || !index.model()) {
 qWarning("BluetoothDeviceListCellCreator::updateCell index is not valid!");
 return;
 }
+
     BluetoothDeviceContentItem *item = qobject_cast<BluetoothDeviceContentItem *>(cell);
     if (!item) {
         return;
@@ -304,20 +305,7 @@ BluetoothDeviceList::BluetoothDeviceList(MWidget *parent)
     connect(this, SIGNAL(itemLongTapped(QModelIndex, QPointF)), d_ptr, SLOT(deviceLongTapped(QModelIndex, QPointF)));
 }
 
-BluetoothDeviceListPrivate::~BluetoothDeviceListPrivate()
-{
-    delete uiModel;
-    delete deviceToBlock;
-    delete selectedDevice;
-}
-
 BluetoothDeviceListCellCreator::~BluetoothDeviceListCellCreator()
-{
-}
-
-BluetoothDeviceListCellCreator::BluetoothDeviceListCellCreator(QItemSelectionModel *selectionModel, BluetoothDeviceListPrivate *list)
-    : selectionModel(selectionModel),
-      list(list)
 {
 }
 
@@ -328,6 +316,12 @@ BluetoothDeviceContentItem::BluetoothDeviceContentItem(QGraphicsItem *parent)
       icon(0),
       trustedIcon(0),
       spinner(0)
+{
+}
+
+BluetoothDeviceListCellCreator::BluetoothDeviceListCellCreator(QItemSelectionModel *selectionModel, BluetoothDeviceListPrivate *list)
+    : selectionModel(selectionModel),
+      list(list)
 {
 }
 
@@ -360,6 +354,13 @@ void BluetoothDeviceListCellCreator::updateContentItemMode(const QModelIndex &in
 
 BluetoothDeviceList::~BluetoothDeviceList()
 {
+}
+
+BluetoothDeviceListPrivate::~BluetoothDeviceListPrivate()
+{
+    delete uiModel;
+    delete deviceToBlock;
+    delete selectedDevice;
 }
 
 void BluetoothDeviceList::setScanFinished(bool finished)
