@@ -16,54 +16,6 @@
 
 M_REGISTER_WIDGET(SatellitePositioningContainer)
 
-SatellitePositioningContainer::SatellitePositioningContainer(QGraphicsItem *parent)
-    : MContainer(parent),
-      m_systemBus(QDBusConnection::systemBus()),
-      m_unused(0),
-      m_gpsDeviceLabel(0),
-      m_layout(0),
-      m_switchLayout(0),
-      m_comboBoxLayout(0),
-      m_landscapePolicy(0),
-      m_portraitPolicy(0),
-      m_landscapeSwitchPolicy(0),
-      m_portraitSwitchPolicy(0),
-      m_landscapeComboBoxPolicy(0),
-      m_portraitComboBoxPolicy(0),
-      m_settingsInterface(0)
-{
-    qDebug() << "SatellitePositioningContainer::SatellitePositioningContainer()" << "\n";
-
-    m_settingsInterface = new SettingsInterface;
-    m_settingsInterface->setObjectName("ls_settings_interface");
-    createContent();
-
-    connect(m_settingsInterface, SIGNAL(valueChanged(QString)), this, SLOT(onLocationSettingsChanged(QString)));
-    for (int i = 0; i < m_comboBoxes.count(); ++i)
-        connect(m_comboBoxes[i], SIGNAL(activated(int)), this, SLOT(onLocationSettingsButtonActivated(int)));
-    for (int i = 0; i < m_switchButtons.count(); ++i)
-        connect(m_switchButtons[i], SIGNAL(toggled( bool )), this, SLOT(onLocationSettingsSwitchButtonToggled( bool )));
-
-    buildLandscapeLayout();
-    m_layout->setLandscapePolicy(m_landscapePolicy);
-    m_switchLayout->setLandscapePolicy(m_landscapeSwitchPolicy);
-    m_comboBoxLayout->setLandscapePolicy(m_landscapeComboBoxPolicy);
-    buildPortraitLayout();
-    m_layout->setPortraitPolicy(m_portraitPolicy);
-    m_switchLayout->setPortraitPolicy(m_portraitSwitchPolicy);
-    m_comboBoxLayout->setPortraitPolicy(m_portraitComboBoxPolicy);
-    centralWidget()->setLayout(m_layout);
-
-    init();
-}
-
-SatellitePositioningContainer::~SatellitePositioningContainer()
-{
-    qDebug() << "SatellitePositioningContainer::~SatellitePositioningContainer()" << "\n";
-    delete m_settingsInterface;
-    m_settingsInterface = 0;
-}
-
 void SatellitePositioningContainer::onPairNewDeviceDone(QString address, QString name)
 {
     qDebug() << "SatellitePositioningContainer::onPairNewDeviceDone(" << "address = " << address
@@ -134,7 +86,7 @@ void SatellitePositioningContainer::onPairNewDeviceDone(QString address, QString
             qDebug() << "address = " << address;
             m_externalName = name;
             m_externalAddress = address;
-            m_comboBoxes[0]->insertItem(0, m_externalName);
+            m_comboBoxes[0]->insertItem(0, name);
             m_comboBoxes[0]->setCurrentIndex(0);
             m_comboBoxes[0]->setItemText(1, qtTrId("qtn_locfw_select_another_external_gps"));
             break;
@@ -145,11 +97,11 @@ void SatellitePositioningContainer::onPairNewDeviceDone(QString address, QString
             m_externalName = name;
             m_externalAddress = address;
             if (m_settingsInterface->getValue("InternalGpsDisabled").toBool()) {
-                m_comboBoxes[0]->setItemText(0, m_externalName);
+                m_comboBoxes[0]->setItemText(0, name);
                 m_comboBoxes[0]->setCurrentIndex(0);
                 m_comboBoxes[0]->setItemText(1, qtTrId("qtn_locfw_select_another_external_gps"));
             } else {
-                m_comboBoxes[0]->insertItem(1, m_externalName);
+                m_comboBoxes[0]->insertItem(1, name);
                 m_comboBoxes[0]->setCurrentIndex(1);
                 m_comboBoxes[0]->setItemText(2, qtTrId("qtn_locfw_select_another_external_gps"));
             }
@@ -160,7 +112,7 @@ void SatellitePositioningContainer::onPairNewDeviceDone(QString address, QString
             qDebug() << "address = " << address;
             m_externalName = name;
             m_externalAddress = address;
-            m_comboBoxes[0]->setItemText(1, m_externalName);
+            m_comboBoxes[0]->setItemText(1, name);
             m_comboBoxes[0]->setCurrentIndex(1);
             m_comboBoxes[0]->setItemText(2, qtTrId("qtn_locfw_select_another_external_gps"));
             break;
@@ -179,20 +131,21 @@ void SatellitePositioningContainer::onLocationSettingsButtonActivated(int index)
     if (QObject::sender()->objectName() == QString("ls_gps_device_button")) {
         qDebug() << "SatellitePositioningContainer::onLocationSettingsButtonClicked ls_gps_device_button" << "\n";
         emit gpsDeviceButtonClicked();
-        if (index == 0) {
-            if (!m_settingsInterface->getValue("InternalGpsDisabled").toBool())
-                m_settingsInterface->setValue("SatellitePositioningInternal", true);
-            else if (m_comboBoxes[0]->count() == 1)
-                onPairNewDeviceButtonClicked();
-        } else if (index == m_comboBoxes[0]->count() - 2) {
-            m_settingsInterface->setValue("SatellitePositioningInternal", false);
-        } else if (index == m_comboBoxes[0]->count() - 1) {
-            onPairNewDeviceButtonClicked();
-        }
     } else {
         qDebug() << "SatellitePositioningContainer::onLocationSettingsButtonClicked QObject::sender not recognized" << "\n";
         qWarning() << "SatellitePositioningContainer::onLocationSettingsButtonClicked QObject::sender not recognized";
         exit(1);
+    }
+
+    if (index == 0) {
+        if (!m_settingsInterface->getValue("InternalGpsDisabled").toBool())
+            m_settingsInterface->setValue("SatellitePositioningInternal", true);
+        else if (m_comboBoxes[0]->count() == 1)
+            onPairNewDeviceButtonClicked();
+    } else if (index == m_comboBoxes[0]->count() - 2) {
+        m_settingsInterface->setValue("SatellitePositioningInternal", false);
+    } else if (index == m_comboBoxes[0]->count() - 1) {
+        onPairNewDeviceButtonClicked();
     }
 }
 
@@ -206,6 +159,47 @@ void SatellitePositioningContainer::onPairNewDeviceButtonClicked()
 void SatellitePositioningContainer::onLocationSettingsChanged(QString key)
 {
     qDebug() << "SatellitePositioningContainer::onLocationSettingsChanged( key = " << key << ")" << "\n";
+}
+
+SatellitePositioningContainer::SatellitePositioningContainer(QGraphicsItem *parent)
+    : MContainer(parent),
+      m_systemBus(QDBusConnection::systemBus()),
+      m_unused(0),
+      m_gpsDeviceLabel(0),
+      m_layout(0),
+      m_switchLayout(0),
+      m_comboBoxLayout(0),
+      m_landscapePolicy(0),
+      m_portraitPolicy(0),
+      m_landscapeSwitchPolicy(0),
+      m_portraitSwitchPolicy(0),
+      m_landscapeComboBoxPolicy(0),
+      m_portraitComboBoxPolicy(0),
+      m_settingsInterface(0)
+{
+    qDebug() << "SatellitePositioningContainer::SatellitePositioningContainer()" << "\n";
+
+    m_settingsInterface = new SettingsInterface;
+    m_settingsInterface->setObjectName("ls_settings_interface");
+    createContent();
+
+    connect(m_settingsInterface, SIGNAL(valueChanged(QString)), this, SLOT(onLocationSettingsChanged(QString)));
+    for (int i = 0; i < m_comboBoxes.count(); ++i)
+        connect(m_comboBoxes[i], SIGNAL(activated(int)), this, SLOT(onLocationSettingsButtonActivated(int)));
+    for (int i = 0; i < m_switchButtons.count(); ++i)
+        connect(m_switchButtons[i], SIGNAL(toggled( bool )), this, SLOT(onLocationSettingsSwitchButtonToggled( bool )));
+
+    buildLandscapeLayout();
+    m_layout->setLandscapePolicy(m_landscapePolicy);
+    m_switchLayout->setLandscapePolicy(m_landscapeSwitchPolicy);
+    m_comboBoxLayout->setLandscapePolicy(m_landscapeComboBoxPolicy);
+    buildPortraitLayout();
+    m_layout->setPortraitPolicy(m_portraitPolicy);
+    m_switchLayout->setPortraitPolicy(m_portraitSwitchPolicy);
+    m_comboBoxLayout->setPortraitPolicy(m_portraitComboBoxPolicy);
+    centralWidget()->setLayout(m_layout);
+
+    init();
 }
 
 void SatellitePositioningContainer::buildLandscapeLayout()
@@ -331,4 +325,11 @@ void SatellitePositioningContainer::buildPortraitLayout()
     m_portraitSwitchPolicy->setOrientation(Qt::Horizontal);
     m_portraitComboBoxPolicy->insertItem(0, m_comboBoxes[0]);
     m_portraitPolicy->insertItem(0, m_comboBoxLayout);
+}
+
+SatellitePositioningContainer::~SatellitePositioningContainer()
+{
+    qDebug() << "SatellitePositioningContainer::~SatellitePositioningContainer()" << "\n";
+    delete m_settingsInterface;
+    m_settingsInterface = 0;
 }
