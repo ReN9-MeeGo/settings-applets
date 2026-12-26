@@ -14,6 +14,14 @@ static inline MLabel *createSpacer(QGraphicsItem *parent)
     return spacer;
 }
 
+static inline QGraphicsLinearLayout *createLayout(QGraphicsLayoutItem *parent)
+{
+    QGraphicsLinearLayout *layout = new QGraphicsLinearLayout(Qt::Vertical, parent);
+    layout->setContentsMargins(0, 0, 0, 0);
+    layout->setSpacing(0);
+    return layout;
+}
+
 OperatorContainer::OperatorContainer(QGraphicsItem *parent) :
     MWidgetController(parent),
     m_registration(0),
@@ -32,9 +40,7 @@ OperatorContainer::OperatorContainer(QGraphicsItem *parent) :
     m_operatorList = new OperatorList(this);
     connect(m_operatorList, SIGNAL(operatorSelected(int)), this, SLOT(selectOperator(int)), Qt::QueuedConnection);
 
-    QGraphicsLinearLayout *layout = new QGraphicsLinearLayout(Qt::Vertical, this);
-    layout->setContentsMargins(0, 0, 0, 0);
-    layout->setSpacing(0);
+    QGraphicsLinearLayout *layout = createLayout(this);
     layout->addItem(m_operatorList);
     layout->addItem(createSpacer(this));
     retranslateUi();
@@ -86,7 +92,7 @@ void OperatorContainer::availableOperatorsSuccess()
     int selected = -1;
     int index = 0;
     foreach (AvailableOperator op, m_registration->availableOperators()) {
-        QString icon = op.umts() ? "icon-m-common-3g" : "";
+        QString icon = op.umts() ? QString("icon-m-common-3g") : QString("");
         entries.append(OperatorEntry(op.name(), icon, "", ""));
         TRACE << op.name() << op.mnc() << op.mcc() << op.umts() << op.availability();
         if (m_showCurrent && op.availability() == AvailableOperator::Current && selected == -1) {
