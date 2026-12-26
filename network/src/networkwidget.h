@@ -56,7 +56,7 @@ private:
     NetworkContainer *m_networkContainer;     // 0x30
     NetworkDataContainer *m_dataContainer;    // 0x34
     HeaderWidget *m_header;                   // 0x38
-    SimChecker::Status m_simStatus;           // 0x3c
+    int m_simStatus;                          // 0x3c
     QDBusInterface *m_pinQuery;               // 0x40
     InfoWidget *m_infoWidget;                 // 0x44
     DrillDownListItem *m_simItem;             // 0x48

@@ -56,7 +56,7 @@ NetworkWidget::NetworkWidget(QGraphicsWidget *parent) :
     m_networkContainer(0),
     m_dataContainer(0),
     m_header(0),
-    m_simStatus(SimChecker::Status(-1)),
+    m_simStatus(-1),
     m_pinQuery(0),
     m_infoWidget(0),
     m_simItem(0),
@@ -187,21 +187,21 @@ void NetworkWidget::updateContainers(SimChecker::Status status)
     TRACE << "New status:" << status << "old:" << m_simStatus;
     setSpinner(false);
     initDataContainer();
-    if (status == m_simStatus)
+    if (m_simStatus == status)
         return;
     m_simStatus = status;
-    if (status == SimChecker::Ready) {
+    if (status != SimChecker::Ready) {
+        showNetworkContainer(false);
+        showDivider(true);
+        bool simItem = status == SimChecker::CodeRequired || status == SimChecker::SimLocked;
+        showSimItem(simItem);
+        showInfoWidget(!simItem);
+        changeWidget(NetworkApplet::NetworkPage);
+    } else {
         showSimItem(false);
         showInfoWidget(false);
         showDivider(false);
         showNetworkContainer(true);
-    } else {
-        bool simItem = status == SimChecker::CodeRequired || status == SimChecker::SimLocked;
-        showNetworkContainer(false);
-        showDivider(true);
-        showSimItem(simItem);
-        showInfoWidget(!simItem);
-        changeWidget(NetworkApplet::NetworkPage);
     }
     retranslateUi();
     emit updateDone();
