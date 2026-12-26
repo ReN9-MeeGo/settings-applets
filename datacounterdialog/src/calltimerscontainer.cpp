@@ -74,10 +74,13 @@ void CallTimersContainer::retranslateUi()
     m_all->setTitle(qtTrId(DataCounters::CallTimersAll));
     m_resetItem->setTitle(qtTrId(DataCounters::LastResetText));
     m_resetButton->setText(qtTrId(DataCounters::ResetText));
-    if (m_resetDate.isValid())
-        m_resetItem->setSubtitle(MLocale().formatDateTime(m_resetDate, MLocale::DateMedium, MLocale::TimeNone));
-    else
+    if (m_resetDate.isValid()) {
+        MLocale locale;
+        QString date = locale.formatDateTime(m_resetDate, MLocale::DateMedium, MLocale::TimeNone);
+        m_resetItem->setSubtitle(date);
+    } else {
         m_resetItem->setSubtitle(qtTrId(DataCounters::DefaultResetDate));
+    }
     updateTimers();
 }
 

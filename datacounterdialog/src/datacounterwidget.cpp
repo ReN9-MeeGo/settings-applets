@@ -55,12 +55,12 @@ void DataCounterWidget::initWidget()
         TRACE << "Initted already";
         return;
     }
-    m_containers[CounterContainer::Home] = new CounterContainer(CounterContainer::Home,
+    m_containers.insert(CounterContainer::Home, new CounterContainer(CounterContainer::Home,
         StorageKeys::HomeTxBytes, StorageKeys::HomeRxBytes, StorageKeys::HomePeriod,
-        StorageKeys::HomePeriodUi, StorageKeys::HomeLastReset, this);
-    m_containers[CounterContainer::Roaming] = new CounterContainer(CounterContainer::Roaming,
+        StorageKeys::HomePeriodUi, StorageKeys::HomeLastReset, this));
+    m_containers.insert(CounterContainer::Roaming, new CounterContainer(CounterContainer::Roaming,
         StorageKeys::RoamingTxBytes, StorageKeys::RoamingRxBytes, StorageKeys::RoamingPeriod,
-        StorageKeys::RoamingPeriodUi, StorageKeys::RoamingLastReset, this);
+        StorageKeys::RoamingPeriodUi, StorageKeys::RoamingLastReset, this));
     m_callTimers = new CallTimersContainer(this);
     m_policy->addItem(m_callTimers);
     QHashIterator<int, CounterContainer *> it(m_containers);
@@ -72,6 +72,7 @@ void DataCounterWidget::initWidget()
         m_policy->addItem(it.value());
     }
     m_policy->addItem(createSpacer(this));
+    retranslateUi();
 }
 
 void DataCounterWidget::initContainer(CounterContainer *container)
