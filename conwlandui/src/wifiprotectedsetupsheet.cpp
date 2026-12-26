@@ -52,6 +52,7 @@ public:
     MProgressIndicator *progress;
 };
 
+// NONMATCHING: the block for the push button method stands in another place.
 void WifiProtectedSetupSheet::done(bool result)
 {
     WifiProtectedSetupSheetPrivate *d = d_ptr;

@@ -30,6 +30,8 @@ WifiProtectedSetupProcess::~WifiProtectedSetupProcess()
 {
 }
 
+// NONMATCHING: the original tests i < pin.size() again when it reads pin[i]. With i != pin.size() in the loop
+// only three branch conditions differ (0.9907).
 void WifiProtectedSetupProcess::setMethod(WifiProtectedSetupProcess::Method method)
 {
     d_ptr->method = method;
@@ -38,7 +40,7 @@ void WifiProtectedSetupProcess::setMethod(WifiProtectedSetupProcess::Method meth
         QFile random("/dev/urandom");
         if (random.open(QIODevice::ReadOnly)) {
             pin = random.read(PinLength);
-            for (int i = 0; i != pin.size(); ++i) {
+            for (int i = 0; i < pin.size(); ++i) {
                 const char &digit = '0' + pin[i] % 10;
                 pin[i] = digit;
             }
