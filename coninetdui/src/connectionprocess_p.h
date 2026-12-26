@@ -1,18 +1,21 @@
 #ifndef CONNECTIONPROCESS_P_H
 #define CONNECTIONPROCESS_P_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QList>
 #include <QObject>
 #include <QString>
+#include <QTimer>
 #include <QVariant>
 #include "internetaccesspoint.h"
+#include "internetaccesspointfactory.h"
 
 namespace ConnUi {
 
 class ConnectionProcess;
+class ConnectionWatcher;
+class DBusDispatcher;
 class ScanResult;
+class ScanResultProvider;
 
 class ConnectionProcessPrivate : public QObject    // sizeof 0x60
 {
@@ -36,13 +39,25 @@ private slots:
     void scanTimeout();
 
 public:
-    void connect();    // ?
-    void appendIap(const InternetAccessPoint &);    // ?
-    void startConnecting();    // ?
-    void scanIap(const InternetAccessPoint &);    // ?
+    void connect();
+    void appendIap(const InternetAccessPoint &);
+    void startConnecting();
+    void scanIap(const InternetAccessPoint &);
 
 private:
-    // members: see notes
+    ConnectionProcess *q_ptr;
+    QList<InternetAccessPoint> iaps;
+    DBusDispatcher *dispatcher;
+    bool connecting;
+    int replies;
+    QList<QVariant> configurations;
+    bool temporary;
+    ConnectionWatcher *watcher;
+    QTimer watcherTimer;
+    QTimer *scanTimer;
+    InternetAccessPoint currentIap;
+    InternetAccessPointFactory factory;
+    ScanResultProvider *scanner;
 };
 
 }

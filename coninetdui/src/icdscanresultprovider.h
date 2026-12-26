@@ -1,12 +1,13 @@
 #ifndef ICDSCANRESULTPROVIDER_H
 #define ICDSCANRESULTPROVIDER_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QList>
 #include <QObject>
+#include <QSet>
 #include <QString>
+#include <QTimer>
 #include <QVariant>
+#include "dbusdispatcher.h"
 #include "scanresultprovider.h"
 
 namespace ConnUi {
@@ -19,20 +20,25 @@ public:
     IcdScanResultProvider(const QString &, QObject *);
     explicit IcdScanResultProvider(QObject *);
     virtual ~IcdScanResultProvider();
-    virtual void scanStarted();    // ?
-    virtual void scanStopped();    // ?
+
+protected:
+    virtual void scanStarted();
+    virtual void scanStopped();
 
 private slots:
     void signalReceived(const QString &interface, const QString &signal, const QList<QVariant> &args);
     void callReply(const QString &method, const QList<QVariant> &args, const QString &error);
     void scanTimeout();
 
-public:
-    void init();    // ?
-    void checkScanCompleted();    // ?
-
 private:
-    // members: see notes
+    void init();
+    void checkScanCompleted();
+
+    DBusDispatcher dispatcher;    // 0xc
+    QTimer timer;    // 0x18
+    QSet<QString> scannedTypes;    // 0x30
+    QSet<QString> completedTypes;    // 0x34
+    QString networkType;    // 0x38
 };
 
 }

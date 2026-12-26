@@ -1,9 +1,9 @@
 #ifndef INTERNETACCESSPOINT_P_H
 #define INTERNETACCESSPOINT_P_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
+#include <QHash>
 #include <QList>
+#include <QMap>
 #include <QString>
 #include <QVariant>
 
@@ -23,20 +23,25 @@ public:
 public:
     bool isAutoConnect() const;
     bool isKnown() const;
-    void name() const;    // ?
-    void type() const;    // ?
-    void priority() const;    // ?
-    void property(const QString &) const;    // ?
+    QString name() const;
+    QString type() const;
+    int priority() const;
+    QVariant property(const QString &) const;
     bool operator==(const InternetAccessPointPrivate &) const;
-    void disconnect();    // ?
-    void connect();    // ?
-    void properties() const;    // ?
-    void id() const;    // ?
+    void disconnect();
+    void connect();
+    QMap<QString, QVariant> properties() const;
+    QString id() const;
     void setProperty(const QString &, const QVariant &);
-    void deleteConfiguration();    // ?
+    bool deleteConfiguration();
 
-private:
-    // members: see notes
+    bool valid;    // 0x4
+    QList<QVariant> data;    // 0x8
+    QMap<QString, QVariant> defaults;    // 0xc
+    QHash<QString, QString> aliases;    // 0x10
+    QString iapId;    // 0x14
+    ConnectivitySettings *settings;    // 0x18
+    bool ownSettings;    // 0x1c
 };
 
 }

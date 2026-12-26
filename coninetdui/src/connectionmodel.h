@@ -1,18 +1,16 @@
 #ifndef CONNECTIONMODEL_H
 #define CONNECTIONMODEL_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QAbstractTableModel>
 #include <QModelIndex>
 #include <QObject>
 #include <QVariant>
 #include <Qt>
+#include "scanresult.h"
 
 namespace ConnUi {
 
 class InternetAccessPoint;
-class ScanResult;
 
 class ConnectionModelPrivate;
 
@@ -28,11 +26,11 @@ public:
     enum Status { Disconnected = 0, Connecting = 1, Connected = 2, Disconnecting = 3 };
 
 public:
-    explicit ConnectionModel(QObject *);
+    explicit ConnectionModel(QObject *parent = 0);
     virtual ~ConnectionModel();
     virtual int rowCount(const QModelIndex &parent = QModelIndex()) const;
-    virtual int columnCount(const QModelIndex &) const;
-    virtual QVariant data(const QModelIndex &, int) const;
+    virtual int columnCount(const QModelIndex &parent = QModelIndex()) const;
+    virtual QVariant data(const QModelIndex &, int role = Qt::DisplayRole) const;
     virtual QVariant headerData(int, Qt::Orientation, int) const;
 
 signals:
@@ -51,14 +49,15 @@ public slots:
     void removeRow(int idx);
 
 public:
-    void unsetActiveConnection(const ScanResult &, bool);    // ?
-    void connectionsAt(int) const;    // ?
+    void unsetActiveConnection(const ScanResult &, bool);
+    QList<ScanResult> connectionsAt(int row) const;
     void setActiveConnection(const ScanResult &, InternetAccessPoint &);
     bool isScanning() const;
-    void filterNewConnection(bool);    // ?
+    void filterNewConnection(bool);
 
 private:
-    ConnectionModelPrivate *d_ptr;
+    friend class ConnectionModelPrivate;
+    ConnectionModelPrivate *d_ptr;    // 0x8
 };
 
 }

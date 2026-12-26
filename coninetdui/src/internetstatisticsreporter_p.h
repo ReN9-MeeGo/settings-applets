@@ -1,15 +1,16 @@
 #ifndef INTERNETSTATISTICSREPORTER_P_H
 #define INTERNETSTATISTICSREPORTER_P_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QList>
 #include <QObject>
 #include <QString>
 #include <QVariant>
 
+class QTimer;
+
 namespace ConnUi {
 
+class DBusDispatcher;
 class InternetStatisticsReporter;
 
 class InternetStatisticsReporterPrivate : public QObject    // sizeof 0x14
@@ -30,7 +31,9 @@ private slots:
     void callReply(const QString &method, const QList<QVariant> &args, const QString &error);
 
 private:
-    // members: see notes
+    InternetStatisticsReporter *q_ptr;
+    DBusDispatcher *dispatcher;
+    QTimer *timer;
 };
 
 }

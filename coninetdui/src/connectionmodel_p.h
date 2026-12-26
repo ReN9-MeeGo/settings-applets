@@ -1,23 +1,29 @@
 #ifndef CONNECTIONMODEL_P_H
 #define CONNECTIONMODEL_P_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
+#include <radiostate.h>
+#include <QHash>
+#include <QList>
+#include <QMap>
 #include <QObject>
 #include <QString>
+#include <QStringList>
 #include "connectionmodel.h"
+#include "internetaccesspoint.h"
+#include "internetaccesspointfactory.h"
+#include "scanresult.h"
 
 namespace ConnUi {
 
-class InternetAccessPoint;
-class ScanResult;
+class ConnectionWatcher;
+class ScanResultProvider;
 
 class ConnectionModelPrivate : public QObject    // sizeof 0x5c
 {
     Q_OBJECT
 
 public:
-    enum Mode { Mode_0 };    // values unknown
+    enum Mode { AllConnections, FoundConnections, SavedConnections };
 
 public:
     explicit ConnectionModelPrivate(ConnectionModel &);
@@ -41,16 +47,32 @@ public slots:
     void internetEnabledChanged(bool enabled);
 
 public:
-    void changeConnectionsMode(ConnectionModelPrivate::Mode);    // ?
-    void addDefaultConnections();    // ?
+    void changeConnectionsMode(ConnectionModelPrivate::Mode);
+    void addDefaultConnections();
     void setIapStatus(const InternetAccessPoint &, ConnectionModel::Status);
-    void addScanResult(const ScanResult &);    // ?
-    void scanResultLessThan(const ScanResult &, const ScanResult &) const;    // ?
-    void addRelatedScanResult(const ScanResult &);    // ?
-    void removeScanResult(const ScanResult &);    // ?
+    void addScanResult(const ScanResult &);
+    bool scanResultLessThan(const ScanResult &, const ScanResult &) const;
+    bool addRelatedScanResult(const ScanResult &);
+    void removeScanResult(const ScanResult &);
 
-private:
-    // members: see notes
+    QStringList headers;    // 0x8
+    QList<ScanResult> results;
+    ScanResultProvider *settingsProvider;    // 0x10
+    ScanResultProvider *icdProvider;
+    ConnectionWatcher *watcher;
+    bool scanning;    // 0x1c
+    bool scanRequested;
+    bool paused;
+    InternetAccessPointFactory factory;    // 0x20
+    Mode mode;    // 0x2c
+    ConnectionModel *q_ptr;
+    QHash<ScanResult, int> statuses;    // 0x34
+    QMultiMap<ScanResult, ScanResult> relatedResults;    // results of the same service
+    bool connectionPending;    // 0x3c
+    bool newConnectionFiltered;
+    RadioState radioState;    // 0x40
+    ScanResult *activeResult;    // 0x4c
+    InternetAccessPoint activeAccessPoint;    // 0x50
 };
 
 }

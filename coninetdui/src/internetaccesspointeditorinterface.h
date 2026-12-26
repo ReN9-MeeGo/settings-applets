@@ -1,8 +1,6 @@
 #ifndef INTERNETACCESSPOINTEDITORINTERFACE_H
 #define INTERNETACCESSPOINTEDITORINTERFACE_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QString>
 #include <QList>
 #include <QObject>
@@ -34,9 +32,6 @@ signals:
 
 public slots:
     virtual void saveChanges() = 0;
-
-private:
-    // members: see notes
 };
 
 }

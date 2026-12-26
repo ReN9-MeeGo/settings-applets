@@ -1,8 +1,6 @@
 #ifndef CONNECTIONPROCESS_H
 #define CONNECTIONPROCESS_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QList>
 #include <QObject>
 #include <QString>
@@ -30,9 +28,10 @@ public slots:
     void start();
 
 public:
-    void addInternetAccessPoint(const InternetAccessPoint &);    // ?
+    void addInternetAccessPoint(const InternetAccessPoint &);
 
 private:
+    friend class ConnectionProcessPrivate;
     ConnectionProcessPrivate *d_ptr;
 };
 

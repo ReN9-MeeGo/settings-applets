@@ -1,13 +1,19 @@
 #ifndef INTERNETSETTINGSVIEW_P_H
 #define INTERNETSETTINGSVIEW_P_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QObject>
+
+class MButton;
+class MLinearLayoutPolicy;
 
 namespace ConnUi {
 
+class DrillDownItem;
+class InetSettingsModel;
 class InternetSettingsView;
+class OfflineMode;
+class SimpleCheckBoxLabel;
+class SwitchWlanOnConfirmation;
 
 class InternetSettingsViewPrivate : public QObject    // sizeof 0x34
 {
@@ -25,16 +31,28 @@ public slots:
     void offlineQueryfinished(int result);
 
 public:
-    void createAllowBackgroundConnectionsButton();    // ?
-    void createAllowBackgroundConnectionsRoamingButton();    // ?
-    void createInternetEnabledButton();    // ?
-    void createKnownNetworksButton();    // ?
-    void createDataCounterButton();    // ?
-    void createConnectToButton();    // ?
-    void createNewConnectionButton();    // ?
+    SimpleCheckBoxLabel *createAllowBackgroundConnectionsButton();
+    SimpleCheckBoxLabel *createAllowBackgroundConnectionsRoamingButton();
+    SimpleCheckBoxLabel *createInternetEnabledButton();
+    DrillDownItem *createKnownNetworksButton();
+    DrillDownItem *createDataCounterButton();
+    DrillDownItem *createConnectToButton();
+    DrillDownItem *createNewConnectionButton();
 
 private:
-    // members: see notes
+    friend class InternetSettingsView;
+
+    InternetSettingsView *q_ptr;
+    InetSettingsModel *model;
+    MButton *internetButton;
+    MButton *backgroundButton;
+    MButton *roamingButton;
+    SimpleCheckBoxLabel *roamingLabel;
+    MLinearLayoutPolicy *enabledPolicy;
+    MLinearLayoutPolicy *disabledPolicy;
+    bool ignoreToggle;
+    OfflineMode *offlineMode;
+    SwitchWlanOnConfirmation *confirmation;
 };
 
 }

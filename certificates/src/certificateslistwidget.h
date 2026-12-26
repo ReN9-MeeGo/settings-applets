@@ -1,14 +1,19 @@
 #ifndef CERTIFICATESLISTWIDGET_H
 #define CERTIFICATESLISTWIDGET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <DcpStylableWidget>
 #include <QModelIndex>
 #include <QString>
 
 class CertificateItem;
+class CertificatesFilterModel;
+class CertificatesList;
+class CertificatesModel;
+class MLabel;
 class MLayout;
+class MLinearLayoutPolicy;
+class MProgressIndicator;
+class MSeparator;
 class QGraphicsWidget;
 
 class CertificatesListWidget : public DcpStylableWidget    // sizeof 0x4c
@@ -31,22 +36,32 @@ private slots:
     void listItemSelected(const QModelIndex &mi);
 
 public:
-    void index(CertificateItem *);    // ?
-    void initWidget();    // ?
-    void spinnerPolicy(MLayout *);    // ?
-    void spinnerWidget();    // ?
-    void addCert(QModelIndex);    // ?
-    void removeCert(QModelIndex);    // ?
-    void listPolicy(MLayout *);    // ?
-    void emptyPolicy(MLayout *);    // ?
-    void titleLabelWidget(bool);    // ?
-    void emptyWidget();    // ?
-    void separatorWidget(const QString &);    // ?
-    void listWidget();    // ?
-    void gotoPage(int);    // ?
+    QModelIndex index(CertificateItem *);
+    void initWidget();
+    MLinearLayoutPolicy *spinnerPolicy(MLayout *);
+    MProgressIndicator *spinnerWidget();
+    void addCert(QModelIndex);
+    void removeCert(QModelIndex);
+    MLinearLayoutPolicy *listPolicy(MLayout *);
+    MLinearLayoutPolicy *emptyPolicy(MLayout *);
+    MLabel *titleLabelWidget(bool create = false);
+    MLabel *emptyWidget();
+    MSeparator *separatorWidget(const QString &);
+    CertificatesList *listWidget();
+    void gotoPage(int);
 
 private:
-    // members: see notes
+    MLayout *m_layout;
+    MLinearLayoutPolicy *m_spinnerPolicy;
+    MLinearLayoutPolicy *m_listPolicy;
+    MLinearLayoutPolicy *m_emptyPolicy;
+    MLabel *m_title;
+    void *m_unused;
+    CertificatesModel *m_model;
+    CertificatesFilterModel *m_filter;
+    CertificatesList *m_list;
+    int m_type;
+    MProgressIndicator *m_spinner;
 };
 
 #endif

@@ -1,42 +1,18 @@
 #ifndef CONNECTIONLIST_H
 #define CONNECTIONLIST_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
-#include <MAbstractCellCreator>
 #include <MList>
-#include <QModelIndex>
-#include <QString>
-#include "connectionlistitem.h"
+#include <QList>
 #include "internetaccesspoint.h"
+#include "scanresult.h"
 
-class MListItem;
 class MWidget;
-class MWidgetRecycler;
 class QAbstractProxyModel;
-class QItemSelectionModel;
 
 namespace ConnUi {
 
 class ConnectionListPrivate;
 class ConnectionModel;
-
-class ConnectionListCellCreator : public MAbstractCellCreator<ConnectionListItem>    // sizeof 0x28
-{
-
-public:
-    ConnectionListCellCreator(QItemSelectionModel *, ConnectionListPrivate *);
-    virtual ~ConnectionListCellCreator();
-    virtual MWidget *createCell(const QModelIndex &, MWidgetRecycler &) const;
-    virtual void updateCell(const QModelIndex &, MWidget *) const;    // ?
-
-public:
-    void createListItem(MWidgetRecycler &, const QString &) const;    // ?
-    void updateListItemMode(const QModelIndex &, MListItem *) const;    // ?
-
-private:
-    // members: see notes
-};
 
 class ConnectionList : public MList    // sizeof 0x20
 {
@@ -67,7 +43,7 @@ public slots:
 public:
     void setConnectionModel(ConnectionModel *model, QAbstractProxyModel *proxyModel = 0);
     QList<InternetAccessPoint> selectedInternetAccessPoints();
-    void selectedScanResults() const;    // ?
+    QList<ScanResult> selectedScanResults() const;
     void setEditActionEnabled(bool);
     void setConnectActionEnabled(bool);
     void setForgetActionEnabled(bool);
@@ -85,7 +61,8 @@ public:
     bool isEditActionEnabled() const;
 
 private:
-    ConnectionListPrivate *d_ptr;
+    friend class ConnectionListPrivate;
+    ConnectionListPrivate *d_ptr;    // 0x1c
 };
 
 }

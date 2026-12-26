@@ -1,12 +1,15 @@
 #ifndef INETSETTINGSMODEL_P_H
 #define INETSETTINGSMODEL_P_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
+#include <radiostate.h>
+#include <QList>
 #include <QObject>
 #include <QString>
 
 namespace ConnUi {
+
+class ConnectivitySettings;
+class InetSettingsModel;
 
 class InetSettingsModelPrivate : public QObject    // sizeof 0x20
 {
@@ -21,7 +24,14 @@ public slots:
     void internetEnabledChanged(bool enabled);
 
 private:
-    // members: see notes
+    friend class InetSettingsModel;
+    static int refCount;
+    static InetSettingsModelPrivate *globalInstance;
+
+    ConnectivitySettings *networkSettings;
+    ConnectivitySettings *wlanSettings;
+    QList<InetSettingsModel *> models;
+    RadioState wlanState;
 };
 
 }
