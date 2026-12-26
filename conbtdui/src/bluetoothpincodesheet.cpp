@@ -136,6 +136,7 @@ QString BluetoothPinCodeSheet::pinCode() const
     return toLatinDigits(d_ptr->pinCodeEdit->text());
 }
 
+// NONMATCHING: three spill slots in another order (bisim equal)
 void BluetoothPinCodeSheet::setPinCode(const QString &pinCode)
 {
     d_ptr->pinCodeEdit->setText(toLocalizedDigits(pinCode));

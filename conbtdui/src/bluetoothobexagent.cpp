@@ -41,6 +41,7 @@ BluetoothObexAgentPrivate::~BluetoothObexAgentPrivate()
     }
 }
 
+// NONMATCHING: block order (bisim equal)
 void BluetoothObexAgentPrivate::obexServiceRegistered(const QString &service)
 {
     if (service == "org.openobex") {

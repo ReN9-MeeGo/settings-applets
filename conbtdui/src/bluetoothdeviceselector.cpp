@@ -49,6 +49,7 @@ void BluetoothDeviceSelectorPrivate::bluetoothOnDialogAccepted()
     }
 }
 
+// NONMATCHING: registers in the service class loop (bisim equal)
 void BluetoothDeviceSelectorPrivate::processRequest()
 {
     QString majorClass = request[0].toString();

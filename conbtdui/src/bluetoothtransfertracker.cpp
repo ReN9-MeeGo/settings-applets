@@ -171,6 +171,7 @@ BluetoothTransferTracker::State BluetoothTransferTracker::transferState(const QS
     return d_ptr->states[file];
 }
 
+// NONMATCHING: block order (bisim equal)
 void BluetoothTransferTrackerPrivate::updateTransferIcon(const QString &fileName, const QString &mimeType)
 {
     const QStringList parts = mimeType.toLower().split("/");

@@ -5,6 +5,7 @@
 
 namespace ConnUi {
 
+// NONMATCHING: block order (bisim equal)
 QVariant BluetoothDeviceUiModel::data(const QModelIndex &proxyIndex, int role) const
 {
     Q_D(const BluetoothDeviceUiModel);

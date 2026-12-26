@@ -21,6 +21,7 @@
 
 namespace ConnUi {
 
+// NONMATCHING: registers and block order (bisim equal)
 MWidget *BluetoothDeviceListCellCreator::createCell(const QModelIndex &index, MWidgetRecycler &recycler) const
 {
     if (!index.isValid()) {
@@ -131,6 +132,7 @@ void BluetoothDeviceList::setBluetoothDeviceModel(BluetoothDeviceModel *model)
     }
 }
 
+// NONMATCHING: the !blocked test is computed twice instead of once (bisim equal)
 void BluetoothDeviceListPrivate::deviceLongTapped(const QModelIndex &proxyIndex, const QPointF &position)
 {
     QList<QAction *> actions = list->actions();
@@ -188,6 +190,7 @@ void BluetoothDeviceListPrivate::deviceLongTapped(const QModelIndex &proxyIndex,
     }
 }
 
+// NONMATCHING: registers (bisim equal)
 void BluetoothDeviceListCellCreator::updateCell(const QModelIndex &index, MWidget *cell) const
 {
     if (!index.isValid()) {
