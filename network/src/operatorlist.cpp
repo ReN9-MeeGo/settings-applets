@@ -146,7 +146,7 @@ bool OperatorList::setSpinner(bool on, int row)
     if (!index.isValid())
         return false;
     QVariant value = index.data();
-    const QStringList data = value.value<QStringList>();
+    QStringList data = value.value<QStringList>();
     if (on)
         data[2] = "spin now!";
     else
