@@ -83,22 +83,23 @@ void WpaEapSheetPrivate::propertyChanged(const QString &property)
 void WpaEapSheetPrivate::createTypeWidgets()
 {
     QString type = eap.valueToType(manager->propertyValue("EAP_default_type").toInt());
-    if (type != WlanWpaEap::TypeTls) {
-        QStringList methods = eap.methods(type);
-        QStringList names = eap.methodNames(methods);
-        QVariantList values = eap.methodValues(methods);
-        if (values.size() > 0) {
-            int current = manager->propertyValue("PEAP_tunneled_eap_type").toInt();
-            if (!values.contains(current)) {
-                manager->setPropertyValue("PEAP_tunneled_eap_type", values[values.size() - 1]);
-            }
-            MWidget *editor = manager->createEditor("PEAP_tunneled_eap_type", names, values);
-            MComboBox *comboBox = qobject_cast<MComboBox *>(editor);
-            comboBox->setTitle(qtTrId("qtn_conn_eap_method"));
-            addWidget(editor);
-        }
-        createMethodWidgets();
+    if (type == WlanWpaEap::TypeTls) {
+        return;
     }
+    QStringList methods = eap.methods(type);
+    QStringList names = eap.methodNames(methods);
+    QVariantList values = eap.methodValues(methods);
+    if (values.size() > 0) {
+        int current = manager->propertyValue("PEAP_tunneled_eap_type").toInt();
+        if (!values.contains(current)) {
+            manager->setPropertyValue("PEAP_tunneled_eap_type", values[values.size() - 1]);
+        }
+        MWidget *editor = manager->createEditor("PEAP_tunneled_eap_type", names, values);
+        MComboBox *comboBox = qobject_cast<MComboBox *>(editor);
+        comboBox->setTitle(qtTrId("qtn_conn_eap_method"));
+        addWidget(editor);
+    }
+    createMethodWidgets();
 }
 
 void WpaEapSheetPrivate::createMethodWidgets()
