@@ -15,7 +15,7 @@ class ConnectionListItem : public MListItem    // sizeof 0x20
     Q_OBJECT
 
 public:
-    explicit ConnectionListItem(QGraphicsItem *);
+    explicit ConnectionListItem(QGraphicsItem *parent = 0);
     ConnectionListItem(const QString &, QGraphicsItem *);
     virtual ~ConnectionListItem();
 
