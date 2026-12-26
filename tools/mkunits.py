@@ -31,6 +31,13 @@ if getattr(project, 'UNITS_END', None):
     addrs = [a for a in addrs if a < text_end]
 
 
+NS = project.V.get('NAMESPACE')     # units are named without the namespace of the target
+
+
+def bare(c):
+    return c[len(NS) + 2:] if NS and c.startswith(NS + '::') else c
+
+
 STRONG = {'export', 'vtable', 'vtable-thunk', 'vtable-new', 'vtable-dtor', 'moc-slot', 'moc-signal',
           'moc-method', 'signal', 'Q_FUNC_INFO', 'manual'}
 
@@ -40,7 +47,7 @@ def owner(f):
     c = f.get('class')
     if not c or is_foreign(c) or not STRONG & set(f.get('evidence', [])):
         return None
-    c = c.split('::')[0]
+    c = bare(c).split('::')[0]
     return FILE.get(c, c)
 
 
@@ -122,7 +129,7 @@ if moc_start:
         if a >= moc_start and a < getattr(project, 'MOC_END', text_end) and F[a]['name'].endswith('10metaObjectEv'):
             cls = F[a].get('class') or F[a]['demangled'].split('::metaObject')[0]
             if cls not in MERGE:
-                units.append(('moc_' + MOCNAME.get(cls, cls.replace('::', '_').lower()), a))
+                units.append(('moc_' + MOCNAME.get(cls, bare(cls).replace('::', '_').lower()), a))
 # mgen units: one per model/style header between the sources and the moc files. Each starts
 # right after the last function (creator or ...Data destructor) of the one before.
 if getattr(project, 'GEN_START', None):
