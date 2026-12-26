@@ -1,14 +1,14 @@
 #ifndef BLUETOOTHCONNECTIONMANAGER_H
 #define BLUETOOTHCONNECTIONMANAGER_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QObject>
 #include <QString>
 
 namespace ConnUi {
 
 class BluetoothDevice;
+
+class BluetoothConnectionManagerPrivate;
 
 class BluetoothConnectionManager : public QObject    // sizeof 0xc
 {
@@ -32,11 +32,12 @@ public:
     void isAudioConnected();    // ?
     bool isConnectable() const;
     void isConnectable(const BluetoothDevice &);    // ?
-    void shouldAutoConnect() const;    // ?
+    bool shouldAutoConnect() const;
     void device() const;    // ?
 
 private:
-    // members: see notes
+    Q_DECLARE_PRIVATE(BluetoothConnectionManager)
+    BluetoothConnectionManagerPrivate *d_ptr;    // 0x8
 };
 
 }

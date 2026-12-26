@@ -1,8 +1,6 @@
 #ifndef BLUETOOTHPAIRINGPROCESS_H
 #define BLUETOOTHPAIRINGPROCESS_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QObject>
 #include <QString>
 
@@ -24,7 +22,7 @@ class BluetoothPairingProcess : public QObject    // sizeof 0xc
     Q_PROPERTY(QString pinCode READ pinCode WRITE setPinCode)
 
 public:
-    explicit BluetoothPairingProcess(QObject *);
+    explicit BluetoothPairingProcess(QObject *parent = 0);
     virtual ~BluetoothPairingProcess();
 
 signals:
@@ -36,7 +34,7 @@ public slots:
 
 public:
     void setPinCode(const QString &);
-    void error() const;    // ?
+    QString error() const;
     void setDialogServer(ConnectivityDialogServerInterface *);
     bool isIgnoreLegacyPairing() const;
     void setIgnoreLegacyPairing(bool);
@@ -51,8 +49,9 @@ public:
     bool isFinished() const;
 
 private:
+    friend class BluetoothPairingProcessHandler;
     Q_DECLARE_PRIVATE(BluetoothPairingProcess)
-    BluetoothPairingProcessPrivate *d_ptr;
+    BluetoothPairingProcessPrivate *d_ptr;    // 0x8
 };
 
 }
