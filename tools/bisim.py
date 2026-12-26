@@ -12,7 +12,8 @@ them is kept, until nothing changes. So a clean run covers every path, landing p
                then compared at every call that gets its address
   -qBASE,N     N QVariants of 4 words, the last one at BASE
   -mN          self-test: change word N of our function first, the result should be DIFFERENT
-  -xNAME=N     NAME (part of the demangled name) uses N argument words, a hidden return pointer included
+  -xNAME=N     NAME (part of the demangled name) uses N argument words, a hidden return pointer included;
+               for a virtual call NAME is a part of the term that is printed after 'virtual'
 Needs capstone. Not modelled: exceptions from anything but calls, other threads."""
 import collections, os, re, struct, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -703,7 +704,7 @@ def walk():
         if (n is None) != (f[1] is None) or n != f[1] or link != f[3]: problem('call', here, n and DN.get(n, n), f[1] and DN.get(f[1], f[1])); continue
         if t is not None and not eq(t, f[2]): problem('virtual call', here, show(t), show(f[2])); continue
         cname = DN.get(n, n) if n else 'virtual ' + show(t)
-        k, sure = nargs(n) if n else (4, False)
+        k, sure = nargs(n) if n else next(((v, 'x') for p, v in NARG if p in cname), (4, False))
         # a returned object is a hidden first argument and the names do not tell: with an object in r0
         # one more register counts. -xNAME=N says how many there really are
         if sure != 'x' and TAB[a.get('r0')][0] == TAB[b.get('r0')][0] == 'S': k += 1
