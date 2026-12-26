@@ -244,6 +244,19 @@ void BluetoothDevice::setBlocked(bool blocked)
     d_ptr->setProperty("Blocked", blocked);
 }
 
+BluetoothDevicePrivate::~BluetoothDevicePrivate()
+{
+    if (interface) {
+        interface->connection().disconnect(interface->service(), interface->path(), interface->interface(),
+                                           "PropertyChanged", this, SLOT(propertyChanged(QString, QDBusVariant)));
+        delete interface;
+    }
+    deviceCount--;
+    if (deviceCount <= 0) {
+        rssiTable.clear();
+    }
+}
+
 void BluetoothDevicePrivate::setProperty(const QString &name, const QVariant &value)
 {
     if (interface) {
@@ -264,6 +277,11 @@ BluetoothDevice::BluetoothDevice(const QDBusObjectPath &path, QObject *parent)
     d_ptr->addParent(this);
 }
 
+void BluetoothDevice::disconnect()
+{
+    d_ptr->interface->asyncCall("Disconnect");
+}
+
 BluetoothDevicePrivate::BluetoothDevicePrivate(const QDBusObjectPath &path)
     : propertiesValid(false),
       interface(new QDBusInterface("org.bluez", path.path(), "org.bluez.Device", QDBusConnection::systemBus()))
@@ -275,24 +293,6 @@ BluetoothDevicePrivate::BluetoothDevicePrivate(const QDBusObjectPath &path)
     }
     interface->connection().connect(interface->service(), interface->path(), interface->interface(),
                                     "PropertyChanged", this, SLOT(propertyChanged(QString, QDBusVariant)));
-}
-
-BluetoothDevicePrivate::~BluetoothDevicePrivate()
-{
-    if (interface) {
-        interface->connection().disconnect(interface->service(), interface->path(), interface->interface(),
-                                           "PropertyChanged", this, SLOT(propertyChanged(QString, QDBusVariant)));
-        delete interface;
-    }
-    deviceCount--;
-    if (deviceCount <= 0) {
-        rssiTable.clear();
-    }
-}
-
-void BluetoothDevice::disconnect()
-{
-    d_ptr->interface->asyncCall("Disconnect");
 }
 
 BluetoothDevicePrivate::BluetoothDevicePrivate(const QVariantMap &properties)

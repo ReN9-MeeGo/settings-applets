@@ -43,6 +43,10 @@ BluetoothDeviceSelectionSheet::BluetoothDeviceSelectionSheet(BluetoothAdapter *a
     createContent();
 }
 
+BluetoothDeviceSelectionSheetPrivate::~BluetoothDeviceSelectionSheetPrivate()
+{
+}
+
 void BluetoothDeviceSelectionSheet::createContent()
 {
     Q_D(BluetoothDeviceSelectionSheet);
@@ -71,10 +75,6 @@ void BluetoothDeviceSelectionSheet::createContent()
     label->setWordWrap(true);
     d->pendingPolicy->addItem(label);
     setContent(new DialogHelperWidget(widget));
-}
-
-BluetoothDeviceSelectionSheetPrivate::~BluetoothDeviceSelectionSheetPrivate()
-{
 }
 
 BluetoothDeviceSelectionSheetPrivate::BluetoothDeviceSelectionSheetPrivate(BluetoothDeviceSelectionSheet *sheet,
@@ -106,24 +106,6 @@ void BluetoothDeviceSelectionSheet::exitDisplayEvent()
     d_ptr->updateDiscovery();
 }
 
-void BluetoothDeviceSelectionSheet::setPending(bool pending)
-{
-    Q_D(BluetoothDeviceSelectionSheet);
-    if (pending) {
-        if (isPending()) {
-            return;
-        }
-        d->pendingPolicy->activate();
-    } else {
-        if (!isPending()) {
-            return;
-        }
-        d->normalPolicy->activate();
-    }
-    setProgressIndicatorVisible(pending);
-    d->updateDiscovery();
-}
-
 void BluetoothDeviceSelectionSheetPrivate::updateDiscovery()
 {
     Q_Q(BluetoothDeviceSelectionSheet);
@@ -144,6 +126,24 @@ void BluetoothDeviceSelectionSheetPrivate::updateDiscovery()
         adapter->stopDiscovery();
         discovering = false;
     }
+}
+
+void BluetoothDeviceSelectionSheet::setPending(bool pending)
+{
+    Q_D(BluetoothDeviceSelectionSheet);
+    if (pending) {
+        if (isPending()) {
+            return;
+        }
+        d->pendingPolicy->activate();
+    } else {
+        if (!isPending()) {
+            return;
+        }
+        d->normalPolicy->activate();
+    }
+    setProgressIndicatorVisible(pending);
+    d->updateDiscovery();
 }
 
 void BluetoothDeviceSelectionSheetPrivate::deviceSelectedFromList(const BluetoothDevice &)
