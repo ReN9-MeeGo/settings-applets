@@ -59,7 +59,7 @@ InternetAccessPoint InternetAccessPointFactory::create(const ScanResult &result)
                 QHash<QString, QVariant> defaults;
                 defaults[ConnectionProperties::Ipv4AddressType] = ConnectionProperties::Ipv4AutoAddressValue;
                 defaults[ConnectionProperties::ProxyType] = ConnectionProperties::NoProxyValue;
-                foreach (const QString &key, defaults.keys()) {
+                foreach (QString key, defaults.keys()) {
                     if (!accessPoint.property(key).isValid()) {
                         accessPoint.setProperty(key, defaults[key]);
                     }
@@ -76,12 +76,12 @@ InternetAccessPointFactory::InternetAccessPointFactory(QObject *parent)
     : QObject(parent),
       d_ptr(sharedPrivate)
 {
-    if (d_ptr) {
-        factoryCount++;
-    } else {
+    if (!d_ptr) {
         factoryCount = 1;
         sharedPrivate = new InternetAccessPointFactoryPrivate(0);
         d_ptr = sharedPrivate;
+    } else {
+        factoryCount++;
     }
 }
 
@@ -96,7 +96,7 @@ InternetAccessPointFactoryPrivate::InternetAccessPointFactoryPrivate(QObject *pa
 void InternetAccessPointFactoryPrivate::loadTypes()
 {
     QDir directory(PLUGIN_DIRECTORY);
-    foreach (const QString &fileName, directory.entryList(QDir::Files)) {
+    foreach (QString fileName, directory.entryList(QDir::Files)) {
         QPluginLoader loader(directory.absoluteFilePath(fileName));
         QObject *plugin = loader.instance();
         if (plugin) {
@@ -118,41 +118,26 @@ QString InternetAccessPointFactory::dataImageName(const QList<QVariant> &data, i
     if (!serviceType.isEmpty() && !serviceId.isEmpty()) {
         return d_ptr->serviceHandler->iconName(serviceType, serviceId);
     }
-    QList<InternetAccessPointTypeInterface *> types = result.networkType().isEmpty()
-        ? QList<InternetAccessPointTypeInterface *>()
-        : d_ptr->types.values(result.networkType());
+    QList<InternetAccessPointTypeInterface *> types = !result.networkType().isEmpty()
+        ? d_ptr->types.values(result.networkType())
+        : QList<InternetAccessPointTypeInterface *>();
     if (types.isEmpty()) {
         qWarning("dataImageName(): No plugin to handle IAP type '%s'", result.networkType().toUtf8().constData());
-    } else {
-        foreach (InternetAccessPointTypeInterface *type, types) {
-            QString imageName = type->bearerImageName(data, signalStrength);
-            if (imageName.length() > 0) {
-                return imageName;
-            }
-        }
-        qWarning("Plugins could not provide image bearer image name for data");
+        return QString("");
     }
+    foreach (InternetAccessPointTypeInterface *type, types) {
+        QString imageName = type->bearerImageName(data, signalStrength);
+        if (imageName.length() > 0) {
+            return imageName;
+        }
+    }
+    qWarning("Plugins could not provide image bearer image name for data");
     return QString("");
 }
 
 void InternetAccessPointFactory::restoreBackup(const QString &id)
 {
-    ConnectivitySettings settings(ConnectivitySettings::Connection, id);
-    QStringList keys = settings.getAllKeys();
-    QString backupId = BACKUP_PREFIX + id;
-    ConnectivitySettings backup(ConnectivitySettings::General, backupId);
-    QStringList backupKeys = backup.getAllKeys();
-    if (!backupKeys.isEmpty()) {
-        foreach (const QString &key, keys) {
-            if (!backupKeys.contains(key)) {
-                settings.set(key, QVariant());
-            }
-        }
-        foreach (const QString &key, backupKeys) {
-            settings.set(key, backup.get(key));
-        }
-        settings.set("autoconnect", QVariant(false));
-    }
+ConnectivitySettings settings(ConnectivitySettings::Connection, id); QStringList keys = settings.getAllKeys(); QString backupId = BACKUP_PREFIX + id; ConnectivitySettings backup(ConnectivitySettings::General, backupId); QStringList backupKeys = backup.getAllKeys(); if (backupKeys.isEmpty()) return; foreach (QString key, keys) { if (!backupKeys.contains(key)) { settings.set(key, QVariant()); } } foreach (QString key, backupKeys) { settings.set(key, backup.get(key)); } settings.set("autoconnect", QVariant(false));
 }
 
 void InternetAccessPointFactory::launchEditor(const InternetAccessPoint &accessPoint) const
@@ -161,29 +146,29 @@ void InternetAccessPointFactory::launchEditor(const InternetAccessPoint &accessP
         return;
     }
     QDBusConnectionInterface *bus = QDBusConnection::sessionBus().interface();
-    if (bus->isServiceRegistered(InternetAccessPointFactoryPrivate::internetSettingsService)) {
+    if (!bus->isServiceRegistered(InternetAccessPointFactoryPrivate::internetSettingsService)) {
+        if (bus->isServiceRegistered(CONTROL_PANEL_SERVICE)) {
+            bus->startService(CONTROL_PANEL_SERVICE);
+        }
+        QDBusInterface interface(CONTROL_PANEL_SERVICE, "/", CONTROL_PANEL_INTERFACE, QDBusConnection::sessionBus());
+        if (!d_ptr->serviceWatcher) {
+            d_ptr->serviceWatcher = new QDBusServiceWatcher(InternetAccessPointFactoryPrivate::internetSettingsService,
+                                                            QDBusConnection::sessionBus(),
+                                                            QDBusServiceWatcher::WatchForOwnerChange,
+                                                            d_ptr->serviceWatcher);
+            connect(d_ptr->serviceWatcher, SIGNAL(serviceRegistered(QString)),
+                    d_ptr, SLOT(serviceRegistered(QString)));
+        }
+        QDBusReply<bool> reply = interface.call("appletPage", "Internet");
+        if (!reply.isValid()) {
+            qWarning("Unable to open Internet applet in System Settings: %s, %s",
+                     reply.error().name().toUtf8().constData(), reply.error().message().toUtf8().constData());
+            return;
+        }
         d_ptr->pendingAccessPoint = accessPoint;
-        d_ptr->serviceRegistered(InternetAccessPointFactoryPrivate::internetSettingsService);
-        return;
-    }
-    if (bus->isServiceRegistered(CONTROL_PANEL_SERVICE)) {
-        bus->startService(CONTROL_PANEL_SERVICE);
-    }
-    QDBusInterface interface(CONTROL_PANEL_SERVICE, "/", CONTROL_PANEL_INTERFACE, QDBusConnection::sessionBus());
-    if (!d_ptr->serviceWatcher) {
-        d_ptr->serviceWatcher = new QDBusServiceWatcher(InternetAccessPointFactoryPrivate::internetSettingsService,
-                                                        QDBusConnection::sessionBus(),
-                                                        QDBusServiceWatcher::WatchForOwnerChange,
-                                                        d_ptr->serviceWatcher);
-        connect(d_ptr->serviceWatcher, SIGNAL(serviceRegistered(QString)),
-                d_ptr, SLOT(serviceRegistered(QString)));
-    }
-    QDBusReply<bool> reply = interface.call("appletPage", "Internet");
-    if (!reply.isValid()) {
-        qWarning("Unable to open Internet applet in System Settings: %s, %s",
-                 reply.error().name().toUtf8().constData(), reply.error().message().toUtf8().constData());
     } else {
         d_ptr->pendingAccessPoint = accessPoint;
+        d_ptr->serviceRegistered(InternetAccessPointFactoryPrivate::internetSettingsService);
     }
 }
 
@@ -199,7 +184,7 @@ void InternetAccessPointFactoryPrivate::serviceRegistered(const QString &service
         serviceWatcher->deleteLater();
         serviceWatcher = 0;
     }
-    QDBusInterface interface(internetSettingsService, "/internetsettings", internetSettingsService,
+    QDBusInterface interface(internetSettingsService, QString("/internetsettings"), internetSettingsService,
                              QDBusConnection::sessionBus());
     if (!interface.isValid()) {
         qWarning("Internet settings interface not found!");
@@ -218,7 +203,7 @@ void InternetAccessPointFactory::getAccessPoints(QList<InternetAccessPoint> &acc
 {
     ConnectivitySettings settings(ConnectivitySettings::Connection);
     QStringList ids = settings.getAllIds();
-    foreach (const QString &id, ids) {
+    foreach (QString id, ids) {
         accessPoints.append(create(id));
     }
 }
@@ -241,31 +226,31 @@ void InternetAccessPointFactoryPrivate::registerNewInternetAccessPoint(InternetA
         return;
     }
     QList<InternetAccessPointTypeInterface *> handlers = types.values(accessPoint->type());
-    if (handlers.isEmpty()) {
-        qWarning("No plugin to intialize IAP type '%s'", accessPoint->type().toUtf8().data());
-    } else {
+    if (!handlers.isEmpty()) {
         foreach (InternetAccessPointTypeInterface *type, handlers) {
             if (type->initializeInternetAccessPoint(accessPoint)) {
                 break;
             }
         }
+    } else {
+        qWarning("No plugin to intialize IAP type '%s'", accessPoint->type().toUtf8().data());
     }
 }
 
 QString InternetAccessPointFactory::dataSecurityImageName(const QList<QVariant> &data) const
 {
     ScanResult result(data);
-    QList<InternetAccessPointTypeInterface *> types = result.networkType().isEmpty()
-        ? QList<InternetAccessPointTypeInterface *>()
-        : d_ptr->types.values(result.networkType());
+    QList<InternetAccessPointTypeInterface *> types = !result.networkType().isEmpty()
+        ? d_ptr->types.values(result.networkType())
+        : QList<InternetAccessPointTypeInterface *>();
     if (types.isEmpty()) {
         qWarning("dataImageName(): No plugin to handle IAP type '%s'", result.networkType().toUtf8().constData());
-    } else {
-        foreach (InternetAccessPointTypeInterface *type, types) {
-            QString imageName = type->securityImageName(data);
-            if (imageName.length() > 0) {
-                return imageName;
-            }
+        return QString("");
+    }
+    foreach (InternetAccessPointTypeInterface *type, types) {
+        QString imageName = type->securityImageName(data);
+        if (imageName.length() > 0) {
+            return imageName;
         }
     }
     return QString("");
@@ -274,16 +259,16 @@ QString InternetAccessPointFactory::dataSecurityImageName(const QList<QVariant> 
 bool InternetAccessPointFactory::configureForConnection(InternetAccessPoint *accessPoint) const
 {
     QList<InternetAccessPointTypeInterface *> types = d_ptr->types.values(accessPoint->type());
-    if (types.isEmpty()) {
-        qWarning("No plugin to configure IAP type '%s' for connection", accessPoint->type().toUtf8().constData());
-        return true;
-    }
-    foreach (InternetAccessPointTypeInterface *type, types) {
-        if (type->configureForConnection(accessPoint)) {
-            return true;
+    if (!types.isEmpty()) {
+        foreach (InternetAccessPointTypeInterface *type, types) {
+            if (type->configureForConnection(accessPoint)) {
+                return true;
+            }
         }
+        return false;
     }
-    return false;
+    qWarning("No plugin to configure IAP type '%s' for connection", accessPoint->type().toUtf8().constData());
+    return true;
 }
 
 ScanResult InternetAccessPointFactory::filterScanResult(const ScanResult &result) const
@@ -329,7 +314,7 @@ void InternetAccessPointFactory::createBackup(const QString &id)
     QString backupId = BACKUP_PREFIX + id;
     ConnectivitySettings backup(ConnectivitySettings::General, backupId);
     QStringList keys = settings.getAllKeys();
-    foreach (const QString &key, keys) {
+    foreach (QString key, keys) {
         backup.set(key, settings.get(key));
     }
 }
@@ -358,7 +343,7 @@ void InternetAccessPointFactory::addType(InternetAccessPointTypeInterface *type)
 void InternetAccessPointFactoryPrivate::addType(InternetAccessPointTypeInterface *type)
 {
     QStringList names = type->types();
-    foreach (const QString &name, names) {
+    foreach (QString name, names) {
         types.insertMulti(name, type);
     }
 }
@@ -376,8 +361,10 @@ QList<InternetAccessPoint> InternetAccessPointFactory::defaultConnections() cons
 InternetAccessPointFactory::~InternetAccessPointFactory()
 {
     if (--factoryCount <= 0) {
-        delete sharedPrivate;
-        sharedPrivate = 0;
+        if (sharedPrivate) {
+            delete sharedPrivate;
+            sharedPrivate = 0;
+        }
         factoryCount = 0;
     }
     d_ptr = 0;
