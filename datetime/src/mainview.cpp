@@ -153,12 +153,6 @@ void MainView::datetimeChangedSlot()
     updateDateText();
 }
 
-void MainView::timeFormatCBoxActivatedSlot(int idx)
-{
-    Settings::instance()->setTimeFormat(idx == 0 ? TimeFormat12 : TimeFormat24);
-    updateTimeText();
-}
-
 void MainView::updateTimeText()
 {
     QDateTime now = QDateTime::currentDateTime();
@@ -166,14 +160,17 @@ void MainView::updateTimeText()
     setupItem(timeButton, qtTrId(QtnCommSettingsTime), text);
 }
 
-void MainView::updateDateText()
+bool MainView::back()
 {
-    QDateTime now = QDateTime::currentDateTime();
-    QString text = locale->formatDateTime(now, MLocale::DateFull, MLocale::TimeNone);
-    if (!text.isEmpty()) {
-        text.replace(0, 1, text[0].toUpper());
-    }
-    setupItem(dateButton, qtTrId(QtnCommSettingsDate), text);
+    bool result = DcpStylableWidget::back();
+    emit refererToChangeWidget(View::None);
+    return result;
+}
+
+void MainView::setupItem(DrillListItem *item, QString title, QString subtitle)
+{
+    item->setTitle(title);
+    item->setSubtitle(subtitle);
 }
 
 void MainView::updateTimeFormatText()
@@ -200,6 +197,22 @@ void MainView::updateTimeFormatText()
     }
 }
 
+void MainView::updateDateText()
+{
+    QDateTime now = QDateTime::currentDateTime();
+    QString text = locale->formatDateTime(now, MLocale::DateFull, MLocale::TimeNone);
+    if (!text.isEmpty()) {
+        text.replace(0, 1, text[0].toUpper());
+    }
+    setupItem(dateButton, qtTrId(QtnCommSettingsDate), text);
+}
+
+void MainView::timeFormatCBoxActivatedSlot(int idx)
+{
+    Settings::instance()->setTimeFormat(idx == 0 ? TimeFormat12 : TimeFormat24);
+    updateTimeText();
+}
+
 void MainView::updateClockTypeText()
 {
     clockTypeCBox->setTitle(qtTrId(QtnDateClockType));
@@ -217,19 +230,6 @@ void MainView::updateClockTypeText()
         clockTypeCBox->setCurrentIndex(-1);
         break;
     }
-}
-
-bool MainView::back()
-{
-    bool result = DcpStylableWidget::back();
-    emit refererToChangeWidget(View::None);
-    return result;
-}
-
-void MainView::setupItem(DrillListItem *item, QString title, QString subtitle)
-{
-    item->setTitle(title);
-    item->setSubtitle(subtitle);
 }
 
 void MainView::updateAutoUpdateSwitch()
