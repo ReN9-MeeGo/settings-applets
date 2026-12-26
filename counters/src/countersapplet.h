@@ -7,7 +7,6 @@
 #include <QString>
 #include <QVector>
 
-class CountersBrief;
 class DataCounterWidget;
 class DcpBrief;
 class DcpWidget;
@@ -28,7 +27,7 @@ public:
 
 private:
     QPointer<DataCounterWidget> m_widget;    // 0xc
-    CountersBrief *m_brief;                  // 0x10
+    DcpBrief *m_brief;                       // 0x10
 };
 
 #endif

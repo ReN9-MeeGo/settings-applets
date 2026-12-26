@@ -36,9 +36,9 @@ public:
     virtual DcpBrief *constructBrief(int partId);
 
 private:
-    QPointer<NetworkWidget> m_networkWidget;        // 0xc
-    QPointer<SelectionWidget> m_selectionWidget;    // 0x10
-    QPointer<DataCounterWidget> m_counterWidget;    // 0x14
+    QPointer<DcpWidget> m_networkWidget;      // 0xc
+    QPointer<DcpWidget> m_selectionWidget;    // 0x10
+    QPointer<DcpWidget> m_counterWidget;    // 0x14
 };
 
 #endif
