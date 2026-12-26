@@ -31,7 +31,7 @@ QGraphicsLayout *DrillListItem::createLayout()
     QGraphicsWidget *spacer = new QGraphicsWidget;
     spacer->setContentsMargins(0, 0, 0, 0);
     spacer->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
-    layout->addItem(spacer, 2, 0);
+    layout->addItem(spacer, 2, 0, 1, 1);
 
     arrow = new MImageWidget("icon-m-common-drilldown-arrow-inverse");
     arrow->setStyleName("CommonDrillDownIcon");
@@ -43,7 +43,7 @@ void DrillListItem::setDisabled(bool disabled)
 {
     setEnabled(!disabled);
     if (disabled) {
-        arrow->setOpacity(0);
+        arrow->setOpacity(0.3);
     } else {
         arrow->setOpacity(1);
     }

@@ -36,8 +36,8 @@ int Applet::partID(const QString &partStr)
 // The start-up wizard shows the time zones at once, so the model is made here
 void Applet::init()
 {
-    currentView = View::None;
     referer = View::None;
+    currentView = View::None;
     if (qApp) {
         if (qApp->applicationName() == "Meego Startup Wizard") {
             TimeZoneModel::instance();
@@ -57,13 +57,13 @@ MSheet *Applet::constructSheet(int widgetId)
 {
     MSheet *sheet = 0;
     switch (widgetId) {
-    case View::Date:
-        sheet = new DateView;
-        currentView = View::Date;
-        break;
     case View::Time:
         sheet = new TimeView;
         currentView = View::Time;
+        break;
+    case View::Date:
+        sheet = new DateView;
+        currentView = View::Date;
         break;
     case View::TimeZone:
         sheet = new TimeZoneView;
@@ -77,16 +77,22 @@ MSheet *Applet::constructSheet(int widgetId)
 
 QString Applet::title() const
 {
+    const char *id;
     switch (currentView) {
-    case View::Date:
-        return qtTrId(QtnCommTimeDatepickerTitle);
-    case View::Time:
-        return qtTrId(QtnCommTimeTimepickerTitle);
     case View::TimeZone:
-        return qtTrId(QtnCommSettingsTimeZone);
+        id = QtnCommSettingsTimeZone;
+        break;
+    case View::Date:
+        id = QtnCommTimeDatepickerTitle;
+        break;
+    case View::Time:
+        id = QtnCommTimeTimepickerTitle;
+        break;
     default:
-        return qtTrId(QtnCommSettingsDate);
+        id = QtnCommSettingsDate;
+        break;
     }
+    return qtTrId(id);
 }
 
 DcpBrief *Applet::constructBrief(int partId)
