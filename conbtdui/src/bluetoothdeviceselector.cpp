@@ -19,12 +19,13 @@ bool BluetoothDeviceSelector::startSelection(QVariantList &request)
     if (!d_ptr->adapter->isPowered()) {
         OfflineMode offlineMode;
         if (offlineMode.currentStatus() == OfflineMode::On) {
-            d_ptr->confirmation = new SwitchBluetoothOnConfirmation;
+            Q_D(BluetoothDeviceSelector);
+            d->confirmation = new SwitchBluetoothOnConfirmation;
             connect(d_ptr->confirmation, SIGNAL(accepted()), d_ptr, SLOT(bluetoothOnDialogAccepted()));
             connect(d_ptr->confirmation, SIGNAL(rejected()), d_ptr, SLOT(bluetoothOnDialogRejected()));
             d_ptr->dialogServer->showDialog(d_ptr->confirmation);
         } else {
-            qDebug() << "Just set power on bt adapter!";
+            qWarning() << "Just set power on bt adapter!";
             if (!d_ptr->adapter) {
                 return false;
             }
@@ -160,11 +161,11 @@ void BluetoothDeviceSelectorPrivate::pairingFinished()
         qWarning("BluetoothDeviceSelector: pairingFinished() without pairing process!");
         return;
     }
-    if (!process->error().isEmpty()) {
+    if (process->error().isEmpty()) {
+        emit selector->deviceSelected(device);
+    } else {
         qWarning("BluetoothDeviceSelector: pairing failed: %s", process->error().toUtf8().constData());
         emit selector->dialogCanceled();
-    } else {
-        emit selector->deviceSelected(device);
     }
     process->deleteLater();
 }
