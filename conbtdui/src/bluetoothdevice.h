@@ -1,8 +1,6 @@
 #ifndef BLUETOOTHDEVICE_H
 #define BLUETOOTHDEVICE_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QDBusObjectPath>
 #include <QMap>
 #include <QObject>
@@ -16,7 +14,7 @@ namespace ConnUi {
 
 class BluetoothDevicePrivate;
 
-class BluetoothDevice : public QObject    // sizeof 0xc/0x10/0x14
+class BluetoothDevice : public QObject    // sizeof 0xc
 {
     Q_OBJECT
     Q_PROPERTY(QString name READ name WRITE setName)
@@ -56,7 +54,7 @@ public:
     bool isConnected() const;
     bool isLegacyPairing() const;
     MajorClass majorClass() const;
-    void classOfDevice() const;    // ?
+    uint classOfDevice() const;
     ServiceClass serviceClass() const;
     QStringList uuids() const;
     bool isBlocked() const;
@@ -65,12 +63,13 @@ public:
     void setName(QString);
     void setTrusted(bool);
     void setBlocked(bool);
-    void disconnect();    // ?
-    void path() const;    // ?
+    void disconnect();
+    QString path() const;
     bool isValid() const;
 
 private:
     Q_DECLARE_PRIVATE(BluetoothDevice)
+    friend class BluetoothDevicePrivate;
     BluetoothDevicePrivate *d_ptr;    // 0x8
 };
 
