@@ -9,45 +9,48 @@ QVariant BluetoothDeviceUiModel::data(const QModelIndex &proxyIndex, int role) c
 {
     Q_D(const BluetoothDeviceUiModel);
     Q_UNUSED(role);
+    int row = proxyIndex.row();
     if (!proxyIndex.isValid() || proxyIndex.column() != 0) {
         return QVariant();
     }
     if (proxyIndex.internalPointer() == d->rootGroup) {
-        if (proxyIndex.row() == d->otherGroupRow()) {
-            if (d->isPairedDevicesGroupVisible()) {
+        if (row == d->otherGroupRow()) {
+            if (d_ptr->isPairedDevicesGroupVisible()) {
                 return qtTrId("qtn_conn_bt_other_devices");
+            } else {
+                return qtTrId("qtn_conn_bt_devices_in_range");
             }
-            return qtTrId("qtn_conn_bt_devices_in_range");
-        }
-        if (proxyIndex.row() == 0) {
+        } else if (row == 0) {
             return qtTrId("qtn_conn_bt_paired_devices");
-        }
-        if (proxyIndex.row() == d->blockedGroupRow()) {
+        } else if (row == d->blockedGroupRow()) {
             return qtTrId("qtn_conn_bt_blocked_devices");
         }
         return QVariant();
-    }
-    if (proxyIndex.internalPointer() != d->pairedGroup && proxyIndex.internalPointer() == d->otherGroup
-        && proxyIndex.row() == 0 && d->firstNotPairedDevice < 0) {
-        if (!d->scanFinished) {
-            return QString();
+    } else if (proxyIndex.internalPointer() == d->pairedGroup) {
+        // always a device
+    } else if (proxyIndex.internalPointer() == d->otherGroup) {
+        if (row == 0) {
+            if (d->firstNotPairedDevice < 0) {
+                if (!d->scanFinished) {
+                    return QString();
+                } else if (d_ptr->sourceModel->adapter() && !d_ptr->sourceModel->adapter()->isPowered()) {
+                    return qtTrId("qtn_conn_bt_is_off");
+                } else {
+                    return qtTrId("qtn_conn_no_devices_found");
+                }
+            }
         }
-        if (d->sourceModel->adapter() && !d->sourceModel->adapter()->isPowered()) {
-            return qtTrId("qtn_conn_bt_is_off");
-        }
-        return qtTrId("qtn_conn_no_devices_found");
     }
     QModelIndex sourceIndex = mapToSource(proxyIndex);
-    if (sourceIndex.isValid()) {
-        QVariantList values;
-        for (int i = 0; i < BluetoothDeviceModel::ColumnCount; i++) {
-            QModelIndex index = d->sourceModel->index(sourceIndex.row(), i);
-            QVariant value = d->sourceModel->data(index);
-            values.append(value);
-        }
-        return values;
+    if (!sourceIndex.isValid()) {
+        return QVariant();
     }
-    return QVariant();
+    QVariantList values;
+    for (int i = 0; i < BluetoothDeviceModel::ColumnCount; i++) {
+        QModelIndex index = d->sourceModel->index(sourceIndex.row(), i);
+        values << d->sourceModel->data(index);
+    }
+    return values;
 }
 
 BluetoothDeviceUiModel::BluetoothDeviceUiModel(BluetoothDeviceModel *model, QObject *parent)
