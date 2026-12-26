@@ -152,11 +152,12 @@ void SatellitePositioningContainer::createContent()
         m_comboBoxes[0]->addItem(qtTrId("qtn_locfw_select_external_gps_device"));
     }
 
-    if (m_settingsInterface->getValue("SatellitePositioningInternal").toBool()
-        || m_settingsInterface->getValue("InternalGpsDisabled").toBool())
+    if (m_settingsInterface->getValue("SatellitePositioningInternal").toBool())
         m_comboBoxes[0]->setCurrentIndex(0);
-    else
+    else if (!m_settingsInterface->getValue("InternalGpsDisabled").toBool())
         m_comboBoxes[0]->setCurrentIndex(1);
+    else
+        m_comboBoxes[0]->setCurrentIndex(0);
 
     m_layout = new MLayout;
     m_landscapePolicy = new MLinearLayoutPolicy(m_layout, Qt::Vertical);
