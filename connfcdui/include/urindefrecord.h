@@ -8,7 +8,7 @@ class QByteArray;
 class URINDEFRecord
 {
 public:
-    QByteArray getURI() const;
+    const QByteArray &getURI() const;
 };
 
 #endif

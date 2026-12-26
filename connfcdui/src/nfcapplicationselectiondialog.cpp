@@ -7,13 +7,48 @@
 #include <QGraphicsLinearLayout>
 #include <QItemSelectionModel>
 #include <QPixmap>
+#include <QStandardItemModel>
 
 namespace ConnUi {
+
+class NfcApplicationSelectionDialogPrivate    // sizeof 0x10
+{
+
+public:
+    explicit NfcApplicationSelectionDialogPrivate(const QStringList &applications)
+        : model(0, 1)
+    {
+        foreach (const QString &application, applications) {
+            QString fileName = QString("/usr/share/applications/%1.desktop").arg(application);
+            if (!QFileInfo(fileName).exists()) {
+                qWarning("NfcApplicationSelectionDialog: No desktop file provided for '%s'",
+                         application.toLocal8Bit().constData());
+                continue;
+            }
+            MDesktopEntry entry(fileName);
+            if (entry.name().isEmpty() || entry.icon().isEmpty()) {
+                continue;
+            }
+            QStringList data;
+            data.append(entry.icon());
+            data.append(entry.name());
+            data.append(application);
+            QStandardItem *item = new QStandardItem;
+            item->setData(data, Qt::DisplayRole);
+            model.appendRow(item);
+        }
+    }
+
+    QStandardItemModel model;       // 0x0
+    MList *list;                    // 0x8
+    QString selectedApplication;    // 0xc
+};
 
 void ApplicationItemCreator::updateCell(const QModelIndex &index, MWidget *cell) const
 {
     MListItem *item = qobject_cast<MListItem *>(cell);
-    QStringList data = index.data().value<QStringList>();
+    QVariant value = index.data();
+    QStringList data = value.value<QStringList>();
 
     item->setStyleName("CommonPanelInverted");
     QGraphicsLinearLayout *layout = new QGraphicsLinearLayout(Qt::Horizontal);
@@ -39,30 +74,6 @@ void ApplicationItemCreator::updateCell(const QModelIndex &index, MWidget *cell)
     item->setLayout(layout);
 }
 
-NfcApplicationSelectionDialogPrivate::NfcApplicationSelectionDialogPrivate(const QStringList &applications)
-    : QStandardItemModel(0, 1)
-{
-    foreach (const QString &application, applications) {
-        QString fileName = QString("/usr/share/applications/%1.desktop").arg(application);
-        if (!QFileInfo(fileName).exists()) {
-            qWarning("NfcApplicationSelectionDialog: No desktop file provided for '%s'",
-                     application.toLocal8Bit().constData());
-            continue;
-        }
-        MDesktopEntry entry(fileName);
-        if (entry.name().isEmpty() || entry.icon().isEmpty()) {
-            continue;
-        }
-        QStringList data;
-        data.append(entry.icon());
-        data.append(entry.name());
-        data.append(application);
-        QStandardItem *item = new QStandardItem;
-        item->setData(data, Qt::DisplayRole);
-        appendRow(item);
-    }
-}
-
 NfcApplicationSelectionDialog::NfcApplicationSelectionDialog(const QStringList &applications, int selected)
     : MDialog(qtTrId("qtn_nfc_tags_selapp_tit"), M::OkButton),
       d_ptr(new NfcApplicationSelectionDialogPrivate(applications))
@@ -78,16 +89,17 @@ NfcApplicationSelectionDialog::NfcApplicationSelectionDialog(const QStringList &
     label->setWordWrap(true);
     layout->addItem(label);
 
-    d_ptr->list = new MList;
-    d_ptr->list->setItemModel(d_ptr);
-    d_ptr->list->setCellCreator(new ApplicationItemCreator);
-    d_ptr->list->setSelectionMode(MList::SingleSelection);
-    if (d_ptr->rowCount() > selected) {
-        d_ptr->list->selectItem(d_ptr->index(selected, 0));
+    MList *&list = d_ptr->list;
+    list = new MList;
+    list->setItemModel(&d_ptr->model);
+    list->setCellCreator(new ApplicationItemCreator());
+    list->setSelectionMode(MList::SingleSelection);
+    if (d_ptr->model.rowCount() > selected) {
+        list->selectItem(d_ptr->model.index(selected, 0));
     } else {
-        d_ptr->list->selectItem(d_ptr->index(0, 0));
+        list->selectItem(d_ptr->model.index(0, 0));
     }
-    layout->addItem(d_ptr->list);
+    layout->addItem(list);
 
     MWidget *widget = new MWidget;
     widget->setLayout(layout);
@@ -96,9 +108,11 @@ NfcApplicationSelectionDialog::NfcApplicationSelectionDialog(const QStringList &
 
 void NfcApplicationSelectionDialog::done(int result)
 {
-    QModelIndex index = d_ptr->list->selectionModel()->selectedRows().first();
+    NfcApplicationSelectionDialogPrivate *d = d_ptr;
+    QModelIndex index = d->list->selectionModel()->selectedRows().first();
     if (index.isValid()) {
-        d_ptr->selectedApplication = d_ptr->data(index).toStringList()[2];
+        QStringList data = d->model.data(index).toStringList();
+        d->selectedApplication = data[2];
     }
     MDialog::done(result);
 }

@@ -5,30 +5,19 @@
 #include <MDialog>
 #include <MListItem>
 #include <QModelIndex>
-#include <QStandardItemModel>
 #include <QString>
 #include <QStringList>
 
-class MList;
 class MWidget;
 
 namespace ConnUi {
 
-class NfcApplicationSelectionDialogPrivate : public QStandardItemModel    // sizeof 0x10
-{
-
-public:
-    explicit NfcApplicationSelectionDialogPrivate(const QStringList &);
-
-    MList *list;                    // 0x8
-    QString selectedApplication;    // 0xc
-};
+class NfcApplicationSelectionDialogPrivate;
 
 class ApplicationItemCreator : public MAbstractCellCreator<MListItem>
 {
 
 public:
-    virtual ~ApplicationItemCreator();
     virtual void updateCell(const QModelIndex &, MWidget *) const;
 };
 

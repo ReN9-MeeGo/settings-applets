@@ -63,7 +63,6 @@ void NfcTagReadPermissionDialog::createContent(const QString &mimeType, const QF
         title = qtTrId("qtn_nfc_tags_contact_tit");
         text = QString("%1 %2").arg(firstName).arg(lastName).trimmed();
         d->image = new MImageWidget("icon-m-content-avatar-placeholder-inverse");
-        d->createContent(title, text, QString());
     } else {
         QUrl url = QUrl::fromLocalFile(file.absoluteFilePath());
         ContentAction::Action action = ContentAction::Action::defaultActionForFile(url, mimeType);
@@ -71,11 +70,13 @@ void NfcTagReadPermissionDialog::createContent(const QString &mimeType, const QF
             action = ContentAction::Action::defaultActionForFile(url);
         }
         if (action.isValid()) {
-            createContent(QStringList(action.name()));
+            createContent(QStringList() << action.name());
         } else {
-            createContent(QStringList(QString()));
+            createContent(QStringList() << QString());
         }
+        return;
     }
+    d->createContent(title, text, QString());
 }
 
 NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(const QString &uri, const QString &content)
@@ -91,20 +92,21 @@ void NfcTagReadPermissionDialog::createContent(const QString &uri, const QString
     button(M::YesButton)->setText(qtTrId("qtn_nfc_tags_view"));
     button(M::NoButton)->setText(qtTrId("qtn_nfc_tags_discard"));
 
-    if (uri.startsWith("ovistore:link", Qt::CaseInsensitive)
-            || uri.startsWith("nokia.com:ovistore:link", Qt::CaseInsensitive)) {
+    bool store = uri.startsWith("ovistore:link", Qt::CaseInsensitive)
+            || uri.startsWith("nokia.com:ovistore:link", Qt::CaseInsensitive);
+    if (!store) {
+        ContentAction::Action action = ContentAction::Action::defaultActionForString(content);
+        if (action.isValid()) {
+            createContent(QStringList() << action.name());
+        } else {
+            createContent(QStringList() << QString());
+        }
+    } else {
         QString title = qtTrId("qtn_nfc_tags_store_tit");
         d->image = new MImageWidget("icon-m-content-ovi-store-inverse");
         d->spacer = new MWidgetController;
         d->spacer->setStyleName("CommonXLargeSpacer");
         d->createContent(title, QString(), QString());
-    } else {
-        ContentAction::Action action = ContentAction::Action::defaultActionForString(content);
-        if (action.isValid()) {
-            createContent(QStringList(action.name()));
-        } else {
-            createContent(QStringList(QString()));
-        }
     }
 }
 
@@ -117,6 +119,7 @@ NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(const URINDEFRecord *reco
 
 void NfcTagReadPermissionDialog::createContent(const URINDEFRecord *record, const QString &name)
 {
+    NfcTagReadPermissionDialogPrivate *d = d_ptr;
     button(M::YesButton)->setText(qtTrId("qtn_nfc_tags_view"));
     button(M::NoButton)->setText(qtTrId("qtn_nfc_tags_discard"));
 
@@ -134,34 +137,30 @@ void NfcTagReadPermissionDialog::createContent(const URINDEFRecord *record, cons
     if (uri.startsWith("http")) {
         title = qtTrId("qtn_nfc_tags_url_tit");
         text = uri;
-        d_ptr->image = new MImageWidget("icon-m-content-url-inverse");
+        d->image = new MImageWidget("icon-m-content-url-inverse");
     } else if (uri.startsWith("tel:") || uri.startsWith("callto:")) {
         title = qtTrId("qtn_nfc_tags_contact_tit");
         text = uri;
-        if (uri.startsWith("tel:")) {
-            text.remove("tel:");
-        } else {
-            text.remove("callto:");
-        }
-        d_ptr->addLeftToRightMark(text);
-        d_ptr->image = new MImageWidget("icon-m-content-avatar-placeholder-inverse");
+        uri.startsWith("tel:") ? text.remove("tel:") : text.remove("callto:");
+        d->addLeftToRightMark(text);
+        d->image = new MImageWidget("icon-m-content-avatar-placeholder-inverse");
         button(M::YesButton)->setText(qtTrId("qtn_comm_call"));
         addButton(qtTrId("qtn_nfc_tags_view"), M::ApplyRole);
-        d_ptr->directAction = true;
+        d->directAction = true;
     } else if (uri.startsWith("sms:")) {
         title = qtTrId("qtn_nfc_tags_sms_tit");
         QUrl url(QUrl::fromPercentEncoding(uri.toUtf8()));
         QString body = url.queryItemValue("body");
         QString receiver = url.path();
-        d_ptr->addLeftToRightMark(receiver);
+        d->addLeftToRightMark(receiver);
         text = qtTrId("qtn_nfc_tags_sms_receiver").arg(receiver);
         if (!body.isEmpty()) {
             text += "\n" + body;
         }
-        d_ptr->image = new MImageWidget("icon-m-content-sms-inverse");
+        d->image = new MImageWidget("icon-m-content-sms-inverse");
         button(M::YesButton)->setText(qtTrId("qtn_comm_send"));
         addButton(qtTrId("qtn_nfc_tags_view"), M::ApplyRole);
-        d_ptr->directAction = true;
+        d->directAction = true;
     } else {
         ContentAction::Action action = ContentAction::Action::defaultActionForScheme(uri);
         if (action.isValid()) {
@@ -171,7 +170,7 @@ void NfcTagReadPermissionDialog::createContent(const URINDEFRecord *record, cons
         }
         return;
     }
-    d_ptr->createContent(title, text, details);
+    d->createContent(title, details, text);
 }
 
 NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(const QStringList &applications, const QString &selected)
@@ -184,30 +183,31 @@ NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(const QStringList &applic
 
 void NfcTagReadPermissionDialog::createContent(const QStringList &applications)
 {
+    NfcTagReadPermissionDialogPrivate *d = d_ptr;
     button(M::YesButton)->setText(qtTrId("qtn_nfc_tags_view"));
     button(M::NoButton)->setText(qtTrId("qtn_nfc_tags_discard"));
 
     QString text;
     QString icon = "icon-m-content-nfc-inverse";
-    d_ptr->applications = applications;
-    if (d_ptr->selectedApplication.isEmpty() || !d_ptr->applications.contains(d_ptr->selectedApplication)) {
-        d_ptr->selectedApplication = d_ptr->applications[0];
+    d->applications = applications;
+    if (d->selectedApplication.isEmpty() || !d->applications.contains(d->selectedApplication)) {
+        d->selectedApplication = d->applications[0];
     }
-    if (d_ptr->applications.count() > 1 && !d_ptr->changeButtonAdded) {
+    if (d->applications.count() > 1 && !d->changeButtonAdded) {
         addButton(qtTrId("qtn_nfc_tags_change_app_open"));
-        d_ptr->changeButtonAdded = true;
+        d->changeButtonAdded = true;
     }
-    if (d_ptr->getApplicationInfo(d_ptr->selectedApplication, text, icon)) {
+    if (d->getApplicationInfo(d->selectedApplication, text, icon)) {
         text = qtTrId("qtn_nfc_tags_app_txt").arg(text);
         button(M::YesButton)->setText(qtTrId("qtn_nfc_tags_open"));
     }
-    d_ptr->image = new MImageWidget;
+    d->image = new MImageWidget;
     if (QFileInfo(icon).isRelative()) {
-        d_ptr->image->setImage(icon);
+        d->image->setImage(icon);
     } else {
-        d_ptr->image->setPixmap(QPixmap(icon));
+        d->image->setPixmap(QPixmap(icon));
     }
-    d_ptr->createContent(qtTrId("qtn_nfc_tags_gen_tit"), text, QString());
+    d->createContent(qtTrId("qtn_nfc_tags_gen_tit"), text, QString());
 }
 
 bool NfcTagReadPermissionDialogPrivate::getApplicationInfo(const QString &application, QString &name,
@@ -244,8 +244,9 @@ void NfcTagReadPermissionDialog::createContent(const QString &text)
     QString title = qtTrId("qtn_nfc_tags_text_tit");
     QString emptyText;
     QString details;
-    foreach (const QChar &c, text) {
-        if (c.unicode() > 31 || c == '\r' || c == '\n') {
+    foreach (QChar c, text) {
+        ushort code = c.unicode();
+        if (code > 31 || code == '\r' || code == '\n') {
             details.append(c);
         }
     }
@@ -300,6 +301,7 @@ void NfcTagReadPermissionDialogPrivate::createContent(const QString &title, cons
 
 void NfcTagReadPermissionDialogPrivate::applicationSelectionFinished(int result)
 {
+    NfcTagReadPermissionDialog *q = q_ptr;
     NfcApplicationSelectionDialog *dialog = qobject_cast<NfcApplicationSelectionDialog *>(sender());
     if (!dialog) {
         qWarning("NfcTagReadPermissionDialog: Unable cast to NfcApplicationSelectionDialog");
@@ -310,7 +312,7 @@ void NfcTagReadPermissionDialogPrivate::applicationSelectionFinished(int result)
         if (!application.isEmpty()) {
             selectedApplication = application;
         }
-        q_ptr->applicationSelected();
+        q->applicationSelected();
     }
 }
 
@@ -340,16 +342,17 @@ NfcTagReadPermissionDialog::~NfcTagReadPermissionDialog()
 
 void NfcTagReadPermissionDialog::done(int result)
 {
+    NfcTagReadPermissionDialogPrivate *d = d_ptr;
     MButtonModel *clicked = clickedButton();
     if (clicked) {
         if (clicked->role() == M::InvalidRole) {
             NfcApplicationSelectionDialog *dialog = new NfcApplicationSelectionDialog(
-                    d_ptr->applications, d_ptr->applications.indexOf(d_ptr->selectedApplication));
-            connect(dialog, SIGNAL(finished(int)), d_ptr, SLOT(applicationSelectionFinished(int)));
+                    d->applications, d->applications.indexOf(d->selectedApplication));
+            connect(dialog, SIGNAL(finished(int)), d, SLOT(applicationSelectionFinished(int)));
             dialog->appear(MSceneWindow::DestroyWhenDone);
             return;
         } else if (clicked->role() == M::ApplyRole) {
-            d_ptr->directAction = false;
+            d->directAction = false;
         }
     }
     MDialog::done(result);

@@ -38,20 +38,20 @@ QByteArray NDEFGeneratorPrivate::generateUriRecord(const QString &uri, bool firs
     // Abbreviation codes of the NFC Forum URI record type.
     static QMap<QString, unsigned char> prefixes;
     if (prefixes.isEmpty()) {
-        prefixes["http://www."] = 0x01;
-        prefixes["https://www."] = 0x02;
-        prefixes["http://"] = 0x03;
-        prefixes["https://"] = 0x04;
-        prefixes["tel:"] = 0x05;
-        prefixes["mailto:"] = 0x06;
-        prefixes["ftp://anonymous:anonymous@"] = 0x07;
-        prefixes["ftp://ftp."] = 0x08;
-        prefixes["ftps://"] = 0x09;
-        prefixes["sftp://"] = 0x0a;
-        prefixes["smb://"] = 0x0b;
-        prefixes["nfs://"] = 0x0c;
-        prefixes["ftp://"] = 0x0d;
-        prefixes["file://"] = 0x1d;
+        prefixes.insert("http://www.", 0x01);
+        prefixes.insert("https://www.", 0x02);
+        prefixes.insert("http://", 0x03);
+        prefixes.insert("https://", 0x04);
+        prefixes.insert("tel:", 0x05);
+        prefixes.insert("mailto:", 0x06);
+        prefixes.insert("ftp://anonymous:anonymous@", 0x07);
+        prefixes.insert("ftp://ftp.", 0x08);
+        prefixes.insert("ftps://", 0x09);
+        prefixes.insert("sftp://", 0x0a);
+        prefixes.insert("smb://", 0x0b);
+        prefixes.insert("nfs://", 0x0c);
+        prefixes.insert("ftp://", 0x0d);
+        prefixes.insert("file://", 0x1d);
     }
 
     QByteArray payload = uri.toUtf8();
@@ -74,19 +74,8 @@ QByteArray NDEFGeneratorPrivate::generateRecord(const QByteArray &type, const QB
                                                 bool last, const QByteArray &id) const
 {
     QByteArray result;
-    quint8 header = 0;
-    if (first) {
-        header |= 0x80;
-    }
-    if (last) {
-        header |= 0x40;
-    }
-    if (payload.size() < 256) {
-        header |= 0x10;
-    }
-    if (id.size() != 0) {
-        header |= 0x08;
-    }
+    quint8 header = (first ? 0x80 : 0) | (last ? 0x40 : 0)
+            | (payload.size() < 256 ? 0x10 : 0) | (id.size() != 0 ? 0x08 : 0);
     QDataStream stream(&result, QIODevice::WriteOnly);
     if (type == "Sp" || type == "U") {
         header |= 0x01;
@@ -128,7 +117,11 @@ NDEFGenerator::Record::~Record()
 
 bool NDEFGenerator::Record::operator==(const NDEFGenerator::Record &other) const
 {
-    return uri() == other.uri() || (mimeType() == other.mimeType() && mimeData() == other.mimeData());
+    bool same = uri() == other.uri();
+    if (!same) {
+        same = mimeType() == other.mimeType() && mimeData() == other.mimeData();
+    }
+    return same;
 }
 
 NDEFGenerator::Record::Record(const QString &mimeType, const QByteArray &mimeData)
