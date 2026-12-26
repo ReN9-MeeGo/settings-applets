@@ -50,6 +50,7 @@ static inline QString keyPath(StorageKeys::KeyId key)
     return path;
 }
 
+// NONMATCHING: the compiler puts this, i and the GOT address in other registers
 StorageIf::StorageIf(const QList<StorageKeys::KeyId> &keys, QObject *parent) :
     QObject(parent)
 {
