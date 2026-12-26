@@ -74,14 +74,18 @@ void SimLogic::onSimSecurityStatusComplete(SIMSecurity::PINQuery secState, SIMEr
             m_container->showErrorItem(qtTrId(DcpSim::SimErrorText));
     } else {
         m_container->showErrorItem("");
-        if (secState == SIMSecurity::Enabled) {
+        switch (secState) {
+        case SIMSecurity::Enabled:
             m_container->showPinRequestItem(true);
             m_container->setPinRequestState(true);
-        } else if (secState == SIMSecurity::Disabled) {
+            break;
+        case SIMSecurity::Disabled:
             m_container->showPinRequestItem(true);
             m_container->setPinRequestState(false);
-        } else {
+            break;
+        default:
             m_container->showErrorItem(qtTrId(DcpSim::SimErrorText));
+            break;
         }
     }
 }
