@@ -75,7 +75,9 @@ BluetoothDeviceModelPrivate::BluetoothDeviceModelPrivate(BluetoothDeviceModel *m
       pairingDevice(0),
       deletingPairingDevice(false)
 {
-    if (adapter) {
+    if (!adapter) {
+        qWarning("Constructing BluetoothDeviceModel without adapter!");
+    } else {
         loadPairedDevices();
         connect(adapter, SIGNAL(propertyChanged(QString)), this, SLOT(adapterPropertyChanged(QString)));
         connect(adapter, SIGNAL(deviceCreated(BluetoothDevice)), this, SLOT(deviceCreated(BluetoothDevice)));
@@ -84,8 +86,6 @@ BluetoothDeviceModelPrivate::BluetoothDeviceModelPrivate(BluetoothDeviceModel *m
                 this, SLOT(deviceDiscovered(BluetoothDevice)));
         connect(adapter, SIGNAL(adapterInvalid()), this, SLOT(adapterDisappeared()));
         connect(adapter, SIGNAL(adapterValid()), this, SLOT(adapterAppeared()));
-    } else {
-        qWarning("Constructing BluetoothDeviceModel without adapter!");
     }
 }
 
