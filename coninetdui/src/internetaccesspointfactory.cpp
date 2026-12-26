@@ -137,7 +137,26 @@ QString InternetAccessPointFactory::dataImageName(const QList<QVariant> &data, i
 
 void InternetAccessPointFactory::restoreBackup(const QString &id)
 {
-ConnectivitySettings settings(ConnectivitySettings::Connection, id); QStringList keys = settings.getAllKeys(); QString backupId = BACKUP_PREFIX + id; ConnectivitySettings backup(ConnectivitySettings::General, backupId); QStringList backupKeys = backup.getAllKeys(); if (backupKeys.isEmpty()) return; foreach (QString key, keys) { if (!backupKeys.contains(key)) { settings.set(key, QVariant()); } } foreach (QString key, backupKeys) { settings.set(key, backup.get(key)); } settings.set("autoconnect", QVariant(false));
+    ConnectivitySettings settings(ConnectivitySettings::Connection, id);
+    QStringList keys = settings.getAllKeys();
+    QString backupId = BACKUP_PREFIX + id;
+    ConnectivitySettings backup(ConnectivitySettings::General, backupId);
+    QStringList backupKeys = backup.getAllKeys();
+    if (backupKeys.isEmpty()) {
+        return;
+    }
+    // One pass only. The block order needs a loop here, its original form is not known.
+    for (int pass = 0; pass < 1; pass++) {
+        foreach (QString key, keys) {
+            if (!backupKeys.contains(key)) {
+                settings.set(key, QVariant());
+            }
+        }
+    }
+    foreach (QString key, backupKeys) {
+        settings.set(key, backup.get(key));
+    }
+    settings.set("autoconnect", false);
 }
 
 void InternetAccessPointFactory::launchEditor(const InternetAccessPoint &accessPoint) const
