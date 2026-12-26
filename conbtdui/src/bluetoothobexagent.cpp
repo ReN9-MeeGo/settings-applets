@@ -61,6 +61,60 @@ BluetoothObexAgentPrivate::~BluetoothObexAgentPrivate()
     }
 }
 
+void BluetoothObexAgentPrivate::Complete(const QDBusObjectPath &transfer)
+{
+    removeTransfer(transfer);
+    emit agent->complete(transfer.path());
+}
+
+void BluetoothObexAgentPrivate::removeTransfer(const QDBusObjectPath &transfer)
+{
+    requests.remove(transfer);
+    properties.remove(transfer);
+    transfers.removeAll(transfer.path());
+    remoteDeviceAddress.clear();
+    fileName.clear();
+    mimeType.clear();
+    currentTransfer.setPath("");
+}
+
+QString BluetoothObexAgentPrivate::Request(const QDBusObjectPath &transfer, const QDBusMessage &dbusMessage)
+{
+    QString name = transferProperty(transfer, "Filename").toString();
+    qulonglong size = transferProperty(transfer, "Size").toULongLong();
+    dbusMessage.setDelayedReply(true);
+    requests.insert(transfer, dbusMessage);
+    emit agent->authorizationRequested(transfer.path(), name, "", size, 0);
+    return QString();
+}
+
+void BluetoothObexAgent::authorizeTransfer(const QString &transfer, const QString &fileName)
+{
+    QDBusObjectPath transferPath(transfer);
+    QDBusMessage request = d_ptr->requests.take(transferPath);
+    if (request.type() == QDBusMessage::InvalidMessage) {
+        qWarning("Invalid request for transfer '%s'", transfer.toUtf8().constData());
+        return;
+    }
+    QDBusMessage reply = request.createReply();
+    reply << fileName;
+    QDBusConnection::sessionBus().send(reply);
+    d_ptr->properties.remove(transferPath);
+    d_ptr->requests.remove(transferPath);
+}
+
+void BluetoothObexAgentPrivate::Progress(const QDBusObjectPath &transfer, qulonglong transferred)
+{
+    qulonglong size = transferProperty(transfer, "Size").toULongLong();
+    emit agent->progress(transfer.path(), transferred, size);
+}
+
+void BluetoothObexAgentPrivate::Error(const QDBusObjectPath &transfer, const QString &message)
+{
+    removeTransfer(transfer);
+    emit agent->error(transfer.path(), message);
+}
+
 QString BluetoothObexAgentPrivate::Authorize(const QDBusObjectPath &transfer, const QString &btAddress, const QString &name, const QString &type, int length, int time, const QDBusMessage &dbusMessage)
 {
     QString fileType = type;
@@ -78,16 +132,26 @@ QString BluetoothObexAgentPrivate::Authorize(const QDBusObjectPath &transfer, co
     return QString();
 }
 
-void BluetoothObexAgentPrivate::Complete(const QDBusObjectPath &transfer)
+QVariant BluetoothObexAgentPrivate::transferProperty(const QDBusObjectPath &transfer, const QString &name)
 {
-    removeTransfer(transfer);
-    emit agent->complete(transfer.path());
-}
+    QMap<QString, QVariant> values = properties[transfer];
+    if (values.isEmpty()) {
+        QDBusInterface interface("org.openobex.client", transfer.path(), "org.openobex.Transfer");
+        if (!interface.isValid()) {
+            qWarning("Unable to find transfer with path '%s'", transfer.path().toUtf8().constData());
+            return QVariant();
+        }
 
-void BluetoothObexAgentPrivate::Error(const QDBusObjectPath &transfer, const QString &message)
-{
-    removeTransfer(transfer);
-    emit agent->error(transfer.path(), message);
+        QDBusReply<QMap<QString, QVariant> > reply = interface.call("GetProperties");
+        if (!reply.isValid()) {
+            qWarning("%s returned error '%s': %s", "GetProperties", reply.error().name().toUtf8().data(), reply.error().message().toUtf8().data());
+            return QVariant();
+        }
+
+        properties[transfer] = reply.value();
+        values = properties[transfer];
+    }
+    return values[name];
 }
 
 void BluetoothObexAgentPrivate::transferCompleted(const QDBusObjectPath &transfer, bool success)
@@ -148,70 +212,6 @@ void BluetoothObexAgent::cancelTransfer(const QString &transfer)
             qWarning("%s returned error '%s': %s", "Cancel", reply.error().name().toUtf8().data(), reply.error().message().toUtf8().data());
         }
     }
-}
-
-void BluetoothObexAgentPrivate::removeTransfer(const QDBusObjectPath &transfer)
-{
-    requests.remove(transfer);
-    properties.remove(transfer);
-    transfers.removeAll(transfer.path());
-    remoteDeviceAddress.clear();
-    fileName.clear();
-    mimeType.clear();
-    currentTransfer.setPath("");
-}
-
-void BluetoothObexAgent::authorizeTransfer(const QString &transfer, const QString &fileName)
-{
-    QDBusObjectPath transferPath(transfer);
-    QDBusMessage request = d_ptr->requests.take(transferPath);
-    if (request.type() == QDBusMessage::InvalidMessage) {
-        qWarning("Invalid request for transfer '%s'", transfer.toUtf8().constData());
-        return;
-    }
-    QDBusMessage reply = request.createReply();
-    reply << fileName;
-    QDBusConnection::sessionBus().send(reply);
-    d_ptr->properties.remove(transferPath);
-    d_ptr->requests.remove(transferPath);
-}
-
-QString BluetoothObexAgentPrivate::Request(const QDBusObjectPath &transfer, const QDBusMessage &dbusMessage)
-{
-    QString name = transferProperty(transfer, "Filename").toString();
-    qulonglong size = transferProperty(transfer, "Size").toULongLong();
-    dbusMessage.setDelayedReply(true);
-    requests.insert(transfer, dbusMessage);
-    emit agent->authorizationRequested(transfer.path(), name, "", size, 0);
-    return QString();
-}
-
-void BluetoothObexAgentPrivate::Progress(const QDBusObjectPath &transfer, qulonglong transferred)
-{
-    qulonglong size = transferProperty(transfer, "Size").toULongLong();
-    emit agent->progress(transfer.path(), transferred, size);
-}
-
-QVariant BluetoothObexAgentPrivate::transferProperty(const QDBusObjectPath &transfer, const QString &name)
-{
-    QMap<QString, QVariant> values = properties[transfer];
-    if (values.isEmpty()) {
-        QDBusInterface interface("org.openobex.client", transfer.path(), "org.openobex.Transfer");
-        if (!interface.isValid()) {
-            qWarning("Unable to find transfer with path '%s'", transfer.path().toUtf8().constData());
-            return QVariant();
-        }
-
-        QDBusReply<QMap<QString, QVariant> > reply = interface.call("GetProperties");
-        if (!reply.isValid()) {
-            qWarning("%s returned error '%s': %s", "GetProperties", reply.error().name().toUtf8().data(), reply.error().message().toUtf8().data());
-            return QVariant();
-        }
-
-        properties[transfer] = reply.value();
-        values = properties[transfer];
-    }
-    return values[name];
 }
 
 BluetoothObexAgent::BluetoothObexAgent(BluetoothObexAgent::Type type, QObject *parent)
@@ -289,25 +289,8 @@ BluetoothObexAgent::~BluetoothObexAgent()
 {
 }
 
-QString BluetoothObexAgent::mimeType() const
+void BluetoothObexAgentPrivate::Release()
 {
-    Q_D(const BluetoothObexAgent);
-
-    return d->mimeType;
-}
-
-QString BluetoothObexAgent::fileName() const
-{
-    Q_D(const BluetoothObexAgent);
-
-    return d->fileName;
-}
-
-QString BluetoothObexAgent::remoteDeviceAddress() const
-{
-    Q_D(const BluetoothObexAgent);
-
-    return d->remoteDeviceAddress;
 }
 
 QString BluetoothObexAgent::path() const
@@ -317,8 +300,25 @@ QString BluetoothObexAgent::path() const
     return d->path;
 }
 
-void BluetoothObexAgentPrivate::Release()
+QString BluetoothObexAgent::remoteDeviceAddress() const
 {
+    Q_D(const BluetoothObexAgent);
+
+    return d->remoteDeviceAddress;
+}
+
+QString BluetoothObexAgent::fileName() const
+{
+    Q_D(const BluetoothObexAgent);
+
+    return d->fileName;
+}
+
+QString BluetoothObexAgent::mimeType() const
+{
+    Q_D(const BluetoothObexAgent);
+
+    return d->mimeType;
 }
 
 }

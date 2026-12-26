@@ -4,13 +4,6 @@
 
 namespace ConnUi {
 
-BluetoothAgent::BluetoothAgent(QObject *parent)
-    : QObject(parent),
-      d_ptr(new BluetoothAgentPrivate(this))
-{
-    QDBusConnection::systemBus().registerObject(path(), this);
-}
-
 BluetoothDevice BluetoothAgentPrivate::addPendingRequest(RequestType type, const QDBusObjectPath &path,
                                                          const QDBusMessage &message)
 {
@@ -118,20 +111,27 @@ void BluetoothAgentPrivate::replyModeConfirmationMessage(const QString &error)
     modeChangeMessage = 0;
 }
 
+BluetoothAgent::BluetoothAgent(QObject *parent)
+    : QObject(parent),
+      d_ptr(new BluetoothAgentPrivate(this))
+{
+    QDBusConnection::systemBus().registerObject(path(), this);
+}
+
 BluetoothAgent::~BluetoothAgent()
 {
     delete d_ptr;
     d_ptr = 0;
 }
 
-bool BluetoothAgent::agentCalled() const
-{
-    return d_ptr->inUse;
-}
-
 QString BluetoothAgent::path() const
 {
     return d_ptr->path;
+}
+
+bool BluetoothAgent::agentCalled() const
+{
+    return d_ptr->inUse;
 }
 
 }

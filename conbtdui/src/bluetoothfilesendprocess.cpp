@@ -391,29 +391,9 @@ void BluetoothFileSendProcess::setDestination(const BluetoothDevice &device)
     d_ptr->destination = new BluetoothDevice(device);
 }
 
-void BluetoothFileSendProcess::setNfcTransfer(bool nfcTransfer)
+int BluetoothFileSendProcess::transferSpeed() const
 {
-    d_ptr->nfcTransfer = nfcTransfer;
-}
-
-QString BluetoothFileSendProcess::currentFile() const
-{
-    return d_ptr->currentFile;
-}
-
-int BluetoothFileSendProcess::totalFiles() const
-{
-    return d_ptr->totalFiles;
-}
-
-int BluetoothFileSendProcess::transferedFiles() const
-{
-    return d_ptr->completedFiles;
-}
-
-qulonglong BluetoothFileSendProcess::totalBytes() const
-{
-    return d_ptr->totalBytes;
+    return d_ptr->speed;
 }
 
 qulonglong BluetoothFileSendProcess::transferedBytes() const
@@ -421,9 +401,29 @@ qulonglong BluetoothFileSendProcess::transferedBytes() const
     return d_ptr->completedBytes + d_ptr->currentBytes;
 }
 
-int BluetoothFileSendProcess::transferSpeed() const
+qulonglong BluetoothFileSendProcess::totalBytes() const
 {
-    return d_ptr->speed;
+    return d_ptr->totalBytes;
+}
+
+int BluetoothFileSendProcess::transferedFiles() const
+{
+    return d_ptr->completedFiles;
+}
+
+int BluetoothFileSendProcess::totalFiles() const
+{
+    return d_ptr->totalFiles;
+}
+
+QString BluetoothFileSendProcess::currentFile() const
+{
+    return d_ptr->currentFile;
+}
+
+void BluetoothFileSendProcess::setNfcTransfer(bool nfcTransfer)
+{
+    d_ptr->nfcTransfer = nfcTransfer;
 }
 
 }

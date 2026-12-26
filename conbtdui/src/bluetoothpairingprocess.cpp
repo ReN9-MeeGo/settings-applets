@@ -330,6 +330,12 @@ void BluetoothPairingProcessHandler::autoConnect(const BluetoothDevice &device)
     }
 }
 
+void BluetoothPairingProcessHandler::startLegacyPairingWithProvidedPinCode()
+{
+    trusted = true;
+    startPairing();
+}
+
 void BluetoothPairingProcessHandler::startSspPairing()
 {
     startPairing();
@@ -338,12 +344,6 @@ void BluetoothPairingProcessHandler::startSspPairing()
 void BluetoothPairingProcessHandler::startAutoPairing()
 {
     autoPairing = true;
-    trusted = true;
-    startPairing();
-}
-
-void BluetoothPairingProcessHandler::startLegacyPairingWithProvidedPinCode()
-{
     trusted = true;
     startPairing();
 }
@@ -374,64 +374,22 @@ QString BluetoothPairingProcess::error() const
     return d_ptr->handler->error;
 }
 
-void BluetoothPairingProcess::setDialogServer(ConnectivityDialogServerInterface *dialogServer)
+void BluetoothPairingProcessHandler::showWindow(MSceneWindow *window)
 {
-    d_ptr->dialogServer = dialogServer;
+    if (process->d_func()->dialogServer) {
+        process->d_func()->dialogServer->showDialog(window);
+    } else {
+        window->appear();
+    }
 }
 
-bool BluetoothPairingProcess::isIgnoreLegacyPairing() const
+void BluetoothPairingProcessHandler::hideWindow(MSceneWindow *window)
 {
-    return d_ptr->ignoreLegacyPairing;
-}
-
-void BluetoothPairingProcess::setIgnoreLegacyPairing(bool ignore)
-{
-    d_ptr->ignoreLegacyPairing = ignore;
-}
-
-void BluetoothPairingProcess::setAutoConnected(bool connected)
-{
-    d_ptr->autoConnected = connected;
-}
-
-bool BluetoothPairingProcess::isAutoConnected() const
-{
-    return d_ptr->autoConnected;
-}
-
-void BluetoothPairingProcess::setAutoTrusted(bool trusted)
-{
-    d_ptr->autoTrusted = trusted;
-}
-
-bool BluetoothPairingProcess::isAutoTrusted() const
-{
-    return d_ptr->autoTrusted;
-}
-
-QString BluetoothPairingProcess::pinCode() const
-{
-    return d_ptr->pinCode;
-}
-
-void BluetoothPairingProcess::setErrorNotification(bool notify)
-{
-    d_ptr->errorNotification = notify;
-}
-
-bool BluetoothPairingProcess::isErrorNotification() const
-{
-    return d_ptr->errorNotification;
-}
-
-bool BluetoothPairingProcess::isPairing() const
-{
-    return d_ptr->handler ? !d_ptr->handler->isFinished() : d_ptr->started;
-}
-
-bool BluetoothPairingProcess::isFinished() const
-{
-    return d_ptr->handler ? d_ptr->handler->isFinished() : false;
+    if (process->d_func()->dialogServer) {
+        process->d_func()->dialogServer->hideDialog(window);
+    } else {
+        window->disappear();
+    }
 }
 
 void BluetoothPairingProcessHandler::hideWindows()
@@ -446,22 +404,64 @@ void BluetoothPairingProcessHandler::hideWindows()
     }
 }
 
-void BluetoothPairingProcessHandler::hideWindow(MSceneWindow *window)
+bool BluetoothPairingProcess::isFinished() const
 {
-    if (process->d_func()->dialogServer) {
-        process->d_func()->dialogServer->hideDialog(window);
-    } else {
-        window->disappear();
-    }
+    return d_ptr->handler ? d_ptr->handler->isFinished() : false;
 }
 
-void BluetoothPairingProcessHandler::showWindow(MSceneWindow *window)
+bool BluetoothPairingProcess::isPairing() const
 {
-    if (process->d_func()->dialogServer) {
-        process->d_func()->dialogServer->showDialog(window);
-    } else {
-        window->appear();
-    }
+    return d_ptr->handler ? !d_ptr->handler->isFinished() : d_ptr->started;
+}
+
+bool BluetoothPairingProcess::isErrorNotification() const
+{
+    return d_ptr->errorNotification;
+}
+
+void BluetoothPairingProcess::setErrorNotification(bool notify)
+{
+    d_ptr->errorNotification = notify;
+}
+
+QString BluetoothPairingProcess::pinCode() const
+{
+    return d_ptr->pinCode;
+}
+
+bool BluetoothPairingProcess::isAutoTrusted() const
+{
+    return d_ptr->autoTrusted;
+}
+
+void BluetoothPairingProcess::setAutoTrusted(bool trusted)
+{
+    d_ptr->autoTrusted = trusted;
+}
+
+bool BluetoothPairingProcess::isAutoConnected() const
+{
+    return d_ptr->autoConnected;
+}
+
+void BluetoothPairingProcess::setAutoConnected(bool connected)
+{
+    d_ptr->autoConnected = connected;
+}
+
+void BluetoothPairingProcess::setIgnoreLegacyPairing(bool ignore)
+{
+    d_ptr->ignoreLegacyPairing = ignore;
+}
+
+bool BluetoothPairingProcess::isIgnoreLegacyPairing() const
+{
+    return d_ptr->ignoreLegacyPairing;
+}
+
+void BluetoothPairingProcess::setDialogServer(ConnectivityDialogServerInterface *dialogServer)
+{
+    d_ptr->dialogServer = dialogServer;
 }
 
 }

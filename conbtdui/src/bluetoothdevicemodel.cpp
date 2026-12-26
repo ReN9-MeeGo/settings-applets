@@ -53,20 +53,6 @@ void BluetoothDeviceModelPrivate::adapterPropertyChanged(const QString &property
     }
 }
 
-void BluetoothDeviceModelPrivate::deviceDiscovered(const BluetoothDevice &device)
-{
-    foreach (BluetoothDevice *known, devices) {
-        if (*known == device) {
-            bool same = !known->path().isEmpty() || !hasDeviceChanged(*known, device);
-            if (same) {
-                return;
-            }
-            break;
-        }
-    }
-    updateDevice(device, true, false);
-}
-
 BluetoothDeviceModel::BluetoothDeviceModel(BluetoothAdapter *adapter, QObject *parent)
     : QAbstractTableModel(parent),
       d_ptr(0)
@@ -141,6 +127,20 @@ void BluetoothDeviceModel::setFilter(QMap<QString, QVariant> filter)
         BluetoothDevice device(*known);
         d_ptr->updateDevice(device, true, false);
     }
+}
+
+void BluetoothDeviceModelPrivate::deviceDiscovered(const BluetoothDevice &device)
+{
+    foreach (BluetoothDevice *known, devices) {
+        if (*known == device) {
+            bool same = !known->path().isEmpty() || !hasDeviceChanged(*known, device);
+            if (same) {
+                return;
+            }
+            break;
+        }
+    }
+    updateDevice(device, true, false);
 }
 
 void BluetoothDeviceModelPrivate::updateDevice(const BluetoothDevice &device, bool foundInScan, bool onlyUpdate)
@@ -265,18 +265,6 @@ bool BluetoothDeviceModelPrivate::hasDeviceChanged(const BluetoothDevice &known,
         || known.uuids() != device.uuids();
 }
 
-void BluetoothDeviceModelPrivate::deletePairingDevice()
-{
-    deletingPairingDevice = true;
-    QModelIndex index = activeDeviceIndex();
-    delete pairingDevice;
-    pairingDevice = 0;
-    if (index.isValid()) {
-        emit model->dataChanged(index, index);
-    }
-    deletingPairingDevice = false;
-}
-
 void BluetoothDeviceModel::setPairingDevice(const BluetoothDevice *device)
 {
     if (device) {
@@ -311,6 +299,18 @@ BluetoothDeviceModelPrivate::~BluetoothDeviceModelPrivate()
         delete device;
     }
     delete pairingDevice;
+}
+
+void BluetoothDeviceModelPrivate::deletePairingDevice()
+{
+    deletingPairingDevice = true;
+    QModelIndex index = activeDeviceIndex();
+    delete pairingDevice;
+    pairingDevice = 0;
+    if (index.isValid()) {
+        emit model->dataChanged(index, index);
+    }
+    deletingPairingDevice = false;
 }
 
 void BluetoothDeviceModelPrivate::adapterDisappeared()
@@ -415,24 +415,12 @@ QVariant BluetoothDeviceModel::headerData(int section, Qt::Orientation orientati
     return QVariant();
 }
 
-bool BluetoothDeviceModel::isDeletingPairingDevice() const
+int BluetoothDeviceModel::rowCount(const QModelIndex &parent) const
 {
-    return d_ptr->deletingPairingDevice;
-}
-
-BluetoothAdapter *BluetoothDeviceModel::adapter()
-{
-    return d_ptr->adapter;
-}
-
-const BluetoothDevice *BluetoothDeviceModel::pairingDevice() const
-{
-    return d_ptr->pairingDevice;
-}
-
-BluetoothDevice *BluetoothDeviceModel::deviceFromList(int row)
-{
-    return d_ptr->devices.at(row);
+    if (parent.isValid() || !d_ptr) {
+        return 0;
+    }
+    return d_ptr->devices.count();
 }
 
 int BluetoothDeviceModel::columnCount(const QModelIndex &parent) const
@@ -443,12 +431,24 @@ int BluetoothDeviceModel::columnCount(const QModelIndex &parent) const
     return d_ptr->headers.count();
 }
 
-int BluetoothDeviceModel::rowCount(const QModelIndex &parent) const
+BluetoothDevice *BluetoothDeviceModel::deviceFromList(int row)
 {
-    if (parent.isValid() || !d_ptr) {
-        return 0;
-    }
-    return d_ptr->devices.count();
+    return d_ptr->devices.at(row);
+}
+
+const BluetoothDevice *BluetoothDeviceModel::pairingDevice() const
+{
+    return d_ptr->pairingDevice;
+}
+
+BluetoothAdapter *BluetoothDeviceModel::adapter()
+{
+    return d_ptr->adapter;
+}
+
+bool BluetoothDeviceModel::isDeletingPairingDevice() const
+{
+    return d_ptr->deletingPairingDevice;
 }
 
 }

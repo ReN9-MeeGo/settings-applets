@@ -154,11 +154,6 @@ void BluetoothDeviceUiModel::sourceRowsRemoved(const QModelIndex &parent, int st
     }
 }
 
-QModelIndex BluetoothDeviceUiModel::mapFromSource(const QModelIndex &sourceIndex) const
-{
-    return mapFromSource(sourceIndex.row());
-}
-
 QModelIndex BluetoothDeviceUiModel::mapFromSource(int sourceRow) const
 {
     Q_D(const BluetoothDeviceUiModel);
@@ -173,6 +168,18 @@ QModelIndex BluetoothDeviceUiModel::mapFromSource(int sourceRow) const
         return createIndex(sourceRow, 0, d->pairedGroup);
     }
     return QModelIndex();
+}
+
+void BluetoothDeviceUiModel::sourceDataChanged(const QModelIndex &topLeft, const QModelIndex &bottomRight)
+{
+    Q_D(BluetoothDeviceUiModel);
+    d->findFirstNotPairedDevice();
+    emit dataChanged(mapFromSource(topLeft), mapFromSource(bottomRight));
+}
+
+QModelIndex BluetoothDeviceUiModel::mapFromSource(const QModelIndex &sourceIndex) const
+{
+    return mapFromSource(sourceIndex.row());
 }
 
 QModelIndex BluetoothDeviceUiModel::mapToSource(const QModelIndex &proxyIndex) const
@@ -198,13 +205,6 @@ QModelIndex BluetoothDeviceUiModel::mapToSource(const QModelIndex &proxyIndex) c
         return d->sourceModel->index(row, BluetoothDeviceModel::NameColumn);
     }
     return QModelIndex();
-}
-
-void BluetoothDeviceUiModel::sourceDataChanged(const QModelIndex &topLeft, const QModelIndex &bottomRight)
-{
-    Q_D(BluetoothDeviceUiModel);
-    d->findFirstNotPairedDevice();
-    emit dataChanged(mapFromSource(topLeft), mapFromSource(bottomRight));
 }
 
 void BluetoothDeviceUiModelPrivate::findFirstNotPairedDevice() const
@@ -248,96 +248,9 @@ BluetoothDeviceUiModel::~BluetoothDeviceUiModel()
     d_ptr = 0;
 }
 
-int BluetoothDeviceUiModel::rowCount(const QModelIndex &parent) const
+bool BluetoothDeviceUiModelPrivate::isPairedDevicesGroupVisible() const
 {
-    Q_D(const BluetoothDeviceUiModel);
-    if (!parent.isValid()) {
-        if (d->isPairedDevicesGroupVisible()) {
-            if (d->isBlockedDevicesGroupVisible()) {
-                return 3;
-            }
-            return 2;
-        }
-        if (d->isBlockedDevicesGroupVisible()) {
-            return 2;
-        }
-        return 1;
-    }
-    QObject *group = static_cast<QObject *>(parent.internalPointer());
-    if (group == d->rootGroup && parent.row() == d->otherGroupRow()) {
-        // the group of the other devices always has a row, for a text when it is empty
-        if (d->firstNotPairedDevice < 0) {
-            return 1;
-        }
-        if (d->firstBlockedDevice >= 0) {
-            return qMax(d->firstBlockedDevice - d->firstNotPairedDevice, 1);
-        }
-        return qMax(d->sourceModel->rowCount() - d->firstNotPairedDevice, 1);
-    }
-    if (group == d->rootGroup && parent.row() == 0) {
-        int count = d->sourceModel->rowCount();
-        if (d->firstBlockedDevice >= 0) {
-            count = d->firstBlockedDevice;
-        }
-        if (d->firstNotPairedDevice >= 0) {
-            count = d->firstNotPairedDevice;
-        }
-        return qMax(count, 1);
-    }
-    if (group == d->rootGroup && parent.row() == d->blockedGroupRow()) {
-        if (d->firstBlockedDevice < 0) {
-            return 1;
-        }
-        return qMax(d->sourceModel->rowCount() - d->firstBlockedDevice, 1);
-    }
-    return 0;
-}
-
-void BluetoothDeviceUiModel::setScanFinished(bool finished)
-{
-    if (d_ptr->scanFinished != finished) {
-        d_ptr->scanFinished = finished;
-    }
-    if (d_ptr->sourceModel->rowCount() <= 0) {
-        reset();
-    }
-}
-
-void BluetoothDeviceUiModel::hideBlockedDevices(bool hide)
-{
-    d_ptr->blockedDevicesHidden = hide;
-}
-
-bool BluetoothDeviceUiModel::isScanFinished() const
-{
-    return d_ptr->scanFinished;
-}
-
-int BluetoothDeviceUiModel::columnCount(const QModelIndex &) const
-{
-    return 1;
-}
-
-QModelIndex BluetoothDeviceUiModel::parent(const QModelIndex &child) const
-{
-    Q_D(const BluetoothDeviceUiModel);
-    if (!child.isValid()) {
-        return QModelIndex();
-    }
-    void *group = child.internalPointer();
-    if (group == d->rootGroup || group == 0) {
-        return QModelIndex();
-    }
-    if (group == d->pairedGroup) {
-        return createIndex(0, 0, d->rootGroup);
-    }
-    if (group == d->otherGroup) {
-        return createIndex(d->otherGroupRow(), 0, d->rootGroup);
-    }
-    if (group == d->blockedGroup) {
-        return createIndex(d->blockedGroupRow(), 0, d->rootGroup);
-    }
-    return QModelIndex();
+    return pairedDevicesVisible;
 }
 
 QModelIndex BluetoothDeviceUiModel::index(int row, int column, const QModelIndex &parent) const
@@ -387,9 +300,96 @@ bool BluetoothDeviceUiModelPrivate::isBlockedDevicesGroupVisible() const
     return firstBlockedDevice >= 0;
 }
 
-bool BluetoothDeviceUiModelPrivate::isPairedDevicesGroupVisible() const
+QModelIndex BluetoothDeviceUiModel::parent(const QModelIndex &child) const
 {
-    return pairedDevicesVisible;
+    Q_D(const BluetoothDeviceUiModel);
+    if (!child.isValid()) {
+        return QModelIndex();
+    }
+    void *group = child.internalPointer();
+    if (group == d->rootGroup || group == 0) {
+        return QModelIndex();
+    }
+    if (group == d->pairedGroup) {
+        return createIndex(0, 0, d->rootGroup);
+    }
+    if (group == d->otherGroup) {
+        return createIndex(d->otherGroupRow(), 0, d->rootGroup);
+    }
+    if (group == d->blockedGroup) {
+        return createIndex(d->blockedGroupRow(), 0, d->rootGroup);
+    }
+    return QModelIndex();
+}
+
+int BluetoothDeviceUiModel::columnCount(const QModelIndex &) const
+{
+    return 1;
+}
+
+bool BluetoothDeviceUiModel::isScanFinished() const
+{
+    return d_ptr->scanFinished;
+}
+
+void BluetoothDeviceUiModel::hideBlockedDevices(bool hide)
+{
+    d_ptr->blockedDevicesHidden = hide;
+}
+
+void BluetoothDeviceUiModel::setScanFinished(bool finished)
+{
+    if (d_ptr->scanFinished != finished) {
+        d_ptr->scanFinished = finished;
+    }
+    if (d_ptr->sourceModel->rowCount() <= 0) {
+        reset();
+    }
+}
+
+int BluetoothDeviceUiModel::rowCount(const QModelIndex &parent) const
+{
+    Q_D(const BluetoothDeviceUiModel);
+    if (!parent.isValid()) {
+        if (d->isPairedDevicesGroupVisible()) {
+            if (d->isBlockedDevicesGroupVisible()) {
+                return 3;
+            }
+            return 2;
+        }
+        if (d->isBlockedDevicesGroupVisible()) {
+            return 2;
+        }
+        return 1;
+    }
+    QObject *group = static_cast<QObject *>(parent.internalPointer());
+    if (group == d->rootGroup && parent.row() == d->otherGroupRow()) {
+        // the group of the other devices always has a row, for a text when it is empty
+        if (d->firstNotPairedDevice < 0) {
+            return 1;
+        }
+        if (d->firstBlockedDevice >= 0) {
+            return qMax(d->firstBlockedDevice - d->firstNotPairedDevice, 1);
+        }
+        return qMax(d->sourceModel->rowCount() - d->firstNotPairedDevice, 1);
+    }
+    if (group == d->rootGroup && parent.row() == 0) {
+        int count = d->sourceModel->rowCount();
+        if (d->firstBlockedDevice >= 0) {
+            count = d->firstBlockedDevice;
+        }
+        if (d->firstNotPairedDevice >= 0) {
+            count = d->firstNotPairedDevice;
+        }
+        return qMax(count, 1);
+    }
+    if (group == d->rootGroup && parent.row() == d->blockedGroupRow()) {
+        if (d->firstBlockedDevice < 0) {
+            return 1;
+        }
+        return qMax(d->sourceModel->rowCount() - d->firstBlockedDevice, 1);
+    }
+    return 0;
 }
 
 }

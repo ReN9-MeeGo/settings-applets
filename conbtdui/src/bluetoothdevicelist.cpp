@@ -305,15 +305,15 @@ BluetoothDeviceList::BluetoothDeviceList(MWidget *parent)
     connect(this, SIGNAL(itemLongTapped(QModelIndex, QPointF)), d_ptr, SLOT(deviceLongTapped(QModelIndex, QPointF)));
 }
 
-BluetoothDeviceListCellCreator::~BluetoothDeviceListCellCreator()
-{
-}
-
 BluetoothDeviceListPrivate::~BluetoothDeviceListPrivate()
 {
     delete uiModel;
     delete deviceToBlock;
     delete selectedDevice;
+}
+
+BluetoothDeviceListCellCreator::~BluetoothDeviceListCellCreator()
+{
 }
 
 BluetoothDeviceListCellCreator::BluetoothDeviceListCellCreator(QItemSelectionModel *selectionModel, BluetoothDeviceListPrivate *list)
@@ -494,14 +494,14 @@ void BluetoothDeviceListPrivate::longTapTimeout()
     emit list->bluetoothdeviceSelected(*deviceModel->deviceFromList(selectedRow));
 }
 
-void BluetoothDeviceList::setImmediateSelectionEnabled(bool enabled)
-{
-    d_ptr->immediateSelection = enabled;
-}
-
 bool BluetoothDeviceList::immediateSelectionEnabled() const
 {
     return d_ptr->immediateSelection;
+}
+
+void BluetoothDeviceList::setImmediateSelectionEnabled(bool enabled)
+{
+    d_ptr->immediateSelection = enabled;
 }
 
 }
