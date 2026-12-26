@@ -22,32 +22,43 @@ static inline QGraphicsLinearLayout *createLayout(QGraphicsLayoutItem *parent)
     return layout;
 }
 
-OperatorContainer::OperatorContainer(QGraphicsItem *parent) :
-    MWidgetController(parent),
-    m_registration(0),
-    m_operatorList(0),
-    m_showCurrent(false),
-    m_selected(-1)
+OperatorContainer::~OperatorContainer()
 {
     TRACE;
-    m_registration = new NetworkRegistration(this);
-    connect(m_registration, SIGNAL(selectionSuccess()), this, SLOT(selectOperatorSuccess()));
-    connect(m_registration, SIGNAL(selectionFailure()), this, SLOT(selectOperatorFailed()));
-    connect(m_registration, SIGNAL(selectionCanceled()), this, SLOT(selectOperatorCanceled()));
-    connect(m_registration, SIGNAL(operatorsSuccess()), this, SLOT(availableOperatorsSuccess()));
-    connect(m_registration, SIGNAL(operatorsFailure()), this, SLOT(availableOperatorsFailed()));
-    connect(m_registration, SIGNAL(operatorsCanceled()), this, SLOT(availableOperatorsCanceled()));
-    m_operatorList = new OperatorList(this);
-    connect(m_operatorList, SIGNAL(operatorSelected(int)), this, SLOT(selectOperator(int)), Qt::QueuedConnection);
+    disconnect(this, 0, this, SLOT(selectOperatorFailed()));
+    reset();
+    m_operatorList->removeOperators();
+}
 
-    QGraphicsLinearLayout *layout = createLayout(this);
-    layout->addItem(m_operatorList);
-    layout->addItem(createSpacer(this));
-    retranslateUi();
-    if (manualMode()) {
-        m_showCurrent = true;
-        manualSelectionActivated();
+void OperatorContainer::populateNetworkList(QList<OperatorEntry> operators, int selected)
+{
+    TRACE << operators.count() << selected;
+    setSearching(false);
+    MList::SelectionMode mode = MList::SingleSelection;
+    if (operators.isEmpty()) {
+        operators.append(OperatorEntry(qtTrId(DcpNetwork::NoAvailableNetworksText), "", "", "true"));
+        mode = MList::NoSelection;
     }
+    m_operatorList->setSelectionMode(mode);
+    m_operatorList->insertOperators(selected, operators);
+}
+
+void OperatorContainer::availableOperatorsCanceled()
+{
+    TRACE;
+    setSearching(false);
+}
+
+bool OperatorContainer::manualMode()
+{
+    bool manual = m_registration->mode() == NetworkRegistration::Manual;
+    TRACE << manual;
+    return manual;
+}
+
+void OperatorContainer::selectOperatorCanceled()
+{
+    TRACE;
 }
 
 void OperatorContainer::manualSelectionActivated()
@@ -58,6 +69,54 @@ void OperatorContainer::manualSelectionActivated()
     setSearching(true);
 }
 
+void OperatorContainer::reset()
+{
+    TRACE;
+    m_registration->reset();
+}
+
+void OperatorContainer::automaticSelectionActivated()
+{
+    TRACE;
+    m_selected = -1;
+    m_showCurrent = false;
+    m_registration->selectOperator();
+    setSearching(false);
+}
+
+void OperatorContainer::retranslateUi()
+{
+    TRACE;
+    if (m_operatorList && m_operatorList->count() == 1 && m_operatorList->selectionMode() == MList::NoSelection)
+        m_operatorList->updateEntry(0, OperatorEntry(qtTrId(DcpNetwork::NoAvailableNetworksText), "", "", ""));
+}
+
+void OperatorContainer::selectOperatorFailed()
+{
+    TRACE;
+    MBanner *banner = new MBanner();
+    banner->setTitle(qtTrId(DcpNetwork::NoAccessText));
+    banner->setStyleName("InformationBanner");
+    connect(banner, SIGNAL(clicked()), banner, SLOT(disappear()));
+    banner->appear(MSceneWindow::DestroyWhenDone);
+    Haptics::playEvent(this);
+    emit selectionError(m_registration->rejectCode());
+    m_operatorList->select(m_selected);
+}
+
+void OperatorContainer::availableOperatorsFailed()
+{
+    TRACE;
+    populateNetworkList(QList<OperatorEntry>(), -1);
+}
+
+void OperatorContainer::selectOperatorSuccess()
+{
+    TRACE;
+    m_selected = m_operatorList->selectedIndex();
+    m_operatorList->setSpinner(false, m_operatorList->selectedIndex());
+}
+
 void OperatorContainer::setSearching(bool searching)
 {
     TRACE << "old:" << m_searching << "vs." << searching;
@@ -65,24 +124,6 @@ void OperatorContainer::setSearching(bool searching)
         m_searching = searching;
         emit searchingOperators(searching);
     }
-}
-
-void OperatorContainer::reset()
-{
-    TRACE;
-    m_registration->reset();
-}
-
-void OperatorContainer::selectOperatorCanceled()
-{
-    TRACE;
-}
-
-bool OperatorContainer::manualMode()
-{
-    bool manual = m_registration->mode() == NetworkRegistration::Manual;
-    TRACE << manual;
-    return manual;
 }
 
 void OperatorContainer::availableOperatorsSuccess()
@@ -114,71 +155,30 @@ void OperatorContainer::selectOperator(int index)
     m_operatorList->setSpinner(true, index);
 }
 
-void OperatorContainer::automaticSelectionActivated()
+OperatorContainer::OperatorContainer(QGraphicsItem *parent) :
+    MWidgetController(parent),
+    m_registration(0),
+    m_operatorList(0),
+    m_showCurrent(false),
+    m_selected(-1)
 {
     TRACE;
-    m_selected = -1;
-    m_showCurrent = false;
-    m_registration->selectOperator();
-    setSearching(false);
-}
+    m_registration = new NetworkRegistration(this);
+    connect(m_registration, SIGNAL(selectionSuccess()), this, SLOT(selectOperatorSuccess()));
+    connect(m_registration, SIGNAL(selectionFailure()), this, SLOT(selectOperatorFailed()));
+    connect(m_registration, SIGNAL(selectionCanceled()), this, SLOT(selectOperatorCanceled()));
+    connect(m_registration, SIGNAL(operatorsSuccess()), this, SLOT(availableOperatorsSuccess()));
+    connect(m_registration, SIGNAL(operatorsFailure()), this, SLOT(availableOperatorsFailed()));
+    connect(m_registration, SIGNAL(operatorsCanceled()), this, SLOT(availableOperatorsCanceled()));
+    m_operatorList = new OperatorList(this);
+    connect(m_operatorList, SIGNAL(operatorSelected(int)), this, SLOT(selectOperator(int)), Qt::QueuedConnection);
 
-void OperatorContainer::populateNetworkList(QList<OperatorEntry> operators, int selected)
-{
-    TRACE << operators.count() << selected;
-    setSearching(false);
-    MList::SelectionMode mode = MList::SingleSelection;
-    if (operators.isEmpty()) {
-        operators.append(OperatorEntry(qtTrId(DcpNetwork::NoAvailableNetworksText), "", "", "true"));
-        mode = MList::NoSelection;
+    QGraphicsLinearLayout *layout = createLayout(this);
+    layout->addItem(m_operatorList);
+    layout->addItem(createSpacer(this));
+    retranslateUi();
+    if (manualMode()) {
+        m_showCurrent = true;
+        manualSelectionActivated();
     }
-    m_operatorList->setSelectionMode(mode);
-    m_operatorList->insertOperators(selected, operators);
-}
-
-void OperatorContainer::retranslateUi()
-{
-    TRACE;
-    if (m_operatorList && m_operatorList->count() == 1 && m_operatorList->selectionMode() == MList::NoSelection)
-        m_operatorList->updateEntry(0, OperatorEntry(qtTrId(DcpNetwork::NoAvailableNetworksText), "", "", ""));
-}
-
-void OperatorContainer::availableOperatorsCanceled()
-{
-    TRACE;
-    setSearching(false);
-}
-
-void OperatorContainer::availableOperatorsFailed()
-{
-    TRACE;
-    populateNetworkList(QList<OperatorEntry>(), -1);
-}
-
-void OperatorContainer::selectOperatorFailed()
-{
-    TRACE;
-    MBanner *banner = new MBanner();
-    banner->setTitle(qtTrId(DcpNetwork::NoAccessText));
-    banner->setStyleName("InformationBanner");
-    connect(banner, SIGNAL(clicked()), banner, SLOT(disappear()));
-    banner->appear(MSceneWindow::DestroyWhenDone);
-    Haptics::playEvent(this);
-    emit selectionError(m_registration->rejectCode());
-    m_operatorList->select(m_selected);
-}
-
-void OperatorContainer::selectOperatorSuccess()
-{
-    TRACE;
-    m_selected = m_operatorList->selectedIndex();
-    m_operatorList->setSpinner(false, m_operatorList->selectedIndex());
-}
-
-OperatorContainer::~OperatorContainer()
-{
-    TRACE;
-    disconnect(this, 0, this, SLOT(selectOperatorFailed()));
-    reset();
-    m_operatorList->removeOperators();
 }
