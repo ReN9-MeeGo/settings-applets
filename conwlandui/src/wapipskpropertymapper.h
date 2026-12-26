@@ -1,26 +1,26 @@
 #ifndef WAPIPSKPROPERTYMAPPER_H
 #define WAPIPSKPROPERTYMAPPER_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
-#include "valuekeymapperif.h"
+#include <propertyeditormanager.h>
 
 namespace ConnUi {
 
 class WapiPresharedKeyTextEdit;
 
-class WapiPskPropertyMapper : public ValueKeyMapperIf    // sizeof 0x8
+class WapiPskPropertyMapperPrivate;
+
+class WapiPskPropertyMapper : public ValueKeyMapperIf
 {
 
 public:
     explicit WapiPskPropertyMapper(WapiPresharedKeyTextEdit *);
     virtual ~WapiPskPropertyMapper();
-    virtual void key() const;    // ?
-    virtual void value() const;    // ?
-    virtual void invalidKeys() const;    // ?
+    virtual QString key() const;
+    virtual QVariant value() const;
+    virtual QStringList invalidKeys() const;
 
 private:
-    // members: see notes
+    WapiPskPropertyMapperPrivate *d_ptr;
 };
 
 }

@@ -23,7 +23,7 @@ public:
     explicit MschapPasswordChangeSheet(const InternetAccessPoint &);
     virtual ~MschapPasswordChangeSheet();
     virtual void done(bool);    // ?
-    virtual void configurationWidgets();    // ?
+    virtual QList<MWidget *> configurationWidgets();    // ?
 
 public:
     void setUsername(const QString &);

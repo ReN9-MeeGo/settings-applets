@@ -21,7 +21,7 @@ public:
     WapiSheet(const QString &, WapiSheet::Type);
     virtual ~WapiSheet();
     virtual void done(bool);    // ?
-    virtual void configurationWidgets();    // ?
+    virtual QList<MWidget *> configurationWidgets();    // ?
 
 public:
     void properties() const;    // ?

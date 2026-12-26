@@ -1,12 +1,12 @@
 #ifndef WEPKEYSHEET_H
 #define WEPKEYSHEET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QString>
 #include "easywlansheet.h"
 
 namespace ConnUi {
+
+class WepKeySheetPrivate;
 
 class WepKeySheet : public EasyWlanSheet
 {
@@ -15,14 +15,14 @@ class WepKeySheet : public EasyWlanSheet
 public:
     explicit WepKeySheet(const QString &);
     virtual ~WepKeySheet();
-    virtual void done(bool);    // ?
-    virtual void configurationWidgets();    // ?
+    virtual void done(bool);
+    virtual QList<MWidget *> configurationWidgets();
 
 public:
-    void wepKey();    // ?
+    QString wepKey();
 
 private:
-    // members: see notes
+    WepKeySheetPrivate *d_ptr;
 };
 
 }

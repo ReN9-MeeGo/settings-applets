@@ -1,11 +1,11 @@
 #ifndef OTHERCONNECTIONSHEET_H
 #define OTHERCONNECTIONSHEET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include "easywlansheet.h"
 
 namespace ConnUi {
+
+class OtherConnectionSheetPrivate;
 
 class OtherConnectionSheet : public EasyWlanSheet
 {
@@ -14,14 +14,14 @@ class OtherConnectionSheet : public EasyWlanSheet
 public:
     OtherConnectionSheet();
     virtual ~OtherConnectionSheet();
-    virtual void done(bool);    // ?
-    virtual void configurationWidgets();    // ?
+    virtual void done(bool);
+    virtual QList<MWidget *> configurationWidgets();
 
 public:
-    void ssid();    // ?
+    QString ssid();
 
 private:
-    // members: see notes
+    OtherConnectionSheetPrivate *d_ptr;
 };
 
 }

@@ -1,14 +1,15 @@
 #ifndef EASYWLANSHEET_H
 #define EASYWLANSHEET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QString>
 #include "simplesheet.h"
 
+class MWidget;
 class QGraphicsWidget;
 
 namespace ConnUi {
+
+class EasyWlanSheetPrivate;
 
 class EasyWlanSheet : public SimpleSheet
 {
@@ -18,16 +19,16 @@ class EasyWlanSheet : public SimpleSheet
 public:
     explicit EasyWlanSheet(const QString &);
     virtual ~EasyWlanSheet();
-    virtual void createContent();    // ?
-    virtual void configurationWidgets();    // ?
+    virtual void createContent();
+    virtual QList<MWidget *> configurationWidgets();
 
 public:
-    void deleteItem(QGraphicsWidget *);    // ?
-    void addItem(QGraphicsWidget *);    // ?
+    void deleteItem(QGraphicsWidget *);
+    void addItem(QGraphicsWidget *);
     QString ssid() const;
 
 private:
-    // members: see notes
+    EasyWlanSheetPrivate *d_ptr;
 };
 
 }

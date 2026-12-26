@@ -1,12 +1,12 @@
 #ifndef EAPGTCRESPONSESHEET_H
 #define EAPGTCRESPONSESHEET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QString>
 #include "simplesheet.h"
 
 namespace ConnUi {
+
+class EapGtcResponseSheetPrivate;
 
 class EapGtcResponseSheet : public SimpleSheet
 {
@@ -24,7 +24,7 @@ public:
     QString connectionName() const;
 
 private:
-    // members: see notes
+    EapGtcResponseSheetPrivate *d_ptr;
 };
 
 }

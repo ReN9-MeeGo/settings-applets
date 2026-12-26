@@ -15,7 +15,7 @@ class WpaEapSheet : public EasyWlanSheet
 public:
     explicit WpaEapSheet(const QString &);
     virtual ~WpaEapSheet();
-    virtual void configurationWidgets();    // ?
+    virtual QList<MWidget *> configurationWidgets();    // ?
 
 public:
     void properties() const;    // ?

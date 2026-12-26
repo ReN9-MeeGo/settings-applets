@@ -23,7 +23,7 @@ public slots:
     virtual void done(bool result);
 
 public:
-    virtual void configurationWidgets();    // ?
+    virtual QList<MWidget *> configurationWidgets();    // ?
 
 private:
     // members: see notes

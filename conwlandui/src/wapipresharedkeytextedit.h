@@ -1,20 +1,20 @@
 #ifndef WAPIPRESHAREDKEYTEXTEDIT_H
 #define WAPIPRESHAREDKEYTEXTEDIT_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include "keytextedit.h"
 
 class MWidget;
 
 namespace ConnUi {
 
-class WapiPresharedKeyTextEdit : public KeyTextEdit    // sizeof 0x20
+class WapiPresharedKeyTextEditPrivate;
+
+class WapiPresharedKeyTextEdit : public KeyTextEdit
 {
     Q_OBJECT
 
 public:
-    explicit WapiPresharedKeyTextEdit(MWidget *);
+    explicit WapiPresharedKeyTextEdit(MWidget *parent = 0);
     virtual ~WapiPresharedKeyTextEdit();
 
 public slots:
@@ -23,10 +23,10 @@ public slots:
 
 public:
     bool isHexMode() const;
-    void validateKey() const;    // ?
+    bool validateKey() const;
 
 private:
-    // members: see notes
+    WapiPresharedKeyTextEditPrivate *d_ptr;
 };
 
 }

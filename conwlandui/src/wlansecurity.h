@@ -1,8 +1,6 @@
 #ifndef WLANSECURITY_H
 #define WLANSECURITY_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QString>
 
 namespace ConnUi {
@@ -13,13 +11,19 @@ class WlanSecurity
 {
 
 public:
-    void securityFromIap(const InternetAccessPoint &);    // ?
-    void securityFromString(const QString &);    // ?
-    void securityFromNetworkAttrs(unsigned int);    // ?
-    void securityFromNetworkCapability(unsigned int);    // ?
+    enum Security {
+        None = 1,
+        Wep = 2,
+        WpaPsk = 8,
+        WpaEap = 0xfff0,
+        WapiPsk = 0x10000,
+        WapiCertificate = 0x20000
+    };
 
-private:
-    // members: see notes
+    static Security securityFromIap(const InternetAccessPoint &);
+    static Security securityFromString(const QString &);
+    static Security securityFromNetworkAttrs(unsigned int);
+    static Security securityFromNetworkCapability(unsigned int);
 };
 
 }
