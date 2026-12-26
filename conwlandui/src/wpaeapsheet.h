@@ -1,27 +1,29 @@
 #ifndef WPAEAPSHEET_H
 #define WPAEAPSHEET_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
+#include <QMap>
 #include <QString>
+#include <QVariant>
 #include "easywlansheet.h"
 
 namespace ConnUi {
+
+class WpaEapSheetPrivate;
 
 class WpaEapSheet : public EasyWlanSheet
 {
     Q_OBJECT
 
 public:
-    explicit WpaEapSheet(const QString &);
+    explicit WpaEapSheet(const QString &ssid);
     virtual ~WpaEapSheet();
-    virtual QList<MWidget *> configurationWidgets();    // ?
+    virtual QList<MWidget *> configurationWidgets();
 
 public:
-    void properties() const;    // ?
+    QMap<QString, QVariant> properties() const;
 
 private:
-    // members: see notes
+    WpaEapSheetPrivate *d_ptr;    // 0x24
 };
 
 }

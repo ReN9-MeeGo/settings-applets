@@ -1,23 +1,30 @@
 #ifndef WPAEAPSHEET_P_H
 #define WPAEAPSHEET_P_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QObject>
+#include <QList>
+#include <QPointer>
 #include <QString>
+#include "wlanwpaeap.h"
 
+class MButton;
+class MLinearLayoutPolicy;
+class MTextEdit;
 class MWidget;
 
 namespace ConnUi {
 
+class CertificateModel;
+class PropertyEditorManager;
+class SimpleFrame;
 class WpaEapSheet;
 
-class WpaEapSheetPrivate : public QObject    // sizeof 0x38
+class WpaEapSheetPrivate : public QObject
 {
     Q_OBJECT
 
 public:
-    explicit WpaEapSheetPrivate(WpaEapSheet *);
+    explicit WpaEapSheetPrivate(WpaEapSheet *q);
     virtual ~WpaEapSheetPrivate();
 
 public slots:
@@ -28,10 +35,19 @@ public slots:
     void promptPasswordChanged(bool value);
 
 public:
-    void addWidget(MWidget *);    // ?
+    void addWidget(MWidget *widget);
 
-private:
-    // members: see notes
+    WpaEapSheet *q_ptr;
+    PropertyEditorManager *manager;
+    QList<MWidget *> widgets;    // widgets for the selected type
+    CertificateModel *certificates;
+    WlanWpaEap eap;
+    MTextEdit *userNameEdit;
+    MButton *promptPassword;
+    MTextEdit *passwordEdit;
+    QPointer<SimpleFrame> passwordFrame;
+    MLinearLayoutPolicy *policy;
+    bool passwordVisible;
 };
 
 }
