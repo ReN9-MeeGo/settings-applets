@@ -50,7 +50,7 @@ public:
     QString getNewRegionId(const QString &language);
 
     static QString fullName(const QString &language);
-    static int scriptClass(const QString &language = QString());
+    static DcpDisplayLangConf::ScriptClass scriptClass(const QString &language = QString());
 
     void *unused;                   // 0x0
     MGConfItem *languageItem;       // 0x4
@@ -106,19 +106,20 @@ void DcpDisplayLangConfPrivate::updateRegionFormat(const QString &language)
     monetary = MGConfItem("/meegotouch/i18n/lc_monetary").value().toString();
 
     QString region;
-    if (regionSelected && !numberSelected && !(monetary == numeric)) {
+    if (regionSelected && !numberSelected && numeric != monetary) {
         region = getNewRegionId(language);
         if (region.startsWith("ar")) {
-            numericItem.set(region);
+            numericItem.set(monetary);
         }
     }
     if (!userRegionItem.value().toBool()) {
         if (region.isEmpty()) {
             region = getNewRegionId(language);
         }
-        if (!region.isEmpty()) {
-            setRegionFormat(region);
+        if (region.isEmpty()) {
+            return;
         }
+        setRegionFormat(region);
     }
 }
 
@@ -129,7 +130,6 @@ QString DcpDisplayLangConfPrivate::getNewRegionId(const QString &language)
         lang = "en";
     }
 
-    RegionConfReader reader;
     QFile file(languagesDir + "/" + lang);
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
         qDebug() << "Unable to open data file???" << languagesDir + language;
@@ -141,7 +141,7 @@ QString DcpDisplayLangConfPrivate::getNewRegionId(const QString &language)
     QString region;
     while (!stream.atEnd()) {
         QString line = stream.readLine();
-        QStringList fields = line.split("=");
+        QStringList fields = line.split("=", QString::SkipEmptyParts);
         if (fields[0].contains("default_region_locale")) {
             fields.removeFirst();
             region = fields.join("=");
@@ -149,12 +149,13 @@ QString DcpDisplayLangConfPrivate::getNewRegionId(const QString &language)
         }
     }
 
+    RegionConfReader reader;
     if (!region.isEmpty()) {
         region = region.simplified();
         if (reader.availableRegions().contains(region)) {
             return region;
         }
-        qWarning() << "Default region not supported";
+        qDebug() << "Default region not supported";
     }
 
     if (lang == "en") {
@@ -163,22 +164,22 @@ QString DcpDisplayLangConfPrivate::getNewRegionId(const QString &language)
         // There is no region with the same name
     } else {
         foreach (QString id, reader.availableRegions()) {
-            if (id == language) {
+            if (language == id) {
                 lang = id;
                 break;
             }
             if (id.startsWith(language + "_")
-                && (lang.isEmpty() || id == language + "_" + language.toUpper())) {
+                && (lang.isEmpty() || language + "_" + language.toUpper() == id)) {
                 lang = id;
             }
         }
     }
 
-    if (lang.isEmpty()) {
-        qWarning() << "couldnt find a suitable region for " << language;
-        return QString();
+    if (!lang.isEmpty()) {
+        return lang;
     }
-    return lang;
+    qWarning() << "couldnt find a suitable region for " << language;
+    return QString();
 }
 
 void DcpDisplayLangConf::setDisplayLanguage(QString language)
@@ -236,7 +237,7 @@ QStringList DcpDisplayLangConfPrivate::availableDisplayLanguages()
     return result;
 }
 
-int DcpDisplayLangConfPrivate::scriptClass(const QString &language)
+DcpDisplayLangConf::ScriptClass DcpDisplayLangConfPrivate::scriptClass(const QString &language)
 {
     QString script;
     if (language.isNull()) {
@@ -259,7 +260,7 @@ int DcpDisplayLangConfPrivate::scriptClass(const QString &language)
     return DcpDisplayLangConf::Other;
 }
 
-int DcpDisplayLangConf::scriptClass()
+DcpDisplayLangConf::ScriptClass DcpDisplayLangConf::scriptClass()
 {
     return DcpDisplayLangConfPrivate::scriptClass();
 }

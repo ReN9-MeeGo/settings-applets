@@ -34,7 +34,7 @@ public:
     //! Name of a language in that language
     static QString fullName(const QString &language);
     //! Script of the current language
-    static int scriptClass();
+    static ScriptClass scriptClass();
 
 signals:
     void displayLanguageChanged();
