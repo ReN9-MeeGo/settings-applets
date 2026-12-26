@@ -26,6 +26,31 @@ QString BluetoothDevice::name() const
     return name;
 }
 
+void BluetoothDevicePrivate::setProperty(const QString &name, const QVariant &value)
+{
+    if (interface) {
+        QDBusReply<void> reply = interface->call("SetProperty", name, qVariantFromValue(QDBusVariant(value)));
+        if (!reply.isValid()) {
+            qWarning("%s returned error '%s': %s", "SetProperty", reply.error().name().toUtf8().data(),
+                     reply.error().message().toUtf8().data());
+        } else {
+            propertiesValid = false;
+        }
+    }
+}
+
+BluetoothDevice::BluetoothDevice(const QDBusObjectPath &path, QObject *parent)
+    : QObject(parent),
+      d_ptr(new BluetoothDevicePrivate(path))
+{
+    d_ptr->addParent(this);
+}
+
+void BluetoothDevice::disconnect()
+{
+    d_ptr->interface->asyncCall("Disconnect");
+}
+
 BluetoothDevice::BluetoothDevice(const QVariantMap &properties, QObject *parent)
     : QObject(parent),
       d_ptr(new BluetoothDevicePrivate(properties))
@@ -105,27 +130,6 @@ uint BluetoothDevice::classOfDevice() const
     return 0;
 }
 
-BluetoothDevice::ServiceClass BluetoothDevice::serviceClass() const
-{
-    d_ptr->getProperties();
-    return static_cast<ServiceClass>((d_ptr->properties["Class"].toULongLong() >> 16) & 0xff);
-}
-
-QStringList BluetoothDevice::uuids() const
-{
-    d_ptr->getProperties();
-    return d_ptr->properties["UUIDs"].toStringList();
-}
-
-bool BluetoothDevice::isBlocked() const
-{
-    d_ptr->getProperties();
-    if (d_ptr->properties.contains("Blocked")) {
-        return d_ptr->properties["Blocked"].toBool();
-    }
-    return false;
-}
-
 void BluetoothDevicePrivate::getProperties()
 {
     if (propertiesValid) {
@@ -153,6 +157,27 @@ void BluetoothDevicePrivate::setRssi(const QString &address, int value)
             rssiTable.insert(address, value);
         }
     }
+}
+
+BluetoothDevice::ServiceClass BluetoothDevice::serviceClass() const
+{
+    d_ptr->getProperties();
+    return static_cast<ServiceClass>((d_ptr->properties["Class"].toULongLong() >> 16) & 0xff);
+}
+
+QStringList BluetoothDevice::uuids() const
+{
+    d_ptr->getProperties();
+    return d_ptr->properties["UUIDs"].toStringList();
+}
+
+bool BluetoothDevice::isBlocked() const
+{
+    d_ptr->getProperties();
+    if (d_ptr->properties.contains("Blocked")) {
+        return d_ptr->properties["Blocked"].toBool();
+    }
+    return false;
 }
 
 void BluetoothDevicePrivate::propertyChanged(const QString &name, const QDBusVariant &value)
@@ -255,31 +280,6 @@ BluetoothDevicePrivate::~BluetoothDevicePrivate()
     if (deviceCount <= 0) {
         rssiTable.clear();
     }
-}
-
-void BluetoothDevicePrivate::setProperty(const QString &name, const QVariant &value)
-{
-    if (interface) {
-        QDBusReply<void> reply = interface->call("SetProperty", name, qVariantFromValue(QDBusVariant(value)));
-        if (!reply.isValid()) {
-            qWarning("%s returned error '%s': %s", "SetProperty", reply.error().name().toUtf8().data(),
-                     reply.error().message().toUtf8().data());
-        } else {
-            propertiesValid = false;
-        }
-    }
-}
-
-BluetoothDevice::BluetoothDevice(const QDBusObjectPath &path, QObject *parent)
-    : QObject(parent),
-      d_ptr(new BluetoothDevicePrivate(path))
-{
-    d_ptr->addParent(this);
-}
-
-void BluetoothDevice::disconnect()
-{
-    d_ptr->interface->asyncCall("Disconnect");
 }
 
 BluetoothDevicePrivate::BluetoothDevicePrivate(const QDBusObjectPath &path)
