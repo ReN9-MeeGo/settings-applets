@@ -1,10 +1,12 @@
 #ifndef BLUETOOTHDEVICEMODEL_P_H
 #define BLUETOOTHDEVICEMODEL_P_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QObject>
+#include <QList>
+#include <QModelIndex>
 #include <QString>
+#include <QStringList>
+#include <QVariant>
 
 namespace ConnUi {
 
@@ -17,7 +19,7 @@ class BluetoothDeviceModelPrivate : public QObject    // sizeof 0x28
     Q_OBJECT
 
 public:
-    BluetoothDeviceModelPrivate(BluetoothDeviceModel *, BluetoothAdapter *);
+    BluetoothDeviceModelPrivate(BluetoothDeviceModel *model, BluetoothAdapter *adapter);
     virtual ~BluetoothDeviceModelPrivate();
 
 public slots:
@@ -32,15 +34,21 @@ public slots:
     void adapterAppeared();
 
 public:
-    void loadPairedDevices();    // ?
-    void filterDevice(const BluetoothDevice &);    // ?
-    bool hasDeviceChanged(const BluetoothDevice &, const BluetoothDevice &) const;
-    void deletePairingDevice();    // ?
-    void activeDeviceIndex() const;    // ?
-    void deviceSortCmp(const BluetoothDevice &, const BluetoothDevice &);    // ?
+    void loadPairedDevices();
+    bool filterDevice(const BluetoothDevice &device);
+    bool hasDeviceChanged(const BluetoothDevice &known, const BluetoothDevice &device) const;
+    void deletePairingDevice();
+    QModelIndex activeDeviceIndex() const;
+    int deviceSortCmp(const BluetoothDevice &left, const BluetoothDevice &right);
 
-private:
-    // members: see notes
+    QVariantMap filter;                          // 0x8
+    BluetoothDeviceModel *model;                 // 0xc
+    BluetoothAdapter *adapter;                   // 0x10
+    QStringList headers;                         // 0x14
+    QList<BluetoothDevice *> devices;            // 0x18
+    QList<BluetoothDevice *> hiddenDevices;      // 0x1c, known to BlueZ but not in the list
+    BluetoothDevice *pairingDevice;              // 0x20
+    bool deletingPairingDevice;                  // 0x24
 };
 
 }
