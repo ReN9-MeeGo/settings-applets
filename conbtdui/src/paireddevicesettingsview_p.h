@@ -1,15 +1,20 @@
 #ifndef PAIREDDEVICESETTINGSVIEW_P_H
 #define PAIREDDEVICESETTINGSVIEW_P_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QObject>
 #include <QString>
+#include "bluetoothdevice.h"
+
+class MButton;
+class MLabel;
+class MTextEdit;
+class QGraphicsLinearLayout;
 
 namespace ConnUi {
 
 class BluetoothAdapter;
-class BluetoothDevice;
+class BluetoothConnectionManager;
+class BluetoothTrustPanel;
 class PairedDeviceSettingsView;
 
 class PairedDeviceSettingsViewPrivate : public QObject    // sizeof 0x38
@@ -17,7 +22,8 @@ class PairedDeviceSettingsViewPrivate : public QObject    // sizeof 0x38
     Q_OBJECT
 
 public:
-    PairedDeviceSettingsViewPrivate(const BluetoothDevice &, BluetoothAdapter *, PairedDeviceSettingsView *);
+    PairedDeviceSettingsViewPrivate(const BluetoothDevice &device, BluetoothAdapter *adapter,
+                                    PairedDeviceSettingsView *view);
     virtual ~PairedDeviceSettingsViewPrivate();
 
 public slots:
@@ -29,13 +35,22 @@ public slots:
     void nameFieldChanged();
 
 public:
-    void updateConnectButton();    // ?
-    void updateProfiles();    // ?
-    void deviceDisplayName() const;    // ?
-    void updateTrustedSwitch();    // ?
+    void updateConnectButton();
+    void updateProfiles();
+    QString deviceDisplayName() const;
+    void updateTrustedSwitch();
 
-private:
-    // members: see notes
+public:
+    BluetoothDevice device;                            // 0x8
+    BluetoothAdapter *adapter;                         // 0x14
+    PairedDeviceSettingsView *view;                    // 0x18
+    MTextEdit *nameEdit;                               // 0x1c
+    BluetoothTrustPanel *trustPanel;                   // 0x20
+    MLabel *profilesLabel;                             // 0x24
+    MButton *connectButton;                            // 0x28
+    MButton *removeButton;                             // 0x2c
+    BluetoothConnectionManager *connectionManager;     // 0x30
+    QGraphicsLinearLayout *buttonLayout;               // 0x34
 };
 
 }
