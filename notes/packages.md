@@ -71,6 +71,11 @@ the class, and XINC in config.mk points there:
 
     conndui <- all others;  coninetdui <- internet, conwlandui;  conbtdui <- bluetooth, connfcdui, nfc;  connfcdui <- nfc
 
+conndui, nfc, bluetooth and internet are written. For them these draft headers already have final return types and
+arguments where the applets call them: connection*, inetsettingsmodel, internet*, proxyeditorwidget and scanresult in
+coninetdui; bluetooth*, mydevicesettingsview and paireddevicesettingsview in conbtdui. Their owners can go on from there,
+but nfc, bluetooth and internet have to stay equal. include/compat/msheet.h is the MSheet of PR1.3.
+
 Only the owner of a library changes its headers. A class layout that another target needs (sizeof, inline functions) is settled first.
 
 Open sources looked for: Nokia's PR1.2 DVD has libconninet, libconnsettings, aegis-certman, aegis-crypto, bluez, libcontentaction and
