@@ -3,7 +3,11 @@
 
 // Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
 
+#include <QString>
+#include <QList>
 #include <QObject>
+
+class MWidget;
 
 namespace ConnUi {
 
@@ -13,9 +17,13 @@ class InternetAccessPointEditorInterface : public QObject
 
 public:
     virtual ~InternetAccessPointEditorInterface() {}
-    virtual void validate(bool, bool) const {  }    // body is a guess
-    virtual void validateAdvancedSettings(bool) const {  }    // body is a guess
-    virtual void mandatoryValuesProvided() const {  }    // body is a guess
+    // names from the plugins in /usr/lib/conniaptype, return types are guesses
+    virtual QString editorTitle() = 0;
+    virtual MWidget *editorWidget(MWidget *parent) const = 0;
+    virtual QList<MWidget *> advancedSettingsEditorWidgets(MWidget *parent) const = 0;
+    virtual bool validate(bool, bool) const { return false; }
+    virtual bool validateAdvancedSettings(bool) const { return false; }
+    virtual bool mandatoryValuesProvided() const { return true; }
 
 signals:
     void forgetActivated();
@@ -23,7 +31,7 @@ signals:
     void mandatoryValuesProvidedChanged(bool provided);
 
 public slots:
-    void saveChanges();
+    virtual void saveChanges() = 0;
 
 private:
     // members: see notes

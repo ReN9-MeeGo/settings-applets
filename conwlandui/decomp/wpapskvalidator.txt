@@ -1,0 +1,200 @@
+// ===== 0002371c ConnUi::WpaPskValidator::validate(QString&, int&) const
+
+/* ConnUi::WpaPskValidator::validate(QString&, int&) const */
+
+undefined4 ConnUi::WpaPskValidator::ConnUi__WpaPskValidator__validate(QString *param_1,int *param_2)
+
+{
+  
+  iVar2 = &bss_6481c;
+  iVar5 = 0x40368 + 0x23738;
+  iVar7 = &bss_6481c;
+  ppQVar6 = *(QObject ***)(param_1 + 8);
+  if (((*(uint *)&bss_6481c & 1) == 0) &&
+     (iVar3 = __cxa_guard_acquire(iVar7), iVar3 != 0)) {
+    local_2c[0] = QString::fromAscii_helper("[^\\x0000-\\x007F]",-1);
+    QRegExp::QRegExp((QRegExp *)(iVar7 + 4),(QString *)local_2c,1,0);
+    __cxa_guard_release(iVar7);
+    __aeabi_atexit((QRegExp *)(iVar7 + 4),*(@QRegExp::~QRegExp()),
+                   *@data_647b0);
+    QString::QString__D_QString((QString *)local_2c);
+  }
+  iVar7 = iVar5 + iVar2;
+  if ((*(uint *)(iVar7 + 8) & 1) == 0) {
+    iVar3 = __cxa_guard_acquire(iVar7 + 8);
+    if (iVar3 != 0) {
+      local_30 = QString::fromAscii_helper("^([a-f]|[A-F]|[0-9])*$",-1);
+      QRegExp::QRegExp((QRegExp *)(iVar7 + 0xc),(QString *)&local_30,1,0);
+      __cxa_guard_release(iVar7 + 8);
+      __aeabi_atexit((QRegExp *)(iVar7 + 0xc),*(@QRegExp::~QRegExp()),
+                     *@data_647b0);
+      QString::QString__D_QString((QString *)&local_30);
+    }
+  }
+  uVar1 = QRegExp::exactMatch((QString *)(iVar5 + iVar2 + 0xc));
+  if ((*(int *)(*param_2 + 8) < 0x40) ||
+     ((((uVar1 ^ 1) & 0xff) == 0 && ((*(int *)(*param_2 + 8) == 0x40 || (uVar1 == 0)))))) {
+    iVar2 = QString::indexOf((QRegExp *)param_2,iVar5 + iVar2 + 4);
+    if (iVar2 == -1) {
+      return 2;
+    }
+    if (ppQVar6[1] == (QObject *)0x0) {
+      this = aQStack_38;
+      qtTrId(this,"qtn_conn_error_only_ascii");
+      pQVar4 = (QObject *)ConnUi::SimpleInformationBanner::show(this,3000);
+      if (ppQVar6[1] != pQVar4) {
+        QMetaObject::changeGuard(ppQVar6 + 1,pQVar4);
+      }
+      goto LAB_0002381c;
+    }
+  }
+  else if (*ppQVar6 == (QObject *)0x0) {
+    this = aQStack_34;
+    qtTrId(this,"qtn_conn_error_max_char");
+    pQVar4 = (QObject *)ConnUi::SimpleInformationBanner::show(this,3000);
+    if (*ppQVar6 != pQVar4) {
+      QMetaObject::changeGuard(ppQVar6,pQVar4);
+    }
+LAB_0002381c:
+    QString::QString__D_QString(this);
+    return 0;
+  }
+  return 0;
+}
+
+// ===== 00023970 ConnUi::WpaPskValidator::~WpaPskValidator()
+
+/* ConnUi::WpaPskValidator::~WpaPskValidator() */
+
+WpaPskValidator * __thiscall
+ConnUi::WpaPskValidator::ConnUi__WpaPskValidator__D_WpaPskValidator(WpaPskValidator *this)
+
+{
+  
+  ppQVar1 = *(QObject ***)(this + 8);
+  *(int *)this = *(int *)(0x4011c + 0x23984 + @vtable for ConnUi::WpaPskValidator) + 8;
+  if (ppQVar1 != (QObject **)0x0) {
+    QMetaObject::removeGuard(ppQVar1 + 1);
+    QMetaObject::removeGuard(ppQVar1);
+    operator_delete(ppQVar1);
+  }
+  QValidator::~QValidator((QValidator *)this);
+  return this;
+}
+
+// ===== 000239d0 ConnUi::WpaPskValidator::WpaPskValidator(QObject*)
+
+/* ConnUi::WpaPskValidator::WpaPskValidator(QObject*) */
+
+WpaPskValidator * __thiscall
+ConnUi::WpaPskValidator::ConnUi__WpaPskValidator__WpaPskValidator
+          (WpaPskValidator *this,QObject *param_1)
+
+{
+  
+  iVar1 = 0x400b0;
+  QValidator::QValidator((QValidator *)this,param_1);
+  *(int *)this = *(int *)(iVar1 + 0x239f0 + @vtable for ConnUi::WpaPskValidator) + 8;
+  puVar2 = operator_new(8);
+  *(undefined4 **)(this + 8) = puVar2;
+  puVar2[1] = 0;
+  *puVar2 = 0;
+  return this;
+}
+
+// ===== 00023a24 ConnUi::WpaPskValidator::WpaPskValidator(QObject*)
+
+/* ConnUi::WpaPskValidator::WpaPskValidator(QObject*) */
+
+WpaPskValidator * __thiscall
+ConnUi::WpaPskValidator::ConnUi__WpaPskValidator__WpaPskValidator
+          (WpaPskValidator *this,QObject *param_1)
+
+{
+  
+  iVar1 = 0x4005c;
+  QValidator::QValidator((QValidator *)this,param_1);
+  *(int *)this = *(int *)(iVar1 + 0x23a44 + @vtable for ConnUi::WpaPskValidator) + 8;
+  puVar2 = operator_new(8);
+  *(undefined4 **)(this + 8) = puVar2;
+  puVar2[1] = 0;
+  *puVar2 = 0;
+  return this;
+}
+
+// ===== 00023a78 FUN_00023a78
+
+void FUN_00023a78(void)
+
+{
+  
+  iVar5 = @QString::~QString();
+  iVar2 = 0x40010 + 0x23a90;
+  uVar1 = QString::fromAscii_helper("FullEventBanner",-1);
+  uVar4 = *(iVar2 + iVar5);
+  iVar5 = &bss_6481c;
+  uVar3 = *@data_647b0;
+  *(iVar5 + 0x10) = uVar1;
+  __aeabi_atexit((iVar5 + 0x10),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("ShortEventBanner",-1);
+  *(iVar5 + 0x14) = uVar1;
+  __aeabi_atexit((iVar5 + 0x14),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("PrivateEventBanner",-1);
+  *(iVar5 + 0x18) = uVar1;
+  __aeabi_atexit((iVar5 + 0x18),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("InformationBanner",-1);
+  *(iVar5 + 0x1c) = uVar1;
+  __aeabi_atexit((iVar5 + 0x1c),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("LockScreenEventBanner",-1);
+  *(iVar5 + 0x20) = uVar1;
+  __aeabi_atexit((iVar5 + 0x20),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("SystemBanner",-1);
+  *(iVar5 + 0x24) = uVar1;
+  __aeabi_atexit((iVar5 + 0x24),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("GenericBanner",-1);
+  *(iVar5 + 0x28) = uVar1;
+  __aeabi_atexit((iVar5 + 0x28),uVar4,uVar3);
+  return;
+}
+
+// ===== 00023be4 ConnUi::WpaPskValidator::~WpaPskValidator()
+
+/* ConnUi::WpaPskValidator::~WpaPskValidator() */
+
+WpaPskValidator * __thiscall
+ConnUi::WpaPskValidator::ConnUi__WpaPskValidator__D_WpaPskValidator(WpaPskValidator *this)
+
+{
+  
+  ppQVar1 = *(QObject ***)(this + 8);
+  *(int *)this = *(int *)(0x3fea8 + 0x23bf8 + @vtable for ConnUi::WpaPskValidator) + 8;
+  if (ppQVar1 != (QObject **)0x0) {
+    QMetaObject::removeGuard(ppQVar1 + 1);
+    QMetaObject::removeGuard(ppQVar1);
+    operator_delete(ppQVar1);
+  }
+  QValidator::~QValidator((QValidator *)this);
+  return this;
+}
+
+// ===== 00023c44 ConnUi::WpaPskValidator::~WpaPskValidator()
+
+/* ConnUi::WpaPskValidator::~WpaPskValidator() */
+
+WpaPskValidator * __thiscall
+ConnUi::WpaPskValidator::ConnUi__WpaPskValidator__D_WpaPskValidator(WpaPskValidator *this)
+
+{
+  
+  ppQVar1 = *(QObject ***)(this + 8);
+  *(int *)this = *(int *)(0x3fe48 + 0x23c58 + @vtable for ConnUi::WpaPskValidator) + 8;
+  if (ppQVar1 != (QObject **)0x0) {
+    QMetaObject::removeGuard(ppQVar1 + 1);
+    QMetaObject::removeGuard(ppQVar1);
+    operator_delete(ppQVar1);
+  }
+  QValidator::~QValidator((QValidator *)this);
+  operator_delete(this);
+  return this;
+}
+

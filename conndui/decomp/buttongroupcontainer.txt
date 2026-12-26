@@ -1,0 +1,715 @@
+// ===== 4e1a5160 ConnUi::ButtonGroupContainer::button(int) const
+
+/* ConnUi::ButtonGroupContainer::button(int) const */
+
+undefined4 __thiscall
+ConnUi::ButtonGroupContainer::ConnUi__ButtonGroupContainer__button
+          (ButtonGroupContainer *this,int param_1)
+
+{
+  return *
+          (*(int *)(*(int *)(this + 0x1c) + 8) +
+           (param_1 + *(int *)(*(int *)(*(int *)(this + 0x1c) + 8) + 8)) * 4 + 0x14);
+}
+
+// ===== 4e1a518c ConnUi::ButtonGroupContainer::isFixedModeEnabled() const
+
+/* ConnUi::ButtonGroupContainer::isFixedModeEnabled() const */
+
+undefined1 __thiscall
+ConnUi::ButtonGroupContainer::ConnUi__ButtonGroupContainer__isFixedModeEnabled
+          (ButtonGroupContainer *this)
+
+{
+  return **(undefined1 **)(this + 0x1c);
+}
+
+// ===== 4e1a51a8 ConnUi::ButtonGroupContainer::setFixedModeOrientation(Qt::Orientation)
+
+/* ConnUi::ButtonGroupContainer::setFixedModeOrientation(Qt::Orientation) */
+
+void __thiscall
+ConnUi::ButtonGroupContainer::ConnUi__ButtonGroupContainer__setFixedModeOrientation
+          (ButtonGroupContainer *this,undefined4 param_2)
+
+{
+  
+  pcVar1 = *(char **)(this + 0x1c);
+  *(pcVar1 + 4) = param_2;
+  if ((*pcVar1 == '\0') || (*(int *)(pcVar1 + 0x10) == 0)) {
+    return;
+  }
+  MLinearLayoutPolicy::setOrientation(*(pcVar1 + 0x18));
+  return;
+}
+
+// ===== 4e1a51ec ConnUi::ButtonGroupContainer::setFixedModeEnabled(bool)
+
+/* ConnUi::ButtonGroupContainer::setFixedModeEnabled(bool) */
+
+void __thiscall
+ConnUi::ButtonGroupContainer::ConnUi__ButtonGroupContainer__setFixedModeEnabled
+          (ButtonGroupContainer *this,bool param_1)
+
+{
+  
+  pcVar1 = *(char **)(this + 0x1c);
+  if ((bool)*pcVar1 == param_1) {
+    return;
+  }
+  if ((*(int *)(pcVar1 + 0x10) != 0) && (!param_1)) {
+    qWarning((0x2b5f8 + 0x4e1a5210 + "ButtonGroupContainer: Unable to disable fixed mode when the layout is created"));
+    return;
+  }
+  *pcVar1 = param_1;
+  if (*(int *)(pcVar1 + 0x10) == 0) {
+    return;
+  }
+  if (!param_1) {
+    return;
+  }
+  MAbstractLayoutPolicy::activate();
+  MLinearLayoutPolicy::setOrientation
+            (*(*(int *)(this + 0x1c) + 0x18),
+             *(*(int *)(this + 0x1c) + 4));
+  if (*(int *)(*(int *)(this + 0x1c) + 0x14) == 0) {
+    return;
+  }
+  MLayout::setLandscapePolicy(*(MAbstractLayoutPolicy **)(*(int *)(this + 0x1c) + 0x10));
+  MLayout::setPortraitPolicy(*(MAbstractLayoutPolicy **)(*(int *)(this + 0x1c) + 0x10));
+  iVar2 = *(int *)(this + 0x1c);
+  if (*(int **)(iVar2 + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(iVar2 + 0x14) + 4))();
+    iVar2 = *(int *)(this + 0x1c);
+  }
+  *(iVar2 + 0x14) = 0;
+  return;
+}
+
+// ===== 4e1a52c8 ConnUi::ButtonGroupContainer::ButtonGroupContainer(QGraphicsItem*)
+
+/* ConnUi::ButtonGroupContainer::ButtonGroupContainer(QGraphicsItem*) */
+
+ButtonGroupContainer * __thiscall
+ConnUi::ButtonGroupContainer::ConnUi__ButtonGroupContainer__ButtonGroupContainer
+          (ButtonGroupContainer *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar6 = 0x2b51c;
+  MWidgetController::MWidgetController((MWidgetController *)this,param_1);
+  iVar6 = iVar6 + 0x4e1a52ec;
+  iVar5 = *(int *)@vtable for ConnUi::ButtonGroupContainer;
+  *(int *)(this + 0x10) = iVar5 + 0x1bc;
+  *(int *)this = iVar5 + 8;
+  *(int *)(this + 8) = iVar5 + 0x120;
+  puVar2 = operator_new(0x20);
+  *puVar2 = 0;
+  *(puVar2 + 4) = 2;
+  piVar4 = *(int **)@QListData::shared_null;
+  *(int **)(puVar2 + 8) = piVar4;
+  iVar5 = "background";
+  *(puVar2 + 0x18) = 0;
+  *(puVar2 + 0x1c) = 0xd;
+  *(undefined1 **)(this + 0x1c) = puVar2;
+  *(puVar2 + 0xc) = 0;
+  *(puVar2 + 0x10) = 0;
+  *(puVar2 + 0x14) = 0;
+  pDVar3 = (Data *)QString::fromAscii_helper((iVar6 + iVar5),-1);
+  MWidgetController::setViewType((QString *)this);
+  pDVar3 = QString("ButtonGroupContainer");
+  MWidgetController::setStyleName((QString *)this);
+  return this;
+}
+
+// ===== 4e1a540c ConnUi::ButtonGroupContainer::ButtonGroupContainer(QGraphicsItem*)
+
+/* ConnUi::ButtonGroupContainer::ButtonGroupContainer(QGraphicsItem*) */
+
+ButtonGroupContainer * __thiscall
+ConnUi::ButtonGroupContainer::ConnUi__ButtonGroupContainer__ButtonGroupContainer
+          (ButtonGroupContainer *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar6 = 0x2b3d8;
+  MWidgetController::MWidgetController((MWidgetController *)this,param_1);
+  iVar6 = iVar6 + 0x4e1a5430;
+  iVar5 = *(int *)@vtable for ConnUi::ButtonGroupContainer;
+  *(int *)(this + 0x10) = iVar5 + 0x1bc;
+  *(int *)this = iVar5 + 8;
+  *(int *)(this + 8) = iVar5 + 0x120;
+  puVar2 = operator_new(0x20);
+  *puVar2 = 0;
+  *(puVar2 + 4) = 2;
+  piVar4 = *(int **)@QListData::shared_null;
+  *(int **)(puVar2 + 8) = piVar4;
+  iVar5 = "background";
+  *(puVar2 + 0x18) = 0;
+  *(puVar2 + 0x1c) = 0xd;
+  *(undefined1 **)(this + 0x1c) = puVar2;
+  *(puVar2 + 0xc) = 0;
+  *(puVar2 + 0x10) = 0;
+  *(puVar2 + 0x14) = 0;
+  pDVar3 = (Data *)QString::fromAscii_helper((iVar6 + iVar5),-1);
+  MWidgetController::setViewType((QString *)this);
+  pDVar3 = QString("ButtonGroupContainer");
+  MWidgetController::setStyleName((QString *)this);
+  return this;
+}
+
+// ===== 4e1a5550 ConnUi::ButtonGroupContainer::~ButtonGroupContainer()
+
+/* ConnUi::ButtonGroupContainer::~ButtonGroupContainer() */
+
+ButtonGroupContainer * __thiscall
+ConnUi::ButtonGroupContainer::ConnUi__ButtonGroupContainer__D_ButtonGroupContainer
+          (ButtonGroupContainer *this)
+
+{
+  
+  iVar5 = *(int *)(0x2b29c + 0x4e1a556c + @vtable for ConnUi::ButtonGroupContainer);
+  *(int *)(this + 0x10) = iVar5 + 0x1bc;
+  *(int *)this = iVar5 + 8;
+  *(int *)(this + 8) = iVar5 + 0x120;
+  piVar4 = *(int **)(*(int *)(this + 0x1c) + 8);
+  local_28 = piVar4;
+  if ((*(byte *)(piVar4 + 4) & 1) == 0) {
+    iVar5 = piVar4[2];
+    piVar2 = (int *)QListData::detach((int)&local_28);
+    __dest = local_28 + local_28[2] + 5;
+    if ((piVar4 + iVar5 + 5 != __dest) &&
+       (uVar3 = (int)local_28 + ((local_28[3] * 4 + 0x14) - (int)__dest), 3 < (int)uVar3)) {
+      memcpy(__dest,piVar4 + iVar5 + 5,uVar3 & 0xfffffffc);
+    }
+    if ((iVar5 + -1 == 0) && (*piVar2 == 0)) {
+      qFree(piVar2);
+    }
+  }
+  local_24 = 0;
+  local_20 = local_28 + local_28[2] + 5;
+  local_1c = local_28 + local_28[3] + 5;
+  if (local_20 != local_1c) {
+    do {
+      piVar4 = (int *)*local_20;
+      if (piVar4 != (int *)0x0) {
+        (**(code **)(*piVar4 + 0x10))(piVar4);
+      }
+      local_20 = local_20 + 1;
+    } while ((local_24 == 0) && (local_20 != local_1c));
+  }
+  if (local_28 != (int *)0x0) {
+    if ((iVar5 + -1 == 0) && (*local_28 == 0)) {
+      qFree(local_28);
+    }
+  }
+  pvVar6 = *(void **)(this + 0x1c);
+  if (pvVar6 != (void *)0x0) {
+    piVar4 = *(int **)((int)pvVar6 + 8);
+    if (piVar4 != (int *)0x0) {
+      if ((iVar5 + -1 == 0) && (**(int **)((int)pvVar6 + 8) == 0)) {
+        qFree(*(int **)((int)pvVar6 + 8));
+      }
+    }
+    operator_delete(pvVar6);
+  }
+  MWidgetController::~MWidgetController((MWidgetController *)this);
+  return this;
+}
+
+// ===== 4e1a5770 ConnUi::ButtonGroupContainer::addButton(MButton*)
+
+/* ConnUi::ButtonGroupContainer::addButton(MButton*) */
+
+void __thiscall
+ConnUi::ButtonGroupContainer::ConnUi__ButtonGroupContainer__addButton
+          (ButtonGroupContainer *this,MButton *param_1)
+
+{
+  
+  iVar7 = 0x2b07c + 0x4e1a578c;
+  iVar5 = *(int *)(this + 0x1c);
+  local_1c = param_1;
+  if (*(int *)(iVar5 + 0x10) == 0) {
+    this_00 = operator_new(0xc);
+    MLayout::MLayout(this_00,(QGraphicsLayoutItem *)0x0);
+    uVar1 = @dynamic_4e1d06c8;
+    pcVar4 = *(code **)(*(int *)this_00 + 0x38);
+    *(MLayout **)(*(int *)(this + 0x1c) + 0x10) = this_00;
+    (*pcVar4)(uVar1,uVar1,uVar1,uVar1,this_00);
+    QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+    pMVar2 = operator_new(8);
+    MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar2,*(*(int *)(this + 0x1c) + 0x10),2)
+    ;
+    uVar1 = @dynamic_4e1d06c8;
+    iVar5 = *(int *)pMVar2;
+    *(MLinearLayoutPolicy **)(*(int *)(this + 0x1c) + 0x18) = pMVar2;
+    (**(code **)(iVar5 + 0x1c))(uVar1,pMVar2);
+    MLinearLayoutPolicy::setNotifyWidgetsOfLayoutPositionEnabled
+              (SUB41(*(*(int *)(this + 0x1c) + 0x18),0));
+    pcVar6 = *(char **)(this + 0x1c);
+    if (*pcVar6 == '\0') {
+      pMVar2 = operator_new(8);
+      MLinearLayoutPolicy::MLinearLayoutPolicy
+                (pMVar2,*(*(int *)(this + 0x1c) + 0x10),1);
+      uVar1 = @dynamic_4e1d06c8;
+      pcVar4 = *(code **)(*(int *)pMVar2 + 0x1c);
+      *(MLinearLayoutPolicy **)(*(int *)(this + 0x1c) + 0x14) = pMVar2;
+      (*pcVar4)(uVar1,pMVar2);
+      MLinearLayoutPolicy::setNotifyWidgetsOfLayoutPositionEnabled
+                (SUB41(*(*(int *)(this + 0x1c) + 0x14),0));
+      MLayout::setLandscapePolicy(*(MAbstractLayoutPolicy **)(*(int *)(this + 0x1c) + 0x10));
+      MLayout::setPortraitPolicy(*(MAbstractLayoutPolicy **)(*(int *)(this + 0x1c) + 0x10));
+      iVar5 = *(int *)(this + 0x1c);
+    }
+    else {
+      MLinearLayoutPolicy::setOrientation
+                (*(pcVar6 + 0x18),*(pcVar6 + 4));
+      iVar5 = *(int *)(this + 0x1c);
+    }
+  }
+  if (*(int *)(iVar5 + 0xc) == 0) {
+    this_01 = operator_new(0xc);
+    MButtonGroup::MButtonGroup(this_01,(QObject *)this);
+    *(MButtonGroup **)(*(int *)(this + 0x1c) + 0xc) = this_01;
+  }
+  MWidgetController::setViewType((QString *)local_1c);
+  FUN_4e1a64ac(*(int *)(this + 0x1c) + 8,&local_1c);
+  pMVar3 = local_1c;
+  if (local_1c != (MButton *)0x0) {
+    pMVar3 = local_1c + 0x10;
+  }
+  (**(code **)(**(int **)(*(int *)(this + 0x1c) + 0x18) + 0x34))
+            (*(int **)(*(int *)(this + 0x1c) + 0x18),pMVar3);
+  pcVar6 = *(char **)(this + 0x1c);
+  if (*pcVar6 == '\0') {
+    pMVar3 = local_1c;
+    if (local_1c != (MButton *)0x0) {
+      pMVar3 = local_1c + 0x10;
+    }
+    (**(code **)(**(int **)(pcVar6 + 0x14) + 0x34))(*(int **)(pcVar6 + 0x14),pMVar3);
+    pcVar6 = *(char **)(this + 0x1c);
+  }
+  MButtonGroup::addButton(*(MButton **)(pcVar6 + 0xc));
+  iVar7 = "2buttonClicked(MButton*)";
+  connect(*(*(int *)(this + 0x1c) + 0xc),iVar7,this,iVar7,0);
+  return;
+}
+
+// ===== 4e1a59ac ConnUi::ButtonGroupContainer::addButton(QString const&, bool)
+
+/* ConnUi::ButtonGroupContainer::addButton(QString const&, bool) */
+
+void ConnUi::ButtonGroupContainer::ConnUi__ButtonGroupContainer__addButton
+               (QString *param_1,bool param_2)
+
+{
+  
+  this = operator_new(0x1c);
+  MButton::MButton(this,(QString *)(uint)param_2,(QGraphicsItem *)0x0,(MButtonModel *)0x0);
+  QGraphicsLayoutItem::setSizePolicy((QSizePolicy *)(this + 0x10));
+  MButton::setCheckable(SUB41(this,0));
+  MButton::setChecked(SUB41(this,0));
+  (**(code **)(*(int *)this + 0xac))(this,(QString *)(uint)param_2);
+                    /* WARNING: Could not recover jumptable at 0x4e1a018c. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*(code *)PTR_ConnUi__ButtonGroupContainer__addButton_4e1d0b6c)(param_1,this);
+  return;
+}
+
+// ===== 4e1a5a28 ConnUi::ButtonGroupContainer::selectedButton() const
+
+/* ConnUi::ButtonGroupContainer::selectedButton() const */
+
+int __thiscall
+ConnUi::ButtonGroupContainer::ConnUi__ButtonGroupContainer__selectedButton
+          (ButtonGroupContainer *this)
+
+{
+  
+  piVar6 = *(int **)(*(int *)(this + 0x1c) + 8);
+  local_20 = piVar6;
+  if ((*(byte *)(piVar6 + 4) & 1) == 0) {
+    iVar3 = piVar6[2];
+    piVar4 = (int *)QListData::detach((int)&local_20);
+    __dest = local_20 + local_20[2] + 5;
+    if ((piVar6 + iVar3 + 5 != __dest) &&
+       (uVar5 = (int)local_20 + ((local_20[3] * 4 + 0x14) - (int)__dest), 3 < (int)uVar5)) {
+      memcpy(__dest,piVar6 + iVar3 + 5,uVar5 & 0xfffffffc);
+    }
+    if ((iVar3 + -1 == 0) && (*piVar4 == 0)) {
+      qFree(piVar4);
+    }
+  }
+  local_1c = 0;
+  local_18 = local_20 + local_20[2] + 5;
+  local_14 = local_20 + local_20[3] + 5;
+  if (local_18 != local_14) {
+    do {
+      iVar3 = *local_18;
+      iVar2 = MButton::isChecked();
+      if (iVar2 != 0) {
+        if (local_20 == (int *)0x0) {
+          return iVar3;
+        }
+        if (iVar2 + -1 != 0) {
+          return iVar3;
+        }
+        if (*local_20 != 0) {
+          return iVar3;
+        }
+        goto LAB_4e1a5b1c;
+      }
+      local_18 = local_18 + 1;
+    } while ((local_1c == 0) && (local_18 != local_14));
+  }
+  if (local_20 != (int *)0x0) {
+    if ((iVar3 + -1 == 0) && (iVar3 = 0, *local_20 == 0)) {
+LAB_4e1a5b1c:
+      qFree(local_20);
+      return iVar3;
+    }
+  }
+  return 0;
+}
+
+// ===== 4e1a5bf0 ConnUi::ButtonGroupContainer::selectedText() const
+
+/* ConnUi::ButtonGroupContainer::selectedText() const */
+
+void ConnUi::ButtonGroupContainer::ConnUi__ButtonGroupContainer__selectedText(void)
+
+{
+  
+  iVar1 = ConnUi__ButtonGroupContainer__selectedButton(in_r1);
+  if (iVar1 == 0) {
+    uVar2 = QString::fromAscii_helper((0x2abf8 + 0x4e1a5c10 + ""),-1);
+    *in_r0 = uVar2;
+    return;
+  }
+  MButton::text();
+  return;
+}
+
+// ===== 4e1a5c48 ConnUi::ButtonGroupContainer::setSelectedText(QString const&)
+
+/* ConnUi::ButtonGroupContainer::setSelectedText(QString const&) */
+
+void __thiscall
+ConnUi::ButtonGroupContainer::ConnUi__ButtonGroupContainer__setSelectedText
+          (ButtonGroupContainer *this,QString *param_1)
+
+{
+  
+  piVar6 = *(int **)(*(int *)(this + 0x1c) + 8);
+  local_2c = piVar6;
+  if ((*(byte *)(piVar6 + 4) & 1) == 0) {
+    iVar3 = piVar6[2];
+    piVar4 = (int *)QListData::detach((int)&local_2c);
+    __dest = local_2c + local_2c[2] + 5;
+    if ((piVar6 + iVar3 + 5 != __dest) &&
+       (uVar5 = (int)local_2c + ((local_2c[3] * 4 + 0x14) - (int)__dest), 3 < (int)uVar5)) {
+      memcpy(__dest,piVar6 + iVar3 + 5,uVar5 & 0xfffffffc);
+    }
+    if ((iVar3 + -1 == 0) && (*piVar4 == 0)) {
+      qFree(piVar4);
+    }
+  }
+  local_28 = 0;
+  local_24 = local_2c + local_2c[2] + 5;
+  local_20 = local_2c + local_2c[3] + 5;
+  if (local_24 != local_20) {
+    do {
+      MButton::text();
+      iVar3 = QString::operator==((QString *)&local_1c,param_1);
+      if ((iVar3 == 0) || (iVar3 = MButton::isChecked(), iVar3 != 0)) {
+        bVar1 = false;
+      }
+      else {
+        bVar1 = true;
+      }
+      if (bVar1) {
+        MButton::toggle();
+      }
+      local_24 = local_24 + 1;
+    } while ((local_28 == 0) && (local_24 != local_20));
+  }
+  if (local_2c != (int *)0x0) {
+    if ((iVar3 + -1 == 0) && (*local_2c == 0)) {
+      qFree(local_2c);
+    }
+  }
+  return;
+}
+
+// ===== 4e1a5e38 ConnUi::ButtonGroupContainer::button(QString const&) const
+
+/* ConnUi::ButtonGroupContainer::button(QString const&) const */
+
+int __thiscall
+ConnUi::ButtonGroupContainer::ConnUi__ButtonGroupContainer__button
+          (ButtonGroupContainer *this,QString *param_1)
+
+{
+  
+  local_2c = *(int **)(*(int *)(this + 0x1c) + 8);
+  if ((*(byte *)(local_2c + 4) & 1) == 0) {
+    __src = local_2c + local_2c[2] + 5;
+    piVar4 = (int *)QListData::detach((int)&local_2c);
+    __dest = local_2c + local_2c[2] + 5;
+    if ((__src != __dest) &&
+       (uVar5 = (int)local_2c + ((local_2c[3] * 4 + 0x14) - (int)__dest), 3 < (int)uVar5)) {
+      memcpy(__dest,__src,uVar5 & 0xfffffffc);
+    }
+    if ((iVar6 + -1 == 0) && (*piVar4 == 0)) {
+      qFree(piVar4);
+    }
+  }
+  local_28 = 0;
+  local_24 = local_2c + local_2c[2] + 5;
+  local_20 = local_2c + local_2c[3] + 5;
+  if (local_24 != local_20) {
+    do {
+      iVar6 = *local_24;
+      MButton::text();
+      iVar2 = QString::operator==((QString *)&local_1c,param_1);
+      if (iVar2 != 0) {
+        if (local_2c == (int *)0x0) {
+          return iVar6;
+        }
+        if (iVar2 + -1 != 0) {
+          return iVar6;
+        }
+        if (*local_2c != 0) {
+          return iVar6;
+        }
+        goto LAB_4e1a5f70;
+      }
+      local_24 = local_24 + 1;
+    } while ((local_28 == 0) && (local_24 != local_20));
+  }
+  if (local_2c != (int *)0x0) {
+    if ((iVar6 + -1 == 0) && (iVar6 = 0, *local_2c == 0)) {
+LAB_4e1a5f70:
+      qFree(local_2c);
+      return iVar6;
+    }
+  }
+  return 0;
+}
+
+// ===== 4e1a6044 non-virtual thunk to ConnUi::ButtonGroupContainer::~ButtonGroupContainer()
+
+/* non-virtual thunk to ConnUi::ButtonGroupContainer::~ButtonGroupContainer() */
+
+void __thiscall
+ConnUi::ButtonGroupContainer::
+non_virtual_thunk_to_ConnUi__ButtonGroupContainer__D_ButtonGroupContainer
+          (ButtonGroupContainer *this)
+
+{
+  ConnUi__ButtonGroupContainer__D_ButtonGroupContainer(this + -0x10);
+  return;
+}
+
+// ===== 4e1a604c non-virtual thunk to ConnUi::ButtonGroupContainer::~ButtonGroupContainer()
+
+/* non-virtual thunk to ConnUi::ButtonGroupContainer::~ButtonGroupContainer() */
+
+void __thiscall
+ConnUi::ButtonGroupContainer::
+non_virtual_thunk_to_ConnUi__ButtonGroupContainer__D_ButtonGroupContainer
+          (ButtonGroupContainer *this)
+
+{
+  ConnUi__ButtonGroupContainer__D_ButtonGroupContainer(this + -8);
+  return;
+}
+
+// ===== 4e1a6054 ConnUi::ButtonGroupContainer::~ButtonGroupContainer()
+
+/* ConnUi::ButtonGroupContainer::~ButtonGroupContainer() */
+
+ButtonGroupContainer * __thiscall
+ConnUi::ButtonGroupContainer::ConnUi__ButtonGroupContainer__D_ButtonGroupContainer
+          (ButtonGroupContainer *this)
+
+{
+  
+  iVar5 = *(int *)(0x2a798 + 0x4e1a6070 + @vtable for ConnUi::ButtonGroupContainer);
+  *(int *)(this + 0x10) = iVar5 + 0x1bc;
+  *(int *)this = iVar5 + 8;
+  *(int *)(this + 8) = iVar5 + 0x120;
+  piVar4 = *(int **)(*(int *)(this + 0x1c) + 8);
+  local_28 = piVar4;
+  if ((*(byte *)(piVar4 + 4) & 1) == 0) {
+    iVar5 = piVar4[2];
+    piVar2 = (int *)QListData::detach((int)&local_28);
+    __dest = local_28 + local_28[2] + 5;
+    if ((piVar4 + iVar5 + 5 != __dest) &&
+       (uVar3 = (int)local_28 + ((local_28[3] * 4 + 0x14) - (int)__dest), 3 < (int)uVar3)) {
+      memcpy(__dest,piVar4 + iVar5 + 5,uVar3 & 0xfffffffc);
+    }
+    if ((iVar5 + -1 == 0) && (*piVar2 == 0)) {
+      qFree(piVar2);
+    }
+  }
+  local_24 = 0;
+  local_20 = local_28 + local_28[2] + 5;
+  local_1c = local_28 + local_28[3] + 5;
+  if (local_20 != local_1c) {
+    do {
+      piVar4 = (int *)*local_20;
+      if (piVar4 != (int *)0x0) {
+        (**(code **)(*piVar4 + 0x10))(piVar4);
+      }
+      local_20 = local_20 + 1;
+    } while ((local_24 == 0) && (local_20 != local_1c));
+  }
+  if (local_28 != (int *)0x0) {
+    if ((iVar5 + -1 == 0) && (*local_28 == 0)) {
+      qFree(local_28);
+    }
+  }
+  pvVar6 = *(void **)(this + 0x1c);
+  if (pvVar6 != (void *)0x0) {
+    piVar4 = *(int **)((int)pvVar6 + 8);
+    if (piVar4 != (int *)0x0) {
+      if ((iVar5 + -1 == 0) && (**(int **)((int)pvVar6 + 8) == 0)) {
+        qFree(*(int **)((int)pvVar6 + 8));
+      }
+    }
+    operator_delete(pvVar6);
+  }
+  MWidgetController::~MWidgetController((MWidgetController *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4e1a627c non-virtual thunk to ConnUi::ButtonGroupContainer::~ButtonGroupContainer()
+
+/* non-virtual thunk to ConnUi::ButtonGroupContainer::~ButtonGroupContainer() */
+
+void __thiscall
+ConnUi::ButtonGroupContainer::
+non_virtual_thunk_to_ConnUi__ButtonGroupContainer__D_ButtonGroupContainer
+          (ButtonGroupContainer *this)
+
+{
+  ConnUi__ButtonGroupContainer__D_ButtonGroupContainer(this + -0x10);
+  return;
+}
+
+// ===== 4e1a6284 non-virtual thunk to ConnUi::ButtonGroupContainer::~ButtonGroupContainer()
+
+/* non-virtual thunk to ConnUi::ButtonGroupContainer::~ButtonGroupContainer() */
+
+void __thiscall
+ConnUi::ButtonGroupContainer::
+non_virtual_thunk_to_ConnUi__ButtonGroupContainer__D_ButtonGroupContainer
+          (ButtonGroupContainer *this)
+
+{
+  ConnUi__ButtonGroupContainer__D_ButtonGroupContainer(this + -8);
+  return;
+}
+
+// ===== 4e1a628c ConnUi::ButtonGroupContainer::~ButtonGroupContainer()
+
+/* ConnUi::ButtonGroupContainer::~ButtonGroupContainer() */
+
+ButtonGroupContainer * __thiscall
+ConnUi::ButtonGroupContainer::ConnUi__ButtonGroupContainer__D_ButtonGroupContainer
+          (ButtonGroupContainer *this)
+
+{
+  
+  iVar5 = *(int *)(0x2a560 + 0x4e1a62a8 + @vtable for ConnUi::ButtonGroupContainer);
+  *(int *)(this + 0x10) = iVar5 + 0x1bc;
+  *(int *)this = iVar5 + 8;
+  *(int *)(this + 8) = iVar5 + 0x120;
+  piVar4 = *(int **)(*(int *)(this + 0x1c) + 8);
+  local_28 = piVar4;
+  if ((*(byte *)(piVar4 + 4) & 1) == 0) {
+    iVar5 = piVar4[2];
+    piVar2 = (int *)QListData::detach((int)&local_28);
+    __dest = local_28 + local_28[2] + 5;
+    if ((piVar4 + iVar5 + 5 != __dest) &&
+       (uVar3 = (int)local_28 + ((local_28[3] * 4 + 0x14) - (int)__dest), 3 < (int)uVar3)) {
+      memcpy(__dest,piVar4 + iVar5 + 5,uVar3 & 0xfffffffc);
+    }
+    if ((iVar5 + -1 == 0) && (*piVar2 == 0)) {
+      qFree(piVar2);
+    }
+  }
+  local_24 = 0;
+  local_20 = local_28 + local_28[2] + 5;
+  local_1c = local_28 + local_28[3] + 5;
+  if (local_20 != local_1c) {
+    do {
+      piVar4 = (int *)*local_20;
+      if (piVar4 != (int *)0x0) {
+        (**(code **)(*piVar4 + 0x10))(piVar4);
+      }
+      local_20 = local_20 + 1;
+    } while ((local_24 == 0) && (local_20 != local_1c));
+  }
+  if (local_28 != (int *)0x0) {
+    if ((iVar5 + -1 == 0) && (*local_28 == 0)) {
+      qFree(local_28);
+    }
+  }
+  pvVar6 = *(void **)(this + 0x1c);
+  if (pvVar6 != (void *)0x0) {
+    piVar4 = *(int **)((int)pvVar6 + 8);
+    if (piVar4 != (int *)0x0) {
+      if ((iVar5 + -1 == 0) && (**(int **)((int)pvVar6 + 8) == 0)) {
+        qFree(*(int **)((int)pvVar6 + 8));
+      }
+    }
+    operator_delete(pvVar6);
+  }
+  MWidgetController::~MWidgetController((MWidgetController *)this);
+  return this;
+}
+
+// ===== 4e1a64ac FUN_4e1a64ac
+
+void FUN_4e1a64ac(int *param_1,undefined4 *param_2)
+
+{
+  
+  piVar5 = (int *)*param_1;
+  if (*piVar5 == 1) {
+    uVar8 = *param_2;
+    puVar3 = QListData::append();
+    *puVar3 = uVar8;
+  }
+  else {
+    local_24[0] = 0x7fffffff;
+    iVar7 = piVar5[2];
+    piVar2 = (int *)QListData::detach_grow(param_1,(int)local_24);
+    iVar6 = *param_1;
+    piVar5 = piVar5 + iVar7 + 5;
+    __n = local_24[0] * 4;
+    iVar7 = *(int *)(iVar6 + 8) + 4;
+    __dest = (int *)(iVar6 + iVar7 * 4 + 4);
+    if ((piVar5 != __dest) && (3 < (int)__n)) {
+      memcpy(__dest,piVar5,__n);
+      iVar6 = *param_1;
+      __n = local_24[0] << 2;
+      iVar7 = *(int *)(iVar6 + 8) + 4;
+    }
+    __dest_00 = (void *)(iVar6 + iVar7 * 4 + local_24[0] * 4 + 8);
+    if ((__dest_00 != (void *)((int)piVar5 + __n)) &&
+       (uVar4 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14) - (int)__dest_00, 3 < (int)uVar4)) {
+      memcpy(__dest_00,(void *)((int)piVar5 + __n),uVar4 & 0xfffffffc);
+    }
+    if ((iVar6 + -1 == 0) && (*piVar2 == 0)) {
+      qFree(piVar2);
+    }
+    *(*param_1 + *(int *)(*param_1 + 8) * 4 + 0x14 + local_24[0] * 4) = *param_2;
+  }
+  return;
+}
+

@@ -1,0 +1,61 @@
+// ===== 000520bc ConnUi::WapiPresharedKeyTextEdit::metaObject() const
+
+/* ConnUi::WapiPresharedKeyTextEdit::metaObject() const */
+
+int __thiscall
+ConnUi::WapiPresharedKeyTextEdit::ConnUi__WapiPresharedKeyTextEdit__metaObject
+          (WapiPresharedKeyTextEdit *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x119cc + 0x520d4 + @ConnUi::WapiPresharedKeyTextEdit::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 000520fc ConnUi::WapiPresharedKeyTextEdit::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::WapiPresharedKeyTextEdit::qt_metacall(QMetaObject::Call, int, void**) */
+
+int ConnUi::WapiPresharedKeyTextEdit::ConnUi__WapiPresharedKeyTextEdit__qt_metacall
+              (WapiPresharedKeyTextEdit *param_1,int param_2)
+
+{
+  
+  iVar1 = ConnUi::KeyTextEdit::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      ConnUi__WapiPresharedKeyTextEdit__setHexMode(param_1);
+    }
+    else if (iVar1 == 1) {
+      ConnUi__WapiPresharedKeyTextEdit__setAsciiMode(param_1);
+      return -1;
+    }
+    iVar1 = iVar1 + -2;
+  }
+  return iVar1;
+}
+
+// ===== 00052154 ConnUi::WapiPresharedKeyTextEdit::qt_metacast(char const*)
+
+/* ConnUi::WapiPresharedKeyTextEdit::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::WapiPresharedKeyTextEdit::ConnUi__WapiPresharedKeyTextEdit__qt_metacast
+          (WapiPresharedKeyTextEdit *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x11934 + 0x5216c + "ConnUi::WapiPresharedKeyTextEdit"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00063bb4)(this,param_1);
+  return;
+}
+

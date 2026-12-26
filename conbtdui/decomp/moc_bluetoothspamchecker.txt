@@ -1,0 +1,57 @@
+// ===== 4e03e2c8 ConnUi::BluetoothSpamChecker::metaObject() const
+
+/* ConnUi::BluetoothSpamChecker::metaObject() const */
+
+int __thiscall
+ConnUi::BluetoothSpamChecker::ConnUi__BluetoothSpamChecker__metaObject(BluetoothSpamChecker *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x18b58 + 0x4e03e2e0 + @ConnUi::BluetoothSpamChecker::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e03e308 ConnUi::BluetoothSpamChecker::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::BluetoothSpamChecker::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::BluetoothSpamChecker::ConnUi__BluetoothSpamChecker__qt_metacall
+          (BluetoothSpamChecker *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      ConnUi__BluetoothSpamChecker__rejectDevice(this,*(BluetoothDevice **)(param_4 + 4));
+    }
+    iVar1 = iVar1 + -1;
+  }
+  return iVar1;
+}
+
+// ===== 4e03e350 ConnUi::BluetoothSpamChecker::qt_metacast(char const*)
+
+/* ConnUi::BluetoothSpamChecker::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::BluetoothSpamChecker::ConnUi__BluetoothSpamChecker__qt_metacast
+          (BluetoothSpamChecker *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x18ad0 + 0x4e03e368 + "ConnUi::BluetoothSpamChecker"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e057aa8)(this,param_1);
+  return;
+}
+

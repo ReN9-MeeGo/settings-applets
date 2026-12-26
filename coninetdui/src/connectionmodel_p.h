@@ -25,8 +25,8 @@ public:
 
 public slots:
     void scanResultUpdated(const ScanResult &result);
-    void scanResultExpired(ScanResult result);
-    void scanResultExpired(QString id);
+    void scanResultExpired(const ScanResult &result);
+    void scanResultExpired(const QString &id);
     void scanStarted();
     void scanCompleted();
     void scanError();
@@ -44,11 +44,9 @@ public:
     void changeConnectionsMode(ConnectionModelPrivate::Mode);    // ?
     void addDefaultConnections();    // ?
     void setIapStatus(const InternetAccessPoint &, ConnectionModel::Status);
-    void scanResultExpired(const ScanResult &);    // ?
     void addScanResult(const ScanResult &);    // ?
     void scanResultLessThan(const ScanResult &, const ScanResult &) const;    // ?
     void addRelatedScanResult(const ScanResult &);    // ?
-    void scanResultExpired(const QString &);    // ?
     void removeScanResult(const ScanResult &);    // ?
 
 private:

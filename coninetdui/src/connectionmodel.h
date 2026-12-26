@@ -17,12 +17,13 @@ class ScanResult;
 class ConnectionModel : public QAbstractTableModel    // sizeof 0xc
 {
     Q_OBJECT
-    Q_PROPERTY(bool scanning READ scanning)
-    // moc: enum Column { TypeColumn = 0, NameColumn = 1, SignalStrengthColumn = 2, ConfigurationColumn = 3, KnownColumn = 4, AutoConnectColumn = 5, StatusColumn = 6, ActiveConnectionColumn = 7, AutoConnectableColumn = 8, ReadOnlyColumn = 9 }
-    // moc: enum Status { Disconnected = 0, Connecting = 1, Connected = 2, Disconnecting = 3 }
+    Q_PROPERTY(bool scanning READ isScanning)
+    Q_ENUMS(Column)
+    Q_ENUMS(Status)
 
 public:
-    enum Status { Status_0 };    // values unknown
+    enum Column { TypeColumn = 0, NameColumn = 1, SignalStrengthColumn = 2, ConfigurationColumn = 3, KnownColumn = 4, AutoConnectColumn = 5, StatusColumn = 6, ActiveConnectionColumn = 7, AutoConnectableColumn = 8, ReadOnlyColumn = 9 };
+    enum Status { Disconnected = 0, Connecting = 1, Connected = 2, Disconnecting = 3 };
 
 public:
     explicit ConnectionModel(QObject *);
@@ -51,7 +52,7 @@ public:
     void unsetActiveConnection(const ScanResult &, bool);    // ?
     void connectionsAt(int) const;    // ?
     void setActiveConnection(const ScanResult &, InternetAccessPoint &);
-    void isScanning() const;    // ?
+    bool isScanning() const;
     void filterNewConnection(bool);    // ?
 
 private:

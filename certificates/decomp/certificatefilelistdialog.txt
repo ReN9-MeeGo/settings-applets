@@ -1,0 +1,654 @@
+// ===== 00017304 CertificateFileListDialog::back()
+
+/* CertificateFileListDialog::back() */
+
+undefined4 CertificateFileListDialog::CertificateFileListDialog__back(void)
+
+{
+  return 1;
+}
+
+// ===== 0001731c CertificateFileListDialog::listWidget()
+
+/* CertificateFileListDialog::listWidget() */
+
+int __thiscall
+CertificateFileListDialog::CertificateFileListDialog__listWidget(CertificateFileListDialog *this)
+
+{
+  
+  iVar1 = *(int *)(this + 0x24);
+  iVar3 = 0x10014 + 0x1733c;
+  if (iVar1 == 0) {
+    this_00 = operator_new(0x1c);
+    CertificateFileList::CertificateFileList(this_00,(MWidget *)this);
+    *(CertificateFileList **)(this + 0x24) = this_00;
+    this_01 = operator_new(0x18);
+    CertificateFileModel::CertificateFileModel(this_01);
+    iVar1 = "1modelPopulated()";
+    iVar2 = "2modelPopulated()";
+    *(CertificateFileModel **)(this + 0x20) = this_01;
+    connect(this_01,iVar2,this,iVar3 + iVar1,0);
+    CertificateFileModel::populate(*(QStringList **)(this + 0x20));
+    MList::setItemModel(*(QAbstractItemModel **)(this + 0x24));
+    iVar1 = *(int *)(this + 0x24);
+  }
+  return iVar1;
+}
+
+// ===== 000173dc CertificateFileListDialog::fileItemClicked(QModelIndex const&)
+
+/* CertificateFileListDialog::fileItemClicked(QModelIndex const&) */
+
+void __thiscall
+CertificateFileListDialog::CertificateFileListDialog__fileItemClicked
+          (CertificateFileListDialog *this,QModelIndex *param_1)
+
+{
+  CertificateFileListDialog__fileSelected(this,param_1);
+  CertificateFileListDialog__listWidget(this);
+  MList::selectionModel();
+  QItemSelectionModel::clearSelection();
+  DcpStylableWidget::changeWidget((int)this);
+  return;
+}
+
+// ===== 0001740c CertificateFileListDialog::emptyWidget()
+
+/* CertificateFileListDialog::emptyWidget() */
+
+MLabel * CertificateFileListDialog::CertificateFileListDialog__emptyWidget(void)
+
+{
+  
+  iVar3 = 65316 + 0x1742c;
+  qtTrId(local_1c,"qtn_certman_noitems");
+  this = operator_new(0x1c);
+  MLabel::MLabel(this,(QString *)local_1c,(QGraphicsItem *)0x0);
+  local_20 = QString("CommonEmptyStateTitleInverted");
+  MWidgetController::setStyleName((QString *)this);
+  pcVar4 = *(code **)(*(int *)this + 0xac);
+  local_24 = QString("EmptyLabel");
+  (*pcVar4)(this,&local_24);
+  MLabel::setWordWrap(SUB41(this,0));
+  MLabel::setAlignment(this);
+  QGraphicsLayoutItem::setSizePolicy(this + 0x10,7,7,1);
+  return this;
+}
+
+// ===== 000175b4 CertificateFileListDialog::separatorWidget()
+
+/* CertificateFileListDialog::separatorWidget() */
+
+QString * __thiscall
+CertificateFileListDialog::CertificateFileListDialog__separatorWidget
+          (CertificateFileListDialog *this)
+
+{
+  
+  pQVar2 = operator_new(0x1c);
+  iVar4 = 64880 + 0x175e0;
+  MSeparator::MSeparator((MSeparator *)pQVar2,this + 8,1);
+  pDVar3 = QString("CommonHeaderDividerInverted");
+  MWidgetController::setStyleName(pQVar2);
+  return pQVar2;
+}
+
+// ===== 0001766c CertificateFileListDialog::titleLabelWidget(bool)
+
+/* CertificateFileListDialog::titleLabelWidget(bool) */
+
+MLabel * __thiscall
+CertificateFileListDialog::CertificateFileListDialog__titleLabelWidget
+          (CertificateFileListDialog *this,bool param_1)
+
+{
+  
+  iVar3 = 64708 + 0x1768c;
+  if ((param_1) || (this_00 = *(MLabel **)(this + 0x30), this_00 == (MLabel *)0x0)) {
+    this_00 = operator_new(0x1c);
+    MLabel::MLabel(this_00,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+    local_24 = QString("CommonHeaderInverted");
+    MWidgetController::setStyleName((QString *)this_00);
+    qtTrId(&local_28,"qtn_certman_addcert_title");
+    MLabel::setText((QString *)this_00);
+    if (!param_1) {
+      *(MLabel **)(this + 0x30) = this_00;
+    }
+  }
+  return this_00;
+}
+
+// ===== 000177ac CertificateFileListDialog::emptyPolicy(MLayout*)
+
+/* CertificateFileListDialog::emptyPolicy(MLayout*) */
+
+int __thiscall
+CertificateFileListDialog::CertificateFileListDialog__emptyPolicy
+          (CertificateFileListDialog *this,MLayout *param_1)
+
+{
+  
+  iVar1 = *(int *)(this + 0x3c);
+  if (iVar1 == 0) {
+    pMVar2 = operator_new(8);
+    MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar2,param_1,2);
+    iVar1 = *(int *)pMVar2;
+    *(MLinearLayoutPolicy **)(this + 0x3c) = pMVar2;
+    pcVar3 = *(code **)(iVar1 + 0x34);
+    iVar1 = CertificateFileListDialog__titleLabelWidget(this,false);
+    if (iVar1 != 0) {
+      iVar1 = iVar1 + 0x10;
+    }
+    (*pcVar3)(pMVar2,iVar1);
+    piVar4 = *(int **)(this + 0x3c);
+    pcVar3 = *(code **)(*piVar4 + 0x34);
+    iVar1 = CertificateFileListDialog__separatorWidget(this);
+    if (iVar1 != 0) {
+      iVar1 = iVar1 + 0x10;
+    }
+    (*pcVar3)(piVar4,iVar1);
+    piVar4 = *(int **)(this + 0x3c);
+    pcVar3 = *(code **)(*piVar4 + 0x34);
+    iVar1 = CertificateFileListDialog__emptyWidget();
+    if (iVar1 != 0) {
+      iVar1 = iVar1 + 0x10;
+    }
+    (*pcVar3)(piVar4,iVar1);
+    iVar1 = *(int *)(this + 0x3c);
+  }
+  return iVar1;
+}
+
+// ===== 00017878 CertificateFileListDialog::listPolicy(MLayout*)
+
+/* CertificateFileListDialog::listPolicy(MLayout*) */
+
+int __thiscall
+CertificateFileListDialog::CertificateFileListDialog__listPolicy
+          (CertificateFileListDialog *this,MLayout *param_1)
+
+{
+  
+  iVar1 = *(int *)(this + 0x38);
+  if (iVar1 == 0) {
+    pMVar2 = operator_new(8);
+    MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar2,param_1,2);
+    iVar1 = *(int *)pMVar2;
+    *(MLinearLayoutPolicy **)(this + 0x38) = pMVar2;
+    pcVar3 = *(code **)(iVar1 + 0x34);
+    iVar1 = CertificateFileListDialog__titleLabelWidget(this,false);
+    if (iVar1 != 0) {
+      iVar1 = iVar1 + 0x10;
+    }
+    (*pcVar3)(pMVar2,iVar1);
+    piVar4 = *(int **)(this + 0x38);
+    pcVar3 = *(code **)(*piVar4 + 0x34);
+    iVar1 = CertificateFileListDialog__separatorWidget(this);
+    if (iVar1 != 0) {
+      iVar1 = iVar1 + 0x10;
+    }
+    (*pcVar3)(piVar4,iVar1);
+    piVar4 = *(int **)(this + 0x38);
+    pcVar3 = *(code **)(*piVar4 + 0x34);
+    iVar1 = CertificateFileListDialog__listWidget(this);
+    if (iVar1 != 0) {
+      iVar1 = iVar1 + 0x10;
+    }
+    (*pcVar3)(piVar4,iVar1);
+    MLinearLayoutPolicy::insertStretch(*(int *)(this + 0x38),-1);
+    iVar1 = *(int *)(this + 0x38);
+  }
+  return iVar1;
+}
+
+// ===== 00017954 CertificateFileListDialog::modelPopulated()
+
+/* CertificateFileListDialog::modelPopulated() */
+
+void __thiscall
+CertificateFileListDialog::CertificateFileListDialog__modelPopulated
+          (CertificateFileListDialog *this)
+
+{
+  
+  DcpStylableWidget::setProgressIndicatorVisible(SUB41(this,0));
+  local_1c = 0xffffffff;
+  local_20 = 0xffffffff;
+  local_14 = 0;
+  local_18 = 0;
+  iVar1 = (**(code **)(**(int **)(this + 0x20) + 0x38))(*(int **)(this + 0x20),&local_20);
+  local_14 = 0;
+  local_18 = 0;
+  if (iVar1 == 0) {
+    pMVar2 = *(MLayout **)(this + 0x28);
+    CertificateFileListDialog__emptyPolicy(this,pMVar2);
+    MLayout::setPolicy((MAbstractLayoutPolicy *)pMVar2);
+  }
+  else {
+    pMVar2 = *(MLayout **)(this + 0x28);
+    CertificateFileListDialog__listPolicy(this,pMVar2);
+    MLayout::setPolicy((MAbstractLayoutPolicy *)pMVar2);
+  }
+  return;
+}
+
+// ===== 000179f4 non-virtual thunk to CertificateFileListDialog::~CertificateFileListDialog()
+
+/* non-virtual thunk to CertificateFileListDialog::~CertificateFileListDialog() */
+
+void __thiscall
+CertificateFileListDialog::
+non_virtual_thunk_to_CertificateFileListDialog__D_CertificateFileListDialog
+          (CertificateFileListDialog *this)
+
+{
+  CertificateFileListDialog__D_CertificateFileListDialog(this + -0x10);
+  return;
+}
+
+// ===== 000179fc non-virtual thunk to CertificateFileListDialog::~CertificateFileListDialog()
+
+/* non-virtual thunk to CertificateFileListDialog::~CertificateFileListDialog() */
+
+void __thiscall
+CertificateFileListDialog::
+non_virtual_thunk_to_CertificateFileListDialog__D_CertificateFileListDialog
+          (CertificateFileListDialog *this)
+
+{
+  CertificateFileListDialog__D_CertificateFileListDialog(this + -8);
+  return;
+}
+
+// ===== 00017a04 CertificateFileListDialog::~CertificateFileListDialog()
+
+/* CertificateFileListDialog::~CertificateFileListDialog() */
+
+CertificateFileListDialog * __thiscall
+CertificateFileListDialog::CertificateFileListDialog__D_CertificateFileListDialog
+          (CertificateFileListDialog *this)
+
+{
+  
+  piVar3 = *(int **)(this + 0x40);
+  iVar2 = *(int *)(63800 + 0x17a18 + @vtable for CertificateFileListDialog);
+  *(int *)(this + 0x10) = iVar2 + 0x1e4;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x148;
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)(this + 0x40),*(Data **)(this + 0x40));
+    }
+  }
+  DcpStylableWidget::~DcpStylableWidget((DcpStylableWidget *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00017aa0 non-virtual thunk to CertificateFileListDialog::~CertificateFileListDialog()
+
+/* non-virtual thunk to CertificateFileListDialog::~CertificateFileListDialog() */
+
+void __thiscall
+CertificateFileListDialog::
+non_virtual_thunk_to_CertificateFileListDialog__D_CertificateFileListDialog
+          (CertificateFileListDialog *this)
+
+{
+  CertificateFileListDialog__D_CertificateFileListDialog(this + -0x10);
+  return;
+}
+
+// ===== 00017aa8 non-virtual thunk to CertificateFileListDialog::~CertificateFileListDialog()
+
+/* non-virtual thunk to CertificateFileListDialog::~CertificateFileListDialog() */
+
+void __thiscall
+CertificateFileListDialog::
+non_virtual_thunk_to_CertificateFileListDialog__D_CertificateFileListDialog
+          (CertificateFileListDialog *this)
+
+{
+  CertificateFileListDialog__D_CertificateFileListDialog(this + -8);
+  return;
+}
+
+// ===== 00017ab0 CertificateFileListDialog::~CertificateFileListDialog()
+
+/* CertificateFileListDialog::~CertificateFileListDialog() */
+
+CertificateFileListDialog * __thiscall
+CertificateFileListDialog::CertificateFileListDialog__D_CertificateFileListDialog
+          (CertificateFileListDialog *this)
+
+{
+  
+  piVar3 = *(int **)(this + 0x40);
+  iVar2 = *(int *)(63628 + 0x17ac4 + @vtable for CertificateFileListDialog);
+  *(int *)(this + 0x10) = iVar2 + 0x1e4;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x148;
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)(this + 0x40),*(Data **)(this + 0x40));
+    }
+  }
+  DcpStylableWidget::~DcpStylableWidget((DcpStylableWidget *)this);
+  return this;
+}
+
+// ===== 00017b44 CertificateFileListDialog::~CertificateFileListDialog()
+
+/* CertificateFileListDialog::~CertificateFileListDialog() */
+
+CertificateFileListDialog * __thiscall
+CertificateFileListDialog::CertificateFileListDialog__D_CertificateFileListDialog
+          (CertificateFileListDialog *this)
+
+{
+  
+  piVar3 = *(int **)(this + 0x40);
+  iVar2 = *(int *)(63480 + 0x17b58 + @vtable for CertificateFileListDialog);
+  *(int *)(this + 0x10) = iVar2 + 0x1e4;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x148;
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)(this + 0x40),*(Data **)(this + 0x40));
+    }
+  }
+  DcpStylableWidget::~DcpStylableWidget((DcpStylableWidget *)this);
+  return this;
+}
+
+// ===== 00017bd8 CertificateFileListDialog::spinnerWidget()
+
+/* CertificateFileListDialog::spinnerWidget() */
+
+int __thiscall
+CertificateFileListDialog::CertificateFileListDialog__spinnerWidget(CertificateFileListDialog *this)
+
+{
+  
+  iVar2 = *(int *)(this + 0x2c);
+  iVar4 = 63320 + 0x17bf8;
+  if (iVar2 == 0) {
+    this_00 = operator_new(0x1c);
+    MProgressIndicator::MProgressIndicator
+              (this_00,(QGraphicsItem *)(this + 8),*(QString **)@MProgressIndicator::spinnerType);
+    *(MProgressIndicator **)(this + 0x2c) = this_00;
+    MProgressIndicator::setUnknownDuration(SUB41(this_00,0));
+    piVar6 = *(int **)(this + 0x2c);
+    pcVar7 = *(code **)(*piVar6 + 0xac);
+    local_24[0] = QString("fileListSpinner");
+    (*pcVar7)(piVar6,local_24);
+    pQVar5 = *(QString **)(this + 0x2c);
+    pDVar3 = QString("CommonLargeSpinnerInverted");
+    MWidgetController::setStyleName(pQVar5);
+    if (iVar2 + -1 == 0) {
+      QString::free(pDVar3);
+      iVar2 = *(int *)(this + 0x2c);
+    }
+    else {
+      iVar2 = *(int *)(this + 0x2c);
+    }
+  }
+  return iVar2;
+}
+
+// ===== 00017d30 CertificateFileListDialog::spinnerPolicy(MLayout*)
+
+/* CertificateFileListDialog::spinnerPolicy(MLayout*) */
+
+int __thiscall
+CertificateFileListDialog::CertificateFileListDialog__spinnerPolicy
+          (CertificateFileListDialog *this,MLayout *param_1)
+
+{
+  
+  iVar1 = *(int *)(this + 0x34);
+  if (iVar1 == 0) {
+    pMVar2 = operator_new(8);
+    MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar2,param_1,2);
+    iVar1 = *(int *)pMVar2;
+    *(MLinearLayoutPolicy **)(this + 0x34) = pMVar2;
+    pcVar4 = *(code **)(iVar1 + 0x34);
+    iVar1 = CertificateFileListDialog__titleLabelWidget(this,false);
+    if (iVar1 != 0) {
+      iVar1 = iVar1 + 0x10;
+    }
+    (*pcVar4)(pMVar2,iVar1);
+    piVar5 = *(int **)(this + 0x34);
+    pcVar4 = *(code **)(*piVar5 + 0x34);
+    iVar1 = CertificateFileListDialog__separatorWidget(this);
+    if (iVar1 != 0) {
+      iVar1 = iVar1 + 0x10;
+    }
+    (*pcVar4)(piVar5,iVar1);
+    MLinearLayoutPolicy::insertStretch(*(int *)(this + 0x34),-1);
+    piVar5 = *(int **)(this + 0x34);
+    pcVar4 = *(code **)(*piVar5 + 0x34);
+    iVar1 = CertificateFileListDialog__spinnerWidget(this);
+    if (iVar1 != 0) {
+      iVar1 = iVar1 + 0x10;
+    }
+    (*pcVar4)(piVar5,iVar1);
+    uVar3 = *(this + 0x34);
+    iVar1 = CertificateFileListDialog__spinnerWidget(this);
+    if (iVar1 != 0) {
+      iVar1 = iVar1 + 0x10;
+    }
+    MLinearLayoutPolicy::setAlignment(uVar3,iVar1);
+    MLinearLayoutPolicy::insertStretch(*(int *)(this + 0x34),-1);
+    iVar1 = *(int *)(this + 0x34);
+  }
+  return iVar1;
+}
+
+// ===== 00017e44 CertificateFileListDialog::initWidget()
+
+/* CertificateFileListDialog::initWidget() */
+
+void __thiscall
+CertificateFileListDialog::CertificateFileListDialog__initWidget(CertificateFileListDialog *this)
+
+{
+  
+  pMVar1 = operator_new(0xc);
+  iVar3 = 62692 + 0x17e6c;
+  MLayout::MLayout(pMVar1,(QGraphicsLayoutItem *)0x0);
+  uVar2 = @dynamic_271c0;
+  iVar4 = *(int *)pMVar1;
+  *(MLayout **)(this + 0x28) = pMVar1;
+  (**(code **)(iVar4 + 0x38))(uVar2,uVar2,uVar2,uVar2,pMVar1);
+  pMVar1 = *(MLayout **)(this + 0x28);
+  CertificateFileListDialog__spinnerPolicy(this,pMVar1);
+  MLayout::setPolicy((MAbstractLayoutPolicy *)pMVar1);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  DcpStylableWidget::setProgressIndicatorVisible(SUB41(this,0));
+  uVar2 = CertificateFileListDialog__listWidget(this);
+  connect(uVar2,"2itemClicked(QModelIndex)",this,"1fileItemClicked(QModelIndex)",0);
+  return;
+}
+
+// ===== 00017f1c CertificateFileListDialog::CertificateFileListDialog(QGraphicsWidget*)
+
+/* CertificateFileListDialog::CertificateFileListDialog(QGraphicsWidget*) */
+
+CertificateFileListDialog * __thiscall
+CertificateFileListDialog::CertificateFileListDialog__CertificateFileListDialog
+          (CertificateFileListDialog *this,QGraphicsWidget *param_1)
+
+{
+  QList<QString> *this_00;
+  
+  iVar3 = @QListData::shared_null;
+  iVar6 = 62484 + 0x17f3c;
+  DcpStylableWidget::DcpStylableWidget((DcpStylableWidget *)this,param_1);
+  iVar8 = @vtable for CertificateFileListDialog;
+  piVar5 = *(int **)(iVar6 + iVar3);
+  *(this + 0x3c) = 0;
+  iVar8 = *(int *)(iVar6 + iVar8);
+  *(this + 0x20) = 0;
+  *(int *)(this + 0x10) = iVar8 + 0x1e4;
+  *(this + 0x24) = 0;
+  *(int *)this = iVar8 + 8;
+  *(int *)(this + 8) = iVar8 + 0x148;
+  *(this + 0x28) = 0;
+  *(this + 0x2c) = 0;
+  *(this + 0x30) = 0;
+  *(this + 0x34) = 0;
+  *(this + 0x38) = 0;
+  *(int **)(this + 0x40) = piVar5;
+  local_2c[0] = QString("/home/user/");
+  local_30 = *(Data **)(iVar6 + iVar3);
+  QList<QString>::QList_QString___append((QList<QString> *)&local_30,(QString *)local_2c);
+  pDVar7 = local_30;
+  pDVar2 = *(Data **)(this + 0x40);
+  if (*(Data **)(this + 0x40) != local_30) {
+    this_00 = (QList<QString> *)(this + 0x40);
+    piVar5 = *(int **)(this + 0x40);
+    if (iVar3 + -1 == 0) {
+      QList<QString>::QList_QString___free(this_00,*(Data **)(this + 0x40));
+    }
+    *(Data **)(this + 0x40) = pDVar7;
+    if (((byte)pDVar7[0x10] & 1) == 0) {
+      pDVar7 = pDVar7 + *(int *)(pDVar7 + 8) * 4 + 0x14;
+      pDVar2 = (Data *)QListData::detach((int)this_00);
+      iVar8 = *(int *)(this + 0x40);
+      iVar3 = iVar8 + *(int *)(iVar8 + 8) * 4;
+      puVar10 = (iVar3 + 0x14);
+      puVar9 = (iVar8 + *(int *)(iVar8 + 0xc) * 4 + 0x14);
+      if (puVar10 != puVar9) {
+        if (puVar10 != 0x0) {
+          piVar5 = *(int **)pDVar7;
+          *puVar10 = piVar5;
+        }
+        puVar4 = (iVar3 + 0x18);
+        iVar3 = 4;
+        if (puVar9 != puVar4) {
+          if (-1 < ((int)puVar9 + (-4 - (int)puVar10)) * 0x20000000) goto LAB_00018134;
+          while( true ) {
+            if (puVar4 != 0x0) {
+              piVar5 = *(int **)(pDVar7 + iVar3);
+              *(int **)((int)puVar10 + iVar3) = piVar5;
+            }
+            puVar4 = puVar4 + 1;
+            iVar3 = iVar3 + 4;
+            if (puVar9 == puVar4) break;
+LAB_00018134:
+            if (puVar4 != 0x0) {
+              piVar5 = *(int **)(pDVar7 + iVar3);
+              *(int **)((int)puVar10 + iVar3) = piVar5;
+            }
+            puVar4 = puVar4 + 1;
+            iVar3 = iVar3 + 4;
+          }
+        }
+      }
+      if (iVar3 + -1 == 0) {
+        QList<QString>::QList_QString___free(this_00,pDVar2);
+      }
+    }
+    pDVar2 = local_30;
+  }
+  if (pDVar2 != (Data *)0x0) {
+    if (iVar3 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_30,local_30);
+    }
+  }
+  CertificateFileListDialog__initWidget(this);
+  return this;
+}
+
+// ===== 0001826c CertificateFileListDialog::CertificateFileListDialog(QGraphicsWidget*)
+
+/* CertificateFileListDialog::CertificateFileListDialog(QGraphicsWidget*) */
+
+CertificateFileListDialog * __thiscall
+CertificateFileListDialog::CertificateFileListDialog__CertificateFileListDialog
+          (CertificateFileListDialog *this,QGraphicsWidget *param_1)
+
+{
+  QList<QString> *this_00;
+  
+  iVar3 = @QListData::shared_null;
+  iVar6 = 61636 + 0x1828c;
+  DcpStylableWidget::DcpStylableWidget((DcpStylableWidget *)this,param_1);
+  iVar8 = @vtable for CertificateFileListDialog;
+  piVar5 = *(int **)(iVar6 + iVar3);
+  *(this + 0x3c) = 0;
+  iVar8 = *(int *)(iVar6 + iVar8);
+  *(this + 0x20) = 0;
+  *(int *)(this + 0x10) = iVar8 + 0x1e4;
+  *(this + 0x24) = 0;
+  *(int *)this = iVar8 + 8;
+  *(int *)(this + 8) = iVar8 + 0x148;
+  *(this + 0x28) = 0;
+  *(this + 0x2c) = 0;
+  *(this + 0x30) = 0;
+  *(this + 0x34) = 0;
+  *(this + 0x38) = 0;
+  *(int **)(this + 0x40) = piVar5;
+  local_2c[0] = QString("/home/user/");
+  local_30 = *(Data **)(iVar6 + iVar3);
+  QList<QString>::QList_QString___append((QList<QString> *)&local_30,(QString *)local_2c);
+  pDVar7 = local_30;
+  pDVar2 = *(Data **)(this + 0x40);
+  if (*(Data **)(this + 0x40) != local_30) {
+    this_00 = (QList<QString> *)(this + 0x40);
+    piVar5 = *(int **)(this + 0x40);
+    if (iVar3 + -1 == 0) {
+      QList<QString>::QList_QString___free(this_00,*(Data **)(this + 0x40));
+    }
+    *(Data **)(this + 0x40) = pDVar7;
+    if (((byte)pDVar7[0x10] & 1) == 0) {
+      pDVar7 = pDVar7 + *(int *)(pDVar7 + 8) * 4 + 0x14;
+      pDVar2 = (Data *)QListData::detach((int)this_00);
+      iVar8 = *(int *)(this + 0x40);
+      iVar3 = iVar8 + *(int *)(iVar8 + 8) * 4;
+      puVar10 = (iVar3 + 0x14);
+      puVar9 = (iVar8 + *(int *)(iVar8 + 0xc) * 4 + 0x14);
+      if (puVar10 != puVar9) {
+        if (puVar10 != 0x0) {
+          piVar5 = *(int **)pDVar7;
+          *puVar10 = piVar5;
+        }
+        puVar4 = (iVar3 + 0x18);
+        iVar3 = 4;
+        if (puVar9 != puVar4) {
+          if (-1 < ((int)puVar9 + (-4 - (int)puVar10)) * 0x20000000) goto LAB_00018484;
+          while( true ) {
+            if (puVar4 != 0x0) {
+              piVar5 = *(int **)(pDVar7 + iVar3);
+              *(int **)((int)puVar10 + iVar3) = piVar5;
+            }
+            puVar4 = puVar4 + 1;
+            iVar3 = iVar3 + 4;
+            if (puVar9 == puVar4) break;
+LAB_00018484:
+            if (puVar4 != 0x0) {
+              piVar5 = *(int **)(pDVar7 + iVar3);
+              *(int **)((int)puVar10 + iVar3) = piVar5;
+            }
+            puVar4 = puVar4 + 1;
+            iVar3 = iVar3 + 4;
+          }
+        }
+      }
+      if (iVar3 + -1 == 0) {
+        QList<QString>::QList_QString___free(this_00,pDVar2);
+      }
+    }
+    pDVar2 = local_30;
+  }
+  if (pDVar2 != (Data *)0x0) {
+    if (iVar3 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_30,local_30);
+    }
+  }
+  CertificateFileListDialog__initWidget(this);
+  return this;
+}
+

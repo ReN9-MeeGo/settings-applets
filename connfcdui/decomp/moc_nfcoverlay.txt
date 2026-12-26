@@ -1,0 +1,56 @@
+// ===== 0003a334 ConnUi::NfcOverlay::metaObject() const
+
+/* ConnUi::NfcOverlay::metaObject() const */
+
+int __thiscall ConnUi::NfcOverlay::ConnUi__NfcOverlay__metaObject(NfcOverlay *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(31564 + 0x3a34c + @ConnUi::NfcOverlay::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0003a374 ConnUi::NfcOverlay::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::NfcOverlay::qt_metacall(QMetaObject::Call, int, void**) */
+
+int ConnUi::NfcOverlay::ConnUi__NfcOverlay__qt_metacall(NfcOverlay *param_1,int param_2)
+
+{
+  
+  iVar1 = MWindow::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      ConnUi__NfcOverlay__showIndication(param_1);
+    }
+    else if (iVar1 == 1) {
+      ConnUi__NfcOverlay__hideIndication(param_1);
+      return -1;
+    }
+    iVar1 = iVar1 + -2;
+  }
+  return iVar1;
+}
+
+// ===== 0003a3cc ConnUi::NfcOverlay::qt_metacast(char const*)
+
+/* ConnUi::NfcOverlay::qt_metacast(char const*) */
+
+void __thiscall ConnUi::NfcOverlay::ConnUi__NfcOverlay__qt_metacast(NfcOverlay *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(31412 + 0x3a3e4 + "ConnUi::NfcOverlay"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00041f78)(this,param_1);
+  return;
+}
+

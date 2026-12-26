@@ -1,0 +1,699 @@
+// ===== 00011278 ConnUi::InternetEditorSheet::connecting(ConnUi::InternetAccessPoint const&)
+
+/* ConnUi::InternetEditorSheet::connecting(ConnUi::InternetAccessPoint const&) */
+
+void ConnUi::InternetEditorSheet::ConnUi__InternetEditorSheet__connecting
+               (InternetAccessPoint *param_1)
+
+{
+  param_1[0x3c] = (InternetAccessPoint)0x1;
+  return;
+}
+
+// ===== 00011294 ConnUi::InternetEditorSheet::connected(ConnUi::InternetAccessPoint const&)
+
+/* ConnUi::InternetEditorSheet::connected(ConnUi::InternetAccessPoint const&) */
+
+void ConnUi::InternetEditorSheet::ConnUi__InternetEditorSheet__connected
+               (InternetAccessPoint *param_1)
+
+{
+  param_1[0x3c] = (InternetAccessPoint)0x1;
+  return;
+}
+
+// ===== 000112b0 ConnUi::InternetEditorSheet::disconnecting(ConnUi::InternetAccessPoint const&)
+
+/* ConnUi::InternetEditorSheet::disconnecting(ConnUi::InternetAccessPoint const&) */
+
+void ConnUi::InternetEditorSheet::ConnUi__InternetEditorSheet__disconnecting
+               (InternetAccessPoint *param_1)
+
+{
+  param_1[0x3c] = (InternetAccessPoint)0x0;
+  return;
+}
+
+// ===== 000112cc ConnUi::InternetEditorSheet::advancedSettingsActivated()
+
+/* ConnUi::InternetEditorSheet::advancedSettingsActivated() */
+
+void __thiscall
+ConnUi::InternetEditorSheet::ConnUi__InternetEditorSheet__advancedSettingsActivated
+          (InternetEditorSheet *this)
+
+{
+  
+  iVar1 = (**(code **)(**(int **)(this + 0x2c) + 0x3c))(*(int **)(this + 0x2c),0,0);
+  if (iVar1 != 0) {
+    return;
+  }
+  (**(code **)(**(int **)(this + 0x2c) + 0x48))();
+  if (*(int **)(this + 0x40) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x40) + 0x124))();
+  }
+  this_00 = operator_new(0x38);
+  AdvancedSettingsSheet::ConnUi__AdvancedSettingsSheet__AdvancedSettingsSheet
+            (this_00,(InternetAccessPoint *)(this + 0x20),
+             *(InternetAccessPointEditorInterface **)(this + 0x2c));
+  if (*(AdvancedSettingsSheet **)(this + 0x40) != this_00) {
+    QMetaObject::changeGuard((QObject **)(this + 0x40),(QObject *)this_00);
+    this_00 = *(AdvancedSettingsSheet **)(this + 0x40);
+  }
+  (**(code **)(*(int *)this_00 + 0x114))(this_00,1);
+  return;
+}
+
+// ===== 0001136c ConnUi::InternetEditorSheet::initWidget()
+
+/* ConnUi::InternetEditorSheet::initWidget() */
+
+void __thiscall
+ConnUi::InternetEditorSheet::ConnUi__InternetEditorSheet__initWidget(InternetEditorSheet *this)
+
+{
+  
+  if (*(int *)(this + 0x2c) == 0) {
+    return;
+  }
+  if (*(int **)(this + 0x40) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x40) + 0x124))();
+  }
+  if (*(int *)(this + 0x34) != 0) {
+    QGraphicsWidget::close();
+  }
+  uVar1 = (**(code **)(**(int **)(this + 0x2c) + 0x34))(*(int **)(this + 0x2c),this);
+  *(this + 0x34) = uVar1;
+  this_00 = operator_new(0x20);
+  ConnUi::DialogHelperWidget::DialogHelperWidget
+            (this_00,*(MWidget **)(this + 0x34),(QGraphicsItem *)0x0);
+  ConnUi::SimpleSheet::setContent((QGraphicsWidget *)this);
+  return;
+}
+
+// ===== 000113ec ConnUi::InternetEditorSheet::reject()
+
+/* ConnUi::InternetEditorSheet::reject() */
+
+void __thiscall
+ConnUi::InternetEditorSheet::ConnUi__InternetEditorSheet__reject(InternetEditorSheet *this)
+
+{
+  
+  iVar1 = ConnUi::SimpleSheet::isRejected();
+  if (iVar1 != 0) {
+    return;
+  }
+  if (this[0x3e] != (InternetEditorSheet)0x0) {
+    return;
+  }
+  if (*(int **)(this + 0x40) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x40) + 0x124))();
+  }
+  ConnUi::InternetAccessPoint::setProperties((QMap *)(this + 0x20));
+  ConnUi::SimpleSheet::reject();
+  (**(code **)(*(int *)this + 0x118))(this);
+  return;
+}
+
+// ===== 00011450 ConnUi::InternetEditorSheet::setInternetAccessPoint(ConnUi::InternetAccessPoint const&)
+
+/* ConnUi::InternetEditorSheet::setInternetAccessPoint(ConnUi::InternetAccessPoint const&) */
+
+void __thiscall
+ConnUi::InternetEditorSheet::ConnUi__InternetEditorSheet__setInternetAccessPoint
+          (InternetEditorSheet *this,InternetAccessPoint *param_1)
+
+{
+  QMap<QString,QVariant> *this_02;
+  
+  this_01 = (InternetAccessPoint *)(this + 0x20);
+  iVar3 = ConnUi::InternetAccessPoint::operator==(this_01,param_1);
+  iVar6 = 57796 + 0x1147c;
+  if (iVar3 == 0) {
+    ConnUi::InternetAccessPoint::operator=(this_01,param_1);
+    ConnUi::InternetAccessPoint::properties();
+    pQVar2 = local_2c[0];
+    pQVar8 = *(QMapData **)(this + 0x30);
+    if (*(QMapData **)(this + 0x30) != local_2c[0]) {
+      this_02 = (QMap<QString,QVariant> *)(this + 0x30);
+      pQVar8 = local_2c[0] + 0x34;
+      piVar7 = (int *)(*(int *)(this + 0x30) + 0x34);
+      if (iVar3 + -1 == 0) {
+        QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                  (this_02,*(QMapData **)(this + 0x30));
+      }
+      *(QMapData **)(this + 0x30) = pQVar2;
+      if (((byte)pQVar2[0x44] & 2) == 0) {
+        ppNVar4 = (Node **)QMapData::createData(8);
+        iVar3 = *(int *)(this + 0x30);
+        if (*(int *)(iVar3 + 0x3c) != 0) {
+          *(byte *)(ppNVar4 + 0x11) = *(byte *)(ppNVar4 + 0x11) | 1;
+          iVar3 = *(int *)(*(int *)(this + 0x30) + 4);
+          local_5c[0] = ppNVar4;
+          if (*(int *)(this + 0x30) != iVar3) {
+            do {
+              iVar5 = QMapData::node_create(ppNVar4,(int)local_5c,0x1c);
+              if (iVar5 != 0x1c) {
+                piVar7 = *(int **)(iVar3 + -0x1c);
+                *(int **)(iVar5 + -0x1c) = piVar7;
+              }
+              if ((QVariant *)(iVar5 + -0x14) != (QVariant *)0x0) {
+                QVariant::QVariant((QVariant *)(iVar5 + -0x14),(QVariant *)(iVar3 + -0x14));
+              }
+              iVar3 = *(int *)(iVar3 + 4);
+            } while (iVar3 != *(int *)this_02);
+          }
+          *(byte *)(ppNVar4 + 0x11) = *(byte *)(ppNVar4 + 0x11) & 0xfe;
+          iVar3 = *(int *)(this + 0x30);
+        }
+        piVar7 = (int *)(iVar3 + 0x34);
+        if (iVar3 + -1 == 0) {
+          QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                    (this_02,*(QMapData **)(this + 0x30));
+        }
+        *(Node ***)(this + 0x30) = ppNVar4;
+        pQVar8 = local_2c[0];
+      }
+      else {
+        pQVar8 = local_2c[0];
+      }
+    }
+    if (pQVar8 != (QMapData *)0x0) {
+      pQVar8 = pQVar8 + 0x34;
+      if (iVar3 + -1 == 0) {
+        QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                  ((QMap<QString,QVariant> *)local_2c,local_2c[0]);
+      }
+    }
+    if (*(int **)(this + 0x38) != (int *)0x0) {
+      (**(code **)(**(int **)(this + 0x38) + 0x10))();
+    }
+    if (*(int **)(this + 0x40) != (int *)0x0) {
+      (**(code **)(**(int **)(this + 0x40) + 0x124))();
+    }
+    this_00 = operator_new(0xc);
+    ConnUi::ConnectionWatcher::ConnectionWatcher(this_00,this_01,(QObject *)0x0);
+    iVar3 = "1connecting(InternetAccessPoint)";
+    iVar5 = "2connecting(InternetAccessPoint)";
+    *(ConnectionWatcher **)(this + 0x38) = this_00;
+    connect(this_00,iVar5,this,iVar6 + iVar3,0);
+    connect(*(this + 0x38),"2connected(InternetAccessPoint)",this,"1connected(InternetAccessPoint)",0);
+    connect(*(this + 0x38),"2disconnecting(InternetAccessPoint)",this,"1disconnecting(InternetAccessPoint)",0);
+    ConnUi__InternetEditorSheet__initWidget(this);
+  }
+  return;
+}
+
+// ===== 0001170c non-virtual thunk to ConnUi::InternetEditorSheet::~InternetEditorSheet()
+
+/* non-virtual thunk to ConnUi::InternetEditorSheet::~InternetEditorSheet() */
+
+void __thiscall
+ConnUi::InternetEditorSheet::non_virtual_thunk_to_ConnUi__InternetEditorSheet__D_InternetEditorSheet
+          (InternetEditorSheet *this)
+
+{
+  ConnUi__InternetEditorSheet__D_InternetEditorSheet(this + -0x10);
+  return;
+}
+
+// ===== 00011714 non-virtual thunk to ConnUi::InternetEditorSheet::~InternetEditorSheet()
+
+/* non-virtual thunk to ConnUi::InternetEditorSheet::~InternetEditorSheet() */
+
+void __thiscall
+ConnUi::InternetEditorSheet::non_virtual_thunk_to_ConnUi__InternetEditorSheet__D_InternetEditorSheet
+          (InternetEditorSheet *this)
+
+{
+  ConnUi__InternetEditorSheet__D_InternetEditorSheet(this + -8);
+  return;
+}
+
+// ===== 0001171c ConnUi::InternetEditorSheet::~InternetEditorSheet()
+
+/* ConnUi::InternetEditorSheet::~InternetEditorSheet() */
+
+InternetEditorSheet * __thiscall
+ConnUi::InternetEditorSheet::ConnUi__InternetEditorSheet__D_InternetEditorSheet
+          (InternetEditorSheet *this)
+
+{
+  
+  iVar2 = *(int *)(57100 + 0x11734 + @vtable for ConnUi::InternetEditorSheet);
+  *(int *)(this + 0x10) = iVar2 + 0x1d8;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x13c;
+  ConnUi__InternetEditorSheet__reject(this);
+  if (*(int **)(this + 0x38) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x38) + 0x10))();
+  }
+  QMetaObject::removeGuard((QObject **)(this + 0x40));
+  if (*(int *)(this + 0x30) != 0) {
+    piVar3 = (int *)(*(int *)(this + 0x30) + 0x34);
+    if (iVar2 + -1 == 0) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                ((QMap<QString,QVariant> *)(this + 0x30),*(QMapData **)(this + 0x30));
+    }
+  }
+  ConnUi::InternetAccessPoint::~InternetAccessPoint((InternetAccessPoint *)(this + 0x20));
+  ConnUi::SimpleSheet::~SimpleSheet((SimpleSheet *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 000117d4 non-virtual thunk to ConnUi::InternetEditorSheet::~InternetEditorSheet()
+
+/* non-virtual thunk to ConnUi::InternetEditorSheet::~InternetEditorSheet() */
+
+void __thiscall
+ConnUi::InternetEditorSheet::non_virtual_thunk_to_ConnUi__InternetEditorSheet__D_InternetEditorSheet
+          (InternetEditorSheet *this)
+
+{
+  ConnUi__InternetEditorSheet__D_InternetEditorSheet(this + -0x10);
+  return;
+}
+
+// ===== 000117dc non-virtual thunk to ConnUi::InternetEditorSheet::~InternetEditorSheet()
+
+/* non-virtual thunk to ConnUi::InternetEditorSheet::~InternetEditorSheet() */
+
+void __thiscall
+ConnUi::InternetEditorSheet::non_virtual_thunk_to_ConnUi__InternetEditorSheet__D_InternetEditorSheet
+          (InternetEditorSheet *this)
+
+{
+  ConnUi__InternetEditorSheet__D_InternetEditorSheet(this + -8);
+  return;
+}
+
+// ===== 000117e4 ConnUi::InternetEditorSheet::~InternetEditorSheet()
+
+/* ConnUi::InternetEditorSheet::~InternetEditorSheet() */
+
+InternetEditorSheet * __thiscall
+ConnUi::InternetEditorSheet::ConnUi__InternetEditorSheet__D_InternetEditorSheet
+          (InternetEditorSheet *this)
+
+{
+  
+  iVar2 = *(int *)(56900 + 0x117fc + @vtable for ConnUi::InternetEditorSheet);
+  *(int *)(this + 0x10) = iVar2 + 0x1d8;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x13c;
+  ConnUi__InternetEditorSheet__reject(this);
+  if (*(int **)(this + 0x38) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x38) + 0x10))();
+  }
+  QMetaObject::removeGuard((QObject **)(this + 0x40));
+  if (*(int *)(this + 0x30) != 0) {
+    piVar3 = (int *)(*(int *)(this + 0x30) + 0x34);
+    if (iVar2 + -1 == 0) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                ((QMap<QString,QVariant> *)(this + 0x30),*(QMapData **)(this + 0x30));
+    }
+  }
+  ConnUi::InternetAccessPoint::~InternetAccessPoint((InternetAccessPoint *)(this + 0x20));
+  ConnUi::SimpleSheet::~SimpleSheet((SimpleSheet *)this);
+  return this;
+}
+
+// ===== 00011894 ConnUi::InternetEditorSheet::~InternetEditorSheet()
+
+/* ConnUi::InternetEditorSheet::~InternetEditorSheet() */
+
+InternetEditorSheet * __thiscall
+ConnUi::InternetEditorSheet::ConnUi__InternetEditorSheet__D_InternetEditorSheet
+          (InternetEditorSheet *this)
+
+{
+  
+  iVar2 = *(int *)(56724 + 0x118ac + @vtable for ConnUi::InternetEditorSheet);
+  *(int *)(this + 0x10) = iVar2 + 0x1d8;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x13c;
+  ConnUi__InternetEditorSheet__reject(this);
+  if (*(int **)(this + 0x38) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x38) + 0x10))();
+  }
+  QMetaObject::removeGuard((QObject **)(this + 0x40));
+  if (*(int *)(this + 0x30) != 0) {
+    piVar3 = (int *)(*(int *)(this + 0x30) + 0x34);
+    if (iVar2 + -1 == 0) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                ((QMap<QString,QVariant> *)(this + 0x30),*(QMapData **)(this + 0x30));
+    }
+  }
+  ConnUi::InternetAccessPoint::~InternetAccessPoint((InternetAccessPoint *)(this + 0x20));
+  ConnUi::SimpleSheet::~SimpleSheet((SimpleSheet *)this);
+  return this;
+}
+
+// ===== 00011944 ConnUi::InternetEditorSheet::setEditor(ConnUi::InternetAccessPointEditorInterface*)
+
+/* ConnUi::InternetEditorSheet::setEditor(ConnUi::InternetAccessPointEditorInterface*) */
+
+void __thiscall
+ConnUi::InternetEditorSheet::ConnUi__InternetEditorSheet__setEditor
+          (InternetEditorSheet *this,InternetAccessPointEditorInterface *param_1)
+
+{
+  
+  iVar3 = 56540 + 0x11964;
+  if (param_1 != (InternetAccessPointEditorInterface *)0x0) {
+    (**(code **)(*(int *)param_1 + 0x30))&local_1c;
+    ConnUi::SimpleSheet::setTitle((QString *)this);
+  }
+  iVar2 = "2forgetActivated()";
+  *(InternetAccessPointEditorInterface **)(this + 0x2c) = param_1;
+  connect(param_1,iVar3 + iVar2,this,"1forgetActivated()",0);
+  connect(*(this + 0x2c),"2advancedSettingsActivated()",this,"1advancedSettingsActivated()",0);
+  connect(*(this + 0x2c),"2mandatoryValuesProvidedChanged(bool)",this,"1setAcceptEnabled(bool)",0);
+  (**(code **)(**(int **)(this + 0x2c) + 0x44))();
+  ConnUi::SimpleSheet::setAcceptEnabled(SUB41(this,0));
+  return;
+}
+
+// ===== 00011a58 ConnUi::InternetEditorSheet::InternetEditorSheet(ConnUi::InternetAccessPoint, ConnUi::InternetAccessPointEditorInterface*)
+
+/* ConnUi::InternetEditorSheet::InternetEditorSheet(ConnUi::InternetAccessPoint,
+   ConnUi::InternetAccessPointEditorInterface*) */
+
+InternetEditorSheet * __thiscall
+ConnUi::InternetEditorSheet::ConnUi__InternetEditorSheet__InternetEditorSheet
+          (InternetEditorSheet *this,InternetAccessPoint *param_2,
+          InternetAccessPointEditorInterface *param_3)
+
+{
+  
+  iVar3 = 56252;
+  ConnUi::SimpleSheet::SimpleSheet((SimpleSheet *)this);
+  iVar3 = iVar3 + 0x11a84;
+  iVar4 = *(int *)@vtable for ConnUi::InternetEditorSheet;
+  *(int *)(this + 0x10) = iVar4 + 0x1d8;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 8) = iVar4 + 0x13c;
+  ConnUi::InternetAccessPoint::InternetAccessPoint((InternetAccessPoint *)(this + 0x20));
+  iVar4 = @QMapData::shared_null;
+  *(this + 0x2c) = 0;
+  piVar2 = (int *)(*(int *)(iVar3 + iVar4) + 0x34);
+  *(int *)(this + 0x30) = *(int *)(iVar3 + iVar4);
+  iVar4 = "Inverted";
+  *(this + 0x40) = 0;
+  *(this + 0x34) = 0;
+  *(this + 0x38) = 0;
+  this[0x3c] = (InternetEditorSheet)0x0;
+  this[0x3d] = (InternetEditorSheet)0x0;
+  this[0x3e] = (InternetEditorSheet)0x0;
+  local_24 = (Data *)QString::fromAscii_helper((iVar3 + iVar4),-1);
+  MWidgetController::setStyleName((QString *)this);
+  qtTrId(&local_28,"qtn_comm_save");
+  ConnUi::SimpleSheet::setAcceptLabel((QString *)this);
+  qtTrId(&local_2c,"qtn_comm_cancel");
+  ConnUi::SimpleSheet::setRejectLabel((QString *)this);
+  ConnUi__InternetEditorSheet__setEditor(this,param_3);
+  ConnUi__InternetEditorSheet__setInternetAccessPoint(this,param_2);
+  return this;
+}
+
+// ===== 00011c04 ConnUi::InternetEditorSheet::InternetEditorSheet(ConnUi::InternetAccessPoint, ConnUi::InternetAccessPointEditorInterface*)
+
+/* ConnUi::InternetEditorSheet::InternetEditorSheet(ConnUi::InternetAccessPoint,
+   ConnUi::InternetAccessPointEditorInterface*) */
+
+InternetEditorSheet * __thiscall
+ConnUi::InternetEditorSheet::ConnUi__InternetEditorSheet__InternetEditorSheet
+          (InternetEditorSheet *this,InternetAccessPoint *param_2,
+          InternetAccessPointEditorInterface *param_3)
+
+{
+  
+  iVar3 = 55824;
+  ConnUi::SimpleSheet::SimpleSheet((SimpleSheet *)this);
+  iVar3 = iVar3 + 0x11c30;
+  iVar4 = *(int *)@vtable for ConnUi::InternetEditorSheet;
+  *(int *)(this + 0x10) = iVar4 + 0x1d8;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 8) = iVar4 + 0x13c;
+  ConnUi::InternetAccessPoint::InternetAccessPoint((InternetAccessPoint *)(this + 0x20));
+  iVar4 = @QMapData::shared_null;
+  *(this + 0x2c) = 0;
+  piVar2 = (int *)(*(int *)(iVar3 + iVar4) + 0x34);
+  *(int *)(this + 0x30) = *(int *)(iVar3 + iVar4);
+  iVar4 = "Inverted";
+  *(this + 0x40) = 0;
+  *(this + 0x34) = 0;
+  *(this + 0x38) = 0;
+  this[0x3c] = (InternetEditorSheet)0x0;
+  this[0x3d] = (InternetEditorSheet)0x0;
+  this[0x3e] = (InternetEditorSheet)0x0;
+  local_24 = (Data *)QString::fromAscii_helper((iVar3 + iVar4),-1);
+  MWidgetController::setStyleName((QString *)this);
+  qtTrId(&local_28,"qtn_comm_save");
+  ConnUi::SimpleSheet::setAcceptLabel((QString *)this);
+  qtTrId(&local_2c,"qtn_comm_cancel");
+  ConnUi::SimpleSheet::setRejectLabel((QString *)this);
+  ConnUi__InternetEditorSheet__setEditor(this,param_3);
+  ConnUi__InternetEditorSheet__setInternetAccessPoint(this,param_2);
+  return this;
+}
+
+// ===== 00011db0 ConnUi::InternetEditorSheet::changeToManualDialogFinished(int)
+
+/* ConnUi::InternetEditorSheet::changeToManualDialogFinished(int) */
+
+void __thiscall
+ConnUi::InternetEditorSheet::ConnUi__InternetEditorSheet__changeToManualDialogFinished
+          (InternetEditorSheet *this,int param_1)
+
+{
+  
+  iVar2 = "autoconnect";
+  iVar3 = 55408 + 0x11dd0;
+  if (param_1 == 0x400) {
+    this[0x3d] = (InternetEditorSheet)0x1;
+    local_1c[0] = (Data *)QString::fromAscii_helper((iVar3 + iVar2),-1);
+    QVariant::QVariant(aQStack_30,false);
+    ConnUi::InternetAccessPoint::setProperty((QString *)(this + 0x20),(QVariant *)local_1c);
+    QVariant::~QVariant(aQStack_30);
+    ConnUi::InternetAccessPoint::disconnect();
+    (**(code **)(*(int *)this + 0x120))(this);
+  }
+  return;
+}
+
+// ===== 00011e6c ConnUi::InternetEditorSheet::forgetActivated()
+
+/* ConnUi::InternetEditorSheet::forgetActivated() */
+
+void __thiscall
+ConnUi::InternetEditorSheet::ConnUi__InternetEditorSheet__forgetActivated(InternetEditorSheet *this)
+
+{
+  QMap<QString,QVariant> *this_00;
+  
+  iVar5 = 55200;
+  ConnUi::InternetAccessPoint::type();
+  iVar5 = iVar5 + 0x11ea0;
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_34 = "GPRS";
+    iVar2 = QString::operator==((QString *)local_24,(QLatin1String *)&local_34);
+  }
+  else {
+    QString::fromAscii(&local_30,"GPRS");
+    iVar2 = QString::operator==((QString *)local_24,(QString *)&local_30);
+  }
+  if (iVar2 == 0) {
+    if (this[0x3c] != (InternetEditorSheet)0x0) {
+      ConnUi::InternetAccessPoint::disconnect();
+    }
+    ConnUi::InternetAccessPoint::deleteConfiguration();
+    pQVar7 = *(QMapData **)@QMapData::shared_null;
+    pQVar6 = pQVar7 + 0x34;
+    pQVar6 = *(QMapData **)(this + 0x30);
+    local_2c = pQVar7;
+    if (*(QMapData **)(this + 0x30) != pQVar7) {
+      this_00 = (QMap<QString,QVariant> *)(this + 0x30);
+      pQVar6 = pQVar7 + 0x34;
+      piVar8 = (int *)(*(int *)(this + 0x30) + 0x34);
+      if (iVar5 + -1 == 0) {
+        QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                  (this_00,*(QMapData **)(this + 0x30));
+      }
+      *(QMapData **)(this + 0x30) = pQVar7;
+      if (((byte)pQVar7[0x44] & 2) == 0) {
+        ppNVar3 = (Node **)QMapData::createData(8);
+        iVar5 = *(int *)(this + 0x30);
+        if (*(int *)(iVar5 + 0x3c) != 0) {
+          *(byte *)(ppNVar3 + 0x11) = *(byte *)(ppNVar3 + 0x11) | 1;
+          iVar5 = *(int *)(*(int *)(this + 0x30) + 4);
+          local_70[0] = ppNVar3;
+          if (*(int *)(this + 0x30) != iVar5) {
+            do {
+              iVar2 = QMapData::node_create(ppNVar3,(int)local_70,0x1c);
+              if (iVar2 != 0x1c) {
+                piVar8 = *(int **)(iVar5 + -0x1c);
+                *(int **)(iVar2 + -0x1c) = piVar8;
+              }
+              if ((QVariant *)(iVar2 + -0x14) != (QVariant *)0x0) {
+                QVariant::QVariant((QVariant *)(iVar2 + -0x14),(QVariant *)(iVar5 + -0x14));
+              }
+              iVar5 = *(int *)(iVar5 + 4);
+            } while (iVar5 != *(int *)this_00);
+          }
+          *(byte *)(ppNVar3 + 0x11) = *(byte *)(ppNVar3 + 0x11) & 0xfe;
+          iVar5 = *(int *)(this + 0x30);
+        }
+        piVar8 = (int *)(iVar5 + 0x34);
+        if (iVar5 + -1 == 0) {
+          QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                    (this_00,*(QMapData **)(this + 0x30));
+        }
+        *(Node ***)(this + 0x30) = ppNVar3;
+        pQVar6 = local_2c;
+      }
+      else {
+        pQVar6 = local_2c;
+      }
+    }
+    if (pQVar6 != (QMapData *)0x0) {
+      pQVar6 = pQVar6 + 0x34;
+      if (iVar5 + -1 == 0) {
+        QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                  ((QMap<QString,QVariant> *)&local_2c,local_2c);
+      }
+    }
+    (**(code **)(*(int *)this + 0x118))(this);
+  }
+  else {
+    ConnUi::InternetAccessPointFactory::InternetAccessPointFactory(aIStack_40,(QObject *)0x0);
+    ConnUi::InternetAccessPoint::id();
+    ConnUi::InternetAccessPointFactory::restoreBackup((QString *)aIStack_40);
+    this[0x3e] = (InternetEditorSheet)0x1;
+    (**(code **)(*(int *)this + 0x118))(this);
+    ConnUi::InternetAccessPointFactory::~InternetAccessPointFactory(aIStack_40);
+  }
+  return;
+}
+
+// ===== 000121c8 ConnUi::InternetEditorSheet::accept()
+
+/* ConnUi::InternetEditorSheet::accept() */
+
+void __thiscall
+ConnUi::InternetEditorSheet::ConnUi__InternetEditorSheet__accept(InternetEditorSheet *this)
+
+{
+  QMap<QString,QVariant> *this_00;
+  
+  iVar6 = 54360 + 0x121e8;
+  if (*(int **)(this + 0x40) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x40) + 0x124))();
+  }
+  iVar3 = (**(code **)(**(int **)(this + 0x2c) + 0x3c))(*(int **)(this + 0x2c),0,1);
+  if (iVar3 == 2) {
+    qtTrId(&local_24,"qtn_conn_error_cant_save");
+    qtTrId(&local_28,"qtn_conn_error_cant_save_info");
+    local_2c = 0x14000;
+    MMessageBox::MMessageBox((MMessageBox *)aMStack_64,&local_24,&local_28,&local_2c);
+    MDialog::exec(aMStack_64);
+    iVar6 = MDialog::result();
+    if ((iVar6 != 0x400000) && (iVar6 = MDialog::result(), iVar6 != 0x10000)) {
+      (**(code **)(*(int *)this + 0x124))(this);
+    }
+    MMessageBox::~MMessageBox((MMessageBox *)aMStack_64);
+  }
+  else if (iVar3 != 1) {
+    (**(code **)(**(int **)(this + 0x2c) + 0x48))();
+    if (this[0x3d] != (InternetEditorSheet)0x0) {
+      local_30 = QString("autoconnect");
+      QVariant::QVariant(aQStack_48,false);
+      ConnUi::InternetAccessPoint::setProperty((QString *)(this + 0x20),(QVariant *)&local_30);
+      QVariant::~QVariant(aQStack_48);
+    }
+    ConnUi::InternetAccessPoint::properties();
+    pQVar2 = local_34;
+    pQVar5 = *(QMapData **)(this + 0x30);
+    if (*(QMapData **)(this + 0x30) != local_34) {
+      this_00 = (QMap<QString,QVariant> *)(this + 0x30);
+      pQVar5 = local_34 + 0x34;
+      piVar7 = (int *)(*(int *)(this + 0x30) + 0x34);
+      if (iVar6 + -1 == 0) {
+        QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                  (this_00,*(QMapData **)(this + 0x30));
+      }
+      *(QMapData **)(this + 0x30) = pQVar2;
+      if (((byte)pQVar2[0x44] & 2) == 0) {
+        ppNVar4 = (Node **)QMapData::createData(8);
+        iVar6 = *(int *)(this + 0x30);
+        if (*(int *)(iVar6 + 0x3c) != 0) {
+          *(byte *)(ppNVar4 + 0x11) = *(byte *)(ppNVar4 + 0x11) | 1;
+          iVar6 = *(int *)(*(int *)(this + 0x30) + 4);
+          local_94[0] = ppNVar4;
+          if (*(int *)(this + 0x30) != iVar6) {
+            do {
+              iVar3 = QMapData::node_create(ppNVar4,(int)local_94,0x1c);
+              if (iVar3 != 0x1c) {
+                piVar7 = *(int **)(iVar6 + -0x1c);
+                *(int **)(iVar3 + -0x1c) = piVar7;
+              }
+              if ((QVariant *)(iVar3 + -0x14) != (QVariant *)0x0) {
+                QVariant::QVariant((QVariant *)(iVar3 + -0x14),(QVariant *)(iVar6 + -0x14));
+              }
+              iVar6 = *(int *)(iVar6 + 4);
+            } while (iVar6 != *(int *)this_00);
+          }
+          *(byte *)(ppNVar4 + 0x11) = *(byte *)(ppNVar4 + 0x11) & 0xfe;
+          iVar6 = *(int *)(this + 0x30);
+        }
+        piVar7 = (int *)(iVar6 + 0x34);
+        if (iVar6 + -1 == 0) {
+          QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                    (this_00,*(QMapData **)(this + 0x30));
+        }
+        *(Node ***)(this + 0x30) = ppNVar4;
+        pQVar5 = local_34;
+      }
+      else {
+        pQVar5 = local_34;
+      }
+    }
+    if (pQVar5 != (QMapData *)0x0) {
+      pQVar5 = pQVar5 + 0x34;
+      if (iVar6 + -1 == 0) {
+        QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                  ((QMap<QString,QVariant> *)&local_34,local_34);
+      }
+    }
+    (**(code **)(*(int *)this + 0x118))(this);
+    ConnUi::SimpleSheet::accept();
+  }
+  return;
+}
+
+// ===== 00012564 QMap<QString, QVariant>::freeData(QMapData*)
+
+/* QMap<QString, QVariant>::freeData(QMapData*) */
+
+void __thiscall
+QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+          (QMap<QString,QVariant> *this,QMapData *param_1)
+
+{
+  
+  pQVar2 = *(QMapData **)(param_1 + 4);
+  if (param_1 != pQVar2) {
+    do {
+      pQVar5 = *(QMapData **)(pQVar2 + 4);
+      piVar4 = *(int **)(pQVar2 + -0x1c);
+      QVariant::~QVariant((QVariant *)(pQVar2 + -0x14));
+      pQVar2 = pQVar5;
+    } while (param_1 != pQVar5);
+    pQVar2 = param_1;
+  }
+  QMapData::continueFreeData((int)pQVar2);
+  return;
+}
+

@@ -1,0 +1,63 @@
+// ===== 4e03ef58 ConnUi::BluetoothMyDevicePanelPrivate::metaObject() const
+
+/* ConnUi::BluetoothMyDevicePanelPrivate::metaObject() const */
+
+int __thiscall
+ConnUi::BluetoothMyDevicePanelPrivate::ConnUi__BluetoothMyDevicePanelPrivate__metaObject
+          (BluetoothMyDevicePanelPrivate *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x17ec8 + 0x4e03ef70 + @ConnUi::BluetoothMyDevicePanelPrivate::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e03ef98 ConnUi::BluetoothMyDevicePanelPrivate::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::BluetoothMyDevicePanelPrivate::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::BluetoothMyDevicePanelPrivate::ConnUi__BluetoothMyDevicePanelPrivate__qt_metacall
+          (BluetoothMyDevicePanelPrivate *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      ConnUi__BluetoothMyDevicePanelPrivate__discoverableToggled(this);
+    }
+    else if (iVar1 == 1) {
+      ConnUi__BluetoothMyDevicePanelPrivate__adapterPropertyChanged(this,*(QString **)(param_4 + 4))
+      ;
+      return -1;
+    }
+    iVar1 = iVar1 + -2;
+  }
+  return iVar1;
+}
+
+// ===== 4e03eff8 ConnUi::BluetoothMyDevicePanelPrivate::qt_metacast(char const*)
+
+/* ConnUi::BluetoothMyDevicePanelPrivate::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::BluetoothMyDevicePanelPrivate::ConnUi__BluetoothMyDevicePanelPrivate__qt_metacast
+          (BluetoothMyDevicePanelPrivate *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x17e28 + 0x4e03f010 + "ConnUi::BluetoothMyDevicePanelPrivate"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e057aa8)(this,param_1);
+  return;
+}
+

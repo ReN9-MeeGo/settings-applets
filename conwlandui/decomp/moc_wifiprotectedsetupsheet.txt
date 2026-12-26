@@ -1,0 +1,60 @@
+// ===== 00052404 ConnUi::WifiProtectedSetupSheet::metaObject() const
+
+/* ConnUi::WifiProtectedSetupSheet::metaObject() const */
+
+int __thiscall
+ConnUi::WifiProtectedSetupSheet::ConnUi__WifiProtectedSetupSheet__metaObject
+          (WifiProtectedSetupSheet *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x11684 + 0x5241c + @ConnUi::WifiProtectedSetupSheet::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00052444 ConnUi::WifiProtectedSetupSheet::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::WifiProtectedSetupSheet::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::WifiProtectedSetupSheet::ConnUi__WifiProtectedSetupSheet__qt_metacall
+          (WifiProtectedSetupSheet *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = EasyWlanSheet::ConnUi__EasyWlanSheet__qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      (**(code **)(*(int *)this + 0x128))(this,**(undefined1 **)(param_4 + 4));
+    }
+    iVar1 = iVar1 + -1;
+  }
+  return iVar1;
+}
+
+// ===== 00052498 ConnUi::WifiProtectedSetupSheet::qt_metacast(char const*)
+
+/* ConnUi::WifiProtectedSetupSheet::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::WifiProtectedSetupSheet::ConnUi__WifiProtectedSetupSheet__qt_metacast
+          (WifiProtectedSetupSheet *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x115f0 + 0x524b0 + "ConnUi::WifiProtectedSetupSheet"));
+  if (iVar1 == 0) {
+    return;
+  }
+                    /* WARNING: Could not recover jumptable at 0x0001fb78. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*(code *)PTR_ConnUi__EasyWlanSheet__qt_metacast_00064218)(this,param_1);
+  return;
+}
+

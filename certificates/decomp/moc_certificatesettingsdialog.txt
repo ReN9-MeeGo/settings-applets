@@ -1,0 +1,145 @@
+// ===== 0001a618 CertificateSettingsDialog::metaObject() const
+
+/* CertificateSettingsDialog::metaObject() const */
+
+int __thiscall
+CertificateSettingsDialog::CertificateSettingsDialog__metaObject(CertificateSettingsDialog *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(52512 + 0x1a630 + @CertificateSettingsDialog::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0001a658 CertificateSettingsDialog::newSettings(QStringList, int)
+
+/* CertificateSettingsDialog::newSettings(QStringList, int) */
+
+void __thiscall
+CertificateSettingsDialog::CertificateSettingsDialog__newSettings
+          (CertificateSettingsDialog *this,undefined4 param_2,undefined4 param_3)
+
+{
+  
+  local_c = local_1c;
+  local_14 = (void *)0x0;
+  local_1c[0] = param_3;
+  local_10 = param_2;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(52440 + 0x1a678 + @CertificateSettingsDialog::staticMetaObject),1,&local_14);
+  return;
+}
+
+// ===== 0001a6a8 CertificateSettingsDialog::settingsChanged(CertificateItem*)
+
+/* CertificateSettingsDialog::settingsChanged(CertificateItem*) */
+
+void __thiscall
+CertificateSettingsDialog::CertificateSettingsDialog__settingsChanged
+          (CertificateSettingsDialog *this,CertificateItem *param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_14;
+  local_14 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(52360 + 0x1a6c8 + @CertificateSettingsDialog::staticMetaObject),0,&local_10);
+  return;
+}
+
+// ===== 0001a6f4 CertificateSettingsDialog::qt_metacall(QMetaObject::Call, int, void**)
+
+/* CertificateSettingsDialog::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+CertificateSettingsDialog::CertificateSettingsDialog__qt_metacall
+          (CertificateSettingsDialog *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar2 = DcpStylableWidget::qt_metacall();
+  if ((-1 < iVar2) && (param_2 == 0)) {
+    if (iVar2 == 0) {
+      CertificateSettingsDialog__settingsChanged
+                (this,(CertificateItem *)**(undefined4 **)(param_4 + 4));
+    }
+    else if (iVar2 == 1) {
+      pDVar7 = (Data *)**(undefined4 **)(param_4 + 4);
+      local_2c[0] = pDVar7;
+      if (((byte)pDVar7[0x10] & 1) == 0) {
+        iVar9 = *(int *)(pDVar7 + 8);
+        pDVar4 = (Data *)QListData::detach((int)local_2c);
+        iVar3 = *(int *)(local_2c[0] + 8);
+        pDVar8 = local_2c[0] + *(int *)(local_2c[0] + 0xc) * 4 + 0x14;
+        pDVar10 = local_2c[0] + iVar3 * 4 + 0x14;
+        if (pDVar10 != pDVar8) {
+          pDVar7 = pDVar7 + iVar9 * 4 + 0x14;
+          if (pDVar10 != (Data *)0x0) {
+            piVar6 = *(int **)pDVar7;
+            *(int **)pDVar10 = piVar6;
+          }
+          pDVar5 = local_2c[0] + iVar3 * 4 + 0x18;
+          iVar3 = 4;
+          if (pDVar8 != pDVar5) {
+            if (-1 < (int)(pDVar8 + (-4 - (int)pDVar10)) * 0x20000000) goto LAB_0001a864;
+            while( true ) {
+              if (pDVar5 != (Data *)0x0) {
+                piVar6 = *(int **)(pDVar7 + iVar3);
+                *(int **)(pDVar10 + iVar3) = piVar6;
+              }
+              pDVar5 = pDVar5 + 4;
+              iVar3 = iVar3 + 4;
+              if (pDVar8 == pDVar5) break;
+LAB_0001a864:
+              if (pDVar5 != (Data *)0x0) {
+                piVar6 = *(int **)(pDVar7 + iVar3);
+                *(int **)(pDVar10 + iVar3) = piVar6;
+              }
+              pDVar5 = pDVar5 + 4;
+              iVar3 = iVar3 + 4;
+            }
+          }
+        }
+        if (iVar3 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)local_2c,pDVar4);
+        }
+      }
+      CertificateSettingsDialog__newSettings
+                (this,(QList<QString> *)local_2c,**(undefined4 **)(param_4 + 8));
+      if (local_2c[0] != (Data *)0x0) {
+        if (iVar3 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)local_2c,local_2c[0]);
+          return -1;
+        }
+      }
+    }
+    iVar2 = iVar2 + -2;
+  }
+  return iVar2;
+}
+
+// ===== 0001a92c CertificateSettingsDialog::qt_metacast(char const*)
+
+/* CertificateSettingsDialog::qt_metacast(char const*) */
+
+void __thiscall
+CertificateSettingsDialog::CertificateSettingsDialog__qt_metacast
+          (CertificateSettingsDialog *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(51724 + 0x1a944 + "CertificateSettingsDialog"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00027410)(this,param_1);
+  return;
+}
+

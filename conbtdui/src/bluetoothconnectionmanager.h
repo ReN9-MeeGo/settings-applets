@@ -30,7 +30,7 @@ public slots:
 
 public:
     void isAudioConnected();    // ?
-    void isConnectable() const;    // ?
+    bool isConnectable() const;
     void isConnectable(const BluetoothDevice &);    // ?
     void shouldAutoConnect() const;    // ?
     void device() const;    // ?

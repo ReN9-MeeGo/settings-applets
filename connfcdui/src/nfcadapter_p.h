@@ -3,6 +3,7 @@
 
 // Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
 
+#include <QDBusAbstractAdaptor>
 #include <QObject>
 #include <QString>
 #include <QVariant>
@@ -35,7 +36,25 @@ public:
     void setProperty(const QString &, const QVariant &);
     void startNfcService();    // ?
     void isNfcServiceStarted();    // ?
-    void isValid() const;    // ?
+    bool isValid() const;
+
+private:
+    // members: see notes
+};
+
+class NfcHandoverRequestor : public QDBusAbstractAdaptor
+{
+    Q_OBJECT
+    Q_CLASSINFO("D-Bus Interface", "com.nokia.nfc.HandoverRequestor")
+
+public:
+    virtual ~NfcHandoverRequestor() {}
+
+public slots:
+    void HandoverStarted() {}
+    void HandoverCarrierSelected(const QString &) {}
+    void HandoverCompleted(const QString &, const QDBusVariant &) {}
+    void HandoverFailed(const QString &) {}
 
 private:
     // members: see notes

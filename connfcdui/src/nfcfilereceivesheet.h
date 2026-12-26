@@ -9,6 +9,23 @@
 
 namespace ConnUi {
 
+class NfcFileReceiveSheet;
+
+class NfcFileReceiveSheetPrivate    // sizeof 0x30
+{
+
+public:
+    explicit NfcFileReceiveSheetPrivate(NfcFileReceiveSheet *);
+
+public:
+    void setTimeRemaining(const QTime &);
+    void createContent();    // ?
+    void calculateMedianSpeed(float);    // ?
+
+private:
+    // members: see notes
+};
+
 class NfcFileReceiveSheet : public SimpleSheet
 {
     Q_OBJECT
@@ -25,21 +42,6 @@ public slots:
     void setRemoteDeviceName(const QString &name);
     void setThumbnailImage(const QString &iconId);
     void setFileName(const QString &fileName);
-
-private:
-    // members: see notes
-};
-
-class NfcFileReceiveSheetPrivate    // sizeof 0x30
-{
-
-public:
-    explicit NfcFileReceiveSheetPrivate(NfcFileReceiveSheet *);
-
-public:
-    void setTimeRemaining(const QTime &);
-    void createContent();    // ?
-    void calculateMedianSpeed(float);    // ?
 
 private:
     // members: see notes

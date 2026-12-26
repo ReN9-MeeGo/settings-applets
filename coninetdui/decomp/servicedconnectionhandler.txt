@@ -1,0 +1,238 @@
+// ===== 4e0abd9c ConnUi::ServicedConnectionHandler::ServicedConnectionHandler()
+
+/* ConnUi::ServicedConnectionHandler::ServicedConnectionHandler() */
+
+ServicedConnectionHandler * __thiscall
+ConnUi::ServicedConnectionHandler::ConnUi__ServicedConnectionHandler__ServicedConnectionHandler
+          (ServicedConnectionHandler *this)
+
+{
+  
+  pvVar1 = operator_new(1);
+  *(void **)this = pvVar1;
+  return this;
+}
+
+// ===== 4e0abdbc ConnUi::ServicedConnectionHandler::ServicedConnectionHandler()
+
+/* ConnUi::ServicedConnectionHandler::ServicedConnectionHandler() */
+
+ServicedConnectionHandler * __thiscall
+ConnUi::ServicedConnectionHandler::ConnUi__ServicedConnectionHandler__ServicedConnectionHandler
+          (ServicedConnectionHandler *this)
+
+{
+  
+  pvVar1 = operator_new(1);
+  *(void **)this = pvVar1;
+  return this;
+}
+
+// ===== 4e0abddc ConnUi::ServicedConnectionHandler::~ServicedConnectionHandler()
+
+/* ConnUi::ServicedConnectionHandler::~ServicedConnectionHandler() */
+
+ServicedConnectionHandler * __thiscall
+ConnUi::ServicedConnectionHandler::ConnUi__ServicedConnectionHandler__D_ServicedConnectionHandler
+          (ServicedConnectionHandler *this)
+
+{
+  operator_delete(*(void **)this);
+  *this = 0;
+  return this;
+}
+
+// ===== 4e0abe00 ConnUi::ServicedConnectionHandler::~ServicedConnectionHandler()
+
+/* ConnUi::ServicedConnectionHandler::~ServicedConnectionHandler() */
+
+ServicedConnectionHandler * __thiscall
+ConnUi::ServicedConnectionHandler::ConnUi__ServicedConnectionHandler__D_ServicedConnectionHandler
+          (ServicedConnectionHandler *this)
+
+{
+  operator_delete(*(void **)this);
+  *this = 0;
+  return this;
+}
+
+// ===== 4e0abe24 ConnUi::ServicedConnectionHandlerPrivate::readSettingString(QString, QString) const
+
+/* ConnUi::ServicedConnectionHandlerPrivate::readSettingString(QString, QString) const */
+
+undefined4 *
+ConnUi::ServicedConnectionHandlerPrivate::
+ConnUi__ServicedConnectionHandlerPrivate__readSettingString(undefined4 *param_1)
+
+{
+  
+  ConnUi::ConnectivitySettings::ConnectivitySettings(aCStack_30,4);
+  iVar2 = 0x24200;
+  ConnUi::ConnectivitySettings::get(aQStack_40);
+  if ((local_38 & 0x3fffffff) == 0) {
+    QString::toAscii();
+    qWarning((iVar2 + 0x4e0abe70 + "ServicedConnectionHandlerPrivate: Unable to open ConnSettings for %s"),local_24[3]);
+    uVar3 = QString::fromAscii_helper((iVar2 + 0x4e0abe70 + ""),-1);
+    *param_1 = uVar3;
+  }
+  else {
+    QVariant::toString();
+  }
+  QVariant::~QVariant((QVariant *)aQStack_40);
+  ConnUi::ConnectivitySettings::~ConnectivitySettings(aCStack_30);
+  return param_1;
+}
+
+// ===== 4e0abf10 ConnUi::ServicedConnectionHandler::name(QString, QString) const
+
+/* ConnUi::ServicedConnectionHandler::name(QString, QString) const */
+
+ServicedConnectionHandler * __thiscall
+ConnUi::ServicedConnectionHandler::ConnUi__ServicedConnectionHandler__name
+          (ServicedConnectionHandler *this,undefined4 *param_2,undefined4 *param_3)
+
+{
+  
+  iVar3 = 0x24140 + 0x4e0abf30;
+  QString::fromAscii(&local_28,"custom_ui/");
+  QString::append((QString *)&local_28);
+  local_24 = local_28;
+  QString::fromAscii(&local_34,"/name");
+  QString::append((QString *)&local_24);
+  local_2c = (Data *)*param_3;
+  uVar2 = *param_2;
+  local_30 = local_24;
+  ServicedConnectionHandlerPrivate::ConnUi__ServicedConnectionHandlerPrivate__readSettingString
+            (this,uVar2,&local_2c,&local_30);
+  return this;
+}
+
+// ===== 4e0ac0c4 ConnUi::ServicedConnectionHandler::iconName(QString, QString) const
+
+/* ConnUi::ServicedConnectionHandler::iconName(QString, QString) const */
+
+ServicedConnectionHandler * __thiscall
+ConnUi::ServicedConnectionHandler::ConnUi__ServicedConnectionHandler__iconName
+          (ServicedConnectionHandler *this,undefined4 *param_2,undefined4 *param_3)
+
+{
+  
+  iVar3 = 0x23f8c + 0x4e0ac0e4;
+  QString::fromAscii(&local_28,"custom_ui/");
+  QString::append((QString *)&local_28);
+  local_24 = local_28;
+  QString::fromAscii(&local_34,"/type_icon_name");
+  QString::append((QString *)&local_24);
+  local_2c = (Data *)*param_3;
+  uVar2 = *param_2;
+  local_30 = local_24;
+  ServicedConnectionHandlerPrivate::ConnUi__ServicedConnectionHandlerPrivate__readSettingString
+            (this,uVar2,&local_2c,&local_30);
+  return this;
+}
+
+// ===== 4e0ac278 ConnUi::ServicedConnectionHandler::filterScanResult(ConnUi::ScanResult const&) const
+
+/* ConnUi::ServicedConnectionHandler::filterScanResult(ConnUi::ScanResult const&) const */
+
+ScanResult *
+ConnUi::ServicedConnectionHandler::ConnUi__ServicedConnectionHandler__filterScanResult
+          (ScanResult *param_1)
+
+{
+  
+  ScanResult::ConnUi__ScanResult__configuration((ScanResult *)local_2c);
+  pDVar2 = local_2c[0];
+  if (*(int *)local_2c[0] != 1) {
+    iVar9 = *(int *)(local_2c[0] + 8);
+    pDVar4 = (Data *)QListData::detach((int)local_2c);
+    pDVar3 = local_2c[0];
+    iVar6 = *(int *)(local_2c[0] + 8);
+    pDVar8 = local_2c[0] + iVar6 * 4 + 0x14;
+    pDVar11 = local_2c[0] + *(int *)(local_2c[0] + 0xc) * 4 + 0x14;
+    if (pDVar8 != pDVar11) {
+      pQVar5 = operator_new(0x10);
+      iVar7 = 4;
+      pDVar10 = pDVar2 + (iVar9 + 4) * 4 + 4;
+      QVariant::QVariant(pQVar5,*(QVariant **)pDVar10);
+      *(QVariant **)pDVar8 = pQVar5;
+      if (pDVar11 != pDVar3 + iVar6 * 4 + 0x18) {
+        if ((int)(pDVar11 + (-4 - (int)pDVar8)) * 0x20000000 < 0) {
+          iVar7 = 8;
+          pQVar5 = operator_new(0x10);
+          QVariant::QVariant(pQVar5,*(QVariant **)(pDVar2 + (iVar9 + 4) * 4 + 8));
+          *(QVariant **)(pDVar3 + iVar6 * 4 + 0x18) = pQVar5;
+          if (pDVar11 == pDVar3 + iVar6 * 4 + 0x1c) goto LAB_4e0ac39c;
+        }
+        do {
+          iVar6 = iVar7 + 4;
+          pQVar5 = operator_new(0x10);
+          QVariant::QVariant(pQVar5,*(QVariant **)(pDVar10 + iVar7));
+          *(QVariant **)(pDVar8 + iVar7) = pQVar5;
+          pQVar5 = operator_new(0x10);
+          iVar7 = iVar7 + 8;
+          QVariant::QVariant(pQVar5,*(QVariant **)(pDVar10 + iVar6));
+          *(QVariant **)(pDVar8 + iVar6) = pQVar5;
+        } while (pDVar11 != pDVar8 + iVar7);
+      }
+    }
+LAB_4e0ac39c:
+    if (iVar6 + -1 == 0) {
+      QList<QVariant>::QList_QVariant___free((QList<QVariant> *)local_2c,pDVar4);
+    }
+  }
+  QVariant::toString();
+  pDVar2 = local_2c[0];
+  if (*(int *)local_2c[0] == 1) goto LAB_4e0ac4e4;
+  iVar9 = *(int *)(local_2c[0] + 8);
+  pDVar4 = (Data *)QListData::detach((int)local_2c);
+  pDVar3 = local_2c[0];
+  pDVar11 = local_2c[0] + *(int *)(local_2c[0] + 0xc) * 4 + 0x14;
+  iVar6 = *(int *)(local_2c[0] + 8);
+  pDVar8 = local_2c[0] + iVar6 * 4 + 0x14;
+  if (pDVar8 != pDVar11) {
+    pQVar5 = operator_new(0x10);
+    iVar7 = 4;
+    pDVar10 = pDVar2 + (iVar9 + 4) * 4 + 4;
+    QVariant::QVariant(pQVar5,*(QVariant **)pDVar10);
+    *(QVariant **)pDVar8 = pQVar5;
+    if (pDVar11 != pDVar3 + iVar6 * 4 + 0x18) {
+      if ((int)(pDVar11 + (-4 - (int)pDVar8)) * 0x20000000 < 0) {
+        iVar7 = 8;
+        pQVar5 = operator_new(0x10);
+        QVariant::QVariant(pQVar5,*(QVariant **)(pDVar2 + (iVar9 + 4) * 4 + 8));
+        *(QVariant **)(pDVar3 + iVar6 * 4 + 0x18) = pQVar5;
+        if (pDVar11 == pDVar3 + iVar6 * 4 + 0x1c) goto LAB_4e0ac4c8;
+      }
+      do {
+        iVar6 = iVar7 + 4;
+        pQVar5 = operator_new(0x10);
+        QVariant::QVariant(pQVar5,*(QVariant **)(pDVar10 + iVar7));
+        *(QVariant **)(pDVar8 + iVar7) = pQVar5;
+        pQVar5 = operator_new(0x10);
+        iVar7 = iVar7 + 8;
+        QVariant::QVariant(pQVar5,*(QVariant **)(pDVar10 + iVar6));
+        *(QVariant **)(pDVar8 + iVar6) = pQVar5;
+      } while (pDVar11 != pDVar8 + iVar7);
+    }
+  }
+LAB_4e0ac4c8:
+  if (iVar6 + -1 == 0) {
+    QList<QVariant>::QList_QVariant___free((QList<QVariant> *)local_2c,pDVar4);
+  }
+LAB_4e0ac4e4:
+  QVariant::toString();
+  local_3c = local_30;
+  local_40 = local_34;
+  ConnUi__ServicedConnectionHandler__name
+            ((ServicedConnectionHandler *)&local_38,in_r1,&local_3c,&local_40);
+  ScanResult::ConnUi__ScanResult__ScanResult(param_1,in_r2);
+  ScanResult::ConnUi__ScanResult__setConfiguration(param_1,(QList *)local_2c,(QString *)&local_38);
+  if (local_2c[0] != (Data *)0x0) {
+    if (iVar6 + -1 == 0) {
+      QList<QVariant>::QList_QVariant___free((QList<QVariant> *)local_2c,local_2c[0]);
+    }
+  }
+  return param_1;
+}
+

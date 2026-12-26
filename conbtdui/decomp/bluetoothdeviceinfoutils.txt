@@ -1,0 +1,1714 @@
+// ===== 4e017c8c ConnUi::BluetoothDeviceInfoUtils::compareCoD(unsigned int, unsigned int, bool)
+
+/* ConnUi::BluetoothDeviceInfoUtils::compareCoD(unsigned int, unsigned int, bool) */
+
+uint ConnUi::BluetoothDeviceInfoUtils::ConnUi__BluetoothDeviceInfoUtils__compareCoD
+               (uint param_1,uint param_2,bool param_3)
+
+{
+  
+  if (param_3) {
+    uVar1 = (uint)(((param_2 ^ param_1) & 0x1f00) == 0);
+  }
+  else {
+    uVar2 = (param_2 ^ param_1) & 0x1ffc;
+    uVar1 = 1 - uVar2;
+    if (1 < uVar2) {
+      uVar1 = 0;
+    }
+  }
+  return uVar1;
+}
+
+// ===== 4e017cd0 ConnUi::BluetoothDeviceInfoUtils::majorClassToString(ConnUi::BluetoothDevice::MajorClass const&)
+
+/* ConnUi::BluetoothDeviceInfoUtils::majorClassToString(ConnUi::BluetoothDevice::MajorClass const&)
+    */
+
+BluetoothDeviceInfoUtils * __thiscall
+ConnUi::BluetoothDeviceInfoUtils::ConnUi__BluetoothDeviceInfoUtils__majorClassToString
+          (BluetoothDeviceInfoUtils *this,MajorClass *param_1)
+
+{
+  
+  iVar2 = 0x3f14c + 0x4e017cec;
+  switch(*param_1) {
+  case 0:
+    uVar1 = QString::fromAscii_helper("miscellaneous",-1);
+    *this = uVar1;
+    return this;
+  case 1:
+    uVar1 = QString::fromAscii_helper("computer",-1);
+    *this = uVar1;
+    return this;
+  case 2:
+    uVar1 = QString::fromAscii_helper("phone",-1);
+    *this = uVar1;
+    return this;
+  case 3:
+    uVar1 = QString::fromAscii_helper("access point",-1);
+    *this = uVar1;
+    return this;
+  case 4:
+    uVar1 = QString::fromAscii_helper("audio/video",-1);
+    *this = uVar1;
+    return this;
+  case 5:
+    uVar1 = QString::fromAscii_helper("peripheral",-1);
+    *this = uVar1;
+    return this;
+  case 6:
+    uVar1 = QString::fromAscii_helper("imaging",-1);
+    *this = uVar1;
+    return this;
+  case 7:
+    uVar1 = QString::fromAscii_helper("wearable",-1);
+    *this = uVar1;
+    return this;
+  case 8:
+    uVar1 = QString::fromAscii_helper("toy",-1);
+    *this = uVar1;
+    return this;
+  default:
+    uVar1 = QString::fromAscii_helper("uncategorized",-1);
+    *this = uVar1;
+    return this;
+  }
+}
+
+// ===== 4e017e5c ConnUi::BluetoothDeviceInfoUtils::uuidsToProfileNames(QStringList const&)
+
+/* ConnUi::BluetoothDeviceInfoUtils::uuidsToProfileNames(QStringList const&) */
+
+BluetoothDeviceInfoUtils * __thiscall
+ConnUi::BluetoothDeviceInfoUtils::ConnUi__BluetoothDeviceInfoUtils__uuidsToProfileNames
+          (BluetoothDeviceInfoUtils *this,QStringList *param_1)
+
+{
+  
+  iVar5 = 0x3efbc + 0x4e017e7c;
+  piVar10 = *(int **)@QListData::shared_null;
+  *(int **)this = piVar10;
+  local_44 = *(Data **)param_1;
+  if (((byte)local_44[0x10] & 1) == 0) {
+    pDVar7 = local_44 + *(int *)(local_44 + 8) * 4 + 0x14;
+    pDVar2 = (Data *)QListData::detach((int)&local_44);
+    iVar3 = *(int *)(local_44 + 8);
+    pDVar11 = local_44 + iVar3 * 4 + 0x14;
+    pDVar8 = local_44 + *(int *)(local_44 + 0xc) * 4 + 0x14;
+    if (pDVar11 != pDVar8) {
+      if (pDVar11 != (Data *)0x0) {
+        piVar10 = *(int **)pDVar7;
+        *(int **)pDVar11 = piVar10;
+      }
+      pDVar4 = local_44 + iVar3 * 4 + 0x18;
+      iVar3 = 4;
+      if (pDVar8 != pDVar4) {
+        if (-1 < (int)(pDVar8 + (-4 - (int)pDVar11)) * 0x20000000) goto LAB_4e018684;
+        while( true ) {
+          if (pDVar4 != (Data *)0x0) {
+            piVar10 = *(int **)(pDVar7 + iVar3);
+            *(int **)(pDVar11 + iVar3) = piVar10;
+          }
+          pDVar4 = pDVar4 + 4;
+          iVar3 = iVar3 + 4;
+          if (pDVar8 == pDVar4) break;
+LAB_4e018684:
+          if (pDVar4 != (Data *)0x0) {
+            piVar10 = *(int **)(pDVar7 + iVar3);
+            *(int **)(pDVar11 + iVar3) = piVar10;
+          }
+          pDVar4 = pDVar4 + 4;
+          iVar3 = iVar3 + 4;
+        }
+      }
+    }
+    if (iVar3 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_44,pDVar2);
+    }
+  }
+  local_40 = 0;
+  local_3c = local_44 + *(int *)(local_44 + 8) * 4 + 0x14;
+  local_38 = local_44 + *(int *)(local_44 + 0xc) * 4 + 0x14;
+  if (local_3c != local_38) {
+    puVar6 = &data_rel_ro_4e053f48;
+    pcVar9 = *puVar6;
+    do {
+      local_40 = 0;
+      local_2c[0] = *(Data **)local_3c;
+      local_30 = (Data *)QString::fromAscii_helper(pcVar9,-1);
+      iVar5 = QString::compare(local_2c,&local_30,0);
+      iVar3 = 0;
+      if (iVar5 == 0) {
+LAB_4e0185a0:
+        local_34 = (Data *)QString::fromAscii_helper(puVar6[iVar3 * 2 + 1],-1);
+        QList<QString>::QList_QString___append((QList<QString> *)this,(QString *)&local_34);
+      }
+      else {
+        local_30 = (Data *)QString::fromAscii_helper(puVar6[2],-1);
+        iVar5 = QString::compare(local_2c,&local_30,0);
+        if (iVar5 == 0) {
+          iVar3 = 1;
+          goto LAB_4e0185a0;
+        }
+        local_30 = (Data *)QString::fromAscii_helper(puVar6[4],-1);
+        iVar5 = QString::compare(local_2c,&local_30,0);
+        if (iVar5 == 0) {
+          iVar3 = 2;
+          goto LAB_4e0185a0;
+        }
+        local_30 = (Data *)QString::fromAscii_helper(puVar6[6],-1);
+        iVar5 = QString::compare(local_2c,&local_30,0);
+        if (iVar5 == 0) {
+          iVar3 = 3;
+          goto LAB_4e0185a0;
+        }
+        local_30 = (Data *)QString::fromAscii_helper(puVar6[8],-1);
+        iVar5 = QString::compare(local_2c,&local_30,0);
+        if (iVar5 == 0) {
+          iVar3 = 4;
+          goto LAB_4e0185a0;
+        }
+        local_30 = (Data *)QString::fromAscii_helper(puVar6[10],-1);
+        iVar5 = QString::compare(local_2c,&local_30,0);
+        if (iVar5 == 0) {
+          iVar3 = 5;
+          goto LAB_4e0185a0;
+        }
+        local_30 = (Data *)QString::fromAscii_helper(puVar6[0xc],-1);
+        iVar5 = QString::compare(local_2c,&local_30,0);
+        if (iVar5 == 0) {
+          iVar3 = 6;
+          goto LAB_4e0185a0;
+        }
+        local_30 = (Data *)QString::fromAscii_helper(puVar6[0xe],-1);
+        iVar5 = QString::compare(local_2c,&local_30,0);
+        if (iVar5 == 0) {
+          iVar3 = 7;
+          goto LAB_4e0185a0;
+        }
+        local_30 = (Data *)QString::fromAscii_helper(puVar6[0x10],-1);
+        iVar5 = QString::compare(local_2c,&local_30,0);
+        if (iVar5 == 0) {
+          iVar3 = 8;
+          goto LAB_4e0185a0;
+        }
+        local_30 = (Data *)QString::fromAscii_helper(puVar6[0x12],-1);
+        iVar5 = QString::compare(local_2c,&local_30,0);
+        if (iVar5 == 0) {
+          iVar3 = 9;
+          goto LAB_4e0185a0;
+        }
+        local_30 = (Data *)QString::fromAscii_helper(puVar6[0x14],-1);
+        iVar5 = QString::compare(local_2c,&local_30,0);
+        if (iVar5 == 0) {
+          iVar3 = 10;
+          goto LAB_4e0185a0;
+        }
+        local_30 = (Data *)QString::fromAscii_helper(puVar6[0x16],-1);
+        iVar5 = QString::compare(local_2c,&local_30,0);
+        if (iVar5 == 0) {
+          iVar3 = 0xb;
+          goto LAB_4e0185a0;
+        }
+        local_30 = (Data *)QString::fromAscii_helper(puVar6[0x18],-1);
+        iVar5 = QString::compare(local_2c,&local_30,0);
+        if (iVar5 == 0) {
+          iVar3 = 0xc;
+          goto LAB_4e0185a0;
+        }
+        local_30 = (Data *)QString::fromAscii_helper(puVar6[0x1a],-1);
+        iVar5 = QString::compare(local_2c,&local_30,0);
+        if (iVar5 == 0) {
+          iVar3 = 0xd;
+          goto LAB_4e0185a0;
+        }
+        local_30 = (Data *)QString::fromAscii_helper(puVar6[0x1c],-1);
+        iVar5 = QString::compare(local_2c,&local_30,0);
+        if (iVar5 == 0) {
+          iVar3 = 0xe;
+          goto LAB_4e0185a0;
+        }
+        local_30 = (Data *)QString::fromAscii_helper(puVar6[0x1e],-1);
+        iVar5 = QString::compare(local_2c,&local_30,0);
+        if (iVar5 == 0) {
+          iVar3 = 0xf;
+          goto LAB_4e0185a0;
+        }
+        local_30 = (Data *)QString::fromAscii_helper(puVar6[0x20],-1);
+        iVar5 = QString::compare(local_2c,&local_30,0);
+        if (iVar5 == 0) {
+          iVar3 = 0x10;
+          goto LAB_4e0185a0;
+        }
+      }
+      local_40 = local_40 + -1;
+      local_40 = local_40 + 1;
+      local_3c = local_3c + 4;
+    } while ((local_40 == 0) && (local_3c != local_38));
+  }
+  if (local_44 != (Data *)0x0) {
+    if (iVar5 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_44,local_44);
+    }
+  }
+  return this;
+}
+
+// ===== 4e018714 ConnUi::BluetoothDeviceInfoUtils::bluetoothAddressFromString(QString const&)
+
+/* ConnUi::BluetoothDeviceInfoUtils::bluetoothAddressFromString(QString const&) */
+
+BluetoothDeviceInfoUtils * __thiscall
+ConnUi::BluetoothDeviceInfoUtils::ConnUi__BluetoothDeviceInfoUtils__bluetoothAddressFromString
+          (BluetoothDeviceInfoUtils *this,QString *param_1)
+
+{
+  
+  iVar6 = "=";
+  iVar5 = 0x3e70c + 0x4e01872c;
+  local_24[0] = QString("=");
+  iVar2 = QString::indexOf(param_1,local_24,0,1);
+  if (iVar2 < 1) {
+    piVar3 = *(int **)@QString::shared_null;
+    *(int **)this = piVar3;
+  }
+  else {
+    local_28 = (Data *)QString::fromAscii_helper((iVar5 + iVar6),-1);
+    local_2c = 0;
+    QString::section(this,param_1,&local_28,1,0xffffffff,&local_2c);
+  }
+  return this;
+}
+
+// ===== 4e018830 ConnUi::BluetoothDeviceInfoUtils::serviceClassesToList(QFlags<ConnUi::BluetoothDevice::ServiceClass> const&)
+
+/* ConnUi::BluetoothDeviceInfoUtils::serviceClassesToList(QFlags<ConnUi::BluetoothDevice::ServiceClass>
+   const&) */
+
+BluetoothDeviceInfoUtils * __thiscall
+ConnUi::BluetoothDeviceInfoUtils::ConnUi__BluetoothDeviceInfoUtils__serviceClassesToList
+          (BluetoothDeviceInfoUtils *this,QFlags *param_1)
+
+{
+  
+  iVar5 = 0x3e5e8 + 0x4e018850;
+  piVar3 = *(int **)@QListData::shared_null;
+  *(int **)this = piVar3;
+  uVar4 = *(uint *)param_1;
+  if ((uVar4 & 1) != 0) {
+    local_1c[0] = QString("positioning");
+    QList<QString>::QList_QString___append((QList<QString> *)this,(QString *)local_1c);
+    if (iVar2 + -1 == 0) {
+      QString::free(local_1c[0]);
+      uVar4 = *(uint *)param_1;
+    }
+    else {
+      uVar4 = *(uint *)param_1;
+    }
+  }
+  if ((uVar4 & 2) != 0) {
+    local_20 = QString("networking");
+    QList<QString>::QList_QString___append((QList<QString> *)this,(QString *)&local_20);
+    if (iVar2 + -1 == 0) {
+      QString::free(local_20);
+      uVar4 = *(uint *)param_1;
+    }
+    else {
+      uVar4 = *(uint *)param_1;
+    }
+  }
+  if ((uVar4 & 4) != 0) {
+    local_24 = QString("rendering");
+    QList<QString>::QList_QString___append((QList<QString> *)this,(QString *)&local_24);
+    if (iVar2 + -1 == 0) {
+      QString::free(local_24);
+      uVar4 = *(uint *)param_1;
+    }
+    else {
+      uVar4 = *(uint *)param_1;
+    }
+  }
+  if ((uVar4 & 8) != 0) {
+    local_28 = QString("capturing");
+    QList<QString>::QList_QString___append((QList<QString> *)this,(QString *)&local_28);
+    if (iVar2 + -1 == 0) {
+      QString::free(local_28);
+      uVar4 = *(uint *)param_1;
+    }
+    else {
+      uVar4 = *(uint *)param_1;
+    }
+  }
+  if ((uVar4 & 0x10) != 0) {
+    local_2c = QString("object transfer");
+    QList<QString>::QList_QString___append((QList<QString> *)this,(QString *)&local_2c);
+    if (iVar2 + -1 == 0) {
+      QString::free(local_2c);
+      uVar4 = *(uint *)param_1;
+    }
+    else {
+      uVar4 = *(uint *)param_1;
+    }
+  }
+  if ((uVar4 & 1) != 0) {
+    local_30 = QString("positioning");
+    QList<QString>::QList_QString___append((QList<QString> *)this,(QString *)&local_30);
+    if (iVar2 + -1 == 0) {
+      QString::free(local_30);
+      uVar4 = *(uint *)param_1;
+    }
+    else {
+      uVar4 = *(uint *)param_1;
+    }
+  }
+  if ((uVar4 & 0x20) != 0) {
+    local_34 = QString("audio");
+    QList<QString>::QList_QString___append((QList<QString> *)this,(QString *)&local_34);
+    if (iVar2 + -1 == 0) {
+      QString::free(local_34);
+      uVar4 = *(uint *)param_1;
+    }
+    else {
+      uVar4 = *(uint *)param_1;
+    }
+  }
+  if ((uVar4 & 0x40) != 0) {
+    local_38 = QString("telephony");
+    QList<QString>::QList_QString___append((QList<QString> *)this,(QString *)&local_38);
+    if (iVar2 + -1 == 0) {
+      QString::free(local_38);
+      uVar4 = *(uint *)param_1;
+    }
+    else {
+      uVar4 = *(uint *)param_1;
+    }
+  }
+  if ((uVar4 & 0x80) != 0) {
+    local_3c = QString("information");
+    QList<QString>::QList_QString___append((QList<QString> *)this,(QString *)&local_3c);
+  }
+  return this;
+}
+
+// ===== 4e018bf4 ConnUi::BluetoothDeviceInfoUtils::parseClassOfDevice(unsigned int, QString&, QString&, bool)
+
+/* ConnUi::BluetoothDeviceInfoUtils::parseClassOfDevice(unsigned int, QString&, QString&, bool) */
+
+undefined4
+ConnUi::BluetoothDeviceInfoUtils::ConnUi__BluetoothDeviceInfoUtils__parseClassOfDevice
+          (uint param_1,QString *param_2,QString *param_3,bool param_4)
+
+{
+  
+  iVar4 = &data_rel_ro_4e053f48;
+  iVar10 = 0x3e224 + 0x4e018c14;
+  iVar8 = 0;
+  iVar6 = "null";
+  puVar9 = (uint *)&data_rel_ro_4e053f48 + 0x90;
+  uVar2 = 0;
+  do {
+    uVar7 = *puVar9;
+    if (((uVar7 == 0) && (puVar9[-2] == 0)) && (puVar9[-1] == 0)) {
+      return uVar2;
+    }
+    if (((uVar7 == (param_1 & 0x1ffc)) && (uVar3 = puVar9[-1], uVar3 != 0)) && (!param_4)) {
+      QString::fromAscii(local_2c,*(int *)(iVar10 + iVar4 + iVar8 * 0xc + 0x88));
+      QString::operator=(param_2,(QString *)local_2c);
+      QString::fromAscii(&local_30,uVar3);
+      QString::operator=(param_3,(QString *)&local_30);
+      return 1;
+    }
+    if (((param_1 ^ uVar7) & 0x1f00) == 0) {
+      if (puVar9[-1] == 0) {
+        if (param_4) {
+          QString::QString__operator__char_const__
+                    (param_2,*(char **)(iVar10 + iVar4 + iVar8 * 0xc + 0x88));
+          return 1;
+        }
+      }
+      else if (param_4) goto LAB_4e018c80;
+      QString::fromAscii(&local_34,puVar9[-2]);
+      QString::operator=(param_2,(QString *)&local_34);
+      QString::fromAscii(&local_38,iVar6);
+      QString::operator=(param_3,(QString *)&local_38);
+      if (iVar5 + -1 == 0) {
+        QString::free(local_38);
+        uVar2 = 1;
+      }
+      else {
+        uVar2 = 1;
+      }
+    }
+LAB_4e018c80:
+    iVar8 = iVar8 + 1;
+    puVar9 = puVar9 + 3;
+  } while( true );
+}
+
+// ===== 4e018e4c ConnUi::BluetoothDeviceInfoUtils::parseMajorCoD(unsigned int, QString&)
+
+/* ConnUi::BluetoothDeviceInfoUtils::parseMajorCoD(unsigned int, QString&) */
+
+undefined4
+ConnUi::BluetoothDeviceInfoUtils::ConnUi__BluetoothDeviceInfoUtils__parseMajorCoD
+          (uint param_1,QString *param_2)
+
+{
+  
+  local_14 = (Data *)QString::fromAscii_helper
+                               ((0x3dfcc + 0x4e018e6c + "ignore"),-1);
+  uVar2 = ConnUi__BluetoothDeviceInfoUtils__parseClassOfDevice
+                    (param_1,param_2,(QString *)&local_14,true);
+  return uVar2;
+}
+
+// ===== 4e018ed0 ConnUi::BluetoothDeviceInfoUtils::classOfDeviceStrToInt(unsigned int&, QString, QString)
+
+/* ConnUi::BluetoothDeviceInfoUtils::classOfDeviceStrToInt(unsigned int&, QString, QString) */
+
+undefined4
+ConnUi::BluetoothDeviceInfoUtils::ConnUi__BluetoothDeviceInfoUtils__classOfDeviceStrToInt
+          (undefined4 *param_1,QString *param_2,QString *param_3)
+
+{
+  
+  iVar3 = @QString::codecForCStrings;
+  iVar2 = &data_rel_ro_4e053f48;
+  iVar9 = 0x3df48 + 0x4e018ef0;
+  iVar8 = 0;
+  piVar7 = (int *)&data_rel_ro_4e053f48 + 0x90;
+  do {
+    iVar6 = piVar7[-2];
+    if (((*piVar7 == 0) && (iVar6 == 0)) && (piVar7[-1] == 0)) {
+      return 0;
+    }
+    if (**(int **)(iVar9 + iVar3) == 0) {
+      local_2c[0] = iVar6;
+      iVar4 = QString::operator==(param_2,(QLatin1String *)local_2c);
+      iVar6 = local_34;
+    }
+    else {
+      QString::fromAscii(&local_30,iVar6);
+      iVar4 = QString::operator==(param_2,(QString *)&local_30);
+      iVar6 = local_34;
+      if (iVar5 + -1 == 0) {
+        QString::free(local_30);
+        iVar6 = local_34;
+      }
+    }
+    local_34 = iVar6;
+    if (iVar4 != 0) {
+      local_34 = piVar7[-1];
+      if (**(int **)(iVar9 + iVar3) == 0) {
+        iVar6 = QString::operator==(param_3,(QLatin1String *)&local_34);
+      }
+      else {
+        iVar4 = local_34;
+        local_34 = iVar6;
+        QString::fromAscii(&local_38,iVar4);
+        iVar6 = QString::operator==(param_3,(QString *)&local_38);
+      }
+      if (iVar6 != 0) {
+        *param_1 = *(iVar9 + iVar2 + iVar8 * 0xc + 0x90);
+        return 1;
+      }
+    }
+    iVar8 = iVar8 + 1;
+    piVar7 = piVar7 + 3;
+  } while( true );
+}
+
+// ===== 4e019090 ConnUi::BluetoothDeviceInfoUtils::serviceClassMap()
+
+/* WARNING: Type propagation algorithm not settling */
+/* ConnUi::BluetoothDeviceInfoUtils::serviceClassMap() */
+
+BluetoothDeviceInfoUtils * __thiscall
+ConnUi::BluetoothDeviceInfoUtils::ConnUi__BluetoothDeviceInfoUtils__serviceClassMap
+          (BluetoothDeviceInfoUtils *this)
+
+{
+  
+  iVar18 = 0x3dd90 + 0x4e0190a8;
+  piVar12 = (int *)(*(int *)@QMapData::shared_null + 0x34);
+  *(int *)this = *(int *)@QMapData::shared_null;
+  local_2c[0] = QString("positioning");
+  ppNVar13 = *(Node ***)this;
+  if (ppNVar13[0xd] != (Node *)0x1) {
+    ppNVar13 = (Node **)QMapData::createData(4);
+    iVar6 = *(int *)this;
+    if (*(int *)(iVar6 + 0x3c) != 0) {
+      *(byte *)(ppNVar13 + 0x11) = *(byte *)(ppNVar13 + 0x11) | 1;
+      iVar6 = *(int *)(*(int *)this + 4);
+      local_ac[0] = ppNVar13;
+      if (iVar6 != *(int *)this) {
+        do {
+          iVar1 = QMapData::node_create(ppNVar13,(int)local_ac,8);
+          if (iVar1 != 8) {
+            piVar12 = *(int **)(iVar6 + -8);
+            *(int **)(iVar1 + -8) = piVar12;
+          }
+          if (iVar1 != 4) {
+            *(iVar1 + -4) = *(iVar6 + -4);
+          }
+          iVar6 = *(int *)(iVar6 + 4);
+        } while (iVar6 != *(int *)this);
+      }
+      *(byte *)(ppNVar13 + 0x11) = *(byte *)(ppNVar13 + 0x11) & 0xfe;
+      iVar6 = *(int *)this;
+    }
+    piVar12 = (int *)(iVar6 + 0x34);
+    if (iVar6 + -1 == 0) {
+      iVar1 = *(int *)this;
+      iVar6 = *(int *)(iVar1 + 4);
+      while (iVar3 = iVar6, iVar1 != iVar3) {
+        iVar6 = *(int *)(iVar3 + 4);
+        piVar12 = *(int **)(iVar3 + -8);
+      }
+      QMapData::continueFreeData(iVar1);
+    }
+    *(Node ***)this = ppNVar13;
+  }
+  local_b8 = local_ac;
+  pNVar15 = ppNVar13[0xe];
+  ppNVar13 = *(Node ***)this;
+  if ((int)pNVar15 < 0) {
+LAB_4e019258:
+    local_b4 = local_7c;
+    iVar6 = QMapData::node_create(ppNVar13,(int)local_b4,8);
+    if (iVar6 != 8) {
+      *(Data **)(iVar6 + -8) = local_2c[0];
+    }
+    if (iVar6 != 4) {
+      *(iVar6 + -4) = 1;
+    }
+  }
+  else {
+    iVar6 = (int)pNVar15 << 2;
+    ppNVar9 = ppNVar13;
+    iVar1 = iVar6;
+    do {
+      ppNVar11 = *(Node ***)((int)ppNVar9 + iVar1 + 4);
+      ppNVar14 = ppNVar9;
+      if (ppNVar11 != ppNVar13) {
+        do {
+          ppNVar9 = ppNVar11;
+          iVar3 = QString::operator<((QString *)(ppNVar9 + -2),(QString *)local_2c);
+          if (iVar3 == 0) {
+            ppNVar13 = *(Node ***)this;
+            ppNVar11 = ppNVar9;
+            ppNVar9 = ppNVar14;
+            break;
+          }
+          ppNVar13 = *(Node ***)this;
+          ppNVar11 = *(Node ***)((int)ppNVar9 + iVar1 + 4);
+          ppNVar14 = ppNVar9;
+        } while (ppNVar11 != ppNVar13);
+      }
+      pNVar15 = pNVar15 + -1;
+      iVar1 = (int)pNVar15 * 4;
+      *(Node ***)((int)local_7c + iVar6) = ppNVar9;
+      iVar6 = iVar6 + -4;
+    } while (-1 < (int)pNVar15);
+    bVar20 = ppNVar13 == ppNVar11;
+    ppNVar13 = ppNVar11;
+    if (bVar20) goto LAB_4e019258;
+    iVar6 = QString::operator<((QString *)local_2c,(QString *)(ppNVar11 + -2));
+    if (iVar6 != 0) {
+      ppNVar13 = *(Node ***)this;
+      goto LAB_4e019258;
+    }
+    if (*(Node ***)this == ppNVar11) goto LAB_4e019258;
+    ppNVar11[-1] = (Node *)0x1;
+  }
+  local_b4 = local_7c;
+  local_30 = QString("networking");
+  if (*(int *)(*(int *)this + 0x34) != 1) {
+    ppNVar13 = (Node **)QMapData::createData(4);
+    iVar6 = *(int *)this;
+    if (*(int *)(iVar6 + 0x3c) != 0) {
+      *(byte *)(ppNVar13 + 0x11) = *(byte *)(ppNVar13 + 0x11) | 1;
+      iVar6 = *(int *)(*(int *)this + 4);
+      local_7c[0] = ppNVar13;
+      if (iVar6 != *(int *)this) {
+        do {
+          iVar1 = QMapData::node_create(ppNVar13,(int)local_b4,8);
+          if (iVar1 != 8) {
+            piVar12 = *(int **)(iVar6 + -8);
+            *(int **)(iVar1 + -8) = piVar12;
+          }
+          if (iVar1 != 4) {
+            *(iVar1 + -4) = *(iVar6 + -4);
+          }
+          iVar6 = *(int *)(iVar6 + 4);
+        } while (iVar6 != *(int *)this);
+      }
+      *(byte *)(ppNVar13 + 0x11) = *(byte *)(ppNVar13 + 0x11) & 0xfe;
+      iVar6 = *(int *)this;
+    }
+    piVar12 = (int *)(iVar6 + 0x34);
+    if (iVar6 + -1 == 0) {
+      iVar1 = *(int *)this;
+      iVar6 = *(int *)(iVar1 + 4);
+      while (iVar3 = iVar6, iVar1 != iVar3) {
+        iVar6 = *(int *)(iVar3 + 4);
+        piVar12 = *(int **)(iVar3 + -8);
+      }
+      QMapData::continueFreeData(iVar1);
+    }
+    *(Node ***)this = ppNVar13;
+  }
+  iVar6 = *(int *)this;
+  iVar1 = *(int *)(iVar6 + 0x38);
+  if (-1 < iVar1) {
+    iVar3 = iVar1 << 2;
+    iVar10 = iVar6;
+    iVar19 = iVar3;
+LAB_4e01953c:
+    iVar16 = iVar10;
+    iVar10 = *(int *)(iVar19 + iVar16 + 4);
+    iVar4 = iVar6;
+    if (iVar6 != iVar10) goto code_r0x4e019554;
+    goto LAB_4e019570;
+  }
+LAB_4e0194dc:
+  iVar6 = QMapData::node_create(*(Node ***)this,(int)local_b8,8);
+  if (iVar6 != 8) {
+    *(Data **)(iVar6 + -8) = local_30;
+  }
+  if (iVar6 != 4) {
+    *(iVar6 + -4) = 2;
+  }
+  goto LAB_4e0195c8;
+code_r0x4e0197c8:
+  iVar2 = QString::operator<((QString *)(iVar10 + -8),(QString *)&local_34);
+  iVar6 = *(int *)this;
+  iVar4 = iVar10;
+  if (iVar2 != 0) goto LAB_4e0197b0;
+LAB_4e0197e4:
+  iVar1 = iVar1 + -1;
+  iVar19 = iVar1 * 4;
+  *(int *)((int)local_b4 + iVar3) = iVar16;
+  iVar3 = iVar3 + -4;
+  if (-1 < iVar1) {
+    iVar10 = iVar16;
+    goto LAB_4e0197b0;
+  }
+  if (((iVar6 == iVar4) ||
+      (iVar6 = QString::operator<((QString *)&local_34,(QString *)(iVar4 + -8)), iVar6 != 0)) ||
+     (*(int *)this == iVar4)) goto LAB_4e019744;
+  *(iVar4 + -4) = 4;
+  goto LAB_4e01983c;
+code_r0x4e019f84:
+  iVar3 = QString::operator<((QString *)(ppNVar11 + -2),(QString *)&local_40);
+  ppNVar9 = *(Node ***)this;
+  ppNVar13 = ppNVar11;
+  if (iVar3 != 0) goto LAB_4e019f6c;
+LAB_4e019fa0:
+  pNVar15 = pNVar15 + -1;
+  iVar1 = (int)pNVar15 * 4;
+  *(Node ***)((int)local_b8 + iVar6) = ppNVar14;
+  iVar6 = iVar6 + -4;
+  if (-1 < (int)pNVar15) {
+    ppNVar11 = ppNVar14;
+    goto LAB_4e019f6c;
+  }
+  if (ppNVar9 == ppNVar13) {
+    ppNVar13 = ppNVar9;
+    goto LAB_4e019ee0;
+  }
+  iVar6 = QString::operator<((QString *)&local_40,(QString *)(ppNVar13 + -2));
+  if (iVar6 != 0) {
+    ppNVar13 = *(Node ***)this;
+    goto LAB_4e019ee0;
+  }
+  if (*(Node ***)this == ppNVar13) goto LAB_4e019ee0;
+  ppNVar13[-1] = (Node *)0x20;
+  goto LAB_4e01a000;
+code_r0x4e01a478:
+  iVar3 = QString::operator<((QString *)(ppNVar11 + -2),(QString *)&local_48);
+  ppNVar9 = *(Node ***)this;
+  ppNVar13 = ppNVar11;
+  if (iVar3 != 0) goto LAB_4e01a460;
+LAB_4e01a494:
+  pNVar15 = pNVar15 + -1;
+  iVar1 = (int)pNVar15 * 4;
+  *(Node ***)((int)local_b8 + iVar6) = ppNVar14;
+  iVar6 = iVar6 + -4;
+  if (-1 < (int)pNVar15) {
+    ppNVar11 = ppNVar14;
+    goto LAB_4e01a460;
+  }
+  if (ppNVar9 == ppNVar13) {
+    ppNVar13 = ppNVar9;
+    goto LAB_4e01a400;
+  }
+  iVar6 = QString::operator<((QString *)&local_48,(QString *)(ppNVar13 + -2));
+  if (iVar6 != 0) {
+    ppNVar13 = *(Node ***)this;
+    goto LAB_4e01a400;
+  }
+  if (*(Node ***)this == ppNVar13) goto LAB_4e01a400;
+  ppNVar13[-1] = (Node *)0x80;
+  goto LAB_4e01a4f4;
+code_r0x4e01a6f4:
+  iVar1 = QString::operator<((QString *)(ppNVar11 + -2),(QString *)&local_4c);
+  ppNVar9 = *(Node ***)this;
+  ppNVar13 = ppNVar11;
+  if (iVar1 != 0) goto LAB_4e01a6dc;
+LAB_4e01a710:
+  pNVar15 = pNVar15 + -1;
+  iVar6 = (int)pNVar15 * 4;
+  *(Node ***)((int)local_b4 + iVar18) = ppNVar14;
+  iVar18 = iVar18 + -4;
+  if (-1 < (int)pNVar15) {
+    ppNVar11 = ppNVar14;
+    goto LAB_4e01a6dc;
+  }
+  if (ppNVar9 == ppNVar13) {
+    ppNVar13 = ppNVar9;
+  }
+  else {
+    iVar18 = QString::operator<((QString *)&local_4c,(QString *)(ppNVar13 + -2));
+    if (iVar18 == 0) {
+      if (ppNVar13 != *(Node ***)this) {
+        ppNVar13[-1] = (Node *)0xffff;
+        goto LAB_4e01a770;
+      }
+    }
+    else {
+      ppNVar13 = *(Node ***)this;
+    }
+  }
+  goto LAB_4e01a678;
+code_r0x4e019554:
+  iVar2 = QString::operator<((QString *)(iVar10 + -8),(QString *)&local_30);
+  iVar6 = *(int *)this;
+  iVar4 = iVar10;
+  if (iVar2 != 0) goto LAB_4e01953c;
+LAB_4e019570:
+  iVar1 = iVar1 + -1;
+  *(int *)((int)local_b8 + iVar3) = iVar16;
+  iVar19 = iVar1 * 4;
+  iVar3 = iVar3 + -4;
+  if (-1 < iVar1) {
+    iVar10 = iVar16;
+    goto LAB_4e01953c;
+  }
+  if (((iVar6 == iVar4) ||
+      (iVar6 = QString::operator<((QString *)&local_30,(QString *)(iVar4 + -8)), iVar6 != 0)) ||
+     (*(int *)this == iVar4)) goto LAB_4e0194dc;
+  *(iVar4 + -4) = 2;
+LAB_4e0195c8:
+  local_34 = QString("rendering");
+  if (*(int *)(*(int *)this + 0x34) != 1) {
+    ppNVar13 = (Node **)QMapData::createData(4);
+    iVar6 = *(int *)this;
+    if (*(int *)(iVar6 + 0x3c) != 0) {
+      *(byte *)(ppNVar13 + 0x11) = *(byte *)(ppNVar13 + 0x11) | 1;
+      iVar6 = *(int *)(*(int *)this + 4);
+      local_ac[0] = ppNVar13;
+      if (iVar6 != *(int *)this) {
+        do {
+          iVar1 = QMapData::node_create(ppNVar13,(int)local_b8,8);
+          if (iVar1 != 8) {
+            piVar12 = *(int **)(iVar6 + -8);
+            *(int **)(iVar1 + -8) = piVar12;
+          }
+          if (iVar1 != 4) {
+            *(iVar1 + -4) = *(iVar6 + -4);
+          }
+          iVar6 = *(int *)(iVar6 + 4);
+        } while (iVar6 != *(int *)this);
+      }
+      *(byte *)(ppNVar13 + 0x11) = *(byte *)(ppNVar13 + 0x11) & 0xfe;
+      iVar6 = *(int *)this;
+    }
+    piVar12 = (int *)(iVar6 + 0x34);
+    if (iVar6 + -1 == 0) {
+      iVar1 = *(int *)this;
+      iVar6 = *(int *)(iVar1 + 4);
+      while (iVar3 = iVar6, iVar1 != iVar3) {
+        iVar6 = *(int *)(iVar3 + 4);
+        piVar12 = *(int **)(iVar3 + -8);
+      }
+      QMapData::continueFreeData(iVar1);
+    }
+    *(Node ***)this = ppNVar13;
+  }
+  iVar6 = *(int *)this;
+  iVar1 = *(int *)(iVar6 + 0x38);
+  if (-1 < iVar1) {
+    iVar3 = iVar1 << 2;
+    iVar10 = iVar6;
+    iVar19 = iVar3;
+LAB_4e0197b0:
+    iVar16 = iVar10;
+    iVar10 = *(int *)(iVar19 + iVar16 + 4);
+    iVar4 = iVar6;
+    if (iVar6 != iVar10) goto code_r0x4e0197c8;
+    goto LAB_4e0197e4;
+  }
+LAB_4e019744:
+  iVar6 = QMapData::node_create(*(Node ***)this,(int)local_b4,8);
+  if (iVar6 != 8) {
+    *(Data **)(iVar6 + -8) = local_34;
+  }
+  if (iVar6 != 4) {
+    *(iVar6 + -4) = 4;
+  }
+LAB_4e01983c:
+  local_38 = QString("capturing");
+  ppNVar13 = *(Node ***)this;
+  if (ppNVar13[0xd] != (Node *)0x1) {
+    ppNVar13 = (Node **)QMapData::createData(4);
+    iVar6 = *(int *)this;
+    if (*(int *)(iVar6 + 0x3c) != 0) {
+      *(byte *)(ppNVar13 + 0x11) = *(byte *)(ppNVar13 + 0x11) | 1;
+      iVar6 = *(int *)(*(int *)this + 4);
+      local_7c[0] = ppNVar13;
+      if (iVar6 != *(int *)this) {
+        do {
+          iVar1 = QMapData::node_create(ppNVar13,(int)local_b4,8);
+          if (iVar1 != 8) {
+            piVar12 = *(int **)(iVar6 + -8);
+            *(int **)(iVar1 + -8) = piVar12;
+          }
+          if (iVar1 != 4) {
+            *(iVar1 + -4) = *(iVar6 + -4);
+          }
+          iVar6 = *(int *)(iVar6 + 4);
+        } while (iVar6 != *(int *)this);
+      }
+      *(byte *)(ppNVar13 + 0x11) = *(byte *)(ppNVar13 + 0x11) & 0xfe;
+      iVar6 = *(int *)this;
+    }
+    piVar12 = (int *)(iVar6 + 0x34);
+    if (iVar6 + -1 == 0) {
+      iVar1 = *(int *)this;
+      iVar6 = *(int *)(iVar1 + 4);
+      while (iVar3 = iVar6, iVar1 != iVar3) {
+        iVar6 = *(int *)(iVar3 + 4);
+        piVar12 = *(int **)(iVar3 + -8);
+      }
+      QMapData::continueFreeData(iVar1);
+    }
+    *(Node ***)this = ppNVar13;
+  }
+  pNVar15 = ppNVar13[0xe];
+  pNVar7 = *(Node **)this;
+  if (-1 < (int)pNVar15) {
+    iVar6 = (int)pNVar15 << 2;
+    pNVar5 = pNVar7;
+    iVar1 = iVar6;
+    do {
+      pNVar17 = pNVar5;
+      pNVar5 = pNVar7;
+      pNVar8 = pNVar5;
+      pNVar7 = *(Node **)(pNVar17 + iVar6 + 4);
+      if (pNVar5 == *(Node **)(pNVar17 + iVar6 + 4)) goto LAB_4e019a5c;
+      while( true ) {
+        pNVar5 = pNVar7;
+        iVar3 = QString::operator<((QString *)(pNVar5 + 0xfffffff8),(QString *)&local_38);
+        pNVar8 = *(Node **)this;
+        pNVar7 = pNVar8;
+        if (iVar3 != 0) break;
+LAB_4e019a5c:
+        *(Node **)((int)local_b8 + iVar1) = pNVar17;
+        pNVar7 = pNVar5;
+        while( true ) {
+          pNVar15 = pNVar15 + -1;
+          if ((int)pNVar15 < 0) {
+            if (pNVar8 == pNVar7) goto LAB_4e0199bc;
+            iVar6 = QString::operator<((QString *)&local_38,(QString *)(pNVar7 + 0xfffffff8));
+            if (iVar6 != 0) {
+              pNVar7 = *(Node **)this;
+              goto LAB_4e0199bc;
+            }
+            if (*(Node **)this == pNVar7) goto LAB_4e0199bc;
+            *(Node **)(pNVar7 + 0xfffffffc) = (Node *)0x8;
+            goto LAB_4e019aec;
+          }
+          iVar6 = (int)pNVar15 * 4;
+          iVar1 = iVar1 + -4;
+          pNVar7 = *(Node **)(pNVar17 + (int)(pNVar15 + 1) * 4);
+          if (pNVar8 != *(Node **)(pNVar17 + (int)(pNVar15 + 1) * 4)) break;
+          *(Node **)((int)local_b8 + iVar1) = pNVar17;
+          pNVar7 = pNVar8;
+        }
+      }
+    } while( true );
+  }
+LAB_4e0199bc:
+  iVar6 = QMapData::node_create((Node **)pNVar7,(int)local_b8,8);
+  if (iVar6 != 8) {
+    *(Data **)(iVar6 + -8) = local_38;
+  }
+  if (iVar6 != 4) {
+    *(iVar6 + -4) = 8;
+  }
+LAB_4e019aec:
+  local_3c = QString("object transfer");
+  if (*(int *)(*(int *)this + 0x34) != 1) {
+    ppNVar13 = (Node **)QMapData::createData(4);
+    iVar6 = *(int *)this;
+    if (*(int *)(iVar6 + 0x3c) != 0) {
+      *(byte *)(ppNVar13 + 0x11) = *(byte *)(ppNVar13 + 0x11) | 1;
+      iVar6 = *(int *)(*(int *)this + 4);
+      local_ac[0] = ppNVar13;
+      if (*(int *)this != iVar6) {
+        do {
+          iVar1 = QMapData::node_create(ppNVar13,(int)local_b8,8);
+          if (iVar1 != 8) {
+            piVar12 = *(int **)(iVar6 + -8);
+            *(int **)(iVar1 + -8) = piVar12;
+          }
+          if (iVar1 != 4) {
+            *(iVar1 + -4) = *(iVar6 + -4);
+          }
+          iVar6 = *(int *)(iVar6 + 4);
+        } while (iVar6 != *(int *)this);
+      }
+      *(byte *)(ppNVar13 + 0x11) = *(byte *)(ppNVar13 + 0x11) & 0xfe;
+      iVar6 = *(int *)this;
+    }
+    piVar12 = (int *)(iVar6 + 0x34);
+    if (iVar6 + -1 == 0) {
+      iVar1 = *(int *)this;
+      iVar6 = *(int *)(iVar1 + 4);
+      while (iVar3 = iVar6, iVar1 != iVar3) {
+        iVar6 = *(int *)(iVar3 + 4);
+        piVar12 = *(int **)(iVar3 + -8);
+      }
+      QMapData::continueFreeData(iVar1);
+    }
+    *(Node ***)this = ppNVar13;
+  }
+  ppNVar9 = *(Node ***)this;
+  pNVar15 = ppNVar9[0xe];
+  ppNVar13 = ppNVar9;
+  if ((int)pNVar15 < 0) {
+LAB_4e019c70:
+    iVar6 = QMapData::node_create(ppNVar13,(int)local_b4,8);
+    if (iVar6 != 8) {
+      *(Data **)(iVar6 + -8) = local_3c;
+    }
+    if (iVar6 != 4) {
+      *(iVar6 + -4) = 0x10;
+    }
+  }
+  else {
+    iVar6 = (int)pNVar15 << 2;
+    ppNVar11 = ppNVar9;
+    iVar1 = iVar6;
+    do {
+      ppNVar13 = *(Node ***)((int)ppNVar11 + iVar1 + 4);
+      ppNVar14 = ppNVar11;
+      if (ppNVar13 != ppNVar9) {
+        do {
+          ppNVar11 = ppNVar13;
+          iVar3 = QString::operator<((QString *)(ppNVar11 + -2),(QString *)&local_3c);
+          if (iVar3 == 0) {
+            ppNVar9 = *(Node ***)this;
+            ppNVar13 = ppNVar11;
+            ppNVar11 = ppNVar14;
+            break;
+          }
+          ppNVar9 = *(Node ***)this;
+          ppNVar13 = *(Node ***)((int)ppNVar11 + iVar1 + 4);
+          ppNVar14 = ppNVar11;
+        } while (ppNVar13 != ppNVar9);
+      }
+      pNVar15 = pNVar15 + -1;
+      iVar1 = (int)pNVar15 * 4;
+      *(Node ***)((int)local_b4 + iVar6) = ppNVar11;
+      iVar6 = iVar6 + -4;
+    } while (-1 < (int)pNVar15);
+    if (ppNVar9 == ppNVar13) {
+      ppNVar13 = ppNVar9;
+      goto LAB_4e019c70;
+    }
+    iVar6 = QString::operator<((QString *)&local_3c,(QString *)(ppNVar13 + -2));
+    if (iVar6 != 0) {
+      ppNVar13 = *(Node ***)this;
+      goto LAB_4e019c70;
+    }
+    if (*(Node ***)this == ppNVar13) goto LAB_4e019c70;
+    ppNVar13[-1] = (Node *)0x10;
+  }
+  local_40 = QString("audio");
+  if (*(int *)(*(int *)this + 0x34) != 1) {
+    ppNVar13 = (Node **)QMapData::createData(4);
+    iVar6 = *(int *)this;
+    if (*(int *)(iVar6 + 0x3c) != 0) {
+      *(byte *)(ppNVar13 + 0x11) = *(byte *)(ppNVar13 + 0x11) | 1;
+      iVar6 = *(int *)(*(int *)this + 4);
+      local_7c[0] = ppNVar13;
+      if (iVar6 != *(int *)this) {
+        do {
+          iVar1 = QMapData::node_create(ppNVar13,(int)local_b4,8);
+          if (iVar1 != 8) {
+            piVar12 = *(int **)(iVar6 + -8);
+            *(int **)(iVar1 + -8) = piVar12;
+          }
+          if (iVar1 != 4) {
+            *(iVar1 + -4) = *(iVar6 + -4);
+          }
+          iVar6 = *(int *)(iVar6 + 4);
+        } while (iVar6 != *(int *)this);
+      }
+      *(byte *)(ppNVar13 + 0x11) = *(byte *)(ppNVar13 + 0x11) & 0xfe;
+      iVar6 = *(int *)this;
+    }
+    piVar12 = (int *)(iVar6 + 0x34);
+    if (iVar6 + -1 == 0) {
+      iVar1 = *(int *)this;
+      iVar6 = *(int *)(iVar1 + 4);
+      while (iVar3 = iVar6, iVar1 != iVar3) {
+        iVar6 = *(int *)(iVar3 + 4);
+        piVar12 = *(int **)(iVar3 + -8);
+      }
+      QMapData::continueFreeData(iVar1);
+    }
+    *(Node ***)this = ppNVar13;
+  }
+  ppNVar9 = *(Node ***)this;
+  pNVar15 = ppNVar9[0xe];
+  ppNVar13 = ppNVar9;
+  if (-1 < (int)pNVar15) {
+    iVar6 = (int)pNVar15 << 2;
+    ppNVar11 = ppNVar9;
+    iVar1 = iVar6;
+LAB_4e019f6c:
+    ppNVar14 = ppNVar11;
+    ppNVar11 = *(Node ***)((int)ppNVar14 + iVar1 + 4);
+    ppNVar13 = ppNVar9;
+    if (ppNVar9 != ppNVar11) goto code_r0x4e019f84;
+    goto LAB_4e019fa0;
+  }
+LAB_4e019ee0:
+  iVar6 = QMapData::node_create(ppNVar13,(int)local_b8,8);
+  if (iVar6 != 8) {
+    *(Data **)(iVar6 + -8) = local_40;
+  }
+  if (iVar6 != 4) {
+    *(iVar6 + -4) = 0x20;
+  }
+LAB_4e01a000:
+  local_44 = QString("telephony");
+  if (*(int *)(*(int *)this + 0x34) != 1) {
+    ppNVar13 = (Node **)QMapData::createData(4);
+    iVar6 = *(int *)this;
+    if (*(int *)(iVar6 + 0x3c) != 0) {
+      *(byte *)(ppNVar13 + 0x11) = *(byte *)(ppNVar13 + 0x11) | 1;
+      iVar6 = *(int *)(*(int *)this + 4);
+      local_ac[0] = ppNVar13;
+      if (*(int *)this != iVar6) {
+        do {
+          iVar1 = QMapData::node_create(ppNVar13,(int)local_b8,8);
+          if (iVar1 != 8) {
+            piVar12 = *(int **)(iVar6 + -8);
+            *(int **)(iVar1 + -8) = piVar12;
+          }
+          if (iVar1 != 4) {
+            *(iVar1 + -4) = *(iVar6 + -4);
+          }
+          iVar6 = *(int *)(iVar6 + 4);
+        } while (iVar6 != *(int *)this);
+      }
+      *(byte *)(ppNVar13 + 0x11) = *(byte *)(ppNVar13 + 0x11) & 0xfe;
+      iVar6 = *(int *)this;
+    }
+    piVar12 = (int *)(iVar6 + 0x34);
+    if (iVar6 + -1 == 0) {
+      iVar1 = *(int *)this;
+      iVar6 = *(int *)(iVar1 + 4);
+      while (iVar3 = iVar6, iVar1 != iVar3) {
+        iVar6 = *(int *)(iVar3 + 4);
+        piVar12 = *(int **)(iVar3 + -8);
+      }
+      QMapData::continueFreeData(iVar1);
+    }
+    *(Node ***)this = ppNVar13;
+  }
+  ppNVar9 = *(Node ***)this;
+  pNVar15 = ppNVar9[0xe];
+  ppNVar13 = ppNVar9;
+  if ((int)pNVar15 < 0) {
+LAB_4e01a180:
+    iVar6 = QMapData::node_create(ppNVar13,(int)local_b4,8);
+    if (iVar6 != 8) {
+      *(Data **)(iVar6 + -8) = local_44;
+    }
+    if (iVar6 != 4) {
+      *(iVar6 + -4) = 0x40;
+    }
+  }
+  else {
+    iVar6 = (int)pNVar15 << 2;
+    ppNVar11 = ppNVar9;
+    iVar1 = iVar6;
+    do {
+      ppNVar13 = *(Node ***)((int)ppNVar11 + iVar1 + 4);
+      ppNVar14 = ppNVar11;
+      if (ppNVar13 != ppNVar9) {
+        do {
+          ppNVar11 = ppNVar13;
+          iVar3 = QString::operator<((QString *)(ppNVar11 + -2),(QString *)&local_44);
+          if (iVar3 == 0) {
+            ppNVar9 = *(Node ***)this;
+            ppNVar13 = ppNVar11;
+            ppNVar11 = ppNVar14;
+            break;
+          }
+          ppNVar9 = *(Node ***)this;
+          ppNVar13 = *(Node ***)((int)ppNVar11 + iVar1 + 4);
+          ppNVar14 = ppNVar11;
+        } while (ppNVar13 != ppNVar9);
+      }
+      pNVar15 = pNVar15 + -1;
+      iVar1 = (int)pNVar15 * 4;
+      *(Node ***)((int)local_b4 + iVar6) = ppNVar11;
+      iVar6 = iVar6 + -4;
+    } while (-1 < (int)pNVar15);
+    if (ppNVar9 == ppNVar13) {
+      ppNVar13 = ppNVar9;
+      goto LAB_4e01a180;
+    }
+    iVar6 = QString::operator<((QString *)&local_44,(QString *)(ppNVar13 + -2));
+    if (iVar6 != 0) {
+      ppNVar13 = *(Node ***)this;
+      goto LAB_4e01a180;
+    }
+    if (*(Node ***)this == ppNVar13) goto LAB_4e01a180;
+    ppNVar13[-1] = (Node *)0x40;
+  }
+  local_48 = QString("information");
+  if (*(int *)(*(int *)this + 0x34) != 1) {
+    ppNVar13 = (Node **)QMapData::createData(4);
+    iVar6 = *(int *)this;
+    if (*(int *)(iVar6 + 0x3c) != 0) {
+      *(byte *)(ppNVar13 + 0x11) = *(byte *)(ppNVar13 + 0x11) | 1;
+      iVar6 = *(int *)(*(int *)this + 4);
+      local_7c[0] = ppNVar13;
+      if (iVar6 != *(int *)this) {
+        do {
+          iVar1 = QMapData::node_create(ppNVar13,(int)local_b4,8);
+          if (iVar1 != 8) {
+            piVar12 = *(int **)(iVar6 + -8);
+            *(int **)(iVar1 + -8) = piVar12;
+          }
+          if (iVar1 != 4) {
+            *(iVar1 + -4) = *(iVar6 + -4);
+          }
+          iVar6 = *(int *)(iVar6 + 4);
+        } while (iVar6 != *(int *)this);
+      }
+      *(byte *)(ppNVar13 + 0x11) = *(byte *)(ppNVar13 + 0x11) & 0xfe;
+      iVar6 = *(int *)this;
+    }
+    piVar12 = (int *)(iVar6 + 0x34);
+    if (iVar6 + -1 == 0) {
+      iVar1 = *(int *)this;
+      iVar6 = *(int *)(iVar1 + 4);
+      while (iVar3 = iVar6, iVar1 != iVar3) {
+        iVar6 = *(int *)(iVar3 + 4);
+        piVar12 = *(int **)(iVar3 + -8);
+      }
+      QMapData::continueFreeData(iVar1);
+    }
+    *(Node ***)this = ppNVar13;
+  }
+  ppNVar9 = *(Node ***)this;
+  pNVar15 = ppNVar9[0xe];
+  ppNVar13 = ppNVar9;
+  if (-1 < (int)pNVar15) {
+    iVar6 = (int)pNVar15 << 2;
+    ppNVar11 = ppNVar9;
+    iVar1 = iVar6;
+LAB_4e01a460:
+    ppNVar14 = ppNVar11;
+    ppNVar11 = *(Node ***)((int)ppNVar14 + iVar1 + 4);
+    ppNVar13 = ppNVar9;
+    if (ppNVar9 != ppNVar11) goto code_r0x4e01a478;
+    goto LAB_4e01a494;
+  }
+LAB_4e01a400:
+  iVar6 = QMapData::node_create(ppNVar13,(int)local_b8,8);
+  if (iVar6 != 8) {
+    *(Data **)(iVar6 + -8) = local_48;
+  }
+  if (iVar6 != 4) {
+    *(iVar6 + -4) = 0x80;
+  }
+LAB_4e01a4f4:
+  local_4c = QString("");
+  if (*(int *)(*(int *)this + 0x34) != 1) {
+    ppNVar13 = (Node **)QMapData::createData(4);
+    iVar18 = *(int *)this;
+    if (*(int *)(iVar18 + 0x3c) != 0) {
+      *(byte *)(ppNVar13 + 0x11) = *(byte *)(ppNVar13 + 0x11) | 1;
+      iVar18 = *(int *)(*(int *)this + 4);
+      local_ac[0] = ppNVar13;
+      if (iVar18 != *(int *)this) {
+        do {
+          iVar6 = QMapData::node_create(ppNVar13,(int)local_b8,8);
+          if (iVar6 != 8) {
+            piVar12 = *(int **)(iVar18 + -8);
+            *(int **)(iVar6 + -8) = piVar12;
+          }
+          if (iVar6 != 4) {
+            *(iVar6 + -4) = *(iVar18 + -4);
+          }
+          iVar18 = *(int *)(iVar18 + 4);
+        } while (iVar18 != *(int *)this);
+      }
+      *(byte *)(ppNVar13 + 0x11) = *(byte *)(ppNVar13 + 0x11) & 0xfe;
+      iVar18 = *(int *)this;
+    }
+    piVar12 = (int *)(iVar18 + 0x34);
+    if (iVar18 + -1 == 0) {
+      iVar6 = *(int *)this;
+      iVar18 = *(int *)(iVar6 + 4);
+      while (iVar1 = iVar18, iVar6 != iVar1) {
+        iVar18 = *(int *)(iVar1 + 4);
+        piVar12 = *(int **)(iVar1 + -8);
+      }
+      QMapData::continueFreeData(iVar6);
+    }
+    *(Node ***)this = ppNVar13;
+  }
+  ppNVar9 = *(Node ***)this;
+  pNVar15 = ppNVar9[0xe];
+  ppNVar13 = ppNVar9;
+  if (-1 < (int)pNVar15) {
+    iVar18 = (int)pNVar15 << 2;
+    ppNVar11 = ppNVar9;
+    iVar6 = iVar18;
+LAB_4e01a6dc:
+    ppNVar14 = ppNVar11;
+    ppNVar11 = *(Node ***)((int)ppNVar14 + iVar6 + 4);
+    ppNVar13 = ppNVar9;
+    if (ppNVar9 != ppNVar11) goto code_r0x4e01a6f4;
+    goto LAB_4e01a710;
+  }
+LAB_4e01a678:
+  iVar18 = QMapData::node_create(ppNVar13,(int)local_b4,8);
+  if (iVar18 != 8) {
+    *(Data **)(iVar18 + -8) = local_4c;
+  }
+  if (iVar18 != 4) {
+    *(iVar18 + -4) = 0xffff;
+  }
+LAB_4e01a770:
+  return this;
+}
+
+// ===== 4e01a7d0 ConnUi::BluetoothDeviceInfoUtils::stringToBondingMode(QString const&)
+
+/* ConnUi::BluetoothDeviceInfoUtils::stringToBondingMode(QString const&) */
+
+undefined4
+ConnUi::BluetoothDeviceInfoUtils::ConnUi__BluetoothDeviceInfoUtils__stringToBondingMode
+          (QString *param_1)
+
+{
+  
+  iVar4 = @QString::codecForCStrings;
+  iVar6 = 0x3c64c + 0x4e01a7ec;
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_20 = "require";
+    iVar2 = QString::operator==(param_1,(QLatin1String *)&local_20);
+  }
+  else {
+    QString::fromAscii(&local_24,"require");
+    iVar2 = QString::operator==(param_1,(QString *)&local_24);
+    if (iVar5 + -1 == 0) {
+      QString::free(local_24);
+      if (iVar2 != 0) {
+        return 1;
+      }
+      goto LAB_4e01a86c;
+    }
+  }
+  if (iVar2 != 0) {
+    return 1;
+  }
+LAB_4e01a86c:
+  local_1c = QString("require=");
+  iVar2 = QString::startsWith(param_1,&local_1c,1);
+  if (iVar2 == 0) {
+    if (**(int **)(iVar6 + iVar4) == 0) {
+      local_28 = "force";
+      iVar4 = QString::operator==(param_1,(QLatin1String *)&local_28);
+    }
+    else {
+      QString::fromAscii(&local_2c,"force");
+      iVar4 = QString::operator==(param_1,(QString *)&local_2c);
+    }
+    if (iVar4 == 0) {
+      uVar3 = 0;
+    }
+    else {
+      uVar3 = 3;
+    }
+  }
+  else {
+    uVar3 = 2;
+  }
+  return uVar3;
+}
+
+// ===== 4e01a988 ConnUi::BluetoothDeviceInfoUtils::stringToMajorClass(QString const&)
+
+/* ConnUi::BluetoothDeviceInfoUtils::stringToMajorClass(QString const&) */
+
+undefined4
+ConnUi::BluetoothDeviceInfoUtils::ConnUi__BluetoothDeviceInfoUtils__stringToMajorClass
+          (QString *param_1)
+
+{
+  
+  iVar3 = @QString::codecForCStrings;
+  iVar6 = 0x3c494 + 0x4e01a9a4;
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_1c = "miscellaneous";
+    iVar2 = QString::operator==(param_1,(QLatin1String *)&local_1c);
+  }
+  else {
+    QString::fromAscii(&local_20,"miscellaneous");
+    iVar2 = QString::operator==(param_1,(QString *)&local_20);
+    if (iVar5 + -1 == 0) {
+      QString::free(local_20);
+      if (iVar2 != 0) {
+        return 0;
+      }
+      goto LAB_4e01aa24;
+    }
+  }
+  if (iVar2 != 0) {
+    return 0;
+  }
+LAB_4e01aa24:
+  if (**(int **)(iVar6 + iVar3) == 0) {
+    local_24 = "computer";
+    iVar2 = QString::operator==(param_1,(QLatin1String *)&local_24);
+    if (iVar2 != 0) {
+      return 1;
+    }
+  }
+  else {
+    QString::fromAscii(&local_28,"computer");
+    iVar2 = QString::operator==(param_1,(QString *)&local_28);
+    if (iVar2 != 0) {
+      return 1;
+    }
+  }
+  if (**(int **)(iVar6 + iVar3) == 0) {
+    local_2c = "phone";
+    iVar3 = QString::operator==(param_1,(QLatin1String *)&local_2c);
+  }
+  else {
+    QString::fromAscii(&local_30,"phone");
+    iVar3 = QString::operator==(param_1,(QString *)&local_30);
+  }
+  if (iVar3 == 0) {
+    iVar3 = QString::QString__operator___char_const___const(param_1,"access point");
+    if (iVar3 == 0) {
+      iVar3 = QString::QString__operator___char_const___const
+                        (param_1,"audio/video");
+      if (iVar3 == 0) {
+        iVar3 = QString::QString__operator___char_const___const
+                          (param_1,"peripheral");
+        if (iVar3 == 0) {
+          iVar3 = QString::QString__operator___char_const___const
+                            (param_1,"imaging");
+          if (iVar3 == 0) {
+            iVar3 = QString::QString__operator___char_const___const
+                              (param_1,"wearable");
+            if (iVar3 == 0) {
+              iVar3 = QString::QString__operator___char_const___const
+                                (param_1,"toy");
+              if (iVar3 == 0) {
+                uVar4 = 9;
+              }
+              else {
+                uVar4 = 8;
+              }
+            }
+            else {
+              uVar4 = 7;
+            }
+          }
+          else {
+            uVar4 = 6;
+          }
+        }
+        else {
+          uVar4 = 5;
+        }
+      }
+      else {
+        uVar4 = 4;
+      }
+    }
+    else {
+      uVar4 = 3;
+    }
+  }
+  else {
+    uVar4 = 2;
+  }
+  return uVar4;
+}
+
+// ===== 4e01ac40 ConnUi::BluetoothDeviceInfoUtils::codIconId(unsigned int)
+
+/* ConnUi::BluetoothDeviceInfoUtils::codIconId(unsigned int) */
+
+BluetoothDeviceInfoUtils * __thiscall
+ConnUi::BluetoothDeviceInfoUtils::ConnUi__BluetoothDeviceInfoUtils__codIconId
+          (BluetoothDeviceInfoUtils *this,uint param_1)
+
+{
+  
+  iVar6 = 0x3c1d8 + 0x4e01ac60;
+  local_30 = *(Data **)@QString::shared_null;
+  *(int *)local_30 = *(int *)local_30 + 1;
+  local_2c[0] = local_30;
+  uVar2 = QString::fromAscii_helper("icon-m-bluetooth-devices",-1);
+  *this = uVar2;
+  iVar3 = ConnUi__BluetoothDeviceInfoUtils__parseClassOfDevice
+                    (param_1,(QString *)local_2c,(QString *)&local_30,false);
+  iVar5 = @QString::codecForCStrings;
+  if (iVar3 != 0) {
+    if (**(int **)@QString::codecForCStrings == 0) {
+      local_34 = "phone";
+      iVar4 = QString::operator==((QString *)local_2c,(QLatin1String *)&local_34);
+      iVar3 = "access point";
+    }
+    else {
+      QString::fromAscii(&local_38,"phone");
+      iVar4 = QString::operator==((QString *)local_2c,(QString *)&local_38);
+      iVar3 = "access point";
+      if (iVar7 + -1 == 0) {
+        QString::free(local_38);
+        iVar3 = "access point";
+      }
+    }
+    "access point" = iVar3;
+    if (iVar4 == 0) {
+      if (**(int **)(iVar6 + iVar5) == 0) {
+        local_40 = iVar6 + iVar3;
+        iVar4 = QString::operator==((QString *)local_2c,(QLatin1String *)&local_40);
+      }
+      else {
+        QString::fromAscii(&local_44,iVar6 + iVar3);
+        iVar4 = QString::operator==((QString *)local_2c,(QString *)&local_44);
+      }
+      if (iVar4 == 0) {
+        if (**(int **)(iVar6 + iVar5) == 0) {
+          local_48 = "audio/video";
+          iVar5 = QString::operator==((QString *)local_2c,(QLatin1String *)&local_48);
+        }
+        else {
+          QString::fromAscii(&local_4c,"audio/video");
+          iVar5 = QString::operator==((QString *)local_2c,(QString *)&local_4c);
+        }
+        if (iVar5 == 0) {
+          iVar5 = QString::QString__operator___char_const___const
+                            ((QString *)local_2c,"computer");
+          if (iVar5 == 0) {
+            iVar5 = QString::QString__operator___char_const___const
+                              ((QString *)local_2c,"peripheral");
+            if (iVar5 == 0) {
+              iVar5 = QString::QString__operator___char_const___const
+                                ((QString *)local_2c,"imaging");
+              if (iVar5 != 0) {
+                iVar5 = QString::QString__operator___char_const___const
+                                  ((QString *)&local_30,"camera");
+                if (iVar5 == 0) {
+                  iVar5 = QString::QString__operator___char_const___const
+                                    ((QString *)&local_30,"printer");
+                  if (iVar5 != 0) {
+                    QString::QString__operator__char_const__
+                              ((QString *)this,"icon-m-common-printer");
+                  }
+                }
+                else {
+                  QString::QString__operator__char_const__
+                            ((QString *)this,"icon-m-common-camera");
+                }
+              }
+            }
+            else {
+              iVar5 = QString::QString__operator___char_const___const
+                                ((QString *)&local_30,"keyboard");
+              if (iVar5 != 0) {
+                QString::QString__operator__char_const__
+                          ((QString *)this,"icon-m-common-keyboard");
+              }
+            }
+          }
+          else {
+            iVar5 = QString::QString__operator___char_const___const
+                              ((QString *)&local_30,"laptop");
+            if (iVar5 == 0) {
+              iVar5 = QString::QString__operator___char_const___const
+                                ((QString *)&local_30,"handheld");
+              if (iVar5 != 0) {
+                QString::QString__operator__char_const__
+                          ((QString *)this,"icon-m-bluetooth-pda");
+              }
+            }
+            else {
+              QString::QString__operator__char_const__
+                        ((QString *)this,"icon-m-bluetooth-laptop");
+            }
+          }
+        }
+        else {
+          iVar5 = QString::QString__operator___char_const___const
+                            ((QString *)&local_30,"headset");
+          if (iVar5 == 0) {
+            iVar5 = QString::QString__operator___char_const___const
+                              ((QString *)&local_30,"handsfree");
+            if (iVar5 == 0) {
+              QString::QString__operator__char_const__
+                        ((QString *)this,"icon-m-bluetooth-video-audio");
+            }
+            else {
+              QString::QString__operator__char_const__
+                        ((QString *)this,"icon-m-bluetooth-carkit");
+            }
+          }
+          else {
+            QString::QString__operator__char_const__((QString *)this,"icon-m-common-handsfree")
+            ;
+          }
+        }
+      }
+      else {
+        QString::QString__operator__char_const__((QString *)this,(iVar6 + iVar3));
+      }
+    }
+    else {
+      QString::fromAscii(&local_3c,"icon-m-common-phone");
+      QString::operator=((QString *)this,(QString *)&local_3c);
+    }
+  }
+  return this;
+}
+
+// ===== 4e01b120 QList<QString>::append(QString const&)
+
+/* QList<QString>::append(QString const&) */
+
+void __thiscall QList<QString>::QList_QString___append(QList<QString> *this,QString *param_1)
+
+{
+  
+  piVar6 = *(int **)this;
+  if (*piVar6 == 1) {
+    local_24 = *(int **)param_1;
+    puVar12 = QListData::append();
+    *puVar12 = local_24;
+  }
+  else {
+    local_28 = 0x7fffffff;
+    iVar10 = piVar6[2];
+    pDVar2 = (Data *)QListData::detach_grow((int *)this,(int)&local_28);
+    iVar7 = *(int *)this;
+    piVar6 = piVar6 + iVar10 + 5;
+    iVar10 = local_28 * 4;
+    iVar13 = *(int *)(iVar7 + 8) + 4;
+    iVar3 = iVar7 + iVar13 * 4;
+    piVar4 = (int *)(iVar3 + 4);
+    piVar11 = piVar4 + local_28;
+    if (piVar4 != piVar11) {
+      if (piVar4 != (int *)0x0) {
+        piVar15 = (int *)*piVar6;
+        *piVar4 = (int)piVar15;
+      }
+      piVar15 = (int *)(iVar3 + 8);
+      iVar10 = 4;
+      if (piVar11 != piVar15) {
+        if (-1 < ((int)piVar11 + (-4 - (int)piVar4)) * 0x20000000) goto LAB_4e01b1e0;
+        while( true ) {
+          if (piVar15 != (int *)0x0) {
+            piVar8 = *(int **)((int)piVar6 + iVar10);
+            *(int **)((int)piVar4 + iVar10) = piVar8;
+          }
+          piVar15 = piVar15 + 1;
+          iVar10 = iVar10 + 4;
+          if (piVar11 == piVar15) break;
+LAB_4e01b1e0:
+          if (piVar15 != (int *)0x0) {
+            piVar8 = *(int **)((int)piVar6 + iVar10);
+            *(int **)((int)piVar4 + iVar10) = piVar8;
+          }
+          piVar15 = piVar15 + 1;
+          iVar10 = iVar10 + 4;
+        }
+      }
+      iVar7 = *(int *)this;
+      iVar10 = local_28 << 2;
+      iVar13 = *(int *)(iVar7 + 8) + 4;
+    }
+    iVar3 = iVar7 + iVar13 * 4 + local_28 * 4;
+    puVar14 = (iVar3 + 8);
+    puVar12 = (iVar7 + *(int *)(iVar7 + 0xc) * 4 + 0x14);
+    if (puVar14 != puVar12) {
+      puVar9 = ((int)piVar6 + iVar10);
+      if (puVar14 != 0x0) {
+        piVar6 = (int *)*puVar9;
+        *puVar14 = piVar6;
+      }
+      puVar5 = (iVar3 + 0xc);
+      iVar10 = 4;
+      if (puVar12 != puVar5) {
+        if (-1 < ((int)puVar12 + (-4 - (int)puVar14)) * 0x20000000) goto LAB_4e01b2c8;
+        while( true ) {
+          if (puVar5 != 0x0) {
+            piVar6 = *(int **)((int)puVar9 + iVar10);
+            *(int **)((int)puVar14 + iVar10) = piVar6;
+          }
+          puVar5 = puVar5 + 1;
+          iVar10 = iVar10 + 4;
+          if (puVar12 == puVar5) break;
+LAB_4e01b2c8:
+          if (puVar5 != 0x0) {
+            piVar6 = *(int **)((int)puVar9 + iVar10);
+            *(int **)((int)puVar14 + iVar10) = piVar6;
+          }
+          puVar5 = puVar5 + 1;
+          iVar10 = iVar10 + 4;
+        }
+      }
+    }
+    if (iVar10 + -1 == 0) {
+      QList_QString___free(this,pDVar2);
+    }
+    iVar10 = *(int *)this + *(int *)(*(int *)this + 8) * 4 + 0x14;
+    if (iVar10 + local_28 * 4 != 0) {
+      piVar6 = *(int **)param_1;
+      *(int **)(iVar10 + local_28 * 4) = piVar6;
+    }
+  }
+  return;
+}
+
+// ===== 4e01b3c0 QString::operator=(char const*)
+
+/* QString::TEMPNAMEPLACEHOLDERVALUE(char const*) */
+
+undefined4 __thiscall QString::QString__operator__char_const__(QString *this,char *param_1)
+
+{
+  
+  QString::fromAscii(&local_14,(int)param_1);
+  uVar2 = QString::operator=(this,(QString *)&local_14);
+  return uVar2;
+}
+

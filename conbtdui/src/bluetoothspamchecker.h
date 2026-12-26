@@ -21,7 +21,7 @@ public slots:
     void rejectDevice(const BluetoothDevice &device);
 
 public:
-    void isDeviceSpamming(const BluetoothDevice &) const;    // ?
+    bool isDeviceSpamming(const BluetoothDevice &) const;
 
 private:
     // members: see notes

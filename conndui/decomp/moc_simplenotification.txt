@@ -1,0 +1,118 @@
+// ===== 4e1c01dc ConnUi::SimpleNotification::metaObject() const
+
+/* ConnUi::SimpleNotification::metaObject() const */
+
+int __thiscall
+ConnUi::SimpleNotification::ConnUi__SimpleNotification__metaObject(SimpleNotification *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x10614 + 0x4e1c01f4 + @ConnUi::SimpleNotification::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e1c021c ConnUi::SimpleNotification::timeouted()
+
+/* ConnUi::SimpleNotification::timeouted() */
+
+void __thiscall
+ConnUi::SimpleNotification::ConnUi__SimpleNotification__timeouted(SimpleNotification *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x105d4 + 0x4e1c0234 + @ConnUi::SimpleNotification::staticMetaObject),1,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e1c0250 ConnUi::SimpleNotification::activated()
+
+/* ConnUi::SimpleNotification::activated() */
+
+void __thiscall
+ConnUi::SimpleNotification::ConnUi__SimpleNotification__activated(SimpleNotification *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x105a0 + 0x4e1c0268 + @ConnUi::SimpleNotification::staticMetaObject),0,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e1c0284 ConnUi::SimpleNotification::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::SimpleNotification::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::SimpleNotification::ConnUi__SimpleNotification__qt_metacall
+          (SimpleNotification *this,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar2 = QObject::qt_metacall();
+  if (-1 < iVar2) {
+    if (param_2 != 0) {
+      if (param_2 == 1) {
+        param_4 = *param_4;
+        if (iVar2 == 0) {
+          uVar1 = ConnUi__SimpleNotification__isValid();
+          *(undefined1 *)param_4 = uVar1;
+        }
+        else if (iVar2 == 1) {
+          uVar3 = ConnUi__SimpleNotification__timeout(this);
+          *param_4 = uVar3;
+        }
+      }
+      else if (param_2 == 2) {
+        if (iVar2 == 1) {
+          ConnUi__SimpleNotification__setTimeout(this,*(int *)*param_4);
+        }
+      }
+      else if ((((param_2 != 3) && (param_2 != 4)) && (param_2 != 5)) &&
+              (((param_2 != 6 && (param_2 != 7)) && (param_2 != 8)))) {
+        return iVar2;
+      }
+      return iVar2 + -2;
+    }
+    if (iVar2 == 1) {
+      iVar2 = -2;
+      ConnUi__SimpleNotification__timeouted(this);
+    }
+    else if (iVar2 == 2) {
+      iVar2 = -1;
+      ConnUi__SimpleNotification__remove(this);
+    }
+    else {
+      if (iVar2 == 0) {
+        ConnUi__SimpleNotification__activated(this);
+      }
+      iVar2 = iVar2 + -3;
+    }
+  }
+  return iVar2;
+}
+
+// ===== 4e1c03a0 ConnUi::SimpleNotification::qt_metacast(char const*)
+
+/* ConnUi::SimpleNotification::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::SimpleNotification::ConnUi__SimpleNotification__qt_metacast
+          (SimpleNotification *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x10450 + 0x4e1c03b8 + "ConnUi::SimpleNotification"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e1d102c)(this,param_1);
+  return;
+}
+

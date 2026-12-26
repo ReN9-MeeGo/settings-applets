@@ -1,0 +1,191 @@
+// ===== 4e0bb538 ConnUi::InternetAccessPointEditorInterface::metaObject() const
+
+/* ConnUi::InternetAccessPointEditorInterface::metaObject() const */
+
+int __thiscall
+ConnUi::InternetAccessPointEditorInterface::ConnUi__InternetAccessPointEditorInterface__metaObject
+          (InternetAccessPointEditorInterface *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x14b20 + 0x4e0bb550 + @ConnUi::InternetAccessPointEditorInterface::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e0bb578 ConnUi::InternetAccessPointEditorInterface::mandatoryValuesProvidedChanged(bool)
+
+/* ConnUi::InternetAccessPointEditorInterface::mandatoryValuesProvidedChanged(bool) */
+
+void __thiscall
+ConnUi::InternetAccessPointEditorInterface::
+ConnUi__InternetAccessPointEditorInterface__mandatoryValuesProvidedChanged
+          (InternetAccessPointEditorInterface *this,bool param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_11;
+  local_11 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x14ad8 + 0x4e0bb598 + @ConnUi::InternetAccessPointEditorInterface::staticMetaObject),2,&local_10
+            );
+  return;
+}
+
+// ===== 4e0bb5c4 ConnUi::InternetAccessPointEditorInterface::advancedSettingsActivated()
+
+/* ConnUi::InternetAccessPointEditorInterface::advancedSettingsActivated() */
+
+void __thiscall
+ConnUi::InternetAccessPointEditorInterface::
+ConnUi__InternetAccessPointEditorInterface__advancedSettingsActivated
+          (InternetAccessPointEditorInterface *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x14a94 + 0x4e0bb5dc + @ConnUi::InternetAccessPointEditorInterface::staticMetaObject),1,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e0bb5f8 ConnUi::InternetAccessPointEditorInterface::forgetActivated()
+
+/* ConnUi::InternetAccessPointEditorInterface::forgetActivated() */
+
+void __thiscall
+ConnUi::InternetAccessPointEditorInterface::
+ConnUi__InternetAccessPointEditorInterface__forgetActivated
+          (InternetAccessPointEditorInterface *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x14a60 + 0x4e0bb610 + @ConnUi::InternetAccessPointEditorInterface::staticMetaObject),0,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e0bb62c ConnUi::InternetAccessPointEditorInterface::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::InternetAccessPointEditorInterface::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::InternetAccessPointEditorInterface::ConnUi__InternetAccessPointEditorInterface__qt_metacall
+          (InternetAccessPointEditorInterface *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -4;
+      ConnUi__InternetAccessPointEditorInterface__forgetActivated(this);
+      break;
+    case 1:
+      iVar1 = iVar1 + -4;
+      ConnUi__InternetAccessPointEditorInterface__advancedSettingsActivated(this);
+      break;
+    case 2:
+      iVar1 = iVar1 + -4;
+      ConnUi__InternetAccessPointEditorInterface__mandatoryValuesProvidedChanged
+                (this,*(bool *)*(param_4 + 4));
+      break;
+    case 3:
+      (**(code **)(*(int *)this + 0x48))(this);
+    default:
+      iVar1 = iVar1 + -4;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 4e0bb6c4 ConnUi::InternetAccessPointEditorInterface::qt_metacast(char const*)
+
+/* ConnUi::InternetAccessPointEditorInterface::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::InternetAccessPointEditorInterface::ConnUi__InternetAccessPointEditorInterface__qt_metacast
+          (InternetAccessPointEditorInterface *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x14994 + 0x4e0bb6dc + "ConnUi::InternetAccessPointEditorInterface"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e0d0b1c)(this,param_1);
+  return;
+}
+
+// ===== 4e0bb710 ConnUi::InternetAccessPointEditorInterface::validate(bool, bool) const
+
+/* ConnUi::InternetAccessPointEditorInterface::validate(bool, bool) const */
+
+longlong ConnUi::InternetAccessPointEditorInterface::
+         ConnUi__InternetAccessPointEditorInterface__validate(bool param_1,bool param_2)
+
+{
+  return (ulonglong)param_2 << 0x20;
+}
+
+// ===== 4e0bb728 ConnUi::InternetAccessPointEditorInterface::validateAdvancedSettings(bool) const
+
+/* ConnUi::InternetAccessPointEditorInterface::validateAdvancedSettings(bool) const */
+
+undefined4
+ConnUi::InternetAccessPointEditorInterface::
+ConnUi__InternetAccessPointEditorInterface__validateAdvancedSettings(bool param_1)
+
+{
+  return 0;
+}
+
+// ===== 4e0bb740 ConnUi::InternetAccessPointEditorInterface::mandatoryValuesProvided() const
+
+/* ConnUi::InternetAccessPointEditorInterface::mandatoryValuesProvided() const */
+
+undefined4
+ConnUi::InternetAccessPointEditorInterface::
+ConnUi__InternetAccessPointEditorInterface__mandatoryValuesProvided(void)
+
+{
+  return 1;
+}
+
+// ===== 4e0bb758 ConnUi::InternetAccessPointEditorInterface::~InternetAccessPointEditorInterface()
+
+/* ConnUi::InternetAccessPointEditorInterface::~InternetAccessPointEditorInterface() */
+
+InternetAccessPointEditorInterface * __thiscall
+ConnUi::InternetAccessPointEditorInterface::
+ConnUi__InternetAccessPointEditorInterface__D_InternetAccessPointEditorInterface
+          (InternetAccessPointEditorInterface *this)
+
+{
+  *(int *)this = *(int *)(0x14904 + 0x4e0bb76c + @vtable for ConnUi::InternetAccessPointEditorInterface) + 8;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4e0bb790 ConnUi::InternetAccessPointEditorInterface::~InternetAccessPointEditorInterface()
+
+/* ConnUi::InternetAccessPointEditorInterface::~InternetAccessPointEditorInterface() */
+
+InternetAccessPointEditorInterface * __thiscall
+ConnUi::InternetAccessPointEditorInterface::
+ConnUi__InternetAccessPointEditorInterface__D_InternetAccessPointEditorInterface
+          (InternetAccessPointEditorInterface *this)
+
+{
+  *(int *)this = *(int *)(0x148cc + 0x4e0bb7a4 + @vtable for ConnUi::InternetAccessPointEditorInterface) + 8;
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+

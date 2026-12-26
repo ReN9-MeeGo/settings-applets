@@ -1,0 +1,855 @@
+// ===== 4e1b77a4 FUN_4e1b77a4
+
+void FUN_4e1b77a4(void)
+
+{
+  
+  iVar4 = 0x1904c + 0x4e1b77bc;
+  uVar1 = QString::fromAscii_helper("contact:",-1);
+  puVar3 = *(undefined4 **)@ConnUi::ContactExporter::ContactIriPrefix;
+  uVar2 = *@data_4e1d13f8;
+  iVar4 = iVar4 + 0xfffd29ec;
+  *puVar3 = uVar1;
+  __aeabi_atexit(puVar3,iVar4,uVar2);
+  return;
+}
+
+// ===== 4e1b7800 ConnUi::ContactExporter::resolveContactInfo(QFileInfo const&, QString&, QString&)
+
+/* ConnUi::ContactExporter::resolveContactInfo(QFileInfo const&, QString&, QString&) */
+
+undefined4
+ConnUi::ContactExporter::ConnUi__ContactExporter__resolveContactInfo
+          (QFileInfo *param_1,QString *param_2,QString *param_3)
+
+{
+  
+  iVar8 = 0x18fcc;
+  QFileInfo::absoluteFilePath();
+  iVar8 = iVar8 + 0x4e1b783c;
+  QFile::QFile(aQStack_54,(QString *)local_2c);
+  local_30 = 0x11;
+  iVar5 = QFile::open(aQStack_54);
+  if (iVar5 == 0) {
+    qWarning("NfcFileSendDialog: Unable to open file for reading");
+    uVar11 = 0;
+  }
+  else {
+    QtMobility::QVersitReader::QVersitReader(aQStack_60);
+    QtMobility::QVersitReader::setDevice((QIODevice *)aQStack_60);
+    iVar5 = QtMobility::QVersitReader::startReading();
+    if (iVar5 == 0) {
+      qWarning("Unable to start reading vcard");
+      uVar11 = 0;
+    }
+    else {
+      QtMobility::QVersitReader::waitForFinished((int)aQStack_60);
+      QFile::close();
+      QtMobility::QVersitContactImporter::QVersitContactImporter(aQStack_34);
+      QtMobility::QVersitReader::results();
+      iVar5 = QtMobility::QVersitContactImporter::importDocuments((QList *)aQStack_34);
+      FUN_4e1b93d4(auStack_38);
+      if (iVar5 == 0) {
+        qWarning("Unable to import vcards to contacts");
+        uVar11 = 0;
+      }
+      else {
+        QtMobility::QVersitContactImporter::contacts();
+        piVar2 = local_3c;
+        iVar5 = local_3c[2];
+        if (local_3c[3] == iVar5) {
+          uVar11 = 0;
+          qWarning("QVersitContactImporter imported no contacts");
+        }
+        else {
+          if (*local_3c != 1) {
+            piVar4 = (int *)QListData::detach((int)&local_3c);
+            piVar3 = local_3c;
+            iVar7 = local_3c[2];
+            this = (QContact *)(local_3c + iVar7 + 5);
+            pQVar6 = (QContact *)(local_3c + local_3c[3] + 5);
+            if (this != pQVar6) {
+              pQVar9 = (QContact *)(piVar2 + iVar5 + 5);
+              if (((int)pQVar6 - (int)this & 4U) == 0) {
+                if (this != (QContact *)0x0) {
+                  QtMobility::QContact::QContact(this,pQVar9);
+                }
+                this = (QContact *)(piVar3 + iVar7 + 6);
+                pQVar9 = (QContact *)(piVar2 + iVar5 + 6);
+              }
+              while( true ) {
+                this_00 = this + 4;
+                if (this != (QContact *)0x0) {
+                  QtMobility::QContact::QContact(this,pQVar9);
+                }
+                if (pQVar6 == this_00) break;
+                if (this_00 != (QContact *)0x0) {
+                  QtMobility::QContact::QContact(this_00,pQVar9 + 4);
+                }
+                this = this + 8;
+                pQVar9 = pQVar9 + 8;
+              }
+            }
+            if (iVar5 + -1 == 0) {
+              FUN_4e1b92b8(&local_3c,piVar4);
+            }
+          }
+          pcVar10 = *(char **)@QtMobility::QContactName::DefinitionName;
+          QtMobility::QContact::detail(aQStack_4c);
+          QtMobility::QContactDetail::QContactDetail(aQStack_40,aQStack_4c,pcVar10);
+          QtMobility::QContactDetail::~QContactDetail(aQStack_4c);
+          QtMobility::QContactDetail::value(&local_44);
+          QString::operator=(param_2,(QString *)&local_44);
+          QtMobility::QContactDetail::value(&local_48);
+          QString::operator=(param_3,(QString *)&local_48);
+          if (*(int *)(*(int *)param_2 + 8) == 0) {
+            uVar11 = 0;
+            if (*(int *)(*(int *)param_3 + 8) != 0) {
+              uVar11 = 1;
+            }
+          }
+          else {
+            uVar11 = 1;
+          }
+          QtMobility::QContactDetail::~QContactDetail(aQStack_40);
+        }
+        if (local_3c != (int *)0x0) {
+          if (iVar8 + -1 == 0) {
+            FUN_4e1b92b8(&local_3c,local_3c);
+          }
+        }
+      }
+      QtMobility::QVersitContactImporter::~QVersitContactImporter(aQStack_34);
+    }
+    QtMobility::QVersitReader::~QVersitReader(aQStack_60);
+  }
+  QFile::~QFile(aQStack_54);
+  return uVar11;
+}
+
+// ===== 4e1b7bf4 ConnUi::ContactExporter::isContactType(QFileInfo const&)
+
+/* ConnUi::ContactExporter::isContactType(QFileInfo const&) */
+
+undefined4 ConnUi::ContactExporter::ConnUi__ContactExporter__isContactType(QFileInfo *param_1)
+
+{
+  
+  iVar4 = @QString::codecForCStrings;
+  iVar6 = 0x18bf0 + 0x4e1b7c18;
+  QFileInfo::completeSuffix();
+  if (**(int **)(iVar6 + iVar4) == 0) {
+    local_40 = "vcf";
+    iVar2 = QString::operator==((QString *)&local_28,(QLatin1String *)&local_40);
+  }
+  else {
+    QString::fromAscii(&local_3c,"vcf");
+    iVar2 = QString::operator==((QString *)&local_28,(QString *)&local_3c);
+  }
+  if (iVar2 == 0) {
+    if (**(int **)(iVar6 + iVar4) == 0) {
+      local_48 = "vcard";
+      iVar4 = QString::operator==((QString *)&local_28,(QLatin1String *)&local_48);
+    }
+    else {
+      QString::fromAscii(&local_44,"vcard");
+      iVar4 = QString::operator==((QString *)&local_28,(QString *)&local_44);
+    }
+    if (iVar4 == 0) {
+      if (*(int *)(local_28 + 8) == 0) {
+        QFileInfo::absoluteFilePath();
+        QFile::QFile(aQStack_50,(QString *)&local_2c);
+        local_30 = 0x11;
+        iVar4 = QFile::open(aQStack_50);
+        if (iVar4 == 0) {
+          qWarning("NfcFileSendDialog: Unable to open file for reading");
+          uVar8 = 0;
+        }
+        else {
+          QTextStream::QTextStream(aQStack_58,(QIODevice *)aQStack_50);
+          QTextStream::readLine(CONCAT44(aQStack_58,&local_34));
+          QFile::close();
+          local_38 = QString("BEGIN:VCARD");
+          iVar4 = QString::indexOf(&local_34,&local_38,0,1);
+          local_24[0] = iVar4 != -1;
+          if ((bool)local_24[0]) {
+            puVar7 = local_24;
+          }
+          else {
+            puVar7 = (undefined1 *)0x0;
+          }
+          if (puVar7 == (undefined1 *)0x0) {
+            QString__D_QString(&local_34);
+            QTextStream::~QTextStream(aQStack_58);
+            QFile::~QFile(aQStack_50);
+            uVar8 = 0;
+            pDVar5 = local_28;
+            goto LAB_4e1b7c88;
+          }
+          uVar8 = 1;
+          QTextStream::~QTextStream(aQStack_58);
+        }
+        QFile::~QFile(aQStack_50);
+        pDVar5 = local_28;
+      }
+      else {
+        uVar8 = 0;
+        pDVar5 = local_28;
+      }
+      goto LAB_4e1b7c88;
+    }
+  }
+  uVar8 = 1;
+  pDVar5 = local_28;
+LAB_4e1b7c88:
+  return uVar8;
+}
+
+// ===== 4e1b7f18 ConnUi::ContactExporter::contactFromIri(QString const&, QtMobility::QContact&)
+
+/* ConnUi::ContactExporter::contactFromIri(QString const&, QtMobility::QContact&) */
+
+undefined4
+ConnUi::ContactExporter::ConnUi__ContactExporter__contactFromIri(QString *param_1,QContact *param_2)
+
+{
+  
+  iVar10 = 0x188d4 + 0x4e1b7f34;
+  iVar3 = QString::startsWith(param_1,*@ConnUi::ContactExporter::ContactIriPrefix,1);
+  iVar14 = "tracker";
+  if (iVar3 == 0) {
+    pQVar4 = operator_new(0x18);
+    local_5c = 2;
+    QTextStream::QTextStream(pQVar4,pQVar4 + 8);
+    piVar12 = *(int **)@QString::shared_null;
+    *(int **)(pQVar4 + 8) = piVar12;
+    iVar14 = "Not a contact IRI: ";
+    pQVar4[0x15] = (QTextStream)0x1;
+    *(pQVar4 + 0xc) = 1;
+    *(pQVar4 + 0x10) = 1;
+    pQVar4[0x14] = (QTextStream)0x1;
+    QString::fromAscii(&local_60,iVar10 + iVar14);
+    QTextStream::operator<<(pQVar4,(QString *)&local_60);
+    if (pQVar4[0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(pQVar4,' ');
+    }
+    pQVar5 = (QTextStream *)QTextStream::operator<<(pQVar4,'\"');
+    pQVar5 = (QTextStream *)QTextStream::operator<<(pQVar5,param_1);
+    QTextStream::operator<<(pQVar5,'\"');
+    if (pQVar4[0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(pQVar4,' ');
+    }
+    QString::fromAscii(&local_64,". ");
+    QTextStream::operator<<(pQVar4,(QString *)&local_64);
+    if (pQVar4[0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(pQVar4,' ');
+    }
+    iVar14 = *(int *)(pQVar4 + 0xc);
+    if (iVar14 + -1 != 0) {
+      return 0;
+    }
+    if (pQVar4[0x15] != (QTextStream)0x0) {
+      uVar11 = *(pQVar4 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_68 != 1) || (piVar12 = (int *)local_68[3], piVar12 != local_68 + 4)) {
+        QByteArray::realloc((int)&local_68);
+        piVar12 = (int *)local_68[3];
+      }
+      qt_message_output(uVar11,piVar12);
+    }
+    piVar12 = *(int **)(pQVar4 + 8);
+    QTextStream::~QTextStream(pQVar4);
+    operator_delete(pQVar4);
+    return 0;
+  }
+  QtMobility::QContactFetchHint::QContactFetchHint(aQStack_34);
+  QtMobility::QContactManager::availableManagers();
+  local_3c = (Data *)QString::fromAscii_helper((iVar10 + iVar14),-1);
+  local_2c[0] = QtPrivate::QStringList_contains(&local_38,&local_3c,1);
+  pbVar6 = (byte *)0x0;
+  if (local_2c[0] != 0) {
+    pbVar6 = local_2c;
+  }
+  if (local_38 != (int *)0x0) {
+    if (iVar3 + -1 == 0) {
+      piVar12 = local_38 + local_38[2] + 5;
+      piVar9 = local_38 + local_38[3] + 5;
+      if (piVar12 != piVar9) {
+        piVar7 = (int *)piVar9[-1];
+        piVar7 = piVar9 + -1;
+        if (piVar12 != piVar7) {
+          if (((int)piVar9 + (-4 - (int)piVar12)) * 0x20000000 < 0) {
+            piVar7 = (int *)piVar9[-2];
+            piVar7 = piVar9 + -2;
+            if (piVar12 == piVar7) goto LAB_4e1b80dc;
+          }
+          do {
+            piVar9 = (int *)piVar7[-1];
+            piVar9 = (int *)piVar7[-2];
+            piVar7 = piVar7 + -2;
+          } while (piVar12 != piVar7);
+        }
+      }
+LAB_4e1b80dc:
+      if (*local_38 == 0) {
+        qFree(local_38);
+      }
+    }
+  }
+  if (pbVar6 == (byte *)0x0) {
+    qWarning();
+    FUN_4e1b5f84(auStack_40,"Cannot find tracker contact manager. ");
+    FUN_4e1b613c(auStack_40);
+    uVar11 = 0;
+    goto LAB_4e1b8408;
+  }
+  local_44 = (Data *)QString::fromAscii_helper((iVar10 + iVar14),-1);
+  local_48 = *(int *)@QMapData::shared_null;
+  piVar12 = (int *)(local_48 + 0x34);
+  QtMobility::QContactManager::QContactManager
+            (aQStack_84,(QString *)&local_44,(QMap *)&local_48,(QObject *)0x0);
+  iVar14 = local_48;
+  if (local_48 != 0) {
+    piVar12 = (int *)(local_48 + 0x34);
+    if (iVar3 + -1 == 0) {
+      if (local_48 != *(int *)(local_48 + 4)) {
+        iVar3 = *(int *)(local_48 + 4);
+        do {
+          iVar13 = *(int *)(iVar3 + 4);
+          piVar12 = *(int **)(iVar3 + -8);
+          piVar12 = *(int **)(iVar3 + -4);
+          iVar3 = iVar13;
+        } while (iVar14 != iVar13);
+      }
+      QMapData::continueFreeData(iVar14);
+    }
+  }
+  QString::mid((int)&local_50,(int)param_1);
+  local_4c = QString::toUInt((bool *)&local_50,(int)&local_2d);
+  if (iVar14 + -1 == 0) {
+    QString::free(local_50);
+    if (local_2d == '\0') goto LAB_4e1b8280;
+LAB_4e1b841c:
+    QtMobility::QContactManager::contact((uint *)aQStack_54,(QContactFetchHint *)aQStack_84);
+    QtMobility::QContact::operator=(param_2,aQStack_54);
+    QtMobility::QContact::~QContact(aQStack_54);
+    iVar14 = QtMobility::QContact::isEmpty();
+    if (iVar14 == 0) {
+      uVar11 = 1;
+    }
+    else {
+      uVar11 = 0;
+      qWarning();
+      FUN_4e1b5f84(auStack_58,"Cannot fetch contact. ");
+      FUN_4e1b613c(auStack_58);
+    }
+  }
+  else {
+    if (local_2d != '\0') goto LAB_4e1b841c;
+LAB_4e1b8280:
+    pQVar4 = operator_new(0x18);
+    local_6c = 2;
+    QTextStream::QTextStream(pQVar4,pQVar4 + 8);
+    piVar12 = *(int **)@QString::shared_null;
+    *(int **)(pQVar4 + 8) = piVar12;
+    iVar14 = "Contact IRI \"";
+    pQVar4[0x15] = (QTextStream)0x1;
+    *(pQVar4 + 0xc) = 1;
+    *(pQVar4 + 0x10) = 1;
+    pQVar4[0x14] = (QTextStream)0x1;
+    QString::fromAscii(&local_70,iVar10 + iVar14);
+    QTextStream::operator<<(pQVar4,(QString *)&local_70);
+    if (iVar14 + -1 == 0) {
+      QString::free(local_70);
+      QVar1 = pQVar4[0x14];
+    }
+    else {
+      QVar1 = pQVar4[0x14];
+    }
+    if (QVar1 != (QTextStream)0x0) {
+      QTextStream::operator<<(pQVar4,' ');
+    }
+    pQVar5 = (QTextStream *)QTextStream::operator<<(pQVar4,'\"');
+    pQVar5 = (QTextStream *)QTextStream::operator<<(pQVar5,param_1);
+    QTextStream::operator<<(pQVar5,'\"');
+    if (pQVar4[0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(pQVar4,' ');
+    }
+    QString::fromAscii(&local_74,"\" not valid.");
+    QTextStream::operator<<(pQVar4,(QString *)&local_74);
+    if (iVar14 + -1 == 0) {
+      QString::free(local_74);
+      if (pQVar4[0x14] == (QTextStream)0x0) goto LAB_4e1b83a0;
+LAB_4e1b8690:
+      QTextStream::operator<<(pQVar4,' ');
+      iVar14 = *(int *)(pQVar4 + 0xc);
+      if (iVar14 + -1 == 0) {
+LAB_4e1b83b8:
+        if (pQVar4[0x15] != (QTextStream)0x0) {
+          uVar11 = *(pQVar4 + 0x10);
+          QString::toLocal8Bit();
+          if ((*local_78 != 1) || (piVar12 = (int *)local_78[3], piVar12 != local_78 + 4)) {
+            QByteArray::realloc((int)&local_78);
+            piVar12 = (int *)local_78[3];
+          }
+          qt_message_output(uVar11,piVar12);
+        }
+        piVar12 = *(int **)(pQVar4 + 8);
+        uVar11 = 0;
+        QTextStream::~QTextStream(pQVar4);
+        operator_delete(pQVar4);
+      }
+      else {
+        uVar11 = 0;
+      }
+    }
+    else {
+      if (pQVar4[0x14] != (QTextStream)0x0) goto LAB_4e1b8690;
+LAB_4e1b83a0:
+      iVar14 = *(int *)(pQVar4 + 0xc);
+      if (iVar14 + -1 == 0) goto LAB_4e1b83b8;
+      uVar11 = 0;
+    }
+  }
+  QtMobility::QContactManager::~QContactManager(aQStack_84);
+LAB_4e1b8408:
+  QtMobility::QContactFetchHint::~QContactFetchHint(aQStack_34);
+  return uVar11;
+}
+
+// ===== 4e1b8878 ConnUi::ContactExporter::resolveContactAvatar(QString const&, QImage&)
+
+/* ConnUi::ContactExporter::resolveContactAvatar(QString const&, QImage&) */
+
+undefined4
+ConnUi::ContactExporter::ConnUi__ContactExporter__resolveContactAvatar
+          (QString *param_1,QImage *param_2)
+
+{
+  
+  QtMobility::QContact::QContact(aQStack_2c);
+  iVar3 = 0x17f58;
+  iVar2 = ConnUi__ContactExporter__contactFromIri(param_1,aQStack_2c);
+  if (iVar2 == 0) {
+    uVar5 = 0;
+  }
+  else {
+    pcVar6 = *(char **)(iVar3 + 0x4e1b88b0 + @QtMobility::QContactAvatar::DefinitionName);
+    QtMobility::QContact::detail(aQStack_3c);
+    QtMobility::QContactDetail::QContactDetail(aQStack_30,aQStack_3c,pcVar6);
+    QtMobility::QContactDetail::~QContactDetail(aQStack_3c);
+    QtMobility::QContactDetail::variantValue(aQStack_60);
+    iVar2 = QVariant::userType();
+    if (iVar2 == 0x11) {
+      pQVar4 = (QUrl *)QVariant::constData();
+      QUrl::QUrl(aQStack_34,pQVar4);
+    }
+    else {
+      QUrl::QUrl(aQStack_40);
+      iVar3 = (**(code **)(**(int **)(iVar3 + 0x4e1b88b0 + @QVariant::handler) + 0x18))
+                        (aQStack_60,0x11,aQStack_40,0);
+      if (iVar3 == 0) {
+        QUrl::~QUrl(aQStack_40);
+        QUrl::QUrl(aQStack_34);
+      }
+      else {
+        QUrl::QUrl(aQStack_34,aQStack_40);
+        QUrl::~QUrl(aQStack_40);
+      }
+    }
+    QVariant::~QVariant(aQStack_60);
+    QUrl::toLocalFile();
+    QImage::QImage(aQStack_4c,(QString *)&local_38,0x0);
+    QImage::operator=(param_2,aQStack_4c);
+    QImage::~QImage(aQStack_4c);
+    uVar5 = 1;
+    QUrl::~QUrl(aQStack_34);
+    QtMobility::QContactDetail::~QContactDetail(aQStack_30);
+  }
+  QtMobility::QContact::~QContact(aQStack_2c);
+  return uVar5;
+}
+
+// ===== 4e1b8a3c ConnUi::ContactExporter::createContactCardFile(QString const&)
+
+/* ConnUi::ContactExporter::createContactCardFile(QString const&) */
+
+QTemporaryFile *
+ConnUi::ContactExporter::ConnUi__ContactExporter__createContactCardFile(QString *param_1)
+
+{
+  
+  iVar7 = 0x17d9c;
+  QtMobility::QContact::QContact(aQStack_30);
+  iVar7 = iVar7 + 0x4e1b8a6c;
+  iVar3 = ConnUi__ContactExporter__contactFromIri(param_1,aQStack_30);
+  this = (QTemporaryFile *)0x0;
+  if (iVar3 == 0) goto LAB_4e1b8ee0;
+  local_34 = *(int **)@QListData::shared_null;
+  FUN_4e1b94f0(&local_34,aQStack_30);
+  QtMobility::QVersitContactExporter::QVersitContactExporter(aQStack_38);
+  iVar3 = QtMobility::QVersitContactExporter::exportContacts(aQStack_38,&local_34,2);
+  if (iVar3 == 0) {
+    pQVar4 = operator_new(0x18);
+    local_64 = 2;
+    QTextStream::QTextStream(pQVar4,pQVar4 + 8);
+    piVar10 = *(int **)@QString::shared_null;
+    *(int **)(pQVar4 + 8) = piVar10;
+    iVar3 = "Versit Exporter was unable to export contact";
+    pQVar4[0x15] = (QTextStream)0x1;
+    *(pQVar4 + 0xc) = 1;
+    *(pQVar4 + 0x10) = 1;
+    pQVar4[0x14] = (QTextStream)0x1;
+    QString::fromAscii(&local_68,iVar7 + iVar3);
+    QTextStream::operator<<(pQVar4,(QString *)&local_68);
+    if (iVar3 + -1 == 0) {
+      QString::free(local_68);
+      QVar1 = pQVar4[0x14];
+    }
+    else {
+      QVar1 = pQVar4[0x14];
+    }
+    if (QVar1 != (QTextStream)0x0) {
+      QTextStream::operator<<(pQVar4,' ');
+    }
+    pQVar5 = (QTextStream *)QTextStream::operator<<(pQVar4,'\"');
+    pQVar5 = (QTextStream *)QTextStream::operator<<(pQVar5,param_1);
+    QTextStream::operator<<(pQVar5,'\"');
+    if (pQVar4[0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(pQVar4,' ');
+    }
+    QString::fromAscii(&local_6c,".");
+    QTextStream::operator<<(pQVar4,(QString *)&local_6c);
+    if (iVar7 + -1 == 0) {
+      QString::free(local_6c);
+      if (pQVar4[0x14] == (QTextStream)0x0) goto LAB_4e1b9018;
+LAB_4e1b907c:
+      QTextStream::operator<<(pQVar4,' ');
+      iVar7 = *(int *)(pQVar4 + 0xc);
+      if (iVar7 + -1 != 0) {
+        this = (QTemporaryFile *)0x0;
+        goto LAB_4e1b8ea4;
+      }
+    }
+    else {
+      if (pQVar4[0x14] != (QTextStream)0x0) goto LAB_4e1b907c;
+LAB_4e1b9018:
+      iVar7 = *(int *)(pQVar4 + 0xc);
+      if (iVar7 + -1 != 0) {
+        this = (QTemporaryFile *)0x0;
+        goto LAB_4e1b8ea4;
+      }
+    }
+    if (pQVar4[0x15] != (QTextStream)0x0) {
+      uVar9 = *(pQVar4 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_70 != 1) || (piVar10 = (int *)local_70[3], piVar10 != local_70 + 4)) {
+        QByteArray::realloc((int)&local_70);
+        piVar10 = (int *)local_70[3];
+      }
+      qt_message_output(uVar9,piVar10);
+    }
+    piVar10 = *(int **)(pQVar4 + 8);
+    this = (QTemporaryFile *)0x0;
+    QTextStream::~QTextStream(pQVar4);
+    operator_delete(pQVar4);
+  }
+  else {
+    QtMobility::QVersitContactExporter::documents();
+    iVar3 = "No versit document to export";
+    if (*(int *)(local_3c + 0xc) == *(int *)(local_3c + 8)) {
+      qWarning();
+      puVar6 = FUN_4e1b5f84(auStack_40,iVar7 + iVar3);
+      pQVar4 = (QTextStream *)QTextStream::operator<<((QTextStream *)*puVar6,'\"');
+      pQVar4 = (QTextStream *)QTextStream::operator<<(pQVar4,param_1);
+      QTextStream::operator<<(pQVar4,'\"');
+      if (((QTextStream *)*puVar6)[0x14] != (QTextStream)0x0) {
+        QTextStream::operator<<((QTextStream *)*puVar6,' ');
+      }
+      this = (QTemporaryFile *)0x0;
+      FUN_4e1b5f84(puVar6,".");
+      FUN_4e1b613c(auStack_40);
+    }
+    else {
+      pcVar8 = *(char **)@QtMobility::QContactName::DefinitionName;
+      QtMobility::QContact::detail(aQStack_44);
+      QtMobility::QContact::detail(aQStack_74);
+      QtMobility::QContactDetail::QContactDetail(aQStack_48,aQStack_74,pcVar8);
+      QtMobility::QContactDetail::~QContactDetail(aQStack_74);
+      local_50 = QString("%1_XXXXXX.vcf");
+      QtMobility::QContactDetail::value(&local_54);
+      local_2c = 0x20;
+      QString::arg((QString *)&local_4c,(int)&local_50,(QChar *)&local_54);
+      this = operator_new(8);
+      QTemporaryFile::QTemporaryFile(this,(QString *)&local_4c);
+      local_60 = 3;
+      iVar3 = (**(code **)(*(int *)this + 0x34))(this);
+      if (iVar3 == 0) {
+        pQVar4 = operator_new(0x18);
+        local_78 = 2;
+        QTextStream::QTextStream(pQVar4,pQVar4 + 8);
+        piVar10 = *(int **)@QString::shared_null;
+        *(int **)(pQVar4 + 8) = piVar10;
+        iVar3 = "Could not open contact file";
+        pQVar4[0x15] = (QTextStream)0x1;
+        *(pQVar4 + 0xc) = 1;
+        *(pQVar4 + 0x10) = 1;
+        pQVar4[0x14] = (QTextStream)0x1;
+        QString::fromAscii(&local_7c,iVar7 + iVar3);
+        QTextStream::operator<<(pQVar4,(QString *)&local_7c);
+        if (pQVar4[0x14] != (QTextStream)0x0) {
+          QTextStream::operator<<(pQVar4,' ');
+        }
+        QFileInfo::QFileInfo(aQStack_58,(QFile *)this);
+        QFileInfo::absoluteFilePath();
+        pQVar5 = (QTextStream *)QTextStream::operator<<(pQVar4,'\"');
+        pQVar5 = (QTextStream *)QTextStream::operator<<(pQVar5,(QString *)&local_5c);
+        QTextStream::operator<<(pQVar5,'\"');
+        if (pQVar4[0x14] != (QTextStream)0x0) {
+          QTextStream::operator<<(pQVar4,' ');
+        }
+        QString::fromAscii(&local_80,".");
+        QTextStream::operator<<(pQVar4,(QString *)&local_80);
+        if (pQVar4[0x14] != (QTextStream)0x0) {
+          QTextStream::operator<<(pQVar4,' ');
+        }
+        QFileInfo::~QFileInfo(aQStack_58);
+        iVar7 = *(int *)(pQVar4 + 0xc);
+        if (iVar7 + -1 == 0) {
+          if (pQVar4[0x15] != (QTextStream)0x0) {
+            uVar9 = *(pQVar4 + 0x10);
+            QString::toLocal8Bit();
+            if ((*local_84 != 1) || (piVar10 = (int *)local_84[3], piVar10 != local_84 + 4)) {
+              QByteArray::realloc((int)&local_84);
+              piVar10 = (int *)local_84[3];
+            }
+            qt_message_output(uVar9,piVar10);
+          }
+          piVar10 = *(int **)(pQVar4 + 8);
+          this = (QTemporaryFile *)0x0;
+          QTextStream::~QTextStream(pQVar4);
+          operator_delete(pQVar4);
+        }
+        else {
+          this = (QTemporaryFile *)0x0;
+        }
+      }
+      else {
+        QtMobility::QVersitWriter::QVersitWriter(aQStack_90);
+        QtMobility::QVersitWriter::setDevice((QIODevice *)aQStack_90);
+        QtMobility::QVersitWriter::startWriting((QList *)aQStack_90);
+        QtMobility::QVersitWriter::waitForFinished((int)aQStack_90);
+        (**(code **)(*(int *)this + 0x38))(this);
+        QtMobility::QVersitWriter::~QVersitWriter(aQStack_90);
+      }
+      QtMobility::QContactDetail::~QContactDetail(aQStack_48);
+      QtMobility::QContactDetail::~QContactDetail(aQStack_44);
+    }
+    FUN_4e1b93d4(&local_3c);
+  }
+LAB_4e1b8ea4:
+  QtMobility::QVersitContactExporter::~QVersitContactExporter(aQStack_38);
+  if (local_34 != (int *)0x0) {
+    if (iVar7 + -1 == 0) {
+      FUN_4e1b92b8(&local_34,local_34);
+    }
+  }
+LAB_4e1b8ee0:
+  QtMobility::QContact::~QContact(aQStack_30);
+  return this;
+}
+
+// ===== 4e1b92b8 FUN_4e1b92b8
+
+void FUN_4e1b92b8(undefined4 param_1,int *param_2)
+
+{
+  
+  pQVar2 = (QContact *)(param_2 + param_2[2] + 5);
+  pQVar1 = (QContact *)(param_2 + param_2[3] + 5);
+  if (pQVar2 != pQVar1) {
+    this = pQVar1 + -4;
+    QtMobility::QContact::~QContact(this);
+    if (pQVar2 != this) {
+      if ((int)(pQVar1 + (-4 - (int)pQVar2)) * 0x20000000 < 0) {
+        this = pQVar1 + -8;
+        QtMobility::QContact::~QContact(this);
+        if (pQVar2 == this) goto LAB_4e1b9338;
+      }
+      do {
+        pQVar1 = this + -4;
+        this = this + -8;
+        QtMobility::QContact::~QContact(pQVar1);
+        QtMobility::QContact::~QContact(this);
+      } while (pQVar2 != this);
+    }
+  }
+LAB_4e1b9338:
+  if (*param_2 == 0) {
+    qFree(param_2);
+    return;
+  }
+  return;
+}
+
+// ===== 4e1b9350 qWarning()
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+/* qWarning() */
+
+void qWarning(void)
+
+{
+  
+  pQVar2 = operator_new(0x18);
+  iVar4 = 0x17488 + 0x4e1b9380;
+  QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+  piVar3 = *(int **)@QString::shared_null;
+  *(int **)(pQVar2 + 8) = piVar3;
+  *in_r0 = pQVar2;
+  pQVar2[0x15] = (QTextStream)0x1;
+  *(pQVar2 + 0xc) = 1;
+  *(pQVar2 + 0x10) = 1;
+  pQVar2[0x14] = (QTextStream)0x1;
+  return;
+}
+
+// ===== 4e1b93d4 FUN_4e1b93d4
+
+undefined4 * FUN_4e1b93d4(undefined4 *param_1)
+
+{
+  
+  piVar3 = (int *)*param_1;
+  if (piVar3 == (int *)0x0) {
+    return param_1;
+  }
+  if (iVar2 + -1 != 0) {
+    return param_1;
+  }
+  piVar7 = (int *)*param_1;
+  piVar6 = piVar7 + piVar7[2] + 5;
+  piVar3 = piVar7 + piVar7[3] + 5;
+  if (piVar6 != piVar3) {
+    pQVar5 = (QVersitDocument *)piVar3[-1];
+    if (pQVar5 != (QVersitDocument *)0x0) {
+      QtMobility::QVersitDocument::~QVersitDocument(pQVar5);
+      operator_delete(pQVar5);
+    }
+    piVar4 = piVar3 + -1;
+    if (piVar6 != piVar4) {
+      if (((int)piVar3 + (-4 - (int)piVar6)) * 0x20000000 < 0) {
+        pQVar5 = (QVersitDocument *)piVar3[-2];
+        if (pQVar5 != (QVersitDocument *)0x0) {
+          QtMobility::QVersitDocument::~QVersitDocument(pQVar5);
+          operator_delete(pQVar5);
+        }
+        piVar4 = piVar3 + -2;
+        if (piVar6 == piVar4) goto LAB_4e1b94d4;
+      }
+      do {
+        pQVar5 = (QVersitDocument *)piVar4[-1];
+        if (pQVar5 != (QVersitDocument *)0x0) {
+          QtMobility::QVersitDocument::~QVersitDocument(pQVar5);
+          operator_delete(pQVar5);
+        }
+        pQVar5 = (QVersitDocument *)piVar4[-2];
+        if (pQVar5 != (QVersitDocument *)0x0) {
+          QtMobility::QVersitDocument::~QVersitDocument(pQVar5);
+          operator_delete(pQVar5);
+        }
+        piVar4 = piVar4 + -2;
+      } while (piVar6 != piVar4);
+    }
+  }
+LAB_4e1b94d4:
+  if (*piVar7 == 0) {
+    qFree(piVar7);
+  }
+  return param_1;
+}
+
+// ===== 4e1b94f0 FUN_4e1b94f0
+
+void FUN_4e1b94f0(int *param_1,QContact *param_2)
+
+{
+  
+  piVar6 = (int *)*param_1;
+  if (*piVar6 == 1) {
+    QtMobility::QContact::QContact((QContact *)local_2c,param_2);
+    puVar5 = QListData::append();
+    *puVar5 = local_2c[0];
+  }
+  else {
+    local_30 = 0x7fffffff;
+    iVar12 = piVar6[2];
+    piVar2 = (int *)QListData::detach_grow(param_1,(int)&local_30);
+    iVar7 = *param_1;
+    pQVar8 = (QContact *)(piVar6 + iVar12 + 5);
+    iVar4 = local_30 * 4;
+    iVar3 = *(int *)(iVar7 + 8) + 4;
+    iVar9 = iVar7 + iVar3 * 4;
+    pQVar10 = (QContact *)(iVar9 + 4);
+    pQVar13 = pQVar10 + iVar4;
+    if (pQVar10 != pQVar13) {
+      pQVar11 = pQVar8;
+      if (((int)pQVar13 - (int)pQVar10 & 4U) == 0) {
+        if (pQVar10 != (QContact *)0x0) {
+          QtMobility::QContact::QContact(pQVar10,pQVar8);
+        }
+        pQVar10 = (QContact *)(iVar9 + 8);
+        pQVar11 = (QContact *)(piVar6 + iVar12 + 6);
+      }
+      while( true ) {
+        this = pQVar10 + 4;
+        if (pQVar10 != (QContact *)0x0) {
+          QtMobility::QContact::QContact(pQVar10,pQVar11);
+        }
+        if (pQVar13 == this) break;
+        if (this != (QContact *)0x0) {
+          QtMobility::QContact::QContact(this,pQVar11 + 4);
+        }
+        pQVar10 = pQVar10 + 8;
+        pQVar11 = pQVar11 + 8;
+      }
+      iVar7 = *param_1;
+      iVar4 = local_30 << 2;
+      iVar3 = *(int *)(iVar7 + 8) + 4;
+    }
+    iVar3 = iVar7 + iVar3 * 4 + local_30 * 4;
+    pQVar10 = (QContact *)(iVar3 + 8);
+    pQVar13 = (QContact *)(iVar7 + *(int *)(iVar7 + 0xc) * 4 + 0x14);
+    if (pQVar10 != pQVar13) {
+      pQVar8 = pQVar8 + iVar4;
+      if (((int)pQVar13 - (int)pQVar10 & 4U) == 0) {
+        if (pQVar10 != (QContact *)0x0) {
+          QtMobility::QContact::QContact(pQVar10,pQVar8);
+        }
+        pQVar10 = (QContact *)(iVar3 + 0xc);
+        pQVar8 = pQVar8 + 4;
+      }
+      while( true ) {
+        pQVar11 = pQVar10 + 4;
+        if (pQVar10 != (QContact *)0x0) {
+          QtMobility::QContact::QContact(pQVar10,pQVar8);
+        }
+        if (pQVar13 == pQVar11) break;
+        if (pQVar11 != (QContact *)0x0) {
+          QtMobility::QContact::QContact(pQVar11,pQVar8 + 4);
+        }
+        pQVar10 = pQVar10 + 8;
+        pQVar8 = pQVar8 + 8;
+      }
+    }
+    if (iVar4 + -1 == 0) {
+      FUN_4e1b92b8(param_1,piVar2);
+    }
+    pQVar8 = (QContact *)(*param_1 + *(int *)(*param_1 + 8) * 4 + 0x14 + local_30 * 4);
+    if (pQVar8 != (QContact *)0x0) {
+      QtMobility::QContact::QContact(pQVar8,param_2);
+    }
+  }
+  return;
+}
+

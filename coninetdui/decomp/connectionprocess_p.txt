@@ -1,0 +1,921 @@
+// ===== 4e0b84a4 ConnUi::ConnectionProcessPrivate::callReply(QString const&, QList<QVariant> const&, QString const&)
+
+/* ConnUi::ConnectionProcessPrivate::callReply(QString const&, QList<QVariant> const&, QString
+   const&) */
+
+void __thiscall
+ConnUi::ConnectionProcessPrivate::ConnUi__ConnectionProcessPrivate__callReply
+          (ConnectionProcessPrivate *this,QString *param_1,QList *param_2,QString *param_3)
+
+{
+  if (*(int *)(*(int *)param_3 + 8) == 0) {
+    return;
+  }
+  ConnectionProcess::ConnUi__ConnectionProcess__error(*(ConnectionProcess **)(this + 8),param_3);
+  this[0x14] = (ConnectionProcessPrivate)0x0;
+  return;
+}
+
+// ===== 4e0b84d8 ConnUi::ConnectionProcessPrivate::watcherConnected(ConnUi::InternetAccessPoint const&)
+
+/* ConnUi::ConnectionProcessPrivate::watcherConnected(ConnUi::InternetAccessPoint const&) */
+
+void __thiscall
+ConnUi::ConnectionProcessPrivate::ConnUi__ConnectionProcessPrivate__watcherConnected
+          (ConnectionProcessPrivate *this,InternetAccessPoint *param_1)
+
+{
+  
+  iVar1 = InternetAccessPoint::
+          ConnUi__InternetAccessPoint__operator___ConnUi__InternetAccessPoint_const___const
+                    (param_1,(InternetAccessPoint *)(this + 0x44));
+  if (iVar1 == 0) {
+    return;
+  }
+  this[0x14] = (ConnectionProcessPrivate)0x0;
+  QObject::deleteLater();
+  *(this + 0x24) = 0;
+  ConnectionProcess::ConnUi__ConnectionProcess__finished(*(ConnectionProcess **)(this + 8));
+  return;
+}
+
+// ===== 4e0b8518 ConnUi::ConnectionProcessPrivate::watcherConnecting(ConnUi::InternetAccessPoint const&)
+
+/* ConnUi::ConnectionProcessPrivate::watcherConnecting(ConnUi::InternetAccessPoint const&) */
+
+void __thiscall
+ConnUi::ConnectionProcessPrivate::ConnUi__ConnectionProcessPrivate__watcherConnecting
+          (ConnectionProcessPrivate *this,InternetAccessPoint *param_1)
+
+{
+  if (*(int *)(this + 0x30) < 0) {
+    return;
+  }
+  InternetAccessPoint::ConnUi__InternetAccessPoint__operator__ConnUi__InternetAccessPoint_const__
+            ((InternetAccessPoint *)(this + 0x44),param_1);
+  QTimer::stop();
+  return;
+}
+
+// ===== 4e0b8544 ConnUi::ConnectionProcessPrivate::init()
+
+/* ConnUi::ConnectionProcessPrivate::init() */
+
+void __thiscall
+ConnUi::ConnectionProcessPrivate::ConnUi__ConnectionProcessPrivate__init
+          (ConnectionProcessPrivate *this)
+
+{
+  connect(this + 0x28,0x17b14 + 0x4e0b855c + "2timeout()",this,
+                   0x17b14 + 0x4e0b855c + "1watcherTimeout()",0);
+  this[0x3c] = (ConnectionProcessPrivate)((byte)this[0x3c] | 1);
+  return;
+}
+
+// ===== 4e0b85a0 ConnUi::ConnectionProcessPrivate::~ConnectionProcessPrivate()
+
+/* ConnUi::ConnectionProcessPrivate::~ConnectionProcessPrivate() */
+
+ConnectionProcessPrivate * __thiscall
+ConnUi::ConnectionProcessPrivate::ConnUi__ConnectionProcessPrivate__D_ConnectionProcessPrivate
+          (ConnectionProcessPrivate *this)
+
+{
+  *(int *)this = *(int *)(0x17ab4 + 0x4e0b85bc + @vtable for ConnUi::ConnectionProcessPrivate) + 8;
+  if (*(int **)(this + 0x24) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x24) + 0x10))();
+  }
+  if (*(int **)(this + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x10) + 0x10))();
+  }
+  InternetAccessPointFactory::ConnUi__InternetAccessPointFactory__D_InternetAccessPointFactory
+            ((InternetAccessPointFactory *)(this + 0x50));
+  InternetAccessPoint::ConnUi__InternetAccessPoint__D_InternetAccessPoint
+            ((InternetAccessPoint *)(this + 0x44));
+  QTimer::~QTimer((QTimer *)(this + 0x28));
+  QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)(this + 0x1c));
+  QList<ConnUi::InternetAccessPoint>::QList_ConnUi__InternetAccessPoint___D_QList
+            ((QList<ConnUi::InternetAccessPoint> *)(this + 0xc));
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4e0b863c ConnUi::ConnectionProcessPrivate::~ConnectionProcessPrivate()
+
+/* ConnUi::ConnectionProcessPrivate::~ConnectionProcessPrivate() */
+
+ConnectionProcessPrivate * __thiscall
+ConnUi::ConnectionProcessPrivate::ConnUi__ConnectionProcessPrivate__D_ConnectionProcessPrivate
+          (ConnectionProcessPrivate *this)
+
+{
+  *(int *)this = *(int *)(0x17a18 + 0x4e0b8658 + @vtable for ConnUi::ConnectionProcessPrivate) + 8;
+  if (*(int **)(this + 0x24) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x24) + 0x10))();
+  }
+  if (*(int **)(this + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x10) + 0x10))();
+  }
+  InternetAccessPointFactory::ConnUi__InternetAccessPointFactory__D_InternetAccessPointFactory
+            ((InternetAccessPointFactory *)(this + 0x50));
+  InternetAccessPoint::ConnUi__InternetAccessPoint__D_InternetAccessPoint
+            ((InternetAccessPoint *)(this + 0x44));
+  QTimer::~QTimer((QTimer *)(this + 0x28));
+  QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)(this + 0x1c));
+  QList<ConnUi::InternetAccessPoint>::QList_ConnUi__InternetAccessPoint___D_QList
+            ((QList<ConnUi::InternetAccessPoint> *)(this + 0xc));
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4e0b86d0 ConnUi::ConnectionProcessPrivate::~ConnectionProcessPrivate()
+
+/* ConnUi::ConnectionProcessPrivate::~ConnectionProcessPrivate() */
+
+ConnectionProcessPrivate * __thiscall
+ConnUi::ConnectionProcessPrivate::ConnUi__ConnectionProcessPrivate__D_ConnectionProcessPrivate
+          (ConnectionProcessPrivate *this)
+
+{
+  *(int *)this = *(int *)(0x17984 + 0x4e0b86ec + @vtable for ConnUi::ConnectionProcessPrivate) + 8;
+  if (*(int **)(this + 0x24) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x24) + 0x10))();
+  }
+  if (*(int **)(this + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x10) + 0x10))();
+  }
+  InternetAccessPointFactory::ConnUi__InternetAccessPointFactory__D_InternetAccessPointFactory
+            ((InternetAccessPointFactory *)(this + 0x50));
+  InternetAccessPoint::ConnUi__InternetAccessPoint__D_InternetAccessPoint
+            ((InternetAccessPoint *)(this + 0x44));
+  QTimer::~QTimer((QTimer *)(this + 0x28));
+  QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)(this + 0x1c));
+  QList<ConnUi::InternetAccessPoint>::QList_ConnUi__InternetAccessPoint___D_QList
+            ((QList<ConnUi::InternetAccessPoint> *)(this + 0xc));
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4e0b8764 ConnUi::ConnectionProcessPrivate::scanIap(ConnUi::InternetAccessPoint const&)
+
+/* ConnUi::ConnectionProcessPrivate::scanIap(ConnUi::InternetAccessPoint const&) */
+
+void ConnUi::ConnectionProcessPrivate::ConnUi__ConnectionProcessPrivate__scanIap
+               (InternetAccessPoint *param_1)
+
+{
+  
+  iVar1 = 0x178f0 + 0x4e0b8780;
+  if (*(int *)(param_1 + 0x5c) == 0) {
+    InternetAccessPoint::ConnUi__InternetAccessPoint__type(aIStack_24);
+    this_00 = operator_new(0x3c);
+    IcdScanResultProvider::ConnUi__IcdScanResultProvider__IcdScanResultProvider
+              (this_00,(QString *)aIStack_24,(QObject *)param_1);
+    *(IcdScanResultProvider **)(param_1 + 0x5c) = this_00;
+    QString::QString__D_QString((QString *)aIStack_24);
+    connect(*(param_1 + 0x5c),"2error()",param_1,
+                     "1scanError()",0);
+    connect(*(param_1 + 0x5c),"2resultUpdated(ScanResult)",param_1,
+                     "1scanResultUpdated(ScanResult)",0);
+  }
+  iVar2 = *(int *)(param_1 + 0x40);
+  if (iVar2 == 0) {
+    this = operator_new(0x18);
+    QTimer::QTimer(this,(QObject *)param_1);
+    *(QTimer **)(param_1 + 0x40) = this;
+    iVar2 = "2timeout()";
+    this[0x14] = (QTimer)((byte)this[0x14] | 1);
+    connect(*(param_1 + 0x40),iVar1 + iVar2,param_1,"1scanTimeout()",0);
+    iVar2 = *(int *)(param_1 + 0x40);
+  }
+  QTimer::start(iVar2);
+  ScanResultProvider::ConnUi__ScanResultProvider__start(*(ScanResultProvider **)(param_1 + 0x5c));
+  return;
+}
+
+// ===== 4e0b888c ConnUi::ConnectionProcessPrivate::scanTimeout()
+
+/* ConnUi::ConnectionProcessPrivate::scanTimeout() */
+
+void __thiscall
+ConnUi::ConnectionProcessPrivate::ConnUi__ConnectionProcessPrivate__scanTimeout
+          (ConnectionProcessPrivate *this)
+
+{
+  
+  iVar2 = @QString::shared_null;
+  iVar3 = 0x177cc + 0x4e0b88a4;
+  qWarning("Scan timeout in connection process");
+  ScanResultProvider::ConnUi__ScanResultProvider__stop(*(ScanResultProvider **)(this + 0x5c));
+  local_24 = QString("x-nokia.internet");
+  local_28 = *(Data **)(iVar3 + iVar2);
+  local_1c = local_28;
+  qtTrId(&local_20,"qtn_conn_error_ic_failed");
+  ConnUi::SimpleNotification::show
+            ((QString *)&local_24,(QString *)&local_1c,(QString *)&local_20,(QString *)&local_28);
+  this_00 = *(ConnectionProcess **)(this + 8);
+  local_2c = QString("AP not found in scan");
+  ConnectionProcess::ConnUi__ConnectionProcess__error(this_00,(QString *)&local_2c);
+  return;
+}
+
+// ===== 4e0b8a3c ConnUi::ConnectionProcessPrivate::scanError()
+
+/* ConnUi::ConnectionProcessPrivate::scanError() */
+
+void __thiscall
+ConnUi::ConnectionProcessPrivate::ConnUi__ConnectionProcessPrivate__scanError
+          (ConnectionProcessPrivate *this)
+
+{
+  
+  iVar2 = 0x1761c + 0x4e0b8a54;
+  qWarning("Scan error in connection process");
+  ScanResultProvider::ConnUi__ScanResultProvider__stop(*(ScanResultProvider **)(this + 0x5c));
+  this_00 = *(ConnectionProcess **)(this + 8);
+  local_14 = QString("");
+  ConnectionProcess::ConnUi__ConnectionProcess__error(this_00,(QString *)&local_14);
+  return;
+}
+
+// ===== 4e0b8ac8 ConnUi::ConnectionProcessPrivate::watcherTimeout()
+
+/* ConnUi::ConnectionProcessPrivate::watcherTimeout() */
+
+void __thiscall
+ConnUi::ConnectionProcessPrivate::ConnUi__ConnectionProcessPrivate__watcherTimeout
+          (ConnectionProcessPrivate *this)
+
+{
+  
+  iVar3 = 0x17588 + 0x4e0b8ae8;
+  if (*(int *)(this + 0x24) != 0) {
+    this[0x14] = (ConnectionProcessPrivate)0x0;
+    QObject::deleteLater();
+    iVar2 = "";
+    *(this + 0x24) = 0;
+    this_00 = *(ConnectionProcess **)(this + 8);
+    local_1c[0] = (Data *)QString::fromAscii_helper((iVar3 + iVar2),-1);
+    ConnectionProcess::ConnUi__ConnectionProcess__error(this_00,(QString *)local_1c);
+  }
+  return;
+}
+
+// ===== 4e0b8b5c ConnUi::ConnectionProcessPrivate::watcherDisconnected(ConnUi::InternetAccessPoint const&)
+
+/* ConnUi::ConnectionProcessPrivate::watcherDisconnected(ConnUi::InternetAccessPoint const&) */
+
+void __thiscall
+ConnUi::ConnectionProcessPrivate::ConnUi__ConnectionProcessPrivate__watcherDisconnected
+          (ConnectionProcessPrivate *this,InternetAccessPoint *param_1)
+
+{
+  
+  iVar3 = 0x174ec;
+  iVar2 = InternetAccessPoint::
+          ConnUi__InternetAccessPoint__operator___ConnUi__InternetAccessPoint_const___const
+                    (param_1,(InternetAccessPoint *)(this + 0x44));
+  if (iVar2 != 0) {
+    this[0x14] = (ConnectionProcessPrivate)0x0;
+    QObject::deleteLater();
+    iVar2 = "";
+    *(this + 0x24) = 0;
+    this_00 = *(ConnectionProcess **)(this + 8);
+    local_1c[0] = (Data *)QString::fromAscii_helper((iVar3 + 0x4e0b8b84 + iVar2),-1);
+    ConnectionProcess::ConnUi__ConnectionProcess__error(this_00,(QString *)local_1c);
+  }
+  return;
+}
+
+// ===== 4e0b8bfc ConnUi::ConnectionProcessPrivate::startConnecting()
+
+/* ConnUi::ConnectionProcessPrivate::startConnecting() */
+
+void __thiscall
+ConnUi::ConnectionProcessPrivate::ConnUi__ConnectionProcessPrivate__startConnecting
+          (ConnectionProcessPrivate *this)
+
+{
+  
+  iVar4 = 0x17458 + 0x4e0b8c18;
+  pQVar6 = *(QString **)(this + 0x10);
+  if (pQVar6 == (QString *)0x0) {
+    pcVar5 = "com.nokia.icd2";
+    local_2c[0] = QString::fromAscii_helper(pcVar5,-1);
+    local_30 = QString::fromAscii_helper("/com/nokia/icd2",-1);
+    local_34 = QString::fromAscii_helper(pcVar5,-1);
+    iVar2 = "2callReply(QString, QList<QVariant>, QString)";
+    this_00 = operator_new(0xc);
+    ConnUi::DBusDispatcher::DBusDispatcher
+              (this_00,(QString *)local_2c,(QString *)&local_30,(QString *)&local_34,(QObject *)0x0)
+    ;
+    *(DBusDispatcher **)(this + 0x10) = this_00;
+    QString::QString__D_QString((QString *)&local_34);
+    QString::QString__D_QString((QString *)&local_30);
+    QString::QString__D_QString((QString *)local_2c);
+    connect(*(this + 0x10),iVar4 + iVar2,this,"1callReply(QString, QList<QVariant>, QString)",0);
+    connect(*(this + 0x10),"2signalReceived(QString, QString, QList<QVariant>)",this,"1signalReceived(QString, QString, QList<QVariant>)",0);
+    pQVar6 = *(QString **)(this + 0x10);
+  }
+  local_38 = QString("connect_req");
+  QVariant::QVariant(aQStack_60,0x8000);
+  QVariant::QVariant(aQStack_50,(QList *)(this + 0x1c));
+  local_68 = 0x80000000;
+  local_78 = 0x80000000;
+  local_c0[0] = 0;
+  local_88 = 0x80000000;
+  local_98 = 0x80000000;
+  local_a8 = 0x80000000;
+  local_70[0] = 0;
+  local_80[0] = 0;
+  local_90[0] = 0;
+  local_a0[0] = 0;
+  local_b0[0] = 0;
+  local_b8 = 0x80000000;
+  iVar2 = ConnUi::DBusDispatcher::callAsynchronous
+                    (pQVar6,(QVariant *)&local_38,aQStack_60,aQStack_50,(QVariant *)local_70,
+                     (QVariant *)local_80,(QVariant *)local_90,(QVariant *)local_a0,
+                     (QVariant *)local_b0);
+  QVariant::~QVariant((QVariant *)local_c0);
+  QVariant::~QVariant((QVariant *)local_b0);
+  QVariant::~QVariant((QVariant *)local_a0);
+  QVariant::~QVariant((QVariant *)local_90);
+  QVariant::~QVariant((QVariant *)local_80);
+  QVariant::~QVariant((QVariant *)local_70);
+  QVariant::~QVariant(aQStack_50);
+  QVariant::~QVariant(aQStack_60);
+  if (iVar2 == 0) {
+    this[0x14] = (ConnectionProcessPrivate)0x0;
+    this_01 = *(ConnectionProcess **)(this + 8);
+    local_3c = QString("Couldn't send connect request");
+    ConnectionProcess::ConnUi__ConnectionProcess__error(this_01,(QString *)&local_3c);
+  }
+  return;
+}
+
+// ===== 4e0b8f8c ConnUi::ConnectionProcessPrivate::appendIap(ConnUi::InternetAccessPoint const&)
+
+/* ConnUi::ConnectionProcessPrivate::appendIap(ConnUi::InternetAccessPoint const&) */
+
+void __thiscall
+ConnUi::ConnectionProcessPrivate::ConnUi__ConnectionProcessPrivate__appendIap
+          (ConnectionProcessPrivate *this,InternetAccessPoint *param_1)
+
+{
+  
+  iVar3 = 0x170b8;
+  QList<ConnUi::InternetAccessPoint>::QList_ConnUi__InternetAccessPoint___append
+            ((QList<ConnUi::InternetAccessPoint> *)(this + 0xc),param_1);
+  if (**(int **)(this + 0xc) != 1) {
+    QList<ConnUi::InternetAccessPoint>::QList_ConnUi__InternetAccessPoint___detach_helper
+              ((QList<ConnUi::InternetAccessPoint> *)(this + 0xc));
+  }
+  this_00 = *(InternetAccessPoint **)
+             (*(int *)(this + 0xc) + (*(int *)(*(int *)(this + 0xc) + 0xc) + 4) * 4);
+  iVar2 = InternetAccessPoint::ConnUi__InternetAccessPoint__isValid(this_00);
+  if ((iVar2 != 0) &&
+     (iVar2 = InternetAccessPointFactory::ConnUi__InternetAccessPointFactory__configureForConnection
+                        ((InternetAccessPointFactory *)(this + 0x50),this_00), iVar2 != 0)) {
+    pQVar4 = (QList *)InternetAccessPoint::ConnUi__InternetAccessPoint__data(this_00);
+    QVariant::QVariant(aQStack_30,pQVar4);
+    QList<QVariant>::QList_QVariant___append((QList<QVariant> *)(this + 0x1c),aQStack_30);
+    QVariant::~QVariant(aQStack_30);
+  }
+  if (this[0x20] == (ConnectionProcessPrivate)0x0) {
+    local_1c = (Data *)QString::fromAscii_helper((iVar3 + 0x4e0b8fb8 + "temporary"),-1);
+    InternetAccessPoint::ConnUi__InternetAccessPoint__property(aQStack_40);
+    if (((local_38 & 0x3fffffff) != 0) && (iVar3 = QVariant::toBool(), iVar3 != 0)) {
+      this[0x20] = (ConnectionProcessPrivate)0x1;
+    }
+    QVariant::~QVariant((QVariant *)aQStack_40);
+  }
+  return;
+}
+
+// ===== 4e0b90cc ConnUi::ConnectionProcessPrivate::ConnectionProcessPrivate(ConnUi::ConnectionProcess*, QList<ConnUi::InternetAccessPoint> const&)
+
+/* ConnUi::ConnectionProcessPrivate::ConnectionProcessPrivate(ConnUi::ConnectionProcess*,
+   QList<ConnUi::InternetAccessPoint> const&) */
+
+ConnectionProcessPrivate * __thiscall
+ConnUi::ConnectionProcessPrivate::ConnUi__ConnectionProcessPrivate__ConnectionProcessPrivate
+          (ConnectionProcessPrivate *this,ConnectionProcess *param_1,QList *param_2)
+
+{
+  
+  iVar4 = 0x16f74;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar3 = @vtable for ConnUi::ConnectionProcessPrivate;
+  iVar2 = @QListData::shared_null;
+  *(ConnectionProcess **)(this + 8) = param_1;
+  piVar5 = *(int **)(iVar4 + 0x4e0b90fc + iVar2);
+  iVar4 = *(int *)(iVar4 + 0x4e0b90fc + iVar3);
+  *(int **)(this + 0xc) = piVar5;
+  *(int *)this = iVar4 + 8;
+  *(int **)(this + 0x1c) = piVar5;
+  *(this + 0x10) = 0;
+  this[0x14] = (ConnectionProcessPrivate)0x0;
+  *(this + 0x18) = 0;
+  this[0x20] = (ConnectionProcessPrivate)0x0;
+  *(this + 0x24) = 0;
+  QTimer::QTimer((QTimer *)(this + 0x28),(QObject *)0x0);
+  *(this + 0x40) = 0;
+  InternetAccessPoint::ConnUi__InternetAccessPoint__InternetAccessPoint
+            ((InternetAccessPoint *)(this + 0x44));
+  InternetAccessPointFactory::ConnUi__InternetAccessPointFactory__InternetAccessPointFactory
+            ((InternetAccessPointFactory *)(this + 0x50),(QObject *)0x0);
+  *(this + 0x5c) = 0;
+  local_28 = *(int **)param_2;
+  if ((*(byte *)(local_28 + 4) & 1) == 0) {
+    QList<ConnUi::InternetAccessPoint>::QList_ConnUi__InternetAccessPoint___detach_helper
+              ((QList<ConnUi::InternetAccessPoint> *)&local_28);
+  }
+  local_24 = 0;
+  local_20 = local_28 + local_28[2] + 5;
+  local_1c = local_28 + local_28[3] + 5;
+  if (local_20 != local_1c) {
+    do {
+      ConnUi__ConnectionProcessPrivate__appendIap(this,(InternetAccessPoint *)*local_20);
+      local_20 = local_20 + 1;
+      if (local_24 != 0) break;
+    } while (local_20 != local_1c);
+  }
+  QList<ConnUi::InternetAccessPoint>::QList_ConnUi__InternetAccessPoint___D_QList
+            ((QList<ConnUi::InternetAccessPoint> *)&local_28);
+  ConnUi__ConnectionProcessPrivate__init(this);
+  return this;
+}
+
+// ===== 4e0b924c ConnUi::ConnectionProcessPrivate::ConnectionProcessPrivate(ConnUi::ConnectionProcess*, QList<ConnUi::InternetAccessPoint> const&)
+
+/* ConnUi::ConnectionProcessPrivate::ConnectionProcessPrivate(ConnUi::ConnectionProcess*,
+   QList<ConnUi::InternetAccessPoint> const&) */
+
+ConnectionProcessPrivate * __thiscall
+ConnUi::ConnectionProcessPrivate::ConnUi__ConnectionProcessPrivate__ConnectionProcessPrivate
+          (ConnectionProcessPrivate *this,ConnectionProcess *param_1,QList *param_2)
+
+{
+  
+  iVar4 = 0x16df4;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar3 = @vtable for ConnUi::ConnectionProcessPrivate;
+  iVar2 = @QListData::shared_null;
+  *(ConnectionProcess **)(this + 8) = param_1;
+  piVar5 = *(int **)(iVar4 + 0x4e0b927c + iVar2);
+  iVar4 = *(int *)(iVar4 + 0x4e0b927c + iVar3);
+  *(int **)(this + 0xc) = piVar5;
+  *(int *)this = iVar4 + 8;
+  *(int **)(this + 0x1c) = piVar5;
+  *(this + 0x10) = 0;
+  this[0x14] = (ConnectionProcessPrivate)0x0;
+  *(this + 0x18) = 0;
+  this[0x20] = (ConnectionProcessPrivate)0x0;
+  *(this + 0x24) = 0;
+  QTimer::QTimer((QTimer *)(this + 0x28),(QObject *)0x0);
+  *(this + 0x40) = 0;
+  InternetAccessPoint::ConnUi__InternetAccessPoint__InternetAccessPoint
+            ((InternetAccessPoint *)(this + 0x44));
+  InternetAccessPointFactory::ConnUi__InternetAccessPointFactory__InternetAccessPointFactory
+            ((InternetAccessPointFactory *)(this + 0x50),(QObject *)0x0);
+  *(this + 0x5c) = 0;
+  local_28 = *(int **)param_2;
+  if ((*(byte *)(local_28 + 4) & 1) == 0) {
+    QList<ConnUi::InternetAccessPoint>::QList_ConnUi__InternetAccessPoint___detach_helper
+              ((QList<ConnUi::InternetAccessPoint> *)&local_28);
+  }
+  local_24 = 0;
+  local_20 = local_28 + local_28[2] + 5;
+  local_1c = local_28 + local_28[3] + 5;
+  if (local_20 != local_1c) {
+    do {
+      ConnUi__ConnectionProcessPrivate__appendIap(this,(InternetAccessPoint *)*local_20);
+      local_20 = local_20 + 1;
+      if (local_24 != 0) break;
+    } while (local_20 != local_1c);
+  }
+  QList<ConnUi::InternetAccessPoint>::QList_ConnUi__InternetAccessPoint___D_QList
+            ((QList<ConnUi::InternetAccessPoint> *)&local_28);
+  ConnUi__ConnectionProcessPrivate__init(this);
+  return this;
+}
+
+// ===== 4e0b93cc ConnUi::ConnectionProcessPrivate::ConnectionProcessPrivate(ConnUi::ConnectionProcess*, ConnUi::InternetAccessPoint const&)
+
+/* ConnUi::ConnectionProcessPrivate::ConnectionProcessPrivate(ConnUi::ConnectionProcess*,
+   ConnUi::InternetAccessPoint const&) */
+
+ConnectionProcessPrivate * __thiscall
+ConnUi::ConnectionProcessPrivate::ConnUi__ConnectionProcessPrivate__ConnectionProcessPrivate
+          (ConnectionProcessPrivate *this,ConnectionProcess *param_1,InternetAccessPoint *param_2)
+
+{
+  
+  iVar2 = 0x16c78;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  *(ConnectionProcess **)(this + 8) = param_1;
+  piVar3 = *(int **)(iVar2 + 0x4e0b93f8 + @QListData::shared_null);
+  iVar2 = *(int *)(iVar2 + 0x4e0b93f8 + @vtable for ConnUi::ConnectionProcessPrivate);
+  *(int **)(this + 0xc) = piVar3;
+  *(int *)this = iVar2 + 8;
+  *(int **)(this + 0x1c) = piVar3;
+  *(this + 0x10) = 0;
+  this[0x14] = (ConnectionProcessPrivate)0x0;
+  *(this + 0x18) = 0;
+  this[0x20] = (ConnectionProcessPrivate)0x0;
+  *(this + 0x24) = 0;
+  QTimer::QTimer((QTimer *)(this + 0x28),(QObject *)0x0);
+  *(this + 0x40) = 0;
+  InternetAccessPoint::ConnUi__InternetAccessPoint__InternetAccessPoint
+            ((InternetAccessPoint *)(this + 0x44));
+  InternetAccessPointFactory::ConnUi__InternetAccessPointFactory__InternetAccessPointFactory
+            ((InternetAccessPointFactory *)(this + 0x50),(QObject *)0x0);
+  *(this + 0x5c) = 0;
+  iVar2 = InternetAccessPoint::ConnUi__InternetAccessPoint__isValid(param_2);
+  if (iVar2 == 0) {
+    ConnUi__ConnectionProcessPrivate__init(this);
+    return this;
+  }
+  ConnUi__ConnectionProcessPrivate__appendIap(this,param_2);
+  ConnUi__ConnectionProcessPrivate__init(this);
+  return this;
+}
+
+// ===== 4e0b94c4 ConnUi::ConnectionProcessPrivate::ConnectionProcessPrivate(ConnUi::ConnectionProcess*, ConnUi::InternetAccessPoint const&)
+
+/* ConnUi::ConnectionProcessPrivate::ConnectionProcessPrivate(ConnUi::ConnectionProcess*,
+   ConnUi::InternetAccessPoint const&) */
+
+ConnectionProcessPrivate * __thiscall
+ConnUi::ConnectionProcessPrivate::ConnUi__ConnectionProcessPrivate__ConnectionProcessPrivate
+          (ConnectionProcessPrivate *this,ConnectionProcess *param_1,InternetAccessPoint *param_2)
+
+{
+  
+  iVar2 = 0x16b80;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  *(ConnectionProcess **)(this + 8) = param_1;
+  piVar3 = *(int **)(iVar2 + 0x4e0b94f0 + @QListData::shared_null);
+  iVar2 = *(int *)(iVar2 + 0x4e0b94f0 + @vtable for ConnUi::ConnectionProcessPrivate);
+  *(int **)(this + 0xc) = piVar3;
+  *(int *)this = iVar2 + 8;
+  *(int **)(this + 0x1c) = piVar3;
+  *(this + 0x10) = 0;
+  this[0x14] = (ConnectionProcessPrivate)0x0;
+  *(this + 0x18) = 0;
+  this[0x20] = (ConnectionProcessPrivate)0x0;
+  *(this + 0x24) = 0;
+  QTimer::QTimer((QTimer *)(this + 0x28),(QObject *)0x0);
+  *(this + 0x40) = 0;
+  InternetAccessPoint::ConnUi__InternetAccessPoint__InternetAccessPoint
+            ((InternetAccessPoint *)(this + 0x44));
+  InternetAccessPointFactory::ConnUi__InternetAccessPointFactory__InternetAccessPointFactory
+            ((InternetAccessPointFactory *)(this + 0x50),(QObject *)0x0);
+  *(this + 0x5c) = 0;
+  iVar2 = InternetAccessPoint::ConnUi__InternetAccessPoint__isValid(param_2);
+  if (iVar2 == 0) {
+    ConnUi__ConnectionProcessPrivate__init(this);
+    return this;
+  }
+  ConnUi__ConnectionProcessPrivate__appendIap(this,param_2);
+  ConnUi__ConnectionProcessPrivate__init(this);
+  return this;
+}
+
+// ===== 4e0b95bc ConnUi::ConnectionProcessPrivate::connect()
+
+/* ConnUi::ConnectionProcessPrivate::connect() */
+
+void __thiscall
+ConnUi::ConnectionProcessPrivate::ConnUi__ConnectionProcessPrivate__connect
+          (ConnectionProcessPrivate *this)
+
+{
+  QList<QVariant> *this_00;
+  
+  iVar7 = 0x16a98 + 0x4e0b95d8;
+  if (this[0x14] != (ConnectionProcessPrivate)0x0) {
+    qWarning("Already in progress");
+    pCVar9 = *(ConnectionProcess **)(this + 8);
+    local_2c[0] = QString("Already connecting");
+    ConnectionProcess::ConnUi__ConnectionProcess__error(pCVar9,(QString *)local_2c);
+    if (iVar7 + -1 == 0) {
+      QString::free(local_2c[0]);
+      return;
+    }
+    return;
+  }
+  if (*(int **)(this + 0x24) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x24) + 0x10))();
+    *(this + 0x24) = 0;
+  }
+  *(this + 0x18) = 0;
+  this[0x14] = (ConnectionProcessPrivate)0x1;
+  if (*(int *)(*(int *)(this + 0x1c) + 0xc) == *(int *)(*(int *)(this + 0x1c) + 8)) {
+    qWarning("No valid IAPs to connect");
+    pCVar9 = *(ConnectionProcess **)(this + 8);
+    local_30 = QString::fromAscii_helper("No valid IAPs",-1);
+    ConnectionProcess::ConnUi__ConnectionProcess__error(pCVar9,(QString *)&local_30);
+    QString::QString__D_QString((QString *)&local_30);
+    return;
+  }
+  piVar6 = *(int **)(this + 0xc);
+  if (piVar6[3] - piVar6[2] != 1) {
+LAB_4e0b9638:
+    ConnUi__ConnectionProcessPrivate__startConnecting(this);
+    return;
+  }
+  if (*piVar6 != 1) {
+    QList<ConnUi::InternetAccessPoint>::QList_ConnUi__InternetAccessPoint___detach_helper
+              ((QList<ConnUi::InternetAccessPoint> *)(this + 0xc));
+  }
+  InternetAccessPoint::ConnUi__InternetAccessPoint__type((InternetAccessPoint *)&local_34);
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_3c = "GPRS";
+    iVar2 = QString::operator==((QString *)&local_34,(QLatin1String *)&local_3c);
+  }
+  else {
+    QString::fromAscii(&local_40,"GPRS");
+    iVar2 = QString::operator==((QString *)&local_34,(QString *)&local_40);
+  }
+  if (iVar2 == 0) goto LAB_4e0b9638;
+  piVar6 = *(int **)@QListData::shared_null;
+  local_38 = piVar6;
+  if (*(int **)(this + 0x1c) == piVar6) goto LAB_4e0b97e8;
+  this_00 = (QList<QVariant> *)(this + 0x1c);
+  piVar11 = *(int **)(this + 0x1c);
+  if (iVar7 + -1 == 0) {
+    QList<QVariant>::QList_QVariant___free(this_00,*(Data **)(this + 0x1c));
+  }
+  *(int **)(this + 0x1c) = piVar6;
+  if ((*(byte *)(piVar6 + 4) & 1) != 0) goto LAB_4e0b97e8;
+  iVar3 = piVar6[2];
+  pDVar4 = (Data *)QListData::detach((int)this_00);
+  iVar7 = *(int *)(this + 0x1c);
+  iVar2 = iVar7 + *(int *)(iVar7 + 8) * 4;
+  puVar8 = (iVar2 + 0x14);
+  puVar10 = (iVar7 + *(int *)(iVar7 + 0xc) * 4 + 0x14);
+  if (puVar8 != puVar10) {
+    pQVar5 = operator_new(0x10);
+    iVar7 = 4;
+    piVar11 = piVar6 + iVar3 + 5;
+    QVariant::QVariant(pQVar5,(QVariant *)*piVar11);
+    *puVar8 = pQVar5;
+    if (puVar10 != (iVar2 + 0x18)) {
+      if (((int)puVar10 + (-4 - (int)puVar8)) * 0x20000000 < 0) {
+        iVar7 = 8;
+        pQVar5 = operator_new(0x10);
+        QVariant::QVariant(pQVar5,(QVariant *)piVar6[iVar3 + 6]);
+        *(QVariant **)(iVar2 + 0x18) = pQVar5;
+        if (puVar10 == (iVar2 + 0x1c)) goto LAB_4e0b990c;
+      }
+      do {
+        iVar2 = iVar7 + 4;
+        pQVar5 = operator_new(0x10);
+        QVariant::QVariant(pQVar5,*(QVariant **)((int)piVar11 + iVar7));
+        *(QVariant **)((int)puVar8 + iVar7) = pQVar5;
+        pQVar5 = operator_new(0x10);
+        iVar7 = iVar7 + 8;
+        QVariant::QVariant(pQVar5,*(QVariant **)((int)piVar11 + iVar2));
+        *(QVariant **)((int)puVar8 + iVar2) = pQVar5;
+      } while (puVar10 != (iVar7 + (int)puVar8));
+    }
+  }
+LAB_4e0b990c:
+  if (iVar7 + -1 == 0) {
+    QList<QVariant>::QList_QVariant___free(this_00,pDVar4);
+  }
+LAB_4e0b97e8:
+  QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)&local_38);
+  if (**(int **)(this + 0xc) != 1) {
+    QList<ConnUi::InternetAccessPoint>::QList_ConnUi__InternetAccessPoint___detach_helper
+              ((QList<ConnUi::InternetAccessPoint> *)(this + 0xc));
+  }
+  ConnUi__ConnectionProcessPrivate__scanIap((InternetAccessPoint *)this);
+  return;
+}
+
+// ===== 4e0b99c8 ConnUi::ConnectionProcessPrivate::scanResultUpdated(ConnUi::ScanResult const&)
+
+/* ConnUi::ConnectionProcessPrivate::scanResultUpdated(ConnUi::ScanResult const&) */
+
+void ConnUi::ConnectionProcessPrivate::ConnUi__ConnectionProcessPrivate__scanResultUpdated
+               (ScanResult *param_1)
+
+{
+  QList<ConnUi::InternetAccessPoint> *this;
+  
+  ScanResult::ConnUi__ScanResult__id();
+  this = (QList<ConnUi::InternetAccessPoint> *)(param_1 + 0xc);
+  iVar2 = 0x16674 + 0x4e0b99fc;
+  if (**(int **)(param_1 + 0xc) != 1) {
+    QList<ConnUi::InternetAccessPoint>::QList_ConnUi__InternetAccessPoint___detach_helper(this);
+  }
+  InternetAccessPoint::ConnUi__InternetAccessPoint__id((InternetAccessPoint *)&local_28);
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_2c = local_24[3];
+    iVar2 = QString::operator==((QString *)&local_28,(QLatin1String *)&local_2c);
+  }
+  else {
+    QString::fromAscii(&local_30,local_24[3]);
+    iVar2 = QString::operator==((QString *)&local_28,(QString *)&local_30);
+  }
+  if (iVar2 != 0) {
+    InternetAccessPointFactory::ConnUi__InternetAccessPointFactory__InternetAccessPointFactory
+              (aIStack_3c,(QObject *)0x0);
+    if (**(int **)(param_1 + 0xc) != 1) {
+      QList<ConnUi::InternetAccessPoint>::QList_ConnUi__InternetAccessPoint___detach_helper(this);
+    }
+    QList<ConnUi::InternetAccessPoint>::QList_ConnUi__InternetAccessPoint___removeAll
+              (this,*(InternetAccessPoint **)
+                     (*(int *)(param_1 + 0xc) + *(int *)(*(int *)(param_1 + 0xc) + 8) * 4 + 0x14));
+    InternetAccessPointFactory::ConnUi__InternetAccessPointFactory__create(aSStack_48);
+    ConnUi__ConnectionProcessPrivate__appendIap
+              ((ConnectionProcessPrivate *)param_1,(InternetAccessPoint *)aSStack_48);
+    QTimer::stop();
+    ScanResultProvider::ConnUi__ScanResultProvider__stop(*(ScanResultProvider **)(param_1 + 0x5c));
+    ConnUi__ConnectionProcessPrivate__startConnecting((ConnectionProcessPrivate *)param_1);
+    InternetAccessPoint::ConnUi__InternetAccessPoint__D_InternetAccessPoint
+              ((InternetAccessPoint *)aSStack_48);
+    InternetAccessPointFactory::ConnUi__InternetAccessPointFactory__D_InternetAccessPointFactory
+              (aIStack_3c);
+  }
+  return;
+}
+
+// ===== 4e0b9ba0 ConnUi::ConnectionProcessPrivate::signalReceived(QString const&, QString const&, QList<QVariant> const&)
+
+/* ConnUi::ConnectionProcessPrivate::signalReceived(QString const&, QString const&, QList<QVariant>
+   const&) */
+
+void __thiscall
+ConnUi::ConnectionProcessPrivate::ConnUi__ConnectionProcessPrivate__signalReceived
+          (ConnectionProcessPrivate *this,QString *param_1,QString *param_2,QList *param_3)
+
+{
+  
+  iVar3 = @QString::codecForCStrings;
+  iVar5 = 0x164b4 + 0x4e0b9bbc;
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_30 = "com.nokia.icd2";
+    iVar2 = QString::operator==(param_1,(QLatin1String *)&local_30);
+  }
+  else {
+    QString::fromAscii(&local_34,"com.nokia.icd2");
+    iVar2 = QString::operator==(param_1,(QString *)&local_34);
+  }
+  if (iVar2 != 0) {
+    if (**(int **)(iVar5 + iVar3) == 0) {
+      local_38 = "connect_sig";
+      iVar3 = QString::operator==(param_2,(QLatin1String *)&local_38);
+    }
+    else {
+      QString::fromAscii(&local_3c,"connect_sig");
+      iVar3 = QString::operator==(param_2,(QString *)&local_3c);
+    }
+    if (iVar3 != 0) {
+      iVar2 = QVariant::toUInt(*(bool **)(*(int *)param_3 + *(int *)(*(int *)param_3 + 8) * 4 + 0x2c
+                                         ));
+      iVar3 = "";
+      if (iVar2 == 0) {
+        this[0x14] = (ConnectionProcessPrivate)0x0;
+        ConnectionProcess::ConnUi__ConnectionProcess__finished(*(ConnectionProcess **)(this + 8));
+      }
+      else if (*(int *)(this + 0x18) ==
+               *(int *)(*(int *)(this + 0x1c) + 0xc) - *(int *)(*(int *)(this + 0x1c) + 8)) {
+        if (this[0x20] == (ConnectionProcessPrivate)0x0) {
+          this[0x14] = (ConnectionProcessPrivate)0x0;
+          this_01 = *(ConnectionProcess **)(this + 8);
+          local_2c[0] = QString::fromAscii_helper((iVar5 + iVar3),-1);
+          ConnectionProcess::ConnUi__ConnectionProcess__error(this_01,(QString *)local_2c);
+          QString::QString__D_QString((QString *)local_2c);
+        }
+        else {
+          this_00 = operator_new(0xc);
+          ConnectionWatcher::ConnUi__ConnectionWatcher__ConnectionWatcher(this_00,(QObject *)0x0);
+          iVar3 = "1watcherConnecting(InternetAccessPoint)";
+          iVar2 = "2connecting(InternetAccessPoint)";
+          *(ConnectionWatcher **)(this + 0x24) = this_00;
+          connect(this_00,iVar2,this,iVar5 + iVar3,0);
+          connect(*(this + 0x24),"2connected(InternetAccessPoint)",this,
+                           "1watcherConnected(InternetAccessPoint)",0);
+          connect(*(this + 0x24),"2disconnected(InternetAccessPoint)",this,
+                           "1watcherDisconnected(InternetAccessPoint)",0);
+          QTimer::start((int)(this + 0x28));
+        }
+      }
+    }
+  }
+  return;
+}
+
+// ===== 4e0b9e3c QList<ConnUi::InternetAccessPoint>::removeAll(ConnUi::InternetAccessPoint const&)
+
+/* QList<ConnUi::InternetAccessPoint>::removeAll(ConnUi::InternetAccessPoint const&) */
+
+int __thiscall
+QList<ConnUi::InternetAccessPoint>::QList_ConnUi__InternetAccessPoint___removeAll
+          (QList<ConnUi::InternetAccessPoint> *this,InternetAccessPoint *param_1)
+
+{
+  
+  if ((**(int **)this != 1) &&
+     (*(int **)this != *(int **)(0x16210 + 0x4e0b9e60 + @QListData::shared_null))) {
+    QList_ConnUi__InternetAccessPoint___detach_helper(this);
+  }
+  iVar3 = 0;
+  iVar5 = 0;
+  ConnUi::InternetAccessPoint::ConnUi__InternetAccessPoint__InternetAccessPoint(aIStack_2c,param_1);
+  while( true ) {
+    iVar1 = *(int *)this;
+    iVar4 = iVar1 + (iVar3 + *(int *)(iVar1 + 8) + 4) * 4;
+    if (*(int *)(iVar1 + 0xc) - *(int *)(iVar1 + 8) <= iVar3) break;
+    iVar1 = ConnUi::InternetAccessPoint::
+            ConnUi__InternetAccessPoint__operator___ConnUi__InternetAccessPoint_const___const
+                      (*(InternetAccessPoint **)(iVar4 + 4),aIStack_2c);
+    if (iVar1 == 0) {
+      iVar3 = iVar3 + 1;
+    }
+    else {
+      piVar2 = *(int **)(iVar4 + 4);
+      iVar5 = iVar5 + 1;
+      if (piVar2 != (int *)0x0) {
+        (**(code **)(*piVar2 + 0x10))(piVar2);
+      }
+      QListData::remove((int)this);
+    }
+  }
+  ConnUi::InternetAccessPoint::ConnUi__InternetAccessPoint__D_InternetAccessPoint(aIStack_2c);
+  return iVar5;
+}
+
+// ===== 4e0b9f1c FUN_4e0b9f1c
+
+void FUN_4e0b9f1c(void)
+
+{
+  
+  iVar1 = @ConnUi::ConnectionProperties::Type;
+  iVar4 = 0x1613c + 0x4e0b9f34;
+  uVar2 = QString::fromAscii_helper("type",-1);
+  puVar3 = *(undefined4 **)(iVar4 + iVar1);
+  uVar6 = *(@QString::~QString());
+  uVar5 = *@data_4e0d1134;
+  *puVar3 = uVar2;
+  __aeabi_atexit(puVar3,uVar6,uVar5);
+  uVar2 = QString::fromAscii_helper("name",-1);
+  puVar3 = *(undefined4 **)@ConnUi::ConnectionProperties::Name;
+  *puVar3 = uVar2;
+  __aeabi_atexit(puVar3,uVar6,uVar5);
+  uVar2 = QString::fromAscii_helper("ipv4_type",-1);
+  puVar3 = *(undefined4 **)@ConnUi::ConnectionProperties::Ipv4AddressType;
+  *puVar3 = uVar2;
+  __aeabi_atexit(puVar3,uVar6,uVar5);
+  uVar2 = QString::fromAscii_helper("ipv4_address",-1);
+  puVar3 = *(undefined4 **)@ConnUi::ConnectionProperties::Ipv4Address;
+  *puVar3 = uVar2;
+  __aeabi_atexit(puVar3,uVar6,uVar5);
+  uVar2 = QString::fromAscii_helper("ipv4_netmask",-1);
+  puVar3 = *(undefined4 **)@ConnUi::ConnectionProperties::Ipv4Netmask;
+  *puVar3 = uVar2;
+  __aeabi_atexit(puVar3,uVar6,uVar5);
+  uVar2 = QString::fromAscii_helper("ipv4_gateway",-1);
+  puVar3 = *(undefined4 **)@ConnUi::ConnectionProperties::Ipv4Gateway;
+  *puVar3 = uVar2;
+  __aeabi_atexit(puVar3,uVar6,uVar5);
+  uVar2 = QString::fromAscii_helper("proxytype",-1);
+  puVar3 = *(undefined4 **)@ConnUi::ConnectionProperties::ProxyType;
+  *puVar3 = uVar2;
+  __aeabi_atexit(puVar3,uVar6,uVar5);
+  uVar2 = QString::fromAscii_helper("autoconf_url",-1);
+  puVar3 = *(undefined4 **)@ConnUi::ConnectionProperties::AutoProxyUrl;
+  *puVar3 = uVar2;
+  __aeabi_atexit(puVar3,uVar6,uVar5);
+  uVar2 = QString::fromAscii_helper("omit_proxy",-1);
+  puVar3 = *(undefined4 **)@ConnUi::ConnectionProperties::IgnoreProxies;
+  *puVar3 = uVar2;
+  __aeabi_atexit(puVar3,uVar6,uVar5);
+  uVar2 = QString::fromAscii_helper("AUTO",-1);
+  puVar3 = *(undefined4 **)@ConnUi::ConnectionProperties::Ipv4AutoAddressValue;
+  *puVar3 = uVar2;
+  __aeabi_atexit(puVar3,uVar6,uVar5);
+  uVar2 = QString::fromAscii_helper("STATIC",-1);
+  puVar3 = *(undefined4 **)@ConnUi::ConnectionProperties::Ipv4StaticAddressValue;
+  *puVar3 = uVar2;
+  __aeabi_atexit(puVar3,uVar6,uVar5);
+  uVar2 = QString::fromAscii_helper("NONE",-1);
+  puVar3 = *(undefined4 **)@ConnUi::ConnectionProperties::NoProxyValue;
+  *puVar3 = uVar2;
+  __aeabi_atexit(puVar3,uVar6,uVar5);
+  uVar2 = QString::fromAscii_helper("MANUAL",-1);
+  puVar3 = *(undefined4 **)@ConnUi::ConnectionProperties::ManualProxyValue;
+  *puVar3 = uVar2;
+  __aeabi_atexit(puVar3,uVar6,uVar5);
+  uVar2 = QString::fromAscii_helper("AUTOCONF",-1);
+  puVar3 = *(undefined4 **)@ConnUi::ConnectionProperties::AutoProxyValue;
+  *puVar3 = uVar2;
+  __aeabi_atexit(puVar3,uVar6,uVar5);
+  return;
+}
+

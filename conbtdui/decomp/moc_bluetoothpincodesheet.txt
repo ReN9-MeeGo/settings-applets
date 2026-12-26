@@ -1,0 +1,80 @@
+// ===== 4e03c04c ConnUi::BluetoothPinCodeSheet::metaObject() const
+
+/* ConnUi::BluetoothPinCodeSheet::metaObject() const */
+
+int __thiscall
+ConnUi::BluetoothPinCodeSheet::ConnUi__BluetoothPinCodeSheet__metaObject
+          (BluetoothPinCodeSheet *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x1add4 + 0x4e03c064 + @ConnUi::BluetoothPinCodeSheet::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e03c08c ConnUi::BluetoothPinCodeSheet::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::BluetoothPinCodeSheet::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::BluetoothPinCodeSheet::ConnUi__BluetoothPinCodeSheet__qt_metacall
+          (BluetoothPinCodeSheet *this,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar3 = ConnUi::SimpleSheet::qt_metacall();
+  if (iVar3 < 0) {
+    return iVar3;
+  }
+  if (param_2 == 1) {
+    this_00 = (QString *)*param_4;
+    if (iVar3 == 0) {
+      ConnUi__BluetoothPinCodeSheet__pinCode((BluetoothPinCodeSheet *)&local_1c);
+      QString::operator=(this_00,(QString *)&local_1c);
+      if (iVar4 + -1 == 0) {
+        QString::free(local_1c);
+        return -2;
+      }
+    }
+    else if (iVar3 == 1) {
+      QVar2 = (QString)ConnUi__BluetoothPinCodeSheet__isTrusted();
+      *this_00 = QVar2;
+      return -1;
+    }
+  }
+  else if (param_2 == 2) {
+    if (iVar3 == 0) {
+      ConnUi__BluetoothPinCodeSheet__setPinCode(this,(QString *)*param_4);
+    }
+  }
+  else if ((((param_2 != 3) && (param_2 != 4)) && (param_2 != 5)) &&
+          (((param_2 != 6 && (param_2 != 7)) && (param_2 != 8)))) {
+    return iVar3;
+  }
+  return iVar3 + -2;
+}
+
+// ===== 4e03c18c ConnUi::BluetoothPinCodeSheet::qt_metacast(char const*)
+
+/* ConnUi::BluetoothPinCodeSheet::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::BluetoothPinCodeSheet::ConnUi__BluetoothPinCodeSheet__qt_metacast
+          (BluetoothPinCodeSheet *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x1ac94 + 0x4e03c1a4 + "ConnUi::BluetoothPinCodeSheet"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e057148)(this,param_1);
+  return;
+}
+

@@ -1,0 +1,324 @@
+// ===== 00047ab4 non-virtual thunk to ConnUi::EapEditWidget::~EapEditWidget()
+
+/* non-virtual thunk to ConnUi::EapEditWidget::~EapEditWidget() */
+
+void __thiscall
+ConnUi::EapEditWidget::non_virtual_thunk_to_ConnUi__EapEditWidget__D_EapEditWidget
+          (EapEditWidget *this)
+
+{
+  ConnUi__EapEditWidget__D_EapEditWidget(this + -0x10);
+  return;
+}
+
+// ===== 00047abc non-virtual thunk to ConnUi::EapEditWidget::~EapEditWidget()
+
+/* non-virtual thunk to ConnUi::EapEditWidget::~EapEditWidget() */
+
+void __thiscall
+ConnUi::EapEditWidget::non_virtual_thunk_to_ConnUi__EapEditWidget__D_EapEditWidget
+          (EapEditWidget *this)
+
+{
+  ConnUi__EapEditWidget__D_EapEditWidget(this + -8);
+  return;
+}
+
+// ===== 00047ac4 ConnUi::EapEditWidget::~EapEditWidget()
+
+/* ConnUi::EapEditWidget::~EapEditWidget() */
+
+EapEditWidget * __thiscall
+ConnUi::EapEditWidget::ConnUi__EapEditWidget__D_EapEditWidget(EapEditWidget *this)
+
+{
+  
+  iVar1 = *(int *)(0x1bfc0 + 0x47ae0 + @vtable for ConnUi::EapEditWidget);
+  *(int *)(this + 0x10) = iVar1 + 0x19c;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x100;
+  operator_delete(*(void **)(this + 0x20));
+  *(this + 0x20) = 0;
+  ConnUi::SimpleFrame::~SimpleFrame((SimpleFrame *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00047b28 non-virtual thunk to ConnUi::EapEditWidget::~EapEditWidget()
+
+/* non-virtual thunk to ConnUi::EapEditWidget::~EapEditWidget() */
+
+void __thiscall
+ConnUi::EapEditWidget::non_virtual_thunk_to_ConnUi__EapEditWidget__D_EapEditWidget
+          (EapEditWidget *this)
+
+{
+  ConnUi__EapEditWidget__D_EapEditWidget(this + -0x10);
+  return;
+}
+
+// ===== 00047b30 non-virtual thunk to ConnUi::EapEditWidget::~EapEditWidget()
+
+/* non-virtual thunk to ConnUi::EapEditWidget::~EapEditWidget() */
+
+void __thiscall
+ConnUi::EapEditWidget::non_virtual_thunk_to_ConnUi__EapEditWidget__D_EapEditWidget
+          (EapEditWidget *this)
+
+{
+  ConnUi__EapEditWidget__D_EapEditWidget(this + -8);
+  return;
+}
+
+// ===== 00047b38 ConnUi::EapEditWidget::~EapEditWidget()
+
+/* ConnUi::EapEditWidget::~EapEditWidget() */
+
+EapEditWidget * __thiscall
+ConnUi::EapEditWidget::ConnUi__EapEditWidget__D_EapEditWidget(EapEditWidget *this)
+
+{
+  
+  iVar1 = *(int *)(0x1bf4c + 0x47b54 + @vtable for ConnUi::EapEditWidget);
+  *(int *)(this + 0x10) = iVar1 + 0x19c;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x100;
+  operator_delete(*(void **)(this + 0x20));
+  *(this + 0x20) = 0;
+  ConnUi::SimpleFrame::~SimpleFrame((SimpleFrame *)this);
+  return this;
+}
+
+// ===== 00047b94 ConnUi::EapEditWidget::~EapEditWidget()
+
+/* ConnUi::EapEditWidget::~EapEditWidget() */
+
+EapEditWidget * __thiscall
+ConnUi::EapEditWidget::ConnUi__EapEditWidget__D_EapEditWidget(EapEditWidget *this)
+
+{
+  
+  iVar1 = *(int *)(0x1bef0 + 0x47bb0 + @vtable for ConnUi::EapEditWidget);
+  *(int *)(this + 0x10) = iVar1 + 0x19c;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x100;
+  operator_delete(*(void **)(this + 0x20));
+  *(this + 0x20) = 0;
+  ConnUi::SimpleFrame::~SimpleFrame((SimpleFrame *)this);
+  return this;
+}
+
+// ===== 00047bf0 ConnUi::EapEditWidget::initWidget()
+
+/* ConnUi::EapEditWidget::initWidget() */
+
+void __thiscall ConnUi::EapEditWidget::ConnUi__EapEditWidget__initWidget(EapEditWidget *this)
+
+{
+  
+  pMVar3 = operator_new(0x1c);
+  iVar9 = "EAP_use_manual_username";
+  iVar14 = 0x1be84 + 0x47c1c;
+  MWidget::MWidget(pMVar3,(QGraphicsItem *)0x0);
+  this_00 = operator_new(0xc);
+  if (pMVar3 == (MWidget *)0x0) {
+    pQVar11 = (QGraphicsLayoutItem *)0x0;
+  }
+  else {
+    pQVar11 = (QGraphicsLayoutItem *)(pMVar3 + 0x10);
+  }
+  MLayout::MLayout(this_00,pQVar11);
+  iVar2 = @MButton::staticMetaObject;
+  (**(code **)(*(int *)this_00 + 0x38))@dynamic_63968,@dynamic_63968,@dynamic_63968,@dynamic_63968,this_00
+  ;
+  QGraphicsWidget::setLayout((QGraphicsLayout *)pMVar3);
+  pMVar4 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar4,this_00,2);
+  puVar16 = *(undefined4 **)(this + 0x20);
+  puVar16[1] = pMVar4;
+  uVar15 = *puVar16;
+  local_2c[0] = (Data *)QString::fromAscii_helper((iVar14 + iVar9),-1);
+  ConnUi::PropertyEditorManager::createEditor(uVar15,local_2c,1);
+  pQVar5 = (QString *)QMetaObject::cast(*(QObject **)(iVar14 + iVar2));
+  iVar13 = "qtn_conn_manual_user_name";
+  iVar12 = @MButton::switchType;
+  puVar16 = *(undefined4 **)@MButton::switchType;
+  MWidgetController::setViewType(pQVar5);
+  qtTrId(&local_30,iVar14 + iVar13);
+  local_34 = (Data *)*puVar16;
+  pSVar6 = operator_new(0x20);
+  ConnUi::SimpleCheckBoxLabel::SimpleCheckBoxLabel(pSVar6,pQVar5,&local_30,&local_34,0);
+  pcVar17 = *(code **)(*(int *)pQVar5 + 0xac);
+  local_38 = QString("ManualUserNameSwitch");
+  (*pcVar17)(pQVar5);
+  iVar7 = "EAP_manual_username";
+  if (pSVar6 == (SimpleCheckBoxLabel *)0x0) {
+    pSVar6 = (SimpleCheckBoxLabel *)0x0;
+  }
+  else {
+    pSVar6 = pSVar6 + 0x10;
+  }
+  (**(code **)(**(int **)(*(int *)(this + 0x20) + 4) + 0x34))
+            (*(int **)(*(int *)(this + 0x20) + 4),pSVar6);
+  uVar15 = **(undefined4 **)(this + 0x20);
+  local_3c = (Data *)QString::fromAscii_helper((iVar14 + iVar7),-1);
+  ConnUi::PropertyEditorManager::createEditor(uVar15,&local_3c,10);
+  pQVar5 = (QString *)QMetaObject::cast(*(QObject **)@MWidgetController::staticMetaObject);
+  local_40 = QString("CommonSingleInputFieldLabeled");
+  MWidgetController::setStyleName(pQVar5);
+  pcVar17 = *(code **)(*(int *)pQVar5 + 0xac);
+  local_44 = QString("UserNameEdit");
+  (*pcVar17)(pQVar5);
+  qtTrId(&local_48,iVar14 + iVar13);
+  this_01 = operator_new(0x20);
+  ConnUi::SimpleFrame::SimpleFrame(this_01,(QString *)&local_48,(MWidget *)0x0);
+  ConnUi::SimpleFrame::setContent((MWidget *)this_01);
+  pMVar3 = operator_new(0x1c);
+  MWidget::MWidget(pMVar3,(QGraphicsItem *)0x0);
+  *(MWidget **)(*(int *)(this + 0x20) + 8) = pMVar3;
+  pQVar8 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar8,2,0);
+  QGraphicsLayout::setContentsMargins(@dynamic_63968,@dynamic_63968,@dynamic_63968,@dynamic_63968);
+  QGraphicsLinearLayout::setSpacing(@dynamic_63968);
+  QGraphicsWidget::setLayout(*(QGraphicsLayout **)(*(int *)(this + 0x20) + 8));
+  this_02 = operator_new(0x1c);
+  MWidgetController::MWidgetController(this_02,(QGraphicsItem *)0x0);
+  local_4c = QString("CommonLargeSpacer");
+  MWidgetController::setStyleName((QString *)this_02);
+  QGraphicsLinearLayout::insertItem((int)pQVar8,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem((int)pQVar8,(QGraphicsLayoutItem *)0xffffffff);
+  local_50 = (Data *)QString::fromAscii_helper((iVar14 + iVar9),-1);
+  ConnUi::PropertyEditorManager::propertyValue(aQStack_70);
+  iVar9 = QVariant::toBool();
+  QVariant::~QVariant((QVariant *)aQStack_70);
+  if (iVar9 != 0) {
+    piVar10 = *(int **)(*(int *)(this + 0x20) + 4);
+    iVar9 = *(int *)(*(int *)(this + 0x20) + 8);
+    if (iVar9 != 0) {
+      iVar9 = iVar9 + 0x10;
+    }
+    (**(code **)(*piVar10 + 0x34))(piVar10,iVar9);
+  }
+  uVar15 = **(undefined4 **)(this + 0x20);
+  local_54 = QString("TLS_server_authenticates_client_policy_in_client");
+  ConnUi::PropertyEditorManager::createEditor(uVar15,&local_54,1);
+  pQVar5 = (QString *)QMetaObject::cast(*(QObject **)(iVar14 + iVar2));
+  puVar16 = *(undefined4 **)(iVar14 + iVar12);
+  MWidgetController::setViewType(pQVar5);
+  qtTrId(&local_58,"qtn_conn_require_client_auth");
+  local_5c = (Data *)*puVar16;
+  pSVar6 = operator_new(0x20);
+  ConnUi::SimpleCheckBoxLabel::SimpleCheckBoxLabel(pSVar6,pQVar5,&local_58,&local_5c,0);
+  pcVar17 = *(code **)(*(int *)pQVar5 + 0xac);
+  local_60 = QString("RequireAuthenticationSwitch");
+  (*pcVar17)(pQVar5);
+  if (pSVar6 == (SimpleCheckBoxLabel *)0x0) {
+    pSVar6 = (SimpleCheckBoxLabel *)0x0;
+  }
+  else {
+    pSVar6 = pSVar6 + 0x10;
+  }
+  (**(code **)(**(int **)(*(int *)(this + 0x20) + 4) + 0x34))
+            (*(int **)(*(int *)(this + 0x20) + 4),pSVar6);
+  ConnUi::SimpleFrame::setContent((MWidget *)this);
+  return;
+}
+
+// ===== 0004830c ConnUi::EapEditWidget::EapEditWidget(ConnUi::PropertyEditorManager*, MWidget*)
+
+/* ConnUi::EapEditWidget::EapEditWidget(ConnUi::PropertyEditorManager*, MWidget*) */
+
+EapEditWidget * __thiscall
+ConnUi::EapEditWidget::ConnUi__EapEditWidget__EapEditWidget
+          (EapEditWidget *this,PropertyEditorManager *param_1,MWidget *param_2)
+
+{
+  
+  iVar4 = 0x1b770 + 0x48330;
+  qtTrId(local_24,"qtn_conn_wpa_eap");
+  ConnUi::SimpleFrame::SimpleFrame((SimpleFrame *)this,(QString *)local_24,param_2);
+  iVar3 = *(int *)@vtable for ConnUi::EapEditWidget;
+  *(int *)(this + 8) = iVar3 + 0x100;
+  *(int *)(this + 0x10) = iVar3 + 0x19c;
+  *(int *)this = iVar3 + 8;
+  puVar2 = operator_new(0xc);
+  *puVar2 = param_1;
+  puVar2[1] = 0;
+  puVar2[2] = 0;
+  *(undefined4 **)(this + 0x20) = puVar2;
+  ConnUi::PropertyEditorManager::setButtonGroupLimit((int)param_1);
+  connect(**(undefined4 **)(this + 0x20),"2propertyChanged(QString)",this,"1propertyChanged(QString)",0);
+  ConnUi__EapEditWidget__initWidget(this);
+  return this;
+}
+
+// ===== 00048414 ConnUi::EapEditWidget::EapEditWidget(ConnUi::PropertyEditorManager*, MWidget*)
+
+/* ConnUi::EapEditWidget::EapEditWidget(ConnUi::PropertyEditorManager*, MWidget*) */
+
+EapEditWidget * __thiscall
+ConnUi::EapEditWidget::ConnUi__EapEditWidget__EapEditWidget
+          (EapEditWidget *this,PropertyEditorManager *param_1,MWidget *param_2)
+
+{
+  
+  iVar4 = 0x1b668 + 0x48438;
+  qtTrId(local_24,"qtn_conn_wpa_eap");
+  ConnUi::SimpleFrame::SimpleFrame((SimpleFrame *)this,(QString *)local_24,param_2);
+  iVar3 = *(int *)@vtable for ConnUi::EapEditWidget;
+  *(int *)(this + 8) = iVar3 + 0x100;
+  *(int *)(this + 0x10) = iVar3 + 0x19c;
+  *(int *)this = iVar3 + 8;
+  puVar2 = operator_new(0xc);
+  *puVar2 = param_1;
+  puVar2[1] = 0;
+  puVar2[2] = 0;
+  *(undefined4 **)(this + 0x20) = puVar2;
+  ConnUi::PropertyEditorManager::setButtonGroupLimit((int)param_1);
+  connect(**(undefined4 **)(this + 0x20),"2propertyChanged(QString)",this,"1propertyChanged(QString)",0);
+  ConnUi__EapEditWidget__initWidget(this);
+  return this;
+}
+
+// ===== 0004851c ConnUi::EapEditWidget::propertyChanged(QString const&)
+
+/* ConnUi::EapEditWidget::propertyChanged(QString const&) */
+
+void __thiscall
+ConnUi::EapEditWidget::ConnUi__EapEditWidget__propertyChanged(EapEditWidget *this,QString *param_1)
+
+{
+  
+  iVar3 = "EAP_use_manual_username";
+  iVar6 = 0x1b564 + 0x4853c;
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_2c = "EAP_use_manual_username";
+    iVar2 = QString::operator==(param_1,(QLatin1String *)&local_2c);
+  }
+  else {
+    QString::fromAscii(&local_28,"EAP_use_manual_username");
+    iVar2 = QString::operator==(param_1,(QString *)&local_28);
+  }
+  if (iVar2 != 0) {
+    local_24 = (Data *)QString::fromAscii_helper((iVar6 + iVar3),-1);
+    ConnUi::PropertyEditorManager::propertyValue(aQStack_40);
+    iVar3 = QVariant::toBool();
+    QVariant::~QVariant((QVariant *)aQStack_40);
+    if (iVar3 == 0) {
+      MAbstractLayoutPolicy::removeItem(*(QGraphicsLayoutItem **)(*(int *)(this + 0x20) + 4));
+    }
+    else {
+      iVar3 = MAbstractLayoutPolicy::indexOf(*(QGraphicsLayoutItem **)(*(int *)(this + 0x20) + 4));
+      if (iVar3 < 0) {
+        piVar4 = *(int **)(*(int *)(this + 0x20) + 4);
+        iVar3 = *(int *)(*(int *)(this + 0x20) + 8);
+        if (iVar3 != 0) {
+          iVar3 = iVar3 + 0x10;
+        }
+        (**(code **)(*piVar4 + 0x30))(piVar4,1,iVar3);
+      }
+    }
+  }
+  return;
+}
+

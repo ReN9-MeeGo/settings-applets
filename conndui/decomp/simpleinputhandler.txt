@@ -1,0 +1,917 @@
+// ===== 4e1bcef0 ConnUi::SimpleInputHandler::~SimpleInputHandler()
+
+/* ConnUi::SimpleInputHandler::~SimpleInputHandler() */
+
+SimpleInputHandler * __thiscall
+ConnUi::SimpleInputHandler::ConnUi__SimpleInputHandler__D_SimpleInputHandler
+          (SimpleInputHandler *this)
+
+{
+  *(int *)this = *(int *)(0x13904 + 0x4e1bcf04 + @vtable for ConnUi::SimpleInputHandler) + 8;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4e1bcf28 ConnUi::SimpleInputHandler::~SimpleInputHandler()
+
+/* ConnUi::SimpleInputHandler::~SimpleInputHandler() */
+
+SimpleInputHandler * __thiscall
+ConnUi::SimpleInputHandler::ConnUi__SimpleInputHandler__D_SimpleInputHandler
+          (SimpleInputHandler *this)
+
+{
+  *(int *)this = *(int *)(0x138cc + 0x4e1bcf3c + @vtable for ConnUi::SimpleInputHandler) + 8;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4e1bcf60 ConnUi::SimpleInputHandler::~SimpleInputHandler()
+
+/* ConnUi::SimpleInputHandler::~SimpleInputHandler() */
+
+SimpleInputHandler * __thiscall
+ConnUi::SimpleInputHandler::ConnUi__SimpleInputHandler__D_SimpleInputHandler
+          (SimpleInputHandler *this)
+
+{
+  *(int *)this = *(int *)(0x13894 + 0x4e1bcf74 + @vtable for ConnUi::SimpleInputHandler) + 8;
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4e1bcfa0 FUN_4e1bcfa0
+
+QObject ** FUN_4e1bcfa0(QObject **param_1,int param_2)
+
+{
+  
+  iVar5 = 0x13844 + 0x4e1bcfc4;
+  if (*(int *)(*(int *)(param_2 + 0x14) + 0xc) == *(int *)(*(int *)(param_2 + 0x14) + 8)) {
+    qWarning("SheetInputHandlerPrivate::textEditPointerForObject() without text edits!");
+    *param_1 = (QObject *)0x0;
+  }
+  else {
+    local_24[0] = (QObject *)QMetaObject::cast(*(QObject **)@MTextEdit::staticMetaObject);
+    if (local_24[0] == (QObject *)0x0) {
+      qWarning("SheetInputHandlerPrivate::textEditPointerForObject() non-text edit object!");
+      *param_1 = (QObject *)0x0;
+    }
+    else {
+      QMetaObject::addGuard(local_24);
+      iVar1 = *(int *)(param_2 + 0x14);
+      puVar3 = (iVar1 + (*(int *)(iVar1 + 0xc) + 4) * 4);
+      puVar6 = (iVar1 + *(int *)(iVar1 + 8) * 4 + 0x14);
+      puVar4 = puVar3 + 1;
+      if (((int)puVar4 - (int)puVar6 & 4U) == 0) goto LAB_4e1bd028;
+      pQVar2 = *(QObject **)*puVar3;
+      puVar4 = puVar3;
+      while (pQVar2 != local_24[0]) {
+LAB_4e1bd028:
+        if (puVar6 == puVar4) {
+          qWarning("SheetInputHandlerPrivate::textEditPointerForObject() non recorded text edit!");
+          *param_1 = (QObject *)0x0;
+          goto LAB_4e1bd064;
+        }
+        if (*(QObject **)puVar4[-1] == local_24[0]) break;
+        puVar4 = puVar4 + -2;
+        pQVar2 = *(QObject **)*puVar4;
+      }
+      *param_1 = local_24[0];
+      QMetaObject::addGuard(param_1);
+LAB_4e1bd064:
+      QMetaObject::removeGuard(local_24);
+    }
+  }
+  return param_1;
+}
+
+// ===== 4e1bd0e8 FUN_4e1bd0e8
+
+undefined4 FUN_4e1bd0e8(int param_1)
+
+{
+  
+  iVar3 = 0x13700 + 0x4e1bd108;
+  if ((*(int *)(param_1 + 0xc) == 0) || (iVar1 = MSheet::headerWidget(), iVar1 == 0)) {
+    return 0;
+  }
+  MSheet::headerWidget();
+  iVar1 = QMetaObject::cast(*(QObject **)@MBasicSheetHeader::staticMetaObject);
+  if (iVar1 == 0) {
+    qWarning("SheetInputHandlerPrivate::getPositiveAction() unable to handle sheet header, which is not MBasicSheetHeader!");
+    return 0;
+  }
+  uVar2 = MBasicSheetHeader::positiveAction();
+  return uVar2;
+}
+
+// ===== 4e1bd164 ConnUi::SimpleInputHandlerPrivate::~SimpleInputHandlerPrivate()
+
+QObject * ConnUi__SimpleInputHandlerPrivate__D_SimpleInputHandlerPrivate(QObject *param_1)
+
+{
+  
+  *(int *)param_1 = *(int *)(0x13690 + 0x4e1bd178 + @data_rel_ro_4e1d0680) + 8;
+  iVar1 = MInputMethodState::instance();
+  MInputMethodState::unregisterAttributeExtension(iVar1);
+  *(param_1 + 0x18) = 0xffffffff;
+  FUN_4e1bea6c(param_1 + 0x14);
+  QObject::~QObject(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 4e1bd1c4 ConnUi::SimpleInputHandlerPrivate::~SimpleInputHandlerPrivate()
+
+QObject * ConnUi__SimpleInputHandlerPrivate__D_SimpleInputHandlerPrivate(QObject *param_1)
+
+{
+  
+  *(int *)param_1 = *(int *)(0x13630 + 0x4e1bd1d8 + @data_rel_ro_4e1d0680) + 8;
+  iVar1 = MInputMethodState::instance();
+  MInputMethodState::unregisterAttributeExtension(iVar1);
+  *(param_1 + 0x18) = 0xffffffff;
+  FUN_4e1bea6c(param_1 + 0x14);
+  QObject::~QObject(param_1);
+  return param_1;
+}
+
+// ===== 4e1bd21c FUN_4e1bd21c
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+QObject * FUN_4e1bd21c(QObject *param_1)
+
+{
+  
+  *(int *)param_1 = *(int *)&0xe28db00c + _UNK_4e1bd270 + _UNK_4e1bd26c + 8;
+  iVar1 = MInputMethodState::instance();
+  MInputMethodState::unregisterAttributeExtension(iVar1);
+  *(param_1 + 0x18) = 0xffffffff;
+  FUN_4e1bea6c(param_1 + 0x14);
+  QObject::~QObject(param_1);
+  return param_1;
+}
+
+// ===== 4e1bd274 FUN_4e1bd274
+
+void FUN_4e1bd274(int param_1,int param_2)
+
+{
+  
+  iVar2 = 0x13570 + 0x4e1bd298;
+  if (**(int **)(param_1 + 0x14) != 1) {
+    FUN_4e1beab0(param_1 + 0x14);
+  }
+  if ((param_2 ==
+       **(int **)(*(int *)(param_1 + 0x14) + (*(int *)(*(int *)(param_1 + 0x14) + 0xc) + 4) * 4)) &&
+     (iVar3 = FUN_4e1bd0e8(param_1), iVar3 != 0)) {
+    iVar3 = QAction::isEnabled();
+  }
+  else {
+    iVar3 = 1;
+  }
+  iVar1 = MTextEdit::validator();
+  if (iVar1 != 0) {
+    iVar1 = MTextEdit::hasAcceptableInput();
+    bVar5 = false;
+    if (iVar1 == 0) goto LAB_4e1bd2e8;
+  }
+  bVar5 = true;
+LAB_4e1bd2e8:
+  if (iVar3 == 0) {
+    bVar5 = false;
+  }
+  iVar3 = MInputMethodState::instance();
+  pQVar4 = *(QString **)(param_1 + 0x18);
+  local_24[0] = QString("/keys");
+  local_28 = QString("actionKey");
+  local_2c = QString("enabled");
+  QVariant::QVariant(aQStack_40,bVar5);
+  MInputMethodState::setExtendedAttribute
+            (iVar3,pQVar4,(QString *)local_24,(QString *)&local_28,(QVariant *)&local_2c);
+  QVariant::~QVariant(aQStack_40);
+  return;
+}
+
+// ===== 4e1bd424 ConnUi::SimpleInputHandlerPrivate::textEditTextChanged()
+
+void ConnUi__SimpleInputHandlerPrivate__textEditTextChanged(undefined4 param_1)
+
+{
+  
+  uVar1 = QObject::sender();
+  iVar2 = 0x133bc + 0x4e1bd44c;
+  FUN_4e1bcfa0(local_1c,param_1,uVar1);
+  if (local_1c[0] == (QObject *)0x0) {
+    qWarning("SheetInputHandlerPrivate::textEditTextChanged() unknown sender!");
+    QMetaObject::removeGuard(local_1c);
+  }
+  else {
+    FUN_4e1bd274(param_1);
+    QMetaObject::removeGuard(local_1c);
+  }
+  return;
+}
+
+// ===== 4e1bd498 ConnUi::SimpleInputHandlerPrivate::textEditReturnPressed()
+
+void ConnUi__SimpleInputHandlerPrivate__textEditReturnPressed(int param_1)
+
+{
+  
+  uVar1 = QObject::sender();
+  iVar4 = 0x13348 + 0x4e1bd4c0;
+  FUN_4e1bcfa0(&local_1c,param_1,uVar1);
+  if (local_1c == (QObject *)0x0) {
+    qWarning("SheetInputHandlerPrivate::textEditReturnPressed() unknown sender!");
+  }
+  else {
+    iVar4 = *(int *)(param_1 + 0x14);
+    iVar7 = *(int *)(iVar4 + 8);
+    iVar5 = *(int *)(iVar4 + 0xc) - iVar7;
+    if (0 < iVar5) {
+      puVar3 = (iVar4 + iVar7 * 4 + 0x10);
+      puVar6 = (iVar4 + *(int *)(iVar4 + 0xc) * 4 + 0x14);
+      if (((int)puVar6 - (int)puVar3 & 4U) != 0) goto LAB_4e1bd518;
+      do {
+        puVar3 = puVar3 + 1;
+        if (*(QObject **)*puVar3 == local_1c) break;
+LAB_4e1bd518:
+        puVar3 = puVar3 + 1;
+        if (puVar6 == puVar3) {
+          iVar7 = 0;
+          goto LAB_4e1bd550;
+        }
+      } while (*(QObject **)*puVar3 != local_1c);
+      iVar7 = ((int)puVar3 - (iVar4 + iVar7 * 4 + 0x14) >> 2) + 1;
+      if (iVar7 < iVar5) {
+LAB_4e1bd550:
+        do {
+          if (**(int **)(param_1 + 0x14) != 1) {
+            FUN_4e1beab0(param_1 + 0x14);
+            iVar4 = *(int *)(param_1 + 0x14);
+          }
+          iVar5 = *(int *)(iVar4 + 8);
+          ppQVar2 = *(QObject ***)(iVar4 + (iVar5 + iVar7) * 4 + 0x14);
+          if &local_1c != ppQVar2 {
+            QMetaObject::changeGuard(&local_1c,*ppQVar2);
+            iVar4 = *(int *)(param_1 + 0x14);
+            iVar5 = *(int *)(iVar4 + 8);
+          }
+          if (local_1c != (QObject *)0x0) {
+            if (iVar7 < *(int *)(iVar4 + 0xc) - *(int *)(iVar4 + 8)) {
+              QGraphicsItem::setFocus(local_1c + 8,7);
+              goto LAB_4e1bd5c8;
+            }
+            break;
+          }
+          iVar7 = iVar7 + 1;
+        } while (iVar7 < *(int *)(iVar4 + 0xc) - iVar5);
+      }
+    }
+    iVar4 = FUN_4e1bd0e8(param_1);
+    if (iVar4 == 0) {
+      MInputMethodState::closeSoftwareInputPanel();
+      if (local_1c != (QObject *)0x0) {
+        QGraphicsItem::clearFocus();
+      }
+    }
+    else {
+      QAction::activate(iVar4,0);
+    }
+  }
+LAB_4e1bd5c8:
+  QMetaObject::removeGuard(&local_1c);
+  return;
+}
+
+// ===== 4e1bd644 FUN_4e1bd644
+
+int FUN_4e1bd644(int *param_1,int param_2)
+
+{
+  
+  iVar6 = *param_1 + *(int *)(*param_1 + 8) * 4;
+  local_2c[0] = param_2;
+  piVar2 = (int *)QListData::detach_grow(param_1,(int)local_2c);
+  iVar5 = *param_1;
+  puVar7 = (iVar6 + 0x14);
+  iVar4 = *(int *)(iVar5 + 8) + 4;
+  iVar8 = iVar5 + iVar4 * 4;
+  puVar9 = (iVar8 + 4);
+  iVar11 = local_2c[0] * 4;
+  puVar10 = puVar9 + local_2c[0];
+  if (puVar9 != puVar10) {
+    iVar11 = 4;
+    ppQVar3 = operator_new(4);
+    *ppQVar3 = *(QObject **)*puVar7;
+    QMetaObject::addGuard(ppQVar3);
+    *puVar9 = ppQVar3;
+    if (puVar10 != (iVar8 + 8)) {
+      if (((int)puVar10 + (-4 - (int)puVar9) & 7U) >> 2 != 0) {
+        iVar11 = 8;
+        ppQVar3 = operator_new(4);
+        *ppQVar3 = (QObject *)**(undefined4 **)(iVar6 + 0x18);
+        QMetaObject::addGuard(ppQVar3);
+        *(QObject ***)(iVar8 + 8) = ppQVar3;
+        if (puVar10 == (iVar8 + 0xc)) goto LAB_4e1bd77c;
+      }
+      do {
+        iVar4 = iVar11 + 4;
+        ppQVar3 = operator_new(4);
+        *ppQVar3 = (QObject *)**(undefined4 **)((int)puVar7 + iVar11);
+        QMetaObject::addGuard(ppQVar3);
+        *(QObject ***)((int)puVar9 + iVar11) = ppQVar3;
+        iVar11 = iVar11 + 8;
+        ppQVar3 = operator_new(4);
+        *ppQVar3 = (QObject *)**(undefined4 **)((int)puVar7 + iVar4);
+        QMetaObject::addGuard(ppQVar3);
+        *(QObject ***)((int)puVar9 + iVar4) = ppQVar3;
+      } while (puVar10 != (iVar11 + (int)puVar9));
+    }
+LAB_4e1bd77c:
+    iVar5 = *param_1;
+    iVar11 = local_2c[0] << 2;
+    iVar4 = *(int *)(iVar5 + 8) + 4;
+  }
+  iVar4 = iVar5 + iVar4 * 4 + local_2c[0] * 4;
+  puVar9 = (iVar4 + 8);
+  puVar10 = (iVar5 + *(int *)(iVar5 + 0xc) * 4 + 0x14);
+  if (puVar9 != puVar10) {
+    puVar7 = ((int)puVar7 + iVar11);
+    ppQVar3 = operator_new(4);
+    iVar11 = 4;
+    *ppQVar3 = *(QObject **)*puVar7;
+    QMetaObject::addGuard(ppQVar3);
+    *puVar9 = ppQVar3;
+    if (puVar10 != (iVar4 + 0xc)) {
+      if (((int)puVar10 + (-4 - (int)puVar9) & 7U) >> 2 != 0) {
+        iVar11 = 8;
+        ppQVar3 = operator_new(4);
+        *ppQVar3 = *(QObject **)puVar7[1];
+        QMetaObject::addGuard(ppQVar3);
+        *(QObject ***)(iVar4 + 0xc) = ppQVar3;
+        if (puVar10 == (iVar4 + 0x10)) goto LAB_4e1bd88c;
+      }
+      do {
+        iVar4 = iVar11 + 4;
+        ppQVar3 = operator_new(4);
+        *ppQVar3 = (QObject *)**(undefined4 **)((int)puVar7 + iVar11);
+        QMetaObject::addGuard(ppQVar3);
+        *(QObject ***)((int)puVar9 + iVar11) = ppQVar3;
+        iVar11 = iVar11 + 8;
+        ppQVar3 = operator_new(4);
+        *ppQVar3 = (QObject *)**(undefined4 **)((int)puVar7 + iVar4);
+        QMetaObject::addGuard(ppQVar3);
+        *(QObject ***)((int)puVar9 + iVar4) = ppQVar3;
+      } while (puVar10 != (iVar11 + (int)puVar9));
+    }
+  }
+LAB_4e1bd88c:
+  if (iVar11 + -1 == 0) {
+    FUN_4e1be980(param_1,piVar2);
+  }
+  return *param_1 + *(int *)(*param_1 + 8) * 4 + 0x14 + local_2c[0] * 4;
+}
+
+// ===== 4e1bd8d4 ConnUi::SimpleInputHandlerPrivate::textEditGainedFocus()
+
+void ConnUi__SimpleInputHandlerPrivate__textEditGainedFocus(int param_1)
+
+{
+  
+  uVar3 = QObject::sender();
+  iVar5 = 0x12f0c + 0x4e1bd8fc;
+  FUN_4e1bcfa0(local_2c,param_1,uVar3);
+  if (local_2c[0] == (QObject *)0x0) {
+    qWarning("SheetInputHandlerPrivate::textEditGainedFocus() unknown sender!");
+    QMetaObject::removeGuard(local_2c);
+  }
+  else {
+    local_30 = QString("");
+    if (**(int **)(param_1 + 0x14) != 1) {
+      FUN_4e1beab0(param_1 + 0x14);
+    }
+    if (local_2c[0] ==
+        (QObject *)
+        **(int **)(*(int *)(param_1 + 0x14) + (*(int *)(*(int *)(param_1 + 0x14) + 0xc) + 4) * 4)) {
+      iVar7 = FUN_4e1bd0e8(param_1);
+      if (iVar7 == 0) {
+        qtTrId(&local_38,"qtn_comm_command_done");
+        QString::operator=((QString *)&local_30,(QString *)&local_38);
+      }
+      else {
+        QAction::text();
+        QString::operator=((QString *)&local_30,(QString *)&local_34);
+      }
+    }
+    else {
+      qtTrId(&local_3c,"qtn_comm_next");
+      QString::operator=((QString *)&local_30,(QString *)&local_3c);
+    }
+    iVar4 = MInputMethodState::instance();
+    iVar2 = "actionKey";
+    iVar7 = "/keys";
+    pQVar6 = *(QString **)(param_1 + 0x18);
+    local_40 = QString("/keys");
+    local_44 = (Data *)QString::fromAscii_helper((iVar5 + iVar2),-1);
+    local_48 = QString("label");
+    QVariant::QVariant(aQStack_68,(QString *)&local_30);
+    MInputMethodState::setExtendedAttribute
+              (iVar4,pQVar6,(QString *)&local_40,(QString *)&local_44,(QVariant *)&local_48);
+    QVariant::~QVariant(aQStack_68);
+    iVar4 = MInputMethodState::instance();
+    pQVar6 = *(QString **)(param_1 + 0x18);
+    local_4c = (Data *)QString::fromAscii_helper((iVar5 + iVar7),-1);
+    local_50 = (Data *)QString::fromAscii_helper((iVar5 + iVar2),-1);
+    local_54 = QString("highlighted");
+    QVariant::QVariant(aQStack_78,true);
+    MInputMethodState::setExtendedAttribute
+              (iVar4,pQVar6,(QString *)&local_4c,(QString *)&local_50,(QVariant *)&local_54);
+    QVariant::~QVariant(aQStack_78);
+    FUN_4e1bd274(param_1,local_2c[0]);
+    QMetaObject::removeGuard(local_2c);
+  }
+  return;
+}
+
+// ===== 4e1bdcd4 FUN_4e1bdcd4
+
+void FUN_4e1bdcd4(QObject *param_1,int param_2)
+
+{
+  
+  iVar8 = 0x12b10 + 0x4e1bdcf8;
+  if (param_2 == 0) {
+    return;
+  }
+  QGraphicsItem::childItems();
+  piVar2 = local_34;
+  local_5c = local_34;
+  if ((*(byte *)(local_34 + 4) & 1) == 0) {
+    iVar11 = local_34[2];
+    piVar6 = (int *)QListData::detach((int)&local_5c);
+    __dest = local_5c + local_5c[2] + 5;
+    if ((piVar2 + iVar11 + 5 != __dest) &&
+       (uVar7 = (int)local_5c + ((local_5c[3] * 4 + 0x14) - (int)__dest), 3 < (int)uVar7)) {
+      memcpy(__dest,piVar2 + iVar11 + 5,uVar7 & 0xfffffffc);
+    }
+    if ((iVar11 + -1 == 0) && (*piVar6 == 0)) {
+      qFree(piVar6);
+    }
+  }
+  local_58 = 0;
+  local_54 = local_5c + local_5c[2] + 5;
+  local_50 = local_5c + local_5c[3] + 5;
+  if (local_34 != (int *)0x0) {
+    if ((iVar11 + -1 == 0) && (*local_34 == 0)) {
+      qFree(local_34);
+      if (local_58 != 0) goto LAB_4e1bde40;
+    }
+  }
+  iVar11 = @MTextEdit::staticMetaObject;
+  if (local_54 != local_50) {
+    pQVar9 = param_1 + 0x14;
+    do {
+      iVar10 = *local_54;
+      QGraphicsItem::toGraphicsObject();
+      pQVar3 = (QObject *)QMetaObject::cast(*(QObject **)(iVar8 + iVar11));
+      if (pQVar3 == (QObject *)0x0) {
+        FUN_4e1bdcd4(param_1,iVar10);
+      }
+      else {
+        iVar10 = QGraphicsItem::isVisible();
+        if (iVar10 != 0) {
+          QObject::disconnect(pQVar3,0x0,param_1,0x0);
+          MTextEdit::attachToolbar((int)pQVar3);
+          uVar13 = local_4c;
+          if (0 < *(int *)(*(int *)(param_1 + 0x14) + 0xc) - *(int *)(*(int *)(param_1 + 0x14) + 8))
+          {
+            iVar10 = 0;
+            do {
+              local_4c = uVar13;
+              uVar12 = QGraphicsItem::scenePos();
+              local_44 = uVar12;
+              uVar13 = QGraphicsItem::scenePos();
+              if (((float)uVar12 < (float)uVar13) ||
+                 (((float)uVar12 == (float)uVar13 &&
+                  (local_44._4_4_ < (float)((ulonglong)uVar13 >> 0x20))))) {
+                local_38 = pQVar3;
+                local_4c = uVar13;
+                QMetaObject::addGuard(&local_38);
+                if (**(int **)(param_1 + 0x14) == 1) {
+                  puVar4 = QListData::insert((int)pQVar9);
+                }
+                else {
+                  puVar4 = FUN_4e1bd644(pQVar9,iVar10);
+                }
+                ppQVar5 = operator_new(4);
+                *ppQVar5 = local_38;
+                QMetaObject::addGuard(ppQVar5);
+                *puVar4 = ppQVar5;
+                QMetaObject::removeGuard(&local_38);
+                goto LAB_4e1bde28;
+              }
+              iVar10 = iVar10 + 1;
+            } while (iVar10 < *(int *)(*(int *)(param_1 + 0x14) + 0xc) -
+                              *(int *)(*(int *)(param_1 + 0x14) + 8));
+          }
+          local_3c = pQVar3;
+          local_4c = uVar13;
+          QMetaObject::addGuard(&local_3c);
+          if (**(int **)(param_1 + 0x14) == 1) {
+            puVar4 = QListData::append();
+          }
+          else {
+            puVar4 = FUN_4e1bd644(pQVar9,0x7fffffff);
+          }
+          ppQVar5 = operator_new(4);
+          *ppQVar5 = local_3c;
+          QMetaObject::addGuard(ppQVar5);
+          *puVar4 = ppQVar5;
+          QMetaObject::removeGuard(&local_3c);
+        }
+      }
+LAB_4e1bde28:
+      local_54 = local_54 + 1;
+    } while ((local_58 == 0) && (local_54 != local_50));
+  }
+LAB_4e1bde40:
+  if (local_5c != (int *)0x0) {
+    if ((iVar8 + -1 == 0) && (*local_5c == 0)) {
+      qFree(local_5c);
+    }
+  }
+  return;
+}
+
+// ===== 4e1be0d4 ConnUi::SimpleInputHandlerPrivate::createTextEditList()
+
+void ConnUi__SimpleInputHandlerPrivate__createTextEditList(QObject *param_1)
+
+{
+  
+  iVar9 = 0x12714 + 0x4e1be0f4;
+  QTimer::stop();
+  if ((*(int *)(param_1 + 0x10) != 0) && (iVar2 = QGraphicsItem::scene(), iVar2 != 0)) {
+    uVar3 = QGraphicsItem::scene();
+    connect(uVar3,"2changed(QList<QRectF>)",*(param_1 + 0x1c),"1start()"
+                     ,0x80);
+  }
+  pQVar5 = param_1 + 0x14;
+  piVar7 = *(int **)@QListData::shared_null;
+  iVar12 = *(int *)(*(int *)pQVar5 + 8);
+  iVar2 = *(int *)(*(int *)pQVar5 + 0xc);
+  local_34 = piVar7;
+  if (*(int **)(param_1 + 0x14) != piVar7) {
+    piVar6 = *(int **)(param_1 + 0x14);
+    if (iVar4 + -1 == 0) {
+      FUN_4e1be980(pQVar5,*(param_1 + 0x14));
+    }
+    *(int **)(param_1 + 0x14) = piVar7;
+    if ((*(byte *)(piVar7 + 4) & 1) == 0) {
+      FUN_4e1beab0(pQVar5);
+    }
+  }
+  FUN_4e1bea6c(&local_34);
+  if ((*(int *)(param_1 + 0xc) == 0) || (iVar4 = MSheet::centralWidget(), iVar4 == 0)) {
+    if (*(QObject **)(param_1 + 0x10) == (QObject *)0x0) goto LAB_4e1be20c;
+    QObject::disconnect(*(QObject **)(param_1 + 0x10),0x0,param_1,
+                        "1createTextEditList()");
+    iVar4 = *(int *)(param_1 + 0x10);
+    if (iVar4 != 0) {
+      iVar4 = iVar4 + 8;
+    }
+  }
+  else {
+    iVar4 = MSheet::centralWidget();
+    if (iVar4 == 0) {
+      iVar4 = 0;
+    }
+    else {
+      iVar4 = iVar4 + 8;
+    }
+  }
+  FUN_4e1bdcd4(param_1,iVar4);
+LAB_4e1be20c:
+  local_44 = *(int **)(param_1 + 0x14);
+  if ((*(byte *)(local_44 + 4) & 1) == 0) {
+    FUN_4e1beab0(&local_44);
+  }
+  iVar4 = "2textChanged()";
+  local_40 = 0;
+  local_3c = local_44 + local_44[2] + 5;
+  local_38 = local_44 + local_44[3] + 5;
+  if (local_3c != local_38) {
+    iVar13 = "2returnPressed()";
+    iVar11 = "1textEditReturnPressed()";
+    iVar10 = "2gainedFocus(Qt::FocusReason)";
+    iVar8 = "1textEditGainedFocus()";
+    do {
+      local_40 = 0;
+      local_2c[0] = *(QObject **)*local_3c;
+      QMetaObject::addGuard(local_2c);
+      if (local_2c[0] != (QObject *)0x0) {
+        connect(local_2c[0],iVar13,param_1,iVar11,0);
+        connect(local_2c[0],iVar10,param_1,iVar8,0);
+        connect(local_2c[0],iVar9 + iVar4,param_1,"1textEditTextChanged()",0);
+      }
+      local_40 = local_40 + -1;
+      QMetaObject::removeGuard(local_2c);
+      local_40 = local_40 + 1;
+      local_3c = local_3c + 1;
+    } while ((local_40 == 0) && (local_3c != local_38));
+  }
+  FUN_4e1bea6c(&local_44);
+  if (iVar2 == iVar12) {
+    piVar7 = *(int **)(param_1 + 0x14);
+    iVar9 = piVar7[2];
+    if (piVar7[3] != iVar9) {
+      if (*piVar7 != 1) {
+        FUN_4e1beab0(pQVar5);
+        piVar7 = *(int **)(param_1 + 0x14);
+        iVar9 = piVar7[2];
+      }
+      if (*(int *)piVar7[iVar9 + 5] != 0) {
+        if (**(int **)(param_1 + 0x14) != 1) {
+          FUN_4e1beab0(pQVar5);
+        }
+        MTextEdit::text();
+        iVar9 = *(int *)(local_30 + 8);
+        if (iVar9 == 0) {
+          if (**(int **)(param_1 + 0x14) != 1) {
+            FUN_4e1beab0(pQVar5);
+          }
+          QGraphicsItem::setFocus
+                    (**(int **)(*(int *)(param_1 + 0x14) +
+                                *(int *)(*(int *)(param_1 + 0x14) + 8) * 4 + 0x14) + 8,7);
+        }
+      }
+    }
+  }
+  return;
+}
+
+// ===== 4e1be4e0 FUN_4e1be4e0
+
+QObject * FUN_4e1be4e0(QObject *param_1,QObject *param_2,undefined4 param_3)
+
+{
+  
+  iVar8 = 0x122fc;
+  QObject::QObject(param_1,param_2);
+  iVar4 = @data_rel_ro_4e1d0680;
+  iVar8 = iVar8 + 0x4e1be50c;
+  *(QObject **)(param_1 + 8) = param_2;
+  pQVar2 = *(QObject **)@MSheet::staticMetaObject;
+  *(int *)param_1 = *(int *)(iVar8 + iVar4) + 8;
+  uVar3 = QMetaObject::cast(pQVar2);
+  iVar4 = @QListData::shared_null;
+  *(param_1 + 0x10) = param_3;
+  piVar10 = *(int **)(iVar8 + iVar4);
+  *(int **)(param_1 + 0x14) = piVar10;
+  *(param_1 + 0xc) = uVar3;
+  iVar4 = @MSceneWindow::staticMetaObject;
+  *(param_1 + 0x18) = 0xffffffff;
+  iVar4 = QMetaObject::cast(*(QObject **)(iVar8 + iVar4));
+  if (iVar4 == 0) {
+    iVar4 = QMetaObject::cast(*(QObject **)@MWidget::staticMetaObject);
+    if ((iVar4 != 0) && (iVar5 = MWidget::isOnDisplay(), iVar9 = "1createTextEditList()", iVar5 == 0)) {
+      connect(iVar4,"2displayEntered()",param_1,"1createTextEditList()",0);
+      goto LAB_4e1be5a0;
+    }
+  }
+  else {
+    iVar5 = MSceneWindow::sceneWindowState();
+    iVar9 = "1createTextEditList()";
+    if (iVar5 != 1) {
+      connect(iVar4,"2appeared()",param_1,"1createTextEditList()",0);
+      goto LAB_4e1be5a0;
+    }
+  }
+  iVar9 = "1createTextEditList()";
+  ConnUi__SimpleInputHandlerPrivate__createTextEditList(param_1);
+LAB_4e1be5a0:
+  pQVar6 = (QString *)MInputMethodState::instance();
+  pDVar7 = *(Data **)@QString::shared_null;
+  uVar3 = MInputMethodState::registerAttributeExtension(pQVar6);
+  *(param_1 + 0x18) = uVar3;
+  this = operator_new(0x18);
+  QTimer::QTimer(this,param_1);
+  *(QTimer **)(param_1 + 0x1c) = this;
+  this[0x14] = (QTimer)((byte)this[0x14] | 1);
+  QTimer::setInterval((int)this);
+  connect(*(param_1 + 0x1c),"2timeout()",param_1,iVar8 + iVar9,0);
+  return param_1;
+}
+
+// ===== 4e1be6d8 ConnUi::SimpleInputHandler::SimpleInputHandler(QGraphicsWidget*)
+
+/* ConnUi::SimpleInputHandler::SimpleInputHandler(QGraphicsWidget*) */
+
+SimpleInputHandler * __thiscall
+ConnUi::SimpleInputHandler::ConnUi__SimpleInputHandler__SimpleInputHandler
+          (SimpleInputHandler *this,QGraphicsWidget *param_1)
+
+{
+  
+  iVar1 = 0x1210c;
+  QObject::QObject((QObject *)this,(QObject *)param_1);
+  *(int *)this = *(int *)(iVar1 + 0x4e1be6fc + @vtable for ConnUi::SimpleInputHandler) + 8;
+  pvVar2 = operator_new(0x20);
+  FUN_4e1be4e0(pvVar2,this,param_1);
+  *(void **)(this + 8) = pvVar2;
+  return this;
+}
+
+// ===== 4e1be730 ConnUi::SimpleInputHandler::SimpleInputHandler(QGraphicsWidget*)
+
+/* ConnUi::SimpleInputHandler::SimpleInputHandler(QGraphicsWidget*) */
+
+SimpleInputHandler * __thiscall
+ConnUi::SimpleInputHandler::ConnUi__SimpleInputHandler__SimpleInputHandler
+          (SimpleInputHandler *this,QGraphicsWidget *param_1)
+
+{
+  
+  iVar1 = 0x120b4;
+  QObject::QObject((QObject *)this,(QObject *)param_1);
+  *(int *)this = *(int *)(iVar1 + 0x4e1be754 + @vtable for ConnUi::SimpleInputHandler) + 8;
+  pvVar2 = operator_new(0x20);
+  FUN_4e1be4e0(pvVar2,this,param_1);
+  *(void **)(this + 8) = pvVar2;
+  return this;
+}
+
+// ===== 4e1be788 FUN_4e1be788
+
+QObject * FUN_4e1be788(QObject *param_1,QObject *param_2,undefined4 param_3)
+
+{
+  
+  iVar8 = 0x12054;
+  QObject::QObject(param_1,param_2);
+  iVar4 = @data_rel_ro_4e1d0680;
+  iVar8 = iVar8 + 0x4e1be7b4;
+  *(QObject **)(param_1 + 8) = param_2;
+  pQVar2 = *(QObject **)@MSheet::staticMetaObject;
+  *(int *)param_1 = *(int *)(iVar8 + iVar4) + 8;
+  uVar3 = QMetaObject::cast(pQVar2);
+  iVar4 = @QListData::shared_null;
+  *(param_1 + 0x10) = param_3;
+  piVar10 = *(int **)(iVar8 + iVar4);
+  *(int **)(param_1 + 0x14) = piVar10;
+  *(param_1 + 0xc) = uVar3;
+  iVar4 = @MSceneWindow::staticMetaObject;
+  *(param_1 + 0x18) = 0xffffffff;
+  iVar4 = QMetaObject::cast(*(QObject **)(iVar8 + iVar4));
+  if (iVar4 == 0) {
+    iVar4 = QMetaObject::cast(*(QObject **)@MWidget::staticMetaObject);
+    if ((iVar4 != 0) && (iVar5 = MWidget::isOnDisplay(), iVar9 = "1createTextEditList()", iVar5 == 0)) {
+      connect(iVar4,"2displayEntered()",param_1,"1createTextEditList()",0);
+      goto LAB_4e1be848;
+    }
+  }
+  else {
+    iVar5 = MSceneWindow::sceneWindowState();
+    iVar9 = "1createTextEditList()";
+    if (iVar5 != 1) {
+      connect(iVar4,"2appeared()",param_1,"1createTextEditList()",0);
+      goto LAB_4e1be848;
+    }
+  }
+  iVar9 = "1createTextEditList()";
+  ConnUi__SimpleInputHandlerPrivate__createTextEditList(param_1);
+LAB_4e1be848:
+  pQVar6 = (QString *)MInputMethodState::instance();
+  pDVar7 = *(Data **)@QString::shared_null;
+  uVar3 = MInputMethodState::registerAttributeExtension(pQVar6);
+  *(param_1 + 0x18) = uVar3;
+  this = operator_new(0x18);
+  QTimer::QTimer(this,param_1);
+  *(QTimer **)(param_1 + 0x1c) = this;
+  this[0x14] = (QTimer)((byte)this[0x14] | 1);
+  QTimer::setInterval((int)this);
+  connect(*(param_1 + 0x1c),"2timeout()",param_1,iVar8 + iVar9,0);
+  return param_1;
+}
+
+// ===== 4e1be980 FUN_4e1be980
+
+void FUN_4e1be980(undefined4 param_1,int *param_2)
+
+{
+  
+  piVar4 = param_2 + param_2[2] + 5;
+  piVar1 = param_2 + param_2[3] + 5;
+  if (piVar4 != piVar1) {
+    ppQVar3 = (QObject **)piVar1[-1];
+    if (ppQVar3 != (QObject **)0x0) {
+      QMetaObject::removeGuard(ppQVar3);
+      operator_delete(ppQVar3);
+    }
+    piVar2 = piVar1 + -1;
+    if (piVar4 != piVar2) {
+      if (((int)piVar1 + (-4 - (int)piVar4)) * 0x20000000 < 0) {
+        ppQVar3 = (QObject **)piVar1[-2];
+        if (ppQVar3 != (QObject **)0x0) {
+          QMetaObject::removeGuard(ppQVar3);
+          operator_delete(ppQVar3);
+        }
+        piVar2 = piVar1 + -2;
+        if (piVar4 == piVar2) goto LAB_4e1bea54;
+      }
+      do {
+        ppQVar3 = (QObject **)piVar2[-1];
+        if (ppQVar3 != (QObject **)0x0) {
+          QMetaObject::removeGuard(ppQVar3);
+          operator_delete(ppQVar3);
+        }
+        ppQVar3 = (QObject **)piVar2[-2];
+        if (ppQVar3 != (QObject **)0x0) {
+          QMetaObject::removeGuard(ppQVar3);
+          operator_delete(ppQVar3);
+        }
+        piVar2 = piVar2 + -2;
+      } while (piVar4 != piVar2);
+    }
+  }
+LAB_4e1bea54:
+  if (*param_2 == 0) {
+    qFree(param_2);
+    return;
+  }
+  return;
+}
+
+// ===== 4e1bea6c FUN_4e1bea6c
+
+undefined4 *
+FUN_4e1bea6c(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  
+  piVar3 = (int *)*param_1;
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      FUN_4e1be980(param_1,*param_1,0,piVar3,param_4);
+    }
+  }
+  return param_1;
+}
+
+// ===== 4e1beab0 FUN_4e1beab0
+
+void FUN_4e1beab0(int *param_1)
+
+{
+  
+  iVar5 = *param_1;
+  iVar7 = *(int *)(iVar5 + 8);
+  piVar2 = (int *)QListData::detach((int)param_1);
+  iVar4 = *param_1;
+  iVar8 = iVar4 + *(int *)(iVar4 + 8) * 4;
+  puVar9 = (iVar8 + 0x14);
+  puVar10 = (iVar4 + *(int *)(iVar4 + 0xc) * 4 + 0x14);
+  if (puVar9 != puVar10) {
+    iVar5 = (iVar7 + 4) * 4 + iVar5;
+    ppQVar3 = operator_new(4);
+    iVar4 = 4;
+    puVar6 = (iVar5 + 4);
+    *ppQVar3 = *(QObject **)*puVar6;
+    QMetaObject::addGuard(ppQVar3);
+    *puVar9 = ppQVar3;
+    if (puVar10 != (iVar8 + 0x18)) {
+      if (((int)puVar10 + (-4 - (int)puVar9)) * 0x20000000 < 0) {
+        iVar4 = 8;
+        ppQVar3 = operator_new(4);
+        *ppQVar3 = (QObject *)**(undefined4 **)(iVar5 + 8);
+        QMetaObject::addGuard(ppQVar3);
+        *(QObject ***)(iVar8 + 0x18) = ppQVar3;
+        if (puVar10 == (iVar8 + 0x1c)) goto LAB_4e1bebc8;
+      }
+      do {
+        iVar5 = iVar4 + 4;
+        ppQVar3 = operator_new(4);
+        *ppQVar3 = (QObject *)**(undefined4 **)((int)puVar6 + iVar4);
+        QMetaObject::addGuard(ppQVar3);
+        *(QObject ***)((int)puVar9 + iVar4) = ppQVar3;
+        iVar4 = iVar4 + 8;
+        ppQVar3 = operator_new(4);
+        *ppQVar3 = (QObject *)**(undefined4 **)((int)puVar6 + iVar5);
+        QMetaObject::addGuard(ppQVar3);
+        *(QObject ***)((int)puVar9 + iVar5) = ppQVar3;
+      } while (puVar10 != (iVar4 + (int)puVar9));
+    }
+  }
+LAB_4e1bebc8:
+  if (iVar4 + -1 == 0) {
+    FUN_4e1be980(param_1,piVar2);
+    return;
+  }
+  return;
+}
+

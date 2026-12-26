@@ -1,0 +1,230 @@
+// ===== 0000cc58 ConnUi::MyDeviceSettingsSheet::initWidget()
+
+/* ConnUi::MyDeviceSettingsSheet::initWidget() */
+
+void __thiscall
+ConnUi::MyDeviceSettingsSheet::ConnUi__MyDeviceSettingsSheet__initWidget
+          (MyDeviceSettingsSheet *this)
+
+{
+  
+  this_00 = operator_new(0x20);
+  iVar1 = 44572 + 0xcc84;
+  ConnUi::MyDeviceSettingsView::MyDeviceSettingsView
+            (this_00,*(BluetoothAdapter **)(this + 0x24),(MWidget *)this);
+  *(MyDeviceSettingsView **)(this + 0x20) = this_00;
+  this_01 = operator_new(0x20);
+  ConnUi::DialogHelperWidget::DialogHelperWidget
+            (this_01,*(MWidget **)(this + 0x20),(QGraphicsItem *)0x0);
+  ConnUi::SimpleSheet::setContent((QGraphicsWidget *)this);
+  connect(*(this + 0x20),"2mandatoryValuesProvided(bool)",this,"1setAcceptEnabled(bool)",0);
+  return;
+}
+
+// ===== 0000cce8 ConnUi::MyDeviceSettingsSheet::reject()
+
+/* ConnUi::MyDeviceSettingsSheet::reject() */
+
+void __thiscall
+ConnUi::MyDeviceSettingsSheet::ConnUi__MyDeviceSettingsSheet__reject(MyDeviceSettingsSheet *this)
+
+{
+  ConnUi::SimpleSheet::reject();
+  (**(code **)(*(int *)this + 0x118))(this);
+  return;
+}
+
+// ===== 0000cd0c ConnUi::MyDeviceSettingsSheet::accept()
+
+/* ConnUi::MyDeviceSettingsSheet::accept() */
+
+void __thiscall
+ConnUi::MyDeviceSettingsSheet::ConnUi__MyDeviceSettingsSheet__accept(MyDeviceSettingsSheet *this)
+
+{
+  
+  iVar1 = ConnUi::MyDeviceSettingsView::save();
+  if (iVar1 == 0) {
+    qWarning((44404 + 0xcd2c + "%s: Unable to save settings"),44404 + 0xcd2c + "virtual void ConnUi::MyDeviceSettingsSheet::accept()");
+    return;
+  }
+  ConnUi::SimpleSheet::accept();
+  (**(code **)(*(int *)this + 0x118))(this);
+  return;
+}
+
+// ===== 0000cd70 non-virtual thunk to ConnUi::MyDeviceSettingsSheet::~MyDeviceSettingsSheet()
+
+/* non-virtual thunk to ConnUi::MyDeviceSettingsSheet::~MyDeviceSettingsSheet() */
+
+void __thiscall
+ConnUi::MyDeviceSettingsSheet::
+non_virtual_thunk_to_ConnUi__MyDeviceSettingsSheet__D_MyDeviceSettingsSheet
+          (MyDeviceSettingsSheet *this)
+
+{
+  ConnUi__MyDeviceSettingsSheet__D_MyDeviceSettingsSheet(this + -0x10);
+  return;
+}
+
+// ===== 0000cd78 non-virtual thunk to ConnUi::MyDeviceSettingsSheet::~MyDeviceSettingsSheet()
+
+/* non-virtual thunk to ConnUi::MyDeviceSettingsSheet::~MyDeviceSettingsSheet() */
+
+void __thiscall
+ConnUi::MyDeviceSettingsSheet::
+non_virtual_thunk_to_ConnUi__MyDeviceSettingsSheet__D_MyDeviceSettingsSheet
+          (MyDeviceSettingsSheet *this)
+
+{
+  ConnUi__MyDeviceSettingsSheet__D_MyDeviceSettingsSheet(this + -8);
+  return;
+}
+
+// ===== 0000cd80 ConnUi::MyDeviceSettingsSheet::~MyDeviceSettingsSheet()
+
+/* ConnUi::MyDeviceSettingsSheet::~MyDeviceSettingsSheet() */
+
+MyDeviceSettingsSheet * __thiscall
+ConnUi::MyDeviceSettingsSheet::ConnUi__MyDeviceSettingsSheet__D_MyDeviceSettingsSheet
+          (MyDeviceSettingsSheet *this)
+
+{
+  
+  iVar1 = *(int *)(44296 + 0xcd98 + @vtable for ConnUi::MyDeviceSettingsSheet);
+  *(int *)(this + 0x10) = iVar1 + 0x1d8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x13c;
+  ConnUi::SimpleSheet::~SimpleSheet((SimpleSheet *)this);
+  return this;
+}
+
+// ===== 0000cdc8 ConnUi::MyDeviceSettingsSheet::~MyDeviceSettingsSheet()
+
+/* ConnUi::MyDeviceSettingsSheet::~MyDeviceSettingsSheet() */
+
+MyDeviceSettingsSheet * __thiscall
+ConnUi::MyDeviceSettingsSheet::ConnUi__MyDeviceSettingsSheet__D_MyDeviceSettingsSheet
+          (MyDeviceSettingsSheet *this)
+
+{
+  
+  iVar1 = *(int *)(44224 + 0xcde0 + @vtable for ConnUi::MyDeviceSettingsSheet);
+  *(int *)(this + 0x10) = iVar1 + 0x1d8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x13c;
+  ConnUi::SimpleSheet::~SimpleSheet((SimpleSheet *)this);
+  return this;
+}
+
+// ===== 0000ce10 non-virtual thunk to ConnUi::MyDeviceSettingsSheet::~MyDeviceSettingsSheet()
+
+/* non-virtual thunk to ConnUi::MyDeviceSettingsSheet::~MyDeviceSettingsSheet() */
+
+void __thiscall
+ConnUi::MyDeviceSettingsSheet::
+non_virtual_thunk_to_ConnUi__MyDeviceSettingsSheet__D_MyDeviceSettingsSheet
+          (MyDeviceSettingsSheet *this)
+
+{
+  ConnUi__MyDeviceSettingsSheet__D_MyDeviceSettingsSheet(this + -0x10);
+  return;
+}
+
+// ===== 0000ce18 non-virtual thunk to ConnUi::MyDeviceSettingsSheet::~MyDeviceSettingsSheet()
+
+/* non-virtual thunk to ConnUi::MyDeviceSettingsSheet::~MyDeviceSettingsSheet() */
+
+void __thiscall
+ConnUi::MyDeviceSettingsSheet::
+non_virtual_thunk_to_ConnUi__MyDeviceSettingsSheet__D_MyDeviceSettingsSheet
+          (MyDeviceSettingsSheet *this)
+
+{
+  ConnUi__MyDeviceSettingsSheet__D_MyDeviceSettingsSheet(this + -8);
+  return;
+}
+
+// ===== 0000ce20 ConnUi::MyDeviceSettingsSheet::~MyDeviceSettingsSheet()
+
+/* ConnUi::MyDeviceSettingsSheet::~MyDeviceSettingsSheet() */
+
+MyDeviceSettingsSheet * __thiscall
+ConnUi::MyDeviceSettingsSheet::ConnUi__MyDeviceSettingsSheet__D_MyDeviceSettingsSheet
+          (MyDeviceSettingsSheet *this)
+
+{
+  
+  iVar1 = *(int *)(44136 + 0xce38 + @vtable for ConnUi::MyDeviceSettingsSheet);
+  *(int *)(this + 0x10) = iVar1 + 0x1d8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x13c;
+  ConnUi::SimpleSheet::~SimpleSheet((SimpleSheet *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0000ce70 ConnUi::MyDeviceSettingsSheet::MyDeviceSettingsSheet(ConnUi::BluetoothAdapter&)
+
+/* ConnUi::MyDeviceSettingsSheet::MyDeviceSettingsSheet(ConnUi::BluetoothAdapter&) */
+
+MyDeviceSettingsSheet * __thiscall
+ConnUi::MyDeviceSettingsSheet::ConnUi__MyDeviceSettingsSheet__MyDeviceSettingsSheet
+          (MyDeviceSettingsSheet *this,BluetoothAdapter *param_1)
+
+{
+  
+  iVar3 = 44040;
+  ConnUi::SimpleSheet::SimpleSheet((SimpleSheet *)this);
+  iVar2 = "Inverted";
+  iVar4 = @vtable for ConnUi::MyDeviceSettingsSheet;
+  iVar3 = iVar3 + 0xce98;
+  *(BluetoothAdapter **)(this + 0x24) = param_1;
+  iVar4 = *(int *)(iVar3 + iVar4);
+  *(int *)(this + 0x10) = iVar4 + 0x1d8;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 8) = iVar4 + 0x13c;
+  local_1c = (Data *)QString::fromAscii_helper((iVar3 + iVar2),-1);
+  MWidgetController::setStyleName((QString *)this);
+  qtTrId(&local_20,"qtn_conn_bt_manage_my_device");
+  ConnUi::SimpleSheet::setTitle((QString *)this);
+  qtTrId(&local_24,"qtn_comm_save");
+  ConnUi::SimpleSheet::setAcceptLabel((QString *)this);
+  qtTrId(&local_28,"qtn_comm_cancel");
+  ConnUi::SimpleSheet::setRejectLabel((QString *)this);
+  ConnUi__MyDeviceSettingsSheet__initWidget(this);
+  return this;
+}
+
+// ===== 0000d00c ConnUi::MyDeviceSettingsSheet::MyDeviceSettingsSheet(ConnUi::BluetoothAdapter&)
+
+/* ConnUi::MyDeviceSettingsSheet::MyDeviceSettingsSheet(ConnUi::BluetoothAdapter&) */
+
+MyDeviceSettingsSheet * __thiscall
+ConnUi::MyDeviceSettingsSheet::ConnUi__MyDeviceSettingsSheet__MyDeviceSettingsSheet
+          (MyDeviceSettingsSheet *this,BluetoothAdapter *param_1)
+
+{
+  
+  iVar3 = 43628;
+  ConnUi::SimpleSheet::SimpleSheet((SimpleSheet *)this);
+  iVar2 = "Inverted";
+  iVar4 = @vtable for ConnUi::MyDeviceSettingsSheet;
+  iVar3 = iVar3 + 0xd034;
+  *(BluetoothAdapter **)(this + 0x24) = param_1;
+  iVar4 = *(int *)(iVar3 + iVar4);
+  *(int *)(this + 0x10) = iVar4 + 0x1d8;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 8) = iVar4 + 0x13c;
+  local_1c = (Data *)QString::fromAscii_helper((iVar3 + iVar2),-1);
+  MWidgetController::setStyleName((QString *)this);
+  qtTrId(&local_20,"qtn_conn_bt_manage_my_device");
+  ConnUi::SimpleSheet::setTitle((QString *)this);
+  qtTrId(&local_24,"qtn_comm_save");
+  ConnUi::SimpleSheet::setAcceptLabel((QString *)this);
+  qtTrId(&local_28,"qtn_comm_cancel");
+  ConnUi::SimpleSheet::setRejectLabel((QString *)this);
+  ConnUi__MyDeviceSettingsSheet__initWidget(this);
+  return this;
+}
+

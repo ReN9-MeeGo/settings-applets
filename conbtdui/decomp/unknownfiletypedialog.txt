@@ -1,0 +1,211 @@
+// ===== 4e0395a8 ConnUi::UnknownFileTypeDialog::filePath()
+
+/* ConnUi::UnknownFileTypeDialog::filePath() */
+
+UnknownFileTypeDialog * __thiscall
+ConnUi::UnknownFileTypeDialog::ConnUi__UnknownFileTypeDialog__filePath(UnknownFileTypeDialog *this)
+
+{
+  QUrl::toLocalFile();
+  return this;
+}
+
+// ===== 4e0395c8 ConnUi::UnknownFileTypeDialog::~UnknownFileTypeDialog()
+
+/* ConnUi::UnknownFileTypeDialog::~UnknownFileTypeDialog() */
+
+UnknownFileTypeDialog * __thiscall
+ConnUi::UnknownFileTypeDialog::ConnUi__UnknownFileTypeDialog__D_UnknownFileTypeDialog
+          (UnknownFileTypeDialog *this)
+
+{
+  
+  puVar4 = *(undefined4 **)(this + 0x1c);
+  iVar2 = *(int *)(0x1d858 + 0x4e0395e0 + @vtable for ConnUi::UnknownFileTypeDialog);
+  *(int *)(this + 0x10) = iVar2 + 0x1d8;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x13c;
+  if (puVar4 != 0x0) {
+    QUrl::~QUrl((QUrl *)(puVar4 + 1));
+    piVar3 = (int *)*puVar4;
+    operator_delete(puVar4);
+  }
+  MMessageBox::~MMessageBox((MMessageBox *)this);
+  return this;
+}
+
+// ===== 4e03965c ConnUi::UnknownFileTypeDialog::UnknownFileTypeDialog(QUrl const&, QString const&)
+
+/* ConnUi::UnknownFileTypeDialog::UnknownFileTypeDialog(QUrl const&, QString const&) */
+
+UnknownFileTypeDialog * __thiscall
+ConnUi::UnknownFileTypeDialog::ConnUi__UnknownFileTypeDialog__UnknownFileTypeDialog
+          (UnknownFileTypeDialog *this,QUrl *param_1,QString *param_2)
+
+{
+  
+  iVar5 = 0x1d7bc + 0x4e03967c;
+  qtTrId(&local_30,"qtn_nfc_receive_unknown_tit");
+  qtTrId(&local_34,"qtn_nfc_receive_unknown_txt");
+  puVar7 = local_2c;
+  local_2c[0] = 0x20;
+  QString::arg((QString *)&local_38,(int)&local_34,(QChar *)param_2);
+  local_3c = 0x400;
+  MMessageBox::MMessageBox((MMessageBox *)this,&local_30,(QString *)&local_38,&local_3c,puVar7);
+  iVar4 = *(int *)@vtable for ConnUi::UnknownFileTypeDialog;
+  *(int *)(this + 8) = iVar4 + 0x13c;
+  *(int *)(this + 0x10) = iVar4 + 0x1d8;
+  *(int *)this = iVar4 + 8;
+  puVar2 = operator_new(8);
+  piVar6 = *(int **)@QString::shared_null;
+  *puVar2 = piVar6;
+  QUrl::QUrl((QUrl *)(puVar2 + 1));
+  *(undefined4 **)(this + 0x1c) = puVar2;
+  QUrl::operator=((QUrl *)(puVar2 + 1),param_1);
+  QString::operator=(*(QString **)(this + 0x1c),param_2);
+  pQVar3 = (QString *)MDialog::button(this,0x400);
+  qtTrId(&local_40,"qtn_comm_command_delete");
+  MButtonModel::setText(pQVar3);
+  return this;
+}
+
+// ===== 4e03985c ConnUi::UnknownFileTypeDialog::UnknownFileTypeDialog(QUrl const&, QString const&)
+
+/* ConnUi::UnknownFileTypeDialog::UnknownFileTypeDialog(QUrl const&, QString const&) */
+
+UnknownFileTypeDialog * __thiscall
+ConnUi::UnknownFileTypeDialog::ConnUi__UnknownFileTypeDialog__UnknownFileTypeDialog
+          (UnknownFileTypeDialog *this,QUrl *param_1,QString *param_2)
+
+{
+  
+  iVar5 = 0x1d5bc + 0x4e03987c;
+  qtTrId(&local_30,"qtn_nfc_receive_unknown_tit");
+  qtTrId(&local_34,"qtn_nfc_receive_unknown_txt");
+  puVar7 = local_2c;
+  local_2c[0] = 0x20;
+  QString::arg((QString *)&local_38,(int)&local_34,(QChar *)param_2);
+  local_3c = 0x400;
+  MMessageBox::MMessageBox((MMessageBox *)this,&local_30,(QString *)&local_38,&local_3c,puVar7);
+  iVar4 = *(int *)@vtable for ConnUi::UnknownFileTypeDialog;
+  *(int *)(this + 8) = iVar4 + 0x13c;
+  *(int *)(this + 0x10) = iVar4 + 0x1d8;
+  *(int *)this = iVar4 + 8;
+  puVar2 = operator_new(8);
+  piVar6 = *(int **)@QString::shared_null;
+  *puVar2 = piVar6;
+  QUrl::QUrl((QUrl *)(puVar2 + 1));
+  *(undefined4 **)(this + 0x1c) = puVar2;
+  QUrl::operator=((QUrl *)(puVar2 + 1),param_1);
+  QString::operator=(*(QString **)(this + 0x1c),param_2);
+  pQVar3 = (QString *)MDialog::button(this,0x400);
+  qtTrId(&local_40,"qtn_comm_command_delete");
+  MButtonModel::setText(pQVar3);
+  return this;
+}
+
+// ===== 4e039a5c non-virtual thunk to ConnUi::UnknownFileTypeDialog::~UnknownFileTypeDialog()
+
+/* non-virtual thunk to ConnUi::UnknownFileTypeDialog::~UnknownFileTypeDialog() */
+
+void __thiscall
+ConnUi::UnknownFileTypeDialog::
+non_virtual_thunk_to_ConnUi__UnknownFileTypeDialog__D_UnknownFileTypeDialog
+          (UnknownFileTypeDialog *this)
+
+{
+  ConnUi__UnknownFileTypeDialog__D_UnknownFileTypeDialog(this + -0x10);
+  return;
+}
+
+// ===== 4e039a64 non-virtual thunk to ConnUi::UnknownFileTypeDialog::~UnknownFileTypeDialog()
+
+/* non-virtual thunk to ConnUi::UnknownFileTypeDialog::~UnknownFileTypeDialog() */
+
+void __thiscall
+ConnUi::UnknownFileTypeDialog::
+non_virtual_thunk_to_ConnUi__UnknownFileTypeDialog__D_UnknownFileTypeDialog
+          (UnknownFileTypeDialog *this)
+
+{
+  ConnUi__UnknownFileTypeDialog__D_UnknownFileTypeDialog(this + -8);
+  return;
+}
+
+// ===== 4e039a6c ConnUi::UnknownFileTypeDialog::~UnknownFileTypeDialog()
+
+/* ConnUi::UnknownFileTypeDialog::~UnknownFileTypeDialog() */
+
+UnknownFileTypeDialog * __thiscall
+ConnUi::UnknownFileTypeDialog::ConnUi__UnknownFileTypeDialog__D_UnknownFileTypeDialog
+          (UnknownFileTypeDialog *this)
+
+{
+  
+  puVar4 = *(undefined4 **)(this + 0x1c);
+  iVar2 = *(int *)(0x1d3b4 + 0x4e039a84 + @vtable for ConnUi::UnknownFileTypeDialog);
+  *(int *)(this + 0x10) = iVar2 + 0x1d8;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x13c;
+  if (puVar4 != 0x0) {
+    QUrl::~QUrl((QUrl *)(puVar4 + 1));
+    piVar3 = (int *)*puVar4;
+    operator_delete(puVar4);
+  }
+  MMessageBox::~MMessageBox((MMessageBox *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4e039b08 non-virtual thunk to ConnUi::UnknownFileTypeDialog::~UnknownFileTypeDialog()
+
+/* non-virtual thunk to ConnUi::UnknownFileTypeDialog::~UnknownFileTypeDialog() */
+
+void __thiscall
+ConnUi::UnknownFileTypeDialog::
+non_virtual_thunk_to_ConnUi__UnknownFileTypeDialog__D_UnknownFileTypeDialog
+          (UnknownFileTypeDialog *this)
+
+{
+  ConnUi__UnknownFileTypeDialog__D_UnknownFileTypeDialog(this + -0x10);
+  return;
+}
+
+// ===== 4e039b10 non-virtual thunk to ConnUi::UnknownFileTypeDialog::~UnknownFileTypeDialog()
+
+/* non-virtual thunk to ConnUi::UnknownFileTypeDialog::~UnknownFileTypeDialog() */
+
+void __thiscall
+ConnUi::UnknownFileTypeDialog::
+non_virtual_thunk_to_ConnUi__UnknownFileTypeDialog__D_UnknownFileTypeDialog
+          (UnknownFileTypeDialog *this)
+
+{
+  ConnUi__UnknownFileTypeDialog__D_UnknownFileTypeDialog(this + -8);
+  return;
+}
+
+// ===== 4e039b18 ConnUi::UnknownFileTypeDialog::~UnknownFileTypeDialog()
+
+/* ConnUi::UnknownFileTypeDialog::~UnknownFileTypeDialog() */
+
+UnknownFileTypeDialog * __thiscall
+ConnUi::UnknownFileTypeDialog::ConnUi__UnknownFileTypeDialog__D_UnknownFileTypeDialog
+          (UnknownFileTypeDialog *this)
+
+{
+  
+  puVar4 = *(undefined4 **)(this + 0x1c);
+  iVar2 = *(int *)(0x1d308 + 0x4e039b30 + @vtable for ConnUi::UnknownFileTypeDialog);
+  *(int *)(this + 0x10) = iVar2 + 0x1d8;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x13c;
+  if (puVar4 != 0x0) {
+    QUrl::~QUrl((QUrl *)(puVar4 + 1));
+    piVar3 = (int *)*puVar4;
+    operator_delete(puVar4);
+  }
+  MMessageBox::~MMessageBox((MMessageBox *)this);
+  return this;
+}
+

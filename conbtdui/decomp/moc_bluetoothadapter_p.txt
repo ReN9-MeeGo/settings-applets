@@ -1,0 +1,121 @@
+// ===== 4e03e43c ConnUi::BluetoothAdapterPrivate::metaObject() const
+
+/* ConnUi::BluetoothAdapterPrivate::metaObject() const */
+
+int __thiscall
+ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__metaObject
+          (BluetoothAdapterPrivate *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x189e4 + 0x4e03e454 + @ConnUi::BluetoothAdapterPrivate::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e03e47c ConnUi::BluetoothAdapterPrivate::discoverableStateInconsistent()
+
+/* ConnUi::BluetoothAdapterPrivate::discoverableStateInconsistent() */
+
+void __thiscall
+ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__discoverableStateInconsistent
+          (BluetoothAdapterPrivate *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x189a4 + 0x4e03e494 + @ConnUi::BluetoothAdapterPrivate::staticMetaObject),0,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e03e4b0 ConnUi::BluetoothAdapterPrivate::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::BluetoothAdapterPrivate::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__qt_metacall
+          (BluetoothAdapterPrivate *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -0xc;
+      ConnUi__BluetoothAdapterPrivate__discoverableStateInconsistent(this);
+      break;
+    case 1:
+      iVar1 = iVar1 + -0xc;
+      ConnUi__BluetoothAdapterPrivate__propertyChanged
+                (this,*(QString **)(param_4 + 4),*(QDBusVariant **)(param_4 + 8));
+      break;
+    case 2:
+      iVar1 = iVar1 + -0xc;
+      ConnUi__BluetoothAdapterPrivate__deviceFound
+                (this,*(QString **)(param_4 + 4),*(QMap **)(param_4 + 8));
+      break;
+    case 3:
+      ConnUi__BluetoothAdapterPrivate__deviceCreated(this,*(QDBusObjectPath **)(param_4 + 4));
+      iVar1 = iVar1 + -0xc;
+      break;
+    case 4:
+      ConnUi__BluetoothAdapterPrivate__deviceRemoved(this,*(QDBusObjectPath **)(param_4 + 4));
+      iVar1 = iVar1 + -0xc;
+      break;
+    case 5:
+      iVar1 = iVar1 + -0xc;
+      ConnUi__BluetoothAdapterPrivate__deviceCreationFinished((QDBusPendingCallWatcher *)this);
+      break;
+    case 6:
+      iVar1 = iVar1 + -0xc;
+      ConnUi__BluetoothAdapterPrivate__sessionRequestReply((QDBusPendingCallWatcher *)this);
+      break;
+    case 7:
+      iVar1 = iVar1 + -0xc;
+      ConnUi__BluetoothAdapterPrivate__serviceRegistered(this);
+      break;
+    case 8:
+      iVar1 = iVar1 + -0xc;
+      ConnUi__BluetoothAdapterPrivate__serviceUnregistered(this);
+      break;
+    case 9:
+      iVar1 = iVar1 + -0xc;
+      ConnUi__BluetoothAdapterPrivate__getBluezAdapter(this);
+      break;
+    case 10:
+      iVar1 = iVar1 + -0xc;
+      ConnUi__BluetoothAdapterPrivate__restoreVisibility(this);
+      break;
+    case 0xb:
+      ConnUi__BluetoothAdapterPrivate__deviceDisconnected(this,*(QString **)(param_4 + 4));
+    default:
+      iVar1 = iVar1 + -0xc;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 4e03e5fc ConnUi::BluetoothAdapterPrivate::qt_metacast(char const*)
+
+/* ConnUi::BluetoothAdapterPrivate::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__qt_metacast
+          (BluetoothAdapterPrivate *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x18824 + 0x4e03e614 + "ConnUi::BluetoothAdapterPrivate"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e057aa8)(this,param_1);
+  return;
+}
+

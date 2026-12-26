@@ -1,0 +1,503 @@
+// ===== 4e0b6b04 ConnUi::ConnectionWatcherPrivate::sendStateRequest()
+
+/* ConnUi::ConnectionWatcherPrivate::sendStateRequest() */
+
+void __thiscall
+ConnUi::ConnectionWatcherPrivate::ConnUi__ConnectionWatcherPrivate__sendStateRequest
+          (ConnectionWatcherPrivate *this)
+
+{
+  
+  pQVar3 = *(QString **)(this + 0x18);
+  local_2c[0] = (Data *)QString::fromAscii_helper
+                                  ((0x19550 + 0x4e0b6b20 + "state_req"),-1);
+  QVariant::QVariant(aQStack_40,0x8000);
+  local_48 = 0x80000000;
+  local_58 = 0x80000000;
+  local_68 = 0x80000000;
+  local_b0[0] = 0;
+  local_78 = 0x80000000;
+  local_88 = 0x80000000;
+  local_98 = 0x80000000;
+  local_50[0] = 0;
+  local_60[0] = 0;
+  local_70[0] = 0;
+  local_80[0] = 0;
+  local_90[0] = 0;
+  local_a0[0] = 0;
+  local_a8 = 0x80000000;
+  ConnUi::DBusDispatcher::callAsynchronous
+            (pQVar3,(QVariant *)local_2c,aQStack_40,(QVariant *)local_50,(QVariant *)local_60,
+             (QVariant *)local_70,(QVariant *)local_80,(QVariant *)local_90,(QVariant *)local_a0);
+  QVariant::~QVariant((QVariant *)local_b0);
+  QVariant::~QVariant((QVariant *)local_a0);
+  QVariant::~QVariant((QVariant *)local_90);
+  QVariant::~QVariant((QVariant *)local_80);
+  QVariant::~QVariant((QVariant *)local_70);
+  QVariant::~QVariant((QVariant *)local_60);
+  QVariant::~QVariant((QVariant *)local_50);
+  QVariant::~QVariant(aQStack_40);
+  return;
+}
+
+// ===== 4e0b6d4c ConnUi::ConnectionWatcherPrivate::~ConnectionWatcherPrivate()
+
+/* ConnUi::ConnectionWatcherPrivate::~ConnectionWatcherPrivate() */
+
+ConnectionWatcherPrivate * __thiscall
+ConnUi::ConnectionWatcherPrivate::ConnUi__ConnectionWatcherPrivate__D_ConnectionWatcherPrivate
+          (ConnectionWatcherPrivate *this)
+
+{
+  
+  iVar2 = 0x19308 + 0x4e0b6d68;
+  *(int *)this = *(int *)@vtable for ConnUi::ConnectionWatcherPrivate + 8;
+  QDBusConnection::systemBus();
+  local_20 = *(Data **)@QString::shared_null;
+  local_24 = QString("/com/nokia/icd2");
+  local_28 = QString("com.nokia.icd2");
+  local_2c = QString("state_sig");
+  QDBusConnection::disconnect
+            (aQStack_1c,(QString *)&local_20,(QString *)&local_24,(QString *)&local_28,
+             (QObject *)&local_2c,this);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_1c);
+  QObject::disconnect(*(QObject **)(this + 0x18),0x0,(QObject *)0x0,0x0);
+  InternetAccessPoint::ConnUi__InternetAccessPoint__D_InternetAccessPoint
+            ((InternetAccessPoint *)(this + 0xc));
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4e0b6f04 ConnUi::ConnectionWatcherPrivate::~ConnectionWatcherPrivate()
+
+/* ConnUi::ConnectionWatcherPrivate::~ConnectionWatcherPrivate() */
+
+ConnectionWatcherPrivate * __thiscall
+ConnUi::ConnectionWatcherPrivate::ConnUi__ConnectionWatcherPrivate__D_ConnectionWatcherPrivate
+          (ConnectionWatcherPrivate *this)
+
+{
+  
+  iVar2 = 0x19150 + 0x4e0b6f20;
+  *(int *)this = *(int *)@vtable for ConnUi::ConnectionWatcherPrivate + 8;
+  QDBusConnection::systemBus();
+  local_20 = *(Data **)@QString::shared_null;
+  local_24 = QString("/com/nokia/icd2");
+  local_28 = QString("com.nokia.icd2");
+  local_2c = QString("state_sig");
+  QDBusConnection::disconnect
+            (aQStack_1c,(QString *)&local_20,(QString *)&local_24,(QString *)&local_28,
+             (QObject *)&local_2c,this);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_1c);
+  QObject::disconnect(*(QObject **)(this + 0x18),0x0,(QObject *)0x0,0x0);
+  InternetAccessPoint::ConnUi__InternetAccessPoint__D_InternetAccessPoint
+            ((InternetAccessPoint *)(this + 0xc));
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4e0b70b4 ConnUi::ConnectionWatcherPrivate::~ConnectionWatcherPrivate()
+
+/* ConnUi::ConnectionWatcherPrivate::~ConnectionWatcherPrivate() */
+
+ConnectionWatcherPrivate * __thiscall
+ConnUi::ConnectionWatcherPrivate::ConnUi__ConnectionWatcherPrivate__D_ConnectionWatcherPrivate
+          (ConnectionWatcherPrivate *this)
+
+{
+  
+  iVar2 = 0x18fa0 + 0x4e0b70d0;
+  *(int *)this = *(int *)@vtable for ConnUi::ConnectionWatcherPrivate + 8;
+  QDBusConnection::systemBus();
+  local_20 = *(Data **)@QString::shared_null;
+  local_24 = QString("/com/nokia/icd2");
+  local_28 = QString("com.nokia.icd2");
+  local_2c = QString("state_sig");
+  QDBusConnection::disconnect
+            (aQStack_1c,(QString *)&local_20,(QString *)&local_24,(QString *)&local_28,
+             (QObject *)&local_2c,this);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_1c);
+  QObject::disconnect(*(QObject **)(this + 0x18),0x0,(QObject *)0x0,0x0);
+  InternetAccessPoint::ConnUi__InternetAccessPoint__D_InternetAccessPoint
+            ((InternetAccessPoint *)(this + 0xc));
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4e0b7264 ConnUi::ConnectionWatcherPrivate::ConnectionWatcherPrivate(ConnUi::ConnectionWatcher*)
+
+/* ConnUi::ConnectionWatcherPrivate::ConnectionWatcherPrivate(ConnUi::ConnectionWatcher*) */
+
+ConnectionWatcherPrivate * __thiscall
+ConnUi::ConnectionWatcherPrivate::ConnUi__ConnectionWatcherPrivate__ConnectionWatcherPrivate
+          (ConnectionWatcherPrivate *this,ConnectionWatcher *param_1)
+
+{
+  
+  iVar5 = 0x18de4;
+  QObject::QObject((QObject *)this,(QObject *)param_1);
+  iVar2 = "com.nokia.icd2";
+  iVar4 = @vtable for ConnUi::ConnectionWatcherPrivate;
+  iVar5 = iVar5 + 0x4e0b728c;
+  *(ConnectionWatcher **)(this + 8) = param_1;
+  iVar6 = "/com/nokia/icd2";
+  *(int *)this = *(int *)(iVar5 + iVar4) + 8;
+  InternetAccessPoint::ConnUi__InternetAccessPoint__InternetAccessPoint
+            ((InternetAccessPoint *)(this + 0xc));
+  local_24 = (Data *)QString::fromAscii_helper((iVar5 + iVar2),-1);
+  local_28 = (Data *)QString::fromAscii_helper((iVar5 + iVar6),-1);
+  local_2c = (Data *)QString::fromAscii_helper((iVar5 + iVar2),-1);
+  this_00 = operator_new(0xc);
+  ConnUi::DBusDispatcher::DBusDispatcher
+            (this_00,(QString *)&local_24,(QString *)&local_28,(QString *)&local_2c,(QObject *)this)
+  ;
+  *(DBusDispatcher **)(this + 0x18) = this_00;
+  connect(*(this + 0x18),"2signalReceived(QString,QString,QList<QVariant>)",this,"1signalReceived(QString,QString,QList<QVariant>)",0);
+  connect(*(this + 0x18),"2callReply(QString,QList<QVariant>,QString)",this,"1callReply(QString,QList<QVariant>,QString)",0);
+  QDBusConnection::systemBus();
+  local_34 = *(Data **)@QString::shared_null;
+  local_38 = (Data *)QString::fromAscii_helper((iVar5 + iVar6),-1);
+  local_3c = (Data *)QString::fromAscii_helper((iVar5 + iVar2),-1);
+  local_40 = QString("state_sig");
+  local_44 = QString("sussuaysu");
+  iVar4 = QDBusConnection::connect
+                    (aQStack_30,(QString *)&local_34,(QString *)&local_38,(QString *)&local_3c,
+                     (QString *)&local_40,(QObject *)&local_44,this);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_30);
+  if (iVar4 == 0) {
+    qWarning("Unable to connect state signal handler!");
+  }
+  local_48 = (Data *)QString::fromAscii_helper((iVar5 + iVar2),-1);
+  QDBusConnection::systemBus();
+  local_50 = 3;
+  pQVar3 = operator_new(8);
+  QDBusServiceWatcher::QDBusServiceWatcher(pQVar3,&local_48,aQStack_4c,&local_50,this);
+  *(QDBusServiceWatcher **)(this + 0x1c) = pQVar3;
+  QDBusConnection::~QDBusConnection(aQStack_4c);
+  connect(*(this + 0x1c),"2serviceOwnerChanged(QString,QString,QString)",this,"1serviceOwnerChanged(QString,QString,QString)",2);
+  QTimer::singleShot(0,(QObject *)this,"1sendStateRequest()");
+  return this;
+}
+
+// ===== 4e0b764c ConnUi::ConnectionWatcherPrivate::ConnectionWatcherPrivate(ConnUi::ConnectionWatcher*)
+
+/* ConnUi::ConnectionWatcherPrivate::ConnectionWatcherPrivate(ConnUi::ConnectionWatcher*) */
+
+ConnectionWatcherPrivate * __thiscall
+ConnUi::ConnectionWatcherPrivate::ConnUi__ConnectionWatcherPrivate__ConnectionWatcherPrivate
+          (ConnectionWatcherPrivate *this,ConnectionWatcher *param_1)
+
+{
+  
+  iVar5 = 0x189fc;
+  QObject::QObject((QObject *)this,(QObject *)param_1);
+  iVar2 = "com.nokia.icd2";
+  iVar4 = @vtable for ConnUi::ConnectionWatcherPrivate;
+  iVar5 = iVar5 + 0x4e0b7674;
+  *(ConnectionWatcher **)(this + 8) = param_1;
+  iVar6 = "/com/nokia/icd2";
+  *(int *)this = *(int *)(iVar5 + iVar4) + 8;
+  InternetAccessPoint::ConnUi__InternetAccessPoint__InternetAccessPoint
+            ((InternetAccessPoint *)(this + 0xc));
+  local_24 = (Data *)QString::fromAscii_helper((iVar5 + iVar2),-1);
+  local_28 = (Data *)QString::fromAscii_helper((iVar5 + iVar6),-1);
+  local_2c = (Data *)QString::fromAscii_helper((iVar5 + iVar2),-1);
+  this_00 = operator_new(0xc);
+  ConnUi::DBusDispatcher::DBusDispatcher
+            (this_00,(QString *)&local_24,(QString *)&local_28,(QString *)&local_2c,(QObject *)this)
+  ;
+  *(DBusDispatcher **)(this + 0x18) = this_00;
+  connect(*(this + 0x18),"2signalReceived(QString,QString,QList<QVariant>)",this,"1signalReceived(QString,QString,QList<QVariant>)",0);
+  connect(*(this + 0x18),"2callReply(QString,QList<QVariant>,QString)",this,"1callReply(QString,QList<QVariant>,QString)",0);
+  QDBusConnection::systemBus();
+  local_34 = *(Data **)@QString::shared_null;
+  local_38 = (Data *)QString::fromAscii_helper((iVar5 + iVar6),-1);
+  local_3c = (Data *)QString::fromAscii_helper((iVar5 + iVar2),-1);
+  local_40 = QString("state_sig");
+  local_44 = QString("sussuaysu");
+  iVar4 = QDBusConnection::connect
+                    (aQStack_30,(QString *)&local_34,(QString *)&local_38,(QString *)&local_3c,
+                     (QString *)&local_40,(QObject *)&local_44,this);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_30);
+  if (iVar4 == 0) {
+    qWarning("Unable to connect state signal handler!");
+  }
+  local_48 = (Data *)QString::fromAscii_helper((iVar5 + iVar2),-1);
+  QDBusConnection::systemBus();
+  local_50 = 3;
+  pQVar3 = operator_new(8);
+  QDBusServiceWatcher::QDBusServiceWatcher(pQVar3,&local_48,aQStack_4c,&local_50,this);
+  *(QDBusServiceWatcher **)(this + 0x1c) = pQVar3;
+  QDBusConnection::~QDBusConnection(aQStack_4c);
+  connect(*(this + 0x1c),"2serviceOwnerChanged(QString,QString,QString)",this,"1serviceOwnerChanged(QString,QString,QString)",2);
+  QTimer::singleShot(0,(QObject *)this,"1sendStateRequest()");
+  return this;
+}
+
+// ===== 4e0b7a34 ConnUi::ConnectionWatcherPrivate::serviceOwnerChanged(QString const&, QString const&, QString const&)
+
+/* ConnUi::ConnectionWatcherPrivate::serviceOwnerChanged(QString const&, QString const&, QString
+   const&) */
+
+void __thiscall
+ConnUi::ConnectionWatcherPrivate::ConnUi__ConnectionWatcherPrivate__serviceOwnerChanged
+          (ConnectionWatcherPrivate *this,QString *param_1,QString *param_2,QString *param_3)
+
+{
+  
+  iVar3 = 0x1861c + 0x4e0b7a54;
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_20 = "com.nokia.icd2";
+    iVar3 = QString::operator==(param_1,(QLatin1String *)&local_20);
+  }
+  else {
+    QString::fromAscii(&local_1c,"com.nokia.icd2");
+    iVar3 = QString::operator==(param_1,(QString *)&local_1c);
+  }
+  if (iVar3 != 0) {
+    if (*(int *)(*(int *)param_3 + 8) == 0) {
+      this_00 = *(ConnectionWatcher **)(this + 8);
+      if (this_00 != (ConnectionWatcher *)0x0) {
+        InternetAccessPoint::ConnUi__InternetAccessPoint__InternetAccessPoint(aIStack_2c);
+        ConnectionWatcher::ConnUi__ConnectionWatcher__disconnected(this_00,aIStack_2c);
+        InternetAccessPoint::ConnUi__InternetAccessPoint__D_InternetAccessPoint(aIStack_2c);
+      }
+    }
+    else {
+      ConnUi__ConnectionWatcherPrivate__sendStateRequest(this);
+    }
+  }
+  return;
+}
+
+// ===== 4e0b7b40 ConnUi::ConnectionWatcherPrivate::callReply(QString const&, QList<QVariant> const&, QString const&)
+
+/* ConnUi::ConnectionWatcherPrivate::callReply(QString const&, QList<QVariant> const&, QString
+   const&) */
+
+void __thiscall
+ConnUi::ConnectionWatcherPrivate::ConnUi__ConnectionWatcherPrivate__callReply
+          (ConnectionWatcherPrivate *this,QString *param_1,QList *param_2,QString *param_3)
+
+{
+  
+  iVar3 = "state_req";
+  iVar5 = 0x18510 + 0x4e0b7b60;
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_2c = "state_req";
+    iVar2 = QString::operator==(param_1,(QLatin1String *)&local_2c);
+  }
+  else {
+    QString::fromAscii(&local_28,"state_req");
+    iVar2 = QString::operator==(param_1,(QString *)&local_28);
+  }
+  if ((iVar2 != 0) && (*(int *)(*(int *)param_3 + 8) != 0)) {
+    QString::toUtf8();
+    qWarning("ConnectionWatcher error when sending %s: %s",iVar5 + iVar3,local_24[3]);
+  }
+  return;
+}
+
+// ===== 4e0b7c64 ConnUi::ConnectionWatcherPrivate::stateSignal(QString const&, unsigned int, QString const&, QString const&, unsigned int, QByteArray const&, QString const&, unsigned int)
+
+/* ConnUi::ConnectionWatcherPrivate::stateSignal(QString const&, unsigned int, QString const&,
+   QString const&, unsigned int, QByteArray const&, QString const&, unsigned int) */
+
+void __thiscall
+ConnUi::ConnectionWatcherPrivate::ConnUi__ConnectionWatcherPrivate__stateSignal
+          (ConnectionWatcherPrivate *this,QString *param_1,uint param_2,QString *param_3,
+          QString *param_4,uint param_5,QByteArray *param_6,QString *param_7,uint param_8)
+
+{
+  
+  local_2c[0] = *(Data **)(0x183ec + 0x4e0b7c84 + @QListData::shared_null);
+  QVariant::QVariant(aQStack_78,param_1);
+  if (*(int *)local_2c[0] == 1) {
+    puVar3 = QListData::append();
+  }
+  else {
+    puVar3 = FUN_4e0b68d0((QList *)local_2c);
+  }
+  pQVar4 = operator_new(0x10);
+  QVariant::QVariant(pQVar4,aQStack_78);
+  *puVar3 = pQVar4;
+  QVariant::~QVariant(aQStack_78);
+  QVariant::QVariant(aQStack_88,param_2);
+  if (*(int *)local_2c[0] == 1) {
+    puVar3 = QListData::append();
+  }
+  else {
+    puVar3 = FUN_4e0b68d0((QList *)local_2c);
+  }
+  pQVar4 = operator_new(0x10);
+  QVariant::QVariant(pQVar4,aQStack_88);
+  *puVar3 = pQVar4;
+  QVariant::~QVariant(aQStack_88);
+  QVariant::QVariant(aQStack_98,param_3);
+  if (*(int *)local_2c[0] == 1) {
+    puVar3 = QListData::append();
+  }
+  else {
+    puVar3 = FUN_4e0b68d0((QList *)local_2c);
+  }
+  pQVar4 = operator_new(0x10);
+  QVariant::QVariant(pQVar4,aQStack_98);
+  *puVar3 = pQVar4;
+  QVariant::~QVariant(aQStack_98);
+  QVariant::QVariant(aQStack_a8,param_4);
+  if (*(int *)local_2c[0] == 1) {
+    puVar3 = QListData::append();
+  }
+  else {
+    puVar3 = FUN_4e0b68d0((QList *)local_2c);
+  }
+  pQVar4 = operator_new(0x10);
+  QVariant::QVariant(pQVar4,aQStack_a8);
+  *puVar3 = pQVar4;
+  QVariant::~QVariant(aQStack_a8);
+  QVariant::QVariant(aQStack_b8,param_5);
+  if (*(int *)local_2c[0] == 1) {
+    puVar3 = QListData::append();
+  }
+  else {
+    puVar3 = FUN_4e0b68d0((QList *)local_2c);
+  }
+  pQVar4 = operator_new(0x10);
+  QVariant::QVariant(pQVar4,aQStack_b8);
+  *puVar3 = pQVar4;
+  QVariant::~QVariant(aQStack_b8);
+  QVariant::QVariant(aQStack_c8,param_6);
+  if (*(int *)local_2c[0] == 1) {
+    puVar3 = QListData::append();
+  }
+  else {
+    puVar3 = FUN_4e0b68d0((QList *)local_2c);
+  }
+  pQVar4 = operator_new(0x10);
+  QVariant::QVariant(pQVar4,aQStack_c8);
+  *puVar3 = pQVar4;
+  QVariant::~QVariant(aQStack_c8);
+  ScanResult::ConnUi__ScanResult__ScanResult(aSStack_44,(QList *)local_2c);
+  iVar5 = InternetAccessPoint::ConnUi__InternetAccessPoint__isValid
+                    ((InternetAccessPoint *)(this + 0xc));
+  if (iVar5 == 0) {
+    InternetAccessPoint::ConnUi__InternetAccessPoint__InternetAccessPoint(aIStack_50);
+    iVar5 = ScanResult::ConnUi__ScanResult__isSaved(aSStack_44);
+    if (iVar5 != 0) goto LAB_4e0b7eac;
+LAB_4e0b8060:
+    ScanResult::ConnUi__ScanResult__serviceType();
+    iVar5 = *(int *)(local_3c + 8);
+    if (iVar5 != 0) goto LAB_4e0b7eac;
+    InternetAccessPoint::ConnUi__InternetAccessPoint__setData(aIStack_50,(QList *)local_2c);
+  }
+  else {
+    ScanResult::ConnUi__ScanResult__id();
+    QString::fromAscii(&local_34,local_30[3]);
+    InternetAccessPoint::ConnUi__InternetAccessPoint__id((InternetAccessPoint *)&local_38);
+    cVar2 = QString::operator==((QString *)&local_34,(QString *)&local_38);
+    if (cVar2 != '\x01') goto LAB_4e0b7f20;
+    InternetAccessPoint::ConnUi__InternetAccessPoint__InternetAccessPoint(aIStack_50);
+    iVar5 = ScanResult::ConnUi__ScanResult__isSaved(aSStack_44);
+    if (iVar5 == 0) goto LAB_4e0b8060;
+LAB_4e0b7eac:
+    InternetAccessPointFactory::ConnUi__InternetAccessPointFactory__InternetAccessPointFactory
+              (aIStack_5c,(QObject *)0x0);
+    InternetAccessPointFactory::ConnUi__InternetAccessPointFactory__create(aSStack_68);
+    InternetAccessPoint::ConnUi__InternetAccessPoint__operator__ConnUi__InternetAccessPoint_const__
+              (aIStack_50,(InternetAccessPoint *)aSStack_68);
+    InternetAccessPoint::ConnUi__InternetAccessPoint__D_InternetAccessPoint
+              ((InternetAccessPoint *)aSStack_68);
+    InternetAccessPointFactory::ConnUi__InternetAccessPointFactory__D_InternetAccessPointFactory
+              (aIStack_5c);
+  }
+  switch(param_8) {
+  case 0:
+    ConnectionWatcher::ConnUi__ConnectionWatcher__disconnected
+              (*(ConnectionWatcher **)(this + 8),aIStack_50);
+    break;
+  case 1:
+    ConnectionWatcher::ConnUi__ConnectionWatcher__connecting
+              (*(ConnectionWatcher **)(this + 8),aIStack_50);
+    break;
+  case 2:
+    ConnectionWatcher::ConnUi__ConnectionWatcher__connected
+              (*(ConnectionWatcher **)(this + 8),aIStack_50);
+    break;
+  case 3:
+    ConnectionWatcher::ConnUi__ConnectionWatcher__disconnecting
+              (*(ConnectionWatcher **)(this + 8),aIStack_50);
+  }
+  InternetAccessPoint::ConnUi__InternetAccessPoint__D_InternetAccessPoint(aIStack_50);
+LAB_4e0b7f20:
+  ScanResult::ConnUi__ScanResult__D_ScanResult(aSStack_44);
+  if (local_2c[0] != (Data *)0x0) {
+    if (iVar5 + -1 == 0) {
+      QList<QVariant>::QList_QVariant___free((QList<QVariant> *)local_2c,local_2c[0]);
+    }
+  }
+  return;
+}
+
+// ===== 4e0b8114 ConnUi::ConnectionWatcherPrivate::signalReceived(QString const&, QString const&, QList<QVariant> const&)
+
+/* ConnUi::ConnectionWatcherPrivate::signalReceived(QString const&, QString const&, QList<QVariant>
+   const&) */
+
+void __thiscall
+ConnUi::ConnectionWatcherPrivate::ConnUi__ConnectionWatcherPrivate__signalReceived
+          (ConnectionWatcherPrivate *this,QString *param_1,QString *param_2,QList *param_3)
+
+{
+  
+  iVar3 = @QString::codecForCStrings;
+  iVar8 = 0x17f40 + 0x4e0b8130;
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_44 = "com.nokia.icd2";
+    iVar2 = QString::operator==(param_1,(QLatin1String *)&local_44);
+  }
+  else {
+    QString::fromAscii(&local_40,"com.nokia.icd2");
+    iVar2 = QString::operator==(param_1,(QString *)&local_40);
+  }
+  if (iVar2 != 0) {
+    if (**(int **)(iVar8 + iVar3) == 0) {
+      local_4c = "state_sig";
+      iVar3 = QString::operator==(param_2,(QLatin1String *)&local_4c);
+    }
+    else {
+      QString::fromAscii(&local_48,"state_sig");
+      iVar3 = QString::operator==(param_2,(QString *)&local_48);
+    }
+    if ((iVar3 != 0) &&
+       (iVar3 = *(int *)(*(int *)param_3 + 0xc) - *(int *)(*(int *)param_3 + 8), iVar3 != 2)) {
+      if (iVar3 == 1) {
+        this_00 = *(ConnectionWatcher **)(this + 8);
+        InternetAccessPoint::ConnUi__InternetAccessPoint__InternetAccessPoint(aIStack_58);
+        ConnectionWatcher::ConnUi__ConnectionWatcher__disconnected(this_00,aIStack_58);
+        InternetAccessPoint::ConnUi__InternetAccessPoint__D_InternetAccessPoint(aIStack_58);
+      }
+      else if (iVar3 == 8) {
+        QVariant::toString();
+        uVar4 = QVariant::toUInt(*(bool **)(*(int *)param_3 + *(int *)(*(int *)param_3 + 8) * 4 +
+                                           0x18));
+        QVariant::toString();
+        QVariant::toString();
+        uVar5 = QVariant::toUInt(*(bool **)(*(int *)param_3 + *(int *)(*(int *)param_3 + 8) * 4 +
+                                           0x24));
+        QVariant::toByteArray();
+        QVariant::toString();
+        uVar6 = QVariant::toUInt(*(bool **)(*(int *)param_3 + *(int *)(*(int *)param_3 + 8) * 4 +
+                                           0x30));
+        ConnUi__ConnectionWatcherPrivate__stateSignal
+                  (this,(QString *)local_2c,uVar4,(QString *)&local_30,(QString *)&local_34,uVar5,
+                   (QByteArray *)&local_38,(QString *)&local_3c,uVar6);
+      }
+      else {
+        qWarning("State signal from ICd2 contained wrong number of arguments: %d");
+      }
+    }
+  }
+  return;
+}
+

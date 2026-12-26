@@ -3,10 +3,12 @@
 
 // Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
 
+#include <MListItem>
 #include <QModelIndex>
 #include <QObject>
 #include <QString>
 
+class QGraphicsItem;
 class QPointF;
 class QSignalMapper;
 
@@ -14,6 +16,24 @@ namespace ConnUi {
 
 class BluetoothDevice;
 class BluetoothDeviceList;
+
+class BluetoothDeviceContentItem : public MListItem    // sizeof 0x30
+{
+    Q_OBJECT
+
+public:
+    explicit BluetoothDeviceContentItem(QGraphicsItem *);
+    BluetoothDeviceContentItem(const QString &, QGraphicsItem *);
+    virtual ~BluetoothDeviceContentItem();
+
+public:
+    void createLayout(const QString &);    // ?
+    void setClassOfDevice(unsigned int);
+    void setLabel(const QString &);
+
+private:
+    // members: see notes
+};
 
 class BluetoothDeviceListPrivate : public QObject    // sizeof 0x44
 {

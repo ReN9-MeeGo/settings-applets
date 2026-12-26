@@ -1,0 +1,2822 @@
+// ===== 4e1a65e8 ConnUi::PropertyEditorManager::buttonGroupLimit() const
+
+/* ConnUi::PropertyEditorManager::buttonGroupLimit() const */
+
+undefined4 __thiscall
+ConnUi::PropertyEditorManager::ConnUi__PropertyEditorManager__buttonGroupLimit
+          (PropertyEditorManager *this)
+
+{
+  return *(*(int *)(this + 8) + 0x24);
+}
+
+// ===== 4e1a6604 ConnUi::PropertyEditorManager::setButtonGroupLimit(int)
+
+/* ConnUi::PropertyEditorManager::setButtonGroupLimit(int) */
+
+void __thiscall
+ConnUi::PropertyEditorManager::ConnUi__PropertyEditorManager__setButtonGroupLimit
+          (PropertyEditorManager *this,int param_1)
+
+{
+  *(int *)(*(int *)(this + 8) + 0x24) = param_1;
+  return;
+}
+
+// ===== 4e1a6620 FUN_4e1a6620
+
+QVariant * FUN_4e1a6620(QVariant *param_1,int param_2,QString *param_3)
+
+{
+  
+  if (*(int *)(param_2 + 0x18) == 0) {
+    iVar3 = *(int *)(param_2 + 0x14);
+    if (*(int *)(iVar3 + 0x3c) != 0) {
+      iVar5 = *(int *)(iVar3 + 0x38);
+      if (-1 < iVar5) {
+        iVar4 = iVar5 << 2;
+        iVar6 = iVar3;
+        do {
+          while( true ) {
+            iVar3 = *(int *)(iVar4 + iVar6 + 4);
+            if ((iVar3 == *(int *)(param_2 + 0x14)) ||
+               (iVar2 = QString::operator<((QString *)(iVar3 + -0x1c),param_3), iVar2 == 0)) break;
+            iVar6 = iVar3;
+          }
+          iVar5 = iVar5 + -1;
+          iVar4 = iVar5 * 4;
+        } while (-1 < iVar5);
+      }
+      if (((*(int *)(param_2 + 0x14) != iVar3) &&
+          (iVar5 = QString::operator<(param_3,(QString *)(iVar3 + -0x1c)), iVar5 == 0)) &&
+         (*(int *)(param_2 + 0x14) != iVar3)) {
+        QVariant::QVariant(param_1,(QVariant *)(iVar3 + -0x14));
+        return param_1;
+      }
+    }
+    *param_1 = 0;
+    *(uint *)(param_1 + 8) = *(uint *)(param_1 + 8) & 0xc0000000;
+    param_1[0xb] = (QVariant)0x80;
+  }
+  else {
+    QString::toLatin1();
+    QObject::property(param_1);
+  }
+  return param_1;
+}
+
+// ===== 4e1a6764 ConnUi::PropertyEditorManager::propertyValue(QString const&) const
+
+/* ConnUi::PropertyEditorManager::propertyValue(QString const&) const */
+
+QString * ConnUi::PropertyEditorManager::ConnUi__PropertyEditorManager__propertyValue
+                    (QString *param_1)
+
+{
+  
+  FUN_4e1a6620(param_1,*(in_r1 + 8));
+  return param_1;
+}
+
+// ===== 4e1a6780 FUN_4e1a6780
+
+MButton * FUN_4e1a6780(void)
+
+{
+  
+  this = operator_new(0x1c);
+  MButton::MButton(this,(QGraphicsItem *)0x0,(MButtonModel *)0x0);
+  MButton::setCheckable(SUB41(this,0));
+  return this;
+}
+
+// ===== 4e1a67b4 ConnUi::PropertyEditorManager::~PropertyEditorManager()
+
+/* ConnUi::PropertyEditorManager::~PropertyEditorManager() */
+
+PropertyEditorManager * __thiscall
+ConnUi::PropertyEditorManager::ConnUi__PropertyEditorManager__D_PropertyEditorManager
+          (PropertyEditorManager *this)
+
+{
+  *(int *)this = *(int *)(0x2a038 + 0x4e1a67d0 + @vtable for ConnUi::PropertyEditorManager) + 8;
+  if (*(int **)(this + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 8) + 0x10))();
+  }
+  *(this + 8) = 0;
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4e1a6818 ConnUi::PropertyEditorManager::~PropertyEditorManager()
+
+/* ConnUi::PropertyEditorManager::~PropertyEditorManager() */
+
+PropertyEditorManager * __thiscall
+ConnUi::PropertyEditorManager::ConnUi__PropertyEditorManager__D_PropertyEditorManager
+          (PropertyEditorManager *this)
+
+{
+  *(int *)this = *(int *)(0x29fd4 + 0x4e1a6834 + @vtable for ConnUi::PropertyEditorManager) + 8;
+  if (*(int **)(this + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 8) + 0x10))();
+  }
+  *(this + 8) = 0;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4e1a6874 ConnUi::PropertyEditorManager::~PropertyEditorManager()
+
+/* ConnUi::PropertyEditorManager::~PropertyEditorManager() */
+
+PropertyEditorManager * __thiscall
+ConnUi::PropertyEditorManager::ConnUi__PropertyEditorManager__D_PropertyEditorManager
+          (PropertyEditorManager *this)
+
+{
+  *(int *)this = *(int *)(0x29f78 + 0x4e1a6890 + @vtable for ConnUi::PropertyEditorManager) + 8;
+  if (*(int **)(this + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 8) + 0x10))();
+  }
+  *(this + 8) = 0;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4e1a68d0 FUN_4e1a68d0
+
+QObject * FUN_4e1a68d0(QObject *param_1,undefined4 param_2,undefined4 param_3)
+
+{
+  
+  iVar3 = 0x29f0c;
+  QObject::QObject(param_1,(QObject *)0x0);
+  iVar2 = @data_rel_ro_4e1d0458;
+  iVar5 = @QMapData::shared_null;
+  *(param_1 + 8) = param_2;
+  iVar5 = *(int *)(iVar3 + 0x4e1a68fc + iVar5);
+  iVar3 = *(int *)(iVar3 + 0x4e1a68fc + iVar2);
+  piVar4 = (int *)(iVar5 + 0x34);
+  *(int *)(param_1 + 0xc) = iVar5;
+  *(int *)param_1 = iVar3 + 8;
+  *(int *)(param_1 + 0x10) = iVar5;
+  *(int *)(param_1 + 0x14) = iVar5;
+  *(param_1 + 0x18) = param_3;
+  *(int *)(param_1 + 0x1c) = iVar5;
+  *(param_1 + 0x20) = 0;
+  *(param_1 + 0x24) = 3;
+  return param_1;
+}
+
+// ===== 4e1a699c FUN_4e1a699c
+
+QObject * FUN_4e1a699c(QObject *param_1,undefined4 param_2,undefined4 param_3)
+
+{
+  
+  iVar3 = 0x29e40;
+  QObject::QObject(param_1,(QObject *)0x0);
+  iVar2 = @data_rel_ro_4e1d0458;
+  iVar5 = @QMapData::shared_null;
+  *(param_1 + 8) = param_2;
+  iVar5 = *(int *)(iVar3 + 0x4e1a69c8 + iVar5);
+  iVar3 = *(int *)(iVar3 + 0x4e1a69c8 + iVar2);
+  piVar4 = (int *)(iVar5 + 0x34);
+  *(int *)(param_1 + 0xc) = iVar5;
+  *(int *)param_1 = iVar3 + 8;
+  *(int *)(param_1 + 0x10) = iVar5;
+  *(int *)(param_1 + 0x14) = iVar5;
+  *(param_1 + 0x18) = param_3;
+  *(int *)(param_1 + 0x1c) = iVar5;
+  *(param_1 + 0x20) = 0;
+  *(param_1 + 0x24) = 3;
+  return param_1;
+}
+
+// ===== 4e1a6a68 ConnUi::PropertyEditorManager::PropertyEditorManager(QObject*, QObject*)
+
+/* ConnUi::PropertyEditorManager::PropertyEditorManager(QObject*, QObject*) */
+
+PropertyEditorManager * __thiscall
+ConnUi::PropertyEditorManager::ConnUi__PropertyEditorManager__PropertyEditorManager
+          (PropertyEditorManager *this,QObject *param_1,QObject *param_2)
+
+{
+  
+  iVar1 = 0x29d78;
+  QObject::QObject((QObject *)this,param_2);
+  *(int *)this = *(int *)(iVar1 + 0x4e1a6a90 + @vtable for ConnUi::PropertyEditorManager) + 8;
+  pvVar2 = operator_new(0x28);
+  FUN_4e1a68d0(pvVar2,this,param_1);
+  *(void **)(this + 8) = pvVar2;
+  return this;
+}
+
+// ===== 4e1a6ac4 ConnUi::PropertyEditorManager::PropertyEditorManager(QObject*, QObject*)
+
+/* ConnUi::PropertyEditorManager::PropertyEditorManager(QObject*, QObject*) */
+
+PropertyEditorManager * __thiscall
+ConnUi::PropertyEditorManager::ConnUi__PropertyEditorManager__PropertyEditorManager
+          (PropertyEditorManager *this,QObject *param_1,QObject *param_2)
+
+{
+  
+  iVar1 = 0x29d1c;
+  QObject::QObject((QObject *)this,param_2);
+  *(int *)this = *(int *)(iVar1 + 0x4e1a6aec + @vtable for ConnUi::PropertyEditorManager) + 8;
+  pvVar2 = operator_new(0x28);
+  FUN_4e1a68d0(pvVar2,this,param_1);
+  *(void **)(this + 8) = pvVar2;
+  return this;
+}
+
+// ===== 4e1a6b20 ConnUi::PropertyEditorManager::widgetForProperty(QString const&) const
+
+/* ConnUi::PropertyEditorManager::widgetForProperty(QString const&) const */
+
+void __thiscall
+ConnUi::PropertyEditorManager::ConnUi__PropertyEditorManager__widgetForProperty
+          (PropertyEditorManager *this,QString *param_1)
+
+{
+  
+  iVar3 = *(int *)(this + 8);
+  iVar1 = *(int *)(iVar3 + 0xc);
+  iVar4 = 0x29cc8 + 0x4e1a6b40;
+  iVar2 = *(int *)(iVar1 + 4);
+  while ((iVar2 != iVar1 &&
+         (iVar1 = QString::operator==((QString *)(iVar2 + -4),param_1), iVar1 == 0))) {
+    iVar2 = *(int *)(iVar2 + 4);
+    iVar1 = *(int *)(iVar3 + 0xc);
+  }
+  QMetaObject::cast(*(QObject **)@MWidget::staticMetaObject);
+  return;
+}
+
+// ===== 4e1a6b90 ConnUi::PropertyEditorManager::properties() const
+
+/* ConnUi::PropertyEditorManager::properties() const */
+
+void ConnUi::PropertyEditorManager::ConnUi__PropertyEditorManager__properties(void)
+
+{
+  
+  iVar3 = *(int *)(*(int *)(in_r1 + 8) + 0x14);
+  piVar2 = (int *)(iVar3 + 0x34);
+  *in_r0 = iVar3;
+  if (((*(byte *)(*in_r0 + 0x44) & 2) == 0) && (*(int *)(*in_r0 + 0x34) != 1)) {
+    FUN_4e1abbd4();
+  }
+  return;
+}
+
+// ===== 4e1a6be8 FUN_4e1a6be8
+
+QObject * FUN_4e1a6be8(QObject *param_1,undefined4 param_2,int *param_3)
+
+{
+  
+  iVar4 = @QMapData::shared_null;
+  iVar5 = 0x29bfc + 0x4e1a6c0c;
+  QObject::QObject(param_1,(QObject *)0x0);
+  iVar2 = @data_rel_ro_4e1d0458;
+  iVar3 = *(int *)(iVar5 + iVar4);
+  *(param_1 + 8) = param_2;
+  iVar2 = *(int *)(iVar5 + iVar2);
+  piVar6 = (int *)(iVar3 + 0x34);
+  *(int *)(param_1 + 0xc) = iVar3;
+  *(int *)param_1 = iVar2 + 8;
+  *(int *)(param_1 + 0x10) = iVar3;
+  piVar6 = (int *)(*param_3 + 0x34);
+  *(int *)(param_1 + 0x14) = *param_3;
+  if (((*(byte *)(*(int *)(param_1 + 0x14) + 0x44) & 2) == 0) &&
+     (*(int *)(*(int *)(param_1 + 0x14) + 0x34) != 1)) {
+    FUN_4e1abbd4(param_1 + 0x14);
+  }
+  iVar4 = *(int *)(iVar5 + iVar4);
+  *(param_1 + 0x18) = 0;
+  piVar6 = (int *)(iVar4 + 0x34);
+  *(int *)(param_1 + 0x1c) = iVar4;
+  *(param_1 + 0x20) = 0;
+  *(param_1 + 0x24) = 3;
+  return param_1;
+}
+
+// ===== 4e1a6ce8 ConnUi::PropertyEditorManager::PropertyEditorManager(QMap<QString, QVariant> const&, QObject*)
+
+/* ConnUi::PropertyEditorManager::PropertyEditorManager(QMap<QString, QVariant> const&, QObject*) */
+
+PropertyEditorManager * __thiscall
+ConnUi::PropertyEditorManager::ConnUi__PropertyEditorManager__PropertyEditorManager
+          (PropertyEditorManager *this,QMap *param_1,QObject *param_2)
+
+{
+  
+  iVar1 = 0x29af8;
+  QObject::QObject((QObject *)this,param_2);
+  *(int *)this = *(int *)(iVar1 + 0x4e1a6d10 + @vtable for ConnUi::PropertyEditorManager) + 8;
+  pvVar2 = operator_new(0x28);
+  FUN_4e1a6be8(pvVar2,this,param_1);
+  *(void **)(this + 8) = pvVar2;
+  return this;
+}
+
+// ===== 4e1a6d44 ConnUi::PropertyEditorManager::PropertyEditorManager(QMap<QString, QVariant> const&, QObject*)
+
+/* ConnUi::PropertyEditorManager::PropertyEditorManager(QMap<QString, QVariant> const&, QObject*) */
+
+PropertyEditorManager * __thiscall
+ConnUi::PropertyEditorManager::ConnUi__PropertyEditorManager__PropertyEditorManager
+          (PropertyEditorManager *this,QMap *param_1,QObject *param_2)
+
+{
+  
+  iVar1 = 0x29a9c;
+  QObject::QObject((QObject *)this,param_2);
+  *(int *)this = *(int *)(iVar1 + 0x4e1a6d6c + @vtable for ConnUi::PropertyEditorManager) + 8;
+  pvVar2 = operator_new(0x28);
+  FUN_4e1a6be8(pvVar2,this,param_1);
+  *(void **)(this + 8) = pvVar2;
+  return this;
+}
+
+// ===== 4e1a6da0 FUN_4e1a6da0
+
+QObject * FUN_4e1a6da0(QObject *param_1,undefined4 param_2,int *param_3)
+
+{
+  
+  iVar4 = @QMapData::shared_null;
+  iVar5 = 0x29a44 + 0x4e1a6dc4;
+  QObject::QObject(param_1,(QObject *)0x0);
+  iVar2 = @data_rel_ro_4e1d0458;
+  iVar3 = *(int *)(iVar5 + iVar4);
+  *(param_1 + 8) = param_2;
+  iVar2 = *(int *)(iVar5 + iVar2);
+  piVar6 = (int *)(iVar3 + 0x34);
+  *(int *)(param_1 + 0xc) = iVar3;
+  *(int *)param_1 = iVar2 + 8;
+  *(int *)(param_1 + 0x10) = iVar3;
+  piVar6 = (int *)(*param_3 + 0x34);
+  *(int *)(param_1 + 0x14) = *param_3;
+  if (((*(byte *)(*(int *)(param_1 + 0x14) + 0x44) & 2) == 0) &&
+     (*(int *)(*(int *)(param_1 + 0x14) + 0x34) != 1)) {
+    FUN_4e1abbd4(param_1 + 0x14);
+  }
+  iVar4 = *(int *)(iVar5 + iVar4);
+  *(param_1 + 0x18) = 0;
+  piVar6 = (int *)(iVar4 + 0x34);
+  *(int *)(param_1 + 0x1c) = iVar4;
+  *(param_1 + 0x20) = 0;
+  *(param_1 + 0x24) = 3;
+  return param_1;
+}
+
+// ===== 4e1a6ea0 ConnUi::PropertyEditorManagerPrivate::~PropertyEditorManagerPrivate()
+
+QObject * ConnUi__PropertyEditorManagerPrivate__D_PropertyEditorManagerPrivate
+                    (QObject *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  
+  *(int *)param_1 = *(int *)(0x2994c + 0x4e1a6ebc + @data_rel_ro_4e1d0458) + 8;
+  if (*(int **)(param_1 + 0x20) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x20) + 0x10))();
+  }
+  iVar4 = *(int *)(param_1 + 0x1c);
+  if (iVar4 != 0) {
+    piVar3 = (int *)(iVar4 + 0x34);
+    if (iVar2 + -1 == 0) {
+      FUN_4e1abcc8(param_1 + 0x1c,*(param_1 + 0x1c),piVar3,iVar4,param_4);
+    }
+  }
+  if (*(int *)(param_1 + 0x14) != 0) {
+    piVar3 = (int *)(*(int *)(param_1 + 0x14) + 0x34);
+    if (iVar4 + -1 == 0) {
+      FUN_4e1abb68(param_1 + 0x14,*(param_1 + 0x14));
+    }
+  }
+  if (*(int *)(param_1 + 0x10) != 0) {
+    piVar3 = (int *)(*(int *)(param_1 + 0x10) + 0x34);
+    if (iVar4 + -1 == 0) {
+      QMapData::continueFreeData(*(int *)(param_1 + 0x10));
+    }
+  }
+  if (*(int *)(param_1 + 0xc) != 0) {
+    piVar3 = (int *)(*(int *)(param_1 + 0xc) + 0x34);
+    if (iVar4 + -1 == 0) {
+      FUN_4e1abb04(param_1 + 0xc,*(param_1 + 0xc));
+    }
+  }
+  QObject::~QObject(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 4e1a6fe4 ConnUi::PropertyEditorManagerPrivate::~PropertyEditorManagerPrivate()
+
+QObject * ConnUi__PropertyEditorManagerPrivate__D_PropertyEditorManagerPrivate
+                    (QObject *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  
+  *(int *)param_1 = *(int *)(0x29808 + 0x4e1a7000 + @data_rel_ro_4e1d0458) + 8;
+  if (*(int **)(param_1 + 0x20) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x20) + 0x10))();
+  }
+  iVar4 = *(int *)(param_1 + 0x1c);
+  if (iVar4 != 0) {
+    piVar3 = (int *)(iVar4 + 0x34);
+    if (iVar2 + -1 == 0) {
+      FUN_4e1abcc8(param_1 + 0x1c,*(param_1 + 0x1c),piVar3,iVar4,param_4);
+    }
+  }
+  if (*(int *)(param_1 + 0x14) != 0) {
+    piVar3 = (int *)(*(int *)(param_1 + 0x14) + 0x34);
+    if (iVar4 + -1 == 0) {
+      FUN_4e1abb68(param_1 + 0x14,*(param_1 + 0x14));
+    }
+  }
+  if (*(int *)(param_1 + 0x10) != 0) {
+    piVar3 = (int *)(*(int *)(param_1 + 0x10) + 0x34);
+    if (iVar4 + -1 == 0) {
+      QMapData::continueFreeData(*(int *)(param_1 + 0x10));
+    }
+  }
+  if (*(int *)(param_1 + 0xc) != 0) {
+    piVar3 = (int *)(*(int *)(param_1 + 0xc) + 0x34);
+    if (iVar4 + -1 == 0) {
+      FUN_4e1abb04(param_1 + 0xc,*(param_1 + 0xc));
+    }
+  }
+  QObject::~QObject(param_1);
+  return param_1;
+}
+
+// ===== 4e1a7120 FUN_4e1a7120
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+QObject * FUN_4e1a7120(QObject *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  
+  *(int *)param_1 = *(int *)&0xe7931002 + _UNK_4e1a7258 + _UNK_4e1a7254 + 8;
+  if (*(int **)(param_1 + 0x20) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x20) + 0x10))();
+  }
+  iVar4 = *(int *)(param_1 + 0x1c);
+  if (iVar4 != 0) {
+    piVar3 = (int *)(iVar4 + 0x34);
+    if (iVar2 + -1 == 0) {
+      FUN_4e1abcc8(param_1 + 0x1c,*(param_1 + 0x1c),piVar3,iVar4,param_4);
+    }
+  }
+  if (*(int *)(param_1 + 0x14) != 0) {
+    piVar3 = (int *)(*(int *)(param_1 + 0x14) + 0x34);
+    if (iVar4 + -1 == 0) {
+      FUN_4e1abb68(param_1 + 0x14,*(param_1 + 0x14));
+    }
+  }
+  if (*(int *)(param_1 + 0x10) != 0) {
+    piVar3 = (int *)(*(int *)(param_1 + 0x10) + 0x34);
+    if (iVar4 + -1 == 0) {
+      QMapData::continueFreeData(*(int *)(param_1 + 0x10));
+    }
+  }
+  if (*(int *)(param_1 + 0xc) != 0) {
+    piVar3 = (int *)(*(int *)(param_1 + 0xc) + 0x34);
+    if (iVar4 + -1 == 0) {
+      FUN_4e1abb04(param_1 + 0xc,*(param_1 + 0xc));
+    }
+  }
+  QObject::~QObject(param_1);
+  return param_1;
+}
+
+// ===== 4e1a725c FUN_4e1a725c
+
+MTextEdit * FUN_4e1a725c(void)
+
+{
+  
+  local_14 = *(Data **)(0x29590 + 0x4e1a7278 + @QString::shared_null);
+  pMVar2 = operator_new(0x1c);
+  MTextEdit::MTextEdit(pMVar2,0,&local_14,0);
+  bVar1 = SUB41(pMVar2,0);
+  MTextEdit::setInputMethodPredictionEnabled(bVar1);
+  MTextEdit::setInputMethodCorrectionEnabled(bVar1);
+  MTextEdit::setInputMethodAutoCapitalizationEnabled(bVar1);
+  return pMVar2;
+}
+
+// ===== 4e1a7310 FUN_4e1a7310
+
+undefined4 FUN_4e1a7310(void)
+
+{
+  
+  FUN_4e1a725c();
+  uVar1 = QMetaObject::cast(*(QObject **)(0x294dc + 0x4e1a732c + @MTextEdit::staticMetaObject));
+  MTextEdit::setContentType(uVar1,1);
+  return uVar1;
+}
+
+// ===== 4e1a7350 FUN_4e1a7350
+
+void FUN_4e1a7350(QObject *param_1,QObject *param_2,Node *param_3)
+
+{
+  
+  iVar8 = 0x29498 + 0x4e1a7370;
+  pNVar1 = (Node *)QMetaObject::cast(*(QObject **)@QObject::staticMetaObject);
+  if (*(int *)(*(int *)(param_1 + 0x10) + 0x34) != 1) {
+    ppNVar2 = (Node **)QMapData::createData(4);
+    iVar5 = *(int *)(param_1 + 0x10);
+    if (*(int *)(iVar5 + 0x3c) != 0) {
+      *(byte *)(ppNVar2 + 0x11) = *(byte *)(ppNVar2 + 0x11) | 1;
+      iVar5 = *(int *)(*(int *)(param_1 + 0x10) + 4);
+      local_88[0] = ppNVar2;
+      if (*(int *)(param_1 + 0x10) != iVar5) {
+        do {
+          iVar3 = QMapData::node_create(ppNVar2,(int)local_88,8);
+          if (iVar3 != 8) {
+            *(iVar3 + -8) = *(iVar5 + -8);
+          }
+          if (iVar3 != 4) {
+            *(iVar3 + -4) = *(iVar5 + -4);
+          }
+          iVar5 = *(int *)(iVar5 + 4);
+        } while (iVar5 != *(int *)(param_1 + 0x10));
+      }
+      *(byte *)(ppNVar2 + 0x11) = *(byte *)(ppNVar2 + 0x11) & 0xfe;
+      iVar5 = *(int *)(param_1 + 0x10);
+    }
+    piVar9 = (int *)(iVar5 + 0x34);
+    if (iVar5 + -1 == 0) {
+      QMapData::continueFreeData(*(int *)(param_1 + 0x10));
+    }
+    *(Node ***)(param_1 + 0x10) = ppNVar2;
+  }
+  ppNVar2 = *(Node ***)(param_1 + 0x10);
+  pNVar7 = ppNVar2[0xe];
+  if (-1 < (int)pNVar7) {
+    iVar5 = (int)pNVar7 << 2;
+    ppNVar10 = *(Node ***)(param_1 + 0x10);
+    ppNVar4 = ppNVar2;
+    iVar3 = iVar5;
+    do {
+      while ((ppNVar6 = *(Node ***)((int)ppNVar4 + iVar3 + 4), ppNVar6 != ppNVar10 &&
+             (ppNVar6[-2] < pNVar1))) {
+        ppNVar4 = ppNVar6;
+      }
+      *(Node ***)((int)aiStack_58 + iVar5) = ppNVar4;
+      bVar11 = pNVar7 != (Node *)0x0;
+      iVar5 = iVar5 + -4;
+      iVar3 = (int)(pNVar7 + -1) * 4;
+      pNVar7 = pNVar7 + -1;
+    } while (bVar11);
+    if ((ppNVar2 != ppNVar6) && (ppNVar6[-2] <= pNVar1)) {
+      ppNVar6[-1] = param_3;
+      iVar5 = *(int *)(param_1 + 0x20);
+      goto joined_r0x4e1a7548;
+    }
+  }
+  iVar5 = QMapData::node_create(ppNVar2,(int)aiStack_58,8);
+  if (iVar5 != 8) {
+    *(Node **)(iVar5 + -8) = pNVar1;
+  }
+  if (iVar5 != 4) {
+    *(iVar5 + -4) = 0;
+  }
+  *(Node **)(iVar5 + -4) = param_3;
+  iVar5 = *(int *)(param_1 + 0x20);
+joined_r0x4e1a7548:
+  if (iVar5 == 0) {
+    this = operator_new(8);
+    QSignalMapper::QSignalMapper(this,param_1);
+    iVar3 = "1widgetDestroyed(QObject *)";
+    iVar5 = "2mapped(QObject *)";
+    *(QSignalMapper **)(param_1 + 0x20) = this;
+    connect(this,iVar8 + iVar5,param_1,iVar8 + iVar3,0);
+    iVar5 = *(int *)(param_1 + 0x20);
+  }
+  connect(param_2,"2destroyed()",iVar5,"1map()",0);
+  QSignalMapper::setMapping(*(QObject **)(param_1 + 0x20),param_2);
+  return;
+}
+
+// ===== 4e1a75b4 ConnUi::PropertyEditorManager::bindEditor(MWidget*, ConnUi::ValueKeyMapperIf*)
+
+/* ConnUi::PropertyEditorManager::bindEditor(MWidget*, ConnUi::ValueKeyMapperIf*) */
+
+bool __thiscall
+ConnUi::PropertyEditorManager::ConnUi__PropertyEditorManager__bindEditor
+          (PropertyEditorManager *this,MWidget *param_1,ValueKeyMapperIf *param_2)
+
+{
+  
+  iVar2 = 0x29234 + 0x4e1a75d4;
+  iVar1 = QMetaObject::cast(*(QObject **)@MTextEdit::staticMetaObject);
+  if (iVar1 != 0) {
+    connect(iVar1,"2textChanged()",*(this + 8),"1mappedTextEditTextChanged()",0);
+    FUN_4e1a7350(*(this + 8),param_1,param_2);
+  }
+  return iVar1 != 0;
+}
+
+// ===== 4e1a7638 FUN_4e1a7638
+
+ButtonGroupContainer *
+FUN_4e1a7638(QObject *param_1,undefined4 param_2,QStringList *param_3,undefined4 *param_4)
+
+{
+  
+  iVar12 = 0x2919c + 0x4e1a766c;
+  FUN_4e1a6620(aQStack_40,param_1,param_2);
+  piVar7 = (int *)*param_4;
+  local_50 = piVar7;
+  if ((*(byte *)(piVar7 + 4) & 1) != 0) goto LAB_4e1a769c;
+  iVar2 = piVar7[2];
+  piVar4 = (int *)QListData::detach((int)&local_50);
+  piVar6 = local_50;
+  piVar10 = piVar7 + iVar2 + 5;
+  iVar11 = local_50[2];
+  piVar9 = local_50 + iVar11 + 5;
+  piVar8 = local_50 + local_50[3] + 5;
+  if (piVar9 != piVar8) {
+    iVar3 = 4;
+    pQVar5 = operator_new(0x10);
+    QVariant::QVariant(pQVar5,(QVariant *)*piVar10);
+    *piVar9 = (int)pQVar5;
+    if (piVar8 != piVar6 + iVar11 + 6) {
+      if (((int)piVar8 + (-4 - (int)piVar9) & 7U) >> 2 != 0) {
+        iVar3 = 8;
+        pQVar5 = operator_new(0x10);
+        QVariant::QVariant(pQVar5,(QVariant *)piVar7[iVar2 + 6]);
+        piVar6[iVar11 + 6] = (int)pQVar5;
+        if (piVar8 == piVar6 + iVar11 + 7) goto LAB_4e1a7af4;
+      }
+      do {
+        iVar11 = iVar3 + 4;
+        pQVar5 = operator_new(0x10);
+        QVariant::QVariant(pQVar5,*(QVariant **)((int)piVar10 + iVar3));
+        *(QVariant **)((int)piVar9 + iVar3) = pQVar5;
+        pQVar5 = operator_new(0x10);
+        iVar3 = iVar3 + 8;
+        QVariant::QVariant(pQVar5,*(QVariant **)((int)piVar10 + iVar11));
+        *(QVariant **)((int)piVar9 + iVar11) = pQVar5;
+      } while (piVar8 != (int *)(iVar3 + (int)piVar9));
+    }
+  }
+LAB_4e1a7af4:
+  if (iVar11 + -1 == 0) {
+    FUN_4e1a215c(&local_50,piVar4);
+  }
+LAB_4e1a769c:
+  iVar11 = 0;
+  local_4c = 0;
+  local_48 = local_50 + local_50[2] + 5;
+  local_44 = local_50 + local_50[3] + 5;
+  if (local_48 != local_44) {
+    do {
+      local_4c = 0;
+      QVariant::QVariant(aQStack_60,(QVariant *)*local_48);
+      iVar2 = QVariant::cmp(aQStack_60);
+      if (iVar2 == 0) {
+        iVar11 = iVar11 + 1;
+        local_4c = local_4c + -1;
+      }
+      QVariant::~QVariant(aQStack_60);
+      local_4c = local_4c + 1;
+      local_48 = local_48 + 1;
+    } while ((local_4c == 0) && (local_48 != local_44));
+  }
+  if (local_50 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      FUN_4e1a215c(&local_50,local_50);
+    }
+  }
+  if (*(int *)(param_1 + 0x24) < *(int *)(*(int *)param_3 + 0xc) - *(int *)(*(int *)param_3 + 8)) {
+    this = operator_new(0x1c);
+    MComboBox::MComboBox((MComboBox *)this,(QGraphicsItem *)0x0);
+    local_30 = QString("CommonComboBox");
+    MWidgetController::setStyleName((QString *)this);
+    this_00 = operator_new(0xc);
+    QStringListModel::QStringListModel(this_00,param_3,param_1);
+    (**(code **)(*(int *)this + 0x110))(this,this_00);
+    if (iVar11 < *(int *)(*(int *)param_3 + 0xc) - *(int *)(*(int *)param_3 + 8)) {
+      MComboBox::setCurrentIndex((int)this);
+      iVar2 = "2currentIndexChanged(QString)";
+      iVar11 = "1comboBoxIndexChanged(QString)";
+    }
+    else {
+      iVar2 = "2currentIndexChanged(QString)";
+      iVar11 = "1comboBoxIndexChanged(QString)";
+    }
+  }
+  else {
+    this = operator_new(0x20);
+    ConnUi::ButtonGroupContainer::ConnUi__ButtonGroupContainer__ButtonGroupContainer
+              (this,(QGraphicsItem *)0x0);
+    piVar7 = *(int **)param_3;
+    local_70 = piVar7;
+    if ((*(byte *)(piVar7 + 4) & 1) == 0) {
+      iVar2 = piVar7[2];
+      piVar6 = (int *)QListData::detach((int)&local_70);
+      piVar7 = piVar7 + iVar2 + 5;
+      iVar2 = local_70[2];
+      piVar4 = local_70 + iVar2 + 5;
+      piVar8 = local_70 + local_70[3] + 5;
+      if (piVar4 != piVar8) {
+        if (piVar4 != (int *)0x0) {
+          piVar9 = (int *)*piVar7;
+          *piVar4 = (int)piVar9;
+        }
+        piVar9 = local_70 + iVar2 + 6;
+        iVar2 = 4;
+        if (piVar8 != piVar9) {
+          if (-1 < ((int)piVar8 + (-4 - (int)piVar4)) * 0x20000000) goto LAB_4e1a7bb8;
+          while( true ) {
+            if (piVar9 != (int *)0x0) {
+              piVar10 = *(int **)((int)piVar7 + iVar2);
+              *(int **)((int)piVar4 + iVar2) = piVar10;
+            }
+            piVar9 = piVar9 + 1;
+            iVar2 = iVar2 + 4;
+            if (piVar8 == piVar9) break;
+LAB_4e1a7bb8:
+            if (piVar9 != (int *)0x0) {
+              piVar10 = *(int **)((int)piVar7 + iVar2);
+              *(int **)((int)piVar4 + iVar2) = piVar10;
+            }
+            piVar9 = piVar9 + 1;
+            iVar2 = iVar2 + 4;
+          }
+        }
+      }
+      if (iVar2 + -1 == 0) {
+        FUN_4e1abd64(&local_70,piVar6);
+      }
+    }
+    iVar2 = 0;
+    local_6c = 0;
+    local_68 = local_70 + local_70[2] + 5;
+    local_64 = local_70 + local_70[3] + 5;
+    if (local_68 != local_64) {
+      do {
+        local_6c = 0;
+        local_2c[0] = (Data *)*local_68;
+        if (iVar2 == iVar11) {
+          ConnUi::ButtonGroupContainer::ConnUi__ButtonGroupContainer__addButton
+                    ((QString *)this,SUB41(local_2c,0));
+        }
+        else {
+          ConnUi::ButtonGroupContainer::ConnUi__ButtonGroupContainer__addButton
+                    ((QString *)this,SUB41(local_2c,0));
+        }
+        local_6c = local_6c + -1;
+        iVar2 = iVar2 + 1;
+        local_6c = local_6c + 1;
+        local_68 = local_68 + 1;
+      } while ((local_6c == 0) && (local_68 != local_64));
+    }
+    if (local_70 != (int *)0x0) {
+      if (iVar11 + -1 == 0) {
+        FUN_4e1abd64(&local_70,local_70);
+      }
+    }
+    iVar2 = "2buttonClicked(MButton *)";
+    iVar11 = "1buttonGroupContainerButtonClicked(MButton *)";
+  }
+  connect(this,iVar2,param_1,iVar12 + iVar11,0);
+  QVariant::~QVariant(aQStack_40);
+  return this;
+}
+
+// ===== 4e1a7c8c FUN_4e1a7c8c
+
+void FUN_4e1a7c8c(QObject *param_1,QObject *param_2,QString *param_3)
+
+{
+  
+  iVar11 = 0x28b5c + 0x4e1a7cac;
+  pQVar10 = param_1 + 0xc;
+  pNVar1 = (Node *)QMetaObject::cast(*(QObject **)@QObject::staticMetaObject);
+  if (*(int *)(*(int *)(param_1 + 0xc) + 0x34) != 1) {
+    ppNVar2 = (Node **)QMapData::createData(4);
+    iVar6 = *(int *)(param_1 + 0xc);
+    if (*(int *)(iVar6 + 0x3c) != 0) {
+      *(byte *)(ppNVar2 + 0x11) = *(byte *)(ppNVar2 + 0x11) | 1;
+      iVar6 = *(int *)(*(int *)(param_1 + 0xc) + 4);
+      local_88[0] = ppNVar2;
+      if (*(int *)(param_1 + 0xc) != iVar6) {
+        do {
+          iVar3 = QMapData::node_create(ppNVar2,(int)local_88,8);
+          if (iVar3 != 8) {
+            *(iVar3 + -8) = *(iVar6 + -8);
+          }
+          if (iVar3 != 4) {
+            piVar7 = *(int **)(iVar6 + -4);
+            *(int **)(iVar3 + -4) = piVar7;
+          }
+          iVar6 = *(int *)(iVar6 + 4);
+        } while (iVar6 != *(int *)pQVar10);
+      }
+      *(byte *)(ppNVar2 + 0x11) = *(byte *)(ppNVar2 + 0x11) & 0xfe;
+      iVar6 = *(int *)(param_1 + 0xc);
+    }
+    piVar7 = (int *)(iVar6 + 0x34);
+    if (iVar6 + -1 == 0) {
+      FUN_4e1abb04(pQVar10,*(param_1 + 0xc));
+    }
+    *(Node ***)(param_1 + 0xc) = ppNVar2;
+  }
+  iVar6 = @QString::shared_null;
+  ppNVar2 = *(Node ***)(param_1 + 0xc);
+  pNVar9 = ppNVar2[0xe];
+  if (-1 < (int)pNVar9) {
+    iVar3 = (int)pNVar9 << 2;
+    ppNVar13 = *(Node ***)pQVar10;
+    ppNVar8 = ppNVar2;
+    iVar12 = iVar3;
+    do {
+      while ((ppNVar4 = *(Node ***)((int)ppNVar8 + iVar12 + 4), ppNVar4 != ppNVar13 &&
+             (ppNVar4[-2] < pNVar1))) {
+        ppNVar8 = ppNVar4;
+      }
+      *(Node ***)((int)aiStack_58 + iVar3) = ppNVar8;
+      bVar14 = pNVar9 != (Node *)0x0;
+      iVar3 = iVar3 + -4;
+      iVar12 = (int)(pNVar9 + -1) * 4;
+      pNVar9 = pNVar9 + -1;
+    } while (bVar14);
+    if ((ppNVar2 != ppNVar4) && (ppNVar4[-2] <= pNVar1)) {
+      this_00 = (QString *)(ppNVar4 + -1);
+      goto LAB_4e1a7e18;
+    }
+  }
+  piVar7 = *(int **)@QString::shared_null;
+  iVar3 = QMapData::node_create(ppNVar2,(int)aiStack_58,8);
+  if (iVar3 != 8) {
+    *(Node **)(iVar3 + -8) = pNVar1;
+  }
+  this_00 = (QString *)(iVar3 + -4);
+  if (this_00 != (QString *)0x0) {
+    piVar7 = *(int **)(iVar11 + iVar6);
+    *(int **)(iVar3 + -4) = piVar7;
+  }
+  pDVar5 = *(Data **)(iVar11 + iVar6);
+LAB_4e1a7e18:
+  QString::operator=(this_00,param_3);
+  iVar6 = *(int *)(param_1 + 0x20);
+  if (iVar6 == 0) {
+    this = operator_new(8);
+    QSignalMapper::QSignalMapper(this,param_1);
+    iVar3 = "1widgetDestroyed(QObject *)";
+    iVar6 = "2mapped(QObject *)";
+    *(QSignalMapper **)(param_1 + 0x20) = this;
+    connect(this,iVar11 + iVar6,param_1,iVar11 + iVar3,0);
+    iVar6 = *(int *)(param_1 + 0x20);
+  }
+  connect(param_2,"2destroyed()",iVar6,"1map()",0);
+  QSignalMapper::setMapping(*(QObject **)(param_1 + 0x20),param_2);
+  return;
+}
+
+// ===== 4e1a7f58 FUN_4e1a7f58
+
+undefined4 * FUN_4e1a7f58(undefined4 *param_1,int param_2,Node *param_3)
+
+{
+  
+  piVar9 = (int *)(param_2 + 0xc);
+  iVar4 = 0x28880 + 0x4e1a7f88;
+  if (*(int *)(*(int *)(param_2 + 0xc) + 0x34) != 1) {
+    ppNVar1 = (Node **)QMapData::createData(4);
+    iVar6 = *(int *)(param_2 + 0xc);
+    if (*(int *)(iVar6 + 0x3c) != 0) {
+      *(byte *)(ppNVar1 + 0x11) = *(byte *)(ppNVar1 + 0x11) | 1;
+      iVar6 = *(int *)(*(int *)(param_2 + 0xc) + 4);
+      local_88[0] = ppNVar1;
+      if (*(int *)(param_2 + 0xc) != iVar6) {
+        do {
+          iVar2 = QMapData::node_create(ppNVar1,(int)local_88,8);
+          if (iVar2 != 8) {
+            *(iVar2 + -8) = *(iVar6 + -8);
+          }
+          if (iVar2 != 4) {
+            piVar5 = *(int **)(iVar6 + -4);
+            *(int **)(iVar2 + -4) = piVar5;
+          }
+          iVar6 = *(int *)(iVar6 + 4);
+        } while (iVar6 != *piVar9);
+      }
+      *(byte *)(ppNVar1 + 0x11) = *(byte *)(ppNVar1 + 0x11) & 0xfe;
+      iVar6 = *(int *)(param_2 + 0xc);
+    }
+    piVar5 = (int *)(iVar6 + 0x34);
+    if (iVar6 + -1 == 0) {
+      FUN_4e1abb04(piVar9,*(param_2 + 0xc));
+    }
+    *(Node ***)(param_2 + 0xc) = ppNVar1;
+  }
+  iVar6 = @QString::shared_null;
+  ppNVar1 = *(Node ***)(param_2 + 0xc);
+  pNVar11 = ppNVar1[0xe];
+  if (-1 < (int)pNVar11) {
+    iVar2 = (int)pNVar11 << 2;
+    ppNVar8 = (Node **)*piVar9;
+    ppNVar10 = ppNVar1;
+    iVar12 = iVar2;
+    do {
+      while ((ppNVar7 = *(Node ***)((int)ppNVar10 + iVar12 + 4), ppNVar7 != ppNVar8 &&
+             (ppNVar7[-2] < param_3))) {
+        ppNVar10 = ppNVar7;
+      }
+      *(Node ***)((int)aiStack_58 + iVar2) = ppNVar10;
+      bVar13 = pNVar11 != (Node *)0x0;
+      iVar2 = iVar2 + -4;
+      iVar12 = (int)(pNVar11 + -1) * 4;
+      pNVar11 = pNVar11 + -1;
+    } while (bVar13);
+    if ((ppNVar1 != ppNVar7) && (ppNVar10 = ppNVar7 + -2, ppNVar7[-2] <= param_3))
+    goto LAB_4e1a80d8;
+  }
+  piVar9 = *(int **)@QString::shared_null;
+  iVar2 = QMapData::node_create(ppNVar1,(int)aiStack_58,8);
+  ppNVar10 = (Node **)(iVar2 + -8);
+  if (ppNVar10 != (Node **)0x0) {
+    *(Node **)(iVar2 + -8) = param_3;
+  }
+  if (iVar2 != 4) {
+    piVar9 = *(int **)(iVar4 + iVar6);
+    *(int **)(iVar2 + -4) = piVar9;
+  }
+  pDVar3 = *(Data **)(iVar4 + iVar6);
+LAB_4e1a80d8:
+  pNVar11 = ppNVar10[1];
+  *param_1 = pNVar11;
+  return param_1;
+}
+
+// ===== 4e1a81a4 ConnUi::PropertyEditorManagerPrivate::widgetDestroyed(QObject*)
+
+void ConnUi__PropertyEditorManagerPrivate__widgetDestroyed(int param_1,Node *param_2)
+
+{
+  
+  pNVar6 = *(Node **)(param_1 + 0x10);
+  iVar2 = *(int *)(pNVar6 + 0x38);
+  if (-1 < iVar2) {
+    iVar3 = iVar2 << 2;
+    iVar4 = iVar2;
+    pNVar9 = pNVar6;
+    do {
+      while ((pNVar7 = *(Node **)(pNVar9 + iVar3 + 4), pNVar8 = pNVar6, pNVar6 != pNVar7 &&
+             (pNVar8 = pNVar7, *(Node **)(pNVar7 + -8) < param_2))) {
+        pNVar9 = pNVar7;
+      }
+      bVar13 = iVar4 != 0;
+      iVar3 = (iVar4 + -1) * 4;
+      iVar4 = iVar4 + -1;
+    } while (bVar13);
+    if ((pNVar6 != pNVar8) && (*(Node **)(pNVar8 + -8) <= param_2)) {
+      if (*(int *)(pNVar6 + 0x34) != 1) {
+        pNVar6 = (Node *)QMapData::createData(4);
+        iVar2 = *(int *)(param_1 + 0x10);
+        if (*(int *)(iVar2 + 0x3c) != 0) {
+          pNVar6[0x44] = (Node)((byte)pNVar6[0x44] | 1);
+          iVar2 = *(int *)(*(int *)(param_1 + 0x10) + 4);
+          local_80[0] = pNVar6;
+          if (*(int *)(param_1 + 0x10) != iVar2) {
+            do {
+              iVar3 = QMapData::node_create((Node **)pNVar6,(int)local_80,8);
+              if (iVar3 != 8) {
+                *(iVar3 + -8) = *(iVar2 + -8);
+              }
+              if (iVar3 != 4) {
+                *(iVar3 + -4) = *(iVar2 + -4);
+              }
+              iVar2 = *(int *)(iVar2 + 4);
+            } while (iVar2 != *(int *)(param_1 + 0x10));
+          }
+          pNVar6[0x44] = (Node)((byte)pNVar6[0x44] & 0xfe);
+          iVar2 = *(int *)(param_1 + 0x10);
+        }
+        piVar12 = (int *)(iVar2 + 0x34);
+        if (iVar2 + -1 == 0) {
+          QMapData::continueFreeData(*(int *)(param_1 + 0x10));
+        }
+        *(Node **)(param_1 + 0x10) = pNVar6;
+        iVar2 = *(int *)(pNVar6 + 0x38);
+        if (iVar2 < 0) goto LAB_4e1a82f4;
+      }
+      iVar3 = iVar2 * 4;
+      piVar12 = aiStack_50 + iVar2;
+      pNVar9 = pNVar6;
+      do {
+        while ((pNVar8 = *(Node **)(pNVar9 + iVar3 + 4), pNVar8 != pNVar6 &&
+               (*(Node **)(pNVar8 + -8) < param_2))) {
+          pNVar9 = pNVar8;
+        }
+        *piVar12 = (int)pNVar9;
+        bVar13 = iVar2 != 0;
+        iVar3 = (iVar2 + -1) * 4;
+        iVar2 = iVar2 + -1;
+        piVar12 = piVar12 + -1;
+      } while (bVar13);
+      if ((pNVar6 != pNVar8) && (*(Node **)(pNVar8 + -8) <= param_2)) {
+        pNVar9 = *(Node **)(pNVar8 + 4);
+        if ((pNVar6 != pNVar9) && (*(Node **)(pNVar9 + -8) <= *(Node **)(pNVar8 + -8))) {
+          while( true ) {
+            QMapData::node_delete(*(Node ***)(param_1 + 0x10),(int)aiStack_50,(Node *)0x8);
+            pNVar6 = *(Node **)(pNVar9 + 4);
+            if ((pNVar6 == *(Node **)(param_1 + 0x10)) ||
+               (*(uint *)(pNVar9 + -8) < *(uint *)(pNVar6 + -8))) break;
+            pNVar9 = pNVar6;
+          }
+        }
+        QMapData::node_delete(*(Node ***)(param_1 + 0x10),(int)aiStack_50,(Node *)0x8);
+      }
+      goto LAB_4e1a82f4;
+    }
+  }
+  if (*(int *)(*(int *)(param_1 + 0xc) + 0x34) != 1) {
+    pNVar6 = (Node *)QMapData::createData(4);
+    iVar2 = *(int *)(param_1 + 0xc);
+    if (*(int *)(iVar2 + 0x3c) != 0) {
+      pNVar6[0x44] = (Node)((byte)pNVar6[0x44] | 1);
+      iVar2 = *(int *)(*(int *)(param_1 + 0xc) + 4);
+      local_80[0] = pNVar6;
+      if (*(int *)(param_1 + 0xc) != iVar2) {
+        do {
+          iVar3 = QMapData::node_create((Node **)pNVar6,(int)local_80,8);
+          if (iVar3 != 8) {
+            *(iVar3 + -8) = *(iVar2 + -8);
+          }
+          if (iVar3 != 4) {
+            piVar12 = *(int **)(iVar2 + -4);
+            *(int **)(iVar3 + -4) = piVar12;
+          }
+          iVar2 = *(int *)(iVar2 + 4);
+        } while (iVar2 != *(int *)(param_1 + 0xc));
+      }
+      pNVar6[0x44] = (Node)((byte)pNVar6[0x44] & 0xfe);
+      iVar2 = *(int *)(param_1 + 0xc);
+    }
+    piVar12 = (int *)(iVar2 + 0x34);
+    if (iVar2 + -1 == 0) {
+      FUN_4e1abb04((int *)(param_1 + 0xc),*(param_1 + 0xc));
+      *(Node **)(param_1 + 0xc) = pNVar6;
+    }
+    else {
+      *(Node **)(param_1 + 0xc) = pNVar6;
+    }
+  }
+  iVar3 = *(int *)(param_1 + 0xc);
+  iVar2 = *(int *)(iVar3 + 0x38);
+  if (-1 < iVar2) {
+    iVar4 = iVar2 * 4;
+    iVar5 = iVar3;
+    piVar12 = aiStack_50 + iVar2;
+    do {
+      while ((iVar10 = *(int *)(iVar4 + iVar5 + 4), iVar11 = iVar3, iVar3 != iVar10 &&
+             (iVar11 = iVar10, *(Node **)(iVar10 + -8) < param_2))) {
+        iVar5 = iVar10;
+      }
+      *piVar12 = iVar5;
+      bVar13 = iVar2 != 0;
+      iVar4 = (iVar2 + -1) * 4;
+      piVar12 = piVar12 + -1;
+      iVar2 = iVar2 + -1;
+    } while (bVar13);
+    if ((iVar3 != iVar11) && (*(Node **)(iVar11 + -8) <= param_2)) {
+      while( true ) {
+        iVar2 = *(int *)(iVar11 + 4);
+        bVar13 = true;
+        if ((iVar2 == iVar3) || (*(uint *)(iVar11 + -8) < *(uint *)(iVar2 + -8))) {
+          bVar13 = false;
+        }
+        piVar12 = *(int **)(iVar11 + -4);
+        QMapData::node_delete(*(Node ***)(param_1 + 0xc),(int)aiStack_50,(Node *)0x8);
+        if (!bVar13) break;
+        iVar3 = *(int *)(param_1 + 0xc);
+        iVar11 = iVar2;
+      }
+    }
+  }
+LAB_4e1a82f4:
+  if (*(QObject **)(param_1 + 0x20) != (QObject *)0x0) {
+    QSignalMapper::removeMappings(*(QObject **)(param_1 + 0x20));
+  }
+  return;
+}
+
+// ===== 4e1a85c0 ConnUi::PropertyEditorManager::createEditor(QString const&, QStringList const&, QList<QVariant> const&)
+
+/* ConnUi::PropertyEditorManager::createEditor(QString const&, QStringList const&, QList<QVariant>
+   const&) */
+
+int * __thiscall
+ConnUi::PropertyEditorManager::ConnUi__PropertyEditorManager__createEditor
+          (PropertyEditorManager *this,QString *param_1,QStringList *param_2,QList *param_3)
+
+{
+  
+  iVar17 = @QMapData::shared_null;
+  iVar6 = 0x28228 + 0x4e1a85e0;
+  local_2c[0] = *(Node ***)@QMapData::shared_null;
+  ppNVar4 = local_2c[0] + 0xd;
+  local_44 = *(int **)param_2;
+  if ((*(byte *)(local_44 + 4) & 1) == 0) {
+    piVar7 = local_44 + local_44[2] + 5;
+    piVar10 = (int *)QListData::detach((int)&local_44);
+    piVar19 = local_44 + local_44[3] + 5;
+    iVar3 = local_44[2];
+    piVar18 = local_44 + iVar3 + 5;
+    if (piVar18 != piVar19) {
+      if (piVar18 != (int *)0x0) {
+        piVar13 = (int *)*piVar7;
+        *piVar18 = (int)piVar13;
+      }
+      piVar13 = local_44 + iVar3 + 6;
+      iVar3 = 4;
+      if (piVar19 != piVar13) {
+        if (-1 < ((int)piVar19 + (-4 - (int)piVar18)) * 0x20000000) goto LAB_4e1a8d0c;
+        while( true ) {
+          if (piVar13 != (int *)0x0) {
+            piVar15 = *(int **)((int)piVar7 + iVar3);
+            *(int **)((int)piVar18 + iVar3) = piVar15;
+          }
+          piVar13 = piVar13 + 1;
+          iVar3 = iVar3 + 4;
+          if (piVar19 == piVar13) break;
+LAB_4e1a8d0c:
+          if (piVar13 != (int *)0x0) {
+            piVar15 = *(int **)((int)piVar7 + iVar3);
+            *(int **)((int)piVar18 + iVar3) = piVar15;
+          }
+          piVar13 = piVar13 + 1;
+          iVar3 = iVar3 + 4;
+        }
+      }
+    }
+    if (iVar3 + -1 == 0) {
+      FUN_4e1abd64(&local_44);
+    }
+  }
+  local_40 = 0;
+  local_38 = local_44 + local_44[3] + 5;
+  local_3c = local_44 + local_44[2] + 5;
+  if (local_3c != local_38) {
+    local_c0 = 0;
+    do {
+      local_40 = 0;
+      local_bc = auStack_88;
+      local_30 = (Data *)*local_3c;
+      if (local_2c[0][0xd] != (Node *)0x1) {
+        FUN_4e1abbd4(local_2c);
+      }
+      pNVar12 = local_2c[0][0xe];
+      ppNVar4 = local_2c[0];
+      if ((int)pNVar12 < 0) {
+LAB_4e1a8774:
+        local_58[0] = 0;
+        local_50 = 0x80000000;
+        iVar3 = QMapData::node_create(ppNVar4,(int)local_bc,0x1c);
+        if (iVar3 != 0x1c) {
+          *(Data **)(iVar3 + -0x1c) = local_30;
+        }
+        this_00 = (QVariant *)(iVar3 + -0x14);
+        if (this_00 != (QVariant *)0x0) {
+          QVariant::QVariant(this_00,(QVariant *)local_58);
+        }
+        QVariant::~QVariant((QVariant *)local_58);
+      }
+      else {
+        iVar3 = (int)pNVar12 << 2;
+        ppNVar14 = local_2c[0];
+        iVar16 = iVar3;
+        do {
+          ppNVar8 = *(Node ***)((int)ppNVar14 + iVar3 + 4);
+          ppNVar4 = local_2c[0];
+          if (local_2c[0] != ppNVar8) {
+            do {
+              ppNVar9 = ppNVar8;
+              iVar2 = QString::operator<((QString *)(ppNVar9 + -7),(QString *)&local_30);
+              ppNVar4 = ppNVar9;
+              if (iVar2 == 0) break;
+              ppNVar8 = *(Node ***)((int)ppNVar9 + iVar3 + 4);
+              ppNVar4 = local_2c[0];
+              ppNVar14 = ppNVar9;
+            } while (local_2c[0] != ppNVar8);
+          }
+          pNVar12 = pNVar12 + -1;
+          *(Node ***)((int)local_bc + iVar16) = ppNVar14;
+          iVar3 = (int)pNVar12 * 4;
+          iVar16 = iVar16 + -4;
+        } while (-1 < (int)pNVar12);
+        if (local_2c[0] == ppNVar4) goto LAB_4e1a8774;
+        iVar3 = QString::operator<((QString *)&local_30,(QString *)(ppNVar4 + -7));
+        if (iVar3 != 0) {
+          ppNVar4 = local_2c[0];
+          goto LAB_4e1a8774;
+        }
+        if (local_2c[0] == ppNVar4) goto LAB_4e1a8774;
+        this_00 = (QVariant *)(ppNVar4 + -5);
+      }
+      QVariant::operator=(this_00,*(QVariant **)
+                                   (*(int *)param_3 + (local_c0 + *(int *)(*(int *)param_3 + 8)) * 4
+                                   + 0x14));
+      local_40 = local_40 + -1;
+      local_40 = local_40 + 1;
+      local_3c = local_3c + 1;
+      if ((local_40 != 0) || (local_3c == local_38)) break;
+      local_c0 = local_c0 + 1;
+    } while( true );
+  }
+  local_bc = auStack_88;
+  if (local_44 != (int *)0x0) {
+    if (iVar3 + -1 == 0) {
+      FUN_4e1abd64(&local_44,local_44);
+    }
+  }
+  iVar3 = *(int *)(this + 8);
+  piVar10 = (int *)(iVar3 + 0x1c);
+  if (*(int *)(*(int *)(iVar3 + 0x1c) + 0x34) != 1) {
+    ppNVar4 = (Node **)QMapData::createData(4);
+    iVar16 = *(int *)(iVar3 + 0x1c);
+    if (*(int *)(iVar16 + 0x3c) != 0) {
+      *(byte *)(ppNVar4 + 0x11) = *(byte *)(ppNVar4 + 0x11) | 1;
+      iVar16 = *(int *)(*(int *)(iVar3 + 0x1c) + 4);
+      local_b8[0] = ppNVar4;
+      if (iVar16 != *(int *)(iVar3 + 0x1c)) {
+        do {
+          iVar2 = QMapData::node_create(ppNVar4,(int)local_b8,8);
+          if (iVar2 != 8) {
+            piVar7 = *(int **)(iVar16 + -8);
+            *(int **)(iVar2 + -8) = piVar7;
+          }
+          if (iVar2 != 4) {
+            piVar7 = (int *)(*(int *)(iVar16 + -4) + 0x34);
+            *(int *)(iVar2 + -4) = *(int *)(iVar16 + -4);
+            if (((*(byte *)(*(int *)(iVar2 + -4) + 0x44) & 2) == 0) &&
+               (*(int *)(*(int *)(iVar2 + -4) + 0x34) != 1)) {
+              FUN_4e1abbd4();
+            }
+          }
+          iVar16 = *(int *)(iVar16 + 4);
+        } while (iVar16 != *piVar10);
+      }
+      *(byte *)(ppNVar4 + 0x11) = *(byte *)(ppNVar4 + 0x11) & 0xfe;
+      iVar16 = *(int *)(iVar3 + 0x1c);
+    }
+    piVar7 = (int *)(iVar16 + 0x34);
+    if (iVar16 + -1 == 0) {
+      FUN_4e1abcc8(piVar10,*(iVar3 + 0x1c));
+    }
+    *(Node ***)(iVar3 + 0x1c) = ppNVar4;
+  }
+  ppNVar4 = *(Node ***)(iVar3 + 0x1c);
+  pNVar12 = ppNVar4[0xe];
+  if (-1 < (int)pNVar12) {
+    iVar16 = (int)pNVar12 << 2;
+    ppNVar14 = ppNVar4;
+    iVar2 = iVar16;
+    do {
+      while( true ) {
+        ppNVar4 = *(Node ***)((int)ppNVar14 + iVar2 + 4);
+        if ((ppNVar4 == (Node **)*piVar10) ||
+           (iVar5 = QString::operator<((QString *)(ppNVar4 + -2),param_1), iVar5 == 0)) break;
+        ppNVar14 = ppNVar4;
+      }
+      pNVar12 = pNVar12 + -1;
+      *(Node ***)((int)local_bc + iVar16) = ppNVar14;
+      iVar2 = (int)pNVar12 * 4;
+      iVar16 = iVar16 + -4;
+    } while (-1 < (int)pNVar12);
+    if (*(Node ***)(iVar3 + 0x1c) != ppNVar4) {
+      pQVar11 = (QString *)(ppNVar4 + -2);
+      iVar16 = QString::operator<(param_1,pQVar11);
+      if (iVar16 == 0) {
+        if (*(Node ***)(iVar3 + 0x1c) != ppNVar4) goto LAB_4e1a8a64;
+      }
+      else {
+        ppNVar4 = *(Node ***)(iVar3 + 0x1c);
+      }
+    }
+  }
+  local_34 = *(int *)(iVar6 + iVar17);
+  piVar10 = (int *)(local_34 + 0x34);
+  iVar17 = QMapData::node_create(ppNVar4,(int)local_bc,8);
+  pQVar11 = (QString *)(iVar17 + -8);
+  if (pQVar11 != (QString *)0x0) {
+    piVar10 = *(int **)param_1;
+    *(int **)(iVar17 + -8) = piVar10;
+  }
+  if (iVar17 != 4) {
+    piVar10 = (int *)(local_34 + 0x34);
+    *(int *)(iVar17 + -4) = local_34;
+    if (((*(byte *)(*(int *)(iVar17 + -4) + 0x44) & 2) == 0) &&
+       (*(int *)(*(int *)(iVar17 + -4) + 0x34) != 1)) {
+      FUN_4e1abbd4();
+    }
+  }
+  if (local_34 != 0) {
+    piVar10 = (int *)(local_34 + 0x34);
+    if (iVar17 + -1 == 0) {
+      FUN_4e1abb68(&local_34,local_34);
+    }
+  }
+LAB_4e1a8a64:
+  ppNVar4 = local_2c[0];
+  if (*(Node ***)(pQVar11 + 4) != local_2c[0]) {
+    ppNVar14 = local_2c[0] + 0xd;
+    piVar10 = (int *)(*(int *)(pQVar11 + 4) + 0x34);
+    if (iVar17 + -1 == 0) {
+      FUN_4e1abb68(pQVar11 + 4,*(pQVar11 + 4));
+    }
+    *(Node ***)(pQVar11 + 4) = ppNVar4;
+    if (((uint)ppNVar4[0x11] & 2) == 0) {
+      FUN_4e1abbd4(pQVar11 + 4);
+    }
+  }
+  piVar10 = (int *)FUN_4e1a7638(*(this + 8),param_1,param_2,param_3);
+  FUN_4e1a7c8c(*(this + 8),piVar10,param_1);
+  (**(code **)(*piVar10 + 0xac))(piVar10,param_1);
+  if (local_2c[0] != (Node **)0x0) {
+    ppNVar4 = local_2c[0] + 0xd;
+    if (pNVar12 + -1 == (Node *)0x0) {
+      FUN_4e1abb68(local_2c,local_2c[0]);
+    }
+  }
+  return piVar10;
+}
+
+// ===== 4e1a8da8 ConnUi::PropertyEditorManager::bindEditor(MWidget*, QString const&, QAbstractItemModel const*, int)
+
+/* ConnUi::PropertyEditorManager::bindEditor(MWidget*, QString const&, QAbstractItemModel const*,
+   int) */
+
+undefined4 __thiscall
+ConnUi::PropertyEditorManager::ConnUi__PropertyEditorManager__bindEditor
+          (PropertyEditorManager *this,MWidget *param_1,QString *param_2,QAbstractItemModel *param_3
+          ,int param_4)
+
+{
+  
+  iVar17 = 0x27a38 + 0x4e1a8dd0;
+  ConnUi__PropertyEditorManager__propertyValue(aQStack_48);
+  iVar2 = QMetaObject::cast(*(QObject **)@MComboBox::staticMetaObject);
+  iVar6 = @QMapData::shared_null;
+  if (iVar2 == 0) {
+    uVar8 = 0;
+    goto LAB_4e1a94e4;
+  }
+  local_2c[0] = *(Node ***)@QMapData::shared_null;
+  ppNVar9 = local_2c[0] + 0xd;
+  local_12c = 0;
+  for (; iVar3 = MComboBox::count(), local_12c < iVar3; local_12c = local_12c + 1) {
+    local_60 = 0;
+    local_5c = 0;
+    local_68 = 0xffffffff;
+    local_64 = 0xffffffff;
+    (**(code **)(*(int *)param_3 + 0x30))(auStack_58,param_3,local_12c,param_4,&local_68);
+    local_60 = 0;
+    pcVar15 = *(code **)(*(int *)param_3 + 0x44);
+    local_5c = 0;
+    local_70 = 0;
+    local_6c = 0;
+    local_74 = 0xffffffff;
+    local_78 = 0xffffffff;
+    (**(code **)(*(int *)param_3 + 0x30))(auStack_88,param_3,local_12c,0,&local_78);
+    (*pcVar15)(aQStack_98,param_3,auStack_88,0);
+    QVariant::toString();
+    if (local_2c[0][0xd] != (Node *)0x1) {
+      FUN_4e1abbd4(local_2c);
+    }
+    pNVar13 = local_2c[0][0xe];
+    ppNVar9 = local_2c[0];
+    if ((int)pNVar13 < 0) {
+LAB_4e1a8e8c:
+      local_c8[0] = 0;
+      local_c0 = 0x80000000;
+      iVar3 = QMapData::node_create(ppNVar9,(int)auStack_f8,0x1c);
+      if (iVar3 != 0x1c) {
+        *(Data **)(iVar3 + -0x1c) = local_30;
+      }
+      this_00 = (QVariant *)(iVar3 + -0x14);
+      if (this_00 != (QVariant *)0x0) {
+        QVariant::QVariant(this_00,(QVariant *)local_c8);
+      }
+      QVariant::~QVariant((QVariant *)local_c8);
+    }
+    else {
+      iVar3 = (int)pNVar13 << 2;
+      ppNVar14 = local_2c[0];
+      iVar16 = iVar3;
+      do {
+        ppNVar9 = *(Node ***)((int)ppNVar14 + iVar3 + 4);
+        if (ppNVar9 != local_2c[0]) {
+          do {
+            ppNVar10 = ppNVar9;
+            iVar4 = QString::operator<((QString *)(ppNVar10 + -7),(QString *)&local_30);
+            ppNVar9 = ppNVar10;
+            if (iVar4 == 0) break;
+            ppNVar9 = *(Node ***)((int)ppNVar10 + iVar3 + 4);
+            ppNVar14 = ppNVar10;
+          } while (ppNVar9 != local_2c[0]);
+        }
+        pNVar13 = pNVar13 + -1;
+        *(Node ***)((int)auStack_f8 + iVar16) = ppNVar14;
+        iVar3 = (int)pNVar13 * 4;
+        iVar16 = iVar16 + -4;
+      } while (-1 < (int)pNVar13);
+      if (local_2c[0] == ppNVar9) goto LAB_4e1a8e8c;
+      iVar3 = QString::operator<((QString *)&local_30,(QString *)(ppNVar9 + -7));
+      if (iVar3 != 0) {
+        ppNVar9 = local_2c[0];
+        goto LAB_4e1a8e8c;
+      }
+      if (local_2c[0] == ppNVar9) goto LAB_4e1a8e8c;
+      this_00 = (QVariant *)(ppNVar9 + -5);
+    }
+    (**(code **)(*(int *)param_3 + 0x44))(aQStack_a8,param_3,auStack_58,0);
+    QVariant::operator=(this_00,aQStack_a8);
+    QVariant::~QVariant(aQStack_a8);
+    QVariant::~QVariant(aQStack_98);
+    local_80 = 0;
+    local_7c = 0;
+    local_70 = 0;
+    local_6c = 0;
+    (**(code **)(*(int *)param_3 + 0x44))(aQStack_b8,param_3,auStack_58,0);
+    iVar3 = QVariant::cmp((QVariant *)aQStack_48);
+    QVariant::~QVariant(aQStack_b8);
+    if (iVar3 != 0) {
+      MComboBox::setCurrentIndex(iVar2);
+    }
+    local_4c = 0;
+    local_50 = 0;
+  }
+  iVar3 = *(int *)(this + 8);
+  piVar11 = (int *)(iVar3 + 0x1c);
+  if (*(int *)(*(int *)(iVar3 + 0x1c) + 0x34) != 1) {
+    ppNVar9 = (Node **)QMapData::createData(4);
+    iVar16 = *(int *)(iVar3 + 0x1c);
+    if (*(int *)(iVar16 + 0x3c) != 0) {
+      *(byte *)(ppNVar9 + 0x11) = *(byte *)(ppNVar9 + 0x11) | 1;
+      iVar16 = *(int *)(*(int *)(iVar3 + 0x1c) + 4);
+      local_128[0] = ppNVar9;
+      if (*(int *)(iVar3 + 0x1c) != iVar16) {
+        do {
+          iVar4 = QMapData::node_create(ppNVar9,(int)local_128,8);
+          if (iVar4 != 8) {
+            piVar7 = *(int **)(iVar16 + -8);
+            *(int **)(iVar4 + -8) = piVar7;
+          }
+          if (iVar4 != 4) {
+            piVar7 = (int *)(*(int *)(iVar16 + -4) + 0x34);
+            *(int *)(iVar4 + -4) = *(int *)(iVar16 + -4);
+            if (((*(byte *)(*(int *)(iVar4 + -4) + 0x44) & 2) == 0) &&
+               (*(int *)(*(int *)(iVar4 + -4) + 0x34) != 1)) {
+              FUN_4e1abbd4();
+            }
+          }
+          iVar16 = *(int *)(iVar16 + 4);
+        } while (iVar16 != *piVar11);
+      }
+      *(byte *)(ppNVar9 + 0x11) = *(byte *)(ppNVar9 + 0x11) & 0xfe;
+      iVar16 = *(int *)(iVar3 + 0x1c);
+    }
+    piVar7 = (int *)(iVar16 + 0x34);
+    if (iVar16 + -1 == 0) {
+      FUN_4e1abcc8(piVar11,*(iVar3 + 0x1c));
+    }
+    *(Node ***)(iVar3 + 0x1c) = ppNVar9;
+  }
+  ppNVar9 = *(Node ***)(iVar3 + 0x1c);
+  pNVar13 = ppNVar9[0xe];
+  if ((int)pNVar13 < 0) {
+LAB_4e1a931c:
+    local_34 = *(int *)(iVar17 + iVar6);
+    piVar11 = (int *)(local_34 + 0x34);
+    iVar6 = QMapData::node_create(ppNVar9,(int)auStack_f8,8);
+    pQVar12 = (QString *)(iVar6 + -8);
+    if (pQVar12 != (QString *)0x0) {
+      piVar11 = *(int **)param_2;
+      *(int **)(iVar6 + -8) = piVar11;
+    }
+    if (iVar6 != 4) {
+      piVar11 = (int *)(local_34 + 0x34);
+      *(int *)(iVar6 + -4) = local_34;
+      if (((*(byte *)(*(int *)(iVar6 + -4) + 0x44) & 2) == 0) &&
+         (*(int *)(*(int *)(iVar6 + -4) + 0x34) != 1)) {
+        FUN_4e1abbd4();
+      }
+    }
+    if (local_34 != 0) {
+      piVar11 = (int *)(local_34 + 0x34);
+      if (iVar6 + -1 == 0) {
+        FUN_4e1abb68(&local_34,local_34);
+      }
+    }
+  }
+  else {
+    iVar16 = (int)pNVar13 << 2;
+    ppNVar14 = ppNVar9;
+    iVar4 = iVar16;
+    do {
+      while( true ) {
+        ppNVar9 = *(Node ***)((int)ppNVar14 + iVar4 + 4);
+        if ((ppNVar9 == (Node **)*piVar11) ||
+           (iVar5 = QString::operator<((QString *)(ppNVar9 + -2),param_2), iVar5 == 0)) break;
+        ppNVar14 = ppNVar9;
+      }
+      pNVar13 = pNVar13 + -1;
+      *(Node ***)((int)auStack_f8 + iVar16) = ppNVar14;
+      iVar4 = (int)pNVar13 * 4;
+      iVar16 = iVar16 + -4;
+    } while (-1 < (int)pNVar13);
+    if (*(Node ***)(iVar3 + 0x1c) == ppNVar9) goto LAB_4e1a931c;
+    pQVar12 = (QString *)(ppNVar9 + -2);
+    iVar16 = QString::operator<(param_2,pQVar12);
+    if (iVar16 != 0) {
+      ppNVar9 = *(Node ***)(iVar3 + 0x1c);
+      goto LAB_4e1a931c;
+    }
+    if (*(Node ***)(iVar3 + 0x1c) == ppNVar9) goto LAB_4e1a931c;
+  }
+  ppNVar9 = local_2c[0];
+  if (*(Node ***)(pQVar12 + 4) != local_2c[0]) {
+    ppNVar14 = local_2c[0] + 0xd;
+    piVar11 = (int *)(*(int *)(pQVar12 + 4) + 0x34);
+    if (iVar6 + -1 == 0) {
+      FUN_4e1abb68(pQVar12 + 4,*(pQVar12 + 4));
+    }
+    *(Node ***)(pQVar12 + 4) = ppNVar9;
+    if (((uint)ppNVar9[0x11] & 2) == 0) {
+      FUN_4e1abbd4(pQVar12 + 4);
+    }
+  }
+  connect(iVar2,"2currentIndexChanged(QString)",*(this + 8),"1comboBoxIndexChanged(QString)",0);
+  if (local_2c[0] != (Node **)0x0) {
+    ppNVar9 = local_2c[0] + 0xd;
+    if (pNVar13 + -1 == (Node *)0x0) {
+      FUN_4e1abb68(local_2c,local_2c[0]);
+    }
+  }
+  uVar8 = 1;
+  FUN_4e1a7c8c(*(this + 8),param_1,param_2);
+LAB_4e1a94e4:
+  QVariant::~QVariant((QVariant *)aQStack_48);
+  return uVar8;
+}
+
+// ===== 4e1a9530 ConnUi::PropertyEditorManager::createEditor(QString const&, QVariant const&, QVariant const&)
+
+/* ConnUi::PropertyEditorManager::createEditor(QString const&, QVariant const&, QVariant const&) */
+
+int * __thiscall
+ConnUi::PropertyEditorManager::ConnUi__PropertyEditorManager__createEditor
+          (PropertyEditorManager *this,QString *param_1,QVariant *param_2,QVariant *param_3)
+
+{
+  
+  iVar5 = @QMapData::shared_null;
+  iVar13 = 0x272bc + 0x4e1a954c;
+  local_2c[0] = *(Node ***)@QMapData::shared_null;
+  ppNVar3 = local_2c[0] + 0xd;
+  local_30 = QString("true");
+  if (local_2c[0][0xd] != (Node *)0x1) {
+    FUN_4e1abbd4(local_2c);
+  }
+  pNVar10 = local_2c[0][0xe];
+  ppNVar3 = local_2c[0];
+  if ((int)pNVar10 < 0) {
+LAB_4e1a95c8:
+    local_58[0] = 0;
+    local_50 = 0x80000000;
+    iVar2 = QMapData::node_create(ppNVar3,(int)auStack_98,0x1c);
+    if (iVar2 != 0x1c) {
+      *(Data **)(iVar2 + -0x1c) = local_30;
+    }
+    pQVar8 = (QVariant *)(iVar2 + -0x14);
+    if (pQVar8 != (QVariant *)0x0) {
+      QVariant::QVariant(pQVar8,(QVariant *)local_58);
+    }
+    QVariant::~QVariant((QVariant *)local_58);
+  }
+  else {
+    iVar2 = (int)pNVar10 << 2;
+    ppNVar14 = local_2c[0];
+    iVar7 = iVar2;
+    do {
+      ppNVar3 = *(Node ***)((int)ppNVar14 + iVar7 + 4);
+      if (ppNVar3 != local_2c[0]) {
+        do {
+          ppNVar9 = ppNVar3;
+          iVar4 = QString::operator<((QString *)(ppNVar9 + -7),(QString *)&local_30);
+          ppNVar3 = ppNVar9;
+          if (iVar4 == 0) break;
+          ppNVar3 = *(Node ***)((int)ppNVar9 + iVar7 + 4);
+          ppNVar14 = ppNVar9;
+        } while (ppNVar3 != local_2c[0]);
+      }
+      pNVar10 = pNVar10 + -1;
+      *(Node ***)((int)auStack_98 + iVar2) = ppNVar14;
+      iVar7 = (int)pNVar10 * 4;
+      iVar2 = iVar2 + -4;
+    } while (-1 < (int)pNVar10);
+    if (local_2c[0] == ppNVar3) {
+LAB_4e1a9d14:
+      goto LAB_4e1a95c8;
+    }
+    iVar2 = QString::operator<((QString *)&local_30,(QString *)(ppNVar3 + -7));
+    if (iVar2 != 0) {
+      ppNVar3 = local_2c[0];
+      goto LAB_4e1a95c8;
+    }
+    if (local_2c[0] == ppNVar3) goto LAB_4e1a9d14;
+    pQVar8 = (QVariant *)(ppNVar3 + -5);
+  }
+  QVariant::operator=(pQVar8,param_2);
+  local_34 = QString("false");
+  if (local_2c[0][0xd] != (Node *)0x1) {
+    FUN_4e1abbd4(local_2c);
+  }
+  pNVar10 = local_2c[0][0xe];
+  ppNVar3 = local_2c[0];
+  if ((int)pNVar10 < 0) {
+LAB_4e1a9758:
+    local_68[0] = 0;
+    local_60 = 0x80000000;
+    iVar2 = QMapData::node_create(ppNVar3,(int)auStack_98,0x1c);
+    if (iVar2 != 0x1c) {
+      *(Data **)(iVar2 + -0x1c) = local_34;
+    }
+    pQVar8 = (QVariant *)(iVar2 + -0x14);
+    if (pQVar8 != (QVariant *)0x0) {
+      QVariant::QVariant(pQVar8,(QVariant *)local_68);
+    }
+    QVariant::~QVariant((QVariant *)local_68);
+  }
+  else {
+    iVar2 = (int)pNVar10 << 2;
+    ppNVar14 = local_2c[0];
+    iVar7 = iVar2;
+    do {
+      ppNVar3 = *(Node ***)((int)ppNVar14 + iVar7 + 4);
+      if (ppNVar3 != local_2c[0]) {
+        do {
+          ppNVar9 = ppNVar3;
+          iVar4 = QString::operator<((QString *)(ppNVar9 + -7),(QString *)&local_34);
+          ppNVar3 = ppNVar9;
+          if (iVar4 == 0) break;
+          ppNVar3 = *(Node ***)((int)ppNVar9 + iVar7 + 4);
+          ppNVar14 = ppNVar9;
+        } while (ppNVar3 != local_2c[0]);
+      }
+      pNVar10 = pNVar10 + -1;
+      *(Node ***)((int)auStack_98 + iVar2) = ppNVar14;
+      iVar7 = (int)pNVar10 * 4;
+      iVar2 = iVar2 + -4;
+    } while (-1 < (int)pNVar10);
+    if (local_2c[0] == ppNVar3) goto LAB_4e1a9758;
+    iVar2 = QString::operator<((QString *)&local_34,(QString *)(ppNVar3 + -7));
+    if (iVar2 != 0) {
+      ppNVar3 = local_2c[0];
+      goto LAB_4e1a9758;
+    }
+    if (local_2c[0] == ppNVar3) goto LAB_4e1a9758;
+    pQVar8 = (QVariant *)(ppNVar3 + -5);
+  }
+  QVariant::operator=(pQVar8,param_3);
+  iVar2 = *(int *)(this + 8);
+  piVar11 = (int *)(iVar2 + 0x1c);
+  if (*(int *)(*(int *)(iVar2 + 0x1c) + 0x34) != 1) {
+    ppNVar3 = (Node **)QMapData::createData(4);
+    iVar7 = *(int *)(iVar2 + 0x1c);
+    if (*(int *)(iVar7 + 0x3c) != 0) {
+      *(byte *)(ppNVar3 + 0x11) = *(byte *)(ppNVar3 + 0x11) | 1;
+      iVar7 = *(int *)(*(int *)(iVar2 + 0x1c) + 4);
+      local_c8[0] = ppNVar3;
+      if (iVar7 != *(int *)(iVar2 + 0x1c)) {
+        do {
+          iVar4 = QMapData::node_create(ppNVar3,(int)local_c8,8);
+          if (iVar4 != 8) {
+            piVar15 = *(int **)(iVar7 + -8);
+            *(int **)(iVar4 + -8) = piVar15;
+          }
+          if (iVar4 != 4) {
+            piVar15 = (int *)(*(int *)(iVar7 + -4) + 0x34);
+            *(int *)(iVar4 + -4) = *(int *)(iVar7 + -4);
+            if (((*(byte *)(*(int *)(iVar4 + -4) + 0x44) & 2) == 0) &&
+               (*(int *)(*(int *)(iVar4 + -4) + 0x34) != 1)) {
+              FUN_4e1abbd4();
+            }
+          }
+          iVar7 = *(int *)(iVar7 + 4);
+        } while (iVar7 != *piVar11);
+      }
+      *(byte *)(ppNVar3 + 0x11) = *(byte *)(ppNVar3 + 0x11) & 0xfe;
+      iVar7 = *(int *)(iVar2 + 0x1c);
+    }
+    piVar15 = (int *)(iVar7 + 0x34);
+    if (iVar7 + -1 == 0) {
+      FUN_4e1abcc8(piVar11,*(iVar2 + 0x1c));
+    }
+    *(Node ***)(iVar2 + 0x1c) = ppNVar3;
+  }
+  ppNVar3 = *(Node ***)(iVar2 + 0x1c);
+  pNVar10 = ppNVar3[0xe];
+  if (-1 < (int)pNVar10) {
+    iVar7 = (int)pNVar10 << 2;
+    ppNVar14 = ppNVar3;
+    iVar4 = iVar7;
+    do {
+      while( true ) {
+        ppNVar3 = *(Node ***)((int)ppNVar14 + iVar7 + 4);
+        if ((ppNVar3 == (Node **)*piVar11) ||
+           (iVar6 = QString::operator<((QString *)(ppNVar3 + -2),param_1), iVar6 == 0)) break;
+        ppNVar14 = ppNVar3;
+      }
+      pNVar10 = pNVar10 + -1;
+      *(Node ***)((int)auStack_98 + iVar4) = ppNVar14;
+      iVar7 = (int)pNVar10 * 4;
+      iVar4 = iVar4 + -4;
+    } while (-1 < (int)pNVar10);
+    if (*(Node ***)(iVar2 + 0x1c) != ppNVar3) {
+      pQVar12 = (QString *)(ppNVar3 + -2);
+      iVar7 = QString::operator<(param_1,pQVar12);
+      if (iVar7 == 0) {
+        if (*(Node ***)(iVar2 + 0x1c) != ppNVar3) goto LAB_4e1a9a30;
+      }
+      else {
+        ppNVar3 = *(Node ***)(iVar2 + 0x1c);
+      }
+    }
+  }
+  local_38 = *(int *)(iVar13 + iVar5);
+  piVar11 = (int *)(local_38 + 0x34);
+  iVar5 = QMapData::node_create(ppNVar3,(int)auStack_98,8);
+  pQVar12 = (QString *)(iVar5 + -8);
+  if (pQVar12 != (QString *)0x0) {
+    piVar11 = *(int **)param_1;
+    *(int **)(iVar5 + -8) = piVar11;
+  }
+  if (iVar5 != 4) {
+    piVar11 = (int *)(local_38 + 0x34);
+    *(int *)(iVar5 + -4) = local_38;
+    if (((*(byte *)(*(int *)(iVar5 + -4) + 0x44) & 2) == 0) &&
+       (*(int *)(*(int *)(iVar5 + -4) + 0x34) != 1)) {
+      FUN_4e1abbd4();
+    }
+  }
+  if (local_38 != 0) {
+    piVar11 = (int *)(local_38 + 0x34);
+    if (iVar5 + -1 == 0) {
+      FUN_4e1abb68(&local_38,local_38);
+    }
+  }
+LAB_4e1a9a30:
+  ppNVar3 = local_2c[0];
+  if (*(Node ***)(pQVar12 + 4) != local_2c[0]) {
+    ppNVar14 = local_2c[0] + 0xd;
+    piVar11 = (int *)(*(int *)(pQVar12 + 4) + 0x34);
+    if (iVar5 + -1 == 0) {
+      FUN_4e1abb68(pQVar12 + 4,*(pQVar12 + 4));
+    }
+    *(Node ***)(pQVar12 + 4) = ppNVar3;
+    if (((uint)ppNVar3[0x11] & 2) == 0) {
+      FUN_4e1abbd4(pQVar12 + 4);
+    }
+  }
+  piVar11 = (int *)FUN_4e1a6780(*(this + 8),param_1);
+  iVar5 = QMetaObject::cast(*(QObject **)@MButton::staticMetaObject);
+  if (iVar5 != 0) {
+    FUN_4e1a6620(aQStack_48,*(this + 8),param_1);
+    QVariant::cmp(aQStack_48);
+    QVariant::~QVariant(aQStack_48);
+    MButton::setChecked(SUB41(iVar5,0));
+  }
+  connect(iVar5,"2toggled(bool)",*(this + 8),"1buttonToggled(bool)",0);
+  FUN_4e1a7c8c(*(this + 8),piVar11,param_1);
+  (**(code **)(*piVar11 + 0xac))(piVar11,param_1);
+  if (local_2c[0] != (Node **)0x0) {
+    ppNVar3 = local_2c[0] + 0xd;
+    if (pNVar10 + -1 == (Node *)0x0) {
+      FUN_4e1abb68(local_2c,local_2c[0]);
+    }
+  }
+  return piVar11;
+}
+
+// ===== 4e1a9d38 FUN_4e1a9d38
+
+void FUN_4e1a9d38(int param_1,QString *param_2,QVariant *param_3)
+
+{
+  
+  iVar4 = 0x26a9c + 0x4e1a9d6c;
+  QVariant::QVariant(aQStack_48,param_3);
+  ppNVar5 = *(Node ***)(param_1 + 0x1c);
+  pNVar11 = ppNVar5[0xe];
+  if (-1 < (int)pNVar11) {
+    iVar3 = (int)pNVar11 << 2;
+    ppNVar12 = ppNVar5;
+    do {
+      ppNVar6 = *(Node ***)((int)ppNVar12 + iVar3 + 4);
+      ppNVar13 = ppNVar12;
+      if (ppNVar6 != ppNVar5) {
+        do {
+          ppNVar12 = ppNVar6;
+          iVar2 = QString::operator<((QString *)(ppNVar12 + -2),param_2);
+          if (iVar2 == 0) {
+            ppNVar5 = *(Node ***)(param_1 + 0x1c);
+            ppNVar6 = ppNVar12;
+            ppNVar12 = ppNVar13;
+            break;
+          }
+          ppNVar5 = *(Node ***)(param_1 + 0x1c);
+          ppNVar6 = *(Node ***)((int)ppNVar12 + iVar3 + 4);
+          ppNVar13 = ppNVar12;
+        } while (ppNVar6 != ppNVar5);
+      }
+      pNVar11 = pNVar11 + -1;
+      iVar3 = (int)pNVar11 * 4;
+    } while (-1 < (int)pNVar11);
+    if (((ppNVar6 != ppNVar5) &&
+        (iVar3 = QString::operator<(param_2,(QString *)(ppNVar6 + -2)), iVar3 == 0)) &&
+       (ppNVar5 = *(Node ***)(param_1 + 0x1c), ppNVar5 != ppNVar6)) {
+      piVar7 = (int *)(param_1 + 0x1c);
+      if (ppNVar5[0xd] != (Node *)0x1) {
+        ppNVar5 = (Node **)QMapData::createData(4);
+        iVar3 = *(int *)(param_1 + 0x1c);
+        if (*(int *)(iVar3 + 0x3c) != 0) {
+          *(byte *)(ppNVar5 + 0x11) = *(byte *)(ppNVar5 + 0x11) | 1;
+          iVar3 = *(int *)(*(int *)(param_1 + 0x1c) + 4);
+          local_c8[0] = ppNVar5;
+          if (iVar3 != *(int *)(param_1 + 0x1c)) {
+            do {
+              iVar2 = QMapData::node_create(ppNVar5,(int)local_c8,8);
+              if (iVar2 != 8) {
+                piVar15 = *(int **)(iVar3 + -8);
+                *(int **)(iVar2 + -8) = piVar15;
+              }
+              if (iVar2 != 4) {
+                piVar15 = (int *)(*(int *)(iVar3 + -4) + 0x34);
+                *(int *)(iVar2 + -4) = *(int *)(iVar3 + -4);
+                if (((*(byte *)(*(int *)(iVar2 + -4) + 0x44) & 2) == 0) &&
+                   (*(int *)(*(int *)(iVar2 + -4) + 0x34) != 1)) {
+                  FUN_4e1abbd4();
+                }
+              }
+              iVar3 = *(int *)(iVar3 + 4);
+            } while (iVar3 != *piVar7);
+          }
+          *(byte *)(ppNVar5 + 0x11) = *(byte *)(ppNVar5 + 0x11) & 0xfe;
+          iVar3 = *(int *)(param_1 + 0x1c);
+        }
+        piVar15 = (int *)(iVar3 + 0x34);
+        if (iVar3 + -1 == 0) {
+          FUN_4e1abcc8(piVar7,*(param_1 + 0x1c));
+        }
+        *(Node ***)(param_1 + 0x1c) = ppNVar5;
+      }
+      pNVar11 = ppNVar5[0xe];
+      if ((int)pNVar11 < 0) {
+LAB_4e1a9f40:
+        local_cc = (Node ***)auStack_98;
+        local_38 = *(int *)@QMapData::shared_null;
+        piVar7 = (int *)(local_38 + 0x34);
+        iVar4 = QMapData::node_create(ppNVar5,(int)local_cc,8);
+        pQVar8 = (QString *)(iVar4 + -8);
+        if (pQVar8 != (QString *)0x0) {
+          piVar7 = *(int **)param_2;
+          *(int **)(iVar4 + -8) = piVar7;
+        }
+        if (iVar4 != 4) {
+          piVar7 = (int *)(local_38 + 0x34);
+          *(int *)(iVar4 + -4) = local_38;
+          if (((*(byte *)(*(int *)(iVar4 + -4) + 0x44) & 2) == 0) &&
+             (*(int *)(*(int *)(iVar4 + -4) + 0x34) != 1)) {
+            FUN_4e1abbd4();
+          }
+        }
+        if (local_38 != 0) {
+          piVar7 = (int *)(local_38 + 0x34);
+          if (iVar4 + -1 == 0) {
+            FUN_4e1abb68(&local_38,local_38);
+          }
+        }
+      }
+      else {
+        iVar3 = (int)pNVar11 << 2;
+        iVar2 = iVar3;
+        ppNVar12 = ppNVar5;
+        do {
+          while( true ) {
+            ppNVar5 = *(Node ***)((int)ppNVar12 + iVar3 + 4);
+            if ((ppNVar5 == (Node **)*piVar7) ||
+               (iVar10 = QString::operator<((QString *)(ppNVar5 + -2),param_2), iVar10 == 0)) break;
+            ppNVar12 = ppNVar5;
+          }
+          pNVar11 = pNVar11 + -1;
+          *(Node ***)((int)auStack_98 + iVar2) = ppNVar12;
+          iVar3 = (int)pNVar11 * 4;
+          iVar2 = iVar2 + -4;
+        } while (-1 < (int)pNVar11);
+        if (*(Node ***)(param_1 + 0x1c) == ppNVar5) goto LAB_4e1a9f40;
+        pQVar8 = (QString *)(ppNVar5 + -2);
+        iVar3 = QString::operator<(param_2,pQVar8);
+        if (iVar3 != 0) {
+          ppNVar5 = *(Node ***)(param_1 + 0x1c);
+          goto LAB_4e1a9f40;
+        }
+        if (*(Node ***)(param_1 + 0x1c) == ppNVar5) goto LAB_4e1a9f40;
+      }
+      local_2c[0] = *(int *)(pQVar8 + 4);
+      piVar7 = (int *)(local_2c[0] + 0x34);
+      if (((*(byte *)(local_2c[0] + 0x44) & 2) == 0) && (*(int *)(local_2c[0] + 0x34) != 1)) {
+        FUN_4e1abbd4(local_2c);
+      }
+      QVariant::toString();
+      if ((*(int *)(local_2c[0] + 0x3c) == 0) || (iVar4 = *(int *)(local_2c[0] + 0x38), iVar4 < 0))
+      {
+LAB_4e1aa124:
+        local_50 = 0x80000000;
+        local_58[0] = 0;
+      }
+      else {
+        iVar3 = iVar4 << 2;
+        iVar2 = local_2c[0];
+        do {
+          iVar10 = *(int *)(iVar3 + iVar2 + 4);
+          iVar14 = iVar2;
+          if (iVar10 != local_2c[0]) {
+            do {
+              iVar2 = iVar10;
+              iVar10 = QString::operator<((QString *)(iVar2 + -0x1c),(QString *)&local_30);
+              if (iVar10 == 0) {
+                iVar10 = iVar2;
+                iVar2 = iVar14;
+                break;
+              }
+              iVar10 = *(int *)(iVar3 + iVar2 + 4);
+              iVar14 = iVar2;
+            } while (iVar10 != local_2c[0]);
+          }
+          iVar4 = iVar4 + -1;
+          iVar3 = iVar4 * 4;
+        } while (-1 < iVar4);
+        if (((iVar10 == local_2c[0]) ||
+            (iVar4 = QString::operator<((QString *)&local_30,(QString *)(iVar10 + -0x1c)),
+            iVar4 != 0)) || (local_2c[0] == iVar10)) goto LAB_4e1aa124;
+        QVariant::QVariant((QVariant *)local_58,(QVariant *)(iVar10 + -0x14));
+      }
+      QVariant::operator=(aQStack_48,(QVariant *)local_58);
+      QVariant::~QVariant((QVariant *)local_58);
+      if (local_2c[0] != 0) {
+        piVar7 = (int *)(local_2c[0] + 0x34);
+        if (iVar4 + -1 == 0) {
+          FUN_4e1abb68(local_2c,local_2c[0]);
+        }
+      }
+    }
+  }
+  pcVar9 = *(char **)(param_1 + 0x18);
+  if (pcVar9 != 0x0) {
+    QString::toLatin1();
+    QObject::setProperty(pcVar9,(QVariant *)local_34[3]);
+    goto LAB_4e1aa20c;
+  }
+  if (*(int *)(*(int *)(param_1 + 0x14) + 0x34) != 1) {
+    FUN_4e1abbd4((param_1 + 0x14));
+  }
+  ppNVar5 = *(Node ***)(param_1 + 0x14);
+  pNVar11 = ppNVar5[0xe];
+  if ((int)pNVar11 < 0) {
+LAB_4e1aa30c:
+    local_cc = local_c8;
+    local_68[0] = 0;
+    local_60 = 0x80000000;
+    iVar4 = QMapData::node_create(ppNVar5,(int)local_cc,0x1c);
+    if (iVar4 != 0x1c) {
+      piVar7 = *(int **)param_2;
+      *(int **)(iVar4 + -0x1c) = piVar7;
+    }
+    this = (QVariant *)(iVar4 + -0x14);
+    if (this != (QVariant *)0x0) {
+      QVariant::QVariant(this,(QVariant *)local_68);
+    }
+    QVariant::~QVariant((QVariant *)local_68);
+  }
+  else {
+    iVar4 = (int)pNVar11 << 2;
+    ppNVar12 = ppNVar5;
+    iVar3 = iVar4;
+    do {
+      while( true ) {
+        ppNVar5 = *(Node ***)((int)ppNVar12 + iVar4 + 4);
+        if ((ppNVar5 == *(Node ***)(param_1 + 0x14)) ||
+           (iVar2 = QString::operator<((QString *)(ppNVar5 + -7),param_2), iVar2 == 0)) break;
+        ppNVar12 = ppNVar5;
+      }
+      pNVar11 = pNVar11 + -1;
+      iVar4 = (int)pNVar11 * 4;
+      *(Node ***)((int)local_c8 + iVar3) = ppNVar12;
+      iVar3 = iVar3 + -4;
+    } while (-1 < (int)pNVar11);
+    if (*(Node ***)(param_1 + 0x14) == ppNVar5) goto LAB_4e1aa30c;
+    iVar4 = QString::operator<(param_2,(QString *)(ppNVar5 + -7));
+    if (iVar4 != 0) {
+      ppNVar5 = *(Node ***)(param_1 + 0x14);
+      goto LAB_4e1aa30c;
+    }
+    if (ppNVar5 == *(Node ***)(param_1 + 0x14)) goto LAB_4e1aa30c;
+    this = (QVariant *)(ppNVar5 + -5);
+  }
+  QVariant::operator=(this,aQStack_48);
+LAB_4e1aa20c:
+  ConnUi::PropertyEditorManager::ConnUi__PropertyEditorManager__propertyChanged
+            (*(PropertyEditorManager **)(param_1 + 8),param_2);
+  QVariant::~QVariant(aQStack_48);
+  return;
+}
+
+// ===== 4e1aa450 ConnUi::PropertyEditorManagerPrivate::buttonToggled(bool)
+
+void ConnUi__PropertyEditorManagerPrivate__buttonToggled(undefined4 param_1,bool param_2)
+
+{
+  
+  uVar2 = QObject::sender();
+  FUN_4e1a7f58(&local_1c,param_1,uVar2);
+  if (*(int *)(local_1c + 8) == 0) {
+    *(int *)local_1c = iVar3;
+  }
+  else {
+    QVariant::QVariant(aQStack_30,param_2);
+    FUN_4e1a9d38(param_1,&local_1c,aQStack_30);
+    QVariant::~QVariant(aQStack_30);
+    *(int *)local_1c = iVar3;
+  }
+  if (iVar3 == 0) {
+    QString::free(local_1c);
+  }
+  return;
+}
+
+// ===== 4e1aa504 ConnUi::PropertyEditorManagerPrivate::mappedTextEditTextChanged()
+
+void ConnUi__PropertyEditorManagerPrivate__mappedTextEditTextChanged(int param_1)
+
+{
+  
+  pNVar1 = (Node *)QObject::sender();
+  if (pNVar1 == (Node *)0x0) {
+    return;
+  }
+  ppNVar2 = *(Node ***)(param_1 + 0x10);
+  pNVar12 = ppNVar2[0xe];
+  if ((int)pNVar12 < 0) {
+    return;
+  }
+  iVar7 = (int)pNVar12 << 2;
+  ppNVar8 = ppNVar2;
+  pNVar11 = pNVar12;
+  do {
+    while ((ppNVar6 = *(Node ***)((int)ppNVar8 + iVar7 + 4), ppNVar15 = ppNVar2, ppNVar2 != ppNVar6
+           && (ppNVar15 = ppNVar6, ppNVar6[-2] < pNVar1))) {
+      ppNVar8 = ppNVar6;
+    }
+    bVar16 = pNVar11 != (Node *)0x0;
+    iVar7 = (int)(pNVar11 + -1) * 4;
+    pNVar11 = pNVar11 + -1;
+  } while (bVar16);
+  if (ppNVar2 == ppNVar15) {
+    return;
+  }
+  if (pNVar1 < ppNVar15[-2]) {
+    return;
+  }
+  if (*(int *)(*(int *)(param_1 + 0x10) + 0x34) == 1) {
+LAB_4e1aa8bc:
+    iVar7 = (int)pNVar12 << 2;
+    ppNVar15 = *(Node ***)(param_1 + 0x10);
+    ppNVar8 = ppNVar2;
+    iVar3 = iVar7;
+    do {
+      while ((ppNVar6 = *(Node ***)((int)ppNVar8 + iVar3 + 4), ppNVar6 != ppNVar15 &&
+             (ppNVar6[-2] < pNVar1))) {
+        ppNVar8 = ppNVar6;
+      }
+      *(Node ***)((int)auStack_98 + iVar7) = ppNVar8;
+      bVar16 = pNVar12 != (Node *)0x0;
+      iVar7 = iVar7 + -4;
+      iVar3 = (int)(pNVar12 + -1) * 4;
+      pNVar12 = pNVar12 + -1;
+    } while (bVar16);
+    if ((ppNVar2 == ppNVar6) || (ppNVar8 = ppNVar6 + -2, pNVar1 < ppNVar6[-2])) goto LAB_4e1aa668;
+LAB_4e1aa91c:
+    pNVar1 = ppNVar8[1];
+  }
+  else {
+    ppNVar2 = (Node **)QMapData::createData(4);
+    iVar7 = *(int *)(param_1 + 0x10);
+    if (*(int *)(iVar7 + 0x3c) != 0) {
+      *(byte *)(ppNVar2 + 0x11) = *(byte *)(ppNVar2 + 0x11) | 1;
+      iVar7 = *(int *)(*(int *)(param_1 + 0x10) + 4);
+      local_c8[0] = ppNVar2;
+      if (*(int *)(param_1 + 0x10) != iVar7) {
+        do {
+          iVar3 = QMapData::node_create(ppNVar2,(int)local_c8,8);
+          if (iVar3 != 8) {
+            *(iVar3 + -8) = *(iVar7 + -8);
+          }
+          if (iVar3 != 4) {
+            *(iVar3 + -4) = *(iVar7 + -4);
+          }
+          iVar7 = *(int *)(iVar7 + 4);
+        } while (iVar7 != *(int *)(param_1 + 0x10));
+      }
+      *(byte *)(ppNVar2 + 0x11) = *(byte *)(ppNVar2 + 0x11) & 0xfe;
+      iVar7 = *(int *)(param_1 + 0x10);
+    }
+    piVar5 = (int *)(iVar7 + 0x34);
+    if (iVar7 + -1 == 0) {
+      QMapData::continueFreeData(*(int *)(param_1 + 0x10));
+    }
+    *(Node ***)(param_1 + 0x10) = ppNVar2;
+    pNVar12 = ppNVar2[0xe];
+    if (-1 < (int)pNVar12) goto LAB_4e1aa8bc;
+LAB_4e1aa668:
+    iVar7 = QMapData::node_create(ppNVar2,(int)auStack_98,8);
+    ppNVar8 = (Node **)(iVar7 + -8);
+    if (ppNVar8 != (Node **)0x0) {
+      *(Node **)(iVar7 + -8) = pNVar1;
+    }
+    if (iVar7 == 4) goto LAB_4e1aa91c;
+    pNVar1 = (Node *)0x0;
+    *(iVar7 + -4) = 0;
+  }
+  (**(code **)(*(int *)pNVar1 + 8))(local_2c,pNVar1);
+  (**(code **)(*(int *)pNVar1 + 0xc))(aQStack_48,pNVar1);
+  FUN_4e1a9d38(param_1,local_2c,aQStack_48);
+  QVariant::~QVariant(aQStack_48);
+  (**(code **)(*(int *)pNVar1 + 0x10))&local_30,pNVar1;
+  piVar5 = local_30;
+  local_58 = local_30;
+  if ((*(byte *)(local_30 + 4) & 1) == 0) {
+    iVar3 = local_30[2];
+    piVar4 = (int *)QListData::detach((int)&local_58);
+    iVar7 = local_58[2];
+    piVar14 = local_58 + iVar7 + 5;
+    piVar13 = local_58 + local_58[3] + 5;
+    if (piVar14 != piVar13) {
+      piVar5 = piVar5 + iVar3 + 5;
+      if (piVar14 != (int *)0x0) {
+        piVar9 = (int *)*piVar5;
+        *piVar14 = (int)piVar9;
+      }
+      piVar9 = local_58 + iVar7 + 6;
+      iVar7 = 4;
+      if (piVar13 != piVar9) {
+        if (-1 < ((int)piVar13 + (-4 - (int)piVar14)) * 0x20000000) goto LAB_4e1aa9b8;
+        while( true ) {
+          if (piVar9 != (int *)0x0) {
+            piVar10 = *(int **)((int)piVar5 + iVar7);
+            *(int **)((int)piVar14 + iVar7) = piVar10;
+          }
+          piVar9 = piVar9 + 1;
+          iVar7 = iVar7 + 4;
+          if (piVar13 == piVar9) break;
+LAB_4e1aa9b8:
+          if (piVar9 != (int *)0x0) {
+            piVar10 = *(int **)((int)piVar5 + iVar7);
+            *(int **)((int)piVar14 + iVar7) = piVar10;
+          }
+          piVar9 = piVar9 + 1;
+          iVar7 = iVar7 + 4;
+        }
+      }
+    }
+    if (iVar7 + -1 == 0) {
+      FUN_4e1abd64(&local_58);
+    }
+  }
+  local_54 = 0;
+  local_50 = local_58 + local_58[2] + 5;
+  local_4c = local_58 + local_58[3] + 5;
+  if (local_30 != (int *)0x0) {
+    if (iVar7 + -1 == 0) {
+      FUN_4e1abd64(&local_30,local_30);
+    }
+    if (local_54 != 0) goto LAB_4e1aa87c;
+  }
+  if (local_50 != local_4c) {
+    iVar7 = local_54;
+    do {
+      local_54 = iVar7;
+      local_34 = (Data *)*local_50;
+      local_60 = 0x80000000;
+      local_68[0] = 0;
+      FUN_4e1a9d38(param_1,&local_34,(QVariant *)local_68);
+      QVariant::~QVariant((QVariant *)local_68);
+      local_54 = local_54 + -1;
+      local_54 = local_54 + 1;
+      local_50 = local_50 + 1;
+    } while ((local_54 == 0) && (iVar7 = 0, local_50 != local_4c));
+  }
+LAB_4e1aa87c:
+  if (local_58 != (int *)0x0) {
+    if (iVar7 + -1 == 0) {
+      FUN_4e1abd64(&local_58,local_58);
+    }
+  }
+  return;
+}
+
+// ===== 4e1aaa4c ConnUi::PropertyEditorManagerPrivate::buttonGroupContainerButtonClicked(MButton*)
+
+void ConnUi__PropertyEditorManagerPrivate__buttonGroupContainerButtonClicked(undefined4 param_1)
+
+{
+  
+  uVar2 = QObject::sender();
+  FUN_4e1a7f58(local_24,param_1,uVar2);
+  if (*(int *)(local_24[0] + 8) == 0) {
+    *(int *)local_24[0] = iVar3;
+  }
+  else {
+    MButton::text();
+    QVariant::QVariant(aQStack_38,(QString *)&local_28);
+    FUN_4e1a9d38(param_1,local_24,aQStack_38);
+    QVariant::~QVariant(aQStack_38);
+    *(int *)local_24[0] = iVar3;
+  }
+  if (iVar3 == 0) {
+    QString::free(local_24[0]);
+  }
+  return;
+}
+
+// ===== 4e1aab38 ConnUi::PropertyEditorManagerPrivate::comboBoxIndexChanged(QString const&)
+
+void ConnUi__PropertyEditorManagerPrivate__comboBoxIndexChanged(undefined4 param_1,QString *param_2)
+
+{
+  
+  uVar2 = QObject::sender();
+  FUN_4e1a7f58(&local_1c,param_1,uVar2);
+  if (*(int *)(local_1c + 8) == 0) {
+    *(int *)local_1c = iVar3;
+  }
+  else {
+    QVariant::QVariant(aQStack_30,param_2);
+    FUN_4e1a9d38(param_1,&local_1c,aQStack_30);
+    QVariant::~QVariant(aQStack_30);
+    *(int *)local_1c = iVar3;
+  }
+  if (iVar3 == 0) {
+    QString::free(local_1c);
+  }
+  return;
+}
+
+// ===== 4e1aabec ConnUi::PropertyEditorManagerPrivate::textEditTextChanged()
+
+void ConnUi__PropertyEditorManagerPrivate__textEditTextChanged(undefined4 param_1)
+
+{
+  
+  uVar2 = QObject::sender();
+  iVar4 = 0x25bf4 + 0x4e1aac14;
+  FUN_4e1a7f58(&local_24,param_1,uVar2);
+  if (*(int *)(local_24 + 8) == 0) {
+    *(int *)local_24 = iVar4;
+  }
+  else {
+    QObject::sender();
+    QMetaObject::cast(*(QObject **)@MTextEdit::staticMetaObject);
+    MTextEdit::text();
+    FUN_4e1a6620(aQStack_48,param_1,&local_24);
+    iVar3 = QVariant::type();
+    QVariant::~QVariant(aQStack_48);
+    if (iVar3 == 2) {
+      iVar4 = QString::toInt((bool *)&local_28,0);
+      QVariant::QVariant(aQStack_58,iVar4);
+      FUN_4e1a9d38(param_1,&local_24,aQStack_58);
+      QVariant::~QVariant(aQStack_58);
+    }
+    else if (iVar3 == 0xc) {
+      QString::toAscii();
+      QVariant::QVariant(aQStack_68,(QByteArray *)&local_2c);
+      FUN_4e1a9d38(param_1,&local_24,aQStack_68);
+      QVariant::~QVariant(aQStack_68);
+    }
+    else if (iVar3 == 0xb) {
+      local_34 = QString("[\\s,]");
+      QRegExp::QRegExp(aQStack_38,&local_34,1,0);
+      QString::split((QStringList *)&local_30,(QString *)&local_28,aQStack_38,1);
+      QRegExp::~QRegExp(aQStack_38);
+      QVariant::QVariant(aQStack_78,(QStringList *)&local_30);
+      FUN_4e1a9d38(param_1,&local_24,aQStack_78);
+      QVariant::~QVariant(aQStack_78);
+      if (local_30 != (int *)0x0) {
+        if (iVar4 + -1 == 0) {
+          FUN_4e1abd64((QStringList *)&local_30,local_30);
+        }
+      }
+    }
+    else {
+      QVariant::QVariant(aQStack_88,(QString *)&local_28);
+      FUN_4e1a9d38(param_1,&local_24,aQStack_88);
+      QVariant::~QVariant(aQStack_88);
+    }
+    *(int *)local_24 = iVar4;
+  }
+  if (iVar4 == 0) {
+    QString::free(local_24);
+  }
+  return;
+}
+
+// ===== 4e1aaeb4 ConnUi::PropertyEditorManager::bindEditor(MWidget*, QString const&, QVariant::Type)
+
+/* ConnUi::PropertyEditorManager::bindEditor(MWidget*, QString const&, QVariant::Type) */
+
+undefined4 __thiscall
+ConnUi::PropertyEditorManager::ConnUi__PropertyEditorManager__bindEditor
+          (PropertyEditorManager *this,undefined4 param_1,QString *param_2,int param_4)
+
+{
+  
+  iVar9 = 0x25918;
+  ConnUi__PropertyEditorManager__propertyValue(aQStack_68);
+  iVar9 = iVar9 + 0x4e1aaef0;
+  if (param_4 == 0) {
+    uVar8 = 0;
+    if ((local_60 & 0x3fffffff) != 0) {
+      param_4 = QVariant::type();
+      if (param_4 != 0) goto LAB_4e1aafc8;
+      uVar8 = local_60 & 0x3fffffff;
+    }
+    param_4 = 10;
+    if (uVar8 == 0) goto LAB_4e1aafd8;
+LAB_4e1aaf08:
+    iVar13 = *(int *)(this + 8);
+    if (*(int *)(iVar13 + 0x18) == 0) {
+      if (*(int *)(*(int *)(iVar13 + 0x14) + 0x34) != 1) {
+        FUN_4e1abbd4();
+      }
+      ppNVar6 = *(Node ***)(iVar13 + 0x14);
+      pNVar14 = ppNVar6[0xe];
+      if ((int)pNVar14 < 0) {
+LAB_4e1ab3a4:
+        local_c8 = auStack_b8;
+        local_80 = 0x80000000;
+        local_88[0] = 0;
+        iVar13 = QMapData::node_create(ppNVar6,(int)local_c8,0x1c);
+        if (iVar13 != 0x1c) {
+          piVar7 = *(int **)param_2;
+          *(int **)(iVar13 + -0x1c) = piVar7;
+        }
+        this_01 = (QVariant *)(iVar13 + -0x14);
+        if (this_01 != (QVariant *)0x0) {
+          QVariant::QVariant(this_01,(QVariant *)local_88);
+        }
+        QVariant::~QVariant((QVariant *)local_88);
+      }
+      else {
+        local_c0 = (int)pNVar14 << 2;
+        local_bc = local_c0;
+        do {
+          while( true ) {
+            ppNVar11 = *(Node ***)((int)ppNVar6 + local_c0 + 4);
+            if ((ppNVar11 == *(Node ***)(iVar13 + 0x14)) ||
+               (iVar12 = QString::operator<((QString *)(ppNVar11 + -7),param_2), iVar12 == 0))
+            break;
+            ppNVar6 = ppNVar11;
+          }
+          pNVar14 = pNVar14 + -1;
+          local_c0 = (int)pNVar14 * 4;
+          *(Node ***)((int)auStack_b8 + local_bc) = ppNVar6;
+          local_bc = local_bc + -4;
+        } while (-1 < (int)pNVar14);
+        ppNVar6 = *(Node ***)(iVar13 + 0x14);
+        if (ppNVar6 == ppNVar11) goto LAB_4e1ab3a4;
+        iVar12 = QString::operator<(param_2,(QString *)(ppNVar11 + -7));
+        if (iVar12 != 0) {
+          ppNVar6 = *(Node ***)(iVar13 + 0x14);
+          goto LAB_4e1ab3a4;
+        }
+        ppNVar6 = ppNVar11;
+        if (ppNVar11 == *(Node ***)(iVar13 + 0x14)) goto LAB_4e1ab3a4;
+        this_01 = (QVariant *)(ppNVar11 + -5);
+      }
+      QVariant::convert(this_01,param_4);
+    }
+  }
+  else {
+LAB_4e1aafc8:
+    if ((local_60 & 0x3fffffff) != 0) goto LAB_4e1aaf08;
+LAB_4e1aafd8:
+    uVar10 = *(this + 8);
+    QVariant::QVariant(aQStack_78,param_4);
+    FUN_4e1a9d38(uVar10,param_2,aQStack_78);
+    QVariant::~QVariant(aQStack_78);
+  }
+  pQVar2 = (QString *)QMetaObject::cast(*(QObject **)@MTextEdit::staticMetaObject);
+  if (pQVar2 == (QString *)0x0) {
+    iVar13 = QMetaObject::cast(*(QObject **)@MButton::staticMetaObject);
+    if (iVar13 == 0) {
+      iVar13 = QMetaObject::cast(*(QObject **)@MComboBox::staticMetaObject);
+      if (iVar13 != 0) {
+        iVar12 = 0;
+LAB_4e1ab464:
+        iVar4 = MComboBox::count();
+        if (iVar12 < iVar4) {
+          MComboBox::itemText((int)&local_4c);
+          QVariant::toString();
+          iVar4 = QString::operator==((QString *)&local_50,(QString *)&local_4c);
+          if (iVar4 == 0) goto LAB_4e1ab4dc;
+          MComboBox::setCurrentIndex(iVar13);
+        }
+        connect(iVar13,"2currentIndexChanged(QString)",*(this + 8),"1comboBoxIndexChanged(QString)",
+                         0);
+        goto LAB_4e1aafa0;
+      }
+      this_00 = (ButtonGroupContainer *)QMetaObject::cast(*(QObject **)@ConnUi::ButtonGroupContainer::staticMetaObject);
+      if (this_00 == (ButtonGroupContainer *)0x0) {
+        qWarning("Unsupported editor widget: %p",param_1);
+        uVar10 = 0;
+        goto LAB_4e1aafb4;
+      }
+      QVariant::toString();
+      ButtonGroupContainer::ConnUi__ButtonGroupContainer__setSelectedText
+                (this_00,(QString *)&local_54);
+      connect(this_00,"2buttonClicked(MButton *)",*(this + 8),"1buttonGroupContainerButtonClicked(MButton *)",0
+                      );
+    }
+    else {
+      MButton::setCheckable(SUB41(iVar13,0));
+      QVariant::toBool();
+      MButton::setChecked(SUB41(iVar13,0));
+      connect(iVar13,"2toggled(bool)",*(this + 8),"1buttonToggled(bool)",0)
+      ;
+    }
+  }
+  else {
+    if (param_4 == 0xb) {
+      QVariant::toStringList();
+      local_34 = QString(" ");
+      QtPrivate::QStringList_join((QStringList *)&local_38,(QString *)&local_30);
+      MTextEdit::setText(pQVar2);
+      if (local_30 != (int *)0x0) {
+        if (iVar13 + -1 == 0) {
+          FUN_4e1abd64((QString *)&local_30,local_30);
+        }
+      }
+    }
+    else if (param_4 == 2) {
+      local_3c = QString("%L1");
+      iVar13 = QVariant::toInt((bool *)aQStack_68);
+      local_2c = 0x20;
+      QString::arg(CONCAT44(&local_3c,&local_40),iVar13,iVar13 >> 0x1f,(QChar *)0x0);
+      QLocale::QLocale(aQStack_44);
+      uVar10 = QLocale::groupSeparator();
+      puVar3 = QString::remove(&local_40,uVar10,1);
+      local_4c = (Data *)*puVar3;
+      *(int *)local_40 = iVar13 + -1;
+      MTextEdit::setText(pQVar2);
+    }
+    else {
+      QVariant::toString();
+      MTextEdit::setText(pQVar2);
+    }
+    connect(pQVar2,"2textChanged()",*(this + 8),"1textEditTextChanged()",0);
+  }
+LAB_4e1aafa0:
+  uVar10 = 1;
+  FUN_4e1a7c8c(*(this + 8),param_1,param_2);
+LAB_4e1aafb4:
+  QVariant::~QVariant((QVariant *)aQStack_68);
+  return uVar10;
+LAB_4e1ab4dc:
+  iVar12 = iVar12 + 1;
+  goto LAB_4e1ab464;
+}
+
+// ===== 4e1ab65c ConnUi::PropertyEditorManager::createEditor(QString const&, QVariant::Type)
+
+/* ConnUi::PropertyEditorManager::createEditor(QString const&, QVariant::Type) */
+
+int * __thiscall
+ConnUi::PropertyEditorManager::ConnUi__PropertyEditorManager__createEditor
+          (PropertyEditorManager *this,undefined4 param_1,int param_3)
+
+{
+  
+  ConnUi__PropertyEditorManager__propertyValue(aQStack_30);
+  if ((param_3 == 0) &&
+     (((local_28 & 0x3fffffff) == 0 || (param_3 = QVariant::type(), param_3 == 0)))) {
+    param_3 = 10;
+  }
+  else {
+    if (param_3 == 1) {
+      piVar1 = (int *)FUN_4e1a6780(*(this + 8),param_1);
+      goto LAB_4e1ab6b4;
+    }
+    if (param_3 == 2) {
+      piVar1 = (int *)FUN_4e1a7310(*(this + 8),param_1);
+      goto LAB_4e1ab6b4;
+    }
+  }
+  piVar1 = (int *)FUN_4e1a725c(*(this + 8),param_1);
+LAB_4e1ab6b4:
+  ConnUi__PropertyEditorManager__bindEditor(this,piVar1,param_1,param_3);
+  (**(code **)(*piVar1 + 0xac))(piVar1,param_1);
+  QVariant::~QVariant((QVariant *)aQStack_30);
+  return piVar1;
+}
+
+// ===== 4e1ab738 ConnUi::PropertyEditorManager::setPropertyValueWithNotification(QString const&, QVariant const&)
+
+/* ConnUi::PropertyEditorManager::setPropertyValueWithNotification(QString const&, QVariant const&)
+    */
+
+void __thiscall
+ConnUi::PropertyEditorManager::ConnUi__PropertyEditorManager__setPropertyValueWithNotification
+          (PropertyEditorManager *this,QString *param_1,QVariant *param_2)
+
+{
+  
+  iVar7 = *(int *)(this + 8);
+  pcVar5 = *(char **)(iVar7 + 0x18);
+  if (pcVar5 != 0x0) {
+    QString::toLatin1();
+    QObject::setProperty(pcVar5,(QVariant *)local_2c[3]);
+    goto LAB_4e1ab79c;
+  }
+  if (*(int *)(*(int *)(iVar7 + 0x14) + 0x34) != 1) {
+    FUN_4e1abbd4((iVar7 + 0x14));
+  }
+  ppNVar9 = *(Node ***)(iVar7 + 0x14);
+  pNVar6 = ppNVar9[0xe];
+  if ((int)pNVar6 < 0) {
+LAB_4e1ab7f4:
+    local_78 = auStack_70;
+    local_40[0] = 0;
+    local_38 = 0x80000000;
+    iVar7 = QMapData::node_create(ppNVar9,(int)local_78,0x1c);
+    if (iVar7 != 0x1c) {
+      piVar3 = *(int **)param_1;
+      *(int **)(iVar7 + -0x1c) = piVar3;
+    }
+    this_00 = (QVariant *)(iVar7 + -0x14);
+    if (this_00 != (QVariant *)0x0) {
+      QVariant::QVariant(this_00,(QVariant *)local_40);
+    }
+    QVariant::~QVariant((QVariant *)local_40);
+  }
+  else {
+    iVar4 = (int)pNVar6 << 2;
+    iVar8 = iVar4;
+    ppNVar10 = ppNVar9;
+    do {
+      while( true ) {
+        ppNVar9 = *(Node ***)((int)ppNVar10 + iVar8 + 4);
+        if ((ppNVar9 == *(Node ***)(iVar7 + 0x14)) ||
+           (iVar2 = QString::operator<((QString *)(ppNVar9 + -7),param_1), iVar2 == 0)) break;
+        ppNVar10 = ppNVar9;
+      }
+      pNVar6 = pNVar6 + -1;
+      *(Node ***)((int)auStack_70 + iVar4) = ppNVar10;
+      iVar8 = (int)pNVar6 * 4;
+      iVar4 = iVar4 + -4;
+    } while (-1 < (int)pNVar6);
+    if (*(Node ***)(iVar7 + 0x14) == ppNVar9) goto LAB_4e1ab7f4;
+    iVar4 = QString::operator<(param_1,(QString *)(ppNVar9 + -7));
+    if (iVar4 != 0) {
+      ppNVar9 = *(Node ***)(iVar7 + 0x14);
+      goto LAB_4e1ab7f4;
+    }
+    if (*(Node ***)(iVar7 + 0x14) == ppNVar9) goto LAB_4e1ab7f4;
+    this_00 = (QVariant *)(ppNVar9 + -5);
+  }
+  QVariant::operator=(this_00,param_2);
+LAB_4e1ab79c:
+  ConnUi__PropertyEditorManager__propertyChanged(this,param_1);
+  return;
+}
+
+// ===== 4e1ab920 ConnUi::PropertyEditorManager::setPropertyValue(QString const&, QVariant const&)
+
+/* ConnUi::PropertyEditorManager::setPropertyValue(QString const&, QVariant const&) */
+
+void __thiscall
+ConnUi::PropertyEditorManager::ConnUi__PropertyEditorManager__setPropertyValue
+          (PropertyEditorManager *this,QString *param_1,QVariant *param_2)
+
+{
+  
+  iVar4 = *(int *)(this + 8);
+  pcVar5 = *(char **)(iVar4 + 0x18);
+  if (pcVar5 != 0x0) {
+    QString::toLatin1();
+    QObject::setProperty(pcVar5,(QVariant *)local_2c[3]);
+    if (iVar4 + -1 == 0) {
+      qFree(local_2c);
+      return;
+    }
+    return;
+  }
+  if (*(int *)(*(int *)(iVar4 + 0x14) + 0x34) != 1) {
+    FUN_4e1abbd4((iVar4 + 0x14));
+  }
+  ppNVar7 = *(Node ***)(iVar4 + 0x14);
+  pNVar6 = ppNVar7[0xe];
+  if (-1 < (int)pNVar6) {
+    iVar9 = (int)pNVar6 << 2;
+    ppNVar8 = ppNVar7;
+    iVar10 = iVar9;
+    do {
+      while( true ) {
+        ppNVar7 = *(Node ***)((int)ppNVar8 + iVar10 + 4);
+        if ((ppNVar7 == *(Node ***)(iVar4 + 0x14)) ||
+           (iVar2 = QString::operator<((QString *)(ppNVar7 + -7),param_1), iVar2 == 0)) break;
+        ppNVar8 = ppNVar7;
+      }
+      pNVar6 = pNVar6 + -1;
+      *(Node ***)((int)auStack_70 + iVar9) = ppNVar8;
+      iVar10 = (int)pNVar6 * 4;
+      iVar9 = iVar9 + -4;
+    } while (-1 < (int)pNVar6);
+    if (*(Node ***)(iVar4 + 0x14) != ppNVar7) {
+      iVar9 = QString::operator<(param_1,(QString *)(ppNVar7 + -7));
+      if (iVar9 == 0) {
+        if (*(Node ***)(iVar4 + 0x14) != ppNVar7) {
+          this_00 = (QVariant *)(ppNVar7 + -5);
+          goto LAB_4e1abaec;
+        }
+      }
+      else {
+        ppNVar7 = *(Node ***)(iVar4 + 0x14);
+      }
+    }
+  }
+  local_78 = auStack_70;
+  local_38 = 0x80000000;
+  local_40[0] = 0;
+  iVar4 = QMapData::node_create(ppNVar7,(int)local_78,0x1c);
+  if (iVar4 != 0x1c) {
+    piVar3 = *(int **)param_1;
+    *(int **)(iVar4 + -0x1c) = piVar3;
+  }
+  this_00 = (QVariant *)(iVar4 + -0x14);
+  if (this_00 != (QVariant *)0x0) {
+    QVariant::QVariant(this_00,(QVariant *)local_40);
+  }
+  QVariant::~QVariant((QVariant *)local_40);
+LAB_4e1abaec:
+  QVariant::operator=(this_00,param_2);
+  return;
+}
+
+// ===== 4e1abb04 FUN_4e1abb04
+
+void FUN_4e1abb04(undefined4 param_1,int param_2)
+
+{
+  
+  iVar4 = *(int *)(param_2 + 4);
+  if (param_2 != iVar4) {
+    do {
+      iVar5 = *(int *)(iVar4 + 4);
+      piVar3 = *(int **)(iVar4 + -4);
+      iVar4 = iVar5;
+    } while (param_2 != iVar5);
+    iVar4 = param_2;
+  }
+  QMapData::continueFreeData(iVar4);
+  return;
+}
+
+// ===== 4e1abb68 FUN_4e1abb68
+
+void FUN_4e1abb68(undefined4 param_1,int param_2)
+
+{
+  
+  iVar2 = *(int *)(param_2 + 4);
+  if (param_2 != iVar2) {
+    do {
+      iVar5 = *(int *)(iVar2 + 4);
+      piVar4 = *(int **)(iVar2 + -0x1c);
+      QVariant::~QVariant((QVariant *)(iVar2 + -0x14));
+      iVar2 = iVar5;
+    } while (param_2 != iVar5);
+    iVar2 = param_2;
+  }
+  QMapData::continueFreeData(iVar2);
+  return;
+}
+
+// ===== 4e1abbd4 FUN_4e1abbd4
+
+void FUN_4e1abbd4(int *param_1)
+
+{
+  
+  ppNVar2 = (Node **)QMapData::createData(8);
+  iVar4 = *param_1;
+  if (*(int *)(iVar4 + 0x3c) != 0) {
+    *(byte *)(ppNVar2 + 0x11) = *(byte *)(ppNVar2 + 0x11) | 1;
+    iVar4 = *(int *)(*param_1 + 4);
+    local_48[0] = ppNVar2;
+    if (*param_1 != iVar4) {
+      do {
+        iVar3 = QMapData::node_create(ppNVar2,(int)local_48,0x1c);
+        if (iVar3 != 0x1c) {
+          piVar5 = *(int **)(iVar4 + -0x1c);
+          *(int **)(iVar3 + -0x1c) = piVar5;
+        }
+        if ((QVariant *)(iVar3 + -0x14) != (QVariant *)0x0) {
+          QVariant::QVariant((QVariant *)(iVar3 + -0x14),(QVariant *)(iVar4 + -0x14));
+        }
+        iVar4 = *(int *)(iVar4 + 4);
+      } while (*param_1 != iVar4);
+    }
+    *(byte *)(ppNVar2 + 0x11) = *(byte *)(ppNVar2 + 0x11) & 0xfe;
+    iVar4 = *param_1;
+  }
+  piVar5 = (int *)(iVar4 + 0x34);
+  if (iVar4 + -1 == 0) {
+    FUN_4e1abb68(param_1,*param_1);
+  }
+  *param_1 = (int)ppNVar2;
+  return;
+}
+
+// ===== 4e1abcc8 FUN_4e1abcc8
+
+void FUN_4e1abcc8(undefined4 param_1,int param_2)
+
+{
+  
+  iVar2 = *(int *)(param_2 + 4);
+  if (param_2 != iVar2) {
+    do {
+      iVar5 = *(int *)(iVar2 + 4);
+      piVar4 = *(int **)(iVar2 + -8);
+      piVar4 = (int *)(*(int *)(iVar2 + -4) + 0x34);
+      if (*(int *)(iVar2 + -4) != 0) {
+        if (iVar3 + -1 == 0) {
+          FUN_4e1abb68(iVar2 + -4,*(iVar2 + -4));
+        }
+      }
+      iVar2 = iVar5;
+    } while (param_2 != iVar5);
+    iVar2 = param_2;
+  }
+  QMapData::continueFreeData(iVar2);
+  return;
+}
+
+// ===== 4e1abd64 FUN_4e1abd64
+
+void FUN_4e1abd64(undefined4 param_1,int *param_2)
+
+{
+  
+  piVar5 = param_2 + param_2[2] + 5;
+  piVar4 = param_2 + param_2[3] + 5;
+  if (piVar5 != piVar4) {
+    piVar2 = (int *)piVar4[-1];
+    piVar2 = piVar4 + -1;
+    if (piVar5 != piVar2) {
+      if (((int)piVar4 + (-4 - (int)piVar5)) * 0x20000000 < 0) {
+        piVar2 = (int *)piVar4[-2];
+        piVar2 = piVar4 + -2;
+        if (piVar5 == piVar2) goto LAB_4e1abe68;
+      }
+      do {
+        piVar4 = (int *)piVar2[-1];
+        piVar4 = (int *)piVar2[-2];
+        piVar2 = piVar2 + -2;
+      } while (piVar5 != piVar2);
+    }
+  }
+LAB_4e1abe68:
+  if (*param_2 == 0) {
+    qFree(param_2);
+    return;
+  }
+  return;
+}
+

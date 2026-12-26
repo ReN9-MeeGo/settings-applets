@@ -1,0 +1,84 @@
+// ===== 00024cbc SettingsInterface::metaObject() const
+
+/* SettingsInterface::metaObject() const */
+
+int __thiscall SettingsInterface::SettingsInterface__metaObject(SettingsInterface *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(62588 + 0x24cd4 + @SettingsInterface::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00024cfc SettingsInterface::valueChanged(QString)
+
+/* SettingsInterface::valueChanged(QString) */
+
+void __thiscall
+SettingsInterface::SettingsInterface__valueChanged(SettingsInterface *this,undefined4 param_2)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_2;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(62516 + 0x24d1c + @SettingsInterface::staticMetaObject),0,&local_10);
+  return;
+}
+
+// ===== 00024d40 SettingsInterface::qt_metacall(QMetaObject::Call, int, void**)
+
+/* SettingsInterface::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+SettingsInterface::SettingsInterface__qt_metacall
+          (SettingsInterface *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar2 = QObject::qt_metacall();
+  if ((-1 < iVar2) && (param_2 == 0)) {
+    if (iVar2 == 0) {
+      pDVar3 = (Data *)**(undefined4 **)(param_4 + 4);
+      SettingsInterface__valueChanged(this);
+      if (iVar4 + -1 == 0) {
+        QString::free(pDVar3);
+        return -2;
+      }
+    }
+    else if (iVar2 == 1) {
+      pDVar3 = (Data *)**(undefined4 **)(param_4 + 4);
+      SettingsInterface__settingsChanged(this);
+      if (iVar4 + -1 == 0) {
+        QString::free(pDVar3);
+        return -1;
+      }
+    }
+    iVar2 = iVar2 + -2;
+  }
+  return iVar2;
+}
+
+// ===== 00024ea8 SettingsInterface::qt_metacast(char const*)
+
+/* SettingsInterface::qt_metacast(char const*) */
+
+void __thiscall
+SettingsInterface::SettingsInterface__qt_metacast(SettingsInterface *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(62096 + 0x24ec0 + "SettingsInterface"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00034510)(this,param_1);
+  return;
+}
+

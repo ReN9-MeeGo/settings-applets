@@ -10,10 +10,10 @@ namespace ConnUi {
 class NfcTagNotSupportedDialog : public MMessageBox
 {
     Q_OBJECT
-    // moc: enum ErrorType { UnsupportedTagError = 0, EmptyTagError = 1 }
+    Q_ENUMS(ErrorType)
 
 public:
-    enum ErrorType { ErrorType_0 };    // values unknown
+    enum ErrorType { UnsupportedTagError = 0, EmptyTagError = 1 };
 
 public:
     explicit NfcTagNotSupportedDialog(NfcTagNotSupportedDialog::ErrorType);

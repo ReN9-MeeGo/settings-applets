@@ -1,0 +1,84 @@
+// ===== 0002b998 ConnUi::NfcEnableDialog::text() const
+
+/* ConnUi::NfcEnableDialog::text() const */
+
+NfcEnableDialog * __thiscall
+ConnUi::NfcEnableDialog::ConnUi__NfcEnableDialog__text(NfcEnableDialog *this)
+
+{
+  
+  ConnUi::OfflineMode::OfflineMode(aOStack_24,(QObject *)0x0);
+  iVar1 = ConnUi::OfflineMode::currentStatus();
+  if (iVar1 == 0) {
+    qtTrId(this,0x164c8 + 0x2b9d0 + "qtn_nfc_start_flightmode");
+  }
+  else {
+    qtTrId(this,0x164c8 + 0x2b9d0 + "qtn_nfc_enablenfc_text");
+  }
+  ConnUi::OfflineMode::~OfflineMode(aOStack_24);
+  return this;
+}
+
+// ===== 0002ba14 ConnUi::NfcEnableDialog::title() const
+
+/* ConnUi::NfcEnableDialog::title() const */
+
+NfcEnableDialog * __thiscall
+ConnUi::NfcEnableDialog::ConnUi__NfcEnableDialog__title(NfcEnableDialog *this)
+
+{
+  
+  ConnUi::OfflineMode::OfflineMode(aOStack_24,(QObject *)0x0);
+  iVar1 = ConnUi::OfflineMode::currentStatus();
+  if (iVar1 == 0) {
+    qtTrId(this,0x1644c + 0x2ba4c + "qtn_nfc_start_flightmode_tit");
+  }
+  else {
+    qtTrId(this,0x1644c + 0x2ba4c + "qtn_nfc_enablenfc_tit");
+  }
+  ConnUi::OfflineMode::~OfflineMode(aOStack_24);
+  return this;
+}
+
+// ===== 0002ba90 ConnUi::NfcEnableDialog::NfcEnableDialog()
+
+/* ConnUi::NfcEnableDialog::NfcEnableDialog() */
+
+NfcEnableDialog * __thiscall
+ConnUi::NfcEnableDialog::ConnUi__NfcEnableDialog__NfcEnableDialog(NfcEnableDialog *this)
+
+{
+  
+  iVar3 = 0x163d0;
+  ConnUi__NfcEnableDialog__title((NfcEnableDialog *)&local_1c);
+  ConnUi__NfcEnableDialog__text((NfcEnableDialog *)&local_20);
+  MMessageBox::MMessageBox
+            ((MMessageBox *)this,(NfcEnableDialog *)&local_1c,(NfcEnableDialog *)&local_20);
+  iVar3 = *(int *)(iVar3 + 0x2bac8 + @vtable for ConnUi::NfcEnableDialog);
+  *(int *)(this + 0x10) = iVar3 + 0x1e0;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x144;
+  return this;
+}
+
+// ===== 0002bb70 ConnUi::NfcEnableDialog::NfcEnableDialog()
+
+/* ConnUi::NfcEnableDialog::NfcEnableDialog() */
+
+NfcEnableDialog * __thiscall
+ConnUi::NfcEnableDialog::ConnUi__NfcEnableDialog__NfcEnableDialog(NfcEnableDialog *this)
+
+{
+  
+  iVar3 = 0x162f0;
+  ConnUi__NfcEnableDialog__title((NfcEnableDialog *)&local_1c);
+  ConnUi__NfcEnableDialog__text((NfcEnableDialog *)&local_20);
+  MMessageBox::MMessageBox
+            ((MMessageBox *)this,(NfcEnableDialog *)&local_1c,(NfcEnableDialog *)&local_20);
+  iVar3 = *(int *)(iVar3 + 0x2bba8 + @vtable for ConnUi::NfcEnableDialog);
+  *(int *)(this + 0x10) = iVar3 + 0x1e0;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x144;
+  return this;
+}
+

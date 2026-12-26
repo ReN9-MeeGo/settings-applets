@@ -159,7 +159,7 @@ def decl(cls, f, names=()):
 def body(cls):
     d = CI.get(cls, {'bases': []}); own = {f['name']: f for a, f in BY[cls]}
     nb = 0; sl = next((s for o, s in d.get('slots', []) if o == 0), [])
-    moc = [m for m in MOC.get(cls, []) if m[0] != '//']; out = []; done = set()
+    moc = [m for m in MOC.get(cls, []) if m[0] != '//']; out = []; done = set(); mocenum = []
     size = SIZE.get(cls)
     out.append('class %s%s%s%s' % (export(cls), cls, ' : ' + ', '.join('public ' + b for b, o in d['bases']) if d['bases'] else '', '    // sizeof ' + '/'.join('0x%x' % s for s in sorted(size)) if size else ''))
     out.append('{')
@@ -173,11 +173,14 @@ def body(cls):
         x = re.match(r'property (.*) (\w+) ([0-9a-f]{5,8})( \w+)?$', m[1])
         if x:
             f = int(x.group(3), 16); n = x.group(2)
-            out.append('    Q_PROPERTY(%s %s READ %s%s%s%s)' % (x.group(1), n, n, ' WRITE set' + n[0].upper() + n[1:] if f & 2 else '', ' NOTIFY' + x.group(4) if x.group(4) else '', ' USER true' if f & 0x100000 else ''))
-        elif m[1].startswith('enum '): out.append('    // moc: ' + m[1])
+            g = n if cls + '::' + n in names or cls + '::is' + n[0].upper() + n[1:] not in names else 'is' + n[0].upper() + n[1:]
+            out.append('    Q_PROPERTY(%s %s READ %s%s%s%s)' % (x.group(1), n, g, ' WRITE set' + n[0].upper() + n[1:] if f & 2 else '', ' NOTIFY' + x.group(4) if x.group(4) else '', ' USER true' if f & 0x100000 else ''))
+        elif m[1].startswith('enum '):
+            e = m[1].split()[1]; mocenum.append((e, m[1])); out.append('    Q_ENUMS(%s)' % e)
     enums = sorted({e for x in FI.values() for e in re.findall(r'\b%s::(\w+)(?=[,)&* ])' % re.escape(cls), re.sub(r'^[^(]*\(', '', x.get('demangled') or ''))
                     if e != cls and '%s::%s(' % (cls, e) not in x['demangled'] and e not in CI} | set(re.findall(r'\b%s::(\w+)' % re.escape(cls), ' '.join(m[4] for c in MOC for m in MOC[c] if m[0] != '//'))))
     out.append('')
+    if mocenum: out += ['public:'] + ['    %s;' % t for e, t in mocenum] + ['']; enums = [e for e in enums if e not in dict(mocenum)]
     if enums: out += ['public:'] + ['    enum %s { %s_0 };    // values unknown' % (e, e) for e in enums if e not in ('Entry', 'Model')] + ['']
     virt = {s for s in sl if s}
     # constructors, destructor, virtual functions in vtable order
@@ -232,6 +235,7 @@ def body(cls):
         if f['name'] in done or re.search(r'10metaObjectEv|11qt_metac|14ZThn|_ZTh', f['name']) or not f.get('demangled'): continue
         n, t = decl(cls, f)
         prop = next((x.group(1) for m in MOC.get(cls, []) for x in [re.match(r'property (.*) %s ' % re.escape(n or '?'), m[1])] if x and m[0] == '//'), None)
+        if n and re.match('(is|has)[A-Z]', n) and t.endswith(' const'): prop = 'bool'
         if n and n not in macro: rest.append('    %s %s;%s' % (prop or 'void', t, '' if prop or n.startswith('set') else '    // ?'))
     if pub2: out += ['public:'] + ['    ' + p for p in pub2] + ['']
     if rest: out += ['public:'] + rest + ['']
@@ -284,7 +288,12 @@ def write(unit, classes):
     if not old and unit not in only and project.sdkheader(unit): return None       # a unit named on the command line gets a draft anyway
     if re.search('(style|model)$', unit) and 'gen_%sdata' % unit in U:
         open(p, 'w').write(macros(unit, classes)); return p
-    order = []; todo = sorted(classes, key=lambda c: min([a for a, f in BY[c]] or [0]))
+    # a class whose metaObject() is in a source unit was declared in the .cpp (#include "<unit>.moc")
+    LOCAL = {c for c in classes for a, f in BY[c] if f['name'].endswith('10metaObjectEv') and not (unit_of(a) or '').startswith('moc_')}
+    if LOCAL: print('  declared in the source file:', ' '.join(sorted(LOCAL))); classes = [c for c in classes if c not in LOCAL]
+    if not classes: return None
+    # two classes of one moc unit: the order of their metaObject()
+    order = []; todo = sorted(classes, key=lambda c: (min([a for a, f in BY[c] if f['name'].endswith('10metaObjectEv')] or [0]), min([a for a, f in BY[c]] or [0])))
     while todo:
         c = next(c for c in todo if not any(b in todo for b, o in CI.get(c, {'bases': []})['bases'])); todo.remove(c); order.append(c)
     text = sum([body(c) + [''] for c in order], []); T = '\n'.join(text)

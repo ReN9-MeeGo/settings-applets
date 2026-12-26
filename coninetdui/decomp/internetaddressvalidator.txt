@@ -1,0 +1,243 @@
+// ===== 4e0a8adc ConnUi::InternetAddressValidator::setDomainNameAllowed(bool)
+
+/* ConnUi::InternetAddressValidator::setDomainNameAllowed(bool) */
+
+void __thiscall
+ConnUi::InternetAddressValidator::ConnUi__InternetAddressValidator__setDomainNameAllowed
+          (InternetAddressValidator *this,bool param_1)
+
+{
+  *(bool *)*(this + 8) = param_1;
+  return;
+}
+
+// ===== 4e0a8af8 ConnUi::InternetAddressValidator::isDomainNameAllowed() const
+
+/* ConnUi::InternetAddressValidator::isDomainNameAllowed() const */
+
+undefined1 __thiscall
+ConnUi::InternetAddressValidator::ConnUi__InternetAddressValidator__isDomainNameAllowed
+          (InternetAddressValidator *this)
+
+{
+  return **(undefined1 **)(this + 8);
+}
+
+// ===== 4e0a8b14 ConnUi::InternetAddressValidator::~InternetAddressValidator()
+
+/* ConnUi::InternetAddressValidator::~InternetAddressValidator() */
+
+InternetAddressValidator * __thiscall
+ConnUi::InternetAddressValidator::ConnUi__InternetAddressValidator__D_InternetAddressValidator
+          (InternetAddressValidator *this)
+
+{
+  *(int *)this = *(int *)(0x27540 + 0x4e0a8b30 + @vtable for ConnUi::InternetAddressValidator) + 8;
+  operator_delete(*(void **)(this + 8));
+  *(this + 8) = 0;
+  QValidator::~QValidator((QValidator *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4e0a8b68 ConnUi::InternetAddressValidator::~InternetAddressValidator()
+
+/* ConnUi::InternetAddressValidator::~InternetAddressValidator() */
+
+InternetAddressValidator * __thiscall
+ConnUi::InternetAddressValidator::ConnUi__InternetAddressValidator__D_InternetAddressValidator
+          (InternetAddressValidator *this)
+
+{
+  *(int *)this = *(int *)(0x274ec + 0x4e0a8b84 + @vtable for ConnUi::InternetAddressValidator) + 8;
+  operator_delete(*(void **)(this + 8));
+  *(this + 8) = 0;
+  QValidator::~QValidator((QValidator *)this);
+  return this;
+}
+
+// ===== 4e0a8bb4 ConnUi::InternetAddressValidator::~InternetAddressValidator()
+
+/* ConnUi::InternetAddressValidator::~InternetAddressValidator() */
+
+InternetAddressValidator * __thiscall
+ConnUi::InternetAddressValidator::ConnUi__InternetAddressValidator__D_InternetAddressValidator
+          (InternetAddressValidator *this)
+
+{
+  *(int *)this = *(int *)(0x274a0 + 0x4e0a8bd0 + @vtable for ConnUi::InternetAddressValidator) + 8;
+  operator_delete(*(void **)(this + 8));
+  *(this + 8) = 0;
+  QValidator::~QValidator((QValidator *)this);
+  return this;
+}
+
+// ===== 4e0a8c00 ConnUi::InternetAddressValidator::InternetAddressValidator(QObject*)
+
+/* ConnUi::InternetAddressValidator::InternetAddressValidator(QObject*) */
+
+InternetAddressValidator * __thiscall
+ConnUi::InternetAddressValidator::ConnUi__InternetAddressValidator__InternetAddressValidator
+          (InternetAddressValidator *this,QObject *param_1)
+
+{
+  
+  iVar1 = 0x27450;
+  QValidator::QValidator((QValidator *)this,param_1);
+  *(int *)this = *(int *)(iVar1 + 0x4e0a8c20 + @vtable for ConnUi::InternetAddressValidator) + 8;
+  puVar2 = operator_new(1);
+  *(undefined1 **)(this + 8) = puVar2;
+  *puVar2 = 0;
+  return this;
+}
+
+// ===== 4e0a8c50 ConnUi::InternetAddressValidator::InternetAddressValidator(QObject*)
+
+/* ConnUi::InternetAddressValidator::InternetAddressValidator(QObject*) */
+
+InternetAddressValidator * __thiscall
+ConnUi::InternetAddressValidator::ConnUi__InternetAddressValidator__InternetAddressValidator
+          (InternetAddressValidator *this,QObject *param_1)
+
+{
+  
+  iVar1 = 0x27400;
+  QValidator::QValidator((QValidator *)this,param_1);
+  *(int *)this = *(int *)(iVar1 + 0x4e0a8c70 + @vtable for ConnUi::InternetAddressValidator) + 8;
+  puVar2 = operator_new(1);
+  *(undefined1 **)(this + 8) = puVar2;
+  *puVar2 = 0;
+  return this;
+}
+
+// ===== 4e0a8ca0 ConnUi::InternetAddressValidator::validate(QString&, int&) const
+
+/* ConnUi::InternetAddressValidator::validate(QString&, int&) const */
+
+undefined4
+ConnUi::InternetAddressValidator::ConnUi__InternetAddressValidator__validate
+          (QString *param_1,int *param_2)
+
+{
+  
+  iVar6 = 0x273b4 + 0x4e0a8cbc;
+  local_34 = QString("([0-9]{1,3})\\.([0-9]{1,3})\\.([0-9]{1,3})\\.([0-9]{1,3})");
+  QRegExp::QRegExp(aQStack_30,&local_34,1,0);
+  local_3c = QString("([a-zA-Z][a-zA-Z0-9-]{0,61}[a-zA-Z]*\\.)+([a-zA-Z]{2,6})");
+  QRegExp::QRegExp((QRegExp *)aQStack_38,&local_3c,1,0);
+  if (*(int *)(*param_2 + 8) == 0) {
+LAB_4e0a8d98:
+    uVar5 = 2;
+    goto LAB_4e0a8d9c;
+  }
+  if (**(char **)(param_1 + 8) != '\0') {
+    iVar4 = QRegExp::exactMatch(aQStack_38);
+    if (iVar4 != 0) goto LAB_4e0a8d98;
+    iVar4 = QRegExp::matchedLength();
+    if (iVar4 == *(int *)(*param_2 + 8)) {
+      uVar5 = 1;
+      goto LAB_4e0a8d9c;
+    }
+  }
+  iVar4 = QRegExp::exactMatch((QString *)aQStack_30);
+  if (iVar4 != 0) {
+    local_40 = QString(".");
+    QString::split((QList<QString> *)&local_44,param_2,&local_40,0,1);
+    local_64 = local_44;
+    if (((byte)local_44[0x10] & 1) == 0) {
+      QList<QString>::QList_QString___detach_helper((QList<QString> *)&local_64);
+    }
+    local_60 = 0;
+    local_5c = local_64 + *(int *)(local_64 + 8) * 4 + 0x14;
+    local_58 = local_64 + *(int *)(local_64 + 0xc) * 4 + 0x14;
+    if (local_44 != (Data *)0x0) {
+      if (iVar6 + -1 == 0) {
+        QList<QString>::QList_QString___free((QList<QString> *)&local_44,local_44);
+      }
+    }
+    if ((local_60 == 0) && (local_5c != local_58)) {
+      do {
+        local_48 = *(Data **)local_5c;
+        iVar6 = QString::toInt((bool *)&local_48,0);
+        if (0xff < iVar6) goto LAB_4e0a90cc;
+        local_60 = local_60 + -1;
+        local_60 = local_60 + 1;
+        local_5c = local_5c + 4;
+      } while ((local_60 == 0) && (local_5c != local_58));
+    }
+    uVar5 = 2;
+    QStringList::QStringList__D_QStringList((QStringList *)&local_64);
+    goto LAB_4e0a8d9c;
+  }
+  QRegExp::capturedTexts();
+  iVar4 = QRegExp::matchedLength();
+  if (iVar4 < *(int *)(*param_2 + 8)) {
+    local_50 = QString(".");
+    QString::split((QStringList *)&local_54,param_2,&local_50,0,1);
+    local_74 = local_54;
+    if ((*(byte *)(local_54 + 4) & 1) == 0) {
+      QList<QString>::QList_QString___detach_helper((QList<QString> *)&local_74);
+    }
+    local_70 = 0;
+    local_6c = local_74 + local_74[2] + 5;
+    local_68 = local_74 + local_74[3] + 5;
+    QStringList::QStringList__D_QStringList((QStringList *)&local_54);
+    if ((local_70 == 0) && (local_6c != local_68)) {
+      do {
+        pDVar3 = (Data *)*local_6c;
+        if (*(int *)(pDVar3 + 8) == 0) goto LAB_4e0a9288;
+        local_70 = local_70 + -1;
+        local_70 = local_70 + 1;
+        local_6c = local_6c + 1;
+      } while ((local_70 == 0) && (local_6c != local_68));
+    }
+    uVar5 = 0;
+    QStringList::QStringList__D_QStringList((QStringList *)&local_74);
+  }
+  else {
+    if (1 < *(int *)(local_4c + 0xc) - *(int *)(local_4c + 8)) {
+      iVar6 = 1;
+      do {
+        if (*(int *)local_4c != 1) {
+          QList<QString>::QList_QString___detach_helper((QList<QString> *)&local_4c);
+        }
+        iVar4 = iVar6 + *(int *)(local_4c + 8) + 4;
+        if (*(int *)(*(int *)(local_4c + iVar4 * 4 + 4) + 8) == 0) break;
+        if (*(int *)local_4c != 1) {
+          QList<QString>::QList_QString___detach_helper((QList<QString> *)&local_4c);
+          iVar4 = iVar6 + *(int *)(local_4c + 8) + 4;
+        }
+        uVar2 = QString::toInt((bool *)(local_4c + iVar4 * 4 + 4),(int)local_29);
+        iVar6 = iVar6 + 1;
+        if (local_29[0] == '\0') {
+          uVar5 = 0;
+          goto LAB_4e0a9094;
+        }
+        if (0xff < uVar2) {
+          uVar5 = 0;
+          goto LAB_4e0a9094;
+        }
+      } while (iVar6 < *(int *)(local_4c + 0xc) - *(int *)(local_4c + 8));
+    }
+    uVar5 = 1;
+  }
+LAB_4e0a9094:
+  if (local_4c != (Data *)0x0) {
+    if (iVar6 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_4c,local_4c);
+    }
+  }
+LAB_4e0a8d9c:
+  QRegExp::~QRegExp((QRegExp *)aQStack_38);
+  QRegExp::~QRegExp(aQStack_30);
+  return uVar5;
+LAB_4e0a90cc:
+  uVar5 = 0;
+  QStringList::QStringList__D_QStringList((QStringList *)&local_64);
+  goto LAB_4e0a8d9c;
+LAB_4e0a9288:
+  uVar5 = 1;
+  QStringList::QStringList__D_QStringList((QStringList *)&local_74);
+  goto LAB_4e0a9094;
+}
+

@@ -1,0 +1,70 @@
+// ===== 00051598 ConnUi::WapiCertificateModel::metaObject() const
+
+/* ConnUi::WapiCertificateModel::metaObject() const */
+
+int __thiscall
+ConnUi::WapiCertificateModel::ConnUi__WapiCertificateModel__metaObject(WapiCertificateModel *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x124f0 + 0x515b0 + @ConnUi::WapiCertificateModel::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 000515d8 ConnUi::WapiCertificateModel::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::WapiCertificateModel::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::WapiCertificateModel::ConnUi__WapiCertificateModel__qt_metacall
+          (WapiCertificateModel *this,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar1 = QAbstractTableModel::qt_metacall();
+  if (iVar1 < 0) {
+    return iVar1;
+  }
+  if (param_2 == 1) {
+    param_4 = *param_4;
+    if (iVar1 == 0) {
+      uVar2 = ConnUi__WapiCertificateModel__filter(this);
+      *param_4 = uVar2;
+    }
+  }
+  else if (param_2 == 2) {
+    if (iVar1 == 0) {
+      ConnUi__WapiCertificateModel__setFilter(this,**param_4);
+    }
+  }
+  else if ((((param_2 != 3) && (param_2 != 4)) && (param_2 != 5)) &&
+          (((param_2 != 6 && (param_2 != 7)) && (param_2 != 8)))) {
+    return iVar1;
+  }
+  return iVar1 + -1;
+}
+
+// ===== 00051684 ConnUi::WapiCertificateModel::qt_metacast(char const*)
+
+/* ConnUi::WapiCertificateModel::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::WapiCertificateModel::ConnUi__WapiCertificateModel__qt_metacast
+          (WapiCertificateModel *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x12404 + 0x5169c + "ConnUi::WapiCertificateModel"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00063d0c)(this,param_1);
+  return;
+}
+

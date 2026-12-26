@@ -1,0 +1,682 @@
+// ===== 4e09e324 ConnUi::CertificateModel::rowCount(QModelIndex const&) const
+
+/* ConnUi::CertificateModel::rowCount(QModelIndex const&) const */
+
+int __thiscall
+ConnUi::CertificateModel::ConnUi__CertificateModel__rowCount
+          (CertificateModel *this,QModelIndex *param_1)
+
+{
+  
+  if (((*(int *)param_1 < 0) || (*(int *)(param_1 + 4) < 0)) || (*(int *)(param_1 + 0xc) == 0)) {
+    iVar1 = *(int *)(*(int *)(*(int *)(this + 8) + 8) + 0xc) -
+            *(int *)(*(int *)(*(int *)(this + 8) + 8) + 8);
+  }
+  else {
+    iVar1 = 0;
+  }
+  return iVar1;
+}
+
+// ===== 4e09e374 ConnUi::CertificateModel::columnCount(QModelIndex const&) const
+
+/* ConnUi::CertificateModel::columnCount(QModelIndex const&) const */
+
+int __thiscall
+ConnUi::CertificateModel::ConnUi__CertificateModel__columnCount
+          (CertificateModel *this,QModelIndex *param_1)
+
+{
+  
+  if (((*(int *)param_1 < 0) || (*(int *)(param_1 + 4) < 0)) || (*(int *)(param_1 + 0xc) == 0)) {
+    iVar1 = *(int *)(*(int *)(*(int *)(this + 8) + 4) + 0xc) -
+            *(int *)(*(int *)(*(int *)(this + 8) + 4) + 8);
+  }
+  else {
+    iVar1 = 0;
+  }
+  return iVar1;
+}
+
+// ===== 4e09e3c4 ConnUi::Certificate::Certificate(QString, QString)
+
+/* ConnUi::Certificate::Certificate(QString, QString) */
+
+void __thiscall
+ConnUi::Certificate::ConnUi__Certificate__Certificate
+          (Certificate *this,undefined4 *param_2,undefined4 *param_3)
+
+{
+  
+  piVar2 = (int *)*param_2;
+  iVar3 = *(int *)(0x31c98 + 0x4e09e3d8 + @vtable for ConnUi::Certificate);
+  *(int **)(this + 4) = piVar2;
+  *(int *)this = iVar3 + 8;
+  piVar2 = (int *)*param_3;
+  *(int **)(this + 8) = piVar2;
+  return;
+}
+
+// ===== 4e09e430 ConnUi::Certificate::Certificate(QString, QString)
+
+/* ConnUi::Certificate::Certificate(QString, QString) */
+
+void __thiscall
+ConnUi::Certificate::ConnUi__Certificate__Certificate
+          (Certificate *this,undefined4 *param_2,undefined4 *param_3)
+
+{
+  
+  piVar2 = (int *)*param_2;
+  iVar3 = *(int *)(0x31c2c + 0x4e09e444 + @vtable for ConnUi::Certificate);
+  *(int **)(this + 4) = piVar2;
+  *(int *)this = iVar3 + 8;
+  piVar2 = (int *)*param_3;
+  *(int **)(this + 8) = piVar2;
+  return;
+}
+
+// ===== 4e09e49c ConnUi::Certificate::Certificate(ConnUi::Certificate const&)
+
+/* ConnUi::Certificate::Certificate(ConnUi::Certificate const&) */
+
+void __thiscall
+ConnUi::Certificate::ConnUi__Certificate__Certificate(Certificate *this,Certificate *param_1)
+
+{
+  
+  piVar2 = *(int **)(param_1 + 4);
+  iVar3 = *(int *)(0x31bc0 + 0x4e09e4b0 + @vtable for ConnUi::Certificate);
+  *(int **)(this + 4) = piVar2;
+  *(int *)this = iVar3 + 8;
+  piVar2 = *(int **)(param_1 + 8);
+  *(int **)(this + 8) = piVar2;
+  return;
+}
+
+// ===== 4e09e508 ConnUi::Certificate::Certificate(ConnUi::Certificate const&)
+
+/* ConnUi::Certificate::Certificate(ConnUi::Certificate const&) */
+
+void __thiscall
+ConnUi::Certificate::ConnUi__Certificate__Certificate(Certificate *this,Certificate *param_1)
+
+{
+  
+  piVar2 = *(int **)(param_1 + 4);
+  iVar3 = *(int *)(0x31b54 + 0x4e09e51c + @vtable for ConnUi::Certificate);
+  *(int **)(this + 4) = piVar2;
+  *(int *)this = iVar3 + 8;
+  piVar2 = *(int **)(param_1 + 8);
+  *(int **)(this + 8) = piVar2;
+  return;
+}
+
+// ===== 4e09e574 ConnUi::Certificate::operator==(ConnUi::Certificate const&) const
+
+/* ConnUi::Certificate::TEMPNAMEPLACEHOLDERVALUE(ConnUi::Certificate const&) const */
+
+void __thiscall
+ConnUi::Certificate::ConnUi__Certificate__operator___ConnUi__Certificate_const___const
+          (Certificate *this,Certificate *param_1)
+
+{
+  
+  iVar1 = QString::operator==((QString *)(this + 4),(QString *)(param_1 + 4));
+  if (iVar1 == 0) {
+    return;
+  }
+  QString::operator==((QString *)(this + 8),(QString *)(param_1 + 8));
+  return;
+}
+
+// ===== 4e09e5a8 ConnUi::Certificate::operator=(ConnUi::Certificate const&)
+
+/* ConnUi::Certificate::TEMPNAMEPLACEHOLDERVALUE(ConnUi::Certificate const&) */
+
+Certificate * __thiscall
+ConnUi::Certificate::ConnUi__Certificate__operator__ConnUi__Certificate_const__
+          (Certificate *this,Certificate *param_1)
+
+{
+  QString::operator=((QString *)(this + 4),(QString *)(param_1 + 4));
+  QString::operator=((QString *)(this + 8),(QString *)(param_1 + 8));
+  return this;
+}
+
+// ===== 4e09e5d8 ConnUi::CertificateModel::headerData(int, Qt::Orientation, int) const
+
+/* ConnUi::CertificateModel::headerData(int, Qt::Orientation, int) const */
+
+QVariant *
+ConnUi::CertificateModel::ConnUi__CertificateModel__headerData
+          (QVariant *param_1,int param_2,int param_3,undefined4 param_4,int param_5)
+
+{
+  
+  if (param_5 == 0) {
+    iVar1 = *(int *)(*(int *)(param_2 + 8) + 4);
+    if (param_3 < *(int *)(iVar1 + 0xc) - *(int *)(iVar1 + 8)) {
+      QVariant::QVariant(param_1,(QString *)(iVar1 + (param_3 + *(int *)(iVar1 + 8)) * 4 + 0x14));
+      return param_1;
+    }
+  }
+  *param_1 = 0;
+  *(uint *)(param_1 + 8) = *(uint *)(param_1 + 8) & 0xc0000000;
+  param_1[0xb] = (QVariant)0x80;
+  return param_1;
+}
+
+// ===== 4e09e64c ConnUi::CertificateModel::~CertificateModel()
+
+/* ConnUi::CertificateModel::~CertificateModel() */
+
+CertificateModel * __thiscall
+ConnUi::CertificateModel::ConnUi__CertificateModel__D_CertificateModel(CertificateModel *this)
+
+{
+  *(int *)this = *(int *)(0x31a08 + 0x4e09e668 + @vtable for ConnUi::CertificateModel) + 8;
+  if (*(int **)(this + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 8) + 4))();
+  }
+  QAbstractTableModel::~QAbstractTableModel((QAbstractTableModel *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4e09e6a8 ConnUi::CertificateModel::~CertificateModel()
+
+/* ConnUi::CertificateModel::~CertificateModel() */
+
+CertificateModel * __thiscall
+ConnUi::CertificateModel::ConnUi__CertificateModel__D_CertificateModel(CertificateModel *this)
+
+{
+  *(int *)this = *(int *)(0x319ac + 0x4e09e6c4 + @vtable for ConnUi::CertificateModel) + 8;
+  if (*(int **)(this + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 8) + 4))();
+  }
+  QAbstractTableModel::~QAbstractTableModel((QAbstractTableModel *)this);
+  return this;
+}
+
+// ===== 4e09e6fc ConnUi::CertificateModel::~CertificateModel()
+
+/* ConnUi::CertificateModel::~CertificateModel() */
+
+CertificateModel * __thiscall
+ConnUi::CertificateModel::ConnUi__CertificateModel__D_CertificateModel(CertificateModel *this)
+
+{
+  *(int *)this = *(int *)(0x31958 + 0x4e09e718 + @vtable for ConnUi::CertificateModel) + 8;
+  if (*(int **)(this + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 8) + 4))();
+  }
+  QAbstractTableModel::~QAbstractTableModel((QAbstractTableModel *)this);
+  return this;
+}
+
+// ===== 4e09e750 ConnUi::CertificateModelPrivate::loadCertificates()
+
+/* ConnUi::CertificateModelPrivate::loadCertificates() */
+
+void __thiscall
+ConnUi::CertificateModelPrivate::ConnUi__CertificateModelPrivate__loadCertificates
+          (CertificateModelPrivate *this)
+
+{
+  
+  iVar2 = 0x31904 + 0x4e09e76c;
+  iVar1 = aegis_certman_open_domain("wifi-user",0,&local_14);
+  if (iVar1 != 0) {
+    qWarning("Error in opening certificate storage");
+  }
+  local_18 = this;
+  aegis_certman_iterate_certs(local_14,*(@ConnUi::CertificateModelPrivate::addCertToList(int, x509_st*, void*)),&local_18);
+  aegis_certman_close_domain(local_14);
+  return;
+}
+
+// ===== 4e09e7c8 ConnUi::Certificate::~Certificate()
+
+/* ConnUi::Certificate::~Certificate() */
+
+Certificate * __thiscall ConnUi::Certificate::ConnUi__Certificate__D_Certificate(Certificate *this)
+
+{
+  
+  piVar3 = *(int **)(this + 8);
+  *(int *)this = *(int *)(0x31890 + 0x4e09e7e0 + @vtable for ConnUi::Certificate) + 8;
+  piVar3 = *(int **)(this + 4);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4e09e854 ConnUi::Certificate::~Certificate()
+
+/* ConnUi::Certificate::~Certificate() */
+
+Certificate * __thiscall ConnUi::Certificate::ConnUi__Certificate__D_Certificate(Certificate *this)
+
+{
+  
+  piVar3 = *(int **)(this + 8);
+  *(int *)this = *(int *)(0x3180c + 0x4e09e864 + @vtable for ConnUi::Certificate) + 8;
+  piVar3 = *(int **)(this + 4);
+  return this;
+}
+
+// ===== 4e09e8d8 ConnUi::CertificateModel::data(QModelIndex const&, int) const
+
+/* ConnUi::CertificateModel::data(QModelIndex const&, int) const */
+
+QModelIndex *
+ConnUi::CertificateModel::ConnUi__CertificateModel__data(QModelIndex *param_1,int param_2)
+
+{
+  
+  iVar9 = in_r2[1];
+  iVar11 = *in_r2;
+  if (in_r3 != 0) {
+LAB_4e09eac4:
+    *param_1 = 0;
+    *(uint *)(param_1 + 8) = *(uint *)(param_1 + 8) & 0xc0000000;
+    param_1[0xb] = (QModelIndex)0x80;
+    return param_1;
+  }
+  iVar10 = *(int *)(param_2 + 8);
+  piVar7 = *(int **)(iVar10 + 8);
+  iVar14 = piVar7[2];
+  if (piVar7[3] - iVar14 <= iVar11) {
+    *param_1 = 0;
+    *(uint *)(param_1 + 8) = *(uint *)(param_1 + 8) & 0xc0000000;
+    param_1[0xb] = (QModelIndex)0x80;
+    return param_1;
+  }
+  if ((iVar9 < 0) ||
+     (*(int *)(*(int *)(iVar10 + 4) + 0xc) - *(int *)(*(int *)(iVar10 + 4) + 8) <= iVar9))
+  goto LAB_4e09eac4;
+  if (*piVar7 == 1) goto LAB_4e09ea8c;
+  pDVar2 = (Data *)QListData::detach(iVar10 + 8);
+  iVar3 = *(int *)(iVar10 + 8);
+  iVar12 = iVar3 + *(int *)(iVar3 + 8) * 4;
+  puVar13 = (iVar12 + 0x14);
+  puVar6 = (iVar3 + *(int *)(iVar3 + 0xc) * 4 + 0x14);
+  if (puVar13 != puVar6) {
+    pCVar4 = operator_new(0xc);
+    piVar8 = piVar7 + iVar14 + 5;
+    iVar3 = 4;
+    Certificate::ConnUi__Certificate__Certificate(pCVar4,(Certificate *)*piVar8);
+    *puVar13 = pCVar4;
+    if (puVar6 != (iVar12 + 0x18)) {
+      if (((int)puVar6 + (-4 - (int)puVar13) & 7U) >> 2 != 0) {
+        iVar3 = 8;
+        pCVar4 = operator_new(0xc);
+        Certificate::ConnUi__Certificate__Certificate(pCVar4,(Certificate *)piVar7[iVar14 + 6]);
+        *(Certificate **)(iVar12 + 0x18) = pCVar4;
+        if (puVar6 == (iVar12 + 0x1c)) goto LAB_4e09ea68;
+      }
+      do {
+        iVar14 = iVar3 + 4;
+        pCVar4 = operator_new(0xc);
+        Certificate::ConnUi__Certificate__Certificate(pCVar4,*(Certificate **)((int)piVar8 + iVar3))
+        ;
+        *(Certificate **)((int)puVar13 + iVar3) = pCVar4;
+        pCVar4 = operator_new(0xc);
+        iVar3 = iVar3 + 8;
+        Certificate::ConnUi__Certificate__Certificate
+                  (pCVar4,*(Certificate **)((int)piVar8 + iVar14));
+        *(Certificate **)((int)puVar13 + iVar14) = pCVar4;
+      } while (puVar6 != (iVar3 + (int)puVar13));
+    }
+  }
+LAB_4e09ea68:
+  if (iVar14 + -1 == 0) {
+    QList<ConnUi::Certificate>::QList_ConnUi__Certificate___free
+              ((QList<ConnUi::Certificate> *)(iVar10 + 8),pDVar2);
+  }
+  piVar7 = *(int **)(iVar10 + 8);
+  iVar14 = piVar7[2];
+LAB_4e09ea8c:
+  Certificate::ConnUi__Certificate__Certificate
+            (aCStack_34,(Certificate *)piVar7[iVar14 + iVar11 + 5]);
+  if (iVar9 == 1) {
+    pQVar5 = aQStack_2c;
+  }
+  else {
+    pQVar5 = aQStack_30;
+  }
+  QVariant::QVariant((QVariant *)param_1,pQVar5);
+  Certificate::ConnUi__Certificate__D_Certificate(aCStack_34);
+  return param_1;
+}
+
+// ===== 4e09eb28 ConnUi::Certificate::~Certificate()
+
+/* ConnUi::Certificate::~Certificate() */
+
+Certificate * __thiscall ConnUi::Certificate::ConnUi__Certificate__D_Certificate(Certificate *this)
+
+{
+  
+  piVar3 = *(int **)(this + 8);
+  *(int *)this = *(int *)(0x31538 + 0x4e09eb38 + @vtable for ConnUi::Certificate) + 8;
+  piVar3 = *(int **)(this + 4);
+  return this;
+}
+
+// ===== 4e09ebac ConnUi::CertificateModel::CertificateModel(QObject*)
+
+/* ConnUi::CertificateModel::CertificateModel(QObject*) */
+
+CertificateModel * __thiscall
+ConnUi::CertificateModel::ConnUi__CertificateModel__CertificateModel
+          (CertificateModel *this,QObject *param_1)
+
+{
+  
+  iVar5 = @vtable for ConnUi::CertificateModel;
+  iVar3 = 0x314ac + 0x4e09ebc4;
+  QAbstractTableModel::QAbstractTableModel((QAbstractTableModel *)this,param_1);
+  *(int *)this = *(int *)(iVar3 + iVar5) + 8;
+  piVar2 = operator_new(0xc);
+  piVar4 = *(int **)@QListData::shared_null;
+  iVar5 = *(int *)@vtable for ConnUi::CertificateModelPrivate;
+  piVar2[1] = (int)piVar4;
+  *piVar2 = iVar5 + 8;
+  piVar2[2] = (int)piVar4;
+  *(int **)(this + 8) = piVar2;
+  local_24[0] = QString("Certificate:Name");
+  QList<QString>::QList_QString___append((QList<QString> *)(piVar2 + 1),(QString *)local_24);
+  iVar5 = *(int *)(this + 8);
+  local_28 = QString("Certificate:Id");
+  QList<QString>::QList_QString___append((QList<QString> *)(iVar5 + 4),(QString *)&local_28);
+  iVar5 = *(int *)(this + 8);
+  qtTrId(&local_2c,"qtn_conn_none");
+  local_30 = QString("");
+  Certificate::ConnUi__Certificate__Certificate(aCStack_3c,&local_2c,&local_30);
+  QList<ConnUi::Certificate>::QList_ConnUi__Certificate___append
+            ((QList<ConnUi::Certificate> *)(iVar5 + 8),aCStack_3c);
+  Certificate::ConnUi__Certificate__D_Certificate(aCStack_3c);
+  CertificateModelPrivate::ConnUi__CertificateModelPrivate__loadCertificates
+            (*(CertificateModelPrivate **)(this + 8));
+  return this;
+}
+
+// ===== 4e09eda0 ConnUi::CertificateModel::CertificateModel(QObject*)
+
+/* ConnUi::CertificateModel::CertificateModel(QObject*) */
+
+CertificateModel * __thiscall
+ConnUi::CertificateModel::ConnUi__CertificateModel__CertificateModel
+          (CertificateModel *this,QObject *param_1)
+
+{
+  
+  iVar5 = @vtable for ConnUi::CertificateModel;
+  iVar3 = 0x312b8 + 0x4e09edb8;
+  QAbstractTableModel::QAbstractTableModel((QAbstractTableModel *)this,param_1);
+  *(int *)this = *(int *)(iVar3 + iVar5) + 8;
+  piVar2 = operator_new(0xc);
+  piVar4 = *(int **)@QListData::shared_null;
+  iVar5 = *(int *)@vtable for ConnUi::CertificateModelPrivate;
+  piVar2[1] = (int)piVar4;
+  *piVar2 = iVar5 + 8;
+  piVar2[2] = (int)piVar4;
+  *(int **)(this + 8) = piVar2;
+  local_24[0] = QString("Certificate:Name");
+  QList<QString>::QList_QString___append((QList<QString> *)(piVar2 + 1),(QString *)local_24);
+  iVar5 = *(int *)(this + 8);
+  local_28 = QString("Certificate:Id");
+  QList<QString>::QList_QString___append((QList<QString> *)(iVar5 + 4),(QString *)&local_28);
+  iVar5 = *(int *)(this + 8);
+  qtTrId(&local_2c,"qtn_conn_none");
+  local_30 = QString("");
+  Certificate::ConnUi__Certificate__Certificate(aCStack_3c,&local_2c,&local_30);
+  QList<ConnUi::Certificate>::QList_ConnUi__Certificate___append
+            ((QList<ConnUi::Certificate> *)(iVar5 + 8),aCStack_3c);
+  Certificate::ConnUi__Certificate__D_Certificate(aCStack_3c);
+  CertificateModelPrivate::ConnUi__CertificateModelPrivate__loadCertificates
+            (*(CertificateModelPrivate **)(this + 8));
+  return this;
+}
+
+// ===== 4e09ef94 ConnUi::CertificateModelPrivate::addCertToList(int, x509_st*, void*)
+
+/* ConnUi::CertificateModelPrivate::addCertToList(int, x509_st*, void*) */
+
+undefined4
+ConnUi::CertificateModelPrivate::ConnUi__CertificateModelPrivate__addCertToList
+          (int param_1,x509_st *param_2,void *param_3)
+
+{
+  
+  iVar2 = aegis_certman_get_key_id(param_2,auStack_48);
+  iVar5 = 0x310ac + 0x4e09efc4;
+  if (iVar2 == 0) {
+    iVar2 = aegis_certman_key_id_to_str(auStack_48,acStack_74,0x29);
+    if (iVar2 == 0) {
+      pDVar3 = (Data *)QString::fromAscii_helper(acStack_74,-1);
+      aegis_certman_get_nickname(param_2,acStack_13c,200);
+      pDVar4 = (Data *)QString::fromAscii_helper(acStack_13c,-1);
+      iVar2 = *(int *)param_3;
+      *(int *)pDVar3 = *(int *)pDVar3 + 1;
+      local_28 = pDVar3;
+      local_24[0] = pDVar4;
+      Certificate::ConnUi__Certificate__Certificate(aCStack_34,local_24,&local_28);
+      QList<ConnUi::Certificate>::QList_ConnUi__Certificate___append
+                ((QList<ConnUi::Certificate> *)(iVar2 + 8),aCStack_34);
+      Certificate::ConnUi__Certificate__D_Certificate(aCStack_34);
+    }
+    else {
+      qWarning("Unable to convert key ID to string!");
+    }
+  }
+  return 0;
+}
+
+// ===== 4e09f140 QList<ConnUi::Certificate>::free(QListData::Data*)
+
+/* QList<ConnUi::Certificate>::free(QListData::Data*) */
+
+void __thiscall
+QList<ConnUi::Certificate>::QList_ConnUi__Certificate___free
+          (QList<ConnUi::Certificate> *this,Data *param_1)
+
+{
+  
+  pDVar4 = param_1 + *(int *)(param_1 + 8) * 4 + 0x14;
+  pDVar2 = param_1 + *(int *)(param_1 + 0xc) * 4 + 0x14;
+  if (pDVar4 != pDVar2) {
+    if (*(int **)(pDVar2 + -4) != (int *)0x0) {
+      (**(code **)(**(int **)(pDVar2 + -4) + 4))();
+    }
+    pDVar3 = pDVar2 + -4;
+    if (pDVar4 != pDVar3) {
+      if ((int)(pDVar2 + (-4 - (int)pDVar4)) * 0x20000000 < 0) {
+        if (*(int **)(pDVar2 + -8) != (int *)0x0) {
+          (**(code **)(**(int **)(pDVar2 + -8) + 4))();
+        }
+        pDVar3 = pDVar2 + -8;
+        if (pDVar4 == pDVar3) goto LAB_4e09f20c;
+      }
+      do {
+        piVar1 = *(int **)(pDVar3 + -4);
+        if (piVar1 != (int *)0x0) {
+          (**(code **)(*piVar1 + 4))(piVar1);
+        }
+        piVar1 = *(int **)(pDVar3 + -8);
+        if (piVar1 != (int *)0x0) {
+          (**(code **)(*piVar1 + 4))(piVar1);
+        }
+        pDVar3 = pDVar3 + -8;
+      } while (pDVar4 != pDVar3);
+    }
+  }
+LAB_4e09f20c:
+  if (*(int *)param_1 == 0) {
+    qFree(param_1);
+    return;
+  }
+  return;
+}
+
+// ===== 4e09f224 ConnUi::CertificateModelPrivate::~CertificateModelPrivate()
+
+/* ConnUi::CertificateModelPrivate::~CertificateModelPrivate() */
+
+CertificateModelPrivate * __thiscall
+ConnUi::CertificateModelPrivate::ConnUi__CertificateModelPrivate__D_CertificateModelPrivate
+          (CertificateModelPrivate *this)
+
+{
+  
+  piVar2 = *(int **)(this + 8);
+  *(int *)this = *(int *)(0x30e34 + 0x4e09f23c + @vtable for ConnUi::CertificateModelPrivate) + 8;
+  if (piVar2 != (int *)0x0) {
+    if (iVar3 + -1 == 0) {
+      QList<ConnUi::Certificate>::QList_ConnUi__Certificate___free
+                ((QList<ConnUi::Certificate> *)(this + 8),*(Data **)(this + 8));
+    }
+  }
+  piVar2 = *(int **)(this + 4);
+  if (piVar2 != (int *)0x0) {
+    if (iVar3 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)(this + 4),*(Data **)(this + 4));
+    }
+  }
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4e09f2cc ConnUi::CertificateModelPrivate::~CertificateModelPrivate()
+
+/* ConnUi::CertificateModelPrivate::~CertificateModelPrivate() */
+
+CertificateModelPrivate * __thiscall
+ConnUi::CertificateModelPrivate::ConnUi__CertificateModelPrivate__D_CertificateModelPrivate
+          (CertificateModelPrivate *this)
+
+{
+  
+  piVar2 = *(int **)(this + 8);
+  *(int *)this = *(int *)(0x30d8c + 0x4e09f2e4 + @vtable for ConnUi::CertificateModelPrivate) + 8;
+  if (piVar2 != (int *)0x0) {
+    if (iVar3 + -1 == 0) {
+      QList<ConnUi::Certificate>::QList_ConnUi__Certificate___free
+                ((QList<ConnUi::Certificate> *)(this + 8),*(Data **)(this + 8));
+    }
+  }
+  piVar2 = *(int **)(this + 4);
+  if (piVar2 != (int *)0x0) {
+    if (iVar3 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)(this + 4),*(Data **)(this + 4));
+    }
+  }
+  return this;
+}
+
+// ===== 4e09f36c QList<ConnUi::Certificate>::append(ConnUi::Certificate const&)
+
+/* QList<ConnUi::Certificate>::append(ConnUi::Certificate const&) */
+
+void __thiscall
+QList<ConnUi::Certificate>::QList_ConnUi__Certificate___append
+          (QList<ConnUi::Certificate> *this,Certificate *param_1)
+
+{
+  
+  piVar5 = *(int **)this;
+  if (*piVar5 == 1) {
+    puVar12 = QListData::append();
+    pCVar3 = operator_new(0xc);
+    ConnUi::Certificate::ConnUi__Certificate__Certificate(pCVar3,param_1);
+    *puVar12 = pCVar3;
+    return;
+  }
+  local_2c[0] = 0x7fffffff;
+  iVar9 = piVar5[2];
+  pDVar2 = (Data *)QListData::detach_grow((int *)this,(int)local_2c);
+  piVar7 = piVar5 + iVar9 + 5;
+  iVar10 = local_2c[0] * 4;
+  iVar6 = *(int *)this;
+  iVar4 = *(int *)(iVar6 + 8) + 4;
+  iVar11 = iVar6 + iVar4 * 4;
+  puVar12 = (iVar11 + 4);
+  puVar13 = puVar12 + local_2c[0];
+  if (puVar12 != puVar13) {
+    pCVar3 = operator_new(0xc);
+    iVar10 = 4;
+    ConnUi::Certificate::ConnUi__Certificate__Certificate(pCVar3,(Certificate *)*piVar7);
+    *puVar12 = pCVar3;
+    if (puVar13 != (iVar11 + 8)) {
+      if (((int)puVar13 + (-4 - (int)puVar12)) * 0x20000000 < 0) {
+        iVar10 = 8;
+        pCVar3 = operator_new(0xc);
+        ConnUi::Certificate::ConnUi__Certificate__Certificate
+                  (pCVar3,(Certificate *)piVar5[iVar9 + 6]);
+        *(Certificate **)(iVar11 + 8) = pCVar3;
+        if (puVar13 == (iVar11 + 0xc)) goto LAB_4e09f484;
+      }
+      do {
+        iVar4 = iVar10 + 4;
+        pCVar3 = operator_new(0xc);
+        ConnUi::Certificate::ConnUi__Certificate__Certificate
+                  (pCVar3,*(Certificate **)((int)piVar7 + iVar10));
+        *(Certificate **)((int)puVar12 + iVar10) = pCVar3;
+        pCVar3 = operator_new(0xc);
+        iVar10 = iVar10 + 8;
+        ConnUi::Certificate::ConnUi__Certificate__Certificate
+                  (pCVar3,*(Certificate **)((int)piVar7 + iVar4));
+        *(Certificate **)((int)puVar12 + iVar4) = pCVar3;
+      } while (puVar13 != (iVar10 + (int)puVar12));
+    }
+LAB_4e09f484:
+    iVar6 = *(int *)this;
+    iVar10 = local_2c[0] << 2;
+    iVar4 = *(int *)(iVar6 + 8) + 4;
+  }
+  iVar4 = iVar6 + iVar4 * 4 + local_2c[0] * 4;
+  puVar12 = (iVar4 + 8);
+  puVar13 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14);
+  if (puVar12 != puVar13) {
+    puVar8 = ((int)piVar7 + iVar10);
+    pCVar3 = operator_new(0xc);
+    ConnUi::Certificate::ConnUi__Certificate__Certificate(pCVar3,(Certificate *)*puVar8);
+    *puVar12 = pCVar3;
+    iVar10 = 4;
+    if (puVar13 != (iVar4 + 0xc)) {
+      if (((int)puVar13 + (-4 - (int)puVar12)) * 0x20000000 < 0) {
+        iVar10 = 8;
+        pCVar3 = operator_new(0xc);
+        ConnUi::Certificate::ConnUi__Certificate__Certificate(pCVar3,(Certificate *)puVar8[1]);
+        *(Certificate **)(iVar4 + 0xc) = pCVar3;
+        if (puVar13 == (iVar4 + 0x10)) goto LAB_4e09f568;
+      }
+      do {
+        iVar4 = iVar10 + 4;
+        pCVar3 = operator_new(0xc);
+        ConnUi::Certificate::ConnUi__Certificate__Certificate
+                  (pCVar3,*(Certificate **)((int)puVar8 + iVar10));
+        *(Certificate **)((int)puVar12 + iVar10) = pCVar3;
+        pCVar3 = operator_new(0xc);
+        iVar10 = iVar10 + 8;
+        ConnUi::Certificate::ConnUi__Certificate__Certificate
+                  (pCVar3,*(Certificate **)((int)puVar8 + iVar4));
+        *(Certificate **)((int)puVar12 + iVar4) = pCVar3;
+      } while (puVar13 != (iVar10 + (int)puVar12));
+    }
+  }
+LAB_4e09f568:
+  if (iVar10 + -1 == 0) {
+    QList_ConnUi__Certificate___free(this,pDVar2);
+  }
+  iVar10 = local_2c[0];
+  iVar4 = *(int *)this;
+  iVar6 = *(int *)(iVar4 + 8);
+  pCVar3 = operator_new(0xc);
+  ConnUi::Certificate::ConnUi__Certificate__Certificate(pCVar3,param_1);
+  *(Certificate **)(iVar4 + iVar6 * 4 + 0x14 + iVar10 * 4) = pCVar3;
+  return;
+}
+

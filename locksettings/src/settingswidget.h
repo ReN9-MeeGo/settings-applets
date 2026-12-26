@@ -3,26 +3,29 @@
 
 // Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
 
+#include <QVariant>
 #include <DcpStylableWidget>
 #include <QContactId>
+#include <MStylableWidget>
+#include <MWidgetStyle>
 #include <QList>
 #include <QModelIndex>
 #include <QString>
 
-class MWidgetStyleContainer;
-class PopupType;
+QTM_USE_NAMESPACE
+
 class QDBusVariant;
-class QVariantHash;
+
+enum PopupType { PopupType_0 };    // values unknown
 
 class SettingsWidget : public DcpStylableWidget
 {
     Q_OBJECT
+    M_STYLABLE_WIDGET(MWidgetStyle)
 
 public:
     virtual ~SettingsWidget();
     virtual void retranslateUi();
-    virtual inline  const char *styleType() const { return 0; }    // body is a guess
-    virtual MWidgetStyleContainer *createStyleContainer() const { return 0; }    // body is a guess
 
 private slots:
     void changeEraseType();
@@ -32,7 +35,7 @@ private slots:
     void changePassword();
     void setPasswordPrompt();
     void setPasswordPromptFinished(int result = int());
-    void createPopupList(const PopupType &type);
+    void createPopupList(PopupType type);
     void popupSelectionMade(const QModelIndex &index);
     void contactPicked(const QList<QContactId> &contacts);
     void requestChangeTrustedPerson(const QString &name, const QString &phone);

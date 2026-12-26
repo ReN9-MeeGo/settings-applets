@@ -1,0 +1,73 @@
+// ===== 0005193c ConnUi::WlanSecurityWidgetPrivate::metaObject() const
+
+/* ConnUi::WlanSecurityWidgetPrivate::metaObject() const */
+
+int __thiscall
+ConnUi::WlanSecurityWidgetPrivate::ConnUi__WlanSecurityWidgetPrivate__metaObject
+          (WlanSecurityWidgetPrivate *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x1214c + 0x51954 + @ConnUi::WlanSecurityWidgetPrivate::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0005197c ConnUi::WlanSecurityWidgetPrivate::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::WlanSecurityWidgetPrivate::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::WlanSecurityWidgetPrivate::ConnUi__WlanSecurityWidgetPrivate__qt_metacall
+          (WlanSecurityWidgetPrivate *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      ConnUi__WlanSecurityWidgetPrivate__securityModeChanged(this,*(QString **)(param_4 + 4));
+      iVar1 = iVar1 + -4;
+      break;
+    case 1:
+      ConnUi__WlanSecurityWidgetPrivate__propertyChanged(this,*(QString **)(param_4 + 4));
+      iVar1 = iVar1 + -4;
+      break;
+    case 2:
+      iVar1 = iVar1 + -4;
+      ConnUi__WlanSecurityWidgetPrivate__wapiKeyTypeChanged(this,**(int **)(param_4 + 4));
+      break;
+    case 3:
+      ConnUi__WlanSecurityWidgetPrivate__promptPasswordChanged
+                (this,*(bool *)*(param_4 + 4));
+    default:
+      iVar1 = iVar1 + -4;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 00051a1c ConnUi::WlanSecurityWidgetPrivate::qt_metacast(char const*)
+
+/* ConnUi::WlanSecurityWidgetPrivate::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::WlanSecurityWidgetPrivate::ConnUi__WlanSecurityWidgetPrivate__qt_metacast
+          (WlanSecurityWidgetPrivate *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x1206c + 0x51a34 + "ConnUi::WlanSecurityWidgetPrivate"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00064178)(this,param_1);
+  return;
+}
+

@@ -1,0 +1,1925 @@
+// ===== 0001bb44 FUN_0001bb44
+
+void FUN_0001bb44(void)
+
+{
+  
+  iVar4 = 0x26340 + 0x1bb58;
+  puVar2 = *(undefined4 **)@ConnUi::NfcAdapterPrivate::adapters;
+  piVar3 = *(int **)@QListData::shared_null;
+  *puVar2 = piVar3;
+  __aeabi_atexit(puVar2,*(@QList<ConnUi::NfcAdapter*>::~QList()),*@data_42bec)
+  ;
+  return;
+}
+
+// ===== 0001bbac ConnUi::NfcAdapterPrivate::isValid() const
+
+/* ConnUi::NfcAdapterPrivate::isValid() const */
+
+void __thiscall
+ConnUi::NfcAdapterPrivate::ConnUi__NfcAdapterPrivate__isValid(NfcAdapterPrivate *this)
+
+{
+  if (*(int *)(this + 0x14) == 0) {
+    return;
+  }
+  QDBusAbstractInterface::isValid();
+  return;
+}
+
+// ===== 0001bbd8 ConnUi::NfcAdapter::isValid() const
+
+/* ConnUi::NfcAdapter::isValid() const */
+
+void __thiscall ConnUi::NfcAdapter::ConnUi__NfcAdapter__isValid(NfcAdapter *this)
+
+{
+  NfcAdapterPrivate::ConnUi__NfcAdapterPrivate__isValid(*(NfcAdapterPrivate **)(this + 8));
+  return;
+}
+
+// ===== 0001bbf0 FUN_0001bbf0
+
+int FUN_0001bbf0(int *param_1)
+
+{
+  
+  iVar1 = @ConnUi::NfcAdapterPrivate::adapters;
+  iVar8 = 0x26290 + 0x1bc08;
+  piVar5 = *(int **)*(QList<ConnUi::NfcAdapter*> **)@ConnUi::NfcAdapterPrivate::adapters;
+  if ((*piVar5 != 1) && (piVar5 != *(int **)@QListData::shared_null)) {
+    QList<ConnUi::NfcAdapter*>::QList_ConnUi__NfcAdapter____detach_helper
+              (*(QList<ConnUi::NfcAdapter*> **)@ConnUi::NfcAdapterPrivate::adapters);
+  }
+  iVar6 = 0;
+  iVar7 = *param_1;
+  iVar9 = 0;
+  iVar4 = **(int **)(iVar8 + iVar1);
+  iVar3 = *(int *)(iVar4 + 8);
+  iVar2 = *(int *)(iVar4 + 0xc) - iVar3;
+  while (iVar6 < iVar2) {
+    if (iVar7 == *(int *)(iVar4 + (iVar3 + iVar6) * 4 + 0x14)) {
+      piVar5 = *(int **)(iVar8 + iVar1);
+      iVar9 = iVar9 + 1;
+      QListData::remove((int)piVar5);
+      iVar4 = *piVar5;
+      iVar3 = *(int *)(iVar4 + 8);
+      iVar2 = *(int *)(iVar4 + 0xc) - iVar3;
+    }
+    else {
+      iVar6 = iVar6 + 1;
+    }
+  }
+  return iVar9;
+}
+
+// ===== 0001bcb0 ConnUi::NfcAdapter::~NfcAdapter()
+
+/* ConnUi::NfcAdapter::~NfcAdapter() */
+
+NfcAdapter * __thiscall ConnUi::NfcAdapter::ConnUi__NfcAdapter__D_NfcAdapter(NfcAdapter *this)
+
+{
+  
+  iVar3 = 0x261cc + 0x1bccc;
+  *(int *)this = *(int *)@vtable for ConnUi::NfcAdapter + 8;
+  FUN_0001bbf0();
+  iVar1 = @ConnUi::NfcAdapterPrivate::adapters;
+  *(this + 8) = 0;
+  iVar2 = @ConnUi::NfcAdapterPrivate::instance;
+  if (*(int *)(**(int **)(iVar3 + iVar1) + 0xc) == *(int *)(**(int **)(iVar3 + iVar1) + 8)) {
+    if ((int *)**(int **)@ConnUi::NfcAdapterPrivate::instance != (int *)0x0) {
+      (**(code **)(*(int *)**(int **)@ConnUi::NfcAdapterPrivate::instance + 0x10))();
+    }
+    **(undefined4 **)(iVar3 + iVar2) = 0;
+  }
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 0001bd5c ConnUi::NfcAdapter::~NfcAdapter()
+
+/* ConnUi::NfcAdapter::~NfcAdapter() */
+
+NfcAdapter * __thiscall ConnUi::NfcAdapter::ConnUi__NfcAdapter__D_NfcAdapter(NfcAdapter *this)
+
+{
+  
+  iVar3 = 0x26120 + 0x1bd78;
+  *(int *)this = *(int *)@vtable for ConnUi::NfcAdapter + 8;
+  FUN_0001bbf0();
+  iVar1 = @ConnUi::NfcAdapterPrivate::adapters;
+  *(this + 8) = 0;
+  iVar2 = @ConnUi::NfcAdapterPrivate::instance;
+  if (*(int *)(**(int **)(iVar3 + iVar1) + 0xc) == *(int *)(**(int **)(iVar3 + iVar1) + 8)) {
+    if ((int *)**(int **)@ConnUi::NfcAdapterPrivate::instance != (int *)0x0) {
+      (**(code **)(*(int *)**(int **)@ConnUi::NfcAdapterPrivate::instance + 0x10))();
+    }
+    **(undefined4 **)(iVar3 + iVar2) = 0;
+  }
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 0001be08 ConnUi::NfcAdapter::~NfcAdapter()
+
+/* ConnUi::NfcAdapter::~NfcAdapter() */
+
+NfcAdapter * __thiscall ConnUi::NfcAdapter::ConnUi__NfcAdapter__D_NfcAdapter(NfcAdapter *this)
+
+{
+  
+  iVar3 = 0x26074 + 0x1be24;
+  *(int *)this = *(int *)@vtable for ConnUi::NfcAdapter + 8;
+  FUN_0001bbf0();
+  iVar1 = @ConnUi::NfcAdapterPrivate::adapters;
+  *(this + 8) = 0;
+  iVar2 = @ConnUi::NfcAdapterPrivate::instance;
+  if (*(int *)(**(int **)(iVar3 + iVar1) + 0xc) == *(int *)(**(int **)(iVar3 + iVar1) + 8)) {
+    if ((int *)**(int **)@ConnUi::NfcAdapterPrivate::instance != (int *)0x0) {
+      (**(code **)(*(int *)**(int **)@ConnUi::NfcAdapterPrivate::instance + 0x10))();
+    }
+    **(undefined4 **)(iVar3 + iVar2) = 0;
+  }
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0001bebc ConnUi::NfcAdapterPrivate::handoverCarrierSelected(QString const&)
+
+/* ConnUi::NfcAdapterPrivate::handoverCarrierSelected(QString const&) */
+
+void __thiscall
+ConnUi::NfcAdapterPrivate::ConnUi__NfcAdapterPrivate__handoverCarrierSelected
+          (NfcAdapterPrivate *this,QString *param_1)
+
+{
+  
+  local_20 = (int *)**(undefined4 **)(0x25fc0 + 0x1bed8 + @ConnUi::NfcAdapterPrivate::adapters);
+  if ((*(byte *)(local_20 + 4) & 1) == 0) {
+    QList<ConnUi::NfcAdapter*>::QList_ConnUi__NfcAdapter____detach_helper
+              ((QList<ConnUi::NfcAdapter*> *)&local_20);
+  }
+  local_1c = 0;
+  local_18 = local_20 + local_20[2] + 5;
+  local_14 = local_20 + local_20[3] + 5;
+  if (local_18 != local_14) {
+    do {
+      NfcAdapter::ConnUi__NfcAdapter__handoverCarrierSelected((NfcAdapter *)*local_18,param_1);
+      local_18 = local_18 + 1;
+      if (local_1c != 0) break;
+    } while (local_18 != local_14);
+  }
+  QList<ConnUi::NfcAdapter*>::QList_ConnUi__NfcAdapter____D_QList
+            ((QList<ConnUi::NfcAdapter*> *)&local_20);
+  return;
+}
+
+// ===== 0001bf98 ConnUi::NfcAdapterPrivate::handoverCompleted(QString const&, QDBusVariant const&)
+
+/* ConnUi::NfcAdapterPrivate::handoverCompleted(QString const&, QDBusVariant const&) */
+
+void __thiscall
+ConnUi::NfcAdapterPrivate::ConnUi__NfcAdapterPrivate__handoverCompleted
+          (NfcAdapterPrivate *this,QString *param_1,QDBusVariant *param_2)
+
+{
+  
+  local_30 = (int *)**(undefined4 **)(0x25ee0 + 0x1bfb8 + @ConnUi::NfcAdapterPrivate::adapters);
+  if ((*(byte *)(local_30 + 4) & 1) == 0) {
+    QList<ConnUi::NfcAdapter*>::QList_ConnUi__NfcAdapter____detach_helper
+              ((QList<ConnUi::NfcAdapter*> *)&local_30);
+  }
+  local_2c = 0;
+  local_28 = local_30 + local_30[2] + 5;
+  local_24 = local_30 + local_30[3] + 5;
+  if (local_28 != local_24) {
+    do {
+      this_00 = (NfcAdapter *)*local_28;
+      QVariant::QVariant(aQStack_40,(QVariant *)param_2);
+      NfcAdapter::ConnUi__NfcAdapter__handoverCompleted(this_00,param_1,aQStack_40);
+      QVariant::~QVariant(aQStack_40);
+      local_28 = local_28 + 1;
+      if (local_2c != 0) break;
+    } while (local_28 != local_24);
+  }
+  QList<ConnUi::NfcAdapter*>::QList_ConnUi__NfcAdapter____D_QList
+            ((QList<ConnUi::NfcAdapter*> *)&local_30);
+  return;
+}
+
+// ===== 0001c098 ConnUi::NfcAdapterPrivate::handoverFailed(QString const&)
+
+/* ConnUi::NfcAdapterPrivate::handoverFailed(QString const&) */
+
+void __thiscall
+ConnUi::NfcAdapterPrivate::ConnUi__NfcAdapterPrivate__handoverFailed
+          (NfcAdapterPrivate *this,QString *param_1)
+
+{
+  
+  local_20 = (int *)**(undefined4 **)(0x25de4 + 0x1c0b4 + @ConnUi::NfcAdapterPrivate::adapters);
+  if ((*(byte *)(local_20 + 4) & 1) == 0) {
+    QList<ConnUi::NfcAdapter*>::QList_ConnUi__NfcAdapter____detach_helper
+              ((QList<ConnUi::NfcAdapter*> *)&local_20);
+  }
+  local_1c = 0;
+  local_18 = local_20 + local_20[2] + 5;
+  local_14 = local_20 + local_20[3] + 5;
+  if (local_18 != local_14) {
+    do {
+      NfcAdapter::ConnUi__NfcAdapter__handoverFailed((NfcAdapter *)*local_18,param_1);
+      local_18 = local_18 + 1;
+      if (local_1c != 0) break;
+    } while (local_18 != local_14);
+  }
+  QList<ConnUi::NfcAdapter*>::QList_ConnUi__NfcAdapter____D_QList
+            ((QList<ConnUi::NfcAdapter*> *)&local_20);
+  return;
+}
+
+// ===== 0001c174 ConnUi::NfcAdapterPrivate::handoverStarted()
+
+/* ConnUi::NfcAdapterPrivate::handoverStarted() */
+
+void ConnUi::NfcAdapterPrivate::ConnUi__NfcAdapterPrivate__handoverStarted(void)
+
+{
+  
+  local_20 = (int *)**(undefined4 **)(0x25d08 + 0x1c190 + @ConnUi::NfcAdapterPrivate::adapters);
+  if ((*(byte *)(local_20 + 4) & 1) == 0) {
+    QList<ConnUi::NfcAdapter*>::QList_ConnUi__NfcAdapter____detach_helper
+              ((QList<ConnUi::NfcAdapter*> *)&local_20);
+  }
+  local_1c = 0;
+  local_18 = local_20 + local_20[2] + 5;
+  local_14 = local_20 + local_20[3] + 5;
+  if (local_18 != local_14) {
+    do {
+      NfcAdapter::ConnUi__NfcAdapter__handoverStarted((NfcAdapter *)*local_18);
+      local_18 = local_18 + 1;
+      if (local_1c != 0) break;
+    } while (local_18 != local_14);
+  }
+  QList<ConnUi::NfcAdapter*>::QList_ConnUi__NfcAdapter____D_QList
+            ((QList<ConnUi::NfcAdapter*> *)&local_20);
+  return;
+}
+
+// ===== 0001c248 FUN_0001c248
+
+void FUN_0001c248(undefined4 *param_1)
+
+{
+  
+  iVar4 = @ConnUi::NfcAdapterPrivate::adapters;
+  iVar11 = 0x25c34 + 0x1c264;
+  piVar10 = *(int **)@ConnUi::NfcAdapterPrivate::adapters;
+  piVar6 = (int *)*piVar10;
+  if (*piVar6 == 1) {
+    uVar9 = *param_1;
+    puVar3 = QListData::append();
+    *puVar3 = uVar9;
+  }
+  else {
+    local_2c[0] = 0x7fffffff;
+    iVar8 = piVar6[2];
+    piVar2 = (int *)QListData::detach_grow(piVar10,(int)local_2c);
+    iVar7 = *piVar10;
+    piVar6 = piVar6 + iVar8 + 5;
+    __n = local_2c[0] * 4;
+    iVar8 = *(int *)(iVar7 + 8) + 4;
+    __dest = (int *)(iVar7 + iVar8 * 4 + 4);
+    if ((piVar6 != __dest) && (3 < (int)__n)) {
+      memcpy(__dest,piVar6,__n);
+      iVar7 = *piVar10;
+      __n = local_2c[0] << 2;
+      iVar8 = *(int *)(iVar7 + 8) + 4;
+    }
+    __dest_00 = (void *)(iVar7 + iVar8 * 4 + local_2c[0] * 4 + 8);
+    if ((__dest_00 != (void *)((int)piVar6 + __n)) &&
+       (uVar5 = (iVar7 + *(int *)(iVar7 + 0xc) * 4 + 0x14) - (int)__dest_00, 3 < (int)uVar5)) {
+      memcpy(__dest_00,(void *)((int)piVar6 + __n),uVar5 & 0xfffffffc);
+    }
+    if ((iVar8 + -1 == 0) && (*piVar2 == 0)) {
+      qFree(piVar2);
+    }
+    iVar4 = **(int **)(iVar11 + iVar4);
+    *(iVar4 + *(int *)(iVar4 + 8) * 4 + 0x14 + local_2c[0] * 4) = *param_1;
+  }
+  return;
+}
+
+// ===== 0001c3a4 ConnUi::NfcAdapterPrivate::~NfcAdapterPrivate()
+
+/* ConnUi::NfcAdapterPrivate::~NfcAdapterPrivate() */
+
+NfcAdapterPrivate * __thiscall
+ConnUi::NfcAdapterPrivate::ConnUi__NfcAdapterPrivate__D_NfcAdapterPrivate(NfcAdapterPrivate *this)
+
+{
+  
+  *(int *)this = *(int *)(0x25ad8 + 0x1c3c0 + @vtable for ConnUi::NfcAdapterPrivate) + 8;
+  if (*(int **)(this + 0x18) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x18) + 0x10))();
+  }
+  if (*(int *)(this + 0x10) != 0) {
+    piVar3 = (int *)(*(int *)(this + 0x10) + 0x34);
+    if (iVar2 + -1 == 0) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                ((QMap<QString,QVariant> *)(this + 0x10),*(QMapData **)(this + 0x10));
+    }
+  }
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0001c438 ConnUi::NfcAdapterPrivate::~NfcAdapterPrivate()
+
+/* ConnUi::NfcAdapterPrivate::~NfcAdapterPrivate() */
+
+NfcAdapterPrivate * __thiscall
+ConnUi::NfcAdapterPrivate::ConnUi__NfcAdapterPrivate__D_NfcAdapterPrivate(NfcAdapterPrivate *this)
+
+{
+  
+  *(int *)this = *(int *)(0x25a44 + 0x1c454 + @vtable for ConnUi::NfcAdapterPrivate) + 8;
+  if (*(int **)(this + 0x18) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x18) + 0x10))();
+  }
+  if (*(int *)(this + 0x10) != 0) {
+    piVar3 = (int *)(*(int *)(this + 0x10) + 0x34);
+    if (iVar2 + -1 == 0) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                ((QMap<QString,QVariant> *)(this + 0x10),*(QMapData **)(this + 0x10));
+    }
+  }
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 0001c4c4 ConnUi::NfcAdapterPrivate::~NfcAdapterPrivate()
+
+/* ConnUi::NfcAdapterPrivate::~NfcAdapterPrivate() */
+
+NfcAdapterPrivate * __thiscall
+ConnUi::NfcAdapterPrivate::ConnUi__NfcAdapterPrivate__D_NfcAdapterPrivate(NfcAdapterPrivate *this)
+
+{
+  
+  *(int *)this = *(int *)(0x259b8 + 0x1c4e0 + @vtable for ConnUi::NfcAdapterPrivate) + 8;
+  if (*(int **)(this + 0x18) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x18) + 0x10))();
+  }
+  if (*(int *)(this + 0x10) != 0) {
+    piVar3 = (int *)(*(int *)(this + 0x10) + 0x34);
+    if (iVar2 + -1 == 0) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                ((QMap<QString,QVariant> *)(this + 0x10),*(QMapData **)(this + 0x10));
+    }
+  }
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 0001c550 ConnUi::NfcAdapterPrivate::serviceUnregistered()
+
+/* ConnUi::NfcAdapterPrivate::serviceUnregistered() */
+
+void __thiscall
+ConnUi::NfcAdapterPrivate::ConnUi__NfcAdapterPrivate__serviceUnregistered(NfcAdapterPrivate *this)
+
+{
+  
+  iVar7 = 0x25928 + 0x1c570;
+  iVar2 = ConnUi::RadioState::enabled();
+  if ((iVar2 != 0) && (iVar3 = QTime::elapsed(), iVar2 = "NfcAdapterPrivate: marking adapter as broken", iVar3 < 3000)) {
+    uVar4 = QTime::elapsed();
+    qWarning("NfcAdapterPrivate: nfcd stopped %d msec after launch when adapter is powered",uVar4);
+    qWarning((iVar7 + iVar2));
+    ConnUi::RadioState::setEnabled(SUB41(*(this + 0x1c),0));
+    **(undefined1 **)@ConnUi::NfcAdapterPrivate::adapterBroken = 1;
+  }
+  if (*(int **)(this + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x14) + 0x10))();
+  }
+  iVar2 = @QMapData::shared_null;
+  *(this + 0x14) = 0;
+  pQVar6 = *(QMapData **)(iVar7 + iVar2);
+  pQVar5 = pQVar6 + 0x34;
+  pQVar5 = *(QMapData **)(this + 0x10);
+  local_1c = pQVar6;
+  if (*(QMapData **)(this + 0x10) != pQVar6) {
+    pQVar5 = pQVar6 + 0x34;
+    piVar8 = (int *)(*(int *)(this + 0x10) + 0x34);
+    if (iVar2 + -1 == 0) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                ((QMap<QString,QVariant> *)(this + 0x10),*(QMapData **)(this + 0x10));
+    }
+    *(QMapData **)(this + 0x10) = pQVar6;
+    if (((byte)pQVar6[0x44] & 2) == 0) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+                ((QMap<QString,QVariant> *)(this + 0x10));
+    }
+    pQVar5 = local_1c;
+  }
+  if (pQVar5 != (QMapData *)0x0) {
+    pQVar5 = pQVar5 + 0x34;
+    if (iVar2 + -1 == 0) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                ((QMap<QString,QVariant> *)&local_1c,local_1c);
+    }
+  }
+  iVar2 = @ConnUi::NfcAdapterPrivate::adapters;
+  this[0xc] = (NfcAdapterPrivate)0x0;
+  local_2c = (int *)**(undefined4 **)(iVar7 + iVar2);
+  if ((*(byte *)(local_2c + 4) & 1) == 0) {
+    QList<ConnUi::NfcAdapter*>::QList_ConnUi__NfcAdapter____detach_helper
+              ((QList<ConnUi::NfcAdapter*> *)&local_2c);
+  }
+  local_28 = 0;
+  local_24 = local_2c + local_2c[2] + 5;
+  local_20 = local_2c + local_2c[3] + 5;
+  if (local_24 != local_20) {
+    do {
+      NfcAdapter::ConnUi__NfcAdapter__adapterInvalid((NfcAdapter *)*local_24);
+      local_24 = local_24 + 1;
+      if (local_28 != 0) break;
+    } while (local_24 != local_20);
+  }
+  QList<ConnUi::NfcAdapter*>::QList_ConnUi__NfcAdapter____D_QList
+            ((QList<ConnUi::NfcAdapter*> *)&local_2c);
+  return;
+}
+
+// ===== 0001c7a4 ConnUi::NfcAdapter::isConfirmationEnabled() const
+
+/* ConnUi::NfcAdapter::isConfirmationEnabled() const */
+
+undefined4 ConnUi::NfcAdapter::ConnUi__NfcAdapter__isConfirmationEnabled(void)
+
+{
+  
+  iVar2 = 0x256c8;
+  ConnUi::ConnectivitySettings::ConnectivitySettings(aCStack_28,1);
+  local_1c = (Data *)QString::fromAscii_helper((iVar2 + 0x1c7d0 + "nfc_show_confirmations"),-1);
+  ConnUi::ConnectivitySettings::get(aQStack_38);
+  if (((local_30 & 0x3fffffff) == 0) || (iVar2 = QVariant::type(), iVar2 != 1)) {
+    uVar3 = 0;
+  }
+  else {
+    uVar3 = QVariant::toBool();
+  }
+  QVariant::~QVariant((QVariant *)aQStack_38);
+  ConnUi::ConnectivitySettings::~ConnectivitySettings(aCStack_28);
+  return uVar3;
+}
+
+// ===== 0001c870 ConnUi::NfcAdapter::setConfirmationEnabled(bool)
+
+/* ConnUi::NfcAdapter::setConfirmationEnabled(bool) */
+
+void __thiscall
+ConnUi::NfcAdapter::ConnUi__NfcAdapter__setConfirmationEnabled(NfcAdapter *this,bool param_1)
+
+{
+  
+  iVar2 = 0x255f4;
+  ConnUi::ConnectivitySettings::ConnectivitySettings(aCStack_28,1);
+  local_1c = (Data *)QString::fromAscii_helper((iVar2 + 0x1c8a4 + "nfc_show_confirmations"),-1);
+  QVariant::QVariant(aQStack_38,param_1);
+  ConnUi::ConnectivitySettings::set(aCStack_28,&local_1c,aQStack_38);
+  QVariant::~QVariant(aQStack_38);
+  ConnUi::ConnectivitySettings::~ConnectivitySettings(aCStack_28);
+  return;
+}
+
+// ===== 0001c914 ConnUi::NfcAdapterPrivate::isNfcServiceStarted()
+
+/* ConnUi::NfcAdapterPrivate::isNfcServiceStarted() */
+
+undefined1 ConnUi::NfcAdapterPrivate::ConnUi__NfcAdapterPrivate__isNfcServiceStarted(void)
+
+{
+  
+  iVar2 = 0x25558;
+  QDBusConnection::systemBus();
+  QDBusConnection::interface();
+  QDBusConnection::~QDBusConnection(aQStack_1c);
+  local_20 = (Data *)QString::fromAscii_helper((iVar2 + 0x1c940 + "com.nokia.nfc"),-1);
+  QDBusConnectionInterface::isServiceRegistered(aQStack_34);
+  return local_24;
+}
+
+// ===== 0001c9fc ConnUi::NfcAdapter::requestHandover(QString const&, QString const&)
+
+/* ConnUi::NfcAdapter::requestHandover(QString const&, QString const&) */
+
+void __thiscall
+ConnUi::NfcAdapter::ConnUi__NfcAdapter__requestHandover
+          (NfcAdapter *this,QString *param_1,QString *param_2)
+
+{
+  
+  iVar2 = ConnUi__NfcAdapter__isValid(this);
+  iVar5 = @QMetaTypeId<QDBusObjectPath>::qt_metatype_id()::metatype_id;
+  iVar4 = 0x25474 + 0x1ca24;
+  if (iVar2 != 0) {
+    pQVar3 = *(QVariant **)(*(int *)(this + 8) + 0x14);
+    local_34 = QString("RequestHandover");
+    QString::fromLatin1(&local_30,"/com/nokia/nfcHandoverRequestor");
+    QDBusObjectPath::check();
+    piVar6 = *(int **)(iVar4 + iVar5);
+    if (*piVar6 == 0) {
+      iVar2 = QMetaType::registerType
+                        ("QDBusObjectPath",
+                         *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusObjectPath>(QDBusObjectPath*)),
+                         *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusObjectPath>(QDBusObjectPath const*)));
+      *piVar6 = iVar2;
+    }
+    QVariant::QVariant(aQStack_48,**(int **)(iVar4 + iVar5),&local_30,0);
+    QVariant::QVariant(aQStack_58,param_1);
+    QVariant::QVariant(aQStack_68,param_2);
+    local_70 = 0x80000000;
+    local_80 = 0x80000000;
+    local_b8[0] = 0;
+    local_90 = 0x80000000;
+    local_a0 = 0x80000000;
+    local_b0 = 0x80000000;
+    local_78[0] = 0;
+    local_88[0] = 0;
+    local_98[0] = 0;
+    local_a8[0] = 0;
+    QDBusAbstractInterface::asyncCall
+              (aQStack_2c,pQVar3,(QVariant *)&local_34,aQStack_48,aQStack_58,aQStack_68,
+               (QVariant *)local_78,(QVariant *)local_88,(QVariant *)local_98);
+    QVariant::~QVariant((QVariant *)local_b8);
+    QVariant::~QVariant((QVariant *)local_a8);
+    QVariant::~QVariant((QVariant *)local_98);
+    QVariant::~QVariant((QVariant *)local_88);
+    QVariant::~QVariant((QVariant *)local_78);
+    QVariant::~QVariant(aQStack_68);
+    QVariant::~QVariant(aQStack_58);
+    QVariant::~QVariant(aQStack_48);
+    this_00 = operator_new(0xc);
+    QDBusPendingCallWatcher::QDBusPendingCallWatcher
+              (this_00,(QDBusPendingCall *)aQStack_2c,(QObject *)this);
+    connect(this_00,"2finished(QDBusPendingCallWatcher*)",*(this + 8),"1handoverCallFinished(QDBusPendingCallWatcher*)",0);
+    QDBusPendingCall::~QDBusPendingCall((QDBusPendingCall *)aQStack_2c);
+  }
+  return;
+}
+
+// ===== 0001cd20 ConnUi::NfcAdapter::cancelHandoverRequest(QString const&)
+
+/* ConnUi::NfcAdapter::cancelHandoverRequest(QString const&) */
+
+void __thiscall
+ConnUi::NfcAdapter::ConnUi__NfcAdapter__cancelHandoverRequest(NfcAdapter *this,QString *param_1)
+
+{
+  
+  iVar2 = ConnUi__NfcAdapter__isValid(this);
+  if (iVar2 != 0) {
+    uVar3 = *(*(int *)(this + 8) + 0x14);
+    local_2c[0] = (Data *)QString::fromAscii_helper
+                                    ((0x25154 + 0x1cd44 + "CancelHandoverRequest"),-1);
+    QVariant::QVariant(aQStack_50,param_1);
+    local_58 = 0x80000000;
+    local_68 = 0x80000000;
+    local_88 = 0x80000000;
+    local_78 = 0x80000000;
+    local_98 = 0x80000000;
+    local_a8 = 0x80000000;
+    local_60[0] = 0;
+    local_b8 = 0x80000000;
+    local_70[0] = 0;
+    local_80[0] = 0;
+    local_90[0] = 0;
+    local_a0[0] = 0;
+    local_b0[0] = 0;
+    local_c0[0] = 0;
+    QDBusAbstractInterface::call
+              (aQStack_30,uVar3,0,local_2c,aQStack_50,(QVariant *)local_60,(QVariant *)local_70,
+               (QVariant *)local_80,(QVariant *)local_90,(QVariant *)local_a0,(QVariant *)local_b0,
+               (QVariant *)local_c0);
+    QDBusError::QDBusError(aQStack_40,aQStack_30);
+    QDBusMessage::~QDBusMessage(aQStack_30);
+    QVariant::~QVariant((QVariant *)local_c0);
+    QVariant::~QVariant((QVariant *)local_b0);
+    QVariant::~QVariant((QVariant *)local_a0);
+    QVariant::~QVariant((QVariant *)local_90);
+    QVariant::~QVariant((QVariant *)local_80);
+    QVariant::~QVariant((QVariant *)local_70);
+    QVariant::~QVariant((QVariant *)local_60);
+    QVariant::~QVariant(aQStack_50);
+  }
+  return;
+}
+
+// ===== 0001cff0 ConnUi::NfcAdapterPrivate::handoverCallFinished(QDBusPendingCallWatcher*)
+
+/* ConnUi::NfcAdapterPrivate::handoverCallFinished(QDBusPendingCallWatcher*) */
+
+void ConnUi::NfcAdapterPrivate::ConnUi__NfcAdapterPrivate__handoverCallFinished
+               (QDBusPendingCallWatcher *param_1)
+
+{
+  
+  QDBusPendingReplyData::QDBusPendingReplyData((QDBusPendingReplyData *)local_2c);
+  iVar3 = 0x24e6c;
+  QDBusPendingReplyData::assign((QDBusPendingCall *)local_2c);
+  if (local_2c[0] != 0) {
+    QDBusPendingReplyData::setMetaTypes((int)local_2c,(int *)0x0);
+  }
+  iVar2 = QDBusPendingCall::isError();
+  if (iVar2 != 0) {
+    QDBusPendingCall::error();
+    QDBusError::message();
+    QString::fromAscii(&local_34,iVar3 + 0x1d02c + "Unable to start handover: ");
+    QString::append((QString *)&local_34);
+    ConnUi__NfcAdapterPrivate__handoverFailed((NfcAdapterPrivate *)param_1,(QString *)&local_34);
+  }
+  QObject::deleteLater();
+  QDBusPendingReplyData::~QDBusPendingReplyData((QDBusPendingReplyData *)local_2c);
+  return;
+}
+
+// ===== 0001d170 ConnUi::NfcAdapterPrivate::serviceRegistered()
+
+/* ConnUi::NfcAdapterPrivate::serviceRegistered() */
+
+void __thiscall
+ConnUi::NfcAdapterPrivate::ConnUi__NfcAdapterPrivate__serviceRegistered(NfcAdapterPrivate *this)
+
+{
+  
+  iVar9 = 0x24d08 + 0x1d190;
+  if (*(int **)(this + 0x14) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x14) + 0x10))();
+    *(this + 0x14) = 0;
+  }
+  iVar6 = "com.nokia.nfc";
+  QTime::start();
+  local_30 = (Data *)QString::fromAscii_helper((iVar9 + iVar6),-1);
+  local_34 = QString("/");
+  local_38 = QString("com.nokia.nfc.Manager");
+  QDBusConnection::systemBus();
+  QDBusInterface::QDBusInterface
+            (aQStack_dc,(QString *)&local_30,(QString *)&local_34,(QString *)&local_38,aQStack_2c,
+             (QObject *)0x0);
+  QDBusConnection::~QDBusConnection(aQStack_2c);
+  iVar4 = QDBusAbstractInterface::isValid();
+  iVar3 = "DefaultAdapter";
+  if (iVar4 == 0) {
+    qWarning("Nfc server does not exist");
+    goto LAB_0001d2bc;
+  }
+  local_3c = QString("DefaultAdapter");
+  iVar4 = @QString::shared_null;
+  local_e8 = 0x80000000;
+  local_f8 = 0x80000000;
+  local_108 = 0x80000000;
+  local_128 = 0x80000000;
+  local_118 = 0x80000000;
+  local_138 = 0x80000000;
+  local_148 = 0x80000000;
+  local_158 = 0x80000000;
+  local_f0[0] = 0;
+  local_100[0] = 0;
+  local_110[0] = 0;
+  local_120[0] = 0;
+  local_130[0] = 0;
+  local_140[0] = 0;
+  local_150[0] = 0;
+  local_160[0] = 0;
+  QDBusAbstractInterface::call
+            (aQStack_40,(QVariant *)aQStack_dc,(QVariant *)&local_3c,(QVariant *)local_f0,
+             (QVariant *)local_100,(QVariant *)local_110,(QVariant *)local_120,(QVariant *)local_130
+             ,(QVariant *)local_140);
+  QDBusError::QDBusError(aQStack_194,(DBusError *)0x0);
+  local_184 = *(Data **)(iVar9 + iVar4);
+  iVar5 = @QMetaTypeId<QDBusObjectPath>::qt_metatype_id()::metatype_id;
+  piVar11 = *(int **)(@QMetaTypeId<QDBusObjectPath>::qt_metatype_id()::metatype_id);
+  if (*piVar11 == 0) {
+    iVar10 = QMetaType::registerType
+                       ("QDBusObjectPath",
+                        *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusObjectPath>(QDBusObjectPath*)),
+                        *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusObjectPath>(QDBusObjectPath const*)));
+    *piVar11 = iVar10;
+  }
+  piVar11 = *(int **)(iVar9 + iVar5);
+  QVariant::QVariant(aQStack_180,*piVar11,(void *)0x0);
+  qDBusReplyFill((QDBusMessage *)aQStack_40,aQStack_194,aQStack_180);
+  if (*piVar11 == 0) {
+    iVar10 = QMetaType::registerType
+                       ("QDBusObjectPath",
+                        *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusObjectPath>(QDBusObjectPath*)),
+                        *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusObjectPath>(QDBusObjectPath const*)));
+    piVar8 = *(int **)(iVar9 + iVar5);
+    *piVar11 = iVar10;
+    iVar10 = *piVar8;
+    iVar5 = QVariant::userType();
+    if (iVar5 != iVar10) goto LAB_0001d550;
+LAB_0001e24c:
+    puVar7 = QVariant::constData();
+    local_d4 = (Data *)*puVar7;
+  }
+  else {
+    iVar10 = **(int **)(iVar9 + iVar5);
+    iVar5 = QVariant::userType();
+    if (iVar5 == iVar10) goto LAB_0001e24c;
+LAB_0001d550:
+    if (iVar10 < 0x100) {
+      local_d0 = *(Data **)(iVar9 + iVar4);
+      iVar5 = (**(code **)(**(int **)@QVariant::handler + 0x18))(aQStack_180,iVar10,&local_d0,0)
+      ;
+      if (iVar5 == 0) {
+        goto LAB_0001d610;
+      }
+      local_d4 = local_d0;
+      *(int *)local_d0 = iVar4 + -1;
+    }
+    else {
+LAB_0001d610:
+      local_d4 = *(Data **)(iVar9 + iVar4);
+    }
+  }
+  QString::operator=((QString *)&local_184,(QString *)&local_d4);
+  QDBusObjectPath::check();
+  QVariant::~QVariant(aQStack_180);
+  QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_40);
+  QVariant::~QVariant((QVariant *)local_160);
+  QVariant::~QVariant((QVariant *)local_150);
+  QVariant::~QVariant((QVariant *)local_140);
+  QVariant::~QVariant((QVariant *)local_130);
+  QVariant::~QVariant((QVariant *)local_120);
+  QVariant::~QVariant((QVariant *)local_110);
+  QVariant::~QVariant((QVariant *)local_100);
+  QVariant::~QVariant((QVariant *)local_f0);
+  iVar4 = QDBusError::isValid();
+  if (iVar4 == 0) {
+    local_5c = (Data *)QString::fromAscii_helper((iVar9 + iVar6),-1);
+    pDVar2 = local_184;
+    local_54 = local_184;
+    local_60 = QString("com.nokia.nfc.Adapter");
+    QDBusConnection::systemBus();
+    this_00 = operator_new(8);
+    QDBusInterface::QDBusInterface
+              (this_00,(QString *)&local_5c,(QString *)&local_54,(QString *)&local_60,aQStack_58,
+               (QObject *)0x0);
+    *(QDBusInterface **)(this + 0x14) = this_00;
+    QDBusConnection::~QDBusConnection(aQStack_58);
+    iVar6 = QDBusAbstractInterface::isValid();
+    pDVar2 = local_184;
+    if (iVar6 == 0) {
+      local_64 = local_184;
+      QString::toUtf8();
+      qWarning("Unable to get adapter proxy for %s",local_68[3]);
+      goto LAB_0001d840;
+    }
+    QDBusAbstractInterface::connection();
+    QDBusAbstractInterface::service();
+    QDBusAbstractInterface::path();
+    QDBusAbstractInterface::interface();
+    local_7c = QString("PropertyChanged");
+    QDBusConnection::connect
+              (aQStack_6c,(QString *)&local_70,(QString *)&local_74,(QString *)&local_78,
+               (QObject *)&local_7c,this);
+    QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_6c);
+    QDBusAbstractInterface::connection();
+    QDBusAbstractInterface::service();
+    QDBusAbstractInterface::path();
+    QDBusAbstractInterface::interface();
+    local_90 = QString("HandoverStarted");
+    QDBusConnection::connect
+              (aQStack_80,(QString *)&local_84,(QString *)&local_88,(QString *)&local_8c,
+               (QObject *)&local_90,this);
+    QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_80);
+    QDBusAbstractInterface::connection();
+    QDBusAbstractInterface::service();
+    QDBusAbstractInterface::path();
+    QDBusAbstractInterface::interface();
+    local_a4 = QString("HandoverCarrierSelected");
+    QDBusConnection::connect
+              (aQStack_94,(QString *)&local_98,(QString *)&local_9c,(QString *)&local_a0,
+               (QObject *)&local_a4,this);
+    QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_94);
+    QDBusAbstractInterface::connection();
+    QDBusAbstractInterface::service();
+    QDBusAbstractInterface::path();
+    QDBusAbstractInterface::interface();
+    local_b8 = QString("HandoverCompleted");
+    QDBusConnection::connect
+              (aQStack_a8,(QString *)&local_ac,(QString *)&local_b0,(QString *)&local_b4,
+               (QObject *)&local_b8,this);
+    QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_a8);
+    QDBusAbstractInterface::connection();
+    QDBusAbstractInterface::service();
+    QDBusAbstractInterface::path();
+    QDBusAbstractInterface::interface();
+    local_cc = QString("HandoverFailed");
+    QDBusConnection::connect
+              (aQStack_bc,(QString *)&local_c0,(QString *)&local_c4,(QString *)&local_c8,
+               (QObject *)&local_cc,this);
+    QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_bc);
+    local_170 = (int *)**(undefined4 **)@ConnUi::NfcAdapterPrivate::adapters;
+    if ((*(byte *)(local_170 + 4) & 1) == 0) {
+      QList<ConnUi::NfcAdapter*>::QList_ConnUi__NfcAdapter____detach_helper
+                ((QList<ConnUi::NfcAdapter*> *)&local_170);
+    }
+    local_16c = 0;
+    local_168 = local_170 + local_170[2] + 5;
+    local_164 = local_170 + local_170[3] + 5;
+    if (local_168 != local_164) {
+      do {
+        NfcAdapter::ConnUi__NfcAdapter__adapterValid((NfcAdapter *)*local_168);
+        local_168 = local_168 + 1;
+        if (local_16c != 0) break;
+      } while (local_168 != local_164);
+    }
+    QList<ConnUi::NfcAdapter*>::QList_ConnUi__NfcAdapter____D_QList
+              ((QList<ConnUi::NfcAdapter*> *)&local_170);
+    **(undefined1 **)@ConnUi::NfcAdapterPrivate::adapterBroken = 0;
+    *(int *)local_184 = iVar9;
+  }
+  else {
+    QDBusError::name();
+    QString::toUtf8();
+    if ((*local_48 != 1) || (piVar11 = (int *)local_48[3], piVar11 != local_48 + 4)) {
+      QByteArray::realloc((int)&local_48);
+      piVar11 = (int *)local_48[3];
+    }
+    QDBusError::message();
+    QString::toUtf8();
+    if ((*local_50 != 1) || (piVar8 = (int *)local_50[3], piVar8 != local_50 + 4)) {
+      QByteArray::realloc((int)&local_50);
+      piVar8 = (int *)local_50[3];
+    }
+    qWarning("%s returned error '%s': %s",iVar9 + iVar3,piVar11,piVar8);
+LAB_0001d840:
+    *(int *)local_184 = iVar9;
+  }
+  if (iVar9 == 0) {
+    QString::free(local_184);
+  }
+LAB_0001d2bc:
+  QDBusInterface::~QDBusInterface(aQStack_dc);
+  return;
+}
+
+// ===== 0001e294 ConnUi::NfcAdapterPrivate::startNfcService()
+
+/* ConnUi::NfcAdapterPrivate::startNfcService() */
+
+void ConnUi::NfcAdapterPrivate::ConnUi__NfcAdapterPrivate__startNfcService(void)
+
+{
+  
+  iVar3 = 0x23be8 + 0x1e2b0;
+  if (**(char **)@ConnUi::NfcAdapterPrivate::adapterBroken == '\0') {
+    iVar2 = ConnUi__NfcAdapterPrivate__isNfcServiceStarted();
+    if (iVar2 == 0) {
+      QDBusConnection::systemBus();
+      QDBusConnection::interface();
+      QDBusConnection::~QDBusConnection(aQStack_1c);
+      local_20 = QString("com.nokia.nfc");
+      QDBusConnectionInterface::startService(aQStack_30);
+      iVar2 = QDBusError::isValid();
+      if (iVar2 != 0) {
+        qWarning("NfcAdapter: unable to start service com.nokia.nfc");
+      }
+    }
+  }
+  else {
+    qWarning("NfcAdapterPrivate: nfcd starting requested, but adapter marked as broken");
+  }
+  return;
+}
+
+// ===== 0001e3e4 ConnUi::NfcAdapterPrivate::NfcAdapterPrivate()
+
+/* ConnUi::NfcAdapterPrivate::NfcAdapterPrivate() */
+
+NfcAdapterPrivate * __thiscall
+ConnUi::NfcAdapterPrivate::ConnUi__NfcAdapterPrivate__NfcAdapterPrivate(NfcAdapterPrivate *this)
+
+{
+  
+  iVar6 = 0x23a8c;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar7 = @vtable for ConnUi::NfcAdapterPrivate;
+  iVar5 = @QMapData::shared_null;
+  iVar6 = iVar6 + 0x1e40c;
+  *(this + 8) = 0xffffffff;
+  iVar5 = *(int *)(iVar6 + iVar5);
+  iVar7 = *(int *)(iVar6 + iVar7);
+  this[0xc] = (NfcAdapterPrivate)0x0;
+  piVar4 = (int *)(iVar5 + 0x34);
+  *(int *)(this + 0x10) = iVar5;
+  *(int *)this = iVar7 + 8;
+  *(this + 0x18) = 0;
+  local_24[0] = 0x10;
+  *(this + 0x14) = 0;
+  pRVar2 = operator_new(0xc);
+  ConnUi::RadioState::RadioState(pRVar2,local_24,this);
+  *(RadioState **)(this + 0x1c) = pRVar2;
+  this_00 = operator_new(0xc);
+  QDBusAbstractAdaptor::QDBusAbstractAdaptor(this_00,(QObject *)this);
+  iVar5 = @vtable for ConnUi::NfcHandoverRequestor;
+  *(NfcAdapterPrivate **)(this_00 + 8) = this;
+  *(int *)this_00 = *(int *)(iVar6 + iVar5) + 8;
+  QDBusConnection::systemBus();
+  local_2c = QString("/com/nokia/nfcHandoverRequestor");
+  local_30 = 1;
+  iVar5 = QDBusConnection::registerObject(aQStack_28,&local_2c,this,&local_30);
+  QDBusConnection::~QDBusConnection(aQStack_28);
+  if (iVar5 == 0) {
+    qWarning("NfcAdapter: Unable to register handler for handover");
+  }
+  local_34 = QString("com.nokia.nfc");
+  QDBusConnection::systemBus();
+  local_3c = 3;
+  pQVar3 = operator_new(8);
+  QDBusServiceWatcher::QDBusServiceWatcher(pQVar3,&local_34,aQStack_38,&local_3c,0);
+  *(QDBusServiceWatcher **)(this + 0x18) = pQVar3;
+  QDBusConnection::~QDBusConnection(aQStack_38);
+  connect(*(this + 0x18),"2serviceRegistered(QString)",this,"1serviceRegistered()",0);
+  connect(*(this + 0x18),"2serviceUnregistered(QString)",this,"1serviceUnregistered()",0);
+  if (**(char **)@ConnUi::NfcAdapterPrivate::adapterBroken == '\0') {
+    iVar6 = ConnUi__NfcAdapterPrivate__isNfcServiceStarted();
+    if (iVar6 == 0) {
+      iVar6 = ConnUi::RadioState::enabled();
+      if (iVar6 != 0) {
+        ConnUi__NfcAdapterPrivate__startNfcService();
+      }
+    }
+    else {
+      ConnUi__NfcAdapterPrivate__serviceRegistered(this);
+    }
+  }
+  return this;
+}
+
+// ===== 0001e674 ConnUi::NfcAdapter::NfcAdapter(QObject*)
+
+/* ConnUi::NfcAdapter::NfcAdapter(QObject*) */
+
+NfcAdapter * __thiscall
+ConnUi::NfcAdapter::ConnUi__NfcAdapter__NfcAdapter(NfcAdapter *this,QObject *param_1)
+
+{
+  
+  iVar1 = 0x23800;
+  QObject::QObject((QObject *)this,param_1);
+  piVar3 = *(int **)(iVar1 + 0x1e698 + @ConnUi::NfcAdapterPrivate::instance);
+  iVar2 = *piVar3;
+  *(int *)this = *(int *)(iVar1 + 0x1e698 + @vtable for ConnUi::NfcAdapter) + 8;
+  *(int *)(this + 8) = iVar2;
+  if (iVar2 == 0) {
+    this_00 = operator_new(0x20);
+    NfcAdapterPrivate::ConnUi__NfcAdapterPrivate__NfcAdapterPrivate(this_00);
+    *piVar3 = (int)this_00;
+    *(NfcAdapterPrivate **)(this + 8) = this_00;
+  }
+  FUN_0001c248();
+  return this;
+}
+
+// ===== 0001e6f8 ConnUi::NfcAdapter::defaultAdapter()
+
+/* ConnUi::NfcAdapter::defaultAdapter() */
+
+NfcAdapter * ConnUi::NfcAdapter::ConnUi__NfcAdapter__defaultAdapter(void)
+
+{
+  
+  this = operator_new(0xc);
+  ConnUi__NfcAdapter__NfcAdapter(this,(QObject *)0x0);
+  return this;
+}
+
+// ===== 0001e71c ConnUi::NfcAdapter::NfcAdapter(QObject*)
+
+/* ConnUi::NfcAdapter::NfcAdapter(QObject*) */
+
+NfcAdapter * __thiscall
+ConnUi::NfcAdapter::ConnUi__NfcAdapter__NfcAdapter(NfcAdapter *this,QObject *param_1)
+
+{
+  
+  iVar1 = 0x23758;
+  QObject::QObject((QObject *)this,param_1);
+  piVar3 = *(int **)(iVar1 + 0x1e740 + @ConnUi::NfcAdapterPrivate::instance);
+  iVar2 = *piVar3;
+  *(int *)this = *(int *)(iVar1 + 0x1e740 + @vtable for ConnUi::NfcAdapter) + 8;
+  *(int *)(this + 8) = iVar2;
+  if (iVar2 == 0) {
+    this_00 = operator_new(0x20);
+    NfcAdapterPrivate::ConnUi__NfcAdapterPrivate__NfcAdapterPrivate(this_00);
+    *piVar3 = (int)this_00;
+    *(NfcAdapterPrivate **)(this + 8) = this_00;
+  }
+  FUN_0001c248();
+  return this;
+}
+
+// ===== 0001e7a0 ConnUi::NfcAdapterPrivate::NfcAdapterPrivate()
+
+/* ConnUi::NfcAdapterPrivate::NfcAdapterPrivate() */
+
+NfcAdapterPrivate * __thiscall
+ConnUi::NfcAdapterPrivate::ConnUi__NfcAdapterPrivate__NfcAdapterPrivate(NfcAdapterPrivate *this)
+
+{
+  
+  iVar6 = 0x236d0;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar7 = @vtable for ConnUi::NfcAdapterPrivate;
+  iVar5 = @QMapData::shared_null;
+  iVar6 = iVar6 + 0x1e7c8;
+  *(this + 8) = 0xffffffff;
+  iVar5 = *(int *)(iVar6 + iVar5);
+  iVar7 = *(int *)(iVar6 + iVar7);
+  this[0xc] = (NfcAdapterPrivate)0x0;
+  piVar4 = (int *)(iVar5 + 0x34);
+  *(int *)(this + 0x10) = iVar5;
+  *(int *)this = iVar7 + 8;
+  *(this + 0x18) = 0;
+  local_24[0] = 0x10;
+  *(this + 0x14) = 0;
+  pRVar2 = operator_new(0xc);
+  ConnUi::RadioState::RadioState(pRVar2,local_24,this);
+  *(RadioState **)(this + 0x1c) = pRVar2;
+  this_00 = operator_new(0xc);
+  QDBusAbstractAdaptor::QDBusAbstractAdaptor(this_00,(QObject *)this);
+  iVar5 = @vtable for ConnUi::NfcHandoverRequestor;
+  *(NfcAdapterPrivate **)(this_00 + 8) = this;
+  *(int *)this_00 = *(int *)(iVar6 + iVar5) + 8;
+  QDBusConnection::systemBus();
+  local_2c = QString("/com/nokia/nfcHandoverRequestor");
+  local_30 = 1;
+  iVar5 = QDBusConnection::registerObject(aQStack_28,&local_2c,this,&local_30);
+  QDBusConnection::~QDBusConnection(aQStack_28);
+  if (iVar5 == 0) {
+    qWarning("NfcAdapter: Unable to register handler for handover");
+  }
+  local_34 = QString("com.nokia.nfc");
+  QDBusConnection::systemBus();
+  local_3c = 3;
+  pQVar3 = operator_new(8);
+  QDBusServiceWatcher::QDBusServiceWatcher(pQVar3,&local_34,aQStack_38,&local_3c,0);
+  *(QDBusServiceWatcher **)(this + 0x18) = pQVar3;
+  QDBusConnection::~QDBusConnection(aQStack_38);
+  connect(*(this + 0x18),"2serviceRegistered(QString)",this,"1serviceRegistered()",0);
+  connect(*(this + 0x18),"2serviceUnregistered(QString)",this,"1serviceUnregistered()",0);
+  if (**(char **)@ConnUi::NfcAdapterPrivate::adapterBroken == '\0') {
+    iVar6 = ConnUi__NfcAdapterPrivate__isNfcServiceStarted();
+    if (iVar6 == 0) {
+      iVar6 = ConnUi::RadioState::enabled();
+      if (iVar6 != 0) {
+        ConnUi__NfcAdapterPrivate__startNfcService();
+      }
+    }
+    else {
+      ConnUi__NfcAdapterPrivate__serviceRegistered(this);
+    }
+  }
+  return this;
+}
+
+// ===== 0001ea30 ConnUi::NfcAdapterPrivate::setProperty(QString const&, QVariant const&)
+
+/* ConnUi::NfcAdapterPrivate::setProperty(QString const&, QVariant const&) */
+
+void __thiscall
+ConnUi::NfcAdapterPrivate::ConnUi__NfcAdapterPrivate__setProperty
+          (NfcAdapterPrivate *this,QString *param_1,QVariant *param_2)
+
+{
+  
+  iVar2 = ConnUi__NfcAdapterPrivate__isValid(this);
+  iVar4 = "SetProperty";
+  iVar8 = 0x23440 + 0x1ea58;
+  if (iVar2 != 0) {
+    pQVar7 = *(QVariant **)(this + 0x14);
+    local_2c[0] = QString("SetProperty");
+    iVar2 = @QMetaTypeId<QDBusVariant>::qt_metatype_id()::metatype_id;
+    QVariant::QVariant(aQStack_80,param_1);
+    QVariant::QVariant(aQStack_60,param_2);
+    piVar6 = *(int **)(iVar8 + iVar2);
+    if (*piVar6 == 0) {
+      iVar3 = QMetaType::registerType
+                        ("QDBusVariant",
+                         *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusVariant>(QDBusVariant*)),
+                         *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusVariant>(QDBusVariant const*)));
+      *piVar6 = iVar3;
+    }
+    QVariant::QVariant(aQStack_70,**(int **)(iVar8 + iVar2),aQStack_60,0);
+    local_88 = 0x80000000;
+    local_98 = 0x80000000;
+    local_e0[0] = 0;
+    local_a8 = 0x80000000;
+    local_b8 = 0x80000000;
+    local_d8 = 0x80000000;
+    local_90[0] = 0;
+    local_a0[0] = 0;
+    local_b0[0] = 0;
+    local_c0[0] = 0;
+    local_d0[0] = 0;
+    local_c8 = 0x80000000;
+    QDBusAbstractInterface::call
+              (aQStack_30,pQVar7,(QVariant *)local_2c,aQStack_80,aQStack_70,(QVariant *)local_90,
+               (QVariant *)local_a0,(QVariant *)local_b0,(QVariant *)local_c0);
+    QDBusError::QDBusError(aQStack_50,(QDBusMessage *)aQStack_30);
+    QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_30);
+    QVariant::~QVariant((QVariant *)local_e0);
+    QVariant::~QVariant((QVariant *)local_d0);
+    QVariant::~QVariant((QVariant *)local_c0);
+    QVariant::~QVariant((QVariant *)local_b0);
+    QVariant::~QVariant((QVariant *)local_a0);
+    QVariant::~QVariant((QVariant *)local_90);
+    QVariant::~QVariant(aQStack_70);
+    QVariant::~QVariant(aQStack_60);
+    QVariant::~QVariant(aQStack_80);
+    iVar2 = QDBusError::isValid();
+    if (iVar2 == 0) {
+      this[0xc] = (NfcAdapterPrivate)0x0;
+    }
+    else {
+      QDBusError::name();
+      QString::toUtf8();
+      if ((*local_38 != 1) || (piVar6 = (int *)local_38[3], piVar6 != local_38 + 4)) {
+        QByteArray::realloc((int)&local_38);
+        piVar6 = (int *)local_38[3];
+      }
+      QDBusError::message();
+      QString::toUtf8();
+      if ((*local_40 != 1) || (piVar5 = (int *)local_40[3], piVar5 != local_40 + 4)) {
+        QByteArray::realloc((int)&local_40);
+        piVar5 = (int *)local_40[3];
+      }
+      qWarning("%s returned error '%s': %s",iVar8 + iVar4,piVar6,piVar5);
+    }
+  }
+  return;
+}
+
+// ===== 0001eee8 ConnUi::NfcAdapter::setPowered(bool)
+
+/* ConnUi::NfcAdapter::setPowered(bool) */
+
+void __thiscall ConnUi::NfcAdapter::ConnUi__NfcAdapter__setPowered(NfcAdapter *this,bool param_1)
+
+{
+  
+  iVar3 = 0x22f90 + 0x1ef08;
+  if ((param_1) &&
+     (iVar2 = NfcAdapterPrivate::ConnUi__NfcAdapterPrivate__isNfcServiceStarted(), iVar2 == 0)) {
+    NfcAdapterPrivate::ConnUi__NfcAdapterPrivate__startNfcService();
+  }
+  else {
+    iVar2 = "on";
+    ConnUi::RadioState::setEnabled(SUB41(*(*(int *)(this + 8) + 0x1c),0));
+    local_1c = (Data *)QString::fromAscii_helper((iVar3 + iVar2),-1);
+    if (!param_1) {
+      QString::fromAscii(&local_24,"off");
+      QString::operator=((QString *)&local_1c,(QString *)&local_24);
+    }
+    this_00 = *(NfcAdapterPrivate **)(this + 8);
+    local_20 = QString("State");
+    QVariant::QVariant(aQStack_38,(QString *)&local_1c);
+    NfcAdapterPrivate::ConnUi__NfcAdapterPrivate__setProperty
+              (this_00,(QString *)&local_20,aQStack_38);
+    QVariant::~QVariant(aQStack_38);
+  }
+  return;
+}
+
+// ===== 0001f058 ConnUi::NfcAdapter::registerAgent(ConnUi::NfcAgent*)
+
+/* ConnUi::NfcAdapter::registerAgent(ConnUi::NfcAgent*) */
+
+void __thiscall
+ConnUi::NfcAdapter::ConnUi__NfcAdapter__registerAgent(NfcAdapter *this,NfcAgent *param_1)
+
+{
+  
+  iVar2 = ConnUi__NfcAdapter__isValid(this);
+  iVar4 = "RegisterUIAgent";
+  iVar7 = 0x22e1c + 0x1f07c;
+  if ((iVar2 != 0) && (param_1 != (NfcAgent *)0x0)) {
+    pQVar8 = *(QVariant **)(*(int *)(this + 8) + 0x14);
+    local_34 = QString("RegisterUIAgent");
+    NfcAgent::ConnUi__NfcAgent__path();
+    local_30 = local_2c;
+    iVar2 = @QMetaTypeId<QDBusObjectPath>::qt_metatype_id()::metatype_id;
+    QDBusObjectPath::check();
+    piVar6 = *(int **)(iVar7 + iVar2);
+    if (*piVar6 == 0) {
+      iVar3 = QMetaType::registerType
+                        ("QDBusObjectPath",
+                         *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusObjectPath>(QDBusObjectPath*)),
+                         *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusObjectPath>(QDBusObjectPath const*)));
+      *piVar6 = iVar3;
+    }
+    QVariant::QVariant(aQStack_68,**(int **)(iVar7 + iVar2),&local_30,0);
+    local_70 = 0x80000000;
+    local_80 = 0x80000000;
+    local_d8[0] = 0;
+    local_90 = 0x80000000;
+    local_b0 = 0x80000000;
+    local_c0 = 0x80000000;
+    local_d0 = 0x80000000;
+    local_78[0] = 0;
+    local_88[0] = 0;
+    local_98[0] = 0;
+    local_a8[0] = 0;
+    local_b8[0] = 0;
+    local_c8[0] = 0;
+    local_a0 = 0x80000000;
+    QDBusAbstractInterface::call
+              (aQStack_38,pQVar8,(QVariant *)&local_34,aQStack_68,(QVariant *)local_78,
+               (QVariant *)local_88,(QVariant *)local_98,(QVariant *)local_a8,(QVariant *)local_b8);
+    QDBusError::QDBusError(aQStack_58,(QDBusMessage *)aQStack_38);
+    QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_38);
+    QVariant::~QVariant((QVariant *)local_d8);
+    QVariant::~QVariant((QVariant *)local_c8);
+    QVariant::~QVariant((QVariant *)local_b8);
+    QVariant::~QVariant((QVariant *)local_a8);
+    QVariant::~QVariant((QVariant *)local_98);
+    QVariant::~QVariant((QVariant *)local_88);
+    QVariant::~QVariant((QVariant *)local_78);
+    QVariant::~QVariant(aQStack_68);
+    iVar2 = QDBusError::isValid();
+    if (iVar2 != 0) {
+      QDBusError::name();
+      QString::toUtf8();
+      if ((*local_40 != 1) || (piVar6 = (int *)local_40[3], piVar6 != local_40 + 4)) {
+        QByteArray::realloc((int)&local_40);
+        piVar6 = (int *)local_40[3];
+      }
+      QDBusError::message();
+      QString::toUtf8();
+      if ((*local_48 != 1) || (piVar5 = (int *)local_48[3], piVar5 != local_48 + 4)) {
+        QByteArray::realloc((int)&local_48);
+        piVar5 = (int *)local_48[3];
+      }
+      qWarning("%s returned error '%s': %s",iVar7 + iVar4,piVar6,piVar5);
+    }
+  }
+  return;
+}
+
+// ===== 0001f59c ConnUi::NfcAdapter::unregisterAgent(ConnUi::NfcAgent*)
+
+/* ConnUi::NfcAdapter::unregisterAgent(ConnUi::NfcAgent*) */
+
+void __thiscall
+ConnUi::NfcAdapter::ConnUi__NfcAdapter__unregisterAgent(NfcAdapter *this,NfcAgent *param_1)
+
+{
+  
+  iVar2 = ConnUi__NfcAdapter__isValid(this);
+  iVar4 = "UnregisterUIAgent";
+  iVar7 = 0x228d8 + 0x1f5c0;
+  if ((iVar2 != 0) && (param_1 != (NfcAgent *)0x0)) {
+    pQVar8 = *(QVariant **)(*(int *)(this + 8) + 0x14);
+    local_34 = QString("UnregisterUIAgent");
+    NfcAgent::ConnUi__NfcAgent__path();
+    local_30 = local_2c;
+    iVar2 = @QMetaTypeId<QDBusObjectPath>::qt_metatype_id()::metatype_id;
+    QDBusObjectPath::check();
+    piVar6 = *(int **)(iVar7 + iVar2);
+    if (*piVar6 == 0) {
+      iVar3 = QMetaType::registerType
+                        ("QDBusObjectPath",
+                         *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusObjectPath>(QDBusObjectPath*)),
+                         *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusObjectPath>(QDBusObjectPath const*)));
+      *piVar6 = iVar3;
+    }
+    QVariant::QVariant(aQStack_68,**(int **)(iVar7 + iVar2),&local_30,0);
+    local_70 = 0x80000000;
+    local_80 = 0x80000000;
+    local_d8[0] = 0;
+    local_90 = 0x80000000;
+    local_b0 = 0x80000000;
+    local_c0 = 0x80000000;
+    local_d0 = 0x80000000;
+    local_78[0] = 0;
+    local_88[0] = 0;
+    local_98[0] = 0;
+    local_a8[0] = 0;
+    local_b8[0] = 0;
+    local_c8[0] = 0;
+    local_a0 = 0x80000000;
+    QDBusAbstractInterface::call
+              (aQStack_38,pQVar8,(QVariant *)&local_34,aQStack_68,(QVariant *)local_78,
+               (QVariant *)local_88,(QVariant *)local_98,(QVariant *)local_a8,(QVariant *)local_b8);
+    QDBusError::QDBusError(aQStack_58,(QDBusMessage *)aQStack_38);
+    QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_38);
+    QVariant::~QVariant((QVariant *)local_d8);
+    QVariant::~QVariant((QVariant *)local_c8);
+    QVariant::~QVariant((QVariant *)local_b8);
+    QVariant::~QVariant((QVariant *)local_a8);
+    QVariant::~QVariant((QVariant *)local_98);
+    QVariant::~QVariant((QVariant *)local_88);
+    QVariant::~QVariant((QVariant *)local_78);
+    QVariant::~QVariant(aQStack_68);
+    iVar2 = QDBusError::isValid();
+    if (iVar2 != 0) {
+      QDBusError::name();
+      QString::toUtf8();
+      if ((*local_40 != 1) || (piVar6 = (int *)local_40[3], piVar6 != local_40 + 4)) {
+        QByteArray::realloc((int)&local_40);
+        piVar6 = (int *)local_40[3];
+      }
+      QDBusError::message();
+      QString::toUtf8();
+      if ((*local_48 != 1) || (piVar5 = (int *)local_48[3], piVar5 != local_48 + 4)) {
+        QByteArray::realloc((int)&local_48);
+        piVar5 = (int *)local_48[3];
+      }
+      qWarning("%s returned error '%s': %s",iVar7 + iVar4,piVar6,piVar5);
+    }
+  }
+  return;
+}
+
+// ===== 0001fae0 ConnUi::NfcAdapterPrivate::getProperties()
+
+/* ConnUi::NfcAdapterPrivate::getProperties() */
+
+void __thiscall
+ConnUi::NfcAdapterPrivate::ConnUi__NfcAdapterPrivate__getProperties(NfcAdapterPrivate *this)
+
+{
+  
+  iVar7 = 0x2239c + 0x1fafc;
+  uVar6 = (uint)(byte)this[0xc];
+  if ((uVar6 == 0) &&
+     (iVar3 = ConnUi__NfcAdapterPrivate__isValid(this), iVar2 = "GetProperties", iVar3 != 0)) {
+    pQVar11 = *(QVariant **)(this + 0x14);
+    local_2c[0] = QString("GetProperties");
+    iVar3 = @QMapData::shared_null;
+    local_58 = 0x80000000;
+    local_68 = 0x80000000;
+    local_88 = 0x80000000;
+    local_78 = 0x80000000;
+    local_98 = 0x80000000;
+    local_a8 = 0x80000000;
+    local_b8 = 0x80000000;
+    local_c8 = 0x80000000;
+    local_d0[0] = uVar6;
+    local_c0[0] = uVar6;
+    local_b0[0] = uVar6;
+    local_a0[0] = uVar6;
+    local_90[0] = uVar6;
+    local_80[0] = uVar6;
+    local_70[0] = uVar6;
+    local_60[0] = uVar6;
+    QDBusAbstractInterface::call
+              (aQStack_30,pQVar11,(QVariant *)local_2c,(QVariant *)local_60,(QVariant *)local_70,
+               (QVariant *)local_80,(QVariant *)local_90,(QVariant *)local_a0,(QVariant *)local_b0);
+    QDBusError::QDBusError(aQStack_f4,(DBusError *)0x0);
+    pQVar8 = *(QMapData **)(iVar7 + iVar3);
+    pQVar9 = pQVar8 + 0x34;
+    local_e4 = pQVar8;
+    QVariant::QVariant(aQStack_e0,8,(void *)0x0);
+    qDBusReplyFill((QDBusMessage *)aQStack_30,aQStack_f4,aQStack_e0);
+    iVar4 = QVariant::userType();
+    if (iVar4 == 8) {
+      piVar10 = (int *)QVariant::constData();
+      local_4c = (QMapData *)*piVar10;
+      pQVar8 = local_4c + 0x34;
+      if ((((byte)local_4c[0x44] & 2) == 0) && (*(int *)(local_4c + 0x34) != 1)) {
+        QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+                  ((QMap<QString,QVariant> *)&local_4c);
+      }
+    }
+    else {
+      local_48 = pQVar8;
+      iVar4 = (**(code **)(**(int **)@QVariant::handler + 0x18))
+                        (aQStack_e0,8,(QMap<QString,QVariant> *)&local_48,0);
+      if (iVar4 == 0) {
+        if (local_48 != (QMapData *)0x0) {
+          pQVar8 = local_48 + 0x34;
+          if (iVar4 + -1 == 0) {
+            QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                      ((QMap<QString,QVariant> *)&local_48,local_48);
+          }
+        }
+        local_4c = *(QMapData **)(iVar7 + iVar3);
+        pQVar8 = local_4c + 0x34;
+      }
+      else {
+        local_4c = local_48;
+        pQVar8 = local_48 + 0x34;
+        if ((((byte)local_48[0x44] & 2) == 0) && (*(int *)(local_48 + 0x34) != 1)) {
+          QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+                    ((QMap<QString,QVariant> *)&local_4c);
+        }
+        if (local_48 != (QMapData *)0x0) {
+          pQVar8 = local_48 + 0x34;
+          if (iVar3 + -1 == 0) {
+            QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                      ((QMap<QString,QVariant> *)&local_48,local_48);
+          }
+        }
+      }
+    }
+    pQVar8 = local_4c;
+    pQVar9 = local_e4;
+    if (local_e4 != local_4c) {
+      pQVar9 = local_4c + 0x34;
+      pQVar9 = local_e4 + 0x34;
+      if (iVar3 + -1 == 0) {
+        QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                  ((QMap<QString,QVariant> *)&local_e4,local_e4);
+      }
+      local_e4 = pQVar8;
+      if (((byte)pQVar8[0x44] & 2) == 0) {
+        QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+                  ((QMap<QString,QVariant> *)&local_e4);
+      }
+      pQVar9 = local_4c;
+    }
+    if (pQVar9 != (QMapData *)0x0) {
+      pQVar9 = pQVar9 + 0x34;
+      if (iVar3 + -1 == 0) {
+        QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                  ((QMap<QString,QVariant> *)&local_4c,local_4c);
+      }
+    }
+    QVariant::~QVariant(aQStack_e0);
+    QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_30);
+    QVariant::~QVariant((QVariant *)local_d0);
+    QVariant::~QVariant((QVariant *)local_c0);
+    QVariant::~QVariant((QVariant *)local_b0);
+    QVariant::~QVariant((QVariant *)local_a0);
+    QVariant::~QVariant((QVariant *)local_90);
+    QVariant::~QVariant((QVariant *)local_80);
+    QVariant::~QVariant((QVariant *)local_70);
+    QVariant::~QVariant((QVariant *)local_60);
+    iVar3 = QDBusError::isValid();
+    if (iVar3 == 0) {
+      pQVar8 = local_e4 + 0x34;
+      local_44 = local_e4;
+      if ((((byte)local_e4[0x44] & 2) == 0) && (*(int *)(local_e4 + 0x34) != 1)) {
+        QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+                  ((QMap<QString,QVariant> *)&local_44);
+      }
+      pQVar8 = local_44;
+      pQVar9 = *(QMapData **)(this + 0x10);
+      if (*(QMapData **)(this + 0x10) != local_44) {
+        pQVar9 = local_44 + 0x34;
+        piVar10 = (int *)(*(int *)(this + 0x10) + 0x34);
+        if (iVar7 + -1 == 0) {
+          QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                    ((QMap<QString,QVariant> *)(this + 0x10),*(QMapData **)(this + 0x10));
+        }
+        *(QMapData **)(this + 0x10) = pQVar8;
+        if (((byte)pQVar8[0x44] & 2) == 0) {
+          QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+                    ((QMap<QString,QVariant> *)(this + 0x10));
+        }
+        pQVar9 = local_44;
+      }
+      if (pQVar9 != (QMapData *)0x0) {
+        pQVar9 = pQVar9 + 0x34;
+        if (iVar7 + -1 == 0) {
+          QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                    ((QMap<QString,QVariant> *)&local_44,local_44);
+        }
+      }
+      this[0xc] = (NfcAdapterPrivate)0x1;
+    }
+    else {
+      QDBusError::name();
+      QString::toUtf8();
+      if ((*local_38 != 1) || (piVar10 = (int *)local_38[3], piVar10 != local_38 + 4)) {
+        QByteArray::realloc((int)&local_38);
+        piVar10 = (int *)local_38[3];
+      }
+      QDBusError::message();
+      QString::toUtf8();
+      if ((*local_40 != 1) || (piVar5 = (int *)local_40[3], piVar5 != local_40 + 4)) {
+        QByteArray::realloc((int)&local_40);
+        piVar5 = (int *)local_40[3];
+      }
+      qWarning("%s returned error '%s': %s",iVar7 + iVar2,piVar10,piVar5);
+    }
+    if (local_e4 != (QMapData *)0x0) {
+      pQVar8 = local_e4 + 0x34;
+      if (iVar7 + -1 == 0) {
+        QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                  ((QMap<QString,QVariant> *)&local_e4,local_e4);
+      }
+    }
+  }
+  return;
+}
+
+// ===== 000203e0 ConnUi::NfcAdapterPrivate::propertyChanged(QString const&, QDBusVariant const&)
+
+/* ConnUi::NfcAdapterPrivate::propertyChanged(QString const&, QDBusVariant const&) */
+
+void __thiscall
+ConnUi::NfcAdapterPrivate::ConnUi__NfcAdapterPrivate__propertyChanged
+          (NfcAdapterPrivate *this,QString *param_1,QDBusVariant *param_2)
+
+{
+  
+  iVar3 = 0x21a90 + 0x20408;
+  if (*(int *)(*(int *)(this + 0x10) + 0x34) != 1) {
+    QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+              ((QMap<QString,QVariant> *)(this + 0x10));
+  }
+  ppNVar6 = *(Node ***)(this + 0x10);
+  pNVar5 = ppNVar6[0xe];
+  if (-1 < (int)pNVar5) {
+    iVar8 = (int)pNVar5 << 2;
+    ppNVar7 = ppNVar6;
+    iVar9 = iVar8;
+    do {
+      while( true ) {
+        ppNVar6 = *(Node ***)((int)ppNVar7 + iVar9 + 4);
+        if ((ppNVar6 == *(Node ***)(this + 0x10)) ||
+           (iVar2 = QString::operator<((QString *)(ppNVar6 + -7),param_1), iVar2 == 0)) break;
+        ppNVar7 = ppNVar6;
+      }
+      pNVar5 = pNVar5 + -1;
+      *(Node ***)((int)auStack_a0 + iVar8) = ppNVar7;
+      iVar9 = (int)pNVar5 * 4;
+      iVar8 = iVar8 + -4;
+    } while (-1 < (int)pNVar5);
+    if (*(Node ***)(this + 0x10) != ppNVar6) {
+      iVar8 = QString::operator<(param_1,(QString *)(ppNVar6 + -7));
+      if (iVar8 == 0) {
+        if (*(Node ***)(this + 0x10) != ppNVar6) {
+          this_00 = (QVariant *)(ppNVar6 + -5);
+          goto LAB_000204cc;
+        }
+      }
+      else {
+        ppNVar6 = *(Node ***)(this + 0x10);
+      }
+    }
+  }
+  local_a8 = auStack_a0;
+  local_70[0] = 0;
+  local_68 = 0x80000000;
+  iVar8 = QMapData::node_create(ppNVar6,(int)local_a8,0x1c);
+  if (iVar8 != 0x1c) {
+    piVar4 = *(int **)param_1;
+    *(int **)(iVar8 + -0x1c) = piVar4;
+  }
+  this_00 = (QVariant *)(iVar8 + -0x14);
+  if (this_00 != (QVariant *)0x0) {
+    QVariant::QVariant(this_00,(QVariant *)local_70);
+  }
+  QVariant::~QVariant((QVariant *)local_70);
+LAB_000204cc:
+  QVariant::QVariant(aQStack_50,(QVariant *)param_2);
+  QVariant::operator=(this_00,aQStack_50);
+  QVariant::~QVariant(aQStack_50);
+  QString::toLower();
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_38 = "state";
+    iVar8 = QString::operator==((QString *)local_2c,(QLatin1String *)&local_38);
+  }
+  else {
+    QString::fromAscii(&local_34,"state");
+    iVar8 = QString::operator==((QString *)local_2c,(QString *)&local_34);
+  }
+  if (iVar8 != 0) {
+    QString::fromAscii(&local_3c,"powered");
+    QString::operator=((QString *)local_2c,(QString *)&local_3c);
+  }
+  QString::toUtf8();
+  iVar8 = QMetaObject::indexOfProperty(*(char **)@ConnUi::NfcAdapter::staticMetaObject);
+  if (-1 < iVar8) {
+    local_60 = (int *)**(undefined4 **)@ConnUi::NfcAdapterPrivate::adapters;
+    if ((*(byte *)(local_60 + 4) & 1) == 0) {
+      QList<ConnUi::NfcAdapter*>::QList_ConnUi__NfcAdapter____detach_helper
+                ((QList<ConnUi::NfcAdapter*> *)&local_60);
+    }
+    local_5c = 0;
+    local_58 = local_60 + local_60[2] + 5;
+    local_54 = local_60 + local_60[3] + 5;
+    if (local_58 != local_54) {
+      do {
+        NfcAdapter::ConnUi__NfcAdapter__propertyChanged((NfcAdapter *)*local_58,(QString *)local_2c)
+        ;
+        local_58 = local_58 + 1;
+        if (local_5c != 0) break;
+      } while (local_58 != local_54);
+    }
+    QList<ConnUi::NfcAdapter*>::QList_ConnUi__NfcAdapter____D_QList
+              ((QList<ConnUi::NfcAdapter*> *)&local_60);
+  }
+  return;
+}
+
+// ===== 000207d0 ConnUi::NfcAdapter::isPowered() const
+
+/* ConnUi::NfcAdapter::isPowered() const */
+
+undefined4 __thiscall ConnUi::NfcAdapter::ConnUi__NfcAdapter__isPowered(NfcAdapter *this)
+
+{
+  
+  iVar5 = 0x216ac + 0x207ec;
+  iVar2 = ConnUi__NfcAdapter__isValid(this);
+  if (iVar2 == 0) {
+    return 0;
+  }
+  NfcAdapterPrivate::ConnUi__NfcAdapterPrivate__getProperties(*(NfcAdapterPrivate **)(this + 8));
+  iVar2 = *(int *)(this + 8);
+  local_2c[0] = QString("State");
+  if (*(int *)(*(int *)(iVar2 + 0x10) + 0x34) != 1) {
+    QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+              ((QMap<QString,QVariant> *)(iVar2 + 0x10));
+  }
+  ppNVar7 = *(Node ***)(iVar2 + 0x10);
+  pNVar6 = ppNVar7[0xe];
+  if (-1 < (int)pNVar6) {
+    iVar9 = (int)pNVar6 << 2;
+    ppNVar8 = ppNVar7;
+    iVar10 = iVar9;
+    do {
+      while( true ) {
+        ppNVar7 = *(Node ***)((int)ppNVar8 + iVar10 + 4);
+        if ((ppNVar7 == *(Node ***)(iVar2 + 0x10)) ||
+           (iVar3 = QString::operator<((QString *)(ppNVar7 + -7),(QString *)local_2c), iVar3 == 0))
+        break;
+        ppNVar8 = ppNVar7;
+      }
+      pNVar6 = pNVar6 + -1;
+      *(Node ***)((int)auStack_78 + iVar9) = ppNVar8;
+      iVar10 = (int)pNVar6 * 4;
+      iVar9 = iVar9 + -4;
+    } while (-1 < (int)pNVar6);
+    if (*(Node ***)(iVar2 + 0x10) != ppNVar7) {
+      iVar9 = QString::operator<((QString *)local_2c,(QString *)(ppNVar7 + -7));
+      if (iVar9 == 0) {
+        if (*(Node ***)(iVar2 + 0x10) != ppNVar7) goto LAB_0002096c;
+      }
+      else {
+        ppNVar7 = *(Node ***)(iVar2 + 0x10);
+      }
+    }
+  }
+  local_80 = auStack_78;
+  local_48[0] = 0;
+  local_40 = 0x80000000;
+  iVar2 = QMapData::node_create(ppNVar7,(int)local_80,0x1c);
+  if (iVar2 != 0x1c) {
+    *(Data **)(iVar2 + -0x1c) = local_2c[0];
+  }
+  if ((QVariant *)(iVar2 + -0x14) != (QVariant *)0x0) {
+    QVariant::QVariant((QVariant *)(iVar2 + -0x14),(QVariant *)local_48);
+  }
+  QVariant::~QVariant((QVariant *)local_48);
+LAB_0002096c:
+  QVariant::toString();
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_38 = "on";
+    uVar4 = QString::operator==((QString *)&local_30,(QLatin1String *)&local_38);
+  }
+  else {
+    QString::fromAscii(&local_34,"on");
+    uVar4 = QString::operator==((QString *)&local_30,(QString *)&local_34);
+  }
+  return uVar4;
+}
+
+// ===== 00020a8c QList<ConnUi::NfcAdapter*>::~QList()
+
+/* QList<ConnUi::NfcAdapter*>::~QList() */
+
+QList<ConnUi::NfcAdapter*> * __thiscall
+QList<ConnUi::NfcAdapter*>::QList_ConnUi__NfcAdapter____D_QList(QList<ConnUi::NfcAdapter*> *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  if (piVar3 != (int *)0x0) {
+    if ((iVar2 + -1 == 0) && (**(int **)this == 0)) {
+      qFree(*(int **)this);
+      return this;
+    }
+  }
+  return this;
+}
+
+// ===== 00020ae4 void* qMetaTypeConstructHelper<QDBusObjectPath>(QDBusObjectPath const*)
+
+/* void* qMetaTypeConstructHelper<QDBusObjectPath>(QDBusObjectPath const*) */
+
+void * void__qMetaTypeConstructHelper_QDBusObjectPath_(QDBusObjectPath *param_1)
+
+{
+  
+  iVar3 = 0x21398 + 0x20b00;
+  if (param_1 == (QDBusObjectPath *)0x0) {
+    puVar2 = operator_new(4);
+    piVar4 = *(int **)@QString::shared_null;
+    *puVar2 = piVar4;
+    return puVar2;
+  }
+  puVar2 = operator_new(4);
+  piVar4 = *(int **)param_1;
+  *puVar2 = piVar4;
+  return puVar2;
+}
+
+// ===== 00020b54 QMetaTypeId<QDBusObjectPath>::qt_metatype_id()
+
+/* QMetaTypeId<QDBusObjectPath>::qt_metatype_id() */
+
+undefined4 QMetaTypeId<QDBusObjectPath>::QMetaTypeId_QDBusObjectPath___qt_metatype_id(void)
+
+{
+  
+  iVar1 = @QMetaTypeId<QDBusObjectPath>::qt_metatype_id()::metatype_id;
+  iVar3 = 0x2132c + 0x20b6c;
+  piVar4 = *(int **)(@QMetaTypeId<QDBusObjectPath>::qt_metatype_id()::metatype_id);
+  if (*piVar4 == 0) {
+    iVar2 = QMetaType::registerType
+                      ("QDBusObjectPath",
+                       *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusObjectPath>(QDBusObjectPath*)),
+                       *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusObjectPath>(QDBusObjectPath const*)));
+    *piVar4 = iVar2;
+  }
+  return **(undefined4 **)(iVar3 + iVar1);
+}
+
+// ===== 00020bb8 QMetaTypeId<QDBusVariant>::qt_metatype_id()
+
+/* QMetaTypeId<QDBusVariant>::qt_metatype_id() */
+
+undefined4 QMetaTypeId<QDBusVariant>::QMetaTypeId_QDBusVariant___qt_metatype_id(void)
+
+{
+  
+  iVar1 = @QMetaTypeId<QDBusVariant>::qt_metatype_id()::metatype_id;
+  iVar3 = 0x212c8 + 0x20bd0;
+  piVar4 = *(int **)(@QMetaTypeId<QDBusVariant>::qt_metatype_id()::metatype_id);
+  if (*piVar4 == 0) {
+    iVar2 = QMetaType::registerType
+                      ("QDBusVariant",
+                       *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusVariant>(QDBusVariant*)),
+                       *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusVariant>(QDBusVariant const*)));
+    *piVar4 = iVar2;
+  }
+  return **(undefined4 **)(iVar3 + iVar1);
+}
+
+// ===== 00020c1c void* qMetaTypeConstructHelper<QDBusVariant>(QDBusVariant const*)
+
+/* void* qMetaTypeConstructHelper<QDBusVariant>(QDBusVariant const*) */
+
+void * void__qMetaTypeConstructHelper_QDBusVariant_(QDBusVariant *param_1)
+
+{
+  
+  if (param_1 == (QDBusVariant *)0x0) {
+    puVar1 = operator_new(0x10);
+    *puVar1 = 0;
+    puVar1[2] = puVar1[2] & 0xc0000000;
+    *(undefined1 *)((int)puVar1 + 0xb) = 0x80;
+    return puVar1;
+  }
+  this = operator_new(0x10);
+  QVariant::QVariant(this,(QVariant *)param_1);
+  return this;
+}
+
+// ===== 00020c7c void qMetaTypeDeleteHelper<QDBusVariant>(QDBusVariant*)
+
+/* void qMetaTypeDeleteHelper<QDBusVariant>(QDBusVariant*) */
+
+void void_qMetaTypeDeleteHelper_QDBusVariant_(QDBusVariant *param_1)
+
+{
+  if (param_1 == (QDBusVariant *)0x0) {
+    return;
+  }
+  QVariant::~QVariant((QVariant *)param_1);
+  operator_delete(param_1);
+  return;
+}
+
+// ===== 00020c9c void qMetaTypeDeleteHelper<QDBusObjectPath>(QDBusObjectPath*)
+
+/* void qMetaTypeDeleteHelper<QDBusObjectPath>(QDBusObjectPath*) */
+
+void void_qMetaTypeDeleteHelper_QDBusObjectPath_(QDBusObjectPath *param_1)
+
+{
+  
+  if (param_1 == (QDBusObjectPath *)0x0) {
+    return;
+  }
+  piVar3 = *(int **)param_1;
+  operator_delete(param_1);
+  return;
+}
+
+// ===== 00020ce4 QList<ConnUi::NfcAdapter*>::detach_helper()
+
+/* QList<ConnUi::NfcAdapter*>::detach_helper() */
+
+void __thiscall
+QList<ConnUi::NfcAdapter*>::QList_ConnUi__NfcAdapter____detach_helper
+          (QList<ConnUi::NfcAdapter*> *this)
+
+{
+  
+  iVar5 = *(int *)this;
+  iVar3 = *(int *)(iVar5 + 8);
+  piVar2 = (int *)QListData::detach((int)this);
+  iVar6 = *(int *)this;
+  __src = (void *)(iVar5 + iVar3 * 4 + 0x14);
+  __dest = (void *)(iVar6 + *(int *)(iVar6 + 8) * 4 + 0x14);
+  if ((__src != __dest) &&
+     (uVar4 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14) - (int)__dest, 3 < (int)uVar4)) {
+    memcpy(__dest,__src,uVar4 & 0xfffffffc);
+  }
+  if (iVar3 + -1 != 0) {
+    return;
+  }
+  if (*piVar2 == 0) {
+    qFree(piVar2);
+    return;
+  }
+  return;
+}
+
+// ===== 00020d78 QMap<QString, QVariant>::freeData(QMapData*)
+
+/* QMap<QString, QVariant>::freeData(QMapData*) */
+
+void __thiscall
+QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+          (QMap<QString,QVariant> *this,QMapData *param_1)
+
+{
+  
+  pQVar2 = *(QMapData **)(param_1 + 4);
+  if (param_1 != pQVar2) {
+    do {
+      pQVar5 = *(QMapData **)(pQVar2 + 4);
+      piVar4 = *(int **)(pQVar2 + -0x1c);
+      QVariant::~QVariant((QVariant *)(pQVar2 + -0x14));
+      pQVar2 = pQVar5;
+    } while (param_1 != pQVar5);
+    pQVar2 = param_1;
+  }
+  (*(code *)PTR_continueFreeData_00042914)(pQVar2,0x1c);
+  return;
+}
+
+// ===== 00020de4 QMap<QString, QVariant>::detach_helper()
+
+/* QMap<QString, QVariant>::detach_helper() */
+
+void __thiscall
+QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper(QMap<QString,QVariant> *this)
+
+{
+  
+  ppNVar2 = (Node **)QMapData::createData(8);
+  iVar4 = *(int *)this;
+  if (*(int *)(iVar4 + 0x3c) != 0) {
+    *(byte *)(ppNVar2 + 0x11) = *(byte *)(ppNVar2 + 0x11) | 1;
+    iVar4 = *(int *)(*(int *)this + 4);
+    local_48[0] = ppNVar2;
+    if (*(int *)this != iVar4) {
+      do {
+        iVar3 = QMapData::node_create(ppNVar2,(int)local_48,0x1c);
+        if (iVar3 != 0x1c) {
+          piVar5 = *(int **)(iVar4 + -0x1c);
+          *(int **)(iVar3 + -0x1c) = piVar5;
+        }
+        if ((QVariant *)(iVar3 + -0x14) != (QVariant *)0x0) {
+          QVariant::QVariant((QVariant *)(iVar3 + -0x14),(QVariant *)(iVar4 + -0x14));
+        }
+        iVar4 = *(int *)(iVar4 + 4);
+      } while (*(int *)this != iVar4);
+    }
+    *(byte *)(ppNVar2 + 0x11) = *(byte *)(ppNVar2 + 0x11) & 0xfe;
+    iVar4 = *(int *)this;
+  }
+  piVar5 = (int *)(iVar4 + 0x34);
+  if (iVar4 + -1 == 0) {
+    QMap_QString__QVariant___freeData(this,*(QMapData **)this);
+  }
+  *(Node ***)this = ppNVar2;
+  return;
+}
+

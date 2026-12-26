@@ -18,8 +18,8 @@ class BluetoothDeviceUiModelPrivate
 public:
     void findFirstNotPairedDevice() const;    // ?
     void findFirstBlockedDevice() const;    // ?
-    void isBlockedDevicesGroupVisible() const;    // ?
-    void isPairedDevicesGroupVisible() const;    // ?
+    bool isBlockedDevicesGroupVisible() const;
+    bool isPairedDevicesGroupVisible() const;
 
 private:
     // members: see notes
@@ -28,7 +28,7 @@ private:
 class BluetoothDeviceUiModel : public QAbstractProxyModel    // sizeof 0xc
 {
     Q_OBJECT
-    Q_PROPERTY(bool scanFinished READ scanFinished WRITE setScanFinished)
+    Q_PROPERTY(bool scanFinished READ isScanFinished WRITE setScanFinished)
 
 public:
     BluetoothDeviceUiModel(BluetoothDeviceModel *, QObject *);
@@ -50,7 +50,7 @@ public:
     void mapFromSource(int) const;    // ?
     void setScanFinished(bool);
     void hideBlockedDevices(bool);    // ?
-    void isScanFinished() const;    // ?
+    bool isScanFinished() const;
 
 private:
     // members: see notes

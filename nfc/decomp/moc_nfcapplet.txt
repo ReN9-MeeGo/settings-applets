@@ -1,0 +1,51 @@
+// ===== 00005ad8 ConnUi::NfcApplet::metaObject() const
+
+/* ConnUi::NfcApplet::metaObject() const */
+
+int __thiscall ConnUi::NfcApplet::ConnUi__NfcApplet__metaObject(NfcApplet *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(35664 + 0x5af0 + @ConnUi::NfcApplet::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00005b18 ConnUi::NfcApplet::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::NfcApplet::qt_metacall(QMetaObject::Call, int, void**) */
+
+void ConnUi::NfcApplet::ConnUi__NfcApplet__qt_metacall(void)
+
+{
+  (*(code *)PTR_qt_metacall_0000e684)();
+  return;
+}
+
+// ===== 00005b2c ConnUi::NfcApplet::qt_metacast(char const*)
+
+/* ConnUi::NfcApplet::qt_metacast(char const*) */
+
+NfcApplet * __thiscall
+ConnUi::NfcApplet::ConnUi__NfcApplet__qt_metacast(NfcApplet *this,char *param_1)
+
+{
+  
+  iVar3 = 35572 + 0x5b4c;
+  if (param_1 == 0x0) {
+    return (NfcApplet *)0x0;
+  }
+  iVar2 = strcmp(param_1,"ConnUi::NfcApplet");
+  if (iVar2 == 0) {
+    return this;
+  }
+  iVar2 = strcmp(param_1,"DcpAppletIf");
+  if ((iVar2 == 0) || (iVar3 = strcmp(param_1,"com.nokia.m.core.DcpAppletIf/1.0"), iVar3 == 0)) {
+    return this + 8;
+  }
+  pNVar1 = (NfcApplet *)(*(code *)PTR_qt_metacast_0000e810)(this,param_1);
+  return pNVar1;
+}
+

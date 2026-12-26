@@ -22,19 +22,19 @@ public:
     virtual ~ScanResult();
 
 public:
-    void operator=(const ScanResult &);    // ?
-    void operator==(const ScanResult &) const;    // ?
-    void operator<(const ScanResult &) const;    // ?
+    ScanResult &operator=(const ScanResult &);
+    bool operator==(const ScanResult &) const;
+    bool operator<(const ScanResult &) const;
     void configuration() const;    // ?
     void setConfiguration(QList<QVariant> const &, const QString &);
     void updateFromScanResult(const ScanResult &);    // ?
     void setFound(bool);
     void setUnknown(bool);
     void expire();    // ?
-    void isSaved() const;    // ?
-    void isFound() const;    // ?
-    void isAutoConnect() const;    // ?
-    void isCellular() const;    // ?
+    bool isSaved() const;
+    bool isFound() const;
+    bool isAutoConnect() const;
+    bool isCellular() const;
     void name() const;    // ?
     void serviceId() const;    // ?
     void serviceType() const;    // ?
@@ -42,7 +42,7 @@ public:
     void signalStrength() const;    // ?
     void id() const;    // ?
     void networkType() const;    // ?
-    void isValid() const;    // ?
+    bool isValid() const;
 
 private:
     // members: see notes

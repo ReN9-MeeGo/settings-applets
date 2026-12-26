@@ -1,0 +1,53 @@
+// ===== 4e1c1de0 ConnUi::OfflineModePrivate::metaObject() const
+
+int ConnUi__OfflineModePrivate__metaObject(int param_1)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(param_1 + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = 59920 + 0x4e1c1df8 + &ConnUi::OfflineModePrivate::staticMetaObject;
+  }
+  return iVar1;
+}
+
+// ===== 4e1c1e20 ConnUi::OfflineModePrivate::qt_metacall(QMetaObject::Call, int, void**)
+
+int ConnUi__OfflineModePrivate__qt_metacall
+              (undefined4 param_1,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      ConnUi__OfflineModePrivate__radioEnabledChanged(param_1,**(undefined1 **)(param_4 + 4));
+    }
+    else if (iVar1 == 1) {
+      ConnUi__OfflineModePrivate__queryDialogFinished(param_1,**(undefined4 **)(param_4 + 4));
+      return -1;
+    }
+    iVar1 = iVar1 + -2;
+  }
+  return iVar1;
+}
+
+// ===== 4e1c1e8c ConnUi::OfflineModePrivate::qt_metacast(char const*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void ConnUi__OfflineModePrivate__qt_metacast(undefined4 param_1,char *param_2)
+
+{
+  
+  if (param_2 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,&0xe1a00004 + _UNK_4e1c1ed4 + _UNK_4e1c1ed0);
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e1d102c)(param_1,param_2);
+  return;
+}
+

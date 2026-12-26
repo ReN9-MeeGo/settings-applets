@@ -1,0 +1,760 @@
+// ===== 4e1bbf74 ConnUi::SimpleSheetPrivate::disappeared()
+
+void ConnUi__SimpleSheetPrivate__disappeared(int param_1)
+
+{
+  if (*(param_1 + 0x21) != '\0') {
+    return;
+  }
+  if (*(param_1 + 0x22) == '\0') {
+    (**(code **)(**(int **)(param_1 + 8) + 0x124))(*(int **)(param_1 + 8));
+    return;
+  }
+  return;
+}
+
+// ===== 4e1bbfac ConnUi::SimpleSheet::title() const
+
+/* ConnUi::SimpleSheet::title() const */
+
+void ConnUi::SimpleSheet::ConnUi__SimpleSheet__title(void)
+
+{
+  
+  piVar2 = *(int **)(*(int *)(in_r1 + 0x1c) + 0x14);
+  *in_r0 = piVar2;
+  return;
+}
+
+// ===== 4e1bbfe0 ConnUi::SimpleSheet::content() const
+
+/* ConnUi::SimpleSheet::content() const */
+
+undefined4 __thiscall ConnUi::SimpleSheet::ConnUi__SimpleSheet__content(SimpleSheet *this)
+
+{
+  return *(*(int *)(this + 0x1c) + 0x1c);
+}
+
+// ===== 4e1bbffc ConnUi::SimpleSheet::isAccepted() const
+
+/* ConnUi::SimpleSheet::isAccepted() const */
+
+undefined1 __thiscall ConnUi::SimpleSheet::ConnUi__SimpleSheet__isAccepted(SimpleSheet *this)
+
+{
+  return *(undefined1 *)(*(int *)(this + 0x1c) + 0x21);
+}
+
+// ===== 4e1bc018 ConnUi::SimpleSheet::isRejected() const
+
+/* ConnUi::SimpleSheet::isRejected() const */
+
+undefined1 __thiscall ConnUi::SimpleSheet::ConnUi__SimpleSheet__isRejected(SimpleSheet *this)
+
+{
+  return *(undefined1 *)(*(int *)(this + 0x1c) + 0x22);
+}
+
+// ===== 4e1bc034 ConnUi::SimpleSheet::accept()
+
+/* ConnUi::SimpleSheet::accept() */
+
+void __thiscall ConnUi::SimpleSheet::ConnUi__SimpleSheet__accept(SimpleSheet *this)
+
+{
+  (**(code **)(*(int *)this + 0x128))(this,1);
+  return;
+}
+
+// ===== 4e1bc050 ConnUi::SimpleSheet::reject()
+
+/* ConnUi::SimpleSheet::reject() */
+
+void __thiscall ConnUi::SimpleSheet::ConnUi__SimpleSheet__reject(SimpleSheet *this)
+
+{
+  (**(code **)(*(int *)this + 0x128))(this,0);
+  return;
+}
+
+// ===== 4e1bc06c ConnUi::SimpleSheet::exec(MWindow*)
+
+/* ConnUi::SimpleSheet::exec(MWindow*) */
+
+undefined1 __thiscall
+ConnUi::SimpleSheet::ConnUi__SimpleSheet__exec(SimpleSheet *this,MWindow *param_1)
+
+{
+  
+  iVar1 = "1quit()";
+  iVar3 = 0x1476c + 0x4e1bc09c;
+  iVar4 = *(int *)(this + 0x1c);
+  local_2c[0] = this;
+  QMetaObject::addGuard((QObject **)local_2c);
+  QEventLoop::QEventLoop(aQStack_38,(QObject *)0x0);
+  connect(this,"2finished(bool)",aQStack_38,iVar3 + iVar1,0);
+  connect(this,"2destroyed()",aQStack_38,iVar3 + iVar1,0);
+  if (param_1 == (MWindow *)0x0) {
+    MSheet::appearSystemwide(this,0);
+  }
+  else {
+    (**(code **)(*(int *)this + 0x110))(this,param_1,0);
+  }
+  *(undefined1 *)(iVar4 + 0x21) = 0;
+  local_30 = 0;
+  *(undefined1 *)(iVar4 + 0x22) = 0;
+  QEventLoop::exec(aQStack_38);
+  uVar2 = 0;
+  if (local_2c[0] != (SimpleSheet *)0x0) {
+    uVar2 = *(undefined1 *)(iVar4 + 0x21);
+  }
+  QEventLoop::~QEventLoop(aQStack_38);
+  QMetaObject::removeGuard((QObject **)local_2c);
+  return uVar2;
+}
+
+// ===== 4e1bc178 ConnUi::SimpleSheet::done(bool)
+
+/* ConnUi::SimpleSheet::done(bool) */
+
+void __thiscall ConnUi::SimpleSheet::ConnUi__SimpleSheet__done(SimpleSheet *this,bool param_1)
+
+{
+  
+  iVar1 = *(int *)(this + 0x1c);
+  *(bool *)(iVar1 + 0x21) = param_1;
+  *(bool *)(iVar1 + 0x22) = !param_1;
+  local_1c[0] = this;
+  QMetaObject::addGuard((QObject **)local_1c);
+  ConnUi__SimpleSheet__finished(this,param_1);
+  if (local_1c[0] != (SimpleSheet *)0x0) {
+    if (param_1) {
+      ConnUi__SimpleSheet__accepted(local_1c[0]);
+    }
+    else {
+      ConnUi__SimpleSheet__rejected(local_1c[0]);
+    }
+  }
+  QMetaObject::removeGuard((QObject **)local_1c);
+  return;
+}
+
+// ===== 4e1bc1e8 ConnUi::SimpleSheet::setAcceptEnabled(bool)
+
+/* ConnUi::SimpleSheet::setAcceptEnabled(bool) */
+
+void __thiscall
+ConnUi::SimpleSheet::ConnUi__SimpleSheet__setAcceptEnabled(SimpleSheet *this,bool param_1)
+
+{
+  
+  iVar1 = *(int *)(this + 0x1c);
+  *(bool *)(iVar1 + 0x20) = param_1;
+  if (*(int *)(iVar1 + 0xc) == 0) {
+    return;
+  }
+  iVar1 = MBasicSheetHeader::positiveAction();
+  if (iVar1 == 0) {
+    return;
+  }
+  QAction::setEnabled(SUB41(iVar1,0));
+  QAction::setEnabled(SUB41(iVar1,0));
+  return;
+}
+
+// ===== 4e1bc228 ConnUi::SimpleSheet::isAcceptEnabled() const
+
+/* ConnUi::SimpleSheet::isAcceptEnabled() const */
+
+undefined4 __thiscall ConnUi::SimpleSheet::ConnUi__SimpleSheet__isAcceptEnabled(SimpleSheet *this)
+
+{
+  
+  if ((*(int *)(*(int *)(this + 0x1c) + 0xc) == 0) ||
+     (iVar1 = MBasicSheetHeader::positiveAction(), iVar1 == 0)) {
+    return 0;
+  }
+  uVar2 = QAction::isEnabled();
+  return uVar2;
+}
+
+// ===== 4e1bc25c ConnUi::SimpleSheet::isProgressIndicatorVisible() const
+
+/* ConnUi::SimpleSheet::isProgressIndicatorVisible() const */
+
+void __thiscall
+ConnUi::SimpleSheet::ConnUi__SimpleSheet__isProgressIndicatorVisible(SimpleSheet *this)
+
+{
+  if (*(int *)(*(int *)(this + 0x1c) + 0xc) == 0) {
+    return;
+  }
+  (*(code *)PTR_isProgressIndicatorVisible_4e1d0a3c)();
+  return;
+}
+
+// ===== 4e1bc28c ConnUi::SimpleSheet::rejectLabel() const
+
+/* ConnUi::SimpleSheet::rejectLabel() const */
+
+void ConnUi::SimpleSheet::ConnUi__SimpleSheet__rejectLabel(void)
+
+{
+  
+  iVar4 = 0x1455c + 0x4e1bc2ac;
+  if ((*(int *)(*(int *)(in_r1 + 0x1c) + 0xc) != 0) &&
+     (iVar2 = MBasicSheetHeader::negativeAction(), iVar2 != 0)) {
+    MBasicSheetHeader::negativeAction();
+    QAction::text();
+    return;
+  }
+  piVar3 = *(int **)@QString::shared_null;
+  *in_r0 = piVar3;
+  return;
+}
+
+// ===== 4e1bc308 ConnUi::SimpleSheet::acceptLabel() const
+
+/* ConnUi::SimpleSheet::acceptLabel() const */
+
+void ConnUi::SimpleSheet::ConnUi__SimpleSheet__acceptLabel(void)
+
+{
+  
+  iVar4 = 0x144e0 + 0x4e1bc328;
+  if ((*(int *)(*(int *)(in_r1 + 0x1c) + 0xc) != 0) &&
+     (iVar2 = MBasicSheetHeader::positiveAction(), iVar2 != 0)) {
+    MBasicSheetHeader::positiveAction();
+    QAction::text();
+    return;
+  }
+  piVar3 = *(int **)@QString::shared_null;
+  *in_r0 = piVar3;
+  return;
+}
+
+// ===== 4e1bc384 non-virtual thunk to ConnUi::SimpleSheet::~SimpleSheet()
+
+/* non-virtual thunk to ConnUi::SimpleSheet::~SimpleSheet() */
+
+void __thiscall
+ConnUi::SimpleSheet::non_virtual_thunk_to_ConnUi__SimpleSheet__D_SimpleSheet(SimpleSheet *this)
+
+{
+  ConnUi__SimpleSheet__D_SimpleSheet(this + -0x10);
+  return;
+}
+
+// ===== 4e1bc38c non-virtual thunk to ConnUi::SimpleSheet::~SimpleSheet()
+
+/* non-virtual thunk to ConnUi::SimpleSheet::~SimpleSheet() */
+
+void __thiscall
+ConnUi::SimpleSheet::non_virtual_thunk_to_ConnUi__SimpleSheet__D_SimpleSheet(SimpleSheet *this)
+
+{
+  ConnUi__SimpleSheet__D_SimpleSheet(this + -8);
+  return;
+}
+
+// ===== 4e1bc394 ConnUi::SimpleSheet::~SimpleSheet()
+
+/* ConnUi::SimpleSheet::~SimpleSheet() */
+
+SimpleSheet * __thiscall ConnUi::SimpleSheet::ConnUi__SimpleSheet__D_SimpleSheet(SimpleSheet *this)
+
+{
+  
+  iVar1 = *(int *)(0x14458 + 0x4e1bc3b0 + @vtable for ConnUi::SimpleSheet);
+  *(int *)(this + 0x10) = iVar1 + 0x1d8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x13c;
+  if (*(int **)(this + 0x1c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x1c) + 0x10))();
+  }
+  MSheet::~MSheet((MSheet *)this);
+  return this;
+}
+
+// ===== 4e1bc3f8 ConnUi::SimpleSheet::~SimpleSheet()
+
+/* ConnUi::SimpleSheet::~SimpleSheet() */
+
+SimpleSheet * __thiscall ConnUi::SimpleSheet::ConnUi__SimpleSheet__D_SimpleSheet(SimpleSheet *this)
+
+{
+  
+  iVar1 = *(int *)(0x143f4 + 0x4e1bc414 + @vtable for ConnUi::SimpleSheet);
+  *(int *)(this + 0x10) = iVar1 + 0x1d8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x13c;
+  if (*(int **)(this + 0x1c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x1c) + 0x10))();
+  }
+  MSheet::~MSheet((MSheet *)this);
+  return this;
+}
+
+// ===== 4e1bc45c non-virtual thunk to ConnUi::SimpleSheet::~SimpleSheet()
+
+/* non-virtual thunk to ConnUi::SimpleSheet::~SimpleSheet() */
+
+void __thiscall
+ConnUi::SimpleSheet::non_virtual_thunk_to_ConnUi__SimpleSheet__D_SimpleSheet(SimpleSheet *this)
+
+{
+  ConnUi__SimpleSheet__D_SimpleSheet(this + -0x10);
+  return;
+}
+
+// ===== 4e1bc464 non-virtual thunk to ConnUi::SimpleSheet::~SimpleSheet()
+
+/* non-virtual thunk to ConnUi::SimpleSheet::~SimpleSheet() */
+
+void __thiscall
+ConnUi::SimpleSheet::non_virtual_thunk_to_ConnUi__SimpleSheet__D_SimpleSheet(SimpleSheet *this)
+
+{
+  ConnUi__SimpleSheet__D_SimpleSheet(this + -8);
+  return;
+}
+
+// ===== 4e1bc46c ConnUi::SimpleSheet::~SimpleSheet()
+
+/* ConnUi::SimpleSheet::~SimpleSheet() */
+
+SimpleSheet * __thiscall ConnUi::SimpleSheet::ConnUi__SimpleSheet__D_SimpleSheet(SimpleSheet *this)
+
+{
+  
+  iVar1 = *(int *)(0x14380 + 0x4e1bc488 + @vtable for ConnUi::SimpleSheet);
+  *(int *)(this + 0x10) = iVar1 + 0x1d8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x13c;
+  if (*(int **)(this + 0x1c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x1c) + 0x10))();
+  }
+  MSheet::~MSheet((MSheet *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4e1bc4d8 FUN_4e1bc4d8
+
+void FUN_4e1bc4d8(int param_1)
+
+{
+  
+  uVar3 = *(param_1 + 8);
+  this = operator_new(0x1c);
+  MWidget::MWidget(this,(QGraphicsItem *)0x0);
+  pQVar2 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar2,2,0);
+  fVar1 = @dynamic_4e1d06c8;
+  *(QGraphicsLinearLayout **)(param_1 + 0x18) = pQVar2;
+  QGraphicsLinearLayout::setSpacing(fVar1);
+  QGraphicsLayout::setContentsMargins(@dynamic_4e1d06c8,@dynamic_4e1d06c8,@dynamic_4e1d06c8,@dynamic_4e1d06c8);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  if (*(int *)(param_1 + 0x10) != 0) {
+    QGraphicsLinearLayout::insertItem(*(int *)(param_1 + 0x18),(QGraphicsLayoutItem *)0xffffffff);
+  }
+  if (*(int *)(param_1 + 0x1c) != 0) {
+    QGraphicsLinearLayout::insertItem(*(int *)(param_1 + 0x18),(QGraphicsLayoutItem *)0xffffffff);
+  }
+  QGraphicsLinearLayout::insertStretch(*(int *)(param_1 + 0x18),-1);
+  this_00 = operator_new(0x1c);
+  MPannableViewport::MPannableViewport(this_00,(QGraphicsItem *)0x0);
+  MPannableViewport::setWidget((QGraphicsWidget *)this_00);
+  (*(code *)PTR_setCentralWidget_4e1d1068)(uVar3,this_00);
+  return;
+}
+
+// ===== 4e1bc5c4 ConnUi::SimpleSheet::setContent(QGraphicsWidget*)
+
+/* ConnUi::SimpleSheet::setContent(QGraphicsWidget*) */
+
+void __thiscall
+ConnUi::SimpleSheet::ConnUi__SimpleSheet__setContent(SimpleSheet *this,QGraphicsWidget *param_1)
+
+{
+  
+  iVar3 = *(int *)(this + 0x1c);
+  *(QGraphicsWidget **)(iVar3 + 0x1c) = param_1;
+  uVar4 = *(iVar3 + 8);
+  this_00 = operator_new(0x1c);
+  MWidget::MWidget(this_00,(QGraphicsItem *)0x0);
+  pQVar2 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar2,2,0);
+  fVar1 = @dynamic_4e1d06c8;
+  *(QGraphicsLinearLayout **)(iVar3 + 0x18) = pQVar2;
+  QGraphicsLinearLayout::setSpacing(fVar1);
+  QGraphicsLayout::setContentsMargins(@dynamic_4e1d06c8,@dynamic_4e1d06c8,@dynamic_4e1d06c8,@dynamic_4e1d06c8);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this_00);
+  if (*(int *)(iVar3 + 0x10) != 0) {
+    QGraphicsLinearLayout::insertItem(*(int *)(iVar3 + 0x18),(QGraphicsLayoutItem *)0xffffffff);
+  }
+  if (*(int *)(iVar3 + 0x1c) != 0) {
+    QGraphicsLinearLayout::insertItem(*(int *)(iVar3 + 0x18),(QGraphicsLayoutItem *)0xffffffff);
+  }
+  QGraphicsLinearLayout::insertStretch(*(int *)(iVar3 + 0x18),-1);
+  this_01 = operator_new(0x1c);
+  MPannableViewport::MPannableViewport(this_01,(QGraphicsItem *)0x0);
+  MPannableViewport::setWidget((QGraphicsWidget *)this_01);
+  (*(code *)PTR_setCentralWidget_4e1d1068)(uVar4,this_01);
+  return;
+}
+
+// ===== 4e1bc5e0 FUN_4e1bc5e0
+
+QObject * FUN_4e1bc5e0(QObject *param_1,QObject *param_2)
+
+{
+  
+  iVar3 = 0x14200;
+  QObject::QObject(param_1,param_2);
+  iVar2 = @data_rel_ro_4e1d0628;
+  iVar6 = @QString::shared_null;
+  iVar3 = iVar3 + 0x4e1bc608;
+  *(QObject **)(param_1 + 8) = param_2;
+  piVar4 = *(int **)(iVar3 + iVar6);
+  iVar6 = *(int *)(iVar3 + iVar2);
+  *(param_1 + 0xc) = 0;
+  *(param_1 + 0x10) = 0;
+  *(int *)param_1 = iVar6 + 8;
+  *(int **)(param_1 + 0x14) = piVar4;
+  pQVar5 = *(QGraphicsWidget **)(param_1 + 8);
+  *(param_1 + 0x18) = 0;
+  param_1[0x20] = (QObject)0x1;
+  *(param_1 + 0x1c) = 0;
+  param_1[0x21] = (QObject)0x0;
+  param_1[0x22] = (QObject)0x0;
+  this = operator_new(0xc);
+  ConnUi::SimpleInputHandler::ConnUi__SimpleInputHandler__SimpleInputHandler(this,pQVar5);
+  connect(pQVar5,"2sceneWindowStateChanged(MSceneWindow::SceneWindowState, MSceneWindow::SceneWindowState)",param_1,"1setStyleNames()",0);
+  connect(pQVar5,"2disappeared()",param_1,"1disappeared()",0);
+  return param_1;
+}
+
+// ===== 4e1bc6d4 ConnUi::SimpleSheet::SimpleSheet()
+
+/* ConnUi::SimpleSheet::SimpleSheet() */
+
+SimpleSheet * __thiscall ConnUi::SimpleSheet::ConnUi__SimpleSheet__SimpleSheet(SimpleSheet *this)
+
+{
+  
+  iVar2 = 0x1411c + 0x4e1bc6ec;
+  MSheet::MSheet((MSheet *)this);
+  iVar2 = *(int *)@vtable for ConnUi::SimpleSheet;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x13c;
+  *(int *)(this + 0x10) = iVar2 + 0x1d8;
+  pvVar1 = operator_new(0x24);
+  FUN_4e1bc5e0(pvVar1,this);
+  *(void **)(this + 0x1c) = pvVar1;
+  MSheet::setStatusBarVisibleInSystemwide(SUB41(this,0));
+  return this;
+}
+
+// ===== 4e1bc740 ConnUi::SimpleSheet::SimpleSheet()
+
+/* ConnUi::SimpleSheet::SimpleSheet() */
+
+SimpleSheet * __thiscall ConnUi::SimpleSheet::ConnUi__SimpleSheet__SimpleSheet(SimpleSheet *this)
+
+{
+  
+  iVar2 = 0x140b0 + 0x4e1bc758;
+  MSheet::MSheet((MSheet *)this);
+  iVar2 = *(int *)@vtable for ConnUi::SimpleSheet;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x13c;
+  *(int *)(this + 0x10) = iVar2 + 0x1d8;
+  pvVar1 = operator_new(0x24);
+  FUN_4e1bc5e0(pvVar1,this);
+  *(void **)(this + 0x1c) = pvVar1;
+  MSheet::setStatusBarVisibleInSystemwide(SUB41(this,0));
+  return this;
+}
+
+// ===== 4e1bc7ac FUN_4e1bc7ac
+
+QObject * FUN_4e1bc7ac(QObject *param_1,QObject *param_2)
+
+{
+  
+  iVar3 = 0x14034;
+  QObject::QObject(param_1,param_2);
+  iVar2 = @data_rel_ro_4e1d0628;
+  iVar6 = @QString::shared_null;
+  iVar3 = iVar3 + 0x4e1bc7d4;
+  *(QObject **)(param_1 + 8) = param_2;
+  piVar4 = *(int **)(iVar3 + iVar6);
+  iVar6 = *(int *)(iVar3 + iVar2);
+  *(param_1 + 0xc) = 0;
+  *(param_1 + 0x10) = 0;
+  *(int *)param_1 = iVar6 + 8;
+  *(int **)(param_1 + 0x14) = piVar4;
+  pQVar5 = *(QGraphicsWidget **)(param_1 + 8);
+  *(param_1 + 0x18) = 0;
+  param_1[0x20] = (QObject)0x1;
+  *(param_1 + 0x1c) = 0;
+  param_1[0x21] = (QObject)0x0;
+  param_1[0x22] = (QObject)0x0;
+  this = operator_new(0xc);
+  ConnUi::SimpleInputHandler::ConnUi__SimpleInputHandler__SimpleInputHandler(this,pQVar5);
+  connect(pQVar5,"2sceneWindowStateChanged(MSceneWindow::SceneWindowState, MSceneWindow::SceneWindowState)",param_1,"1setStyleNames()",0);
+  connect(pQVar5,"2disappeared()",param_1,"1disappeared()",0);
+  return param_1;
+}
+
+// ===== 4e1bc8a0 FUN_4e1bc8a0
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+QObject * FUN_4e1bc8a0(QObject *param_1)
+
+{
+  
+  *(int *)param_1 = *(int *)&0xe28db00c + _UNK_4e1bc904 + _UNK_4e1bc900 + 8;
+  ConnUi__SimpleSheetPrivate__disappeared();
+  piVar3 = *(int **)(param_1 + 0x14);
+  QObject::~QObject(param_1);
+  return param_1;
+}
+
+// ===== 4e1bc908 ConnUi::SimpleSheetPrivate::~SimpleSheetPrivate()
+
+QObject * ConnUi__SimpleSheetPrivate__D_SimpleSheetPrivate(QObject *param_1)
+
+{
+  
+  *(int *)param_1 = *(int *)(0x13eec + 0x4e1bc91c + @data_rel_ro_4e1d0628) + 8;
+  ConnUi__SimpleSheetPrivate__disappeared();
+  piVar3 = *(int **)(param_1 + 0x14);
+  QObject::~QObject(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 4e1bc978 ConnUi::SimpleSheetPrivate::~SimpleSheetPrivate()
+
+QObject * ConnUi__SimpleSheetPrivate__D_SimpleSheetPrivate(QObject *param_1)
+
+{
+  
+  *(int *)param_1 = *(int *)(0x13e7c + 0x4e1bc98c + @data_rel_ro_4e1d0628) + 8;
+  ConnUi__SimpleSheetPrivate__disappeared();
+  piVar3 = *(int **)(param_1 + 0x14);
+  QObject::~QObject(param_1);
+  return param_1;
+}
+
+// ===== 4e1bc9e0 ConnUi::SimpleSheetPrivate::setStyleNames()
+
+void ConnUi__SimpleSheetPrivate__setStyleNames(int param_1)
+
+{
+  
+  iVar7 = "Inverted";
+  iVar6 = 0x13e04 + 0x4e1bca04;
+  uVar2 = MWidgetController::styleName();
+  local_24[0] = (Data *)QString::fromAscii_helper((iVar6 + iVar7),-1);
+  iVar3 = QString::endsWith(uVar2,local_24,1);
+  if (iVar3 == 0) {
+    pQVar8 = *(QString **)(param_1 + 0x10);
+    if (pQVar8 == (QString *)0x0) {
+      return;
+    }
+    pDVar4 = QString("CommonHeader");
+    MWidgetController::setStyleName(pQVar8);
+    if (iVar7 + -1 == 0) {
+      QString::free(pDVar4);
+      return;
+    }
+    return;
+  }
+  pQVar8 = *(QString **)(param_1 + 0x10);
+  if (pQVar8 == (QString *)0x0) {
+LAB_4e1bcaac:
+    pQVar8 = *(QString **)(param_1 + 0xc);
+  }
+  else {
+    pDVar4 = QString("CommonHeaderInverted");
+    MWidgetController::setStyleName(pQVar8);
+    if (iVar3 + -1 != 0) goto LAB_4e1bcaac;
+    QString::free(pDVar4);
+    pQVar8 = *(QString **)(param_1 + 0xc);
+  }
+  if (pQVar8 != (QString *)0x0) {
+    pDVar4 = (Data *)QString::fromAscii_helper((iVar6 + iVar7),-1);
+    MWidgetController::setStyleName(pQVar8);
+    if (iVar7 + -1 == 0) {
+      QString::free(pDVar4);
+      MSheet::centralWidget();
+      iVar7 = QMetaObject::cast(*(QObject **)@MPannableViewport::staticMetaObject);
+      goto joined_r0x4e1bcc08;
+    }
+  }
+  MSheet::centralWidget();
+  iVar7 = QMetaObject::cast(*(QObject **)@MPannableViewport::staticMetaObject);
+joined_r0x4e1bcc08:
+  if ((iVar7 != 0) && (iVar7 = MPannableViewport::positionIndicator(), iVar7 != 0)) {
+    pQVar8 = (QString *)MPannableViewport::positionIndicator();
+    pDVar4 = QString("CommonPositionIndicatorInverted");
+    MWidgetController::setStyleName(pQVar8);
+  }
+  return;
+}
+
+// ===== 4e1bcc34 FUN_4e1bcc34
+
+void FUN_4e1bcc34(int param_1)
+
+{
+  
+  if (*(int **)(param_1 + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x10) + 0x10))();
+  }
+  this = operator_new(0x1c);
+  MLabel::MLabel(this,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  *(MLabel **)(param_1 + 0x10) = this;
+  MLabel::setTextElide(SUB41(this,0));
+  MLabel::setText(*(QString **)(param_1 + 0x10));
+  ConnUi__SimpleSheetPrivate__setStyleNames(param_1);
+  if (*(int *)(param_1 + 0x18) == 0) {
+    return;
+  }
+  QGraphicsLinearLayout::insertItem(*(int *)(param_1 + 0x18),(QGraphicsLayoutItem *)0x0);
+  return;
+}
+
+// ===== 4e1bccb8 ConnUi::SimpleSheet::setTitle(QString const&)
+
+/* ConnUi::SimpleSheet::setTitle(QString const&) */
+
+void __thiscall
+ConnUi::SimpleSheet::ConnUi__SimpleSheet__setTitle(SimpleSheet *this,QString *param_1)
+
+{
+  
+  iVar3 = *(int *)(this + 0x1c);
+  QString::operator=((QString *)(iVar3 + 0x14),param_1);
+  if (*(QString **)(iVar3 + 0x10) != (QString *)0x0) {
+    MLabel::setText(*(QString **)(iVar3 + 0x10));
+    return;
+  }
+  FUN_4e1bcc34(iVar3);
+  uVar4 = *(iVar3 + 8);
+  this_00 = operator_new(0x1c);
+  MWidget::MWidget(this_00,(QGraphicsItem *)0x0);
+  pQVar2 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar2,2,0,extraout_r3,unaff_r4,unaff_r5);
+  fVar1 = @dynamic_4e1d06c8;
+  *(QGraphicsLinearLayout **)(iVar3 + 0x18) = pQVar2;
+  QGraphicsLinearLayout::setSpacing(fVar1);
+  QGraphicsLayout::setContentsMargins(@dynamic_4e1d06c8,@dynamic_4e1d06c8,@dynamic_4e1d06c8,@dynamic_4e1d06c8);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this_00);
+  if (*(int *)(iVar3 + 0x10) != 0) {
+    QGraphicsLinearLayout::insertItem(*(int *)(iVar3 + 0x18),(QGraphicsLayoutItem *)0xffffffff);
+  }
+  if (*(int *)(iVar3 + 0x1c) != 0) {
+    QGraphicsLinearLayout::insertItem(*(int *)(iVar3 + 0x18),(QGraphicsLayoutItem *)0xffffffff);
+  }
+  QGraphicsLinearLayout::insertStretch(*(int *)(iVar3 + 0x18),-1);
+  this_01 = operator_new(0x1c);
+  MPannableViewport::MPannableViewport(this_01,(QGraphicsItem *)0x0);
+  MPannableViewport::setWidget((QGraphicsWidget *)this_01);
+  (*(code *)PTR_setCentralWidget_4e1d1068)(uVar4,this_01);
+  return;
+}
+
+// ===== 4e1bccfc FUN_4e1bccfc
+
+void FUN_4e1bccfc(int param_1)
+
+{
+  
+  iVar2 = *(int *)(param_1 + 8);
+  this = operator_new(0x20);
+  if (iVar2 == 0) {
+    pQVar1 = (QGraphicsItem *)0x0;
+  }
+  else {
+    pQVar1 = (QGraphicsItem *)(iVar2 + 8);
+  }
+  MBasicSheetHeader::MBasicSheetHeader(this,pQVar1);
+  *(MBasicSheetHeader **)(param_1 + 0xc) = this;
+  ConnUi__SimpleSheetPrivate__setStyleNames(param_1);
+  (*(code *)PTR_setHeaderWidget_4e1d0940)(iVar2,*(param_1 + 0xc));
+  return;
+}
+
+// ===== 4e1bcd44 ConnUi::SimpleSheet::setProgressIndicatorVisible(bool)
+
+/* ConnUi::SimpleSheet::setProgressIndicatorVisible(bool) */
+
+void ConnUi::SimpleSheet::ConnUi__SimpleSheet__setProgressIndicatorVisible(bool param_1)
+
+{
+  
+  iVar2 = *(int *)(param_1 + 0x1c);
+  iVar1 = *(int *)(iVar2 + 0xc);
+  if (iVar1 == 0) {
+    FUN_4e1bccfc(iVar2);
+    iVar1 = *(int *)(iVar2 + 0xc);
+  }
+  (*(code *)PTR_setProgressIndicatorVisible_4e1d11a8)(iVar1);
+  return;
+}
+
+// ===== 4e1bcd84 ConnUi::SimpleSheet::setRejectLabel(QString const&)
+
+/* ConnUi::SimpleSheet::setRejectLabel(QString const&) */
+
+void ConnUi::SimpleSheet::ConnUi__SimpleSheet__setRejectLabel(QString *param_1)
+
+{
+  
+  iVar1 = *(int *)(param_1 + 0x1c);
+  iVar2 = 0x13a60 + 0x4e1bcda8;
+  if (*(int *)(iVar1 + 0xc) == 0) {
+    FUN_4e1bccfc(iVar1);
+  }
+  this = (QAction *)MBasicSheetHeader::negativeAction();
+  if (this == (QAction *)0x0) {
+    this = operator_new(8);
+    QAction::QAction(this,*(QObject **)(iVar1 + 0xc));
+    connect(this,"2triggered()",param_1,"1reject()",2);
+    MBasicSheetHeader::setNegativeAction(*(QAction **)(iVar1 + 0xc));
+  }
+  (*(code *)PTR_setText_4e1d0ec0)(this);
+  return;
+}
+
+// ===== 4e1bce34 ConnUi::SimpleSheet::setAcceptLabel(QString const&)
+
+/* ConnUi::SimpleSheet::setAcceptLabel(QString const&) */
+
+void ConnUi::SimpleSheet::ConnUi__SimpleSheet__setAcceptLabel(QString *param_1)
+
+{
+  
+  iVar1 = *(int *)(param_1 + 0x1c);
+  iVar2 = 0x139b0 + 0x4e1bce58;
+  if (*(int *)(iVar1 + 0xc) == 0) {
+    FUN_4e1bccfc(iVar1);
+  }
+  this = (QAction *)MBasicSheetHeader::positiveAction();
+  if (this == (QAction *)0x0) {
+    this = operator_new(8);
+    QAction::QAction(this,*(QObject **)(iVar1 + 0xc));
+    QAction::setEnabled(SUB41(this,0));
+    connect(this,"2triggered()",param_1,"1accept()",2);
+    MBasicSheetHeader::setPositiveAction(*(QAction **)(iVar1 + 0xc));
+  }
+  (*(code *)PTR_setText_4e1d0ec0)(this);
+  return;
+}
+

@@ -1,0 +1,109 @@
+// ===== 000450b0 ConnUi::WlanSecurity::securityFromNetworkCapability(unsigned int)
+
+/* ConnUi::WlanSecurity::securityFromNetworkCapability(unsigned int) */
+
+undefined4 ConnUi::WlanSecurity::ConnUi__WlanSecurity__securityFromNetworkCapability(uint param_1)
+
+{
+  
+  uVar1 = param_1 & 0xf0;
+  if (uVar1 == 0x80) {
+    uVar2 = 0xfff0;
+  }
+  else if (uVar1 == 0x40) {
+    uVar2 = 8;
+  }
+  else if (uVar1 == 0x20) {
+    uVar2 = 2;
+  }
+  else if (uVar1 == 0x70) {
+    uVar2 = 0x10000;
+  }
+  else if (uVar1 == 0xb0) {
+    uVar2 = 0x20000;
+  }
+  else {
+    uVar2 = 1;
+  }
+  return uVar2;
+}
+
+// ===== 00045104 ConnUi::WlanSecurity::securityFromNetworkAttrs(unsigned int)
+
+/* ConnUi::WlanSecurity::securityFromNetworkAttrs(unsigned int) */
+
+void ConnUi::WlanSecurity::ConnUi__WlanSecurity__securityFromNetworkAttrs(uint param_1)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x0001f08c. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*(code *)PTR_ConnUi__WlanSecurity__securityFromNetworkCapability_00063e74)
+            ((param_1 & 0xf000) >> 3 | (param_1 & 0x20000000) >> 0x1a | param_1 & 7 |
+             (param_1 & 0xf00) << 0x14 | (param_1 & 0x80) << 1 | (param_1 & 0x78) << 1);
+  return;
+}
+
+// ===== 00045148 ConnUi::WlanSecurity::securityFromString(QString const&)
+
+/* ConnUi::WlanSecurity::securityFromString(QString const&) */
+
+undefined4 ConnUi::WlanSecurity::ConnUi__WlanSecurity__securityFromString(QString *param_1)
+
+{
+  
+  iVar3 = 0x1e940 + 0x45160;
+  iVar1 = QString::operator==(param_1,*(QString **)@ConnUi::WLANProperties::SecurityValueWep);
+  if (iVar1 != 0) {
+    return 2;
+  }
+  iVar1 = QString::operator==(param_1,*(QString **)@ConnUi::WLANProperties::SecurityValueWpaPsk);
+  if (iVar1 != 0) {
+    return 8;
+  }
+  iVar1 = QString::operator==(param_1,*(QString **)@ConnUi::WLANProperties::SecurityValueWpaEap);
+  if (iVar1 != 0) {
+    return 0xfff0;
+  }
+  iVar1 = QString::operator==(param_1,*(QString **)@ConnUi::WLANProperties::SecurityValueWapiPsk);
+  if (iVar1 != 0) {
+    return 0x10000;
+  }
+  iVar1 = QString::operator==(param_1,*(QString **)@ConnUi::WLANProperties::SecurityValueWapiCert);
+  if (iVar1 == 0) {
+    uVar2 = 1;
+  }
+  else {
+    uVar2 = 0x20000;
+  }
+  return uVar2;
+}
+
+// ===== 00045200 ConnUi::WlanSecurity::securityFromIap(ConnUi::InternetAccessPoint const&)
+
+/* ConnUi::WlanSecurity::securityFromIap(ConnUi::InternetAccessPoint const&) */
+
+undefined4 ConnUi::WlanSecurity::ConnUi__WlanSecurity__securityFromIap(InternetAccessPoint *param_1)
+
+{
+  
+  local_1c = (Data *)QString::fromAscii_helper((0x1e884 + 0x4521c + "wlan_security"),-1);
+  ConnUi::InternetAccessPoint::property(aQStack_30);
+  if ((local_28 & 0x3fffffff) == 0) {
+    piVar3 = (int *)ConnUi::InternetAccessPoint::data();
+    iVar5 = *piVar3;
+    if (*(int *)(iVar5 + 0xc) - *(int *)(iVar5 + 8) < 5) {
+      uVar2 = 1;
+    }
+    else {
+      uVar4 = QVariant::toUInt(*(bool **)(iVar5 + *(int *)(iVar5 + 8) * 4 + 0x24));
+      uVar2 = ConnUi__WlanSecurity__securityFromNetworkAttrs(uVar4);
+    }
+  }
+  else {
+    QVariant::toString();
+    uVar2 = ConnUi__WlanSecurity__securityFromString((QString *)&local_20);
+  }
+  QVariant::~QVariant((QVariant *)aQStack_30);
+  return uVar2;
+}
+

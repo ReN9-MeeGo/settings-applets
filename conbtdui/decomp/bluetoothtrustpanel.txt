@@ -1,0 +1,362 @@
+// ===== 4e00de88 ConnUi::BluetoothTrustPanel::eventFilter(QObject*, QEvent*)
+
+/* ConnUi::BluetoothTrustPanel::eventFilter(QObject*, QEvent*) */
+
+undefined4 __thiscall
+ConnUi::BluetoothTrustPanel::ConnUi__BluetoothTrustPanel__eventFilter
+          (BluetoothTrustPanel *this,QObject *param_1,QEvent *param_2)
+
+{
+  
+  iVar3 = 0x48f98 + 0x4e00dea0;
+  sVar1 = *(short *)(param_2 + 8);
+  if ((sVar1 == 8 || sVar1 == 0xba) || (sVar1 == 0x9c || sVar1 == 0xbb)) {
+    uVar2 = 1;
+  }
+  else {
+    uVar2 = 0;
+    if (sVar1 == 0x9d) {
+      qtTrId(aQStack_14,"qtn_conn_bt_pairing_ongoing");
+      local_18 = QString::fromAscii_helper("icon-m-bluetooth",-1);
+      ConnUi::SimpleInformationBanner::show(aQStack_14,(QString *)&local_18);
+      QString::QString__D_QString((QString *)&local_18);
+      QString::QString__D_QString(aQStack_14);
+      uVar2 = 1;
+    }
+  }
+  return uVar2;
+}
+
+// ===== 4e00df34 ConnUi::BluetoothTrustPanel::setEnabled(bool)
+
+/* ConnUi::BluetoothTrustPanel::setEnabled(bool) */
+
+void __thiscall
+ConnUi::BluetoothTrustPanel::ConnUi__BluetoothTrustPanel__setEnabled
+          (BluetoothTrustPanel *this,bool param_1)
+
+{
+  if (param_1) {
+    (*(code *)PTR_removeEventFilter_4e057de8)(**(undefined4 **)(this + 0x1c),this);
+    return;
+  }
+  (*(code *)PTR_installEventFilter_4e0578ec)();
+  return;
+}
+
+// ===== 4e00df60 ConnUi::BluetoothTrustPanel::setTrusted(bool)
+
+/* ConnUi::BluetoothTrustPanel::setTrusted(bool) */
+
+void ConnUi::BluetoothTrustPanel::ConnUi__BluetoothTrustPanel__setTrusted(bool param_1)
+
+{
+  MButton::setChecked(SUB41(**(undefined4 **)(param_1 + 0x1c),0));
+  return;
+}
+
+// ===== 4e00df7c ConnUi::BluetoothTrustPanel::isTrusted() const
+
+/* ConnUi::BluetoothTrustPanel::isTrusted() const */
+
+void ConnUi::BluetoothTrustPanel::ConnUi__BluetoothTrustPanel__isTrusted(void)
+
+{
+  MButton::isChecked();
+  return;
+}
+
+// ===== 4e00df98 non-virtual thunk to ConnUi::BluetoothTrustPanel::~BluetoothTrustPanel()
+
+/* non-virtual thunk to ConnUi::BluetoothTrustPanel::~BluetoothTrustPanel() */
+
+void __thiscall
+ConnUi::BluetoothTrustPanel::non_virtual_thunk_to_ConnUi__BluetoothTrustPanel__D_BluetoothTrustPanel
+          (BluetoothTrustPanel *this)
+
+{
+  ConnUi__BluetoothTrustPanel__D_BluetoothTrustPanel(this + -0x10);
+  return;
+}
+
+// ===== 4e00dfa0 non-virtual thunk to ConnUi::BluetoothTrustPanel::~BluetoothTrustPanel()
+
+/* non-virtual thunk to ConnUi::BluetoothTrustPanel::~BluetoothTrustPanel() */
+
+void __thiscall
+ConnUi::BluetoothTrustPanel::non_virtual_thunk_to_ConnUi__BluetoothTrustPanel__D_BluetoothTrustPanel
+          (BluetoothTrustPanel *this)
+
+{
+  ConnUi__BluetoothTrustPanel__D_BluetoothTrustPanel(this + -8);
+  return;
+}
+
+// ===== 4e00dfa8 ConnUi::BluetoothTrustPanel::~BluetoothTrustPanel()
+
+/* ConnUi::BluetoothTrustPanel::~BluetoothTrustPanel() */
+
+BluetoothTrustPanel * __thiscall
+ConnUi::BluetoothTrustPanel::ConnUi__BluetoothTrustPanel__D_BluetoothTrustPanel
+          (BluetoothTrustPanel *this)
+
+{
+  
+  iVar1 = *(int *)(0x48e74 + 0x4e00dfc4 + @vtable for ConnUi::BluetoothTrustPanel);
+  *(int *)(this + 0x10) = iVar1 + 0x1bc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x120;
+  operator_delete(*(void **)(this + 0x1c));
+  MWidgetController::~MWidgetController((MWidgetController *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4e00e004 non-virtual thunk to ConnUi::BluetoothTrustPanel::~BluetoothTrustPanel()
+
+/* non-virtual thunk to ConnUi::BluetoothTrustPanel::~BluetoothTrustPanel() */
+
+void __thiscall
+ConnUi::BluetoothTrustPanel::non_virtual_thunk_to_ConnUi__BluetoothTrustPanel__D_BluetoothTrustPanel
+          (BluetoothTrustPanel *this)
+
+{
+  ConnUi__BluetoothTrustPanel__D_BluetoothTrustPanel(this + -0x10);
+  return;
+}
+
+// ===== 4e00e00c non-virtual thunk to ConnUi::BluetoothTrustPanel::~BluetoothTrustPanel()
+
+/* non-virtual thunk to ConnUi::BluetoothTrustPanel::~BluetoothTrustPanel() */
+
+void __thiscall
+ConnUi::BluetoothTrustPanel::non_virtual_thunk_to_ConnUi__BluetoothTrustPanel__D_BluetoothTrustPanel
+          (BluetoothTrustPanel *this)
+
+{
+  ConnUi__BluetoothTrustPanel__D_BluetoothTrustPanel(this + -8);
+  return;
+}
+
+// ===== 4e00e014 ConnUi::BluetoothTrustPanel::~BluetoothTrustPanel()
+
+/* ConnUi::BluetoothTrustPanel::~BluetoothTrustPanel() */
+
+BluetoothTrustPanel * __thiscall
+ConnUi::BluetoothTrustPanel::ConnUi__BluetoothTrustPanel__D_BluetoothTrustPanel
+          (BluetoothTrustPanel *this)
+
+{
+  
+  iVar1 = *(int *)(0x48e08 + 0x4e00e030 + @vtable for ConnUi::BluetoothTrustPanel);
+  *(int *)(this + 0x10) = iVar1 + 0x1bc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x120;
+  operator_delete(*(void **)(this + 0x1c));
+  MWidgetController::~MWidgetController((MWidgetController *)this);
+  return this;
+}
+
+// ===== 4e00e068 ConnUi::BluetoothTrustPanel::~BluetoothTrustPanel()
+
+/* ConnUi::BluetoothTrustPanel::~BluetoothTrustPanel() */
+
+BluetoothTrustPanel * __thiscall
+ConnUi::BluetoothTrustPanel::ConnUi__BluetoothTrustPanel__D_BluetoothTrustPanel
+          (BluetoothTrustPanel *this)
+
+{
+  
+  iVar1 = *(int *)(0x48db4 + 0x4e00e084 + @vtable for ConnUi::BluetoothTrustPanel);
+  *(int *)(this + 0x10) = iVar1 + 0x1bc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x120;
+  operator_delete(*(void **)(this + 0x1c));
+  MWidgetController::~MWidgetController((MWidgetController *)this);
+  return this;
+}
+
+// ===== 4e00e0bc FUN_4e00e0bc
+
+void FUN_4e00e0bc(void)
+
+{
+  
+  iVar5 = @QString::~QString();
+  iVar2 = 0x48d64 + 0x4e00e0d4;
+  uVar1 = QString::fromAscii_helper("FullEventBanner",-1);
+  uVar4 = *(iVar2 + iVar5);
+  uVar3 = *@data_4e0581d0;
+  iVar5 = &bss_4e058234;
+  *&bss_4e058234 = uVar1;
+  __aeabi_atexit(iVar5,uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("ShortEventBanner",-1);
+  *(iVar5 + 4) = uVar1;
+  __aeabi_atexit((iVar5 + 4),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("PrivateEventBanner",-1);
+  *(iVar5 + 8) = uVar1;
+  __aeabi_atexit((iVar5 + 8),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("InformationBanner",-1);
+  *(iVar5 + 0xc) = uVar1;
+  __aeabi_atexit((iVar5 + 0xc),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("LockScreenEventBanner",-1);
+  *(iVar5 + 0x10) = uVar1;
+  __aeabi_atexit((iVar5 + 0x10),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("SystemBanner",-1);
+  *(iVar5 + 0x14) = uVar1;
+  __aeabi_atexit((iVar5 + 0x14),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("GenericBanner",-1);
+  *(iVar5 + 0x18) = uVar1;
+  __aeabi_atexit((iVar5 + 0x18),uVar4,uVar3);
+  return;
+}
+
+// ===== 4e00e224 ConnUi::BluetoothTrustPanel::initPanel()
+
+/* ConnUi::BluetoothTrustPanel::initPanel() */
+
+void __thiscall
+ConnUi::BluetoothTrustPanel::ConnUi__BluetoothTrustPanel__initPanel(BluetoothTrustPanel *this)
+
+{
+  
+  iVar5 = 0x48bf8 + 0x4e00e240;
+  local_24 = QString("CommonPanel");
+  MWidgetController::setStyleName((QString *)this);
+  pQVar2 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar2,1,0);
+  QGraphicsLayout::setContentsMargins(@dynamic_4e056d08,@dynamic_4e056d08,@dynamic_4e056d08,@dynamic_4e056d08);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  qtTrId(&local_28,"qtn_conn_bt_authorization");
+  this_00 = operator_new(0x1c);
+  MLabel::MLabel(this_00,(QString *)&local_28,(QGraphicsItem *)0x0);
+  pDVar3 = QString("CommonSingleTitle");
+  MWidgetController::setStyleName((QString *)this_00);
+  if (this_00 != (MLabel *)0x0) {
+    this_00 = this_00 + 0x10;
+  }
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::setAlignment(pQVar2,this_00);
+  this_01 = operator_new(0x1c);
+  MButton::MButton(this_01,(QGraphicsItem *)(this + 8),(MButtonModel *)0x0);
+  **(undefined4 **)(this + 0x1c) = this_01;
+  MWidgetController::setViewType((QString *)this_01);
+  pQVar7 = (QString *)**(undefined4 **)(this + 0x1c);
+  pDVar3 = QString("CommonRightSwitch");
+  MWidgetController::setStyleName(pQVar7);
+  piVar8 = (int *)**(undefined4 **)(this + 0x1c);
+  pcVar6 = *(code **)(*piVar8 + 0xac);
+  pDVar3 = QString("BluetoothTrustedButton");
+  (*pcVar6)(piVar8);
+  MButton::setCheckable(SUB41(**(undefined4 **)(this + 0x1c),0));
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  iVar5 = **(int **)(this + 0x1c);
+  if (iVar5 != 0) {
+    iVar5 = iVar5 + 0x10;
+  }
+  QGraphicsLinearLayout::setAlignment(pQVar2,iVar5);
+  return;
+}
+
+// ===== 4e00e4e0 ConnUi::BluetoothTrustPanel::BluetoothTrustPanel(QGraphicsItem*)
+
+/* ConnUi::BluetoothTrustPanel::BluetoothTrustPanel(QGraphicsItem*) */
+
+BluetoothTrustPanel * __thiscall
+ConnUi::BluetoothTrustPanel::ConnUi__BluetoothTrustPanel__BluetoothTrustPanel
+          (BluetoothTrustPanel *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar3 = 0x48934;
+  MWidgetController::MWidgetController((MWidgetController *)this,param_1);
+  iVar3 = iVar3 + 0x4e00e504;
+  iVar2 = *(int *)@vtable for ConnUi::BluetoothTrustPanel;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x120;
+  *(int *)(this + 0x10) = iVar2 + 0x1bc;
+  puVar1 = operator_new(4);
+  *(undefined4 **)(this + 0x1c) = puVar1;
+  *puVar1 = 0;
+  ConnUi__BluetoothTrustPanel__initPanel(this);
+  connect(**(undefined4 **)(this + 0x1c),"2toggled(bool)",this,"2valueChanged()",0);
+  return this;
+}
+
+// ===== 4e00e57c ConnUi::BluetoothTrustPanel::BluetoothTrustPanel(QGraphicsItem*)
+
+/* ConnUi::BluetoothTrustPanel::BluetoothTrustPanel(QGraphicsItem*) */
+
+BluetoothTrustPanel * __thiscall
+ConnUi::BluetoothTrustPanel::ConnUi__BluetoothTrustPanel__BluetoothTrustPanel
+          (BluetoothTrustPanel *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar3 = 0x48898;
+  MWidgetController::MWidgetController((MWidgetController *)this,param_1);
+  iVar3 = iVar3 + 0x4e00e5a0;
+  iVar2 = *(int *)@vtable for ConnUi::BluetoothTrustPanel;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x120;
+  *(int *)(this + 0x10) = iVar2 + 0x1bc;
+  puVar1 = operator_new(4);
+  *(undefined4 **)(this + 0x1c) = puVar1;
+  *puVar1 = 0;
+  ConnUi__BluetoothTrustPanel__initPanel(this);
+  connect(**(undefined4 **)(this + 0x1c),"2toggled(bool)",this,"2valueChanged()",0);
+  return this;
+}
+
+// ===== 4e00e618 ConnUi::BluetoothTrustPanel::BluetoothTrustPanel(bool, QGraphicsItem*)
+
+/* ConnUi::BluetoothTrustPanel::BluetoothTrustPanel(bool, QGraphicsItem*) */
+
+BluetoothTrustPanel * __thiscall
+ConnUi::BluetoothTrustPanel::ConnUi__BluetoothTrustPanel__BluetoothTrustPanel
+          (BluetoothTrustPanel *this,bool param_1,QGraphicsItem *param_2)
+
+{
+  
+  iVar2 = 0x487f4;
+  MWidgetController::MWidgetController((MWidgetController *)this,param_2);
+  iVar2 = iVar2 + 0x4e00e644;
+  iVar3 = *(int *)@vtable for ConnUi::BluetoothTrustPanel;
+  *(int *)(this + 0x10) = iVar3 + 0x1bc;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x120;
+  puVar1 = operator_new(4);
+  *(undefined4 **)(this + 0x1c) = puVar1;
+  *puVar1 = 0;
+  ConnUi__BluetoothTrustPanel__initPanel(this);
+  MButton::setChecked(SUB41(**(undefined4 **)(this + 0x1c),0));
+  connect(**(undefined4 **)(this + 0x1c),"2toggled(bool)",this,"2valueChanged()",0);
+  return this;
+}
+
+// ===== 4e00e6cc ConnUi::BluetoothTrustPanel::BluetoothTrustPanel(bool, QGraphicsItem*)
+
+/* ConnUi::BluetoothTrustPanel::BluetoothTrustPanel(bool, QGraphicsItem*) */
+
+BluetoothTrustPanel * __thiscall
+ConnUi::BluetoothTrustPanel::ConnUi__BluetoothTrustPanel__BluetoothTrustPanel
+          (BluetoothTrustPanel *this,bool param_1,QGraphicsItem *param_2)
+
+{
+  
+  iVar2 = 0x48740;
+  MWidgetController::MWidgetController((MWidgetController *)this,param_2);
+  iVar2 = iVar2 + 0x4e00e6f8;
+  iVar3 = *(int *)@vtable for ConnUi::BluetoothTrustPanel;
+  *(int *)(this + 0x10) = iVar3 + 0x1bc;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x120;
+  puVar1 = operator_new(4);
+  *(undefined4 **)(this + 0x1c) = puVar1;
+  *puVar1 = 0;
+  ConnUi__BluetoothTrustPanel__initPanel(this);
+  MButton::setChecked(SUB41(**(undefined4 **)(this + 0x1c),0));
+  connect(**(undefined4 **)(this + 0x1c),"2toggled(bool)",this,"2valueChanged()",0);
+  return this;
+}
+

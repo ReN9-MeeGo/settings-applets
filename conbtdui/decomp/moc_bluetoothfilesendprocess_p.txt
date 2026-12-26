@@ -1,0 +1,104 @@
+// ===== 4e03f958 ConnUi::BluetoothFileSendProcessPrivate::metaObject() const
+
+/* ConnUi::BluetoothFileSendProcessPrivate::metaObject() const */
+
+int __thiscall
+ConnUi::BluetoothFileSendProcessPrivate::ConnUi__BluetoothFileSendProcessPrivate__metaObject
+          (BluetoothFileSendProcessPrivate *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x174c8 + 0x4e03f970 + @ConnUi::BluetoothFileSendProcessPrivate::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e03f998 ConnUi::BluetoothFileSendProcessPrivate::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::BluetoothFileSendProcessPrivate::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::BluetoothFileSendProcessPrivate::ConnUi__BluetoothFileSendProcessPrivate__qt_metacall
+          (BluetoothFileSendProcessPrivate *this,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar2 = QObject::qt_metacall();
+  if ((-1 < iVar2) && (param_2 == 0)) {
+    switch(iVar2) {
+    case 0:
+      iVar2 = iVar2 + -10;
+      uVar1 = ConnUi__BluetoothFileSendProcessPrivate__start(this);
+      if ((undefined1 *)*param_4 != (undefined1 *)0x0) {
+        *(undefined1 *)*param_4 = uVar1;
+      }
+      break;
+    case 1:
+      iVar2 = iVar2 + -10;
+      ConnUi__BluetoothFileSendProcessPrivate__cancel(this);
+      break;
+    case 2:
+      iVar2 = iVar2 + -10;
+      ConnUi__BluetoothFileSendProcessPrivate__authorizationRequested
+                ((QString *)this,(QString *)param_4[1],(QString *)param_4[2],
+                 *(ulonglong *)param_4[4],*(int *)param_4[5]);
+      break;
+    case 3:
+      iVar2 = iVar2 + -10;
+      ConnUi__BluetoothFileSendProcessPrivate__progress
+                ((QString *)this,*(ulonglong *)param_4[2],*(ulonglong *)param_4[3]);
+      break;
+    case 4:
+      ConnUi__BluetoothFileSendProcessPrivate__complete(this,(QString *)param_4[1]);
+      iVar2 = iVar2 + -10;
+      break;
+    case 5:
+      iVar2 = iVar2 + -10;
+      ConnUi__BluetoothFileSendProcessPrivate__error
+                (this,(QString *)param_4[1],(QString *)param_4[2]);
+      break;
+    case 6:
+      iVar2 = iVar2 + -10;
+      ConnUi__BluetoothFileSendProcessPrivate__trackerCanceled(this);
+      break;
+    case 7:
+      iVar2 = iVar2 + -10;
+      ConnUi__BluetoothFileSendProcessPrivate__callFinished((QDBusPendingCallWatcher *)this);
+      break;
+    case 8:
+      ConnUi__BluetoothFileSendProcessPrivate__removeTemporaryFiles(this);
+    default:
+      iVar2 = iVar2 + -10;
+      break;
+    case 9:
+      ConnUi__BluetoothFileSendProcessPrivate__obexClientServiceUnregistered
+                (this,(QString *)param_4[1]);
+      iVar2 = iVar2 + -10;
+    }
+  }
+  return iVar2;
+}
+
+// ===== 4e03fb00 ConnUi::BluetoothFileSendProcessPrivate::qt_metacast(char const*)
+
+/* ConnUi::BluetoothFileSendProcessPrivate::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::BluetoothFileSendProcessPrivate::ConnUi__BluetoothFileSendProcessPrivate__qt_metacast
+          (BluetoothFileSendProcessPrivate *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x17320 + 0x4e03fb18 + "ConnUi::BluetoothFileSendProcessPrivate"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e057aa8)(this,param_1);
+  return;
+}
+

@@ -1,0 +1,320 @@
+// ===== 4e039bac FUN_4e039bac
+
+void FUN_4e039bac(void)
+
+{
+  
+  iVar1 = &bss_4e058304;
+  iVar4 = 0x1d274 + 0x4e039bc4;
+  pMVar5 = (MWidgetCreatorBase *)&bss_4e058304;
+  MWidgetCreatorBase::MWidgetCreatorBase(pMVar5,"BluetoothCodePanel","libconbtdui",0);
+  iVar2 = @data_4e0581d0;
+  uVar3 = *(@MWidgetNullCreator<ConnUi::BluetoothCodePanel>::~MWidgetNullCreator());
+  *(int *)(iVar4 + iVar1) = *(int *)@vtable for MWidgetNullCreator<ConnUi::BluetoothCodePanel> + 8;
+  __aeabi_atexit(pMVar5,uVar3,*(iVar4 + iVar2));
+  return;
+}
+
+// ===== 4e039c28 ConnUi::BluetoothCodePanel::BluetoothCodePanel(unsigned int)
+
+/* ConnUi::BluetoothCodePanel::BluetoothCodePanel(unsigned int) */
+
+BluetoothCodePanel * __thiscall
+ConnUi::BluetoothCodePanel::ConnUi__BluetoothCodePanel__BluetoothCodePanel
+          (BluetoothCodePanel *this,uint param_1)
+
+{
+  
+  iVar14 = 0x1d1f0 + 0x4e039c48;
+  MWidgetController::MWidgetController((MWidgetController *)this,(QGraphicsItem *)0x0);
+  iVar9 = *(int *)@vtable for ConnUi::BluetoothCodePanel;
+  *(int *)(this + 0x10) = iVar9 + 0x1bc;
+  *(int *)this = iVar9 + 8;
+  *(int *)(this + 8) = iVar9 + 0x120;
+  MLocale::MLocale(aMStack_68,(QObject *)0x0);
+  QByteArray::number((uint)&local_34,param_1);
+  QByteArray::leftJustified((int)&local_38,(char)&local_34,true);
+  puVar3 = QByteArray::insert((int)&local_38,'\x03');
+  piVar4 = (int *)*puVar3;
+  *local_38 = iVar9 + -1;
+  local_3c = *(Data **)@QString::shared_null;
+  QString::fromUtf8(&local_40,piVar4[3]);
+  puVar10 = *(undefined2 **)(local_40 + 0xc);
+  puVar8 = puVar10 + *(int *)(local_40 + 8);
+  if (puVar10 != puVar8) {
+    do {
+      local_2c = *puVar10;
+      iVar9 = QChar::isDigit();
+      if (iVar9 == 0) {
+        QString::append(&local_3c,local_2c);
+      }
+      else {
+        QChar::digitValue();
+        MLocale::formatNumber((int)&local_44);
+        pDVar2 = local_44;
+        puVar13 = *(undefined2 **)(local_44 + 0xc);
+        puVar12 = puVar13 + *(int *)(local_44 + 8);
+        if (puVar13 != puVar12) {
+          local_30 = *puVar13;
+          iVar9 = QChar::isDigit();
+          if (iVar9 != 0) {
+            QString::append(&local_3c,local_30);
+          }
+          puVar11 = puVar13 + 1;
+          if (puVar11 != puVar12) {
+            if (((int)puVar12 + (-2 - (int)puVar13) & 3U) >> 1 != 0) {
+              local_30 = puVar13[1];
+              iVar9 = QChar::isDigit();
+              if (iVar9 == 0) goto joined_r0x4e039ee8;
+              QString::append(&local_3c,local_30);
+              goto joined_r0x4e039ee8;
+            }
+            do {
+              while( true ) {
+                local_30 = *puVar11;
+                iVar9 = QChar::isDigit();
+                if (iVar9 != 0) {
+                  QString::append(&local_3c,local_30);
+                }
+                local_30 = puVar11[1];
+                iVar9 = QChar::isDigit();
+                if (iVar9 == 0) break;
+                QString::append(&local_3c,local_30);
+                puVar13 = puVar11;
+joined_r0x4e039ee8:
+                puVar11 = puVar13 + 2;
+                if (puVar11 == puVar12) goto LAB_4e039f54;
+              }
+              puVar11 = puVar11 + 2;
+            } while (puVar11 != puVar12);
+          }
+        }
+LAB_4e039f54:
+      }
+      puVar10 = puVar10 + 1;
+    } while (puVar10 != puVar8);
+  }
+  do {
+    local_88 = (QString *)&local_3c;
+    iVar9 = *(int *)local_40;
+    bVar1 = (bool)hasExclusiveAccess(local_40);
+  } while (!bVar1);
+  QString::insert(local_88,0,0x202a);
+  QString::append(local_88,0x202c);
+  qtTrId(&local_48,"qtn_conn_bt_passcode_info");
+  pMVar5 = operator_new(0x1c);
+  MLabel::MLabel(pMVar5,(QString *)&local_48,(QGraphicsItem *)0x0);
+  local_4c = QString("CommonBodyText");
+  MWidgetController::setStyleName((QString *)pMVar5);
+  iVar9 = "CommonSingleTitle";
+  local_50 = 1;
+  MLabel::setAlignment(pMVar5);
+  MLabel::setWordWrap(SUB41(pMVar5,0));
+  pMVar5 = operator_new(0x1c);
+  MLabel::MLabel(pMVar5,local_88,(QGraphicsItem *)0x0);
+  local_54 = (Data *)QString::fromAscii_helper((iVar14 + iVar9),-1);
+  MWidgetController::setStyleName((QString *)pMVar5);
+  iVar9 = "CommonPanel";
+  local_58 = 0x84;
+  MLabel::setAlignment(pMVar5);
+  pQVar6 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar6,2,0);
+  QGraphicsLayout::setContentsMargins(@dynamic_4e056d08,@dynamic_4e056d08,@dynamic_4e056d08,@dynamic_4e056d08);
+  QGraphicsLinearLayout::setSpacing(@dynamic_4e056d08);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  this_00 = operator_new(0x1c);
+  MWidgetController::MWidgetController(this_00,(QGraphicsItem *)0x0);
+  local_5c = (Data *)QString::fromAscii_helper((iVar14 + iVar9),-1);
+  MWidgetController::setStyleName((QString *)this_00);
+  pQVar7 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar7,2,0);
+  QGraphicsLayout::setContentsMargins(@dynamic_4e056d08,@dynamic_4e056d08,@dynamic_4e056d08,@dynamic_4e056d08);
+  QGraphicsLinearLayout::setSpacing(@dynamic_4e056d08);
+  QGraphicsLinearLayout::insertItem((int)pQVar7,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this_00);
+  QGraphicsLinearLayout::insertItem((int)pQVar6,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem((int)pQVar6,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  MLocale::~MLocale(aMStack_68);
+  return this;
+}
+
+// ===== 4e03a2fc ConnUi::BluetoothCodePanel::BluetoothCodePanel(unsigned int)
+
+/* ConnUi::BluetoothCodePanel::BluetoothCodePanel(unsigned int) */
+
+BluetoothCodePanel * __thiscall
+ConnUi::BluetoothCodePanel::ConnUi__BluetoothCodePanel__BluetoothCodePanel
+          (BluetoothCodePanel *this,uint param_1)
+
+{
+  
+  iVar14 = 0x1cb1c + 0x4e03a31c;
+  MWidgetController::MWidgetController((MWidgetController *)this,(QGraphicsItem *)0x0);
+  iVar9 = *(int *)@vtable for ConnUi::BluetoothCodePanel;
+  *(int *)(this + 0x10) = iVar9 + 0x1bc;
+  *(int *)this = iVar9 + 8;
+  *(int *)(this + 8) = iVar9 + 0x120;
+  MLocale::MLocale(aMStack_68,(QObject *)0x0);
+  QByteArray::number((uint)&local_34,param_1);
+  QByteArray::leftJustified((int)&local_38,(char)&local_34,true);
+  puVar3 = QByteArray::insert((int)&local_38,'\x03');
+  piVar4 = (int *)*puVar3;
+  *local_38 = iVar9 + -1;
+  local_3c = *(Data **)@QString::shared_null;
+  QString::fromUtf8(&local_40,piVar4[3]);
+  puVar10 = *(undefined2 **)(local_40 + 0xc);
+  puVar8 = puVar10 + *(int *)(local_40 + 8);
+  if (puVar10 != puVar8) {
+    do {
+      local_2c = *puVar10;
+      iVar9 = QChar::isDigit();
+      if (iVar9 == 0) {
+        QString::append(&local_3c,local_2c);
+      }
+      else {
+        QChar::digitValue();
+        MLocale::formatNumber((int)&local_44);
+        pDVar2 = local_44;
+        puVar13 = *(undefined2 **)(local_44 + 0xc);
+        puVar12 = puVar13 + *(int *)(local_44 + 8);
+        if (puVar13 != puVar12) {
+          local_30 = *puVar13;
+          iVar9 = QChar::isDigit();
+          if (iVar9 != 0) {
+            QString::append(&local_3c,local_30);
+          }
+          puVar11 = puVar13 + 1;
+          if (puVar11 != puVar12) {
+            if (((int)puVar12 + (-2 - (int)puVar13) & 3U) >> 1 != 0) {
+              local_30 = puVar13[1];
+              iVar9 = QChar::isDigit();
+              if (iVar9 == 0) goto joined_r0x4e03a5bc;
+              QString::append(&local_3c,local_30);
+              goto joined_r0x4e03a5bc;
+            }
+            do {
+              while( true ) {
+                local_30 = *puVar11;
+                iVar9 = QChar::isDigit();
+                if (iVar9 != 0) {
+                  QString::append(&local_3c,local_30);
+                }
+                local_30 = puVar11[1];
+                iVar9 = QChar::isDigit();
+                if (iVar9 == 0) break;
+                QString::append(&local_3c,local_30);
+                puVar13 = puVar11;
+joined_r0x4e03a5bc:
+                puVar11 = puVar13 + 2;
+                if (puVar11 == puVar12) goto LAB_4e03a628;
+              }
+              puVar11 = puVar11 + 2;
+            } while (puVar11 != puVar12);
+          }
+        }
+LAB_4e03a628:
+      }
+      puVar10 = puVar10 + 1;
+    } while (puVar10 != puVar8);
+  }
+  do {
+    local_88 = (QString *)&local_3c;
+    iVar9 = *(int *)local_40;
+    bVar1 = (bool)hasExclusiveAccess(local_40);
+  } while (!bVar1);
+  QString::insert(local_88,0,0x202a);
+  QString::append(local_88,0x202c);
+  qtTrId(&local_48,"qtn_conn_bt_passcode_info");
+  pMVar5 = operator_new(0x1c);
+  MLabel::MLabel(pMVar5,(QString *)&local_48,(QGraphicsItem *)0x0);
+  local_4c = QString("CommonBodyText");
+  MWidgetController::setStyleName((QString *)pMVar5);
+  iVar9 = "CommonSingleTitle";
+  local_50 = 1;
+  MLabel::setAlignment(pMVar5);
+  MLabel::setWordWrap(SUB41(pMVar5,0));
+  pMVar5 = operator_new(0x1c);
+  MLabel::MLabel(pMVar5,local_88,(QGraphicsItem *)0x0);
+  local_54 = (Data *)QString::fromAscii_helper((iVar14 + iVar9),-1);
+  MWidgetController::setStyleName((QString *)pMVar5);
+  iVar9 = "CommonPanel";
+  local_58 = 0x84;
+  MLabel::setAlignment(pMVar5);
+  pQVar6 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar6,2,0);
+  QGraphicsLayout::setContentsMargins(@dynamic_4e056d08,@dynamic_4e056d08,@dynamic_4e056d08,@dynamic_4e056d08);
+  QGraphicsLinearLayout::setSpacing(@dynamic_4e056d08);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  this_00 = operator_new(0x1c);
+  MWidgetController::MWidgetController(this_00,(QGraphicsItem *)0x0);
+  local_5c = (Data *)QString::fromAscii_helper((iVar14 + iVar9),-1);
+  MWidgetController::setStyleName((QString *)this_00);
+  pQVar7 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar7,2,0);
+  QGraphicsLayout::setContentsMargins(@dynamic_4e056d08,@dynamic_4e056d08,@dynamic_4e056d08,@dynamic_4e056d08);
+  QGraphicsLinearLayout::setSpacing(@dynamic_4e056d08);
+  QGraphicsLinearLayout::insertItem((int)pQVar7,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this_00);
+  QGraphicsLinearLayout::insertItem((int)pQVar6,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem((int)pQVar6,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  MLocale::~MLocale(aMStack_68);
+  return this;
+}
+
+// ===== 4e03a9d0 MWidgetNullCreator<ConnUi::BluetoothCodePanel>::create() const
+
+/* MWidgetNullCreator<ConnUi::BluetoothCodePanel>::create() const */
+
+undefined4
+MWidgetNullCreator<ConnUi::BluetoothCodePanel>::
+MWidgetNullCreator_ConnUi__BluetoothCodePanel___create(void)
+
+{
+  return 0;
+}
+
+// ===== 4e03a9e8 MWidgetNullCreator<ConnUi::BluetoothCodePanel>::metaObject() const
+
+/* MWidgetNullCreator<ConnUi::BluetoothCodePanel>::metaObject() const */
+
+undefined4
+MWidgetNullCreator<ConnUi::BluetoothCodePanel>::
+MWidgetNullCreator_ConnUi__BluetoothCodePanel___metaObject(void)
+
+{
+  return *(0x1c440 + 0x4e03a9f8 + @ConnUi::BluetoothCodePanel::staticMetaObject);
+}
+
+// ===== 4e03aa14 MWidgetNullCreator<ConnUi::BluetoothCodePanel>::~MWidgetNullCreator()
+
+/* MWidgetNullCreator<ConnUi::BluetoothCodePanel>::~MWidgetNullCreator() */
+
+MWidgetNullCreator<ConnUi::BluetoothCodePanel> * __thiscall
+MWidgetNullCreator<ConnUi::BluetoothCodePanel>::
+MWidgetNullCreator_ConnUi__BluetoothCodePanel___D_MWidgetNullCreator
+          (MWidgetNullCreator<ConnUi::BluetoothCodePanel> *this)
+
+{
+  *(int *)this = *(int *)(0x1c410 + 0x4e03aa28 + @vtable for MWidgetNullCreator<ConnUi::BluetoothCodePanel>) + 8;
+  MWidgetCreatorBase::~MWidgetCreatorBase((MWidgetCreatorBase *)this);
+  return this;
+}
+
+// ===== 4e03aa4c MWidgetNullCreator<ConnUi::BluetoothCodePanel>::~MWidgetNullCreator()
+
+/* MWidgetNullCreator<ConnUi::BluetoothCodePanel>::~MWidgetNullCreator() */
+
+MWidgetNullCreator<ConnUi::BluetoothCodePanel> * __thiscall
+MWidgetNullCreator<ConnUi::BluetoothCodePanel>::
+MWidgetNullCreator_ConnUi__BluetoothCodePanel___D_MWidgetNullCreator
+          (MWidgetNullCreator<ConnUi::BluetoothCodePanel> *this)
+
+{
+  *(int *)this = *(int *)(0x1c3d8 + 0x4e03aa60 + @vtable for MWidgetNullCreator<ConnUi::BluetoothCodePanel>) + 8;
+  MWidgetCreatorBase::~MWidgetCreatorBase((MWidgetCreatorBase *)this);
+  operator_delete(this);
+  return this;
+}
+

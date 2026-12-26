@@ -1,0 +1,236 @@
+// ===== 0000a740 ConnUi::BluetoothWidget::showDeviceListPage()
+
+/* ConnUi::BluetoothWidget::showDeviceListPage() */
+
+void __thiscall
+ConnUi::BluetoothWidget::ConnUi__BluetoothWidget__showDeviceListPage(BluetoothWidget *this)
+
+{
+  (*(code *)PTR_changeWidget_00017b7c)(this,2);
+  return;
+}
+
+// ===== 0000a758 ConnUi::BluetoothWidget::showMyDeviceSettingsPage()
+
+/* ConnUi::BluetoothWidget::showMyDeviceSettingsPage() */
+
+void __thiscall
+ConnUi::BluetoothWidget::ConnUi__BluetoothWidget__showMyDeviceSettingsPage(BluetoothWidget *this)
+
+{
+  
+  iVar1 = 54060;
+  piVar2 = (int *)BluetoothApplet::ConnUi__BluetoothApplet__myDeviceSettingsWindow
+                            (*(BluetoothApplet **)(this + 0x20));
+  if (piVar2 == (int *)0x0) {
+    qWarning((iVar1 + 0xa774 + "BluetoothWidget: Unable to create MyDeviceSettingsWindow"));
+    return;
+  }
+  (**(code **)(*piVar2 + 0x114))(piVar2,1);
+  return;
+}
+
+// ===== 0000a7a4 ConnUi::BluetoothWidget::title() const
+
+/* ConnUi::BluetoothWidget::title() const */
+
+BluetoothWidget * __thiscall
+ConnUi::BluetoothWidget::ConnUi__BluetoothWidget__title(BluetoothWidget *this)
+
+{
+  qtTrId(this,53988 + 0xa7bc + "qtn_conn_bluetooth");
+  return this;
+}
+
+// ===== 0000a7d8 ConnUi::BluetoothWidget::initWidget(ConnUi::BluetoothAdapter*)
+
+/* ConnUi::BluetoothWidget::initWidget(ConnUi::BluetoothAdapter*) */
+
+void __thiscall
+ConnUi::BluetoothWidget::ConnUi__BluetoothWidget__initWidget
+          (BluetoothWidget *this,BluetoothAdapter *param_1)
+
+{
+  
+  iVar4 = 53924 + 0xa7fc;
+  qtTrId(&local_24,"qtn_conn_bluetooth");
+  this_00 = operator_new(0x20);
+  ConnUi::HeaderPanel::HeaderPanel(this_00,(QString *)&local_24,(QGraphicsItem *)0x0);
+  this_01 = operator_new(0x20);
+  iVar3 = "1showDeviceListPage()";
+  ConnUi::BluetoothSettingsView::BluetoothSettingsView(this_01,param_1,(QGraphicsItem *)0x0);
+  connect(this_01,"2myDeviceSelected()",this,"1showMyDeviceSettingsPage()",0);
+  connect(this_01,"2deviceListSelected()",this,iVar4 + iVar3,0);
+  this_02 = operator_new(0x1c);
+  MWidget::MWidget(this_02,(QGraphicsItem *)0x0);
+  pQVar2 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar2,2,0);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this_02);
+  QGraphicsLayout::setContentsMargins(@dynamic_17978,@dynamic_17978,@dynamic_17978,@dynamic_17978);
+  QGraphicsLinearLayout::setSpacing(@dynamic_17978);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  pQVar2 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar2,2,this + 0x10);
+  QGraphicsLayout::setContentsMargins(@dynamic_17978,@dynamic_17978,@dynamic_17978,@dynamic_17978);
+  QGraphicsLinearLayout::setSpacing(@dynamic_17978);
+  this_03 = operator_new(0x20);
+  ConnUi::DialogHelperWidget::DialogHelperWidget(this_03,this_02,(QGraphicsItem *)0x0);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertStretch((int)pQVar2,-1);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  return;
+}
+
+// ===== 0000a9e4 non-virtual thunk to ConnUi::BluetoothWidget::~BluetoothWidget()
+
+/* non-virtual thunk to ConnUi::BluetoothWidget::~BluetoothWidget() */
+
+void __thiscall
+ConnUi::BluetoothWidget::non_virtual_thunk_to_ConnUi__BluetoothWidget__D_BluetoothWidget
+          (BluetoothWidget *this)
+
+{
+  ConnUi__BluetoothWidget__D_BluetoothWidget(this + -0x10);
+  return;
+}
+
+// ===== 0000a9ec non-virtual thunk to ConnUi::BluetoothWidget::~BluetoothWidget()
+
+/* non-virtual thunk to ConnUi::BluetoothWidget::~BluetoothWidget() */
+
+void __thiscall
+ConnUi::BluetoothWidget::non_virtual_thunk_to_ConnUi__BluetoothWidget__D_BluetoothWidget
+          (BluetoothWidget *this)
+
+{
+  ConnUi__BluetoothWidget__D_BluetoothWidget(this + -8);
+  return;
+}
+
+// ===== 0000a9f4 ConnUi::BluetoothWidget::~BluetoothWidget()
+
+/* ConnUi::BluetoothWidget::~BluetoothWidget() */
+
+BluetoothWidget * __thiscall
+ConnUi::BluetoothWidget::ConnUi__BluetoothWidget__D_BluetoothWidget(BluetoothWidget *this)
+
+{
+  
+  iVar1 = *(int *)(53396 + 0xaa0c + @vtable for ConnUi::BluetoothWidget);
+  *(int *)(this + 0x10) = iVar1 + 0x1a8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x10c;
+  DcpWidget::~DcpWidget((DcpWidget *)this);
+  return this;
+}
+
+// ===== 0000aa3c ConnUi::BluetoothWidget::~BluetoothWidget()
+
+/* ConnUi::BluetoothWidget::~BluetoothWidget() */
+
+BluetoothWidget * __thiscall
+ConnUi::BluetoothWidget::ConnUi__BluetoothWidget__D_BluetoothWidget(BluetoothWidget *this)
+
+{
+  
+  iVar1 = *(int *)(53324 + 0xaa54 + @vtable for ConnUi::BluetoothWidget);
+  *(int *)(this + 0x10) = iVar1 + 0x1a8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x10c;
+  DcpWidget::~DcpWidget((DcpWidget *)this);
+  return this;
+}
+
+// ===== 0000aa84 non-virtual thunk to ConnUi::BluetoothWidget::~BluetoothWidget()
+
+/* non-virtual thunk to ConnUi::BluetoothWidget::~BluetoothWidget() */
+
+void __thiscall
+ConnUi::BluetoothWidget::non_virtual_thunk_to_ConnUi__BluetoothWidget__D_BluetoothWidget
+          (BluetoothWidget *this)
+
+{
+  ConnUi__BluetoothWidget__D_BluetoothWidget(this + -0x10);
+  return;
+}
+
+// ===== 0000aa8c non-virtual thunk to ConnUi::BluetoothWidget::~BluetoothWidget()
+
+/* non-virtual thunk to ConnUi::BluetoothWidget::~BluetoothWidget() */
+
+void __thiscall
+ConnUi::BluetoothWidget::non_virtual_thunk_to_ConnUi__BluetoothWidget__D_BluetoothWidget
+          (BluetoothWidget *this)
+
+{
+  ConnUi__BluetoothWidget__D_BluetoothWidget(this + -8);
+  return;
+}
+
+// ===== 0000aa94 ConnUi::BluetoothWidget::~BluetoothWidget()
+
+/* ConnUi::BluetoothWidget::~BluetoothWidget() */
+
+BluetoothWidget * __thiscall
+ConnUi::BluetoothWidget::ConnUi__BluetoothWidget__D_BluetoothWidget(BluetoothWidget *this)
+
+{
+  
+  iVar1 = *(int *)(53236 + 0xaaac + @vtable for ConnUi::BluetoothWidget);
+  *(int *)(this + 0x10) = iVar1 + 0x1a8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x10c;
+  DcpWidget::~DcpWidget((DcpWidget *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0000aae4 ConnUi::BluetoothWidget::BluetoothWidget(ConnUi::BluetoothApplet*, ConnUi::BluetoothAdapter*, QGraphicsWidget*)
+
+/* ConnUi::BluetoothWidget::BluetoothWidget(ConnUi::BluetoothApplet*, ConnUi::BluetoothAdapter*,
+   QGraphicsWidget*) */
+
+BluetoothWidget * __thiscall
+ConnUi::BluetoothWidget::ConnUi__BluetoothWidget__BluetoothWidget
+          (BluetoothWidget *this,BluetoothApplet *param_1,BluetoothAdapter *param_2,
+          QGraphicsWidget *param_3)
+
+{
+  
+  iVar2 = 53136;
+  DcpWidget::DcpWidget((DcpWidget *)this,param_3);
+  iVar1 = @vtable for ConnUi::BluetoothWidget;
+  *(BluetoothApplet **)(this + 0x20) = param_1;
+  iVar2 = *(int *)(iVar2 + 0xab10 + iVar1);
+  *(int *)(this + 0x10) = iVar2 + 0x1a8;
+  *(int *)(this + 8) = iVar2 + 0x10c;
+  *(int *)this = iVar2 + 8;
+  ConnUi__BluetoothWidget__initWidget(this,param_2);
+  return this;
+}
+
+// ===== 0000ab48 ConnUi::BluetoothWidget::BluetoothWidget(ConnUi::BluetoothApplet*, ConnUi::BluetoothAdapter*, QGraphicsWidget*)
+
+/* ConnUi::BluetoothWidget::BluetoothWidget(ConnUi::BluetoothApplet*, ConnUi::BluetoothAdapter*,
+   QGraphicsWidget*) */
+
+BluetoothWidget * __thiscall
+ConnUi::BluetoothWidget::ConnUi__BluetoothWidget__BluetoothWidget
+          (BluetoothWidget *this,BluetoothApplet *param_1,BluetoothAdapter *param_2,
+          QGraphicsWidget *param_3)
+
+{
+  
+  iVar2 = 53036;
+  DcpWidget::DcpWidget((DcpWidget *)this,param_3);
+  iVar1 = @vtable for ConnUi::BluetoothWidget;
+  *(BluetoothApplet **)(this + 0x20) = param_1;
+  iVar2 = *(int *)(iVar2 + 0xab74 + iVar1);
+  *(int *)(this + 0x10) = iVar2 + 0x1a8;
+  *(int *)(this + 8) = iVar2 + 0x10c;
+  *(int *)this = iVar2 + 8;
+  ConnUi__BluetoothWidget__initWidget(this,param_2);
+  return this;
+}
+

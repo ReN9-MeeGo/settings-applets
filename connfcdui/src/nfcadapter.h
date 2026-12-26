@@ -14,7 +14,7 @@ class NfcAgent;
 class NfcAdapter : public QObject    // sizeof 0xc
 {
     Q_OBJECT
-    Q_PROPERTY(bool powered READ powered WRITE setPowered)
+    Q_PROPERTY(bool powered READ isPowered WRITE setPowered)
 
 public:
     explicit NfcAdapter(QObject *);
@@ -34,14 +34,14 @@ public slots:
     void cancelHandoverRequest(const QString &carrier);
 
 public:
-    void isPowered() const;    // ?
+    bool isPowered() const;
     void unregisterAgent(NfcAgent *);    // ?
     void registerAgent(NfcAgent *);    // ?
     void setPowered(bool);
     void defaultAdapter();    // ?
     void setConfirmationEnabled(bool);
-    void isConfirmationEnabled() const;    // ?
-    void isValid() const;    // ?
+    bool isConfirmationEnabled() const;
+    bool isValid() const;
 
 private:
     // members: see notes

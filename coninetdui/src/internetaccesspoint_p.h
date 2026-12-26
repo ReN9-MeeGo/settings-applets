@@ -21,13 +21,13 @@ public:
     virtual ~InternetAccessPointPrivate();
 
 public:
-    void isAutoConnect() const;    // ?
-    void isKnown() const;    // ?
+    bool isAutoConnect() const;
+    bool isKnown() const;
     void name() const;    // ?
     void type() const;    // ?
     void priority() const;    // ?
     void property(const QString &) const;    // ?
-    void operator==(const InternetAccessPointPrivate &) const;    // ?
+    bool operator==(const InternetAccessPointPrivate &) const;
     void disconnect();    // ?
     void connect();    // ?
     void properties() const;    // ?

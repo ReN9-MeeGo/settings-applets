@@ -1,0 +1,725 @@
+// ===== 0001345c SettingsInterface::~SettingsInterface()
+
+/* SettingsInterface::~SettingsInterface() */
+
+SettingsInterface * __thiscall
+SettingsInterface::SettingsInterface__D_SettingsInterface(SettingsInterface *this)
+
+{
+  *(int *)this = *(int *)(0x20ce0 + 0x13470 + @vtable for SettingsInterface) + 8;
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0001349c SettingsInterface::~SettingsInterface()
+
+/* SettingsInterface::~SettingsInterface() */
+
+SettingsInterface * __thiscall
+SettingsInterface::SettingsInterface__D_SettingsInterface(SettingsInterface *this)
+
+{
+  *(int *)this = *(int *)(0x20ca0 + 0x134b0 + @vtable for SettingsInterface) + 8;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 000134d4 SettingsInterface::~SettingsInterface()
+
+/* SettingsInterface::~SettingsInterface() */
+
+SettingsInterface * __thiscall
+SettingsInterface::SettingsInterface__D_SettingsInterface(SettingsInterface *this)
+
+{
+  *(int *)this = *(int *)(0x20c68 + 0x134e8 + @vtable for SettingsInterface) + 8;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 0001350c FUN_0001350c
+
+void FUN_0001350c(void)
+
+{
+  
+  iVar1 = @SettingsInterface::dbusService;
+  iVar4 = 0x20c2c + 0x13524;
+  uVar2 = QString::fromAscii_helper("com.nokia.positioningd.settings",-1);
+  puVar3 = *(undefined4 **)(iVar4 + iVar1);
+  uVar6 = *(@QString::~QString());
+  uVar5 = *@data_34758;
+  *puVar3 = uVar2;
+  __aeabi_atexit(puVar3,uVar6,uVar5);
+  uVar2 = QString::fromAscii_helper("/com/nokia/positioningd/settings",-1);
+  puVar3 = *(undefined4 **)@SettingsInterface::dbusPath;
+  *puVar3 = uVar2;
+  __aeabi_atexit(puVar3,uVar6,uVar5);
+  uVar2 = QString::fromAscii_helper("com.nokia.location.settings",-1);
+  puVar3 = *(undefined4 **)@SettingsInterface::dbusIface;
+  *puVar3 = uVar2;
+  __aeabi_atexit(puVar3,uVar6,uVar5);
+  return;
+}
+
+// ===== 000135d8 SettingsInterface::settingsChanged(QString)
+
+/* SettingsInterface::settingsChanged(QString) */
+
+void __thiscall
+SettingsInterface::SettingsInterface__settingsChanged(SettingsInterface *this,undefined4 *param_2)
+
+{
+  
+  local_14 = (Data *)*param_2;
+  SettingsInterface__valueChanged(this,&local_14);
+  return;
+}
+
+// ===== 00013650 SettingsInterface::getValue(QString)
+
+/* SettingsInterface::getValue(QString) */
+
+QVariant *
+SettingsInterface::SettingsInterface__getValue(QVariant *param_1,int param_2,QString *param_3)
+
+{
+  QDBusReply<QVariant> aQStack_e8 [4];
+  
+  iVar4 = 0x20ae0 + 0x13670;
+  pQVar6 = *(QVariant **)(param_2 + 8);
+  local_2c[0] = QString("getSetting");
+  QVariant::QVariant(aQStack_58,param_3);
+  local_60 = 0x80000000;
+  local_70 = 0x80000000;
+  local_c8[0] = 0;
+  local_80 = 0x80000000;
+  local_90 = 0x80000000;
+  local_b0 = 0x80000000;
+  local_c0 = 0x80000000;
+  local_68[0] = 0;
+  local_78[0] = 0;
+  local_88[0] = 0;
+  local_98[0] = 0;
+  local_a8[0] = 0;
+  local_b8[0] = 0;
+  local_a0 = 0x80000000;
+  QDBusAbstractInterface::call
+            (aQStack_30,pQVar6,(QVariant *)local_2c,aQStack_58,(QVariant *)local_68,
+             (QVariant *)local_78,(QVariant *)local_88,(QVariant *)local_98,(QVariant *)local_a8);
+  QDBusReply<QVariant>::QDBusReply_QVariant___QDBusReply(aQStack_e8,(QDBusMessage *)aQStack_30);
+  QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_30);
+  QVariant::~QVariant((QVariant *)local_c8);
+  QVariant::~QVariant((QVariant *)local_b8);
+  QVariant::~QVariant((QVariant *)local_a8);
+  QVariant::~QVariant((QVariant *)local_98);
+  QVariant::~QVariant((QVariant *)local_88);
+  QVariant::~QVariant((QVariant *)local_78);
+  QVariant::~QVariant((QVariant *)local_68);
+  QVariant::~QVariant(aQStack_58);
+  iVar8 = QDBusError::isValid();
+  if (iVar8 == 0) {
+    QVariant::QVariant(param_1,aQStack_d8);
+  }
+  else {
+    pQVar3 = operator_new(0x18);
+    local_3c = 2;
+    QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+    piVar7 = *(int **)@QString::shared_null;
+    *(int **)(pQVar3 + 8) = piVar7;
+    iVar8 = "Failed to read settings:";
+    pQVar3[0x15] = (QTextStream)0x1;
+    *(pQVar3 + 0xc) = 1;
+    *(pQVar3 + 0x10) = 1;
+    pQVar3[0x14] = (QTextStream)0x1;
+    local_34 = pQVar3;
+    QString::fromAscii(&local_40,iVar4 + iVar8);
+    QTextStream::operator<<(pQVar3,(QString *)&local_40);
+    if (iVar4 + -1 == 0) {
+      QString::free(local_40);
+      QVar1 = local_34[0x14];
+    }
+    else {
+      QVar1 = local_34[0x14];
+    }
+    if (QVar1 != (QTextStream)0x0) {
+      QTextStream::operator<<(local_34,' ');
+    }
+    QDBusError::message();
+    pQVar3 = (QTextStream *)QTextStream::operator<<(local_34,'\"');
+    pQVar3 = (QTextStream *)QTextStream::operator<<(pQVar3,(QString *)&local_38);
+    QTextStream::operator<<(pQVar3,'\"');
+    if (local_34[0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(local_34,' ');
+    }
+    if (iVar4 + -1 == 0) {
+      QString::free(local_38);
+      iVar4 = *(int *)(local_34 + 0xc) + -1;
+      *(int *)(local_34 + 0xc) = iVar4;
+    }
+    else {
+      iVar4 = *(int *)(local_34 + 0xc) + -1;
+      *(int *)(local_34 + 0xc) = iVar4;
+    }
+    if (iVar4 == 0) {
+      if (local_34[0x15] != (QTextStream)0x0) {
+        uVar5 = *(local_34 + 0x10);
+        QString::toLocal8Bit();
+        if ((*local_44 != 1) || (piVar7 = (int *)local_44[3], piVar7 != local_44 + 4)) {
+          QByteArray::realloc((int)&local_44);
+          piVar7 = (int *)local_44[3];
+        }
+        qt_message_output(uVar5,piVar7);
+      }
+      pQVar3 = local_34;
+      if (local_34 != (QTextStream *)0x0) {
+        piVar7 = *(int **)(local_34 + 8);
+        QTextStream::~QTextStream(pQVar3);
+        operator_delete(pQVar3);
+      }
+    }
+    QVariant::QVariant(param_1,0);
+  }
+  QVariant::~QVariant(aQStack_d8);
+  return param_1;
+}
+
+// ===== 00013d94 SettingsInterface::setValue(QString, QVariant)
+
+/* SettingsInterface::setValue(QString, QVariant) */
+
+undefined4 __thiscall
+SettingsInterface::SettingsInterface__setValue
+          (SettingsInterface *this,QString *param_2,QVariant *param_3)
+
+{
+  
+  iVar9 = 0x203a0 + 0x13db0;
+  pQVar6 = *(QVariant **)(this + 8);
+  local_30 = QString("setSetting");
+  QVariant::QVariant(aQStack_78,param_2);
+  QVariant::QVariant(aQStack_58,param_3);
+  iVar3 = @QMetaTypeId<QDBusVariant>::qt_metatype_id()::metatype_id;
+  if (**(int **)(@QMetaTypeId<QDBusVariant>::qt_metatype_id()::metatype_id) == 0) {
+    uVar7 = QMetaType::registerType
+                      ("QDBusVariant",
+                       *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusVariant>(QDBusVariant*)),
+                       *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusVariant>(QDBusVariant const*)));
+    **(undefined4 **)(iVar9 + iVar3) = uVar7;
+  }
+  QVariant::QVariant(aQStack_68,**(int **)(iVar9 + iVar3),aQStack_58,0);
+  local_80 = 0x80000000;
+  local_90 = 0x80000000;
+  local_d8[0] = 0;
+  local_a0 = 0x80000000;
+  local_b0 = 0x80000000;
+  local_c0 = 0x80000000;
+  local_88[0] = 0;
+  local_98[0] = 0;
+  local_a8[0] = 0;
+  local_b8[0] = 0;
+  local_c8[0] = 0;
+  local_d0 = 0x80000000;
+  QDBusAbstractInterface::call
+            (aQStack_34,pQVar6,(QVariant *)&local_30,aQStack_78,aQStack_68,(QVariant *)local_88,
+             (QVariant *)local_98,(QVariant *)local_a8,(QVariant *)local_b8);
+  QDBusError::QDBusError(aQStack_fc,(DBusError *)0x0);
+  QVariant::QVariant(aQStack_e8,1,(void *)0x0);
+  qDBusReplyFill((QDBusMessage *)aQStack_34,aQStack_fc,aQStack_e8);
+  iVar3 = QVariant::userType();
+  if (iVar3 == 1) {
+    pcVar5 = QVariant::constData();
+    local_ec = *pcVar5;
+  }
+  else {
+    iVar3 = (**(code **)(**(int **)@QVariant::handler + 0x18))(aQStack_e8,1,local_29,0);
+    local_ec = '\0';
+    if (iVar3 != 0) {
+      local_ec = local_29[0];
+    }
+  }
+  QVariant::~QVariant(aQStack_e8);
+  QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_34);
+  QVariant::~QVariant((QVariant *)local_d8);
+  QVariant::~QVariant((QVariant *)local_c8);
+  QVariant::~QVariant((QVariant *)local_b8);
+  QVariant::~QVariant((QVariant *)local_a8);
+  QVariant::~QVariant((QVariant *)local_98);
+  QVariant::~QVariant((QVariant *)local_88);
+  QVariant::~QVariant(aQStack_68);
+  QVariant::~QVariant(aQStack_58);
+  QVariant::~QVariant(aQStack_78);
+  iVar3 = QDBusError::isValid();
+  if ((iVar3 == 0) && (local_ec != '\0')) {
+    uVar7 = 1;
+  }
+  else {
+    pQVar4 = operator_new(0x18);
+    local_40 = 2;
+    QTextStream::QTextStream(pQVar4,pQVar4 + 8);
+    piVar8 = *(int **)@QString::shared_null;
+    *(int **)(pQVar4 + 8) = piVar8;
+    iVar3 = "Error saving settings:";
+    pQVar4[0x15] = (QTextStream)0x1;
+    *(pQVar4 + 0xc) = 1;
+    pQVar4[0x14] = (QTextStream)0x1;
+    *(pQVar4 + 0x10) = 0;
+    local_38 = pQVar4;
+    QString::fromAscii(&local_44,iVar9 + iVar3);
+    QTextStream::operator<<(pQVar4,(QString *)&local_44);
+    if (iVar3 + -1 == 0) {
+      QString::free(local_44);
+      QVar1 = local_38[0x14];
+    }
+    else {
+      QVar1 = local_38[0x14];
+    }
+    if (QVar1 != (QTextStream)0x0) {
+      QTextStream::operator<<(local_38,' ');
+    }
+    QDBusError::message();
+    pQVar4 = (QTextStream *)QTextStream::operator<<(local_38,'\"');
+    pQVar4 = (QTextStream *)QTextStream::operator<<(pQVar4,(QString *)&local_3c);
+    QTextStream::operator<<(pQVar4,'\"');
+    if (local_38[0x14] != (QTextStream)0x0) {
+      QTextStream::operator<<(local_38,' ');
+    }
+    if (iVar3 + -1 == 0) {
+      QString::free(local_3c);
+      iVar3 = *(int *)(local_38 + 0xc) + -1;
+      *(int *)(local_38 + 0xc) = iVar3;
+    }
+    else {
+      iVar3 = *(int *)(local_38 + 0xc) + -1;
+      *(int *)(local_38 + 0xc) = iVar3;
+    }
+    if (iVar3 == 0) {
+      if (local_38[0x15] != (QTextStream)0x0) {
+        uVar7 = *(local_38 + 0x10);
+        QString::toLocal8Bit();
+        if ((*local_48 != 1) || (piVar8 = (int *)local_48[3], piVar8 != local_48 + 4)) {
+          QByteArray::realloc((int)&local_48);
+          piVar8 = (int *)local_48[3];
+        }
+        qt_message_output(uVar7,piVar8);
+      }
+      pQVar4 = local_38;
+      if (local_38 != (QTextStream *)0x0) {
+        piVar8 = *(int **)(local_38 + 8);
+        QTextStream::~QTextStream(pQVar4);
+        uVar7 = 0;
+        operator_delete(pQVar4);
+        goto LAB_000141e8;
+      }
+    }
+    uVar7 = 0;
+  }
+LAB_000141e8:
+  return uVar7;
+}
+
+// ===== 000145c8 SettingsInterface::SettingsInterface()
+
+/* SettingsInterface::SettingsInterface() */
+
+SettingsInterface * __thiscall
+SettingsInterface::SettingsInterface__SettingsInterface(SettingsInterface *this)
+
+{
+  
+  iVar7 = 0x1fb60;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar7 = iVar7 + 0x145f0;
+  *(int *)this = *(int *)@vtable for SettingsInterface + 8;
+  QDBusConnection::sessionBus();
+  iVar4 = QDBusConnection::isConnected();
+  QDBusConnection::~QDBusConnection(aQStack_2c);
+  if (iVar4 == 0) {
+    pQVar5 = operator_new(0x18);
+    local_44 = 2;
+    QTextStream::QTextStream(pQVar5,pQVar5 + 8);
+    piVar9 = *(int **)@QString::shared_null;
+    *(int **)(pQVar5 + 8) = piVar9;
+    iVar4 = "Could not connect to session bus!";
+    pQVar5[0x15] = (QTextStream)0x1;
+    *(pQVar5 + 0xc) = 1;
+    *(pQVar5 + 0x10) = 1;
+    pQVar5[0x14] = (QTextStream)0x1;
+    local_30 = pQVar5;
+    QString::fromAscii(&local_48,iVar4);
+    QTextStream::operator<<(pQVar5,(QString *)&local_48);
+    if (iVar4 + -1 == 0) {
+      QString::free(local_48);
+      if (local_30[0x14] == (QTextStream)0x0) goto LAB_000146cc;
+LAB_00014950:
+      QTextStream::operator<<(local_30,' ');
+      iVar4 = *(int *)(local_30 + 0xc) + -1;
+      *(int *)(local_30 + 0xc) = iVar4;
+    }
+    else {
+      if (local_30[0x14] != (QTextStream)0x0) goto LAB_00014950;
+LAB_000146cc:
+      iVar4 = *(int *)(local_30 + 0xc) + -1;
+      *(int *)(local_30 + 0xc) = iVar4;
+    }
+    if (iVar4 == 0) {
+      if (local_30[0x15] != (QTextStream)0x0) {
+        uVar8 = *(local_30 + 0x10);
+        QString::toLocal8Bit();
+        if ((*local_4c != 1) || (piVar9 = (int *)local_4c[3], piVar9 != local_4c + 4)) {
+          QByteArray::realloc((int)&local_4c);
+          piVar9 = (int *)local_4c[3];
+        }
+        qt_message_output(uVar8,piVar9);
+      }
+      pQVar5 = local_30;
+      if (local_30 != (QTextStream *)0x0) {
+        piVar9 = *(int **)(local_30 + 8);
+        QTextStream::~QTextStream(pQVar5);
+        operator_delete(pQVar5);
+      }
+    }
+  }
+  QDBusConnection::sessionBus();
+  this_00 = operator_new(8);
+  iVar3 = @SettingsInterface::dbusIface;
+  iVar2 = @SettingsInterface::dbusPath;
+  iVar4 = @SettingsInterface::dbusService;
+  QDBusInterface::QDBusInterface
+            (this_00,*(QString **)@SettingsInterface::dbusService,*(QString **)@SettingsInterface::dbusPath,
+             *(QString **)@SettingsInterface::dbusIface,aQStack_34,(QObject *)0x0);
+  *(QDBusInterface **)(this + 8) = this_00;
+  QDBusConnection::~QDBusConnection(aQStack_34);
+  iVar6 = QDBusAbstractInterface::isValid();
+  if (iVar6 != 0) goto LAB_00014888;
+  pQVar5 = operator_new(0x18);
+  local_50 = 2;
+  QTextStream::QTextStream(pQVar5,pQVar5 + 8);
+  piVar9 = *(int **)@QString::shared_null;
+  *(int **)(pQVar5 + 8) = piVar9;
+  iVar6 = "Could not connect to positioningd dbus interface!";
+  pQVar5[0x15] = (QTextStream)0x1;
+  *(pQVar5 + 0xc) = 1;
+  *(pQVar5 + 0x10) = 1;
+  pQVar5[0x14] = (QTextStream)0x1;
+  local_38 = pQVar5;
+  QString::fromAscii(&local_54,iVar7 + iVar6);
+  QTextStream::operator<<(pQVar5,(QString *)&local_54);
+  if (iVar6 + -1 == 0) {
+    QString::free(local_54);
+    if (local_38[0x14] == (QTextStream)0x0) goto LAB_0001482c;
+LAB_00014914:
+    QTextStream::operator<<(local_38,' ');
+    iVar6 = *(int *)(local_38 + 0xc) + -1;
+    *(int *)(local_38 + 0xc) = iVar6;
+  }
+  else {
+    if (local_38[0x14] != (QTextStream)0x0) goto LAB_00014914;
+LAB_0001482c:
+    iVar6 = *(int *)(local_38 + 0xc) + -1;
+    *(int *)(local_38 + 0xc) = iVar6;
+  }
+  if (iVar6 == 0) {
+    if (local_38[0x15] != (QTextStream)0x0) {
+      uVar8 = *(local_38 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_58 != 1) || (piVar9 = (int *)local_58[3], piVar9 != local_58 + 4)) {
+        QByteArray::realloc((int)&local_58);
+        piVar9 = (int *)local_58[3];
+      }
+      qt_message_output(uVar8,piVar9);
+    }
+    pQVar5 = local_38;
+    if (local_38 != (QTextStream *)0x0) {
+      piVar9 = *(int **)(local_38 + 8);
+      QTextStream::~QTextStream(pQVar5);
+      operator_delete(pQVar5);
+    }
+  }
+LAB_00014888:
+  QDBusConnection::sessionBus();
+  local_40 = QString("valueChanged");
+  QDBusConnection::connect
+            (aQStack_3c,*(QString **)(iVar7 + iVar4),*(QString **)(iVar7 + iVar2),
+             *(QString **)(iVar7 + iVar3),(QObject *)&local_40,this);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_3c);
+  return this;
+}
+
+// ===== 00014c70 SettingsInterface::SettingsInterface()
+
+/* SettingsInterface::SettingsInterface() */
+
+SettingsInterface * __thiscall
+SettingsInterface::SettingsInterface__SettingsInterface(SettingsInterface *this)
+
+{
+  
+  iVar7 = 0x1f4b8;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar7 = iVar7 + 0x14c98;
+  *(int *)this = *(int *)@vtable for SettingsInterface + 8;
+  QDBusConnection::sessionBus();
+  iVar4 = QDBusConnection::isConnected();
+  QDBusConnection::~QDBusConnection(aQStack_2c);
+  if (iVar4 == 0) {
+    pQVar5 = operator_new(0x18);
+    local_44 = 2;
+    QTextStream::QTextStream(pQVar5,pQVar5 + 8);
+    piVar9 = *(int **)@QString::shared_null;
+    *(int **)(pQVar5 + 8) = piVar9;
+    iVar4 = "Could not connect to session bus!";
+    pQVar5[0x15] = (QTextStream)0x1;
+    *(pQVar5 + 0xc) = 1;
+    *(pQVar5 + 0x10) = 1;
+    pQVar5[0x14] = (QTextStream)0x1;
+    local_30 = pQVar5;
+    QString::fromAscii(&local_48,iVar4);
+    QTextStream::operator<<(pQVar5,(QString *)&local_48);
+    if (iVar4 + -1 == 0) {
+      QString::free(local_48);
+      if (local_30[0x14] == (QTextStream)0x0) goto LAB_00014d74;
+LAB_00014ff8:
+      QTextStream::operator<<(local_30,' ');
+      iVar4 = *(int *)(local_30 + 0xc) + -1;
+      *(int *)(local_30 + 0xc) = iVar4;
+    }
+    else {
+      if (local_30[0x14] != (QTextStream)0x0) goto LAB_00014ff8;
+LAB_00014d74:
+      iVar4 = *(int *)(local_30 + 0xc) + -1;
+      *(int *)(local_30 + 0xc) = iVar4;
+    }
+    if (iVar4 == 0) {
+      if (local_30[0x15] != (QTextStream)0x0) {
+        uVar8 = *(local_30 + 0x10);
+        QString::toLocal8Bit();
+        if ((*local_4c != 1) || (piVar9 = (int *)local_4c[3], piVar9 != local_4c + 4)) {
+          QByteArray::realloc((int)&local_4c);
+          piVar9 = (int *)local_4c[3];
+        }
+        qt_message_output(uVar8,piVar9);
+      }
+      pQVar5 = local_30;
+      if (local_30 != (QTextStream *)0x0) {
+        piVar9 = *(int **)(local_30 + 8);
+        QTextStream::~QTextStream(pQVar5);
+        operator_delete(pQVar5);
+      }
+    }
+  }
+  QDBusConnection::sessionBus();
+  this_00 = operator_new(8);
+  iVar3 = @SettingsInterface::dbusIface;
+  iVar2 = @SettingsInterface::dbusPath;
+  iVar4 = @SettingsInterface::dbusService;
+  QDBusInterface::QDBusInterface
+            (this_00,*(QString **)@SettingsInterface::dbusService,*(QString **)@SettingsInterface::dbusPath,
+             *(QString **)@SettingsInterface::dbusIface,aQStack_34,(QObject *)0x0);
+  *(QDBusInterface **)(this + 8) = this_00;
+  QDBusConnection::~QDBusConnection(aQStack_34);
+  iVar6 = QDBusAbstractInterface::isValid();
+  if (iVar6 != 0) goto LAB_00014f30;
+  pQVar5 = operator_new(0x18);
+  local_50 = 2;
+  QTextStream::QTextStream(pQVar5,pQVar5 + 8);
+  piVar9 = *(int **)@QString::shared_null;
+  *(int **)(pQVar5 + 8) = piVar9;
+  iVar6 = "Could not connect to positioningd dbus interface!";
+  pQVar5[0x15] = (QTextStream)0x1;
+  *(pQVar5 + 0xc) = 1;
+  *(pQVar5 + 0x10) = 1;
+  pQVar5[0x14] = (QTextStream)0x1;
+  local_38 = pQVar5;
+  QString::fromAscii(&local_54,iVar7 + iVar6);
+  QTextStream::operator<<(pQVar5,(QString *)&local_54);
+  if (iVar6 + -1 == 0) {
+    QString::free(local_54);
+    if (local_38[0x14] == (QTextStream)0x0) goto LAB_00014ed4;
+LAB_00014fbc:
+    QTextStream::operator<<(local_38,' ');
+    iVar6 = *(int *)(local_38 + 0xc) + -1;
+    *(int *)(local_38 + 0xc) = iVar6;
+  }
+  else {
+    if (local_38[0x14] != (QTextStream)0x0) goto LAB_00014fbc;
+LAB_00014ed4:
+    iVar6 = *(int *)(local_38 + 0xc) + -1;
+    *(int *)(local_38 + 0xc) = iVar6;
+  }
+  if (iVar6 == 0) {
+    if (local_38[0x15] != (QTextStream)0x0) {
+      uVar8 = *(local_38 + 0x10);
+      QString::toLocal8Bit();
+      if ((*local_58 != 1) || (piVar9 = (int *)local_58[3], piVar9 != local_58 + 4)) {
+        QByteArray::realloc((int)&local_58);
+        piVar9 = (int *)local_58[3];
+      }
+      qt_message_output(uVar8,piVar9);
+    }
+    pQVar5 = local_38;
+    if (local_38 != (QTextStream *)0x0) {
+      piVar9 = *(int **)(local_38 + 8);
+      QTextStream::~QTextStream(pQVar5);
+      operator_delete(pQVar5);
+    }
+  }
+LAB_00014f30:
+  QDBusConnection::sessionBus();
+  local_40 = QString("valueChanged");
+  QDBusConnection::connect
+            (aQStack_3c,*(QString **)(iVar7 + iVar4),*(QString **)(iVar7 + iVar2),
+             *(QString **)(iVar7 + iVar3),(QObject *)&local_40,this);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_3c);
+  return this;
+}
+
+// ===== 00015318 QMetaTypeId<QDBusVariant>::qt_metatype_id()
+
+/* QMetaTypeId<QDBusVariant>::qt_metatype_id() */
+
+undefined4 QMetaTypeId<QDBusVariant>::QMetaTypeId_QDBusVariant___qt_metatype_id(void)
+
+{
+  
+  iVar1 = @QMetaTypeId<QDBusVariant>::qt_metatype_id()::metatype_id;
+  iVar3 = 0x1ee20 + 0x15330;
+  piVar4 = *(int **)(@QMetaTypeId<QDBusVariant>::qt_metatype_id()::metatype_id);
+  if (*piVar4 == 0) {
+    iVar2 = QMetaType::registerType
+                      ("QDBusVariant",
+                       *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusVariant>(QDBusVariant*)),
+                       *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusVariant>(QDBusVariant const*)));
+    *piVar4 = iVar2;
+  }
+  return **(undefined4 **)(iVar3 + iVar1);
+}
+
+// ===== 0001537c void* qMetaTypeConstructHelper<QDBusVariant>(QDBusVariant const*)
+
+/* void* qMetaTypeConstructHelper<QDBusVariant>(QDBusVariant const*) */
+
+void * void__qMetaTypeConstructHelper_QDBusVariant_(QDBusVariant *param_1)
+
+{
+  
+  if (param_1 == (QDBusVariant *)0x0) {
+    puVar1 = operator_new(0x10);
+    *puVar1 = 0;
+    puVar1[2] = puVar1[2] & 0xc0000000;
+    *(undefined1 *)((int)puVar1 + 0xb) = 0x80;
+    return puVar1;
+  }
+  this = operator_new(0x10);
+  QVariant::QVariant(this,(QVariant *)param_1);
+  return this;
+}
+
+// ===== 000153f0 void qMetaTypeDeleteHelper<QDBusVariant>(QDBusVariant*)
+
+/* void qMetaTypeDeleteHelper<QDBusVariant>(QDBusVariant*) */
+
+void void_qMetaTypeDeleteHelper_QDBusVariant_(QDBusVariant *param_1)
+
+{
+  if (param_1 == (QDBusVariant *)0x0) {
+    return;
+  }
+  QVariant::~QVariant((QVariant *)param_1);
+  operator_delete(param_1);
+  return;
+}
+
+// ===== 00015410 QDBusError::~QDBusError()
+
+/* QDBusError::~QDBusError() */
+
+QDBusError * __thiscall QDBusError::QDBusError__D_QDBusError(QDBusError *this)
+
+{
+  
+  piVar3 = *(int **)(this + 8);
+  piVar3 = *(int **)(this + 4);
+  return this;
+}
+
+// ===== 0001548c QDBusReply<QVariant>::QDBusReply(QDBusMessage const&)
+
+/* QDBusReply<QVariant>::QDBusReply(QDBusMessage const&) */
+
+QDBusReply<QVariant> * __thiscall
+QDBusReply<QVariant>::QDBusReply_QVariant___QDBusReply
+          (QDBusReply<QVariant> *this,QDBusMessage *param_1)
+
+{
+  
+  iVar1 = @QMetaTypeId<QDBusVariant>::qt_metatype_id()::metatype_id;
+  iVar5 = 0x1eca4 + 0x154ac;
+  QDBusError::QDBusError((QDBusError *)this,(DBusError *)0x0);
+  piVar4 = *(int **)(iVar5 + iVar1);
+  *(this + 0x10) = 0;
+  *(uint *)(this + 0x18) = *(uint *)(this + 0x18) & 0xc0000000;
+  this[0x1b] = (QDBusReply<QVariant>)0x80;
+  if (*piVar4 == 0) {
+    uVar2 = QMetaType::registerType
+                      ("QDBusVariant",
+                       *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusVariant>(QDBusVariant*)),
+                       *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusVariant>(QDBusVariant const*)));
+    **(undefined4 **)(iVar5 + iVar1) = uVar2;
+  }
+  QVariant::QVariant(aQStack_30,**(int **)(iVar5 + iVar1),(void *)0x0);
+  qDBusReplyFill(param_1,(QDBusError *)this,aQStack_30);
+  if (**(int **)(iVar5 + iVar1) == 0) {
+    uVar2 = QMetaType::registerType
+                      ("QDBusVariant",
+                       *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusVariant>(QDBusVariant*)),
+                       *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusVariant>(QDBusVariant const*)));
+    **(undefined4 **)(iVar5 + iVar1) = uVar2;
+  }
+  iVar6 = **(int **)(iVar5 + iVar1);
+  iVar1 = QVariant::userType();
+  if (iVar1 == iVar6) {
+    pQVar3 = (QVariant *)QVariant::constData();
+    QVariant::QVariant((QVariant *)local_50,pQVar3);
+  }
+  else {
+    if (iVar6 < 0x100) {
+      local_38 = 0x80000000;
+      local_40[0] = 0;
+      iVar1 = (**(code **)(**(int **)@QVariant::handler + 0x18))
+                        (aQStack_30,iVar6,(QVariant *)local_40,0);
+      if (iVar1 != 0) {
+        QVariant::QVariant((QVariant *)local_50,(QVariant *)local_40);
+        QVariant::~QVariant((QVariant *)local_40);
+        goto LAB_00015568;
+      }
+      QVariant::~QVariant((QVariant *)local_40);
+    }
+    local_48 = 0x80000000;
+    local_50[0] = 0;
+  }
+LAB_00015568:
+  QVariant::QVariant(aQStack_60,(QVariant *)local_50);
+  QVariant::operator=((QVariant *)(this + 0x10),aQStack_60);
+  QVariant::~QVariant(aQStack_60);
+  QVariant::~QVariant((QVariant *)local_50);
+  QVariant::~QVariant(aQStack_30);
+  return this;
+}
+
+// ===== 00015718 QDBusReply<QVariant>::~QDBusReply()
+
+/* QDBusReply<QVariant>::~QDBusReply() */
+
+QDBusReply<QVariant> * __thiscall
+QDBusReply<QVariant>::QDBusReply_QVariant___D_QDBusReply(QDBusReply<QVariant> *this)
+
+{
+  
+  QVariant::~QVariant((QVariant *)(this + 0x10));
+  piVar3 = *(int **)(this + 8);
+  piVar3 = *(int **)(this + 4);
+  return this;
+}
+

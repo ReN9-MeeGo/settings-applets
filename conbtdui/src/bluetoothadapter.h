@@ -3,6 +3,7 @@
 
 // Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
 
+#include "bluetoothdevice.h"
 #include <QObject>
 #include <QString>
 
@@ -14,12 +15,12 @@ class BluetoothDevice;
 class BluetoothAdapter : public QObject    // sizeof 0xc
 {
     Q_OBJECT
-    Q_PROPERTY(bool discoverable READ discoverable WRITE setDiscoverable)
-    Q_PROPERTY(bool powered READ powered WRITE setPowered)
-    Q_PROPERTY(bool discovering READ discovering)
+    Q_PROPERTY(bool discoverable READ isDiscoverable WRITE setDiscoverable)
+    Q_PROPERTY(bool powered READ isPowered WRITE setPowered)
+    Q_PROPERTY(bool discovering READ isDiscovering)
     Q_PROPERTY(QString address READ address)
     Q_PROPERTY(QString name READ name WRITE setName)
-    Q_PROPERTY(bool discoverableSync READ discoverableSync WRITE setDiscoverableSync)
+    Q_PROPERTY(bool discoverableSync READ isDiscoverableSync WRITE setDiscoverableSync)
 
 public:
     explicit BluetoothAdapter(QObject *);
@@ -47,10 +48,10 @@ public slots:
 public:
     void setPowered(bool);
     void deviceForAddress(const QString &) const;    // ?
-    void isDiscoverable() const;    // ?
+    bool isDiscoverable() const;
     void setDiscoverable(bool);
-    void isPowered() const;    // ?
-    void isDiscovering() const;    // ?
+    bool isPowered() const;
+    bool isDiscovering() const;
     QString address() const;
     QString name() const;
     void classOfDevice() const;    // ?
@@ -62,9 +63,9 @@ public:
     void releaseSession();    // ?
     void registerAgent(const BluetoothAgent &);    // ?
     void requestSession();    // ?
-    void isValid() const;    // ?
+    bool isValid() const;
     void setDiscoverableSync(bool);
-    void isDiscoverableSync() const;    // ?
+    bool isDiscoverableSync() const;
 
 private:
     // members: see notes

@@ -14,12 +14,12 @@ class BluetoothTransferTracker : public QObject    // sizeof 0xc
     Q_OBJECT
     Q_PROPERTY(QStringList files READ files)
     Q_PROPERTY(QString targetName READ targetName WRITE setTargetName)
-    // moc: enum Type { Download = 0, Upload = 1 }
-    // moc: enum State { Pending = 0, Active = 1, Done = 2 }
+    Q_ENUMS(Type)
+    Q_ENUMS(State)
 
 public:
-    enum State { State_0 };    // values unknown
-    enum Type { Type_0 };    // values unknown
+    enum Type { Download = 0, Upload = 1 };
+    enum State { Pending = 0, Active = 1, Done = 2 };
 
 public:
     BluetoothTransferTracker(BluetoothTransferTracker::Type, QObject *);

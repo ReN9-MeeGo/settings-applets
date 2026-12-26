@@ -1,0 +1,236 @@
+// ===== 4e03d500 ConnUi::BluetoothFileSendProcess::metaObject() const
+
+/* ConnUi::BluetoothFileSendProcess::metaObject() const */
+
+int __thiscall
+ConnUi::BluetoothFileSendProcess::ConnUi__BluetoothFileSendProcess__metaObject
+          (BluetoothFileSendProcess *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x19920 + 0x4e03d518 + @ConnUi::BluetoothFileSendProcess::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e03d540 ConnUi::BluetoothFileSendProcess::error(QString const&)
+
+/* ConnUi::BluetoothFileSendProcess::error(QString const&) */
+
+void __thiscall
+ConnUi::BluetoothFileSendProcess::ConnUi__BluetoothFileSendProcess__error
+          (BluetoothFileSendProcess *this,QString *param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x198d8 + 0x4e03d560 + @ConnUi::BluetoothFileSendProcess::staticMetaObject),2,&local_10
+            );
+  return;
+}
+
+// ===== 4e03d584 ConnUi::BluetoothFileSendProcess::finished()
+
+/* ConnUi::BluetoothFileSendProcess::finished() */
+
+void __thiscall
+ConnUi::BluetoothFileSendProcess::ConnUi__BluetoothFileSendProcess__finished
+          (BluetoothFileSendProcess *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1989c + 0x4e03d59c + @ConnUi::BluetoothFileSendProcess::staticMetaObject),1,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e03d5b8 ConnUi::BluetoothFileSendProcess::progress()
+
+/* ConnUi::BluetoothFileSendProcess::progress() */
+
+void __thiscall
+ConnUi::BluetoothFileSendProcess::ConnUi__BluetoothFileSendProcess__progress
+          (BluetoothFileSendProcess *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x19868 + 0x4e03d5d0 + @ConnUi::BluetoothFileSendProcess::staticMetaObject),0,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e03d5ec ConnUi::BluetoothFileSendProcess::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::BluetoothFileSendProcess::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::BluetoothFileSendProcess::ConnUi__BluetoothFileSendProcess__qt_metacall
+          (BluetoothFileSendProcess *this,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  QList<QString> *this_00;
+  
+  iVar3 = QObject::qt_metacall();
+  if (iVar3 < 0) {
+    return iVar3;
+  }
+  if (param_2 == 0) {
+    switch(iVar3) {
+    case 0:
+      ConnUi__BluetoothFileSendProcess__progress(this);
+      return iVar3 + -5;
+    case 1:
+      ConnUi__BluetoothFileSendProcess__finished(this);
+      return iVar3 + -5;
+    case 2:
+      ConnUi__BluetoothFileSendProcess__error(this,(QString *)param_4[1]);
+      return iVar3 + -5;
+    case 3:
+      uVar2 = ConnUi__BluetoothFileSendProcess__start(this);
+      if ((undefined1 *)*param_4 != (undefined1 *)0x0) {
+        *(undefined1 *)*param_4 = uVar2;
+      }
+      break;
+    case 4:
+      ConnUi__BluetoothFileSendProcess__cancel(this);
+      return iVar3 + -5;
+    }
+    return iVar3 + -5;
+  }
+  if (param_2 != 1) {
+    if (param_2 == 2) {
+      if (iVar3 == 1) {
+        ConnUi__BluetoothFileSendProcess__setDestination(this,(BluetoothDevice *)*param_4);
+        return -7;
+      }
+    }
+    else if ((((param_2 != 3) && (param_2 != 4)) && (param_2 != 5)) &&
+            (((param_2 != 6 && (param_2 != 7)) && (param_2 != 8)))) {
+      return iVar3;
+    }
+    goto switchD_4e03d8a0_default;
+  }
+  this_00 = (QList<QString> *)*param_4;
+  switch(iVar3) {
+  case 0:
+    ConnUi__BluetoothFileSendProcess__fileNames();
+    pDVar12 = local_2c[0];
+    pDVar5 = *(Data **)this_00;
+    if (*(Data **)this_00 != local_2c[0]) {
+      piVar4 = *(int **)this_00;
+      if (iVar13 + -1 == 0) {
+        QList<QString>::QList_QString___free(this_00,*(Data **)this_00);
+      }
+      *(Data **)this_00 = pDVar12;
+      if (((byte)pDVar12[0x10] & 1) == 0) {
+        iVar11 = *(int *)(pDVar12 + 8);
+        pDVar5 = (Data *)QListData::detach((int)this_00);
+        iVar13 = *(int *)this_00;
+        iVar9 = iVar13 + *(int *)(iVar13 + 8) * 4;
+        puVar6 = (iVar9 + 0x14);
+        puVar10 = (iVar13 + *(int *)(iVar13 + 0xc) * 4 + 0x14);
+        if (puVar6 != puVar10) {
+          pDVar12 = pDVar12 + iVar11 * 4 + 0x14;
+          if (puVar6 != 0x0) {
+            piVar4 = *(int **)pDVar12;
+            *puVar6 = piVar4;
+          }
+          puVar8 = (iVar9 + 0x18);
+          iVar13 = 4;
+          if (puVar10 != puVar8) {
+            if (-1 < ((int)puVar10 + (-4 - (int)puVar6)) * 0x20000000) goto LAB_4e03d794;
+            while( true ) {
+              if (puVar8 != 0x0) {
+                piVar4 = *(int **)(pDVar12 + iVar13);
+                *(int **)((int)puVar6 + iVar13) = piVar4;
+              }
+              puVar8 = puVar8 + 1;
+              iVar13 = iVar13 + 4;
+              if (puVar10 == puVar8) break;
+LAB_4e03d794:
+              if (puVar8 != 0x0) {
+                piVar4 = *(int **)(pDVar12 + iVar13);
+                *(int **)((int)puVar6 + iVar13) = piVar4;
+              }
+              puVar8 = puVar8 + 1;
+              iVar13 = iVar13 + 4;
+            }
+          }
+        }
+        if (iVar13 + -1 == 0) {
+          QList<QString>::QList_QString___free(this_00,pDVar5);
+        }
+      }
+      pDVar5 = local_2c[0];
+    }
+    if (pDVar5 != (Data *)0x0) {
+      if (iVar13 + -1 == 0) {
+        QList<QString>::QList_QString___free((QList<QString> *)local_2c,local_2c[0]);
+      }
+    }
+  default:
+switchD_4e03d8a0_default:
+    break;
+  case 1:
+    ConnUi__BluetoothFileSendProcess__destination();
+    BluetoothDevice::ConnUi__BluetoothDevice__operator__ConnUi__BluetoothDevice_const__
+              ((BluetoothDevice *)this_00,aBStack_3c);
+    BluetoothDevice::ConnUi__BluetoothDevice__D_BluetoothDevice(aBStack_3c);
+    break;
+  case 2:
+    uVar7 = ConnUi__BluetoothFileSendProcess__transferSpeed(this);
+    *this_00 = uVar7;
+    break;
+  case 3:
+    uVar14 = ConnUi__BluetoothFileSendProcess__transferedBytes(this);
+    *(undefined8 *)this_00 = uVar14;
+    break;
+  case 4:
+    uVar14 = ConnUi__BluetoothFileSendProcess__totalBytes(this);
+    *(undefined8 *)this_00 = uVar14;
+    break;
+  case 5:
+    uVar7 = ConnUi__BluetoothFileSendProcess__transferedFiles(this);
+    *this_00 = uVar7;
+    break;
+  case 6:
+    uVar7 = ConnUi__BluetoothFileSendProcess__totalFiles(this);
+    *this_00 = uVar7;
+    break;
+  case 7:
+    ConnUi__BluetoothFileSendProcess__currentFile();
+    QString::operator=((QString *)this_00,(QString *)&local_30);
+    if (iVar13 + -1 == 0) {
+      QString::free(local_30);
+      return iVar3 + -8;
+    }
+    goto switchD_4e03d8a0_default;
+  }
+  return iVar3 + -8;
+}
+
+// ===== 4e03d9d0 ConnUi::BluetoothFileSendProcess::qt_metacast(char const*)
+
+/* ConnUi::BluetoothFileSendProcess::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::BluetoothFileSendProcess::ConnUi__BluetoothFileSendProcess__qt_metacast
+          (BluetoothFileSendProcess *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x19450 + 0x4e03d9e8 + "ConnUi::BluetoothFileSendProcess"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e057aa8)(this,param_1);
+  return;
+}
+

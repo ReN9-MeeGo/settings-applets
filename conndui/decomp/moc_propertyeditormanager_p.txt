@@ -1,0 +1,73 @@
+// ===== 4e1c1a4c ConnUi::PropertyEditorManagerPrivate::metaObject() const
+
+int ConnUi__PropertyEditorManagerPrivate__metaObject(int param_1)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(param_1 + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = 60836 + 0x4e1c1a64 + &ConnUi::PropertyEditorManagerPrivate::staticMetaObject;
+  }
+  return iVar1;
+}
+
+// ===== 4e1c1a8c ConnUi::PropertyEditorManagerPrivate::qt_metacall(QMetaObject::Call, int, void**)
+
+int ConnUi__PropertyEditorManagerPrivate__qt_metacall
+              (undefined4 param_1,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -6;
+      ConnUi__PropertyEditorManagerPrivate__widgetDestroyed(param_1,**(undefined4 **)(param_4 + 4));
+      break;
+    case 1:
+      ConnUi__PropertyEditorManagerPrivate__comboBoxIndexChanged
+                (param_1,*(param_4 + 4));
+      iVar1 = iVar1 + -6;
+      break;
+    case 2:
+      iVar1 = iVar1 + -6;
+      ConnUi__PropertyEditorManagerPrivate__buttonGroupContainerButtonClicked
+                (param_1,**(undefined4 **)(param_4 + 4));
+      break;
+    case 3:
+      iVar1 = iVar1 + -6;
+      ConnUi__PropertyEditorManagerPrivate__textEditTextChanged(param_1);
+      break;
+    case 4:
+      iVar1 = iVar1 + -6;
+      ConnUi__PropertyEditorManagerPrivate__mappedTextEditTextChanged(param_1);
+      break;
+    case 5:
+      ConnUi__PropertyEditorManagerPrivate__buttonToggled(param_1,**(undefined1 **)(param_4 + 4));
+    default:
+      iVar1 = iVar1 + -6;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 4e1c1b58 ConnUi::PropertyEditorManagerPrivate::qt_metacast(char const*)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void ConnUi__PropertyEditorManagerPrivate__qt_metacast(undefined4 param_1,char *param_2)
+
+{
+  
+  if (param_2 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,&0xe1a00004 + _UNK_4e1c1ba0 + _UNK_4e1c1b9c);
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e1d102c)(param_1,param_2);
+  return;
+}
+

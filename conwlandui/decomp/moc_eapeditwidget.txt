@@ -1,0 +1,55 @@
+// ===== 00051fe8 ConnUi::EapEditWidget::metaObject() const
+
+/* ConnUi::EapEditWidget::metaObject() const */
+
+int __thiscall ConnUi::EapEditWidget::ConnUi__EapEditWidget__metaObject(EapEditWidget *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x11aa0 + 0x52000 + @ConnUi::EapEditWidget::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00052028 ConnUi::EapEditWidget::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::EapEditWidget::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::EapEditWidget::ConnUi__EapEditWidget__qt_metacall
+          (EapEditWidget *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = ConnUi::SimpleFrame::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      ConnUi__EapEditWidget__propertyChanged(this,*(QString **)(param_4 + 4));
+    }
+    iVar1 = iVar1 + -1;
+  }
+  return iVar1;
+}
+
+// ===== 00052070 ConnUi::EapEditWidget::qt_metacast(char const*)
+
+/* ConnUi::EapEditWidget::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::EapEditWidget::ConnUi__EapEditWidget__qt_metacast(EapEditWidget *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x11a18 + 0x52088 + "ConnUi::EapEditWidget"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00063fac)(this,param_1);
+  return;
+}
+

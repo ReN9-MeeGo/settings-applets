@@ -22,7 +22,7 @@ public slots:
     void setAsciiMode();
 
 public:
-    void isHexMode() const;    // ?
+    bool isHexMode() const;
     void validateKey() const;    // ?
 
 private:

@@ -32,8 +32,8 @@ public:
     virtual DcpBrief *constructBrief(int);
 
 public slots:
-    void saveSelection(QModelIndex mi);
-    void saveSelection(QModelIndexList mil);
+    void saveSelection(const QModelIndex &mi);
+    void saveSelection(const QModelIndexList &mil);
     void saveSelection(CertificateItem *ci);
     void settingsChanged(QStringList purposes, int idx);
     bool preferenceChanged(CertificateItem *ci, int idx);
@@ -45,9 +45,6 @@ public slots:
     void popSelection();
 
 public:
-    void saveSelection(QList<QModelIndex> const &);    // ?
-    void saveSelection(CertificateItem *);    // ?
-    void saveSelection(const QModelIndex &);    // ?
 
 private:
     // members: see notes

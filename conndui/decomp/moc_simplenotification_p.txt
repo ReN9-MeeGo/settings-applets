@@ -1,0 +1,122 @@
+// ===== 4e1c1ba4 ConnUi::SimpleNotificationPrivate::metaObject() const
+
+int ConnUi__SimpleNotificationPrivate__metaObject(int param_1)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(param_1 + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = 60492 + 0x4e1c1bbc + &ConnUi::SimpleNotificationPrivate::staticMetaObject;
+  }
+  return iVar1;
+}
+
+// ===== 4e1c1be4 ConnUi::SimpleNotificationDBusAdaptor::metaObject() const
+
+int ConnUi__SimpleNotificationDBusAdaptor__metaObject(int param_1)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(param_1 + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = 60428 + &ConnUi::SimpleNotificationPrivate::staticMetaObject + 0x4e1c1c0c;
+  }
+  return iVar1;
+}
+
+// ===== 4e1c1c28 ConnUi::SimpleNotificationDBusAdaptor::qt_metacall(QMetaObject::Call, int, void**)
+
+int ConnUi__SimpleNotificationDBusAdaptor__qt_metacall(int param_1,int param_2)
+
+{
+  
+  iVar1 = QDBusAbstractAdaptor::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      ConnUi__SimpleNotificationPrivate__activate(*(param_1 + 8));
+    }
+    iVar1 = iVar1 + -1;
+  }
+  return iVar1;
+}
+
+// ===== 4e1c1c68 ConnUi::SimpleNotificationDBusAdaptor::qt_metacast(char const*)
+
+void ConnUi__SimpleNotificationDBusAdaptor__qt_metacast(char *param_1,char *param_2)
+
+{
+  
+  if (param_2 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,(60296 + 0x4e1c1c80 + "ConnUi::SimpleNotificationDBusAdaptor"));
+  if (iVar1 == 0) {
+    return;
+  }
+  QDBusAbstractAdaptor::qt_metacast(param_1);
+  return;
+}
+
+// ===== 4e1c1cb4 ConnUi::SimpleNotificationPrivate::qt_metacall(QMetaObject::Call, int, void**)
+
+int ConnUi__SimpleNotificationPrivate__qt_metacall(undefined4 param_1,int param_2)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      ConnUi__SimpleNotificationPrivate__activate(param_1);
+    }
+    iVar1 = iVar1 + -1;
+  }
+  return iVar1;
+}
+
+// ===== 4e1c1cf4 ConnUi::SimpleNotificationPrivate::qt_metacast(char const*)
+
+int ConnUi__SimpleNotificationPrivate__qt_metacast(int param_1,char *param_2)
+
+{
+  
+  iVar2 = 60148 + 0x4e1c1d14;
+  if (param_2 == 0x0) {
+    return 0;
+  }
+  iVar1 = strcmp(param_2,("ConnUi::SimpleNotificationDBusAdaptor" + 0x68));
+  if (iVar1 == 0) {
+    return param_1;
+  }
+  iVar2 = strcmp(param_2,"QSharedData");
+  if (iVar2 == 0) {
+    return param_1 + 8;
+  }
+  iVar2 = (*(code *)PTR_qt_metacast_4e1d102c)(param_1,param_2);
+  return iVar2;
+}
+
+// ===== 4e1c1d68 ConnUi::SimpleNotificationDBusAdaptor::~SimpleNotificationDBusAdaptor()
+
+QDBusAbstractAdaptor *
+ConnUi__SimpleNotificationDBusAdaptor__D_SimpleNotificationDBusAdaptor
+          (QDBusAbstractAdaptor *param_1)
+
+{
+  *(int *)param_1 = 60044 + &ConnUi::SimpleNotificationPrivate::staticMetaObject + 0x4e1c1da4;
+  QDBusAbstractAdaptor::~QDBusAbstractAdaptor(param_1);
+  return param_1;
+}
+
+// ===== 4e1c1da0 ConnUi::SimpleNotificationDBusAdaptor::~SimpleNotificationDBusAdaptor()
+
+QDBusAbstractAdaptor *
+ConnUi__SimpleNotificationDBusAdaptor__D_SimpleNotificationDBusAdaptor
+          (QDBusAbstractAdaptor *param_1)
+
+{
+  *(int *)param_1 = (int)&&ConnUi::SimpleNotificationPrivate::staticMetaObject + 59988 + &ConnUi::SimpleNotificationPrivate::staticMetaObject;
+  QDBusAbstractAdaptor::~QDBusAbstractAdaptor(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+

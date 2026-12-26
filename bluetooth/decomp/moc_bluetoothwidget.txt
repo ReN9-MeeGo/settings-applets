@@ -1,0 +1,58 @@
+// ===== 0000d840 ConnUi::BluetoothWidget::metaObject() const
+
+/* ConnUi::BluetoothWidget::metaObject() const */
+
+int __thiscall ConnUi::BluetoothWidget::ConnUi__BluetoothWidget__metaObject(BluetoothWidget *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(41544 + 0xd858 + @ConnUi::BluetoothWidget::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0000d880 ConnUi::BluetoothWidget::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::BluetoothWidget::qt_metacall(QMetaObject::Call, int, void**) */
+
+int ConnUi::BluetoothWidget::ConnUi__BluetoothWidget__qt_metacall
+              (BluetoothWidget *param_1,int param_2)
+
+{
+  
+  iVar1 = DcpWidget::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      ConnUi__BluetoothWidget__showMyDeviceSettingsPage(param_1);
+    }
+    else if (iVar1 == 1) {
+      ConnUi__BluetoothWidget__showDeviceListPage(param_1);
+      return -1;
+    }
+    iVar1 = iVar1 + -2;
+  }
+  return iVar1;
+}
+
+// ===== 0000d8d8 ConnUi::BluetoothWidget::qt_metacast(char const*)
+
+/* ConnUi::BluetoothWidget::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::BluetoothWidget::ConnUi__BluetoothWidget__qt_metacast(BluetoothWidget *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(41392 + 0xd8f0 + "ConnUi::BluetoothWidget"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00017ba4)(this,param_1);
+  return;
+}
+

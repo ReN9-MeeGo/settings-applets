@@ -3,6 +3,7 @@
 
 // Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
 
+#include "scanresult.h"
 #include <QObject>
 #include <QString>
 
@@ -22,8 +23,8 @@ signals:
     void started();
     void completed();
     void resultUpdated(const ScanResult &result);
-    void resultExpired(ScanResult result);
-    void resultExpired(QString id);
+    void resultExpired(const ScanResult &result);
+    void resultExpired(const QString &id);
     void error();
 
 public slots:
@@ -33,8 +34,6 @@ public slots:
     void resume();
 
 public:
-    void resultExpired(const ScanResult &);    // ?
-    void resultExpired(const QString &);    // ?
 
 private:
     // members: see notes

@@ -8,6 +8,17 @@
 
 class QByteArray;
 
+class NDEFGeneratorPrivate
+{
+
+public:
+    void generateUriRecord(const QString &, bool, bool, const QByteArray &) const;    // ?
+    void generateRecord(const QByteArray &, const QByteArray &, bool, bool, const QByteArray &) const;    // ?
+
+private:
+    // members: see notes
+};
+
 class NDEFGenerator : public QObject
 {
     Q_OBJECT
@@ -25,17 +36,6 @@ public slots:
 public:
     void data() const;    // ?
     void addRecord(const NDEFGenerator::Record &);    // ?
-
-private:
-    // members: see notes
-};
-
-class NDEFGeneratorPrivate
-{
-
-public:
-    void generateUriRecord(const QString &, bool, bool, const QByteArray &) const;    // ?
-    void generateRecord(const QByteArray &, const QByteArray &, bool, bool, const QByteArray &) const;    // ?
 
 private:
     // members: see notes

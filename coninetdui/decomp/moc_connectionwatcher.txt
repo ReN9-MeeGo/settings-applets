@@ -1,0 +1,168 @@
+// ===== 4e0bb9ec ConnUi::ConnectionWatcher::metaObject() const
+
+/* ConnUi::ConnectionWatcher::metaObject() const */
+
+int __thiscall
+ConnUi::ConnectionWatcher::ConnUi__ConnectionWatcher__metaObject(ConnectionWatcher *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x1466c + 0x4e0bba04 + @ConnUi::ConnectionWatcher::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e0bba2c ConnUi::ConnectionWatcher::disconnected(ConnUi::InternetAccessPoint const&)
+
+/* ConnUi::ConnectionWatcher::disconnected(ConnUi::InternetAccessPoint const&) */
+
+void __thiscall
+ConnUi::ConnectionWatcher::ConnUi__ConnectionWatcher__disconnected
+          (ConnectionWatcher *this,InternetAccessPoint *param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x14624 + 0x4e0bba4c + @ConnUi::ConnectionWatcher::staticMetaObject),3,&local_10
+            );
+  return;
+}
+
+// ===== 4e0bba70 ConnUi::ConnectionWatcher::disconnecting(ConnUi::InternetAccessPoint const&)
+
+/* ConnUi::ConnectionWatcher::disconnecting(ConnUi::InternetAccessPoint const&) */
+
+void __thiscall
+ConnUi::ConnectionWatcher::ConnUi__ConnectionWatcher__disconnecting
+          (ConnectionWatcher *this,InternetAccessPoint *param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x145e0 + 0x4e0bba90 + @ConnUi::ConnectionWatcher::staticMetaObject),2,&local_10
+            );
+  return;
+}
+
+// ===== 4e0bbab4 ConnUi::ConnectionWatcher::connected(ConnUi::InternetAccessPoint const&)
+
+/* ConnUi::ConnectionWatcher::connected(ConnUi::InternetAccessPoint const&) */
+
+void __thiscall
+ConnUi::ConnectionWatcher::ConnUi__ConnectionWatcher__connected
+          (ConnectionWatcher *this,InternetAccessPoint *param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1459c + 0x4e0bbad4 + @ConnUi::ConnectionWatcher::staticMetaObject),1,&local_10
+            );
+  return;
+}
+
+// ===== 4e0bbaf8 ConnUi::ConnectionWatcher::connecting(ConnUi::InternetAccessPoint const&)
+
+/* ConnUi::ConnectionWatcher::connecting(ConnUi::InternetAccessPoint const&) */
+
+void __thiscall
+ConnUi::ConnectionWatcher::ConnUi__ConnectionWatcher__connecting
+          (ConnectionWatcher *this,InternetAccessPoint *param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x14558 + 0x4e0bbb18 + @ConnUi::ConnectionWatcher::staticMetaObject),0,&local_10
+            );
+  return;
+}
+
+// ===== 4e0bbb3c ConnUi::ConnectionWatcher::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::ConnectionWatcher::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::ConnectionWatcher::ConnUi__ConnectionWatcher__qt_metacall
+          (ConnectionWatcher *this,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if (-1 < iVar1) {
+    if (param_2 == 0) {
+      switch(iVar1) {
+      case 0:
+        ConnUi__ConnectionWatcher__connecting(this,(InternetAccessPoint *)param_4[1]);
+        iVar1 = iVar1 + -4;
+        break;
+      case 1:
+        ConnUi__ConnectionWatcher__connected(this,(InternetAccessPoint *)param_4[1]);
+        iVar1 = iVar1 + -4;
+        break;
+      case 2:
+        ConnUi__ConnectionWatcher__disconnecting(this,(InternetAccessPoint *)param_4[1]);
+        iVar1 = iVar1 + -4;
+        break;
+      case 3:
+        ConnUi__ConnectionWatcher__disconnected(this,(InternetAccessPoint *)param_4[1]);
+      default:
+        iVar1 = iVar1 + -4;
+      }
+    }
+    else {
+      if (param_2 == 1) {
+        this_00 = (InternetAccessPoint *)*param_4;
+        if (iVar1 == 0) {
+          ConnUi__ConnectionWatcher__internetAccessPoint();
+          InternetAccessPoint::
+          ConnUi__InternetAccessPoint__operator__ConnUi__InternetAccessPoint_const__
+                    (this_00,aIStack_24);
+          InternetAccessPoint::ConnUi__InternetAccessPoint__D_InternetAccessPoint(aIStack_24);
+        }
+      }
+      else if (param_2 == 2) {
+        if (iVar1 == 0) {
+          ConnUi__ConnectionWatcher__setInternetAccessPoint(this,(InternetAccessPoint *)*param_4);
+          return -1;
+        }
+      }
+      else if ((((param_2 != 3) && (param_2 != 4)) && (param_2 != 5)) &&
+              (((param_2 != 6 && (param_2 != 7)) && (param_2 != 8)))) {
+        return iVar1;
+      }
+      iVar1 = iVar1 + -1;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 4e0bbc74 ConnUi::ConnectionWatcher::qt_metacast(char const*)
+
+/* ConnUi::ConnectionWatcher::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::ConnectionWatcher::ConnUi__ConnectionWatcher__qt_metacast
+          (ConnectionWatcher *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x143e4 + 0x4e0bbc8c + "ConnUi::ConnectionWatcher"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e0d0b1c)(this,param_1);
+  return;
+}
+

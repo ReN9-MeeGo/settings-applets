@@ -1,0 +1,356 @@
+// ===== 4e1bf414 ConnUi::PrefixTextEditPrivate::metaObject() const
+
+int ConnUi__PrefixTextEditPrivate__metaObject(int param_1)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(param_1 + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = 0x113dc + 0x4e1bf42c + &ConnUi::PrefixTextEditPrivate::staticMetaObject;
+  }
+  return iVar1;
+}
+
+// ===== 4e1bf454 ConnUi::PrefixTextEditPrivate::qt_metacall(QMetaObject::Call, int, void**)
+
+int ConnUi__PrefixTextEditPrivate__qt_metacall(int param_1,int param_2)
+
+{
+  
+  iVar2 = QObject::qt_metacall();
+  if ((-1 < iVar2) && (param_2 == 0)) {
+    if ((iVar2 == 0) && (piVar3 = *(int **)(param_1 + 0xc), piVar3 != (int *)0x0)) {
+      uStack_40 = 0xbf800000;
+      uStack_44 = 0xbf800000;
+      local_34 = (**(code **)(*piVar3 + 0x50))(piVar3,1,&uStack_44);
+      pQVar4 = (QTextDocument *)MTextEdit::document();
+      QTextCursor::QTextCursor(aQStack_2c,pQVar4);
+      QTextCursor::setPosition(aQStack_2c,0,0);
+      QTextCursor::blockFormat();
+      fVar1 = (float)local_34;
+      uVar6 = *(param_1 + 0x10);
+      MWidgetController::style();
+      fVar7 = (float)VectorSignedToFloat(uVar6,(byte)(in_fpscr >> 0x16) & 3);
+      MStyleContainer::currentStyle();
+      puVar5 = MWidgetStyle::paddingLeft();
+      local_58[0] = (float)VectorSignedToFloat(*puVar5,(byte)(in_fpscr >> 0x16) & 3);
+      local_50 = 0x87;
+      local_58[0] = (fVar1 + fVar7) - local_58[0];
+      QTextFormat::setProperty((int)aQStack_3c,(QVariant *)0x1034);
+      QVariant::~QVariant((QVariant *)local_58);
+      QTextCursor::setBlockFormat((QTextBlockFormat *)aQStack_2c);
+      QTextFormat::~QTextFormat(aQStack_3c);
+      QTextCursor::~QTextCursor(aQStack_2c);
+    }
+    iVar2 = iVar2 + -1;
+  }
+  return iVar2;
+}
+
+// ===== 4e1bf5a8 ConnUi::PrefixTextEditPrivate::qt_metacast(char const*)
+
+void ConnUi__PrefixTextEditPrivate__qt_metacast(undefined4 param_1,char *param_2)
+
+{
+  
+  if (param_2 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_2,(0x11248 + 0x4e1bf5c0 + "ConnUi::PrefixTextEditPrivate"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e1d102c)(param_1,param_2);
+  return;
+}
+
+// ===== 4e1bf5f4 ConnUi::PrefixTextEdit::prefix() const
+
+/* ConnUi::PrefixTextEdit::prefix() const */
+
+void ConnUi::PrefixTextEdit::ConnUi__PrefixTextEdit__prefix(void)
+
+{
+  
+  if (*(int *)(*(int *)(in_r1 + 0x1c) + 0xc) != 0) {
+    MLabel::text();
+    return;
+  }
+  piVar2 = *(int **)(0x111f8 + 0x4e1bf610 + @QString::shared_null);
+  *in_r0 = piVar2;
+  return;
+}
+
+// ===== 4e1bf654 non-virtual thunk to ConnUi::PrefixTextEdit::~PrefixTextEdit()
+
+/* non-virtual thunk to ConnUi::PrefixTextEdit::~PrefixTextEdit() */
+
+void __thiscall
+ConnUi::PrefixTextEdit::non_virtual_thunk_to_ConnUi__PrefixTextEdit__D_PrefixTextEdit
+          (PrefixTextEdit *this)
+
+{
+  ConnUi__PrefixTextEdit__D_PrefixTextEdit(this + -0x10);
+  return;
+}
+
+// ===== 4e1bf65c non-virtual thunk to ConnUi::PrefixTextEdit::~PrefixTextEdit()
+
+/* non-virtual thunk to ConnUi::PrefixTextEdit::~PrefixTextEdit() */
+
+void __thiscall
+ConnUi::PrefixTextEdit::non_virtual_thunk_to_ConnUi__PrefixTextEdit__D_PrefixTextEdit
+          (PrefixTextEdit *this)
+
+{
+  ConnUi__PrefixTextEdit__D_PrefixTextEdit(this + -8);
+  return;
+}
+
+// ===== 4e1bf664 ConnUi::PrefixTextEdit::~PrefixTextEdit()
+
+/* ConnUi::PrefixTextEdit::~PrefixTextEdit() */
+
+PrefixTextEdit * __thiscall
+ConnUi::PrefixTextEdit::ConnUi__PrefixTextEdit__D_PrefixTextEdit(PrefixTextEdit *this)
+
+{
+  
+  iVar1 = *(int *)(0x11188 + 0x4e1bf680 + @vtable for ConnUi::PrefixTextEdit);
+  *(int *)(this + 0x10) = iVar1 + 0x1d0;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x134;
+  if (*(int **)(this + 0x1c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x1c) + 0x10))();
+  }
+  MTextEdit::~MTextEdit((MTextEdit *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4e1bf6d0 non-virtual thunk to ConnUi::PrefixTextEdit::~PrefixTextEdit()
+
+/* non-virtual thunk to ConnUi::PrefixTextEdit::~PrefixTextEdit() */
+
+void __thiscall
+ConnUi::PrefixTextEdit::non_virtual_thunk_to_ConnUi__PrefixTextEdit__D_PrefixTextEdit
+          (PrefixTextEdit *this)
+
+{
+  ConnUi__PrefixTextEdit__D_PrefixTextEdit(this + -0x10);
+  return;
+}
+
+// ===== 4e1bf6d8 non-virtual thunk to ConnUi::PrefixTextEdit::~PrefixTextEdit()
+
+/* non-virtual thunk to ConnUi::PrefixTextEdit::~PrefixTextEdit() */
+
+void __thiscall
+ConnUi::PrefixTextEdit::non_virtual_thunk_to_ConnUi__PrefixTextEdit__D_PrefixTextEdit
+          (PrefixTextEdit *this)
+
+{
+  ConnUi__PrefixTextEdit__D_PrefixTextEdit(this + -8);
+  return;
+}
+
+// ===== 4e1bf6e0 ConnUi::PrefixTextEdit::~PrefixTextEdit()
+
+/* ConnUi::PrefixTextEdit::~PrefixTextEdit() */
+
+PrefixTextEdit * __thiscall
+ConnUi::PrefixTextEdit::ConnUi__PrefixTextEdit__D_PrefixTextEdit(PrefixTextEdit *this)
+
+{
+  
+  iVar1 = *(int *)(0x1110c + 0x4e1bf6fc + @vtable for ConnUi::PrefixTextEdit);
+  *(int *)(this + 0x10) = iVar1 + 0x1d0;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x134;
+  if (*(int **)(this + 0x1c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x1c) + 0x10))();
+  }
+  MTextEdit::~MTextEdit((MTextEdit *)this);
+  return this;
+}
+
+// ===== 4e1bf744 ConnUi::PrefixTextEdit::~PrefixTextEdit()
+
+/* ConnUi::PrefixTextEdit::~PrefixTextEdit() */
+
+PrefixTextEdit * __thiscall
+ConnUi::PrefixTextEdit::ConnUi__PrefixTextEdit__D_PrefixTextEdit(PrefixTextEdit *this)
+
+{
+  
+  iVar1 = *(int *)(0x110a8 + 0x4e1bf760 + @vtable for ConnUi::PrefixTextEdit);
+  *(int *)(this + 0x10) = iVar1 + 0x1d0;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x134;
+  if (*(int **)(this + 0x1c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x1c) + 0x10))();
+  }
+  MTextEdit::~MTextEdit((MTextEdit *)this);
+  return this;
+}
+
+// ===== 4e1bf7a8 ConnUi::PrefixTextEdit::PrefixTextEdit(QGraphicsItem*)
+
+/* ConnUi::PrefixTextEdit::PrefixTextEdit(QGraphicsItem*) */
+
+PrefixTextEdit * __thiscall
+ConnUi::PrefixTextEdit::ConnUi__PrefixTextEdit__PrefixTextEdit
+          (PrefixTextEdit *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar4 = 0x11044 + 0x4e1bf7c4;
+  local_24[0] = *(Data **)@QString::shared_null;
+  MTextEdit::MTextEdit((MTextEdit *)this,0,local_24,param_1);
+  iVar3 = *(int *)@vtable for ConnUi::PrefixTextEdit;
+  iVar5 = "1updateTextLeftMargin()";
+  *(int *)(this + 8) = iVar3 + 0x134;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 0x10) = iVar3 + 0x1d0;
+  this_00 = operator_new(0x14);
+  QObject::QObject(this_00,(QObject *)0x0);
+  iVar3 = "2gainedFocus(Qt::FocusReason)";
+  iVar2 = &ConnUi::PrefixTextEditPrivate::staticMetaObject;
+  *(PrefixTextEdit **)(this_00 + 8) = this;
+  *(this_00 + 0xc) = 0;
+  *(int *)this_00 = iVar2 + 0x18;
+  *(this_00 + 0x10) = 0;
+  *(QObject **)(this + 0x1c) = this_00;
+  connect(this,iVar4 + iVar3,this_00,iVar5,0);
+  connect(this,"2textChanged()",*(this + 0x1c),iVar5,0);
+  return this;
+}
+
+// ===== 4e1bf8dc ConnUi::PrefixTextEdit::PrefixTextEdit(QGraphicsItem*)
+
+/* ConnUi::PrefixTextEdit::PrefixTextEdit(QGraphicsItem*) */
+
+PrefixTextEdit * __thiscall
+ConnUi::PrefixTextEdit::ConnUi__PrefixTextEdit__PrefixTextEdit
+          (PrefixTextEdit *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar4 = 0x10f10 + 0x4e1bf8f8;
+  local_24[0] = *(Data **)@QString::shared_null;
+  MTextEdit::MTextEdit((MTextEdit *)this,0,local_24,param_1);
+  iVar3 = *(int *)@vtable for ConnUi::PrefixTextEdit;
+  iVar5 = "1updateTextLeftMargin()";
+  *(int *)(this + 8) = iVar3 + 0x134;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 0x10) = iVar3 + 0x1d0;
+  this_00 = operator_new(0x14);
+  QObject::QObject(this_00,(QObject *)0x0);
+  iVar3 = "2gainedFocus(Qt::FocusReason)";
+  iVar2 = &ConnUi::PrefixTextEditPrivate::staticMetaObject;
+  *(PrefixTextEdit **)(this_00 + 8) = this;
+  *(this_00 + 0xc) = 0;
+  *(int *)this_00 = iVar2 + 0x18;
+  *(this_00 + 0x10) = 0;
+  *(QObject **)(this + 0x1c) = this_00;
+  connect(this,iVar4 + iVar3,this_00,iVar5,0);
+  connect(this,"2textChanged()",*(this + 0x1c),iVar5,0);
+  return this;
+}
+
+// ===== 4e1bfa10 ConnUi::PrefixTextEdit::setPrefix(QString const&)
+
+/* ConnUi::PrefixTextEdit::setPrefix(QString const&) */
+
+void ConnUi::PrefixTextEdit::ConnUi__PrefixTextEdit__setPrefix(QString *param_1)
+
+{
+  
+  iVar10 = "MLabelStyle";
+  iVar8 = *(int *)(param_1 + 0x1c);
+  iVar9 = 0x10dd0 + 0x4e1bfa38;
+  pQVar3 = *(QString **)(iVar8 + 0xc);
+  if (pQVar3 == (QString *)0x0) {
+    local_34[0] = QString("CommonInputFieldText");
+    MTheme::style((iVar9 + iVar10),(QString *)local_34);
+    local_38 = QString("");
+    MTheme::style((iVar9 + iVar10),(QString *)&local_38);
+    piVar4 = (int *)MWidgetStyle::marginLeft();
+    iVar10 = *piVar4;
+    piVar4 = (int *)MWidgetStyle::marginLeft();
+    *(int *)(iVar8 + 0x10) = iVar10 - *piVar4;
+    this = operator_new(0x1c);
+    MLabel::MLabel(this,(QGraphicsItem *)(param_1 + 8),(MLabelModel *)0x0);
+    *(MLabel **)(iVar8 + 0xc) = this;
+    QColor::setRgb((int)auStack_70,0xb8,0xb8,0xb8);
+    MLabel::setColor((QColor *)this);
+    QGraphicsItem::setEnabled((bool)((char)*(iVar8 + 0xc) + '\b'));
+    local_3c = 0x22;
+    MLabel::setAlignment(*(iVar8 + 0xc));
+    iVar9 = *(int *)(iVar8 + 0xc);
+    iVar10 = *(int *)(iVar8 + 0x10);
+    MWidgetController::style();
+    MStyleContainer::currentStyle();
+    piVar4 = (int *)MWidgetStyle::paddingLeft();
+    iVar7 = *piVar4;
+    MWidgetController::style();
+    MStyleContainer::currentStyle();
+    piVar4 = (int *)MWidgetStyle::paddingTop();
+    uVar11 = VectorSignedToFloat(iVar10 + iVar7,(byte)(in_fpscr >> 0x16) & 3);
+    iVar10 = *piVar4;
+    piVar4 = (int *)MWidgetStyle::marginTop();
+    uStack_44 = VectorSignedToFloat((iVar10 + 2) - *piVar4,(byte)(in_fpscr >> 0x16) & 3);
+    uStack_48 = uVar11;
+    QGraphicsItem::setPos((QPointF *)(iVar9 + 8));
+    QGraphicsLayoutItem::setSizePolicy(*(int *)(iVar8 + 0xc) + 0x10,5,5,1);
+    pQVar3 = *(QString **)(iVar8 + 0xc);
+  }
+  MLabel::setText(pQVar3);
+  piVar4 = *(int **)(iVar8 + 0xc);
+  if (piVar4 != (int *)0x0) {
+    uStack_5c = 0xbf800000;
+    uStack_60 = 0xbf800000;
+    local_50 = (**(code **)(*piVar4 + 0x50))(piVar4,1,&uStack_60);
+    pQVar5 = (QTextDocument *)MTextEdit::document();
+    QTextCursor::QTextCursor(aQStack_40,pQVar5);
+    QTextCursor::setPosition(aQStack_40,0,0);
+    QTextCursor::blockFormat();
+    fVar2 = (float)local_50;
+    uVar11 = *(iVar8 + 0x10);
+    MWidgetController::style();
+    fVar12 = (float)VectorSignedToFloat(uVar11,(byte)(in_fpscr >> 0x16) & 3);
+    MStyleContainer::currentStyle();
+    puVar6 = MWidgetStyle::paddingLeft();
+    local_80[0] = (float)VectorSignedToFloat(*puVar6,(byte)(in_fpscr >> 0x16) & 3);
+    local_78 = 0x87;
+    local_80[0] = (fVar2 + fVar12) - local_80[0];
+    QTextFormat::setProperty((int)aQStack_58,(QVariant *)0x1034);
+    QVariant::~QVariant((QVariant *)local_80);
+    QTextCursor::setBlockFormat((QTextBlockFormat *)aQStack_40);
+    QTextFormat::~QTextFormat(aQStack_58);
+    QTextCursor::~QTextCursor(aQStack_40);
+  }
+  return;
+}
+
+// ===== 4e1bfd2c ConnUi::PrefixTextEditPrivate::~PrefixTextEditPrivate()
+
+QObject * ConnUi__PrefixTextEditPrivate__D_PrefixTextEditPrivate(QObject *param_1)
+
+{
+  *(int *)param_1 = 0x10ac8 + &ConnUi::PrefixTextEditPrivate::staticMetaObject + 0x4e1bfd58;
+  QObject::~QObject(param_1);
+  return param_1;
+}
+
+// ===== 4e1bfd64 ConnUi::PrefixTextEditPrivate::~PrefixTextEditPrivate()
+
+QObject * ConnUi__PrefixTextEditPrivate__D_PrefixTextEditPrivate(QObject *param_1)
+
+{
+  *(int *)param_1 = 0x10a90 + &ConnUi::PrefixTextEditPrivate::staticMetaObject + 0x4e1bfd90;
+  QObject::~QObject(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+

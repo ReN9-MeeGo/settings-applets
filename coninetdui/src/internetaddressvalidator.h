@@ -12,7 +12,7 @@ namespace ConnUi {
 class InternetAddressValidator : public QValidator    // sizeof 0xc
 {
     Q_OBJECT
-    Q_PROPERTY(bool domainNameAllowed READ domainNameAllowed WRITE setDomainNameAllowed)
+    Q_PROPERTY(bool domainNameAllowed READ isDomainNameAllowed WRITE setDomainNameAllowed)
 
 public:
     explicit InternetAddressValidator(QObject *);
@@ -20,7 +20,7 @@ public:
     virtual State validate(QString &, int &) const;
 
 public:
-    void isDomainNameAllowed() const;    // ?
+    bool isDomainNameAllowed() const;
     void setDomainNameAllowed(bool);
 
 private:

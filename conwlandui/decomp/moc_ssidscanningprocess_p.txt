@@ -1,0 +1,72 @@
+// ===== 00052dfc ConnUi::SSIDScanningProcessPrivate::metaObject() const
+
+/* ConnUi::SSIDScanningProcessPrivate::metaObject() const */
+
+int __thiscall
+ConnUi::SSIDScanningProcessPrivate::ConnUi__SSIDScanningProcessPrivate__metaObject
+          (SSIDScanningProcessPrivate *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x10c8c + 0x52e14 + @ConnUi::SSIDScanningProcessPrivate::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00052e3c ConnUi::SSIDScanningProcessPrivate::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::SSIDScanningProcessPrivate::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::SSIDScanningProcessPrivate::ConnUi__SSIDScanningProcessPrivate__qt_metacall
+          (SSIDScanningProcessPrivate *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 1) {
+      iVar1 = -2;
+      ConnUi__SSIDScanningProcessPrivate__callReply
+                (this,*(QString **)(param_4 + 4),*(QList **)(param_4 + 8),
+                 *(QString **)(param_4 + 0xc));
+    }
+    else if (iVar1 == 2) {
+      iVar1 = -1;
+      ConnUi__SSIDScanningProcessPrivate__signalReceived
+                (this,*(QString **)(param_4 + 4),*(QString **)(param_4 + 8),
+                 *(QList **)(param_4 + 0xc));
+    }
+    else {
+      if (iVar1 == 0) {
+        ConnUi__SSIDScanningProcessPrivate__sendScanRequest(this);
+      }
+      iVar1 = iVar1 + -3;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 00052ec8 ConnUi::SSIDScanningProcessPrivate::qt_metacast(char const*)
+
+/* ConnUi::SSIDScanningProcessPrivate::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::SSIDScanningProcessPrivate::ConnUi__SSIDScanningProcessPrivate__qt_metacast
+          (SSIDScanningProcessPrivate *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x10bc0 + 0x52ee0 + "ConnUi::SSIDScanningProcessPrivate"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00064178)(this,param_1);
+  return;
+}
+

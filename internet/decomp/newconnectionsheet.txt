@@ -1,0 +1,268 @@
+// ===== 00012ef8 ConnUi::NewConnectionSheet::advancedSettingsActivated()
+
+/* ConnUi::NewConnectionSheet::advancedSettingsActivated() */
+
+void __thiscall
+ConnUi::NewConnectionSheet::ConnUi__NewConnectionSheet__advancedSettingsActivated
+          (NewConnectionSheet *this)
+
+{
+  
+  (**(code **)(**(int **)(this + 0x2c) + 0x48))();
+  this_00 = operator_new(0x38);
+  AdvancedSettingsSheet::ConnUi__AdvancedSettingsSheet__AdvancedSettingsSheet
+            (this_00,(InternetAccessPoint *)(this + 0x20),
+             *(InternetAccessPointEditorInterface **)(this + 0x2c));
+  (**(code **)(*(int *)this_00 + 0x114))(this_00,1);
+  return;
+}
+
+// ===== 00012f44 ConnUi::NewConnectionSheet::reject()
+
+/* ConnUi::NewConnectionSheet::reject() */
+
+void __thiscall
+ConnUi::NewConnectionSheet::ConnUi__NewConnectionSheet__reject(NewConnectionSheet *this)
+
+{
+  ConnUi::InternetAccessPoint::deleteConfiguration();
+  ConnUi::SimpleSheet::reject();
+  (**(code **)(*(int *)this + 0x118))(this);
+  return;
+}
+
+// ===== 00012f74 ConnUi::NewConnectionSheet::accept()
+
+/* ConnUi::NewConnectionSheet::accept() */
+
+void __thiscall
+ConnUi::NewConnectionSheet::ConnUi__NewConnectionSheet__accept(NewConnectionSheet *this)
+
+{
+  
+  iVar3 = 50852 + 0x12f9c;
+  iVar2 = (**(code **)(**(int **)(this + 0x2c) + 0x3c))(*(int **)(this + 0x2c),0,1);
+  if ((iVar2 != 2) && (iVar2 != 1)) {
+    (**(code **)(**(int **)(this + 0x2c) + 0x48))();
+    local_1c[0] = QString("temporary");
+    QVariant::QVariant(aQStack_30,false);
+    ConnUi::InternetAccessPoint::setProperty((QString *)(this + 0x20),(QVariant *)local_1c);
+    QVariant::~QVariant(aQStack_30);
+    ConnUi::SimpleSheet::accept();
+    (**(code **)(*(int *)this + 0x118))(this);
+  }
+  return;
+}
+
+// ===== 00013050 ConnUi::NewConnectionSheet::initWidget()
+
+/* ConnUi::NewConnectionSheet::initWidget() */
+
+void __thiscall
+ConnUi::NewConnectionSheet::ConnUi__NewConnectionSheet__initWidget(NewConnectionSheet *this)
+
+{
+  
+  piVar1 = *(int **)(this + 0x2c);
+  if (piVar1 == (int *)0x0) {
+    return;
+  }
+  if (*(int *)(this + 0x30) != 0) {
+    QGraphicsWidget::close();
+    piVar1 = *(int **)(this + 0x2c);
+  }
+  uVar2 = (**(code **)(*piVar1 + 0x34))(piVar1,this);
+  *(this + 0x30) = uVar2;
+  this_00 = operator_new(0x20);
+  ConnUi::DialogHelperWidget::DialogHelperWidget
+            (this_00,*(MWidget **)(this + 0x30),(QGraphicsItem *)0x0);
+  ConnUi::SimpleSheet::setContent((QGraphicsWidget *)this);
+  return;
+}
+
+// ===== 000130bc non-virtual thunk to ConnUi::NewConnectionSheet::~NewConnectionSheet()
+
+/* non-virtual thunk to ConnUi::NewConnectionSheet::~NewConnectionSheet() */
+
+void __thiscall
+ConnUi::NewConnectionSheet::non_virtual_thunk_to_ConnUi__NewConnectionSheet__D_NewConnectionSheet
+          (NewConnectionSheet *this)
+
+{
+  ConnUi__NewConnectionSheet__D_NewConnectionSheet(this + -0x10);
+  return;
+}
+
+// ===== 000130c4 non-virtual thunk to ConnUi::NewConnectionSheet::~NewConnectionSheet()
+
+/* non-virtual thunk to ConnUi::NewConnectionSheet::~NewConnectionSheet() */
+
+void __thiscall
+ConnUi::NewConnectionSheet::non_virtual_thunk_to_ConnUi__NewConnectionSheet__D_NewConnectionSheet
+          (NewConnectionSheet *this)
+
+{
+  ConnUi__NewConnectionSheet__D_NewConnectionSheet(this + -8);
+  return;
+}
+
+// ===== 000130cc ConnUi::NewConnectionSheet::~NewConnectionSheet()
+
+/* ConnUi::NewConnectionSheet::~NewConnectionSheet() */
+
+NewConnectionSheet * __thiscall
+ConnUi::NewConnectionSheet::ConnUi__NewConnectionSheet__D_NewConnectionSheet
+          (NewConnectionSheet *this)
+
+{
+  
+  iVar1 = *(int *)(50524 + 0x130e4 + @vtable for ConnUi::NewConnectionSheet);
+  *(int *)(this + 0x10) = iVar1 + 0x1d8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x13c;
+  ConnUi::InternetAccessPoint::~InternetAccessPoint((InternetAccessPoint *)(this + 0x20));
+  ConnUi::SimpleSheet::~SimpleSheet((SimpleSheet *)this);
+  return this;
+}
+
+// ===== 00013120 ConnUi::NewConnectionSheet::~NewConnectionSheet()
+
+/* ConnUi::NewConnectionSheet::~NewConnectionSheet() */
+
+NewConnectionSheet * __thiscall
+ConnUi::NewConnectionSheet::ConnUi__NewConnectionSheet__D_NewConnectionSheet
+          (NewConnectionSheet *this)
+
+{
+  
+  iVar1 = *(int *)(50440 + 0x13138 + @vtable for ConnUi::NewConnectionSheet);
+  *(int *)(this + 0x10) = iVar1 + 0x1d8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x13c;
+  ConnUi::InternetAccessPoint::~InternetAccessPoint((InternetAccessPoint *)(this + 0x20));
+  ConnUi::SimpleSheet::~SimpleSheet((SimpleSheet *)this);
+  return this;
+}
+
+// ===== 00013174 non-virtual thunk to ConnUi::NewConnectionSheet::~NewConnectionSheet()
+
+/* non-virtual thunk to ConnUi::NewConnectionSheet::~NewConnectionSheet() */
+
+void __thiscall
+ConnUi::NewConnectionSheet::non_virtual_thunk_to_ConnUi__NewConnectionSheet__D_NewConnectionSheet
+          (NewConnectionSheet *this)
+
+{
+  ConnUi__NewConnectionSheet__D_NewConnectionSheet(this + -0x10);
+  return;
+}
+
+// ===== 0001317c non-virtual thunk to ConnUi::NewConnectionSheet::~NewConnectionSheet()
+
+/* non-virtual thunk to ConnUi::NewConnectionSheet::~NewConnectionSheet() */
+
+void __thiscall
+ConnUi::NewConnectionSheet::non_virtual_thunk_to_ConnUi__NewConnectionSheet__D_NewConnectionSheet
+          (NewConnectionSheet *this)
+
+{
+  ConnUi__NewConnectionSheet__D_NewConnectionSheet(this + -8);
+  return;
+}
+
+// ===== 00013184 ConnUi::NewConnectionSheet::~NewConnectionSheet()
+
+/* ConnUi::NewConnectionSheet::~NewConnectionSheet() */
+
+NewConnectionSheet * __thiscall
+ConnUi::NewConnectionSheet::ConnUi__NewConnectionSheet__D_NewConnectionSheet
+          (NewConnectionSheet *this)
+
+{
+  
+  iVar1 = *(int *)(50340 + 0x1319c + @vtable for ConnUi::NewConnectionSheet);
+  *(int *)(this + 0x10) = iVar1 + 0x1d8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x13c;
+  ConnUi::InternetAccessPoint::~InternetAccessPoint((InternetAccessPoint *)(this + 0x20));
+  ConnUi::SimpleSheet::~SimpleSheet((SimpleSheet *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 000131e0 ConnUi::NewConnectionSheet::NewConnectionSheet(ConnUi::InternetAccessPoint, ConnUi::InternetAccessPointEditorInterface*)
+
+/* ConnUi::NewConnectionSheet::NewConnectionSheet(ConnUi::InternetAccessPoint,
+   ConnUi::InternetAccessPointEditorInterface*) */
+
+NewConnectionSheet * __thiscall
+ConnUi::NewConnectionSheet::ConnUi__NewConnectionSheet__NewConnectionSheet
+          (NewConnectionSheet *this,InternetAccessPoint *param_2,int *param_3)
+
+{
+  
+  iVar2 = 50228;
+  ConnUi::SimpleSheet::SimpleSheet((SimpleSheet *)this);
+  iVar2 = iVar2 + 0x1320c;
+  iVar3 = *(int *)@vtable for ConnUi::NewConnectionSheet;
+  *(int *)(this + 0x10) = iVar3 + 0x1d8;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x13c;
+  ConnUi::InternetAccessPoint::InternetAccessPoint((InternetAccessPoint *)(this + 0x20),param_2);
+  iVar3 = "Inverted";
+  *(int **)(this + 0x2c) = param_3;
+  *(this + 0x30) = 0;
+  local_1c = (Data *)QString::fromAscii_helper((iVar2 + iVar3),-1);
+  MWidgetController::setStyleName((QString *)this);
+  qtTrId(&local_20,"qtn_conn_create_new");
+  ConnUi::SimpleSheet::setTitle((QString *)this);
+  qtTrId(&local_24,"qtn_comm_save");
+  ConnUi::SimpleSheet::setAcceptLabel((QString *)this);
+  qtTrId(&local_28,"qtn_comm_cancel");
+  ConnUi::SimpleSheet::setRejectLabel((QString *)this);
+  ConnUi__NewConnectionSheet__initWidget(this);
+  connect(param_3,"2advancedSettingsActivated()",this,"1advancedSettingsActivated()",0);
+  connect(param_3,"2mandatoryValuesProvidedChanged(bool)",this,"1setAcceptEnabled(bool)",0);
+  (**(code **)(*param_3 + 0x44))(param_3);
+  ConnUi::SimpleSheet::setAcceptEnabled(SUB41(this,0));
+  return this;
+}
+
+// ===== 00013404 ConnUi::NewConnectionSheet::NewConnectionSheet(ConnUi::InternetAccessPoint, ConnUi::InternetAccessPointEditorInterface*)
+
+/* ConnUi::NewConnectionSheet::NewConnectionSheet(ConnUi::InternetAccessPoint,
+   ConnUi::InternetAccessPointEditorInterface*) */
+
+NewConnectionSheet * __thiscall
+ConnUi::NewConnectionSheet::ConnUi__NewConnectionSheet__NewConnectionSheet
+          (NewConnectionSheet *this,InternetAccessPoint *param_2,int *param_3)
+
+{
+  
+  iVar2 = 49680;
+  ConnUi::SimpleSheet::SimpleSheet((SimpleSheet *)this);
+  iVar2 = iVar2 + 0x13430;
+  iVar3 = *(int *)@vtable for ConnUi::NewConnectionSheet;
+  *(int *)(this + 0x10) = iVar3 + 0x1d8;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x13c;
+  ConnUi::InternetAccessPoint::InternetAccessPoint((InternetAccessPoint *)(this + 0x20),param_2);
+  iVar3 = "Inverted";
+  *(int **)(this + 0x2c) = param_3;
+  *(this + 0x30) = 0;
+  local_1c = (Data *)QString::fromAscii_helper((iVar2 + iVar3),-1);
+  MWidgetController::setStyleName((QString *)this);
+  qtTrId(&local_20,"qtn_conn_create_new");
+  ConnUi::SimpleSheet::setTitle((QString *)this);
+  qtTrId(&local_24,"qtn_comm_save");
+  ConnUi::SimpleSheet::setAcceptLabel((QString *)this);
+  qtTrId(&local_28,"qtn_comm_cancel");
+  ConnUi::SimpleSheet::setRejectLabel((QString *)this);
+  ConnUi__NewConnectionSheet__initWidget(this);
+  connect(param_3,"2advancedSettingsActivated()",this,"1advancedSettingsActivated()",0);
+  connect(param_3,"2mandatoryValuesProvidedChanged(bool)",this,"1setAcceptEnabled(bool)",0);
+  (**(code **)(*param_3 + 0x44))(param_3);
+  ConnUi::SimpleSheet::setAcceptEnabled(SUB41(this,0));
+  return this;
+}
+

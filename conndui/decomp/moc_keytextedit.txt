@@ -1,0 +1,53 @@
+// ===== 4e1c16b0 ConnUi::KeyTextEdit::metaObject() const
+
+/* ConnUi::KeyTextEdit::metaObject() const */
+
+int __thiscall ConnUi::KeyTextEdit::ConnUi__KeyTextEdit__metaObject(KeyTextEdit *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(61760 + 0x4e1c16c8 + @ConnUi::KeyTextEdit::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e1c16f0 ConnUi::KeyTextEdit::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::KeyTextEdit::qt_metacall(QMetaObject::Call, int, void**) */
+
+int ConnUi::KeyTextEdit::ConnUi__KeyTextEdit__qt_metacall(int *param_1,int param_2)
+
+{
+  
+  iVar1 = MTextEdit::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      (**(code **)(*param_1 + 0x114))(param_1);
+    }
+    iVar1 = iVar1 + -1;
+  }
+  return iVar1;
+}
+
+// ===== 4e1c1738 ConnUi::KeyTextEdit::qt_metacast(char const*)
+
+/* ConnUi::KeyTextEdit::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::KeyTextEdit::ConnUi__KeyTextEdit__qt_metacast(KeyTextEdit *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(61624 + 0x4e1c1750 + "ConnUi::KeyTextEdit"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e1d10f4)(this,param_1);
+  return;
+}
+

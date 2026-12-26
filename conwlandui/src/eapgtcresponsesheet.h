@@ -3,7 +3,6 @@
 
 // Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
 
-#include <QObject>
 #include <QString>
 #include "simplesheet.h"
 
@@ -23,21 +22,6 @@ public:
     QString response() const;
     void setConnectionName(const QString &);
     QString connectionName() const;
-
-private:
-    // members: see notes
-};
-
-class EapGtcResponseSheetPrivate : public QObject    // sizeof 0x1c
-{
-    Q_OBJECT
-
-public:
-    explicit EapGtcResponseSheetPrivate(EapGtcResponseSheet *);
-    virtual ~EapGtcResponseSheetPrivate();
-
-public:
-    void createContent();    // ?
 
 private:
     // members: see notes

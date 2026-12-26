@@ -1,0 +1,166 @@
+// ===== 4e00d34c ConnUi::BluetoothPinCodeValidator::validate(QString&, int&) const
+
+/* ConnUi::BluetoothPinCodeValidator::validate(QString&, int&) const */
+
+undefined4
+ConnUi::BluetoothPinCodeValidator::ConnUi__BluetoothPinCodeValidator__validate
+          (QString *param_1,int *param_2)
+
+{
+  
+  pDVar3 = (Data *)*param_2;
+  if (**(int **)(param_1 + 8) == 0) {
+    if (0x10 < *(int *)(pDVar3 + 8)) {
+      return 0;
+    }
+    iVar4 = *(int *)(pDVar3 + 0xc);
+    iVar5 = iVar4 + *(int *)(pDVar3 + 8) * 2;
+    if (iVar4 != iVar5) {
+      iVar2 = QChar::isDigit();
+      if ((iVar2 != 0) || (iVar2 = QChar::isLetter(), iVar2 != 0)) {
+        iVar2 = iVar4 + 2;
+        if (iVar2 == iVar5) goto LAB_4e00d4ec;
+        if (-1 < ((iVar5 - iVar4) + -2) * 0x40000000) goto LAB_4e00d3e8;
+        iVar4 = QChar::isDigit();
+        if (iVar4 == 0) goto LAB_4e00d40c;
+        do {
+          do {
+            iVar2 = iVar2 + 2;
+            if (iVar2 == iVar5) goto LAB_4e00d4ec;
+LAB_4e00d3e8:
+            iVar4 = QChar::isDigit();
+            if ((iVar4 == 0) && (iVar4 = QChar::isLetter(), iVar4 == 0)) goto LAB_4e00d41c;
+            iVar2 = iVar2 + 2;
+            iVar4 = QChar::isDigit();
+          } while (iVar4 != 0);
+LAB_4e00d40c:
+          iVar4 = QChar::isLetter();
+        } while (iVar4 != 0);
+      }
+LAB_4e00d41c:
+      if (iVar4 + -1 == 0) {
+        QString::free(pDVar3);
+        return 0;
+      }
+      return 0;
+    }
+  }
+  else {
+    if (6 < *(int *)(pDVar3 + 8)) {
+      return 0;
+    }
+    iVar4 = *(int *)(pDVar3 + 0xc);
+    iVar5 = iVar4 + *(int *)(pDVar3 + 8) * 2;
+    if (iVar4 != iVar5) {
+      iVar2 = QChar::isDigit();
+      if (iVar2 == 0) goto LAB_4e00d41c;
+      iVar2 = iVar4 + 2;
+      if (iVar2 != iVar5) {
+        if (((iVar5 - iVar4) + -2) * 0x40000000 < 0) {
+          iVar2 = QChar::isDigit();
+          if (iVar2 == 0) goto LAB_4e00d41c;
+          iVar2 = iVar4 + 4;
+          if (iVar2 == iVar5) goto LAB_4e00d4ec;
+        }
+        do {
+          iVar4 = QChar::isDigit();
+          iVar2 = iVar2 + 4;
+          if ((iVar4 == 0) || (iVar4 = QChar::isDigit(), iVar4 == 0)) goto LAB_4e00d41c;
+        } while (iVar2 != iVar5);
+      }
+    }
+  }
+LAB_4e00d4ec:
+  if (iVar4 + -1 == 0) {
+    QString::free(pDVar3);
+    return 2;
+  }
+  return 2;
+}
+
+// ===== 4e00d558 ConnUi::BluetoothPinCodeValidator::~BluetoothPinCodeValidator()
+
+/* ConnUi::BluetoothPinCodeValidator::~BluetoothPinCodeValidator() */
+
+BluetoothPinCodeValidator * __thiscall
+ConnUi::BluetoothPinCodeValidator::ConnUi__BluetoothPinCodeValidator__D_BluetoothPinCodeValidator
+          (BluetoothPinCodeValidator *this)
+
+{
+  *(int *)this = *(int *)(0x498c4 + 0x4e00d574 + @vtable for ConnUi::BluetoothPinCodeValidator) + 8;
+  operator_delete(*(void **)(this + 8));
+  QValidator::~QValidator((QValidator *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4e00d5a4 ConnUi::BluetoothPinCodeValidator::~BluetoothPinCodeValidator()
+
+/* ConnUi::BluetoothPinCodeValidator::~BluetoothPinCodeValidator() */
+
+BluetoothPinCodeValidator * __thiscall
+ConnUi::BluetoothPinCodeValidator::ConnUi__BluetoothPinCodeValidator__D_BluetoothPinCodeValidator
+          (BluetoothPinCodeValidator *this)
+
+{
+  *(int *)this = *(int *)(0x49878 + 0x4e00d5c0 + @vtable for ConnUi::BluetoothPinCodeValidator) + 8;
+  operator_delete(*(void **)(this + 8));
+  QValidator::~QValidator((QValidator *)this);
+  return this;
+}
+
+// ===== 4e00d5e8 ConnUi::BluetoothPinCodeValidator::~BluetoothPinCodeValidator()
+
+/* ConnUi::BluetoothPinCodeValidator::~BluetoothPinCodeValidator() */
+
+BluetoothPinCodeValidator * __thiscall
+ConnUi::BluetoothPinCodeValidator::ConnUi__BluetoothPinCodeValidator__D_BluetoothPinCodeValidator
+          (BluetoothPinCodeValidator *this)
+
+{
+  *(int *)this = *(int *)(0x49834 + 0x4e00d604 + @vtable for ConnUi::BluetoothPinCodeValidator) + 8;
+  operator_delete(*(void **)(this + 8));
+  QValidator::~QValidator((QValidator *)this);
+  return this;
+}
+
+// ===== 4e00d62c ConnUi::BluetoothPinCodeValidator::BluetoothPinCodeValidator(ConnUi::BluetoothPinCodeEdit::BluetoothPasskeyType, QObject*)
+
+/* ConnUi::BluetoothPinCodeValidator::BluetoothPinCodeValidator(ConnUi::BluetoothPinCodeEdit::BluetoothPasskeyType,
+   QObject*) */
+
+BluetoothPinCodeValidator * __thiscall
+ConnUi::BluetoothPinCodeValidator::ConnUi__BluetoothPinCodeValidator__BluetoothPinCodeValidator
+          (BluetoothPinCodeValidator *this,undefined4 param_2,QObject *param_3)
+
+{
+  
+  iVar1 = 0x497e4;
+  QValidator::QValidator((QValidator *)this,param_3);
+  *(int *)this = *(int *)(iVar1 + 0x4e00d654 + @vtable for ConnUi::BluetoothPinCodeValidator) + 8;
+  puVar2 = operator_new(4);
+  *puVar2 = param_2;
+  *(undefined4 **)(this + 8) = puVar2;
+  return this;
+}
+
+// ===== 4e00d680 ConnUi::BluetoothPinCodeValidator::BluetoothPinCodeValidator(ConnUi::BluetoothPinCodeEdit::BluetoothPasskeyType, QObject*)
+
+/* ConnUi::BluetoothPinCodeValidator::BluetoothPinCodeValidator(ConnUi::BluetoothPinCodeEdit::BluetoothPasskeyType,
+   QObject*) */
+
+BluetoothPinCodeValidator * __thiscall
+ConnUi::BluetoothPinCodeValidator::ConnUi__BluetoothPinCodeValidator__BluetoothPinCodeValidator
+          (BluetoothPinCodeValidator *this,undefined4 param_2,QObject *param_3)
+
+{
+  
+  iVar1 = 0x49790;
+  QValidator::QValidator((QValidator *)this,param_3);
+  *(int *)this = *(int *)(iVar1 + 0x4e00d6a8 + @vtable for ConnUi::BluetoothPinCodeValidator) + 8;
+  puVar2 = operator_new(4);
+  *puVar2 = param_2;
+  *(undefined4 **)(this + 8) = puVar2;
+  return this;
+}
+

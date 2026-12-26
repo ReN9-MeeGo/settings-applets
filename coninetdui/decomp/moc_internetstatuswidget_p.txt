@@ -1,0 +1,99 @@
+// ===== 4e0bcbe4 ConnUi::InternetStatusWidgetPrivate::metaObject() const
+
+/* ConnUi::InternetStatusWidgetPrivate::metaObject() const */
+
+int __thiscall
+ConnUi::InternetStatusWidgetPrivate::ConnUi__InternetStatusWidgetPrivate__metaObject
+          (InternetStatusWidgetPrivate *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x13474 + 0x4e0bcbfc + @ConnUi::InternetStatusWidgetPrivate::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e0bcc24 ConnUi::InternetStatusWidgetPrivate::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::InternetStatusWidgetPrivate::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::InternetStatusWidgetPrivate::ConnUi__InternetStatusWidgetPrivate__qt_metacall
+          (InternetStatusWidgetPrivate *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -10;
+      ConnUi__InternetStatusWidgetPrivate__updateIcon(this);
+      break;
+    case 1:
+      iVar1 = iVar1 + -10;
+      ConnUi__InternetStatusWidgetPrivate__updateNameLabel(this);
+      break;
+    case 2:
+      ConnUi__InternetStatusWidgetPrivate__connecting(this,*(InternetAccessPoint **)(param_4 + 4));
+      iVar1 = iVar1 + -10;
+      break;
+    case 3:
+      ConnUi__InternetStatusWidgetPrivate__disconnected(this,*(InternetAccessPoint **)(param_4 + 4))
+      ;
+      iVar1 = iVar1 + -10;
+      break;
+    case 4:
+      ConnUi__InternetStatusWidgetPrivate__connected(this,*(InternetAccessPoint **)(param_4 + 4));
+      iVar1 = iVar1 + -10;
+      break;
+    case 5:
+      ConnUi__InternetStatusWidgetPrivate__valueChanged((QString *)this);
+      iVar1 = iVar1 + -10;
+      break;
+    case 6:
+      iVar1 = iVar1 + -10;
+      ConnUi__InternetStatusWidgetPrivate__statistics
+                ((uint)this,**(int **)(param_4 + 4),**(uint **)(param_4 + 8),
+                 **(uint **)(param_4 + 0xc));
+      break;
+    case 7:
+      iVar1 = iVar1 + -10;
+      ConnUi__InternetStatusWidgetPrivate__clearWidgets(this);
+      break;
+    case 8:
+      iVar1 = iVar1 + -10;
+      ConnUi__InternetStatusWidgetPrivate__updateStatusReporter(this);
+      break;
+    case 9:
+      ConnUi__InternetStatusWidgetPrivate__connectionStatusTimeout(this);
+    default:
+      iVar1 = iVar1 + -10;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 4e0bcd60 ConnUi::InternetStatusWidgetPrivate::qt_metacast(char const*)
+
+/* ConnUi::InternetStatusWidgetPrivate::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::InternetStatusWidgetPrivate::ConnUi__InternetStatusWidgetPrivate__qt_metacast
+          (InternetStatusWidgetPrivate *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x132f8 + 0x4e0bcd78 + "ConnUi::InternetStatusWidgetPrivate"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e0d0b1c)(this,param_1);
+  return;
+}
+

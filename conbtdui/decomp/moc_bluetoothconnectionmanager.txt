@@ -1,0 +1,154 @@
+// ===== 4e03caf4 ConnUi::BluetoothConnectionManager::metaObject() const
+
+/* ConnUi::BluetoothConnectionManager::metaObject() const */
+
+int __thiscall
+ConnUi::BluetoothConnectionManager::ConnUi__BluetoothConnectionManager__metaObject
+          (BluetoothConnectionManager *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x1a32c + 0x4e03cb0c + @ConnUi::BluetoothConnectionManager::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e03cb34 ConnUi::BluetoothConnectionManager::disconnectionFailed(QString)
+
+/* ConnUi::BluetoothConnectionManager::disconnectionFailed(QString) */
+
+void __thiscall
+ConnUi::BluetoothConnectionManager::ConnUi__BluetoothConnectionManager__disconnectionFailed
+          (BluetoothConnectionManager *this,undefined4 param_2)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_2;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1a2e4 + 0x4e03cb54 + @ConnUi::BluetoothConnectionManager::staticMetaObject),3,&local_10
+            );
+  return;
+}
+
+// ===== 4e03cb78 ConnUi::BluetoothConnectionManager::disconnected()
+
+/* ConnUi::BluetoothConnectionManager::disconnected() */
+
+void __thiscall
+ConnUi::BluetoothConnectionManager::ConnUi__BluetoothConnectionManager__disconnected
+          (BluetoothConnectionManager *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1a2a8 + 0x4e03cb90 + @ConnUi::BluetoothConnectionManager::staticMetaObject),2,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e03cbac ConnUi::BluetoothConnectionManager::connectionFailed(QString)
+
+/* ConnUi::BluetoothConnectionManager::connectionFailed(QString) */
+
+void __thiscall
+ConnUi::BluetoothConnectionManager::ConnUi__BluetoothConnectionManager__connectionFailed
+          (BluetoothConnectionManager *this,undefined4 param_2)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_2;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1a26c + 0x4e03cbcc + @ConnUi::BluetoothConnectionManager::staticMetaObject),1,&local_10
+            );
+  return;
+}
+
+// ===== 4e03cbf0 ConnUi::BluetoothConnectionManager::connected()
+
+/* ConnUi::BluetoothConnectionManager::connected() */
+
+void __thiscall
+ConnUi::BluetoothConnectionManager::ConnUi__BluetoothConnectionManager__connected
+          (BluetoothConnectionManager *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1a230 + 0x4e03cc08 + @ConnUi::BluetoothConnectionManager::staticMetaObject),0,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e03cc24 ConnUi::BluetoothConnectionManager::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::BluetoothConnectionManager::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::BluetoothConnectionManager::ConnUi__BluetoothConnectionManager__qt_metacall
+          (BluetoothConnectionManager *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar2 = QObject::qt_metacall();
+  if (iVar2 < 0) {
+    return iVar2;
+  }
+  if (param_2 != 0) {
+    return iVar2;
+  }
+  switch(iVar2) {
+  case 0:
+    ConnUi__BluetoothConnectionManager__connected(this);
+    break;
+  case 1:
+    pDVar4 = (Data *)**(undefined4 **)(param_4 + 4);
+    ConnUi__BluetoothConnectionManager__connectionFailed(this);
+    if (iVar3 + -1 == 0) {
+      QString::free(pDVar4);
+      return iVar2 + -6;
+    }
+    break;
+  case 2:
+    ConnUi__BluetoothConnectionManager__disconnected(this);
+    return iVar2 + -6;
+  case 3:
+    pDVar4 = (Data *)**(undefined4 **)(param_4 + 4);
+    ConnUi__BluetoothConnectionManager__disconnectionFailed(this);
+    if (iVar3 + -1 == 0) {
+      QString::free(pDVar4);
+      return iVar2 + -6;
+    }
+    break;
+  case 4:
+    ConnUi__BluetoothConnectionManager__connect(this);
+    return iVar2 + -6;
+  case 5:
+    ConnUi__BluetoothConnectionManager__disconnect(this);
+    return iVar2 + -6;
+  }
+  return iVar2 + -6;
+}
+
+// ===== 4e03cd74 ConnUi::BluetoothConnectionManager::qt_metacast(char const*)
+
+/* ConnUi::BluetoothConnectionManager::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::BluetoothConnectionManager::ConnUi__BluetoothConnectionManager__qt_metacast
+          (BluetoothConnectionManager *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x1a0ac + 0x4e03cd8c + "ConnUi::BluetoothConnectionManager"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e057aa8)(this,param_1);
+  return;
+}
+

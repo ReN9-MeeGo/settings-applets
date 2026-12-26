@@ -1,0 +1,498 @@
+// ===== 00020ed8 non-virtual thunk to ConnUi::NfcSettingsView::~NfcSettingsView()
+
+/* non-virtual thunk to ConnUi::NfcSettingsView::~NfcSettingsView() */
+
+void __thiscall
+ConnUi::NfcSettingsView::non_virtual_thunk_to_ConnUi__NfcSettingsView__D_NfcSettingsView
+          (NfcSettingsView *this)
+
+{
+  ConnUi__NfcSettingsView__D_NfcSettingsView(this + -0x10);
+  return;
+}
+
+// ===== 00020ee0 non-virtual thunk to ConnUi::NfcSettingsView::~NfcSettingsView()
+
+/* non-virtual thunk to ConnUi::NfcSettingsView::~NfcSettingsView() */
+
+void __thiscall
+ConnUi::NfcSettingsView::non_virtual_thunk_to_ConnUi__NfcSettingsView__D_NfcSettingsView
+          (NfcSettingsView *this)
+
+{
+  ConnUi__NfcSettingsView__D_NfcSettingsView(this + -8);
+  return;
+}
+
+// ===== 00020ee8 ConnUi::NfcSettingsView::~NfcSettingsView()
+
+/* ConnUi::NfcSettingsView::~NfcSettingsView() */
+
+NfcSettingsView * __thiscall
+ConnUi::NfcSettingsView::ConnUi__NfcSettingsView__D_NfcSettingsView(NfcSettingsView *this)
+
+{
+  
+  iVar1 = *(int *)(0x20f98 + 0x20f00 + @vtable for ConnUi::NfcSettingsView);
+  *(int *)(this + 0x10) = iVar1 + 0x19c;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x100;
+  MWidget::~MWidget((MWidget *)this);
+  return this;
+}
+
+// ===== 00020f30 ConnUi::NfcSettingsView::~NfcSettingsView()
+
+/* ConnUi::NfcSettingsView::~NfcSettingsView() */
+
+NfcSettingsView * __thiscall
+ConnUi::NfcSettingsView::ConnUi__NfcSettingsView__D_NfcSettingsView(NfcSettingsView *this)
+
+{
+  
+  iVar1 = *(int *)(0x20f50 + 0x20f48 + @vtable for ConnUi::NfcSettingsView);
+  *(int *)(this + 0x10) = iVar1 + 0x19c;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x100;
+  MWidget::~MWidget((MWidget *)this);
+  return this;
+}
+
+// ===== 00020f78 non-virtual thunk to ConnUi::NfcSettingsView::~NfcSettingsView()
+
+/* non-virtual thunk to ConnUi::NfcSettingsView::~NfcSettingsView() */
+
+void __thiscall
+ConnUi::NfcSettingsView::non_virtual_thunk_to_ConnUi__NfcSettingsView__D_NfcSettingsView
+          (NfcSettingsView *this)
+
+{
+  ConnUi__NfcSettingsView__D_NfcSettingsView(this + -0x10);
+  return;
+}
+
+// ===== 00020f80 non-virtual thunk to ConnUi::NfcSettingsView::~NfcSettingsView()
+
+/* non-virtual thunk to ConnUi::NfcSettingsView::~NfcSettingsView() */
+
+void __thiscall
+ConnUi::NfcSettingsView::non_virtual_thunk_to_ConnUi__NfcSettingsView__D_NfcSettingsView
+          (NfcSettingsView *this)
+
+{
+  ConnUi__NfcSettingsView__D_NfcSettingsView(this + -8);
+  return;
+}
+
+// ===== 00020f88 ConnUi::NfcSettingsView::~NfcSettingsView()
+
+/* ConnUi::NfcSettingsView::~NfcSettingsView() */
+
+NfcSettingsView * __thiscall
+ConnUi::NfcSettingsView::ConnUi__NfcSettingsView__D_NfcSettingsView(NfcSettingsView *this)
+
+{
+  
+  iVar1 = *(int *)(0x20ef8 + 0x20fa0 + @vtable for ConnUi::NfcSettingsView);
+  *(int *)(this + 0x10) = iVar1 + 0x19c;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x100;
+  MWidget::~MWidget((MWidget *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00020fd8 ConnUi::NfcSettingsViewPrivate::confirmationToggled(bool)
+
+/* ConnUi::NfcSettingsViewPrivate::confirmationToggled(bool) */
+
+void __thiscall
+ConnUi::NfcSettingsViewPrivate::ConnUi__NfcSettingsViewPrivate__confirmationToggled
+          (NfcSettingsViewPrivate *this,bool param_1)
+
+{
+  if (*(int *)(this + 0xc) == 0) {
+    return;
+  }
+                    /* WARNING: Could not recover jumptable at 0x00019e58. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*(code *)PTR_ConnUi__NfcAdapter__setConfirmationEnabled_000420f0)(*(int *)(this + 0xc),param_1);
+  return;
+}
+
+// ===== 00021004 ConnUi::NfcSettingsViewPrivate::offlineQueryfinished(int)
+
+/* ConnUi::NfcSettingsViewPrivate::offlineQueryfinished(int) */
+
+void __thiscall
+ConnUi::NfcSettingsViewPrivate::ConnUi__NfcSettingsViewPrivate__offlineQueryfinished
+          (NfcSettingsViewPrivate *this,int param_1)
+
+{
+  
+  iVar1 = 0x20e78 + 0x21020;
+  if (param_1 == 0x400000) {
+    MButton::setChecked(SUB41(*(this + 0x10),0));
+  }
+  else {
+    this[0x18] = (NfcSettingsViewPrivate)0x1;
+    NfcAdapter::ConnUi__NfcAdapter__setPowered(*(NfcAdapter **)(this + 0xc),true);
+    ConnUi::SimpleCheckBoxLabel::setShowProgressIndicator(SUB41(*(this + 0x20),0));
+    QTimer::start(*(int *)(this + 0x14));
+  }
+  QObject::sender();
+  QMetaObject::cast(*(QObject **)@MDialog::staticMetaObject);
+  QObject::deleteLater();
+  return;
+}
+
+// ===== 00021084 ConnUi::NfcSettingsViewPrivate::onOffToggled(bool)
+
+/* ConnUi::NfcSettingsViewPrivate::onOffToggled(bool) */
+
+void __thiscall
+ConnUi::NfcSettingsViewPrivate::ConnUi__NfcSettingsViewPrivate__onOffToggled
+          (NfcSettingsViewPrivate *this,bool param_1)
+
+{
+  
+  iVar3 = 0x20df0 + 0x210a8;
+  if ((*(NfcAdapter **)(this + 0xc) != (NfcAdapter *)0x0) &&
+     (uVar1 = NfcAdapter::ConnUi__NfcAdapter__isPowered(*(NfcAdapter **)(this + 0xc)),
+     uVar1 != param_1)) {
+    if ((param_1 == 0) || (iVar2 = ConnUi::OfflineMode::currentStatus(), iVar2 != 0)) {
+      this[0x18] = (NfcSettingsViewPrivate)param_1;
+      NfcAdapter::ConnUi__NfcAdapter__setPowered(*(NfcAdapter **)(this + 0xc),param_1);
+      if (this[0x18] != (NfcSettingsViewPrivate)0x0) {
+        ConnUi::SimpleCheckBoxLabel::setShowProgressIndicator(SUB41(*(this + 0x20),0))
+        ;
+        QTimer::start(*(int *)(this + 0x14));
+        return;
+      }
+    }
+    else {
+      this_00 = operator_new(0x1c);
+      NfcEnableDialog::ConnUi__NfcEnableDialog__NfcEnableDialog(this_00);
+      connect(this_00,"2finished(int)",this,"1offlineQueryfinished(int)",0);
+      (**(code **)(*(int *)this_00 + 0x114))(this_00,0);
+    }
+  }
+  return;
+}
+
+// ===== 00021168 ConnUi::NfcSettingsViewPrivate::updatePoweredStatus()
+
+/* ConnUi::NfcSettingsViewPrivate::updatePoweredStatus() */
+
+void __thiscall
+ConnUi::NfcSettingsViewPrivate::ConnUi__NfcSettingsViewPrivate__updatePoweredStatus
+          (NfcSettingsViewPrivate *this)
+
+{
+  
+  ConnUi::SimpleCheckBoxLabel::setShowProgressIndicator(SUB41(*(this + 0x20),0));
+  if ((*(NfcAdapter **)(this + 0xc) == (NfcAdapter *)0x0) ||
+     (iVar1 = NfcAdapter::ConnUi__NfcAdapter__isPowered(*(NfcAdapter **)(this + 0xc)), iVar1 == 0))
+  {
+    iVar1 = MButton::isChecked();
+    if (iVar1 == 0) {
+      return;
+    }
+  }
+  else {
+    iVar1 = MButton::isChecked();
+    if (iVar1 == 1) {
+      return;
+    }
+  }
+  MButton::setChecked(SUB41(*(this + 0x10),0));
+  return;
+}
+
+// ===== 000211d4 ConnUi::NfcSettingsViewPrivate::adapterPropertyChanged(QString const&)
+
+/* ConnUi::NfcSettingsViewPrivate::adapterPropertyChanged(QString const&) */
+
+void __thiscall
+ConnUi::NfcSettingsViewPrivate::ConnUi__NfcSettingsViewPrivate__adapterPropertyChanged
+          (NfcSettingsViewPrivate *this,QString *param_1)
+
+{
+  
+  iVar2 = 0x20ca4 + 0x211f4;
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_20 = "powered";
+    iVar2 = QString::operator==(param_1,(QLatin1String *)&local_20);
+  }
+  else {
+    QString::fromAscii(local_1c,"powered");
+    iVar2 = QString::operator==(param_1,(QString *)local_1c);
+  }
+  if (iVar2 != 0) {
+    iVar2 = NfcAdapter::ConnUi__NfcAdapter__isPowered(*(NfcAdapter **)(this + 0xc));
+    if ((iVar2 != 0) && (-1 < *(int *)(*(int *)(this + 0x14) + 8))) {
+      QTimer::stop();
+    }
+    ConnUi__NfcSettingsViewPrivate__updatePoweredStatus(this);
+  }
+  return;
+}
+
+// ===== 000212c8 ConnUi::NfcSettingsViewPrivate::~NfcSettingsViewPrivate()
+
+/* ConnUi::NfcSettingsViewPrivate::~NfcSettingsViewPrivate() */
+
+NfcSettingsViewPrivate * __thiscall
+ConnUi::NfcSettingsViewPrivate::ConnUi__NfcSettingsViewPrivate__D_NfcSettingsViewPrivate
+          (NfcSettingsViewPrivate *this)
+
+{
+  *(int *)this = *(int *)(0x20bbc + 0x212dc + @vtable for ConnUi::NfcSettingsViewPrivate) + 8;
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00021308 ConnUi::NfcSettingsViewPrivate::~NfcSettingsViewPrivate()
+
+/* ConnUi::NfcSettingsViewPrivate::~NfcSettingsViewPrivate() */
+
+NfcSettingsViewPrivate * __thiscall
+ConnUi::NfcSettingsViewPrivate::ConnUi__NfcSettingsViewPrivate__D_NfcSettingsViewPrivate
+          (NfcSettingsViewPrivate *this)
+
+{
+  *(int *)this = *(int *)(0x20b7c + 0x2131c + @vtable for ConnUi::NfcSettingsViewPrivate) + 8;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 00021340 ConnUi::NfcSettingsViewPrivate::~NfcSettingsViewPrivate()
+
+/* ConnUi::NfcSettingsViewPrivate::~NfcSettingsViewPrivate() */
+
+NfcSettingsViewPrivate * __thiscall
+ConnUi::NfcSettingsViewPrivate::ConnUi__NfcSettingsViewPrivate__D_NfcSettingsViewPrivate
+          (NfcSettingsViewPrivate *this)
+
+{
+  *(int *)this = *(int *)(0x20b44 + 0x21354 + @vtable for ConnUi::NfcSettingsViewPrivate) + 8;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 00021378 ConnUi::NfcSettingsViewPrivate::NfcSettingsViewPrivate(ConnUi::NfcAdapter*, ConnUi::NfcSettingsView*)
+
+/* ConnUi::NfcSettingsViewPrivate::NfcSettingsViewPrivate(ConnUi::NfcAdapter*,
+   ConnUi::NfcSettingsView*) */
+
+NfcSettingsViewPrivate * __thiscall
+ConnUi::NfcSettingsViewPrivate::ConnUi__NfcSettingsViewPrivate__NfcSettingsViewPrivate
+          (NfcSettingsViewPrivate *this,NfcAdapter *param_1,NfcSettingsView *param_2)
+
+{
+  
+  iVar3 = 0x20af0;
+  QObject::QObject((QObject *)this,(QObject *)param_2);
+  iVar1 = @vtable for ConnUi::NfcSettingsViewPrivate;
+  iVar3 = iVar3 + 0x213a8;
+  *(NfcSettingsView **)(this + 8) = param_2;
+  *(NfcAdapter **)(this + 0xc) = param_1;
+  *(int *)this = *(int *)(iVar3 + iVar1) + 8;
+  this_00 = operator_new(0x18);
+  QTimer::QTimer(this_00,(QObject *)this);
+  *(QTimer **)(this + 0x14) = this_00;
+  this[0x18] = (NfcSettingsViewPrivate)0x1;
+  this_01 = operator_new(0xc);
+  ConnUi::OfflineMode::OfflineMode(this_01,(QObject *)this);
+  iVar2 = "2timeout()";
+  iVar1 = "1statusTimeout()";
+  *(OfflineMode **)(this + 0x1c) = this_01;
+  iVar4 = "1updatePoweredStatus()";
+  connect(*(this + 0x14),iVar3 + iVar2,this,iVar3 + iVar1,0);
+  connect(param_1,"2adapterValid()",this,iVar4,0);
+  connect(param_1,"2adapterInvalid()",this,iVar4,0);
+  return this;
+}
+
+// ===== 0002147c ConnUi::NfcSettingsViewPrivate::NfcSettingsViewPrivate(ConnUi::NfcAdapter*, ConnUi::NfcSettingsView*)
+
+/* ConnUi::NfcSettingsViewPrivate::NfcSettingsViewPrivate(ConnUi::NfcAdapter*,
+   ConnUi::NfcSettingsView*) */
+
+NfcSettingsViewPrivate * __thiscall
+ConnUi::NfcSettingsViewPrivate::ConnUi__NfcSettingsViewPrivate__NfcSettingsViewPrivate
+          (NfcSettingsViewPrivate *this,NfcAdapter *param_1,NfcSettingsView *param_2)
+
+{
+  
+  iVar3 = 0x209ec;
+  QObject::QObject((QObject *)this,(QObject *)param_2);
+  iVar1 = @vtable for ConnUi::NfcSettingsViewPrivate;
+  iVar3 = iVar3 + 0x214ac;
+  *(NfcSettingsView **)(this + 8) = param_2;
+  *(NfcAdapter **)(this + 0xc) = param_1;
+  *(int *)this = *(int *)(iVar3 + iVar1) + 8;
+  this_00 = operator_new(0x18);
+  QTimer::QTimer(this_00,(QObject *)this);
+  *(QTimer **)(this + 0x14) = this_00;
+  this[0x18] = (NfcSettingsViewPrivate)0x1;
+  this_01 = operator_new(0xc);
+  ConnUi::OfflineMode::OfflineMode(this_01,(QObject *)this);
+  iVar2 = "2timeout()";
+  iVar1 = "1statusTimeout()";
+  *(OfflineMode **)(this + 0x1c) = this_01;
+  iVar4 = "1updatePoweredStatus()";
+  connect(*(this + 0x14),iVar3 + iVar2,this,iVar3 + iVar1,0);
+  connect(param_1,"2adapterValid()",this,iVar4,0);
+  connect(param_1,"2adapterInvalid()",this,iVar4,0);
+  return this;
+}
+
+// ===== 00021580 ConnUi::NfcSettingsViewPrivate::showStartFailQueryDialog()
+
+/* ConnUi::NfcSettingsViewPrivate::showStartFailQueryDialog() */
+
+void ConnUi::NfcSettingsViewPrivate::ConnUi__NfcSettingsViewPrivate__showStartFailQueryDialog(void)
+
+{
+  
+  iVar3 = 0x208f8 + 0x215a0;
+  qtTrId(local_24,"qtn_nfc_startfail_tit");
+  qtTrId(&local_28,"qtn_nfc_fail_txt");
+  local_2c = 0x400;
+  pMVar2 = operator_new(0x1c);
+  MMessageBox::MMessageBox(pMVar2,local_24,&local_28,&local_2c);
+  (**(code **)(*(int *)pMVar2 + 0x114))(pMVar2,1);
+  return;
+}
+
+// ===== 00021664 ConnUi::NfcSettingsViewPrivate::statusTimeout()
+
+/* ConnUi::NfcSettingsViewPrivate::statusTimeout() */
+
+void __thiscall
+ConnUi::NfcSettingsViewPrivate::ConnUi__NfcSettingsViewPrivate__statusTimeout
+          (NfcSettingsViewPrivate *this)
+
+{
+  
+  QTimer::stop();
+  if (*(NfcAdapter **)(this + 0xc) != (NfcAdapter *)0x0) {
+    cVar1 = NfcAdapter::ConnUi__NfcAdapter__isPowered(*(NfcAdapter **)(this + 0xc));
+    if (((*(NfcAdapter **)(this + 0xc) != (NfcAdapter *)0x0) &&
+        (iVar2 = NfcAdapter::ConnUi__NfcAdapter__isValid(*(NfcAdapter **)(this + 0xc)), iVar2 != 0))
+       && ((this[0x18] == (NfcSettingsViewPrivate)0x0 || (cVar1 == '\x01')))) goto LAB_000216ac;
+  }
+  ConnUi__NfcSettingsViewPrivate__showStartFailQueryDialog();
+LAB_000216ac:
+  ConnUi__NfcSettingsViewPrivate__updatePoweredStatus(this);
+  return;
+}
+
+// ===== 000216d4 ConnUi::NfcSettingsView::initWidget()
+
+/* ConnUi::NfcSettingsView::initWidget() */
+
+void __thiscall ConnUi::NfcSettingsView::ConnUi__NfcSettingsView__initWidget(NfcSettingsView *this)
+
+{
+  
+  pMVar2 = operator_new(0x1c);
+  iVar6 = @MButton::switchType;
+  iVar7 = 0x2078c + 0x2170c;
+  MButton::MButton(pMVar2,(QGraphicsItem *)0x0,(MButtonModel *)0x0);
+  iVar5 = "qtn_nfc_fullname";
+  *(MButton **)(*(int *)(this + 0x1c) + 0x10) = pMVar2;
+  qtTrId(local_2c,iVar7 + iVar5);
+  local_30 = (Data *)**(undefined4 **)(iVar7 + iVar6);
+  pSVar3 = operator_new(0x20);
+  ConnUi::SimpleCheckBoxLabel::SimpleCheckBoxLabel
+            (pSVar3,*(*(int *)(this + 0x1c) + 0x10),local_2c,&local_30,0);
+  *(SimpleCheckBoxLabel **)(*(int *)(this + 0x1c) + 0x20) = pSVar3;
+  NfcSettingsViewPrivate::ConnUi__NfcSettingsViewPrivate__updatePoweredStatus
+            (*(NfcSettingsViewPrivate **)(this + 0x1c));
+  connect(*(*(int *)(this + 0x1c) + 0xc),"2propertyChanged(QString)",
+                   *(int *)(this + 0x1c),"1adapterPropertyChanged(QString)",0);
+  iVar5 = "2toggled(bool)";
+  connect(*(*(int *)(this + 0x1c) + 0x10),"2toggled(bool)",
+                   *(int *)(this + 0x1c),"1onOffToggled(bool)",0);
+  pMVar2 = operator_new(0x1c);
+  MButton::MButton(pMVar2,(QGraphicsItem *)0x0,(MButtonModel *)0x0);
+  qtTrId(&local_34,"qtn_nfc_sett_confs");
+  local_38 = (Data *)**(undefined4 **)(iVar7 + iVar6);
+  pSVar3 = operator_new(0x20);
+  ConnUi::SimpleCheckBoxLabel::SimpleCheckBoxLabel(pSVar3,pMVar2,&local_34,&local_38,0);
+  NfcAdapter::ConnUi__NfcAdapter__isConfirmationEnabled();
+  MButton::setChecked(SUB41(pMVar2,0));
+  connect(pMVar2,iVar7 + iVar5,*(this + 0x1c),"1confirmationToggled(bool)",0);
+  this_00 = operator_new(0xc);
+  MLayout::MLayout(this_00,(QGraphicsLayoutItem *)(this + 0x10));
+  (**(code **)(*(int *)this_00 + 0x38))@dynamic_41d58,@dynamic_41d58,@dynamic_41d58,@dynamic_41d58,this_00
+  ;
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  pMVar4 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar4,this_00,2);
+  iVar6 = *(int *)(*(int *)(this + 0x1c) + 0x20);
+  if (iVar6 != 0) {
+    iVar6 = iVar6 + 0x10;
+  }
+  (**(code **)(*(int *)pMVar4 + 0x34))(pMVar4,iVar6);
+  if (pSVar3 == (SimpleCheckBoxLabel *)0x0) {
+    pSVar3 = (SimpleCheckBoxLabel *)0x0;
+  }
+  else {
+    pSVar3 = pSVar3 + 0x10;
+  }
+  (**(code **)(*(int *)pMVar4 + 0x34))(pMVar4,pSVar3);
+  return;
+}
+
+// ===== 000219ec ConnUi::NfcSettingsView::NfcSettingsView(ConnUi::NfcAdapter*, QGraphicsItem*)
+
+/* ConnUi::NfcSettingsView::NfcSettingsView(ConnUi::NfcAdapter*, QGraphicsItem*) */
+
+NfcSettingsView * __thiscall
+ConnUi::NfcSettingsView::ConnUi__NfcSettingsView__NfcSettingsView
+          (NfcSettingsView *this,NfcAdapter *param_1,QGraphicsItem *param_2)
+
+{
+  
+  iVar1 = 0x2048c + 0x21a0c;
+  MWidget::MWidget((MWidget *)this,param_2);
+  iVar1 = *(int *)@vtable for ConnUi::NfcSettingsView;
+  *(int *)(this + 8) = iVar1 + 0x100;
+  *(int *)(this + 0x10) = iVar1 + 0x19c;
+  *(int *)this = iVar1 + 8;
+  this_00 = operator_new(0x24);
+  NfcSettingsViewPrivate::ConnUi__NfcSettingsViewPrivate__NfcSettingsViewPrivate
+            (this_00,param_1,this);
+  *(NfcSettingsViewPrivate **)(this + 0x1c) = this_00;
+  ConnUi__NfcSettingsView__initWidget(this);
+  return this;
+}
+
+// ===== 00021a60 ConnUi::NfcSettingsView::NfcSettingsView(ConnUi::NfcAdapter*, QGraphicsItem*)
+
+/* ConnUi::NfcSettingsView::NfcSettingsView(ConnUi::NfcAdapter*, QGraphicsItem*) */
+
+NfcSettingsView * __thiscall
+ConnUi::NfcSettingsView::ConnUi__NfcSettingsView__NfcSettingsView
+          (NfcSettingsView *this,NfcAdapter *param_1,QGraphicsItem *param_2)
+
+{
+  
+  iVar1 = 0x20418 + 0x21a80;
+  MWidget::MWidget((MWidget *)this,param_2);
+  iVar1 = *(int *)@vtable for ConnUi::NfcSettingsView;
+  *(int *)(this + 8) = iVar1 + 0x100;
+  *(int *)(this + 0x10) = iVar1 + 0x19c;
+  *(int *)this = iVar1 + 8;
+  this_00 = operator_new(0x24);
+  NfcSettingsViewPrivate::ConnUi__NfcSettingsViewPrivate__NfcSettingsViewPrivate
+            (this_00,param_1,this);
+  *(NfcSettingsViewPrivate **)(this + 0x1c) = this_00;
+  ConnUi__NfcSettingsView__initWidget(this);
+  return this;
+}
+

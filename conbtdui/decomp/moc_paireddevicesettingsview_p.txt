@@ -1,0 +1,85 @@
+// ===== 4e03f21c ConnUi::PairedDeviceSettingsViewPrivate::metaObject() const
+
+/* ConnUi::PairedDeviceSettingsViewPrivate::metaObject() const */
+
+int __thiscall
+ConnUi::PairedDeviceSettingsViewPrivate::ConnUi__PairedDeviceSettingsViewPrivate__metaObject
+          (PairedDeviceSettingsViewPrivate *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x17c04 + 0x4e03f234 + @ConnUi::PairedDeviceSettingsViewPrivate::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e03f25c ConnUi::PairedDeviceSettingsViewPrivate::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::PairedDeviceSettingsViewPrivate::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::PairedDeviceSettingsViewPrivate::ConnUi__PairedDeviceSettingsViewPrivate__qt_metacall
+          (PairedDeviceSettingsViewPrivate *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar2 = QObject::qt_metacall();
+  if (iVar2 < 0) {
+    return iVar2;
+  }
+  if (param_2 != 0) {
+    return iVar2;
+  }
+  switch(iVar2) {
+  case 0:
+    ConnUi__PairedDeviceSettingsViewPrivate__removePairing(this);
+  default:
+switchD_4e03f28c_default:
+    break;
+  case 1:
+    ConnUi__PairedDeviceSettingsViewPrivate__connectDisconnect(this);
+    break;
+  case 2:
+    ConnUi__PairedDeviceSettingsViewPrivate__devicePropertyChanged(this,*(QString **)(param_4 + 4));
+    break;
+  case 3:
+    ConnUi__PairedDeviceSettingsViewPrivate__adapterPropertyChanged(this,*(QString **)(param_4 + 4))
+    ;
+    break;
+  case 4:
+    pDVar4 = (Data *)**(undefined4 **)(param_4 + 4);
+    ConnUi__PairedDeviceSettingsViewPrivate__connectionFailed(this);
+    if (iVar3 + -1 == 0) {
+      QString::free(pDVar4);
+      return iVar2 + -6;
+    }
+    goto switchD_4e03f28c_default;
+  case 5:
+    ConnUi__PairedDeviceSettingsViewPrivate__nameFieldChanged(this);
+  }
+  return iVar2 + -6;
+}
+
+// ===== 4e03f368 ConnUi::PairedDeviceSettingsViewPrivate::qt_metacast(char const*)
+
+/* ConnUi::PairedDeviceSettingsViewPrivate::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::PairedDeviceSettingsViewPrivate::ConnUi__PairedDeviceSettingsViewPrivate__qt_metacast
+          (PairedDeviceSettingsViewPrivate *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x17ab8 + 0x4e03f380 + "ConnUi::PairedDeviceSettingsViewPrivate"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e057aa8)(this,param_1);
+  return;
+}
+

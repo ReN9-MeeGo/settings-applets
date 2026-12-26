@@ -24,12 +24,10 @@ signals:
 
 public slots:
     void certificateDeleted();
-    void certificateSelected(QModelIndex mi);
+    void certificateSelected(const QModelIndex &mi);
     void certificateSelected(CertificateItem *ci);
 
 public:
-    void certificateSelected(const QModelIndex &);    // ?
-    void certificateSelected(CertificateItem *);    // ?
 
 private:
     // members: see notes

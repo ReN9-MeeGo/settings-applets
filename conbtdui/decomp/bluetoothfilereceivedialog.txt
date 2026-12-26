@@ -1,0 +1,206 @@
+// ===== 4e00b36c ConnUi::BluetoothFileReceiveDialog::~BluetoothFileReceiveDialog()
+
+/* ConnUi::BluetoothFileReceiveDialog::~BluetoothFileReceiveDialog() */
+
+BluetoothFileReceiveDialog * __thiscall
+ConnUi::BluetoothFileReceiveDialog::ConnUi__BluetoothFileReceiveDialog__D_BluetoothFileReceiveDialog
+          (BluetoothFileReceiveDialog *this)
+
+{
+  
+  this_00 = *(BluetoothDevice **)(this + 0x1c);
+  iVar2 = *(int *)(0x4bab4 + 0x4e00b384 + @vtable for ConnUi::BluetoothFileReceiveDialog);
+  *(int *)(this + 0x10) = iVar2 + 0x1d8;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x13c;
+  if (this_00 != (BluetoothDevice *)0x0) {
+    piVar3 = *(int **)(this_00 + 0xc);
+    BluetoothDevice::ConnUi__BluetoothDevice__D_BluetoothDevice(this_00);
+    operator_delete(this_00);
+  }
+  *(this + 0x1c) = 0;
+  MMessageBox::~MMessageBox((MMessageBox *)this);
+  return this;
+}
+
+// ===== 4e00b408 ConnUi::BluetoothFileReceiveDialog::BluetoothFileReceiveDialog(ConnUi::BluetoothDevice const&, QString const&)
+
+/* ConnUi::BluetoothFileReceiveDialog::BluetoothFileReceiveDialog(ConnUi::BluetoothDevice const&,
+   QString const&) */
+
+BluetoothFileReceiveDialog * __thiscall
+ConnUi::BluetoothFileReceiveDialog::ConnUi__BluetoothFileReceiveDialog__BluetoothFileReceiveDialog
+          (BluetoothFileReceiveDialog *this,BluetoothDevice *param_1,QString *param_2)
+
+{
+  
+  iVar5 = 0x4ba10 + 0x4e00b428;
+  qtTrId(&local_34,"qtn_conn_bt_receive_file");
+  qtTrId(&local_38,"qtn_conn_bt_receive_info1");
+  BluetoothDevice::ConnUi__BluetoothDevice__name();
+  local_2c = 0x20;
+  QString::arg((QString *)&local_40,(int)&local_38,(QChar *)&local_3c);
+  puVar6 = local_30;
+  local_30[0] = 0x20;
+  QString::arg((QString *)&local_44,(int)&local_40,(QChar *)param_2);
+  local_48 = 0x14000;
+  MMessageBox::MMessageBox((MMessageBox *)this,&local_34,(QString *)&local_44,&local_48,puVar6);
+  iVar4 = *(int *)@vtable for ConnUi::BluetoothFileReceiveDialog;
+  *(int *)(this + 0x10) = iVar4 + 0x1d8;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 8) = iVar4 + 0x13c;
+  this_00 = operator_new(0x10);
+  BluetoothDevice::ConnUi__BluetoothDevice__BluetoothDevice(this_00,param_1);
+  piVar2 = *(int **)@QString::shared_null;
+  *(int **)(this_00 + 0xc) = piVar2;
+  *(BluetoothDevice **)(this + 0x1c) = this_00;
+  QString::operator=((QString *)(this_00 + 0xc),param_2);
+  pDVar3 = QString("icon-m-bluetooth");
+  MMessageBox::setIconId((QString *)this);
+  return this;
+}
+
+// ===== 4e00b66c ConnUi::BluetoothFileReceiveDialog::BluetoothFileReceiveDialog(ConnUi::BluetoothDevice const&, QString const&)
+
+/* ConnUi::BluetoothFileReceiveDialog::BluetoothFileReceiveDialog(ConnUi::BluetoothDevice const&,
+   QString const&) */
+
+BluetoothFileReceiveDialog * __thiscall
+ConnUi::BluetoothFileReceiveDialog::ConnUi__BluetoothFileReceiveDialog__BluetoothFileReceiveDialog
+          (BluetoothFileReceiveDialog *this,BluetoothDevice *param_1,QString *param_2)
+
+{
+  
+  iVar5 = 0x4b7ac + 0x4e00b68c;
+  qtTrId(&local_34,"qtn_conn_bt_receive_file");
+  qtTrId(&local_38,"qtn_conn_bt_receive_info1");
+  BluetoothDevice::ConnUi__BluetoothDevice__name();
+  local_2c = 0x20;
+  QString::arg((QString *)&local_40,(int)&local_38,(QChar *)&local_3c);
+  puVar6 = local_30;
+  local_30[0] = 0x20;
+  QString::arg((QString *)&local_44,(int)&local_40,(QChar *)param_2);
+  local_48 = 0x14000;
+  MMessageBox::MMessageBox((MMessageBox *)this,&local_34,(QString *)&local_44,&local_48,puVar6);
+  iVar4 = *(int *)@vtable for ConnUi::BluetoothFileReceiveDialog;
+  *(int *)(this + 0x10) = iVar4 + 0x1d8;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 8) = iVar4 + 0x13c;
+  this_00 = operator_new(0x10);
+  BluetoothDevice::ConnUi__BluetoothDevice__BluetoothDevice(this_00,param_1);
+  piVar2 = *(int **)@QString::shared_null;
+  *(int **)(this_00 + 0xc) = piVar2;
+  *(BluetoothDevice **)(this + 0x1c) = this_00;
+  QString::operator=((QString *)(this_00 + 0xc),param_2);
+  pDVar3 = QString("icon-m-bluetooth");
+  MMessageBox::setIconId((QString *)this);
+  return this;
+}
+
+// ===== 4e00b8d0 non-virtual thunk to ConnUi::BluetoothFileReceiveDialog::~BluetoothFileReceiveDialog()
+
+/* non-virtual thunk to ConnUi::BluetoothFileReceiveDialog::~BluetoothFileReceiveDialog() */
+
+void __thiscall
+ConnUi::BluetoothFileReceiveDialog::
+non_virtual_thunk_to_ConnUi__BluetoothFileReceiveDialog__D_BluetoothFileReceiveDialog
+          (BluetoothFileReceiveDialog *this)
+
+{
+  ConnUi__BluetoothFileReceiveDialog__D_BluetoothFileReceiveDialog(this + -0x10);
+  return;
+}
+
+// ===== 4e00b8d8 non-virtual thunk to ConnUi::BluetoothFileReceiveDialog::~BluetoothFileReceiveDialog()
+
+/* non-virtual thunk to ConnUi::BluetoothFileReceiveDialog::~BluetoothFileReceiveDialog() */
+
+void __thiscall
+ConnUi::BluetoothFileReceiveDialog::
+non_virtual_thunk_to_ConnUi__BluetoothFileReceiveDialog__D_BluetoothFileReceiveDialog
+          (BluetoothFileReceiveDialog *this)
+
+{
+  ConnUi__BluetoothFileReceiveDialog__D_BluetoothFileReceiveDialog(this + -8);
+  return;
+}
+
+// ===== 4e00b8e0 ConnUi::BluetoothFileReceiveDialog::~BluetoothFileReceiveDialog()
+
+/* ConnUi::BluetoothFileReceiveDialog::~BluetoothFileReceiveDialog() */
+
+BluetoothFileReceiveDialog * __thiscall
+ConnUi::BluetoothFileReceiveDialog::ConnUi__BluetoothFileReceiveDialog__D_BluetoothFileReceiveDialog
+          (BluetoothFileReceiveDialog *this)
+
+{
+  
+  this_00 = *(BluetoothDevice **)(this + 0x1c);
+  iVar2 = *(int *)(0x4b540 + 0x4e00b8f8 + @vtable for ConnUi::BluetoothFileReceiveDialog);
+  *(int *)(this + 0x10) = iVar2 + 0x1d8;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x13c;
+  if (this_00 != (BluetoothDevice *)0x0) {
+    piVar3 = *(int **)(this_00 + 0xc);
+    BluetoothDevice::ConnUi__BluetoothDevice__D_BluetoothDevice(this_00);
+    operator_delete(this_00);
+  }
+  *(this + 0x1c) = 0;
+  MMessageBox::~MMessageBox((MMessageBox *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4e00b984 non-virtual thunk to ConnUi::BluetoothFileReceiveDialog::~BluetoothFileReceiveDialog()
+
+/* non-virtual thunk to ConnUi::BluetoothFileReceiveDialog::~BluetoothFileReceiveDialog() */
+
+void __thiscall
+ConnUi::BluetoothFileReceiveDialog::
+non_virtual_thunk_to_ConnUi__BluetoothFileReceiveDialog__D_BluetoothFileReceiveDialog
+          (BluetoothFileReceiveDialog *this)
+
+{
+  ConnUi__BluetoothFileReceiveDialog__D_BluetoothFileReceiveDialog(this + -0x10);
+  return;
+}
+
+// ===== 4e00b98c non-virtual thunk to ConnUi::BluetoothFileReceiveDialog::~BluetoothFileReceiveDialog()
+
+/* non-virtual thunk to ConnUi::BluetoothFileReceiveDialog::~BluetoothFileReceiveDialog() */
+
+void __thiscall
+ConnUi::BluetoothFileReceiveDialog::
+non_virtual_thunk_to_ConnUi__BluetoothFileReceiveDialog__D_BluetoothFileReceiveDialog
+          (BluetoothFileReceiveDialog *this)
+
+{
+  ConnUi__BluetoothFileReceiveDialog__D_BluetoothFileReceiveDialog(this + -8);
+  return;
+}
+
+// ===== 4e00b994 ConnUi::BluetoothFileReceiveDialog::~BluetoothFileReceiveDialog()
+
+/* ConnUi::BluetoothFileReceiveDialog::~BluetoothFileReceiveDialog() */
+
+BluetoothFileReceiveDialog * __thiscall
+ConnUi::BluetoothFileReceiveDialog::ConnUi__BluetoothFileReceiveDialog__D_BluetoothFileReceiveDialog
+          (BluetoothFileReceiveDialog *this)
+
+{
+  
+  this_00 = *(BluetoothDevice **)(this + 0x1c);
+  iVar2 = *(int *)(0x4b48c + 0x4e00b9ac + @vtable for ConnUi::BluetoothFileReceiveDialog);
+  *(int *)(this + 0x10) = iVar2 + 0x1d8;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x13c;
+  if (this_00 != (BluetoothDevice *)0x0) {
+    piVar3 = *(int **)(this_00 + 0xc);
+    BluetoothDevice::ConnUi__BluetoothDevice__D_BluetoothDevice(this_00);
+    operator_delete(this_00);
+  }
+  *(this + 0x1c) = 0;
+  MMessageBox::~MMessageBox((MMessageBox *)this);
+  return this;
+}
+

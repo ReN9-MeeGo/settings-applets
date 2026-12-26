@@ -1,0 +1,57 @@
+// ===== 00051864 ConnUi::WlanSecurityWidget::metaObject() const
+
+/* ConnUi::WlanSecurityWidget::metaObject() const */
+
+int __thiscall
+ConnUi::WlanSecurityWidget::ConnUi__WlanSecurityWidget__metaObject(WlanSecurityWidget *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x12224 + 0x5187c + @ConnUi::WlanSecurityWidget::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 000518a4 ConnUi::WlanSecurityWidget::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::WlanSecurityWidget::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::WlanSecurityWidget::ConnUi__WlanSecurityWidget__qt_metacall
+          (WlanSecurityWidget *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = MWidget::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      ConnUi__WlanSecurityWidget__networkModeChanged(this,*(bool *)*(param_4 + 4));
+    }
+    iVar1 = iVar1 + -1;
+  }
+  return iVar1;
+}
+
+// ===== 000518f0 ConnUi::WlanSecurityWidget::qt_metacast(char const*)
+
+/* ConnUi::WlanSecurityWidget::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::WlanSecurityWidget::ConnUi__WlanSecurityWidget__qt_metacast
+          (WlanSecurityWidget *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x12198 + 0x51908 + "ConnUi::WlanSecurityWidget"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00063bc4)(this,param_1);
+  return;
+}
+

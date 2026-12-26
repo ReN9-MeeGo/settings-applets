@@ -1,48 +1,102 @@
 #ifndef BLUETOOTHAGENT_P_H
 #define BLUETOOTHAGENT_P_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QDBusAbstractAdaptor>
+#include <QDBusMessage>
+#include <QDBusObjectPath>
+#include <QList>
 #include <QString>
 #include <QVariant>
 
-class QDBusMessage;
-class QDBusObjectPath;
+#include "bluetoothagent.h"
+#include "bluetoothdevice.h"
 
 namespace ConnUi {
 
-class BluetoothDevice;
-
+// The agent object that BlueZ calls. The slots have the names of the org.bluez.Agent methods.
 class BluetoothAgentPrivate : public QDBusAbstractAdaptor
 {
     Q_OBJECT
+    Q_CLASSINFO("D-Bus Interface", "org.bluez.Agent")
 
 public:
-    enum Request { Request_0 };    // values unknown
-    enum RequestType { RequestType_0 };    // values unknown
+    // the names of the values are guesses
+    enum RequestType { PinCodeRequest, PasskeyRequest, ConfirmationRequest, AuthorizationRequest };
+    struct Request;
 
-public:
-    virtual ~BluetoothAgentPrivate() {}
+    virtual ~BluetoothAgentPrivate() { cancelPendingRequests(); }
 
-public slots:
-    void Release();
-    void Cancel();
-    QString RequestPinCode(QDBusObjectPath objPath, QDBusMessage dbusMessage);
-    uint RequestPasskey(QDBusObjectPath objPath, QDBusMessage dbusMessage);
-    void DisplayPasskey(QDBusObjectPath objPath, uint passkey, uchar entered);
-    void RequestConfirmation(QDBusObjectPath objPath, uint passkey, QDBusMessage dbusMessage);
-    void Authorize(QDBusObjectPath objPath, QString uuid, QDBusMessage dbusMessage);
-    void ConfirmModeChange(QString mode, QDBusMessage dbusMessage);
-
-public:
-    void addPendingRequest(BluetoothAgentPrivate::RequestType, const QDBusObjectPath &, const QDBusMessage &);    // ?
+    BluetoothDevice addPendingRequest(BluetoothAgentPrivate::RequestType, const QDBusObjectPath &, const QDBusMessage &);
     void cancelPendingRequests();    // ?
     void replyRequest(BluetoothAgentPrivate::RequestType, const BluetoothDevice &, const QVariant &, const QString &);    // ?
     void replyModeConfirmationMessage(const QString &);    // ?
 
-private:
-    // members: see notes
+public slots:
+    void Release()
+    {
+        agent->release();
+        cancelPendingRequests();
+    }
+
+    void Cancel()
+    {
+        agent->cancel();
+        cancelPendingRequests();
+    }
+
+    QString RequestPinCode(QDBusObjectPath objPath, const QDBusMessage &dbusMessage)
+    {
+        inUse = true;
+        BluetoothDevice device = addPendingRequest(PinCodeRequest, objPath, dbusMessage);
+        agent->pinCodeRequested(device);
+        return QString();
+    }
+
+    uint RequestPasskey(QDBusObjectPath objPath, const QDBusMessage &dbusMessage)
+    {
+        inUse = true;
+        BluetoothDevice device = addPendingRequest(PasskeyRequest, objPath, dbusMessage);
+        agent->passkeyRequested(device);
+        return 0;
+    }
+
+    void DisplayPasskey(QDBusObjectPath objPath, uint passkey, uchar entered)
+    {
+        Q_UNUSED(objPath);
+        Q_UNUSED(passkey);
+        Q_UNUSED(entered);
+        inUse = true;
+        qWarning("BluetoothAgent does not handle DisplayPasskey");
+    }
+
+    void RequestConfirmation(QDBusObjectPath objPath, uint passkey, const QDBusMessage &dbusMessage)
+    {
+        inUse = true;
+        BluetoothDevice device = addPendingRequest(ConfirmationRequest, objPath, dbusMessage);
+        agent->confirmationRequested(device, passkey);
+    }
+
+    void Authorize(QDBusObjectPath objPath, QString uuid, const QDBusMessage &dbusMessage)
+    {
+        BluetoothDevice device = addPendingRequest(AuthorizationRequest, objPath, dbusMessage);
+        agent->authorizationRequested(device, uuid);
+    }
+
+    void ConfirmModeChange(QString mode, const QDBusMessage &dbusMessage)
+    {
+        if (modeChangeMessage)
+            replyModeConfirmationMessage("org.bluez.Error.Canceled");
+        dbusMessage.setDelayedReply(true);
+        modeChangeMessage = new QDBusMessage(dbusMessage);
+        agent->modeChangeConfirmationRequested(mode);
+    }
+
+public:
+    BluetoothAgent *agent;               // 0x8
+    QList<Request *> requests;           // 0xc
+    QDBusMessage *modeChangeMessage;     // 0x10
+    bool inUse;                          // 0x14
+    QString path;                        // 0x18
 };
 
 }

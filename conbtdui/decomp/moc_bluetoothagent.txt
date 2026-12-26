@@ -1,0 +1,248 @@
+// ===== 4e03b858 ConnUi::BluetoothAgent::metaObject() const
+
+/* ConnUi::BluetoothAgent::metaObject() const */
+
+int __thiscall ConnUi::BluetoothAgent::ConnUi__BluetoothAgent__metaObject(BluetoothAgent *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x1b5c8 + 0x4e03b870 + @ConnUi::BluetoothAgent::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e03b898 ConnUi::BluetoothAgent::modeChangeConfirmationRequested(QString const&)
+
+/* ConnUi::BluetoothAgent::modeChangeConfirmationRequested(QString const&) */
+
+void __thiscall
+ConnUi::BluetoothAgent::ConnUi__BluetoothAgent__modeChangeConfirmationRequested
+          (BluetoothAgent *this,QString *param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1b580 + 0x4e03b8b8 + @ConnUi::BluetoothAgent::staticMetaObject),6,&local_10
+            );
+  return;
+}
+
+// ===== 4e03b8dc ConnUi::BluetoothAgent::authorizationRequested(ConnUi::BluetoothDevice const&, QString const&)
+
+/* ConnUi::BluetoothAgent::authorizationRequested(ConnUi::BluetoothDevice const&, QString const&) */
+
+void __thiscall
+ConnUi::BluetoothAgent::ConnUi__BluetoothAgent__authorizationRequested
+          (BluetoothAgent *this,BluetoothDevice *param_1,QString *param_2)
+
+{
+  
+  local_14 = (void *)0x0;
+  local_10 = param_1;
+  local_c = param_2;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1b53c + 0x4e03b8fc + @ConnUi::BluetoothAgent::staticMetaObject),5,&local_14
+            );
+  return;
+}
+
+// ===== 4e03b924 ConnUi::BluetoothAgent::confirmationRequested(ConnUi::BluetoothDevice const&, unsigned int)
+
+/* ConnUi::BluetoothAgent::confirmationRequested(ConnUi::BluetoothDevice const&, unsigned int) */
+
+void __thiscall
+ConnUi::BluetoothAgent::ConnUi__BluetoothAgent__confirmationRequested
+          (BluetoothAgent *this,BluetoothDevice *param_1,uint param_2)
+
+{
+  
+  local_c = local_1c;
+  local_14 = (void *)0x0;
+  local_1c[0] = param_2;
+  local_10 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1b4f4 + 0x4e03b944 + @ConnUi::BluetoothAgent::staticMetaObject),4,&local_14
+            );
+  return;
+}
+
+// ===== 4e03b974 ConnUi::BluetoothAgent::passkeyRequested(ConnUi::BluetoothDevice const&)
+
+/* ConnUi::BluetoothAgent::passkeyRequested(ConnUi::BluetoothDevice const&) */
+
+void __thiscall
+ConnUi::BluetoothAgent::ConnUi__BluetoothAgent__passkeyRequested
+          (BluetoothAgent *this,BluetoothDevice *param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1b4a4 + 0x4e03b994 + @ConnUi::BluetoothAgent::staticMetaObject),3,&local_10
+            );
+  return;
+}
+
+// ===== 4e03b9b8 ConnUi::BluetoothAgent::pinCodeRequested(ConnUi::BluetoothDevice const&)
+
+/* ConnUi::BluetoothAgent::pinCodeRequested(ConnUi::BluetoothDevice const&) */
+
+void __thiscall
+ConnUi::BluetoothAgent::ConnUi__BluetoothAgent__pinCodeRequested
+          (BluetoothAgent *this,BluetoothDevice *param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1b460 + 0x4e03b9d8 + @ConnUi::BluetoothAgent::staticMetaObject),2,&local_10
+            );
+  return;
+}
+
+// ===== 4e03b9fc ConnUi::BluetoothAgent::cancel()
+
+/* ConnUi::BluetoothAgent::cancel() */
+
+void __thiscall ConnUi::BluetoothAgent::ConnUi__BluetoothAgent__cancel(BluetoothAgent *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1b424 + 0x4e03ba14 + @ConnUi::BluetoothAgent::staticMetaObject),1,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e03ba30 ConnUi::BluetoothAgent::release()
+
+/* ConnUi::BluetoothAgent::release() */
+
+void __thiscall ConnUi::BluetoothAgent::ConnUi__BluetoothAgent__release(BluetoothAgent *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1b3f0 + 0x4e03ba48 + @ConnUi::BluetoothAgent::staticMetaObject),0,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e03ba64 ConnUi::BluetoothAgent::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::BluetoothAgent::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::BluetoothAgent::ConnUi__BluetoothAgent__qt_metacall
+          (BluetoothAgent *this,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar2 = QObject::qt_metacall();
+  if (-1 < iVar2) {
+    if (param_2 == 0) {
+      switch(iVar2) {
+      case 0:
+        iVar2 = iVar2 + -0xe;
+        ConnUi__BluetoothAgent__release(this);
+        break;
+      case 1:
+        iVar2 = iVar2 + -0xe;
+        ConnUi__BluetoothAgent__cancel(this);
+        break;
+      case 2:
+        ConnUi__BluetoothAgent__pinCodeRequested(this,(BluetoothDevice *)param_4[1]);
+        iVar2 = iVar2 + -0xe;
+        break;
+      case 3:
+        ConnUi__BluetoothAgent__passkeyRequested(this,(BluetoothDevice *)param_4[1]);
+        iVar2 = iVar2 + -0xe;
+        break;
+      case 4:
+        iVar2 = iVar2 + -0xe;
+        ConnUi__BluetoothAgent__confirmationRequested
+                  (this,(BluetoothDevice *)param_4[1],*(uint *)param_4[2]);
+        break;
+      case 5:
+        iVar2 = iVar2 + -0xe;
+        ConnUi__BluetoothAgent__authorizationRequested
+                  (this,(BluetoothDevice *)param_4[1],(QString *)param_4[2]);
+        break;
+      case 6:
+        ConnUi__BluetoothAgent__modeChangeConfirmationRequested(this,(QString *)param_4[1]);
+        iVar2 = iVar2 + -0xe;
+        break;
+      case 7:
+        iVar2 = iVar2 + -0xe;
+        ConnUi__BluetoothAgent__providePinCode
+                  (this,(BluetoothDevice *)param_4[1],(QString *)param_4[2]);
+        break;
+      case 8:
+        iVar2 = iVar2 + -0xe;
+        ConnUi__BluetoothAgent__providePasskey
+                  (this,(BluetoothDevice *)param_4[1],*(uint *)param_4[2]);
+        break;
+      case 9:
+        ConnUi__BluetoothAgent__confirmPasskey(this,(BluetoothDevice *)param_4[1]);
+        iVar2 = iVar2 + -0xe;
+        break;
+      case 10:
+        ConnUi__BluetoothAgent__authorizeDevice(this,(BluetoothDevice *)param_4[1]);
+        iVar2 = iVar2 + -0xe;
+        break;
+      case 0xb:
+        ConnUi__BluetoothAgent__rejectDevice(this,(BluetoothDevice *)param_4[1]);
+        iVar2 = iVar2 + -0xe;
+        break;
+      case 0xc:
+        iVar2 = iVar2 + -0xe;
+        ConnUi__BluetoothAgent__confirmModeChange(this);
+        break;
+      case 0xd:
+        ConnUi__BluetoothAgent__rejectModeChange(this);
+      default:
+        iVar2 = iVar2 + -0xe;
+      }
+    }
+    else {
+      if (param_2 == 1) {
+        this_00 = (QString *)*param_4;
+        if (iVar2 == 0) {
+          ConnUi__BluetoothAgent__path();
+          QString::operator=(this_00,(QString *)&local_1c);
+        }
+      }
+      else if ((((param_2 != 2) && (param_2 != 3)) && (param_2 != 4)) &&
+              (((param_2 != 5 && (param_2 != 6)) && ((param_2 != 7 && (param_2 != 8)))))) {
+        return iVar2;
+      }
+      iVar2 = iVar2 + -1;
+    }
+  }
+  return iVar2;
+}
+
+// ===== 4e03bc90 ConnUi::BluetoothAgent::qt_metacast(char const*)
+
+/* ConnUi::BluetoothAgent::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::BluetoothAgent::ConnUi__BluetoothAgent__qt_metacast(BluetoothAgent *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x1b190 + 0x4e03bca8 + "ConnUi::BluetoothAgent"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e057aa8)(this,param_1);
+  return;
+}
+

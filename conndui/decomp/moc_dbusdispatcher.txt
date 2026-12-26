@@ -1,0 +1,103 @@
+// ===== 4e1c0c84 ConnUi::DBusDispatcher::metaObject() const
+
+/* ConnUi::DBusDispatcher::metaObject() const */
+
+int __thiscall ConnUi::DBusDispatcher::ConnUi__DBusDispatcher__metaObject(DBusDispatcher *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(64364 + 0x4e1c0c9c + @ConnUi::DBusDispatcher::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e1c0cc4 ConnUi::DBusDispatcher::callReply(QString const&, QList<QVariant> const&, QString const&)
+
+/* ConnUi::DBusDispatcher::callReply(QString const&, QList<QVariant> const&, QString const&) */
+
+void __thiscall
+ConnUi::DBusDispatcher::ConnUi__DBusDispatcher__callReply
+          (DBusDispatcher *this,QString *param_1,QList *param_2,QString *param_3)
+
+{
+  
+  local_18 = (void *)0x0;
+  local_14 = param_1;
+  local_10 = param_2;
+  local_c = param_3;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(64292 + 0x4e1c0ce4 + @ConnUi::DBusDispatcher::staticMetaObject),1,&local_18
+            );
+  return;
+}
+
+// ===== 4e1c0d10 ConnUi::DBusDispatcher::signalReceived(QString const&, QString const&, QList<QVariant> const&)
+
+/* ConnUi::DBusDispatcher::signalReceived(QString const&, QString const&, QList<QVariant> const&) */
+
+void __thiscall
+ConnUi::DBusDispatcher::ConnUi__DBusDispatcher__signalReceived
+          (DBusDispatcher *this,QString *param_1,QString *param_2,QList *param_3)
+
+{
+  
+  local_18 = (void *)0x0;
+  local_14 = param_1;
+  local_10 = param_2;
+  local_c = param_3;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(64216 + 0x4e1c0d30 + @ConnUi::DBusDispatcher::staticMetaObject),0,&local_18
+            );
+  return;
+}
+
+// ===== 4e1c0d5c ConnUi::DBusDispatcher::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::DBusDispatcher::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::DBusDispatcher::ConnUi__DBusDispatcher__qt_metacall
+          (DBusDispatcher *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      ConnUi__DBusDispatcher__signalReceived
+                (this,*(QString **)(param_4 + 4),*(QString **)(param_4 + 8),
+                 *(QList **)(param_4 + 0xc));
+    }
+    else if (iVar1 == 1) {
+      ConnUi__DBusDispatcher__callReply
+                (this,*(QString **)(param_4 + 4),*(QList **)(param_4 + 8),
+                 *(QString **)(param_4 + 0xc));
+      return -1;
+    }
+    iVar1 = iVar1 + -2;
+  }
+  return iVar1;
+}
+
+// ===== 4e1c0dc8 ConnUi::DBusDispatcher::qt_metacast(char const*)
+
+/* ConnUi::DBusDispatcher::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::DBusDispatcher::ConnUi__DBusDispatcher__qt_metacast(DBusDispatcher *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(64040 + 0x4e1c0de0 + "ConnUi::DBusDispatcher"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e1d102c)(this,param_1);
+  return;
+}
+

@@ -1,0 +1,92 @@
+// ===== 4e1bffa8 ConnUi::SimpleInformationBanner::metaObject() const
+
+/* ConnUi::SimpleInformationBanner::metaObject() const */
+
+int __thiscall
+ConnUi::SimpleInformationBanner::ConnUi__SimpleInformationBanner__metaObject
+          (SimpleInformationBanner *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x10848 + 0x4e1bffc0 + @ConnUi::SimpleInformationBanner::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e1bffe8 ConnUi::SimpleInformationBanner::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::SimpleInformationBanner::qt_metacall(QMetaObject::Call, int, void**) */
+
+int ConnUi::SimpleInformationBanner::ConnUi__SimpleInformationBanner__qt_metacall
+              (undefined4 param_1,int param_2)
+
+{
+  
+  iVar1 = MBanner::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      ConnUi__SimpleInformationBanner__notificationTimeout();
+    }
+    iVar1 = iVar1 + -1;
+  }
+  return iVar1;
+}
+
+// ===== 4e1c0028 ConnUi::SimpleInformationBanner::qt_metacast(char const*)
+
+/* ConnUi::SimpleInformationBanner::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::SimpleInformationBanner::ConnUi__SimpleInformationBanner__qt_metacast
+          (SimpleInformationBanner *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x107c8 + 0x4e1c0040 + "ConnUi::SimpleInformationBanner"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e1d0b8c)(this,param_1);
+  return;
+}
+
+// ===== 4e1c0074 FUN_4e1c0074
+
+void FUN_4e1c0074(void)
+
+{
+  
+  iVar4 = 0xfffd29ec;
+  iVar2 = 0x1077c + 0x4e1c008c;
+  uVar1 = QString::fromAscii_helper("FullEventBanner",-1);
+  iVar4 = iVar2 + iVar4;
+  uVar3 = *@data_4e1d13f8;
+  iVar5 = &bss_4e1d1434;
+  *&bss_4e1d1434 = uVar1;
+  __aeabi_atexit(iVar5,iVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("ShortEventBanner",-1);
+  *(iVar5 + 4) = uVar1;
+  __aeabi_atexit((iVar5 + 4),iVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("PrivateEventBanner",-1);
+  *(iVar5 + 8) = uVar1;
+  __aeabi_atexit((iVar5 + 8),iVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("InformationBanner",-1);
+  *(iVar5 + 0xc) = uVar1;
+  __aeabi_atexit((iVar5 + 0xc),iVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("LockScreenEventBanner",-1);
+  *(iVar5 + 0x10) = uVar1;
+  __aeabi_atexit((iVar5 + 0x10),iVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("SystemBanner",-1);
+  *(iVar5 + 0x14) = uVar1;
+  __aeabi_atexit((iVar5 + 0x14),iVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("GenericBanner",-1);
+  *(iVar5 + 0x18) = uVar1;
+  __aeabi_atexit((iVar5 + 0x18),iVar4,uVar3);
+  return;
+}
+

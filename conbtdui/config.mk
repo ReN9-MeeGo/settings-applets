@@ -9,3 +9,4 @@ SONAME := libconbtdui.so.0
 IMAGEBASE := 0x4dfc8000
 XFLAGS := -fno-exceptions
 XINC = -I$(CURDIR)/../conndui/src -I$(I)/conndui -I$(I)/connsettings
+XDEFS := '-DM_LIBRARY_NAME="libconbtdui"'

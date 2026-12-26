@@ -1,0 +1,52 @@
+// ===== 0003b0cc NDEFGenerator::metaObject() const
+
+/* NDEFGenerator::metaObject() const */
+
+int __thiscall NDEFGenerator::NDEFGenerator__metaObject(NDEFGenerator *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(28084 + 0x3b0e4 + @NDEFGenerator::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0003b10c NDEFGenerator::qt_metacall(QMetaObject::Call, int, void**)
+
+/* NDEFGenerator::qt_metacall(QMetaObject::Call, int, void**) */
+
+int NDEFGenerator::NDEFGenerator__qt_metacall(NDEFGenerator *param_1,int param_2)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      NDEFGenerator__clear(param_1);
+    }
+    iVar1 = iVar1 + -1;
+  }
+  return iVar1;
+}
+
+// ===== 0003b14c NDEFGenerator::qt_metacast(char const*)
+
+/* NDEFGenerator::qt_metacast(char const*) */
+
+void __thiscall NDEFGenerator::NDEFGenerator__qt_metacast(NDEFGenerator *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(27956 + 0x3b164 + "NDEFGenerator"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00042750)(this,param_1);
+  return;
+}
+

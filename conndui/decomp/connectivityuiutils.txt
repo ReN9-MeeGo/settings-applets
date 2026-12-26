@@ -1,0 +1,144 @@
+// ===== 4e1b68f4 ConnUi::ConnectivityUIUtils::ConnectivityUIUtils()
+
+/* ConnUi::ConnectivityUIUtils::ConnectivityUIUtils() */
+
+void __thiscall
+ConnUi::ConnectivityUIUtils::ConnUi__ConnectivityUIUtils__ConnectivityUIUtils
+          (ConnectivityUIUtils *this)
+
+{
+  *(int *)this = *(int *)(0x19f04 + 0x4e1b6904 + @vtable for ConnUi::ConnectivityUIUtils) + 8;
+  return;
+}
+
+// ===== 4e1b6928 ConnUi::ConnectivityUIUtils::ConnectivityUIUtils()
+
+/* ConnUi::ConnectivityUIUtils::ConnectivityUIUtils() */
+
+void __thiscall
+ConnUi::ConnectivityUIUtils::ConnUi__ConnectivityUIUtils__ConnectivityUIUtils
+          (ConnectivityUIUtils *this)
+
+{
+  *(int *)this = *(int *)(0x19ed0 + 0x4e1b6938 + @vtable for ConnUi::ConnectivityUIUtils) + 8;
+  return;
+}
+
+// ===== 4e1b695c ConnUi::ConnectivityUIUtils::~ConnectivityUIUtils()
+
+/* ConnUi::ConnectivityUIUtils::~ConnectivityUIUtils() */
+
+void __thiscall
+ConnUi::ConnectivityUIUtils::ConnUi__ConnectivityUIUtils__D_ConnectivityUIUtils
+          (ConnectivityUIUtils *this)
+
+{
+  *(int *)this = *(int *)(0x19e9c + 0x4e1b696c + @vtable for ConnUi::ConnectivityUIUtils) + 8;
+  return;
+}
+
+// ===== 4e1b6990 ConnUi::ConnectivityUIUtils::~ConnectivityUIUtils()
+
+/* ConnUi::ConnectivityUIUtils::~ConnectivityUIUtils() */
+
+void __thiscall
+ConnUi::ConnectivityUIUtils::ConnUi__ConnectivityUIUtils__D_ConnectivityUIUtils
+          (ConnectivityUIUtils *this)
+
+{
+  *(int *)this = *(int *)(0x19e68 + 0x4e1b69a0 + @vtable for ConnUi::ConnectivityUIUtils) + 8;
+  return;
+}
+
+// ===== 4e1b69c4 ConnUi::ConnectivityUIUtils::~ConnectivityUIUtils()
+
+/* ConnUi::ConnectivityUIUtils::~ConnectivityUIUtils() */
+
+ConnectivityUIUtils * __thiscall
+ConnUi::ConnectivityUIUtils::ConnUi__ConnectivityUIUtils__D_ConnectivityUIUtils
+          (ConnectivityUIUtils *this)
+
+{
+  *(int *)this = *(int *)(0x19e30 + 0x4e1b69d8 + @vtable for ConnUi::ConnectivityUIUtils) + 8;
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4e1b69fc ConnUi::ConnectivityUIUtils::unlockScreen()
+
+/* ConnUi::ConnectivityUIUtils::unlockScreen() */
+
+void ConnUi::ConnectivityUIUtils::ConnUi__ConnectivityUIUtils__unlockScreen(void)
+
+{
+  
+  iVar3 = "/com/nokia/mce";
+  iVar4 = 0x19df4 + 0x4e1b6a14;
+  local_20 = QString("com.nokia.mce");
+  iVar2 = "com.nokia.mce.request";
+  local_24 = (Data *)QString::fromAscii_helper((iVar4 + iVar3),-1);
+  local_28 = (Data *)QString::fromAscii_helper((iVar4 + iVar2),-1);
+  local_2c = QString("req_tklock_mode_change");
+  QDBusMessage::createMethodCall
+            (aQStack_1c,(QString *)&local_20,(QString *)&local_24,(QString *)&local_28);
+  QVariant::QVariant(aQStack_40,"unlocked");
+  QDBusMessage::operator<<((QDBusMessage *)aQStack_1c,aQStack_40);
+  QVariant::~QVariant(aQStack_40);
+  QDBusConnection::systemBus();
+  QDBusConnection::send(aQStack_30);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_30);
+  QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_1c);
+  return;
+}
+
+// ===== 4e1b6b90 ConnUi::ConnectivityUIUtils::unblankDisplay(QObject*, char const*, char const*, int)
+
+/* ConnUi::ConnectivityUIUtils::unblankDisplay(QObject*, char const*, char const*, int) */
+
+void ConnUi::ConnectivityUIUtils::ConnUi__ConnectivityUIUtils__unblankDisplay
+               (QObject *param_1,char *param_2,char *param_3,int param_4)
+
+{
+  
+  iVar2 = 0x19c48 + 0x4e1b6bc0;
+  if ((param_1 == (QObject *)0x0 || param_2 == 0x0) || (param_3 == 0x0)) {
+    QDBusConnection::systemBus();
+    local_30 = QString("com.nokia.mce");
+    local_34 = QString("/com/nokia/mce");
+    local_38 = QString("com.nokia.mce.request");
+    local_3c = QString("req_display_state_on");
+    QDBusMessage::createMethodCall
+              (aQStack_40,(QString *)&local_30,(QString *)&local_34,(QString *)&local_38);
+    QDBusConnection::send(aQStack_2c);
+    QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_40);
+    QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_2c);
+  }
+  else {
+    QDBusConnection::systemBus();
+    local_48 = QString("com.nokia.mce");
+    local_4c = QString("/com/nokia/mce");
+    local_50 = QString("com.nokia.mce.request");
+    local_54 = QString("req_display_state_on");
+    QDBusMessage::createMethodCall
+              (aQStack_58,(QString *)&local_48,(QString *)&local_4c,(QString *)&local_50);
+    QDBusConnection::callWithCallback
+              (aQStack_44,(QObject *)aQStack_58,param_1,param_2,(int)param_3);
+    QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_58);
+    QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_44);
+  }
+  return;
+}
+
+// ===== 4e1b6e74 ConnUi::ConnectivityUIUtils::unblankDisplay()
+
+/* ConnUi::ConnectivityUIUtils::unblankDisplay() */
+
+void ConnUi::ConnectivityUIUtils::ConnUi__ConnectivityUIUtils__unblankDisplay(void)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x4e1a14d0. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*(code *)PTR_ConnUi__ConnectivityUIUtils__unblankDisplay_4e1d11d8)(0,0,0,0xffffffff);
+  return;
+}
+

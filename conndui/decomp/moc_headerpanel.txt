@@ -1,0 +1,72 @@
+// ===== 4e1c0e14 ConnUi::HeaderPanel::metaObject() const
+
+/* ConnUi::HeaderPanel::metaObject() const */
+
+int __thiscall ConnUi::HeaderPanel::ConnUi__HeaderPanel__metaObject(HeaderPanel *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(63964 + 0x4e1c0e2c + @ConnUi::HeaderPanel::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e1c0e54 ConnUi::HeaderPanel::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::HeaderPanel::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::HeaderPanel::ConnUi__HeaderPanel__qt_metacall
+          (HeaderPanel *this,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar2 = MWidgetController::qt_metacall();
+  if (-1 < iVar2) {
+    if (param_2 == 1) {
+      this_00 = (QString *)*param_4;
+      if (iVar2 == 0) {
+        ConnUi__HeaderPanel__text((HeaderPanel *)&local_1c);
+        QString::operator=(this_00,(QString *)&local_1c);
+        if (iVar3 + -1 == 0) {
+          QString::free(local_1c);
+          return -1;
+        }
+      }
+    }
+    else if (param_2 == 2) {
+      if (iVar2 == 0) {
+        ConnUi__HeaderPanel__setText((QString *)this);
+      }
+    }
+    else if ((((param_2 != 3) && (param_2 != 4)) && (param_2 != 5)) &&
+            (((param_2 != 6 && (param_2 != 7)) && (param_2 != 8)))) {
+      return iVar2;
+    }
+    iVar2 = iVar2 + -1;
+  }
+  return iVar2;
+}
+
+// ===== 4e1c0f38 ConnUi::HeaderPanel::qt_metacast(char const*)
+
+/* ConnUi::HeaderPanel::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::HeaderPanel::ConnUi__HeaderPanel__qt_metacast(HeaderPanel *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(63672 + 0x4e1c0f50 + "ConnUi::HeaderPanel"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e1d0d20)(this,param_1);
+  return;
+}
+

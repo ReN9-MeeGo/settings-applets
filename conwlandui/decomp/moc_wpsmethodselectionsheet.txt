@@ -1,0 +1,67 @@
+// ===== 000524e4 ConnUi::WpsMethodSelectionSheet::metaObject() const
+
+/* ConnUi::WpsMethodSelectionSheet::metaObject() const */
+
+int __thiscall
+ConnUi::WpsMethodSelectionSheet::ConnUi__WpsMethodSelectionSheet__metaObject
+          (WpsMethodSelectionSheet *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x115a4 + 0x524fc + @ConnUi::WpsMethodSelectionSheet::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00052524 ConnUi::WpsMethodSelectionSheet::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::WpsMethodSelectionSheet::qt_metacall(QMetaObject::Call, int, void**) */
+
+int ConnUi::WpsMethodSelectionSheet::ConnUi__WpsMethodSelectionSheet__qt_metacall
+              (WpsMethodSelectionSheet *param_1,int param_2)
+
+{
+  
+  iVar1 = ConnUi::SimpleSheet::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 1) {
+      iVar1 = -2;
+      ConnUi__WpsMethodSelectionSheet__activatePushButtonMode();
+    }
+    else if (iVar1 == 2) {
+      iVar1 = -1;
+      ConnUi__WpsMethodSelectionSheet__skip(param_1);
+    }
+    else {
+      if (iVar1 == 0) {
+        ConnUi__WpsMethodSelectionSheet__activatePinMode();
+      }
+      iVar1 = iVar1 + -3;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 00052594 ConnUi::WpsMethodSelectionSheet::qt_metacast(char const*)
+
+/* ConnUi::WpsMethodSelectionSheet::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::WpsMethodSelectionSheet::ConnUi__WpsMethodSelectionSheet__qt_metacast
+          (WpsMethodSelectionSheet *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x114f4 + 0x525ac + "ConnUi::WpsMethodSelectionSheet"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00063dbc)(this,param_1);
+  return;
+}
+

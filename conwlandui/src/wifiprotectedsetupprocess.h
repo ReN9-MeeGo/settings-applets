@@ -14,12 +14,12 @@ class WifiProtectedSetupProcess : public QObject
     Q_PROPERTY(QString pinCode READ pinCode WRITE setPinCode)
     Q_PROPERTY(Method method READ method WRITE setMethod)
     Q_PROPERTY(State state READ state WRITE setState NOTIFY stateChanged)
-    // moc: enum Method { PushButtonMethod = 0, PinMethod = 1, UnknownMethod = 2 }
-    // moc: enum State { NotStarted = 0, WaitingSignal = 1, Configured = 2, Scanning = 3, Connecting = 4, Finished = 5, ErrorOccurred = 6 }
+    Q_ENUMS(Method)
+    Q_ENUMS(State)
 
 public:
-    enum Method { Method_0 };    // values unknown
-    enum State { State_0 };    // values unknown
+    enum Method { PushButtonMethod = 0, PinMethod = 1, UnknownMethod = 2 };
+    enum State { NotStarted = 0, WaitingSignal = 1, Configured = 2, Scanning = 3, Connecting = 4, Finished = 5, ErrorOccurred = 6 };
 
 public:
     WifiProtectedSetupProcess(QString, QObject *);

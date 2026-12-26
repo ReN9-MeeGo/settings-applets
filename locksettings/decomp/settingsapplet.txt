@@ -1,0 +1,490 @@
+// ===== 00008084 SettingsApplet__vslot5
+
+void SettingsApplet__vslot5(undefined4 *param_1)
+
+{
+  
+  piVar2 = *(int **)(0x19674 + 0x809c + @QVectorData::shared_null);
+  *param_1 = piVar2;
+  return;
+}
+
+// ===== 0000808c SettingsApplet__vslot14
+
+void SettingsApplet__vslot14(undefined4 *param_1)
+
+{
+  
+  piVar2 = *(int **)(0x19674 + 0x809c + @QVectorData::shared_null);
+  *param_1 = piVar2;
+  return;
+}
+
+// ===== 000080d0 qt_plugin_query_verification_data
+
+int qt_plugin_query_verification_data(void)
+
+{
+  return 0x19630 + 0x80e0 + "pattern=QT_PLUGIN_VERIFICATION_DATA\nversion=4.7.4\ndebug=false\nbuildkey=armv6 linux g++-4 full-config";
+}
+
+// ===== 000080fc qt_plugin_instance
+
+QObject * qt_plugin_instance(void)
+
+{
+  
+  iVar2 = &bss_21c38;
+  iVar4 = 0x195fc + 0x8114;
+  iVar5 = &bss_21c38;
+  if (((*(uint *)&bss_21c38 & 1) == 0) &&
+     (iVar3 = __cxa_guard_acquire(iVar5), iVar3 != 0)) {
+    *(iVar5 + 4) = 0;
+    __cxa_guard_release(iVar5);
+    __aeabi_atexit(iVar5 + 4,iVar4 + 0xfffe74a0,*@data_21c30);
+    this = *(QObject **)(iVar4 + iVar2 + 4);
+  }
+  else {
+    this = *(QObject **)(iVar4 + iVar2 + 4);
+  }
+  if (this == (QObject *)0x0) {
+    this = operator_new(0x14);
+    QObject::QObject(this,(QObject *)0x0);
+    iVar3 = @data_rel_ro_212f8;
+    iVar5 = @QListData::shared_null;
+    *(this + 0xc) = 0;
+    piVar6 = *(int **)(iVar4 + iVar5);
+    iVar5 = *(int *)(iVar4 + iVar3);
+    *(int **)(this + 0x10) = piVar6;
+    *(int *)(this + 8) = iVar5 + 0x50;
+    *(int *)this = iVar5 + 8;
+    iVar4 = iVar4 + iVar2;
+    if (this != *(QObject **)(iVar4 + 4)) {
+      QMetaObject::changeGuard((QObject **)(iVar4 + 4),this);
+      this = *(QObject **)(iVar4 + 4);
+    }
+  }
+  return this;
+}
+
+// ===== 00008224 SettingsApplet__vslot15_thunk8
+
+void * SettingsApplet__vslot15_thunk8(void)
+
+{
+  
+  pvVar1 = operator_new(8);
+  FUN_00009290();
+  return pvVar1;
+}
+
+// ===== 0000822c SettingsApplet__vslot15
+
+void * SettingsApplet__vslot15(void)
+
+{
+  
+  pvVar1 = operator_new(8);
+  FUN_00009290();
+  return pvVar1;
+}
+
+// ===== 00008260 SettingsApplet__vslot13_thunk8
+
+void SettingsApplet__vslot13_thunk8(int param_1)
+
+{
+  SettingsApplet__vslot13(param_1 + -8);
+  return;
+}
+
+// ===== 00008268 SettingsApplet__vslot13
+
+QObject * SettingsApplet__vslot13(int param_1)
+
+{
+  
+  pQVar1 = *(QObject **)(param_1 + 0xc);
+  if (pQVar1 == (QObject *)0x0) {
+    pQVar1 = operator_new(0x7c);
+    FUN_0000cc3c(pQVar1,param_1 + 0x10,0);
+    if (*(QObject **)(param_1 + 0xc) != pQVar1) {
+      QMetaObject::changeGuard((QObject **)(param_1 + 0xc),pQVar1);
+      pQVar1 = *(QObject **)(param_1 + 0xc);
+    }
+  }
+  return pQVar1;
+}
+
+// ===== 000082d8 non-virtual thunk to SettingsApplet::~SettingsApplet()
+
+void non_virtual_thunk_to_SettingsApplet__D_SettingsApplet(int param_1)
+
+{
+  SettingsApplet__D_SettingsApplet(param_1 + -8);
+  return;
+}
+
+// ===== 000082e0 SettingsApplet::~SettingsApplet()
+
+QObject * SettingsApplet__D_SettingsApplet(QObject *param_1)
+
+{
+  
+  iVar2 = 0x19418 + 0x82f8;
+  iVar1 = *(int *)@data_rel_ro_212f8;
+  *(int *)(param_1 + 8) = iVar1 + 0x50;
+  *(int *)param_1 = iVar1 + 8;
+  FUN_00008bc8(param_1 + 0x10);
+  QMetaObject::removeGuard((QObject **)(param_1 + 0xc));
+  *(int *)(param_1 + 8) = &data_rel_ro_211f8 + 8;
+  QObject::~QObject(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00008384 non-virtual thunk to SettingsApplet::~SettingsApplet()
+
+void non_virtual_thunk_to_SettingsApplet__D_SettingsApplet(int param_1)
+
+{
+  SettingsApplet__D_SettingsApplet(param_1 + -8);
+  return;
+}
+
+// ===== 0000838c SettingsApplet::~SettingsApplet()
+
+QObject * SettingsApplet__D_SettingsApplet(QObject *param_1)
+
+{
+  
+  iVar2 = 0x1936c + 0x83a4;
+  iVar1 = *(int *)@data_rel_ro_212f8;
+  *(int *)(param_1 + 8) = iVar1 + 0x50;
+  *(int *)param_1 = iVar1 + 8;
+  FUN_00008bc8(param_1 + 0x10);
+  QMetaObject::removeGuard((QObject **)(param_1 + 0xc));
+  *(int *)(param_1 + 8) = &data_rel_ro_211f8 + 8;
+  QObject::~QObject(param_1);
+  return param_1;
+}
+
+// ===== 00008428 FUN_00008428
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+QObject * FUN_00008428(QObject *param_1)
+
+{
+  
+  iVar1 = _UNK_000084b8;
+  iVar2 = *(int *)&0xe2800010 + _UNK_000084bc + _UNK_000084b8;
+  *(int *)(param_1 + 8) = iVar2 + 0x50;
+  *(int *)param_1 = iVar2 + 8;
+  FUN_00008bc8(param_1 + 0x10);
+  QMetaObject::removeGuard((QObject **)(param_1 + 0xc));
+  *(undefined **)(param_1 + 8) = &0xe2800010 + _UNK_000084c0 + iVar1 + 8;
+  QObject::~QObject(param_1);
+  return param_1;
+}
+
+// ===== 000084c4 FUN_000084c4
+
+void FUN_000084c4(void)
+
+{
+  
+  iVar3 = &bss_21c38;
+  iVar2 = 0x19234 + 0x84dc;
+  local_14 = QString("liblocksettingsui");
+  MLibrary::MLibrary((MLibrary *)(iVar2 + iVar3 + 8),(QString *)&local_14);
+  iVar3 = iVar2 + iVar3;
+  __aeabi_atexit(iVar3 + 8,*(@MLibrary::~MLibrary()),
+                 *@data_21c30);
+  *(int *)(iVar3 + 0x10) = "/usr/lib/devicelock/settings/";
+  return;
+}
+
+// ===== 000085a4 SettingsApplet__vslot12_thunk8
+
+void SettingsApplet__vslot12_thunk8(int param_1)
+
+{
+  SettingsApplet__vslot12(param_1 + -8);
+  return;
+}
+
+// ===== 000085ac SettingsApplet__vslot12
+
+void SettingsApplet__vslot12(int param_1)
+
+{
+  
+  iVar6 = 0x19144 + 0x85cc;
+  if (*(int *)(*(int *)(param_1 + 0x10) + 0xc) != *(int *)(*(int *)(param_1 + 0x10) + 8)) {
+    return;
+  }
+  local_30 = (Data *)QString::fromLatin1_helper(*(char **)&bss_21c38 + 0x10,-1);
+  QDir::QDir(aQStack_2c,(QString *)&local_30);
+  local_34 = 2;
+  local_38 = 0;
+  QDir::entryList(&local_3c,aQStack_2c,&local_34,&local_38);
+  local_54 = local_3c;
+  if ((*(byte *)(local_3c + 4) & 1) == 0) {
+    piVar5 = local_3c + local_3c[2] + 5;
+    piVar2 = (int *)QListData::detach((int)&local_54);
+    iVar8 = local_54[2];
+    piVar7 = local_54 + iVar8 + 5;
+    piVar9 = local_54 + local_54[3] + 5;
+    if (piVar7 != piVar9) {
+      if (piVar7 != (int *)0x0) {
+        piVar3 = (int *)*piVar5;
+        *piVar7 = (int)piVar3;
+      }
+      piVar3 = local_54 + iVar8 + 6;
+      iVar8 = 4;
+      if (piVar9 != piVar3) {
+        if (-1 < ((int)piVar9 + (-4 - (int)piVar7)) * 0x20000000) goto LAB_000088c8;
+        while( true ) {
+          if (piVar3 != (int *)0x0) {
+            piVar4 = *(int **)((int)piVar5 + iVar8);
+            *(int **)((int)piVar7 + iVar8) = piVar4;
+          }
+          piVar3 = piVar3 + 1;
+          iVar8 = iVar8 + 4;
+          if (piVar9 == piVar3) break;
+LAB_000088c8:
+          if (piVar3 != (int *)0x0) {
+            piVar4 = *(int **)((int)piVar5 + iVar8);
+            *(int **)((int)piVar7 + iVar8) = piVar4;
+          }
+          piVar3 = piVar3 + 1;
+          iVar8 = iVar8 + 4;
+        }
+      }
+    }
+    if (iVar8 + -1 == 0) {
+      FUN_00008d74(&local_54);
+    }
+  }
+  local_50 = 0;
+  local_4c = local_54 + local_54[2] + 5;
+  local_48 = local_54 + local_54[3] + 5;
+  if (local_3c != (int *)0x0) {
+    if (iVar8 + -1 == 0) {
+      FUN_00008d74(&local_3c,local_3c);
+    }
+    if (local_50 != 0) goto LAB_000087c8;
+  }
+  if (local_4c != local_48) {
+    iVar6 = "com.nokia.devicelock.settingsui.RemotePluginInterface/1.0";
+    do {
+      QDir::absoluteFilePath((QString *)&local_40);
+      QPluginLoader::QPluginLoader(aQStack_64,(QString *)&local_40,(QObject *)0x0);
+      piVar2 = (int *)QPluginLoader::instance();
+      if (piVar2 != (int *)0x0) {
+        local_44 = (int *)(**(code **)(*piVar2 + 4))(piVar2,iVar6);
+        if ((local_44 == (int *)0x0) || (iVar8 = (**(code **)(*local_44 + 0x30))(), iVar8 == 0)) {
+          QPluginLoader::unload();
+        }
+        else {
+          FUN_00008c20(param_1 + 0x10,&local_44);
+        }
+      }
+      QPluginLoader::~QPluginLoader(aQStack_64);
+      local_4c = local_4c + 1;
+    } while ((local_50 == 0) && (local_4c != local_48));
+  }
+LAB_000087c8:
+  if (local_54 != (int *)0x0) {
+    if (iVar6 + -1 == 0) {
+      FUN_00008d74(&local_54,local_54);
+    }
+  }
+  QDir::~QDir(aQStack_2c);
+  return;
+}
+
+// ===== 00008a5c DcpAppletIf::~DcpAppletIf()
+
+void DcpAppletIf__D_DcpAppletIf(int *param_1)
+
+{
+  *param_1 = 0x18ca4 + &data_rel_ro_211f8 + 0x8a74;
+  return;
+}
+
+// ===== 00008a90 DcpAppletIf__vslot2
+
+void DcpAppletIf__vslot2(void)
+
+{
+  return;
+}
+
+// ===== 00008aa4 DcpAppletIf__vslot3
+
+undefined4 DcpAppletIf__vslot3(void)
+
+{
+  return 0;
+}
+
+// ===== 00008abc DcpAppletIf__vslot4
+
+void DcpAppletIf__vslot4(undefined4 *param_1)
+
+{
+  
+  piVar2 = *(int **)(0x18c44 + 0x8acc + @QString::shared_null);
+  *param_1 = piVar2;
+  return;
+}
+
+// ===== 00008b00 DcpAppletIf__vslot6
+
+undefined4 DcpAppletIf__vslot6(void)
+
+{
+  return 0;
+}
+
+// ===== 00008b18 DcpAppletIf__vslot7
+
+undefined4 DcpAppletIf__vslot7(void)
+
+{
+  return 0;
+}
+
+// ===== 00008b30 DcpAppletIf__vslot8
+
+undefined4 DcpAppletIf__vslot8(void)
+
+{
+  return 10;
+}
+
+// ===== 00008b48 DcpAppletIf__vslot9
+
+undefined4 DcpAppletIf__vslot9(void)
+
+{
+  return 0;
+}
+
+// ===== 00008b60 DcpAppletIf__vslot10
+
+undefined4 DcpAppletIf__vslot10(void)
+
+{
+  return 0;
+}
+
+// ===== 00008b78 DcpAppletIf::~DcpAppletIf()
+
+int * DcpAppletIf__D_DcpAppletIf(int *param_1)
+
+{
+  *param_1 = 0x18b84 + &data_rel_ro_211f8 + 0x8b94;
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00008bb0 FUN_00008bb0
+
+QObject ** FUN_00008bb0(QObject **param_1)
+
+{
+  QMetaObject::removeGuard(param_1);
+  return param_1;
+}
+
+// ===== 00008bc8 FUN_00008bc8
+
+undefined4 * FUN_00008bc8(undefined4 *param_1)
+
+{
+  
+  piVar3 = (int *)*param_1;
+  if (piVar3 != (int *)0x0) {
+    if ((iVar2 + -1 == 0) && (*(int *)*param_1 == 0)) {
+      qFree((int *)*param_1);
+      return param_1;
+    }
+  }
+  return param_1;
+}
+
+// ===== 00008c20 FUN_00008c20
+
+void FUN_00008c20(int *param_1,undefined4 *param_2)
+
+{
+  
+  piVar5 = (int *)*param_1;
+  if (*piVar5 == 1) {
+    uVar8 = *param_2;
+    puVar3 = QListData::append();
+    *puVar3 = uVar8;
+  }
+  else {
+    local_24[0] = 0x7fffffff;
+    iVar7 = piVar5[2];
+    piVar2 = (int *)QListData::detach_grow(param_1,(int)local_24);
+    iVar6 = *param_1;
+    piVar5 = piVar5 + iVar7 + 5;
+    __n = local_24[0] * 4;
+    iVar7 = *(int *)(iVar6 + 8) + 4;
+    __dest = (int *)(iVar6 + iVar7 * 4 + 4);
+    if ((piVar5 != __dest) && (3 < (int)__n)) {
+      memcpy(__dest,piVar5,__n);
+      iVar6 = *param_1;
+      __n = local_24[0] << 2;
+      iVar7 = *(int *)(iVar6 + 8) + 4;
+    }
+    __dest_00 = (void *)(iVar6 + iVar7 * 4 + local_24[0] * 4 + 8);
+    if ((__dest_00 != (void *)((int)piVar5 + __n)) &&
+       (uVar4 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14) - (int)__dest_00, 3 < (int)uVar4)) {
+      memcpy(__dest_00,(void *)((int)piVar5 + __n),uVar4 & 0xfffffffc);
+    }
+    if ((iVar6 + -1 == 0) && (*piVar2 == 0)) {
+      qFree(piVar2);
+    }
+    *(*param_1 + *(int *)(*param_1 + 8) * 4 + 0x14 + local_24[0] * 4) = *param_2;
+  }
+  return;
+}
+
+// ===== 00008d74 FUN_00008d74
+
+void FUN_00008d74(undefined4 param_1,int *param_2)
+
+{
+  
+  piVar5 = param_2 + param_2[2] + 5;
+  piVar4 = param_2 + param_2[3] + 5;
+  if (piVar5 != piVar4) {
+    piVar2 = (int *)piVar4[-1];
+    piVar2 = piVar4 + -1;
+    if (piVar5 != piVar2) {
+      if (((int)piVar4 + (-4 - (int)piVar5)) * 0x20000000 < 0) {
+        piVar2 = (int *)piVar4[-2];
+        piVar2 = piVar4 + -2;
+        if (piVar5 == piVar2) goto LAB_00008e78;
+      }
+      do {
+        piVar4 = (int *)piVar2[-1];
+        piVar4 = (int *)piVar2[-2];
+        piVar2 = piVar2 + -2;
+      } while (piVar5 != piVar2);
+    }
+  }
+LAB_00008e78:
+  if (*param_2 == 0) {
+    qFree(param_2);
+    return;
+  }
+  return;
+}
+

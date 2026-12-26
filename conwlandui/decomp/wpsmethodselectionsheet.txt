@@ -1,0 +1,484 @@
+// ===== 0004b864 ConnUi::WpsMethodSelectionSheet::isSkipped()
+
+/* ConnUi::WpsMethodSelectionSheet::isSkipped() */
+
+undefined1 __thiscall
+ConnUi::WpsMethodSelectionSheet::ConnUi__WpsMethodSelectionSheet__isSkipped
+          (WpsMethodSelectionSheet *this)
+
+{
+  return *(undefined1 *)(*(int *)(this + 0x20) + 0x14);
+}
+
+// ===== 0004b880 ConnUi::WpsMethodSelectionSheet::skip()
+
+/* ConnUi::WpsMethodSelectionSheet::skip() */
+
+void __thiscall
+ConnUi::WpsMethodSelectionSheet::ConnUi__WpsMethodSelectionSheet__skip
+          (WpsMethodSelectionSheet *this)
+
+{
+  
+  iVar1 = *(int *)this;
+  *(undefined1 *)(*(int *)(this + 0x20) + 0x14) = 1;
+  (**(code **)(iVar1 + 0x128))(this,1);
+  return;
+}
+
+// ===== 0004b8a8 ConnUi::WpsMethodSelectionSheetPrivate::metaObject() const
+
+/* ConnUi::WpsMethodSelectionSheetPrivate::metaObject() const */
+
+int __thiscall
+ConnUi::WpsMethodSelectionSheetPrivate::ConnUi__WpsMethodSelectionSheetPrivate__metaObject
+          (WpsMethodSelectionSheetPrivate *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x181e0 + 0x4b8c0 + @ConnUi::WpsMethodSelectionSheetPrivate::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0004b8e8 ConnUi::WpsMethodSelectionSheetPrivate::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::WpsMethodSelectionSheetPrivate::qt_metacall(QMetaObject::Call, int, void**) */
+
+void ConnUi::WpsMethodSelectionSheetPrivate::ConnUi__WpsMethodSelectionSheetPrivate__qt_metacall
+               (void)
+
+{
+  QObject::qt_metacall();
+  return;
+}
+
+// ===== 0004b8fc ConnUi::WpsMethodSelectionSheetPrivate::qt_metacast(char const*)
+
+/* ConnUi::WpsMethodSelectionSheetPrivate::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::WpsMethodSelectionSheetPrivate::ConnUi__WpsMethodSelectionSheetPrivate__qt_metacast
+          (WpsMethodSelectionSheetPrivate *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x1818c + 0x4b914 + "ConnUi::WpsMethodSelectionSheetPrivate"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00064178)(this,param_1);
+  return;
+}
+
+// ===== 0004b948 ConnUi::WpsMethodSelectionSheet::activatePushButtonMode()
+
+/* ConnUi::WpsMethodSelectionSheet::activatePushButtonMode() */
+
+void ConnUi::WpsMethodSelectionSheet::ConnUi__WpsMethodSelectionSheet__activatePushButtonMode(void)
+
+{
+  
+  WifiProtectedSetupProcess::ConnUi__WifiProtectedSetupProcess__setMethod
+            (*(WifiProtectedSetupProcess **)(in_r0[8] + 0xc),0);
+  (**(code **)(*in_r0 + 0x128))();
+  return;
+}
+
+// ===== 0004b97c ConnUi::WpsMethodSelectionSheet::activatePinMode()
+
+/* ConnUi::WpsMethodSelectionSheet::activatePinMode() */
+
+void ConnUi::WpsMethodSelectionSheet::ConnUi__WpsMethodSelectionSheet__activatePinMode(void)
+
+{
+  
+  WifiProtectedSetupProcess::ConnUi__WifiProtectedSetupProcess__setMethod
+            (*(WifiProtectedSetupProcess **)(in_r0[8] + 0xc),1);
+  (**(code **)(*in_r0 + 0x128))();
+  return;
+}
+
+// ===== 0004b9b0 non-virtual thunk to ConnUi::WpsMethodSelectionSheet::~WpsMethodSelectionSheet()
+
+/* non-virtual thunk to ConnUi::WpsMethodSelectionSheet::~WpsMethodSelectionSheet() */
+
+void __thiscall
+ConnUi::WpsMethodSelectionSheet::
+non_virtual_thunk_to_ConnUi__WpsMethodSelectionSheet__D_WpsMethodSelectionSheet
+          (WpsMethodSelectionSheet *this)
+
+{
+  ConnUi__WpsMethodSelectionSheet__D_WpsMethodSelectionSheet(this + -0x10);
+  return;
+}
+
+// ===== 0004b9b8 non-virtual thunk to ConnUi::WpsMethodSelectionSheet::~WpsMethodSelectionSheet()
+
+/* non-virtual thunk to ConnUi::WpsMethodSelectionSheet::~WpsMethodSelectionSheet() */
+
+void __thiscall
+ConnUi::WpsMethodSelectionSheet::
+non_virtual_thunk_to_ConnUi__WpsMethodSelectionSheet__D_WpsMethodSelectionSheet
+          (WpsMethodSelectionSheet *this)
+
+{
+  ConnUi__WpsMethodSelectionSheet__D_WpsMethodSelectionSheet(this + -8);
+  return;
+}
+
+// ===== 0004b9c0 ConnUi::WpsMethodSelectionSheet::~WpsMethodSelectionSheet()
+
+/* ConnUi::WpsMethodSelectionSheet::~WpsMethodSelectionSheet() */
+
+WpsMethodSelectionSheet * __thiscall
+ConnUi::WpsMethodSelectionSheet::ConnUi__WpsMethodSelectionSheet__D_WpsMethodSelectionSheet
+          (WpsMethodSelectionSheet *this)
+
+{
+  
+  iVar1 = *(int *)(0x180c8 + 0x4b9d8 + @vtable for ConnUi::WpsMethodSelectionSheet);
+  *(int *)(this + 0x10) = iVar1 + 0x1dc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x140;
+  ConnUi::SimpleSheet::~SimpleSheet((SimpleSheet *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0004ba10 non-virtual thunk to ConnUi::WpsMethodSelectionSheet::~WpsMethodSelectionSheet()
+
+/* non-virtual thunk to ConnUi::WpsMethodSelectionSheet::~WpsMethodSelectionSheet() */
+
+void __thiscall
+ConnUi::WpsMethodSelectionSheet::
+non_virtual_thunk_to_ConnUi__WpsMethodSelectionSheet__D_WpsMethodSelectionSheet
+          (WpsMethodSelectionSheet *this)
+
+{
+  ConnUi__WpsMethodSelectionSheet__D_WpsMethodSelectionSheet(this + -0x10);
+  return;
+}
+
+// ===== 0004ba18 non-virtual thunk to ConnUi::WpsMethodSelectionSheet::~WpsMethodSelectionSheet()
+
+/* non-virtual thunk to ConnUi::WpsMethodSelectionSheet::~WpsMethodSelectionSheet() */
+
+void __thiscall
+ConnUi::WpsMethodSelectionSheet::
+non_virtual_thunk_to_ConnUi__WpsMethodSelectionSheet__D_WpsMethodSelectionSheet
+          (WpsMethodSelectionSheet *this)
+
+{
+  ConnUi__WpsMethodSelectionSheet__D_WpsMethodSelectionSheet(this + -8);
+  return;
+}
+
+// ===== 0004ba20 ConnUi::WpsMethodSelectionSheet::~WpsMethodSelectionSheet()
+
+/* ConnUi::WpsMethodSelectionSheet::~WpsMethodSelectionSheet() */
+
+WpsMethodSelectionSheet * __thiscall
+ConnUi::WpsMethodSelectionSheet::ConnUi__WpsMethodSelectionSheet__D_WpsMethodSelectionSheet
+          (WpsMethodSelectionSheet *this)
+
+{
+  
+  iVar1 = *(int *)(0x18068 + 0x4ba38 + @vtable for ConnUi::WpsMethodSelectionSheet);
+  *(int *)(this + 0x10) = iVar1 + 0x1dc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x140;
+  ConnUi::SimpleSheet::~SimpleSheet((SimpleSheet *)this);
+  return this;
+}
+
+// ===== 0004ba68 ConnUi::WpsMethodSelectionSheet::~WpsMethodSelectionSheet()
+
+/* ConnUi::WpsMethodSelectionSheet::~WpsMethodSelectionSheet() */
+
+WpsMethodSelectionSheet * __thiscall
+ConnUi::WpsMethodSelectionSheet::ConnUi__WpsMethodSelectionSheet__D_WpsMethodSelectionSheet
+          (WpsMethodSelectionSheet *this)
+
+{
+  
+  iVar1 = *(int *)(0x18020 + 0x4ba80 + @vtable for ConnUi::WpsMethodSelectionSheet);
+  *(int *)(this + 0x10) = iVar1 + 0x1dc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x140;
+  ConnUi::SimpleSheet::~SimpleSheet((SimpleSheet *)this);
+  return this;
+}
+
+// ===== 0004bab0 ConnUi::WpsMethodSelectionSheet::createContent()
+
+/* ConnUi::WpsMethodSelectionSheet::createContent() */
+
+void __thiscall
+ConnUi::WpsMethodSelectionSheet::ConnUi__WpsMethodSelectionSheet__createContent
+          (WpsMethodSelectionSheet *this)
+
+{
+  
+  iVar14 = 0x17fcc + 0x4bad4;
+  this_00 = operator_new(0x1c);
+  MWidget::MWidget(this_00,(QGraphicsItem *)0x0);
+  pQVar2 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar2,2,0);
+  QGraphicsLinearLayout::setSpacing(@dynamic_63968);
+  QGraphicsLayout::setContentsMargins(@dynamic_63968,@dynamic_63968,@dynamic_63968,@dynamic_63968);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this_00);
+  local_2c[0] = QString("ImageCellSecurity");
+  this_01 = operator_new(0x20);
+  ConnUi::ConnectionListItem::ConnectionListItem(this_01,(QString *)local_2c,(QGraphicsItem *)0x0);
+  local_30 = 0;
+  QGraphicsItem::setAcceptedMouseButtons(this_01 + 8);
+  ConnUi::ConnectionListItem::setLabel((QString *)this_01);
+  local_34 = QString("icon-m-common-wlan");
+  ConnUi::ConnectionListItem::setTypeImageName((QString *)this_01);
+  ConnUi::InternetAccessPoint::securityImageName();
+  if (*(int *)(local_38 + 8) != 0) {
+    ConnUi::ConnectionListItem::setSecurityImageName((QString *)this_01);
+  }
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  qtTrId(&local_3c,"qtn_conn_sic_wps_title");
+  pMVar3 = operator_new(0x1c);
+  MLabel::MLabel(pMVar3,(QString *)&local_3c,(QGraphicsItem *)0x0);
+  pMVar4 = operator_new(0x1c);
+  MWidgetController::MWidgetController(pMVar4,(QGraphicsItem *)0x0);
+  local_40 = QString("CommonGroupHeaderPanel");
+  MWidgetController::setStyleName((QString *)pMVar4);
+  pQVar5 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar5,1,0);
+  QGraphicsLayout::setContentsMargins(@dynamic_63968,@dynamic_63968,@dynamic_63968,@dynamic_63968);
+  QGraphicsLinearLayout::setSpacing(@dynamic_63968);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)pMVar4);
+  pQVar6 = operator_new(0x1c);
+  MSeparator::MSeparator((MSeparator *)pQVar6,0,1);
+  local_44 = QString("CommonGroupHeaderDivider");
+  MWidgetController::setStyleName(pQVar6);
+  local_48 = 3;
+  QGraphicsLayoutItem::setSizePolicy((QSizePolicy *)(pQVar6 + 0x10));
+  QGraphicsLinearLayout::insertItem((int)pQVar5,(QGraphicsLayoutItem *)0xffffffff);
+  local_4c = QString("CommonGroupHeader");
+  MWidgetController::setStyleName((QString *)pMVar3);
+  local_50 = 1;
+  QGraphicsLayoutItem::setSizePolicy((QSizePolicy *)(pMVar3 + 0x10));
+  QGraphicsLinearLayout::insertItem((int)pQVar5,(QGraphicsLayoutItem *)0xffffffff);
+  iVar12 = "qtn_conn_wps_info1";
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  qtTrId(&local_54,iVar14 + iVar12);
+  pMVar3 = operator_new(0x1c);
+  MLabel::MLabel(pMVar3,(QString *)&local_54,(QGraphicsItem *)0x0);
+  local_58 = QString("CommonBodyText");
+  MWidgetController::setStyleName((QString *)pMVar3);
+  MLabel::setWordWrap(SUB41(pMVar3,0));
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  this_02 = operator_new(0x1c);
+  MWidget::MWidget(this_02,(QGraphicsItem *)0x0);
+  this_03 = operator_new(0xc);
+  if (this_02 == (MWidget *)0x0) {
+    pQVar11 = (QGraphicsLayoutItem *)0x0;
+  }
+  else {
+    pQVar11 = (QGraphicsLayoutItem *)(this_02 + 0x10);
+  }
+  MLayout::MLayout(this_03,pQVar11);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this_02);
+  pMVar7 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar7,this_03,2);
+  qtTrId(&local_5c,"qtn_conn_wps_push_button");
+  pMVar8 = operator_new(0x1c);
+  MButton::MButton(pMVar8,(QString *)&local_5c,(QGraphicsItem *)0x0,(MButtonModel *)0x0);
+  iVar12 = "CommonSingleButton";
+  local_60 = QString("CommonSingleButton");
+  MWidgetController::setStyleName((QString *)pMVar8);
+  pcVar15 = *(code **)(*(int *)pMVar8 + 0xac);
+  local_64 = QString("NormalMethodButton");
+  (*pcVar15)(pMVar8);
+  iVar13 = "2clicked()";
+  connect(pMVar8,"2clicked()",this,"1activatePushButtonMode()",0);
+  local_68 = 0x84;
+  MLinearLayoutPolicy::addItem(pMVar7,pMVar8 + 0x10);
+  qtTrId(&local_6c,"qtn_conn_wps_pin");
+  pMVar8 = operator_new(0x1c);
+  MButton::MButton(pMVar8,(QString *)&local_6c,(QGraphicsItem *)0x0,(MButtonModel *)0x0);
+  local_70 = (Data *)QString::fromAscii_helper((iVar14 + iVar12),-1);
+  MWidgetController::setStyleName((QString *)pMVar8);
+  pcVar15 = *(code **)(*(int *)pMVar8 + 0xac);
+  local_74 = QString("PinMethodButton");
+  (*pcVar15)(pMVar8);
+  connect(pMVar8,iVar14 + iVar13,this,"1activatePinMode()",0);
+  local_78 = 0x84;
+  MLinearLayoutPolicy::addItem(pMVar7,pMVar8 + 0x10);
+  pMVar4 = operator_new(0x1c);
+  MWidgetController::MWidgetController(pMVar4,(QGraphicsItem *)0x0);
+  local_7c = QString("CommonLargeSpacer");
+  MWidgetController::setStyleName((QString *)pMVar4);
+  if (pMVar4 == (MWidgetController *)0x0) {
+    pMVar4 = (MWidgetController *)0x0;
+  }
+  else {
+    pMVar4 = pMVar4 + 0x10;
+  }
+  (**(code **)(*(int *)pMVar7 + 0x34))(pMVar7,pMVar4);
+  qtTrId(&local_80,"qtn_conn_wps_info2");
+  pMVar3 = operator_new(0x1c);
+  MLabel::MLabel(pMVar3,(QString *)&local_80,(QGraphicsItem *)0x0);
+  iVar9 = "CommonBodyTextInverted";
+  MLabel::setWordWrap(SUB41(pMVar3,0));
+  local_84 = (Data *)QString::fromAscii_helper((iVar14 + iVar9),-1);
+  MWidgetController::setStyleName((QString *)pMVar3);
+  iVar9 = "qtn_conn_wps_skipping";
+  if (pMVar3 == (MLabel *)0x0) {
+    pMVar3 = (MLabel *)0x0;
+  }
+  else {
+    pMVar3 = pMVar3 + 0x10;
+  }
+  (**(code **)(*(int *)pMVar7 + 0x34))(pMVar7,pMVar3);
+  qtTrId(&local_88,iVar14 + iVar9);
+  pMVar8 = operator_new(0x1c);
+  MButton::MButton(pMVar8,(QString *)&local_88,(QGraphicsItem *)0x0,(MButtonModel *)0x0);
+  pDVar10 = (Data *)QString::fromAscii_helper((iVar14 + iVar12),-1);
+  MWidgetController::setStyleName((QString *)pMVar8);
+  pcVar15 = *(code **)(*(int *)pMVar8 + 0xac);
+  pDVar10 = QString("SkipButton");
+  (*pcVar15)(pMVar8);
+  connect(pMVar8,iVar14 + iVar13,this,"1skip()",0);
+  MLinearLayoutPolicy::addItem(pMVar7,pMVar8 + 0x10);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  this_04 = operator_new(0x20);
+  ConnUi::DialogHelperWidget::DialogHelperWidget(this_04,this_00,(QGraphicsItem *)0x0);
+  ConnUi::SimpleSheet::setContent((QGraphicsWidget *)this);
+  return;
+}
+
+// ===== 0004c510 ConnUi::WpsMethodSelectionSheet::WpsMethodSelectionSheet(ConnUi::WifiProtectedSetupProcess*, ConnUi::InternetAccessPoint*, QString)
+
+/* ConnUi::WpsMethodSelectionSheet::WpsMethodSelectionSheet(ConnUi::WifiProtectedSetupProcess*,
+   ConnUi::InternetAccessPoint*, QString) */
+
+WpsMethodSelectionSheet * __thiscall
+ConnUi::WpsMethodSelectionSheet::ConnUi__WpsMethodSelectionSheet__WpsMethodSelectionSheet
+          (WpsMethodSelectionSheet *this,undefined4 param_1,undefined4 param_2,QString *param_4)
+
+{
+  
+  iVar3 = 0x17560;
+  ConnUi::SimpleSheet::SimpleSheet((SimpleSheet *)this);
+  iVar3 = iVar3 + 0x4c540;
+  iVar4 = *(int *)@vtable for ConnUi::WpsMethodSelectionSheet;
+  *(int *)(this + 0x10) = iVar4 + 0x1dc;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 8) = iVar4 + 0x140;
+  this_00 = operator_new(0x1c);
+  QObject::QObject(this_00,(QObject *)this);
+  iVar2 = @vtable for ConnUi::WpsMethodSelectionSheetPrivate;
+  iVar4 = @QString::shared_null;
+  *(this_00 + 0x10) = param_2;
+  piVar5 = *(int **)(iVar3 + iVar4);
+  iVar4 = *(int *)(iVar3 + iVar2);
+  *(this_00 + 0xc) = param_1;
+  this_00[0x14] = (QObject)0x0;
+  *(WpsMethodSelectionSheet **)(this_00 + 8) = this;
+  *(int *)this_00 = iVar4 + 8;
+  *(int **)(this_00 + 0x18) = piVar5;
+  *(QObject **)(this + 0x20) = this_00;
+  QString::operator=((QString *)(this_00 + 0x18),param_4);
+  local_24 = QString("Inverted");
+  MWidgetController::setStyleName((QString *)this);
+  if (*(int *)(*(int *)param_4 + 8) != 0) {
+    qtTrId(&local_28,"qtn_conn_sic_title");
+    ConnUi::SimpleSheet::setTitle((QString *)this);
+  }
+  qtTrId(&local_2c,"qtn_comm_cancel");
+  ConnUi::SimpleSheet::setRejectLabel((QString *)this);
+  ConnUi__WpsMethodSelectionSheet__createContent(this);
+  return this;
+}
+
+// ===== 0004c6e4 ConnUi::WpsMethodSelectionSheet::WpsMethodSelectionSheet(ConnUi::WifiProtectedSetupProcess*, ConnUi::InternetAccessPoint*, QString)
+
+/* ConnUi::WpsMethodSelectionSheet::WpsMethodSelectionSheet(ConnUi::WifiProtectedSetupProcess*,
+   ConnUi::InternetAccessPoint*, QString) */
+
+WpsMethodSelectionSheet * __thiscall
+ConnUi::WpsMethodSelectionSheet::ConnUi__WpsMethodSelectionSheet__WpsMethodSelectionSheet
+          (WpsMethodSelectionSheet *this,undefined4 param_1,undefined4 param_2,QString *param_4)
+
+{
+  
+  iVar3 = 0x1738c;
+  ConnUi::SimpleSheet::SimpleSheet((SimpleSheet *)this);
+  iVar3 = iVar3 + 0x4c714;
+  iVar4 = *(int *)@vtable for ConnUi::WpsMethodSelectionSheet;
+  *(int *)(this + 0x10) = iVar4 + 0x1dc;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 8) = iVar4 + 0x140;
+  this_00 = operator_new(0x1c);
+  QObject::QObject(this_00,(QObject *)this);
+  iVar2 = @vtable for ConnUi::WpsMethodSelectionSheetPrivate;
+  iVar4 = @QString::shared_null;
+  *(this_00 + 0x10) = param_2;
+  piVar5 = *(int **)(iVar3 + iVar4);
+  iVar4 = *(int *)(iVar3 + iVar2);
+  *(this_00 + 0xc) = param_1;
+  this_00[0x14] = (QObject)0x0;
+  *(WpsMethodSelectionSheet **)(this_00 + 8) = this;
+  *(int *)this_00 = iVar4 + 8;
+  *(int **)(this_00 + 0x18) = piVar5;
+  *(QObject **)(this + 0x20) = this_00;
+  QString::operator=((QString *)(this_00 + 0x18),param_4);
+  local_24 = QString("Inverted");
+  MWidgetController::setStyleName((QString *)this);
+  if (*(int *)(*(int *)param_4 + 8) != 0) {
+    qtTrId(&local_28,"qtn_conn_sic_title");
+    ConnUi::SimpleSheet::setTitle((QString *)this);
+  }
+  qtTrId(&local_2c,"qtn_comm_cancel");
+  ConnUi::SimpleSheet::setRejectLabel((QString *)this);
+  ConnUi__WpsMethodSelectionSheet__createContent(this);
+  return this;
+}
+
+// ===== 0004c8b8 ConnUi::WpsMethodSelectionSheetPrivate::~WpsMethodSelectionSheetPrivate()
+
+/* ConnUi::WpsMethodSelectionSheetPrivate::~WpsMethodSelectionSheetPrivate() */
+
+WpsMethodSelectionSheetPrivate * __thiscall
+ConnUi::WpsMethodSelectionSheetPrivate::
+ConnUi__WpsMethodSelectionSheetPrivate__D_WpsMethodSelectionSheetPrivate
+          (WpsMethodSelectionSheetPrivate *this)
+
+{
+  
+  piVar3 = *(int **)(this + 0x18);
+  *(int *)this = *(int *)(0x171d0 + 0x4c8d0 + @vtable for ConnUi::WpsMethodSelectionSheetPrivate) + 8;
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0004c924 ConnUi::WpsMethodSelectionSheetPrivate::~WpsMethodSelectionSheetPrivate()
+
+/* ConnUi::WpsMethodSelectionSheetPrivate::~WpsMethodSelectionSheetPrivate() */
+
+WpsMethodSelectionSheetPrivate * __thiscall
+ConnUi::WpsMethodSelectionSheetPrivate::
+ConnUi__WpsMethodSelectionSheetPrivate__D_WpsMethodSelectionSheetPrivate
+          (WpsMethodSelectionSheetPrivate *this)
+
+{
+  
+  piVar3 = *(int **)(this + 0x18);
+  *(int *)this = *(int *)(0x17164 + 0x4c93c + @vtable for ConnUi::WpsMethodSelectionSheetPrivate) + 8;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+

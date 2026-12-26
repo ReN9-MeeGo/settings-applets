@@ -1,0 +1,130 @@
+// ===== 4e0baef0 ConnUi::InternetSettingsView::metaObject() const
+
+/* ConnUi::InternetSettingsView::metaObject() const */
+
+int __thiscall
+ConnUi::InternetSettingsView::ConnUi__InternetSettingsView__metaObject(InternetSettingsView *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x15168 + 0x4e0baf08 + @ConnUi::InternetSettingsView::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e0baf30 ConnUi::InternetSettingsView::dataCountersClicked()
+
+/* ConnUi::InternetSettingsView::dataCountersClicked() */
+
+void __thiscall
+ConnUi::InternetSettingsView::ConnUi__InternetSettingsView__dataCountersClicked
+          (InternetSettingsView *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x15128 + 0x4e0baf48 + @ConnUi::InternetSettingsView::staticMetaObject),3,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e0baf64 ConnUi::InternetSettingsView::createNewConnectionClicked()
+
+/* ConnUi::InternetSettingsView::createNewConnectionClicked() */
+
+void __thiscall
+ConnUi::InternetSettingsView::ConnUi__InternetSettingsView__createNewConnectionClicked
+          (InternetSettingsView *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x150f4 + 0x4e0baf7c + @ConnUi::InternetSettingsView::staticMetaObject),2,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e0baf98 ConnUi::InternetSettingsView::connectToClicked()
+
+/* ConnUi::InternetSettingsView::connectToClicked() */
+
+void __thiscall
+ConnUi::InternetSettingsView::ConnUi__InternetSettingsView__connectToClicked
+          (InternetSettingsView *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x150c0 + 0x4e0bafb0 + @ConnUi::InternetSettingsView::staticMetaObject),1,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e0bafcc ConnUi::InternetSettingsView::editConnectionsClicked()
+
+/* ConnUi::InternetSettingsView::editConnectionsClicked() */
+
+void __thiscall
+ConnUi::InternetSettingsView::ConnUi__InternetSettingsView__editConnectionsClicked
+          (InternetSettingsView *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1508c + 0x4e0bafe4 + @ConnUi::InternetSettingsView::staticMetaObject),0,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e0bb000 ConnUi::InternetSettingsView::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::InternetSettingsView::qt_metacall(QMetaObject::Call, int, void**) */
+
+int ConnUi::InternetSettingsView::ConnUi__InternetSettingsView__qt_metacall
+              (InternetSettingsView *param_1,int param_2)
+
+{
+  
+  iVar1 = MWidget::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -4;
+      ConnUi__InternetSettingsView__editConnectionsClicked(param_1);
+      break;
+    case 1:
+      iVar1 = iVar1 + -4;
+      ConnUi__InternetSettingsView__connectToClicked(param_1);
+      break;
+    case 2:
+      iVar1 = iVar1 + -4;
+      ConnUi__InternetSettingsView__createNewConnectionClicked(param_1);
+      break;
+    case 3:
+      ConnUi__InternetSettingsView__dataCountersClicked(param_1);
+    default:
+      iVar1 = iVar1 + -4;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 4e0bb084 ConnUi::InternetSettingsView::qt_metacast(char const*)
+
+/* ConnUi::InternetSettingsView::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::InternetSettingsView::ConnUi__InternetSettingsView__qt_metacast
+          (InternetSettingsView *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x14fd4 + 0x4e0bb09c + "ConnUi::InternetSettingsView"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e0d0a78)(this,param_1);
+  return;
+}
+

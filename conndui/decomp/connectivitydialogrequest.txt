@@ -1,0 +1,430 @@
+// ===== 4e1a1848 ConnUi::ConnectivityDialogRequest::state() const
+
+/* ConnUi::ConnectivityDialogRequest::state() const */
+
+undefined4 __thiscall
+ConnUi::ConnectivityDialogRequest::ConnUi__ConnectivityDialogRequest__state
+          (ConnectivityDialogRequest *this)
+
+{
+  return *(*(int *)(this + 8) + 0x14);
+}
+
+// ===== 4e1a1864 ConnUi::ConnectivityDialogRequest::setState(ConnUi::ConnectivityDialogRequest::State)
+
+/* ConnUi::ConnectivityDialogRequest::setState(ConnUi::ConnectivityDialogRequest::State) */
+
+void __thiscall
+ConnUi::ConnectivityDialogRequest::ConnUi__ConnectivityDialogRequest__setState
+          (ConnectivityDialogRequest *this,undefined4 param_2)
+
+{
+  *(*(int *)(this + 8) + 0x14) = param_2;
+  return;
+}
+
+// ===== 4e1a1880 ConnUi::ConnectivityDialogRequest::sender() const
+
+/* ConnUi::ConnectivityDialogRequest::sender() const */
+
+void ConnUi::ConnectivityDialogRequest::ConnUi__ConnectivityDialogRequest__sender(void)
+
+{
+  
+  piVar2 = *(int **)(*(int *)(in_r1 + 8) + 8);
+  *in_r0 = piVar2;
+  return;
+}
+
+// ===== 4e1a18b4 ConnUi::ConnectivityDialogRequest::method() const
+
+/* ConnUi::ConnectivityDialogRequest::method() const */
+
+void ConnUi::ConnectivityDialogRequest::ConnUi__ConnectivityDialogRequest__method(void)
+
+{
+  
+  piVar2 = (int *)**(undefined4 **)(in_r1 + 8);
+  *in_r0 = piVar2;
+  return;
+}
+
+// ===== 4e1a18e8 ConnUi::ConnectivityDialogRequest::responseSignal() const
+
+/* ConnUi::ConnectivityDialogRequest::responseSignal() const */
+
+void ConnUi::ConnectivityDialogRequest::ConnUi__ConnectivityDialogRequest__responseSignal(void)
+
+{
+  
+  piVar2 = *(int **)(*(int *)(in_r1 + 8) + 0xc);
+  *in_r0 = piVar2;
+  return;
+}
+
+// ===== 4e1a191c ConnUi::ConnectivityDialogRequest::returnArguments() const
+
+/* ConnUi::ConnectivityDialogRequest::returnArguments() const */
+
+void ConnUi::ConnectivityDialogRequest::ConnUi__ConnectivityDialogRequest__returnArguments(void)
+
+{
+  
+  piVar2 = *(int **)(*(int *)(in_r1 + 8) + 0x10);
+  *in_r0 = (int)piVar2;
+  if ((*(byte *)(*in_r0 + 0x10) & 1) == 0) {
+    FUN_4e1a2248();
+  }
+  return;
+}
+
+// ===== 4e1a1964 ConnUi::ConnectivityDialogRequest::arguments() const
+
+/* ConnUi::ConnectivityDialogRequest::arguments() const */
+
+void ConnUi::ConnectivityDialogRequest::ConnUi__ConnectivityDialogRequest__arguments(void)
+
+{
+  
+  piVar2 = *(int **)(*(int *)(in_r1 + 8) + 4);
+  *in_r0 = (int)piVar2;
+  if ((*(byte *)(*in_r0 + 0x10) & 1) == 0) {
+    FUN_4e1a2248();
+  }
+  return;
+}
+
+// ===== 4e1a19ac ConnUi::ConnectivityDialogRequest::cancel(QString const&)
+
+/* ConnUi::ConnectivityDialogRequest::cancel(QString const&) */
+
+void __thiscall
+ConnUi::ConnectivityDialogRequest::ConnUi__ConnectivityDialogRequest__cancel
+          (ConnectivityDialogRequest *this,QString *param_1)
+
+{
+  ConnUi__ConnectivityDialogRequest__setState(this,2);
+  ConnUi__ConnectivityDialogRequest__canceled(this,param_1);
+  return;
+}
+
+// ===== 4e1a19d4 ConnUi::ConnectivityDialogRequest::~ConnectivityDialogRequest()
+
+/* ConnUi::ConnectivityDialogRequest::~ConnectivityDialogRequest() */
+
+ConnectivityDialogRequest * __thiscall
+ConnUi::ConnectivityDialogRequest::ConnUi__ConnectivityDialogRequest__D_ConnectivityDialogRequest
+          (ConnectivityDialogRequest *this)
+
+{
+  
+  puVar3 = *(undefined4 **)(this + 8);
+  *(int *)this = *(int *)(0x2ee20 + 0x4e1a19e8 + @vtable for ConnUi::ConnectivityDialogRequest) + 8;
+  if (puVar3 != 0x0) {
+    piVar2 = (int *)puVar3[4];
+    if (piVar2 != (int *)0x0) {
+      if (iVar4 + -1 == 0) {
+        FUN_4e1a215c(puVar3 + 4,puVar3[4]);
+      }
+    }
+    piVar2 = (int *)puVar3[3];
+    piVar2 = (int *)puVar3[2];
+    piVar2 = (int *)puVar3[1];
+    if (piVar2 != (int *)0x0) {
+      if (iVar4 + -1 == 0) {
+        FUN_4e1a215c(puVar3 + 1,puVar3[1]);
+      }
+    }
+    piVar2 = (int *)*puVar3;
+    operator_delete(puVar3);
+  }
+  *(this + 8) = 0;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4e1a1b1c ConnUi::ConnectivityDialogRequest::ConnectivityDialogRequest(QString const&, QList<QVariant> const&, QString const&, QObject*)
+
+/* ConnUi::ConnectivityDialogRequest::ConnectivityDialogRequest(QString const&, QList<QVariant>
+   const&, QString const&, QObject*) */
+
+ConnectivityDialogRequest * __thiscall
+ConnUi::ConnectivityDialogRequest::ConnUi__ConnectivityDialogRequest__ConnectivityDialogRequest
+          (ConnectivityDialogRequest *this,QString *param_1,QList *param_2,QString *param_3,
+          QObject *param_4)
+
+{
+  
+  iVar6 = 0x2ecbc;
+  pQVar7 = param_3;
+  QObject::QObject((QObject *)this,param_4);
+  iVar6 = iVar6 + 0x4e1a1b4c;
+  *(int *)this = *(int *)@vtable for ConnUi::ConnectivityDialogRequest + 8;
+  this_00 = operator_new(0x18);
+  piVar4 = *(int **)@QString::shared_null;
+  *(int **)this_00 = piVar4;
+  piVar3 = *(int **)@QListData::shared_null;
+  *(int **)(this_00 + 4) = piVar3;
+  *(int **)(this_00 + 8) = piVar4;
+  *(int **)(this_00 + 0xc) = piVar4;
+  *(int **)(this_00 + 0x10) = piVar3;
+  *(QString **)(this + 8) = this_00;
+  QString::operator=(this_00,param_1);
+  iVar6 = *(int *)(this + 8);
+  piVar4 = *(int **)param_2;
+  if (*(int **)(iVar6 + 4) != piVar4) {
+    piVar3 = *(int **)(iVar6 + 4);
+    if (iVar2 + -1 == 0) {
+      FUN_4e1a215c(iVar6 + 4,*(iVar6 + 4),0,iVar5 + 1,pQVar7);
+    }
+    *(int **)(iVar6 + 4) = piVar4;
+    if ((*(byte *)(piVar4 + 4) & 1) == 0) {
+      FUN_4e1a2248(iVar6 + 4);
+    }
+    iVar6 = *(int *)(this + 8);
+  }
+  QString::operator=((QString *)(iVar6 + 8),param_3);
+  *(*(int *)(this + 8) + 0x14) = 0;
+  return this;
+}
+
+// ===== 4e1a1c9c ConnUi::ConnectivityDialogRequest::ConnectivityDialogRequest(QString const&, QList<QVariant> const&, QString const&, QObject*)
+
+/* ConnUi::ConnectivityDialogRequest::ConnectivityDialogRequest(QString const&, QList<QVariant>
+   const&, QString const&, QObject*) */
+
+ConnectivityDialogRequest * __thiscall
+ConnUi::ConnectivityDialogRequest::ConnUi__ConnectivityDialogRequest__ConnectivityDialogRequest
+          (ConnectivityDialogRequest *this,QString *param_1,QList *param_2,QString *param_3,
+          QObject *param_4)
+
+{
+  
+  iVar6 = 0x2eb3c;
+  pQVar7 = param_3;
+  QObject::QObject((QObject *)this,param_4);
+  iVar6 = iVar6 + 0x4e1a1ccc;
+  *(int *)this = *(int *)@vtable for ConnUi::ConnectivityDialogRequest + 8;
+  this_00 = operator_new(0x18);
+  piVar4 = *(int **)@QString::shared_null;
+  *(int **)this_00 = piVar4;
+  piVar3 = *(int **)@QListData::shared_null;
+  *(int **)(this_00 + 4) = piVar3;
+  *(int **)(this_00 + 8) = piVar4;
+  *(int **)(this_00 + 0xc) = piVar4;
+  *(int **)(this_00 + 0x10) = piVar3;
+  *(QString **)(this + 8) = this_00;
+  QString::operator=(this_00,param_1);
+  iVar6 = *(int *)(this + 8);
+  piVar4 = *(int **)param_2;
+  if (*(int **)(iVar6 + 4) != piVar4) {
+    piVar3 = *(int **)(iVar6 + 4);
+    if (iVar2 + -1 == 0) {
+      FUN_4e1a215c(iVar6 + 4,*(iVar6 + 4),0,iVar5 + 1,pQVar7);
+    }
+    *(int **)(iVar6 + 4) = piVar4;
+    if ((*(byte *)(piVar4 + 4) & 1) == 0) {
+      FUN_4e1a2248(iVar6 + 4);
+    }
+    iVar6 = *(int *)(this + 8);
+  }
+  QString::operator=((QString *)(iVar6 + 8),param_3);
+  *(*(int *)(this + 8) + 0x14) = 0;
+  return this;
+}
+
+// ===== 4e1a1e1c ConnUi::ConnectivityDialogRequest::complete(QString const&, QList<QVariant> const&)
+
+/* ConnUi::ConnectivityDialogRequest::complete(QString const&, QList<QVariant> const&) */
+
+void __thiscall
+ConnUi::ConnectivityDialogRequest::ConnUi__ConnectivityDialogRequest__complete
+          (ConnectivityDialogRequest *this,QString *param_1,QList *param_2)
+
+{
+  
+  QString::operator=((QString *)(*(int *)(this + 8) + 0xc),param_1);
+  iVar4 = *(int *)(this + 8);
+  piVar3 = *(int **)param_2;
+  if (*(int **)(iVar4 + 0x10) != piVar3) {
+    piVar5 = *(int **)(iVar4 + 0x10);
+    if (iVar2 + -1 == 0) {
+      FUN_4e1a215c(iVar4 + 0x10,*(iVar4 + 0x10));
+    }
+    *(int **)(iVar4 + 0x10) = piVar3;
+    if ((*(byte *)(piVar3 + 4) & 1) == 0) {
+      FUN_4e1a2248(iVar4 + 0x10);
+    }
+  }
+  ConnUi__ConnectivityDialogRequest__setState(this,3);
+  ConnUi__ConnectivityDialogRequest__completed(this);
+  return;
+}
+
+// ===== 4e1a1ec4 ConnUi::ConnectivityDialogRequest::~ConnectivityDialogRequest()
+
+/* ConnUi::ConnectivityDialogRequest::~ConnectivityDialogRequest() */
+
+ConnectivityDialogRequest * __thiscall
+ConnUi::ConnectivityDialogRequest::ConnUi__ConnectivityDialogRequest__D_ConnectivityDialogRequest
+          (ConnectivityDialogRequest *this)
+
+{
+  
+  puVar3 = *(undefined4 **)(this + 8);
+  *(int *)this = *(int *)(0x2e930 + 0x4e1a1ed8 + @vtable for ConnUi::ConnectivityDialogRequest) + 8;
+  if (puVar3 != 0x0) {
+    piVar2 = (int *)puVar3[4];
+    if (piVar2 != (int *)0x0) {
+      if (iVar4 + -1 == 0) {
+        FUN_4e1a215c(puVar3 + 4,puVar3[4]);
+      }
+    }
+    piVar2 = (int *)puVar3[3];
+    piVar2 = (int *)puVar3[2];
+    piVar2 = (int *)puVar3[1];
+    if (piVar2 != (int *)0x0) {
+      if (iVar4 + -1 == 0) {
+        FUN_4e1a215c(puVar3 + 1,puVar3[1]);
+      }
+    }
+    piVar2 = (int *)*puVar3;
+    operator_delete(puVar3);
+  }
+  *(this + 8) = 0;
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4e1a2014 ConnUi::ConnectivityDialogRequest::~ConnectivityDialogRequest()
+
+/* ConnUi::ConnectivityDialogRequest::~ConnectivityDialogRequest() */
+
+ConnectivityDialogRequest * __thiscall
+ConnUi::ConnectivityDialogRequest::ConnUi__ConnectivityDialogRequest__D_ConnectivityDialogRequest
+          (ConnectivityDialogRequest *this)
+
+{
+  
+  puVar3 = *(undefined4 **)(this + 8);
+  *(int *)this = *(int *)(0x2e7e0 + 0x4e1a2028 + @vtable for ConnUi::ConnectivityDialogRequest) + 8;
+  if (puVar3 != 0x0) {
+    piVar2 = (int *)puVar3[4];
+    if (piVar2 != (int *)0x0) {
+      if (iVar4 + -1 == 0) {
+        FUN_4e1a215c(puVar3 + 4,puVar3[4]);
+      }
+    }
+    piVar2 = (int *)puVar3[3];
+    piVar2 = (int *)puVar3[2];
+    piVar2 = (int *)puVar3[1];
+    if (piVar2 != (int *)0x0) {
+      if (iVar4 + -1 == 0) {
+        FUN_4e1a215c(puVar3 + 1,puVar3[1]);
+      }
+    }
+    piVar2 = (int *)*puVar3;
+    operator_delete(puVar3);
+  }
+  *(this + 8) = 0;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4e1a215c FUN_4e1a215c
+
+void FUN_4e1a215c(undefined4 param_1,int *param_2)
+
+{
+  
+  piVar4 = param_2 + param_2[2] + 5;
+  piVar1 = param_2 + param_2[3] + 5;
+  if (piVar4 != piVar1) {
+    pQVar3 = (QVariant *)piVar1[-1];
+    if (pQVar3 != (QVariant *)0x0) {
+      QVariant::~QVariant(pQVar3);
+      operator_delete(pQVar3);
+    }
+    piVar2 = piVar1 + -1;
+    if (piVar4 != piVar2) {
+      if (((int)piVar1 + (-4 - (int)piVar4)) * 0x20000000 < 0) {
+        pQVar3 = (QVariant *)piVar1[-2];
+        if (pQVar3 != (QVariant *)0x0) {
+          QVariant::~QVariant(pQVar3);
+          operator_delete(pQVar3);
+        }
+        piVar2 = piVar1 + -2;
+        if (piVar4 == piVar2) goto LAB_4e1a2230;
+      }
+      do {
+        pQVar3 = (QVariant *)piVar2[-1];
+        if (pQVar3 != (QVariant *)0x0) {
+          QVariant::~QVariant(pQVar3);
+          operator_delete(pQVar3);
+        }
+        pQVar3 = (QVariant *)piVar2[-2];
+        if (pQVar3 != (QVariant *)0x0) {
+          QVariant::~QVariant(pQVar3);
+          operator_delete(pQVar3);
+        }
+        piVar2 = piVar2 + -2;
+      } while (piVar4 != piVar2);
+    }
+  }
+LAB_4e1a2230:
+  if (*param_2 == 0) {
+    qFree(param_2);
+    return;
+  }
+  return;
+}
+
+// ===== 4e1a2248 FUN_4e1a2248
+
+void FUN_4e1a2248(int *param_1)
+
+{
+  
+  iVar5 = *param_1;
+  iVar8 = *(int *)(iVar5 + 8);
+  piVar2 = (int *)QListData::detach((int)param_1);
+  iVar4 = *param_1;
+  iVar6 = iVar4 + *(int *)(iVar4 + 8) * 4;
+  puVar7 = (iVar6 + 0x14);
+  puVar10 = (iVar4 + *(int *)(iVar4 + 0xc) * 4 + 0x14);
+  if (puVar7 != puVar10) {
+    pQVar3 = operator_new(0x10);
+    iVar5 = iVar5 + (iVar8 + 4) * 4;
+    iVar4 = 4;
+    puVar9 = (iVar5 + 4);
+    QVariant::QVariant(pQVar3,(QVariant *)*puVar9);
+    *puVar7 = pQVar3;
+    if (puVar10 != (iVar6 + 0x18)) {
+      if (((int)puVar10 + (-4 - (int)puVar7)) * 0x20000000 < 0) {
+        iVar4 = 8;
+        pQVar3 = operator_new(0x10);
+        QVariant::QVariant(pQVar3,*(QVariant **)(iVar5 + 8));
+        *(QVariant **)(iVar6 + 0x18) = pQVar3;
+        if (puVar10 == (iVar6 + 0x1c)) goto LAB_4e1a2340;
+      }
+      do {
+        iVar5 = iVar4 + 4;
+        pQVar3 = operator_new(0x10);
+        QVariant::QVariant(pQVar3,*(QVariant **)((int)puVar9 + iVar4));
+        *(QVariant **)((int)puVar7 + iVar4) = pQVar3;
+        pQVar3 = operator_new(0x10);
+        iVar4 = iVar4 + 8;
+        QVariant::QVariant(pQVar3,*(QVariant **)((int)puVar9 + iVar5));
+        *(QVariant **)((int)puVar7 + iVar5) = pQVar3;
+      } while (puVar10 != (iVar4 + (int)puVar7));
+    }
+  }
+LAB_4e1a2340:
+  if (iVar4 + -1 == 0) {
+    FUN_4e1a215c(param_1,piVar2);
+    return;
+  }
+  return;
+}
+

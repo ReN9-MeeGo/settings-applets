@@ -12,10 +12,23 @@ namespace ConnUi {
 
 class ConnectionModel;
 
+class ConnectionUiModelPrivate
+{
+
+public:
+    void findFirstManualConnection() const;    // ?
+
+private:
+    // members: see notes
+};
+
 class ConnectionUiModel : public QAbstractProxyModel    // sizeof 0xc
 {
     Q_OBJECT
-    // moc: enum GroupHeaderType { KnownConnectionsGroupHeader = 0, UnknownConnectionsGroupHeader = 1 }
+    Q_ENUMS(GroupHeaderType)
+
+public:
+    enum GroupHeaderType { KnownConnectionsGroupHeader = 0, UnknownConnectionsGroupHeader = 1 };
 
 public:
     ConnectionUiModel(ConnectionModel *, QObject *);
@@ -35,16 +48,6 @@ private slots:
 
 public:
     void mapFromSource(int) const;    // ?
-
-private:
-    // members: see notes
-};
-
-class ConnectionUiModelPrivate
-{
-
-public:
-    void findFirstManualConnection() const;    // ?
 
 private:
     // members: see notes

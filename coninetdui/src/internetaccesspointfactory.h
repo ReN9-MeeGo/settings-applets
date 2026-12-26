@@ -33,7 +33,7 @@ public:
     void dataSecurityImageName(QList<QVariant> const &) const;    // ?
     void configureForConnection(InternetAccessPoint *) const;    // ?
     void filterScanResult(const ScanResult &) const;    // ?
-    void isAutoconnectable(const ScanResult &) const;    // ?
+    bool isAutoconnectable(const ScanResult &) const;
     void backupExists(const QString &);    // ?
     void createBackup(const QString &);    // ?
     void editor(InternetAccessPoint *) const;    // ?

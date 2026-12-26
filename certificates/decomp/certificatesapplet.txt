@@ -1,0 +1,3251 @@
+// ===== 0000c0dc qt_plugin_query_verification_data
+
+int qt_plugin_query_verification_data(void)
+
+{
+  return 0x1b264 + 0xc0ec + "pattern=QT_PLUGIN_VERIFICATION_DATA\nversion=4.7.4\ndebug=false\nbuildkey=armv6 linux g++-4 full-config";
+}
+
+// ===== 0000c108 CertificatesApplet::saveSelection(QModelIndex const&)
+
+/* CertificatesApplet::saveSelection(QModelIndex const&) */
+
+void __thiscall
+CertificatesApplet::CertificatesApplet__saveSelection(CertificatesApplet *this,QModelIndex *param_1)
+
+{
+  
+  uVar1 = *(param_1 + 4);
+  uVar2 = *(param_1 + 8);
+  uVar3 = *(param_1 + 0xc);
+  *(this + 0x24) = *param_1;
+  *(this + 0x28) = uVar1;
+  *(this + 0x2c) = uVar2;
+  *(this + 0x30) = uVar3;
+  return;
+}
+
+// ===== 0000c128 CertificatesApplet::openFileListPage()
+
+/* CertificatesApplet::openFileListPage() */
+
+void __thiscall CertificatesApplet::CertificatesApplet__openFileListPage(CertificatesApplet *this)
+
+{
+  CertificatesListWidget::CertificatesListWidget__gotoPage(*(int *)(this + 0x10));
+  return;
+}
+
+// ===== 0000c144 CertificatesApplet::mainWidgetExited()
+
+/* CertificatesApplet::mainWidgetExited() */
+
+void __thiscall CertificatesApplet::CertificatesApplet__mainWidgetExited(CertificatesApplet *this)
+
+{
+  
+  *(this + 0xc) = 0;
+  *(this + 0x10) = 0;
+  iVar1 = MComponentData::activeWindow();
+  iVar2 = 0x1b1e4 + 0xc16c;
+  if (iVar1 == 0) {
+    syslog(3,"%s(%d): ERROR %s: no active window","certificatesapplet.cpp",0x123,"pattern=QT_PLUGIN_VERIFICATION_DATA\nversion=4.7.4\ndebug=false\nbuildkey=armv6 linux g++-4 full-config" + 0x68);
+  }
+  else {
+    iVar2 = MWindow::isOrientationLocked();
+    if (iVar2 != 0) {
+      (*(code *)PTR_unlockOrientation_00027598)(iVar1);
+      return;
+    }
+  }
+  return;
+}
+
+// ===== 0000c1d4 non-virtual thunk to CertificatesApplet::constructBrief(int)
+
+/* non-virtual thunk to CertificatesApplet::constructBrief(int) */
+
+void __thiscall
+CertificatesApplet::non_virtual_thunk_to_CertificatesApplet__constructBrief
+          (CertificatesApplet *this,int param_1)
+
+{
+  CertificatesApplet__constructBrief((int)(this + -8));
+  return;
+}
+
+// ===== 0000c1dc CertificatesApplet::constructBrief(int)
+
+/* CertificatesApplet::constructBrief(int) */
+
+QObject * CertificatesApplet::CertificatesApplet__constructBrief(int param_1)
+
+{
+  
+  iVar1 = 0x1b150;
+  this = operator_new(8);
+  *this = 0;
+  *(this + 4) = 0;
+  QObject::QObject(this,(QObject *)0x0);
+  *(int *)this = *(int *)(iVar1 + 0xc200 + @vtable for DcpBrief) + 8;
+  return this;
+}
+
+// ===== 0000c240 CertificatesApplet::CertificatesApplet()
+
+/* CertificatesApplet::CertificatesApplet() */
+
+CertificatesApplet * __thiscall
+CertificatesApplet::CertificatesApplet__CertificatesApplet(CertificatesApplet *this)
+
+{
+  
+  iVar5 = 0x1b0ec;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar2 = @vtable for CertificatesApplet;
+  iVar3 = @QListData::shared_null;
+  iVar5 = iVar5 + 0xc264;
+  *(this + 0x30) = 0;
+  piVar4 = *(int **)(iVar5 + iVar3);
+  iVar3 = *(int *)(iVar5 + iVar2);
+  *(this + 0x28) = 0xffffffff;
+  *(this + 0xc) = 0;
+  *(this + 0x10) = 0;
+  *(int *)(this + 8) = iVar3 + 0x54;
+  *(this + 0x24) = 0xffffffff;
+  *(int *)this = iVar3 + 8;
+  *(this + 0x2c) = 0;
+  *(int **)(this + 0x34) = piVar4;
+  *(int **)(this + 0x38) = piVar4;
+  piVar4 = *(int **)@QVectorData::shared_null;
+  *(int **)(this + 0x3c) = piVar4;
+  *(int **)(this + 0x40) = piVar4;
+  *(int **)(this + 0x44) = piVar4;
+  return this;
+}
+
+// ===== 0000c334 CertificatesApplet::CertificatesApplet()
+
+/* CertificatesApplet::CertificatesApplet() */
+
+CertificatesApplet * __thiscall
+CertificatesApplet::CertificatesApplet__CertificatesApplet(CertificatesApplet *this)
+
+{
+  
+  iVar5 = 0x1aff8;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar2 = @vtable for CertificatesApplet;
+  iVar3 = @QListData::shared_null;
+  iVar5 = iVar5 + 0xc358;
+  *(this + 0x30) = 0;
+  piVar4 = *(int **)(iVar5 + iVar3);
+  iVar3 = *(int *)(iVar5 + iVar2);
+  *(this + 0x28) = 0xffffffff;
+  *(this + 0xc) = 0;
+  *(this + 0x10) = 0;
+  *(int *)(this + 8) = iVar3 + 0x54;
+  *(this + 0x24) = 0xffffffff;
+  *(int *)this = iVar3 + 8;
+  *(this + 0x2c) = 0;
+  *(int **)(this + 0x34) = piVar4;
+  *(int **)(this + 0x38) = piVar4;
+  piVar4 = *(int **)@QVectorData::shared_null;
+  *(int **)(this + 0x3c) = piVar4;
+  *(int **)(this + 0x40) = piVar4;
+  *(int **)(this + 0x44) = piVar4;
+  return this;
+}
+
+// ===== 0000c428 qt_plugin_instance
+
+CertificatesApplet * qt_plugin_instance(void)
+
+{
+  
+  iVar1 = &bss_27a74;
+  iVar4 = 0x1af10 + 0xc440;
+  iVar5 = &bss_27a74;
+  if (((*(uint *)&bss_27a74 & 1) == 0) &&
+     (iVar3 = __cxa_guard_acquire(iVar5), iVar3 != 0)) {
+    *(iVar5 + 4) = 0;
+    __cxa_guard_release(iVar5);
+    __aeabi_atexit(iVar5 + 4,*(@QPointer<QObject>::~QPointer()),
+                   *@data_279a4);
+    pCVar2 = *(CertificatesApplet **)(iVar4 + iVar1 + 4);
+    if (pCVar2 != (CertificatesApplet *)0x0) {
+      return pCVar2;
+    }
+  }
+  else {
+    pCVar2 = *(CertificatesApplet **)(iVar4 + iVar1 + 4);
+    if (pCVar2 != (CertificatesApplet *)0x0) {
+      return pCVar2;
+    }
+  }
+  pCVar2 = operator_new(0x4c);
+  CertificatesApplet::CertificatesApplet__CertificatesApplet(pCVar2);
+  iVar4 = iVar4 + iVar1;
+  if (pCVar2 == *(CertificatesApplet **)(iVar4 + 4)) {
+    return pCVar2;
+  }
+  QMetaObject::changeGuard((QObject **)(iVar4 + 4),(QObject *)pCVar2);
+  return *(CertificatesApplet **)(iVar4 + 4);
+}
+
+// ===== 0000c500 FUN_0000c500
+
+void FUN_0000c500(void)
+
+{
+  
+  iVar1 = @data_279a4;
+  iVar7 = &bss_27a74;
+  iVar5 = 0x1ae38 + 0xc518;
+  iVar6 = &bss_27a74;
+  QString::QString__QString((QString *)(iVar6 + 8),"FullEventBanner");
+  iVar2 = "libcertificatesapplet";
+  uVar8 = *(iVar5 + iVar1);
+  uVar9 = *(@QString::~QString());
+  __aeabi_atexit((QString *)(iVar6 + 8),uVar9,uVar8);
+  QString::QString__QString((QString *)(iVar6 + 0xc),"ShortEventBanner");
+  iVar3 = "PrivateEventBanner";
+  __aeabi_atexit((QString *)(iVar6 + 0xc),uVar9,uVar8);
+  iVar4 = "Certificates";
+  QString::QString__QString((QString *)(iVar6 + 0x10),(iVar5 + iVar3));
+  __aeabi_atexit((QString *)(iVar6 + 0x10),uVar9,uVar8);
+  QString::QString__QString((QString *)(iVar6 + 0x14),"InformationBanner");
+  __aeabi_atexit((QString *)(iVar6 + 0x14),uVar9,uVar8);
+  QString::QString__QString((QString *)(iVar6 + 0x18),"LockScreenEventBanner");
+  __aeabi_atexit((QString *)(iVar6 + 0x18),uVar9,uVar8);
+  QString::QString__QString((QString *)(iVar6 + 0x1c),"SystemBanner");
+  __aeabi_atexit((QString *)(iVar6 + 0x1c),uVar9,uVar8);
+  QString::QString__QString((QString *)(iVar6 + 0x20),"GenericBanner");
+  __aeabi_atexit((QString *)(iVar6 + 0x20),uVar9,uVar8);
+  QString::QString__QString((QString *)(iVar6 + 0x24),(iVar5 + iVar4));
+  __aeabi_atexit((QString *)(iVar6 + 0x24),uVar9,uVar8);
+  QString::QString__QString((QString *)(iVar6 + 0x28),(iVar5 + iVar4));
+  __aeabi_atexit((QString *)(iVar6 + 0x28),uVar9,uVar8);
+  QString::QString__QString(aQStack_2c,(iVar5 + iVar2));
+  MLibrary::MLibrary((MLibrary *)(iVar6 + 0x2c),aQStack_2c);
+  QString::QString__D_QString(aQStack_2c);
+  iVar7 = iVar5 + iVar7;
+  uVar9 = *(iVar5 + iVar1);
+  __aeabi_atexit(iVar7 + 0x2c,*(@MLibrary::~MLibrary()),uVar9);
+  MWidgetCreatorBase::MWidgetCreatorBase
+            ((MWidgetCreatorBase *)(iVar7 + 0x34),"CertificateItemWidget",iVar5 + iVar2,0);
+  uVar8 = *(@MWidgetNullCreator<CertificateItemWidget>::~MWidgetNullCreator());
+  *(int *)(iVar7 + 0x34) = *(int *)@vtable for MWidgetNullCreator<CertificateItemWidget> + 8;
+  __aeabi_atexit((MWidgetCreatorBase *)(iVar7 + 0x34),uVar8,uVar9);
+  return;
+}
+
+// ===== 0000c78c non-virtual thunk to CertificatesApplet::~CertificatesApplet()
+
+/* non-virtual thunk to CertificatesApplet::~CertificatesApplet() */
+
+void __thiscall
+CertificatesApplet::non_virtual_thunk_to_CertificatesApplet__D_CertificatesApplet
+          (CertificatesApplet *this)
+
+{
+  CertificatesApplet__D_CertificatesApplet(this + -8);
+  return;
+}
+
+// ===== 0000c794 CertificatesApplet::~CertificatesApplet()
+
+/* CertificatesApplet::~CertificatesApplet() */
+
+CertificatesApplet * __thiscall
+CertificatesApplet::CertificatesApplet__D_CertificatesApplet(CertificatesApplet *this)
+
+{
+  
+  iVar4 = 0x1aba4 + 0xc7ac;
+  piVar3 = *(int **)(this + 0x44);
+  iVar2 = *(int *)@vtable for CertificatesApplet;
+  *(int *)(this + 8) = iVar2 + 0x54;
+  *(int *)this = iVar2 + 8;
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QVectorData::free(*(QVectorData **)(this + 0x44),4);
+    }
+  }
+  piVar3 = *(int **)(this + 0x40);
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QVectorData::free(*(QVectorData **)(this + 0x40),4);
+    }
+  }
+  piVar3 = *(int **)(this + 0x3c);
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QVectorData::free(*(QVectorData **)(this + 0x3c),4);
+    }
+  }
+  QList<QModelIndex>::QList_QModelIndex___D_QList((QList<QModelIndex> *)(this + 0x38));
+  QList<QModelIndex>::QList_QModelIndex___D_QList((QList<QModelIndex> *)(this + 0x34));
+  iVar2 = @vtable for DcpAppletIf;
+  *(this + 0x30) = 0;
+  *(this + 0x2c) = 0;
+  *(int *)(this + 8) = *(int *)(iVar4 + iVar2) + 8;
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0000c91c non-virtual thunk to CertificatesApplet::~CertificatesApplet()
+
+/* non-virtual thunk to CertificatesApplet::~CertificatesApplet() */
+
+void __thiscall
+CertificatesApplet::non_virtual_thunk_to_CertificatesApplet__D_CertificatesApplet
+          (CertificatesApplet *this)
+
+{
+  CertificatesApplet__D_CertificatesApplet(this + -8);
+  return;
+}
+
+// ===== 0000c924 CertificatesApplet::~CertificatesApplet()
+
+/* CertificatesApplet::~CertificatesApplet() */
+
+CertificatesApplet * __thiscall
+CertificatesApplet::CertificatesApplet__D_CertificatesApplet(CertificatesApplet *this)
+
+{
+  
+  iVar4 = 0x1aa14 + 0xc93c;
+  piVar3 = *(int **)(this + 0x44);
+  iVar2 = *(int *)@vtable for CertificatesApplet;
+  *(int *)(this + 8) = iVar2 + 0x54;
+  *(int *)this = iVar2 + 8;
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QVectorData::free(*(QVectorData **)(this + 0x44),4);
+    }
+  }
+  piVar3 = *(int **)(this + 0x40);
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QVectorData::free(*(QVectorData **)(this + 0x40),4);
+    }
+  }
+  piVar3 = *(int **)(this + 0x3c);
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QVectorData::free(*(QVectorData **)(this + 0x3c),4);
+    }
+  }
+  QList<QModelIndex>::QList_QModelIndex___D_QList((QList<QModelIndex> *)(this + 0x38));
+  QList<QModelIndex>::QList_QModelIndex___D_QList((QList<QModelIndex> *)(this + 0x34));
+  iVar2 = @vtable for DcpAppletIf;
+  *(this + 0x30) = 0;
+  *(this + 0x2c) = 0;
+  *(int *)(this + 8) = *(int *)(iVar4 + iVar2) + 8;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 0000caa4 CertificatesApplet::~CertificatesApplet()
+
+/* CertificatesApplet::~CertificatesApplet() */
+
+CertificatesApplet * __thiscall
+CertificatesApplet::CertificatesApplet__D_CertificatesApplet(CertificatesApplet *this)
+
+{
+  
+  iVar4 = 0x1a894 + 0xcabc;
+  piVar3 = *(int **)(this + 0x44);
+  iVar2 = *(int *)@vtable for CertificatesApplet;
+  *(int *)(this + 8) = iVar2 + 0x54;
+  *(int *)this = iVar2 + 8;
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QVectorData::free(*(QVectorData **)(this + 0x44),4);
+    }
+  }
+  piVar3 = *(int **)(this + 0x40);
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QVectorData::free(*(QVectorData **)(this + 0x40),4);
+    }
+  }
+  piVar3 = *(int **)(this + 0x3c);
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QVectorData::free(*(QVectorData **)(this + 0x3c),4);
+    }
+  }
+  QList<QModelIndex>::QList_QModelIndex___D_QList((QList<QModelIndex> *)(this + 0x38));
+  QList<QModelIndex>::QList_QModelIndex___D_QList((QList<QModelIndex> *)(this + 0x34));
+  iVar2 = @vtable for DcpAppletIf;
+  *(this + 0x30) = 0;
+  *(this + 0x2c) = 0;
+  *(int *)(this + 8) = *(int *)(iVar4 + iVar2) + 8;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 0000cc24 CertificatesApplet::openSettingsPage()
+
+/* CertificatesApplet::openSettingsPage() */
+
+void __thiscall CertificatesApplet::CertificatesApplet__openSettingsPage(CertificatesApplet *this)
+
+{
+  QList<QModelIndex> *this_00;
+  
+  this_00 = (QList<QModelIndex> *)(this + 0x34);
+  if (*(int *)(*(int *)(this + 0x34) + 0xc) != *(int *)(*(int *)(this + 0x34) + 8)) {
+    QList<QModelIndex>::QList_QModelIndex___clear(this_00);
+  }
+  piVar2 = *(int **)(this + 0x38);
+  iVar1 = piVar2[3];
+  if (iVar1 == piVar2[2]) {
+    QList<QModelIndex>::QList_QModelIndex___append(this_00,(QModelIndex *)(this + 0x24));
+  }
+  else {
+    if (*piVar2 != 1) {
+      QList<QModelIndex>::QList_QModelIndex___detach_helper((int)(this + 0x38));
+      piVar2 = *(int **)(this + 0x38);
+      iVar1 = piVar2[3];
+    }
+    QList<QModelIndex>::QList_QModelIndex___append(this_00,(QModelIndex *)piVar2[iVar1 + 4]);
+  }
+  CertificatesListWidget::CertificatesListWidget__gotoPage(*(int *)(this + 0x10));
+  return;
+}
+
+// ===== 0000ccb4 CertificatesApplet::saveSelection(CertificateItem*)
+
+/* CertificatesApplet::saveSelection(CertificateItem*) */
+
+void __thiscall
+CertificatesApplet::CertificatesApplet__saveSelection
+          (CertificatesApplet *this,CertificateItem *param_1)
+
+{
+  
+  pQVar3 = (QModelIndex *)(this + 0x24);
+  if (*(int *)(*(int *)(this + 0x38) + 0xc) == *(int *)(*(int *)(this + 0x38) + 8)) {
+    QList<QModelIndex>::QList_QModelIndex___append((QList<QModelIndex> *)(this + 0x38),pQVar3);
+  }
+  if (param_1[0x32] == (CertificateItem)0x0) {
+    CertificateInstallDialog::CertificateInstallDialog__index((CertificateItem *)&local_40);
+    *pQVar3 = local_40;
+    *(this + 0x28) = uStack_3c;
+    *(this + 0x2c) = local_38;
+    *(this + 0x30) = local_34;
+    local_38 = 0;
+    local_34 = 0;
+  }
+  else {
+    CertificatesListWidget::CertificatesListWidget__index((CertificateItem *)&local_30);
+    uVar2 = local_24;
+    uVar1 = local_28;
+    local_24 = 0;
+    local_28 = 0;
+    *pQVar3 = local_30;
+    *(this + 0x28) = uStack_2c;
+    *(this + 0x2c) = uVar1;
+    *(this + 0x30) = uVar2;
+  }
+  QList<QModelIndex>::QList_QModelIndex___append((QList<QModelIndex> *)(this + 0x38),pQVar3);
+  return;
+}
+
+// ===== 0000cd70 non-virtual thunk to CertificatesApplet::init()
+
+/* non-virtual thunk to CertificatesApplet::init() */
+
+void __thiscall
+CertificatesApplet::non_virtual_thunk_to_CertificatesApplet__init(CertificatesApplet *this)
+
+{
+  CertificatesApplet__init();
+  return;
+}
+
+// ===== 0000cd78 CertificatesApplet::init()
+
+/* CertificatesApplet::init() */
+
+void CertificatesApplet::CertificatesApplet__init(void)
+
+{
+  
+  iVar2 = 0x1a5ac;
+  MLocale::MLocale(aMStack_28,(QObject *)0x0);
+  local_1c = (Data *)QString::fromAscii_helper((iVar2 + 0xcda4 + "duicontrolpanel-certificatesapplet"),-1);
+  MLocale::installTrCatalog((QString *)aMStack_28);
+  MLocale::setDefault(aMStack_28);
+  MLocale::~MLocale(aMStack_28);
+  return;
+}
+
+// ===== 0000ce30 non-virtual thunk to CertificatesApplet::title() const
+
+/* non-virtual thunk to CertificatesApplet::title() const */
+
+void __thiscall
+CertificatesApplet::non_virtual_thunk_to_CertificatesApplet__title(CertificatesApplet *this)
+
+{
+  CertificatesApplet__title();
+  return;
+}
+
+// ===== 0000ce38 CertificatesApplet::title() const
+
+/* CertificatesApplet::title() const */
+
+void CertificatesApplet::CertificatesApplet__title(void)
+
+{
+  
+  iVar2 = 0x1a4fc + 0xce54;
+  switch(*(in_r1 + 0xc)) {
+  case 0:
+    qtTrId(in_r0,"qtn_certman_certificatemanagertitle");
+    break;
+  case 1:
+    qtTrId(in_r0,"qtn_certman_certificatesettings");
+    break;
+  case 2:
+    qtTrId(&local_24,"qtn_certman_certificatepackagename");
+    local_28 = QString("");
+    local_1c = 0x20;
+    QString::arg(in_r0,(int)&local_24,(QChar *)&local_28);
+    break;
+  case 3:
+    qtTrId(&local_2c,"qtn_certman_certificatepackagename");
+    local_30 = QString("");
+    local_20 = 0x20;
+    QString::arg(in_r0,(int)&local_2c,(QChar *)&local_30);
+    break;
+  default:
+    qtTrId(in_r0,"qtn_certman_certdetails");
+  }
+  return;
+}
+
+// ===== 0000d06c CertificatesApplet::preferenceChanged(CertificateItem*, int)
+
+/* CertificatesApplet::preferenceChanged(CertificateItem*, int) */
+
+undefined4 __thiscall
+CertificatesApplet::CertificatesApplet__preferenceChanged
+          (CertificatesApplet *this,CertificateItem *param_1,int param_2)
+
+{
+  
+  iVar5 = @QString::shared_null;
+  iVar12 = 0x1a2c8 + 0xd088;
+  local_34 = *(Data **)@QString::shared_null;
+  iVar13 = *(int *)(param_1 + 0x34);
+  *(int *)local_34 = *(int *)local_34 + 1;
+  local_38 = *(int **)@QByteArray::shared_null;
+  local_3c = *(Data **)(param_1 + 0x20);
+  local_30 = local_34;
+  QString::toUtf8();
+  QByteArray::operator=((QByteArray *)&local_38,(QByteArray *)&local_40);
+  if (iVar11 + -1 == 0) {
+    QString::free(local_3c);
+    if (*local_38 == 1) goto LAB_0000dc80;
+LAB_0000d180:
+    QByteArray::realloc((int)&local_38);
+    piVar2 = (int *)local_38[3];
+  }
+  else {
+    if (*local_38 != 1) goto LAB_0000d180;
+LAB_0000dc80:
+    piVar2 = (int *)local_38[3];
+    if (piVar2 != local_38 + 4) goto LAB_0000d180;
+  }
+  aegis_certman_str_to_key_id(piVar2,auStack_ec);
+  (**(code **)(*(int *)param_1 + 0x24))(aQStack_d8,param_1,0);
+  QVariant::toStringList();
+  if (*(int *)local_48 != 1) {
+    QList<QString>::QList_QString___detach_helper((QList<QString> *)&local_48);
+  }
+  local_44 = *(Data **)(local_48 + *(int *)(local_48 + 8) * 4 + 0x14);
+  if (local_48 != (Data *)0x0) {
+    if (iVar11 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_48,local_48);
+    }
+  }
+  QVariant::~QVariant(aQStack_d8);
+  local_4c = local_44;
+  CertificatePasswordDialog::CertificatePasswordDialog(aCStack_128,1,&local_4c,1);
+  local_50 = local_44;
+  CertificatePasswordDialog::CertificatePasswordDialog(aCStack_164,2,&local_50,0);
+  local_54 = local_44;
+  CertificatePasswordDialog::CertificatePasswordDialog(aCStack_1a0,3,&local_54,0);
+  iVar11 = &data_rel_ro_265e8;
+  iVar14 = *(int *)&data_rel_ro_265e8 + param_2 * 8 + 4;
+  QString::fromAscii(&local_98,iVar14);
+  QString::operator=((QString *)&local_34,(QString *)&local_98);
+  if (iVar7 + -1 == 0) {
+    QString::free(local_98);
+    if (iVar13 < 0) goto LAB_0000db14;
+LAB_0000d3b8:
+    iVar13 = *(int *)(iVar12 + iVar11 + iVar13 * 8 + 4);
+    QString::fromAscii(&local_a4,iVar13);
+    QString::operator=((QString *)&local_30,(QString *)&local_a4);
+    iVar11 = @QString::codecForCStrings;
+    piVar2 = *(int **)@QString::codecForCStrings;
+    pcVar8 = "InformationBanner";
+    iVar7 = "qtn_certman_incorrectpassword";
+LAB_0000d6d8:
+    do {
+      if (*piVar2 == 0) {
+        local_ac = *piVar2;
+        iVar4 = QString::operator==((QString *)&local_30,(QLatin1String *)&local_ac);
+      }
+      else {
+        QString::fromAscii(&local_a8,0);
+        iVar4 = QString::operator==((QString *)&local_30,(QString *)&local_a8);
+      }
+      iVar15 = **(int **)(iVar12 + iVar11);
+      if (iVar4 != 0) {
+        if (iVar15 == 0) {
+          local_b4 = iVar15;
+          iVar4 = QString::operator==((QString *)&local_34,(QLatin1String *)&local_b4);
+        }
+        else {
+          QString::fromAscii(&local_b0,0);
+          iVar4 = QString::operator==((QString *)&local_34,(QString *)&local_b0);
+        }
+        if (iVar4 == 0) {
+          iVar4 = CertificatePasswordDialog::exec();
+          if (iVar4 != 0) {
+            CertificatePasswordDialog::password();
+            QString::operator=((QString *)&local_30,(QString *)&local_70);
+            break;
+          }
+        }
+        else {
+          iVar4 = CertificatePasswordDialog::exec();
+          if (iVar4 != 0) {
+            CertificatePasswordDialog::password();
+            QString::operator=((QString *)&local_30,(QString *)&local_68);
+            CertificatePasswordDialog::changedPassword();
+            QString::operator=((QString *)&local_34,(QString *)&local_6c);
+            goto LAB_0000d524;
+          }
+        }
+        goto LAB_0000d9fc;
+      }
+      if (iVar15 == 0) {
+        local_bc = iVar4;
+        iVar4 = QString::operator==((QString *)&local_34,(QLatin1String *)&local_bc);
+      }
+      else {
+        QString::fromAscii(&local_b8,0);
+        iVar4 = QString::operator==((QString *)&local_34,(QString *)&local_b8);
+      }
+      if (iVar4 == 0) break;
+      iVar4 = CertificatePasswordDialog::exec();
+      if (iVar4 == 0) goto LAB_0000d9fc;
+      CertificatePasswordDialog::changedPassword();
+      QString::operator=((QString *)&local_34,(QString *)&local_74);
+LAB_0000d524:
+    } while (local_34 == *(Data **)(iVar12 + iVar5));
+    QString::toUtf8();
+    QByteArray::operator=((QByteArray *)&local_38,(QByteArray *)&local_78);
+    if (iVar4 + -1 == 0) {
+      qFree(local_78);
+      if (*local_38 == 1) goto LAB_0000d828;
+LAB_0000d584:
+      QByteArray::realloc((int)&local_38);
+      piVar6 = (int *)local_38[3];
+    }
+    else {
+      if (*local_38 != 1) goto LAB_0000d584;
+LAB_0000d828:
+      piVar6 = (int *)local_38[3];
+      if (piVar6 != local_38 + 4) goto LAB_0000d584;
+    }
+    iVar4 = aegis_certman_retrieve_key(auStack_ec,local_2c,piVar6);
+    if (iVar4 == 0) {
+      QString::toUtf8();
+      QByteArray::operator=((QByteArray *)&local_38,(QByteArray *)&local_8c);
+      if (iVar5 + -1 == 0) {
+        qFree(local_8c);
+        if (*local_38 == 1) goto LAB_0000de4c;
+LAB_0000dcf0:
+        pEVar10 = local_2c[0];
+        QByteArray::realloc((int)&local_38);
+        piVar2 = (int *)local_38[3];
+      }
+      else {
+        if (*local_38 != 1) goto LAB_0000dcf0;
+LAB_0000de4c:
+        piVar2 = (int *)local_38[3];
+        pEVar10 = local_2c[0];
+        if (piVar2 != local_38 + 4) goto LAB_0000dcf0;
+      }
+      iVar5 = aegis_certman_store_key(auStack_ec,pEVar10,piVar2);
+      if (iVar5 == 0) {
+        *(int *)(param_1 + 0x34) = param_2;
+        EVP_PKEY_free(local_2c[0]);
+        uVar9 = 1;
+        goto LAB_0000da00;
+      }
+      pMVar3 = operator_new(0x1c);
+      MBanner::MBanner(pMVar3);
+      local_90 = QString("InformationBanner");
+      MWidgetController::setStyleName((QString *)pMVar3);
+      local_94 = QString("Storing key failed");
+      MBanner::setTitle((QString *)pMVar3);
+      (**(code **)(*(int *)pMVar3 + 0x114))(pMVar3,1);
+      EVP_PKEY_free(local_2c[0]);
+    }
+    else {
+      if (iVar13 == 0) {
+        QString::fromAscii(&local_c0,0);
+        QString::operator=((QString *)&local_30,(QString *)&local_c0);
+        QString::fromAscii(&local_c4,iVar14);
+        QString::operator=((QString *)&local_34,(QString *)&local_c4);
+        pMVar3 = operator_new(0x1c);
+        MBanner::MBanner(pMVar3);
+        local_84 = (Data *)QString::fromAscii_helper(pcVar8,-1);
+        MWidgetController::setStyleName((QString *)pMVar3);
+        qtTrId(&local_88,iVar7);
+        MBanner::setTitle((QString *)pMVar3);
+        (**(code **)(*(int *)pMVar3 + 0x114))(pMVar3,1);
+        goto LAB_0000d6d8;
+      }
+      pMVar3 = operator_new(0x1c);
+      MBanner::MBanner(pMVar3);
+      local_7c = QString("InformationBanner");
+      MWidgetController::setStyleName((QString *)pMVar3);
+      local_80 = QString("Retrieving key failed");
+      MBanner::setTitle((QString *)pMVar3);
+      if (iVar5 + -1 == 0) {
+        QString::free(local_80);
+        (**(code **)(*(int *)pMVar3 + 0x114))(pMVar3,1);
+      }
+      else {
+LAB_0000ddcc:
+        (**(code **)(*(int *)pMVar3 + 0x114))(pMVar3,1);
+      }
+    }
+  }
+  else {
+    if (-1 < iVar13) goto LAB_0000d3b8;
+LAB_0000db14:
+    if (**(int **)@QString::codecForCStrings == 0) {
+      local_a0 = **(int **)@QString::codecForCStrings;
+      iVar13 = QString::operator==((QString *)&local_34,(QLatin1String *)&local_a0);
+    }
+    else {
+      QString::fromAscii(&local_9c,0);
+      iVar13 = QString::operator==((QString *)&local_34,(QString *)&local_9c);
+    }
+    if (iVar13 == 0) {
+LAB_0000dbc8:
+      QString::toUtf8();
+      QByteArray::operator=((QByteArray *)&local_38,(QByteArray *)&local_5c);
+      uVar9 = *(param_1 + 0x3c);
+      if ((*local_38 != 1) || (piVar2 = (int *)local_38[3], piVar2 != local_38 + 4)) {
+        QByteArray::realloc((int)&local_38);
+        piVar2 = (int *)local_38[3];
+      }
+      iVar5 = aegis_certman_store_key(auStack_ec,uVar9,piVar2);
+      if (iVar5 == 0) {
+        *(int *)(param_1 + 0x34) = param_2;
+        uVar9 = 1;
+        goto LAB_0000da00;
+      }
+      syslog(3,"%s(%d): ERROR %s: storing key failed (%d)","certificatesapplet.cpp",0x225,
+             "pattern=QT_PLUGIN_VERIFICATION_DATA\nversion=4.7.4\ndebug=false\nbuildkey=armv6 linux g++-4 full-config" + 0x7c,iVar5);
+      pMVar3 = operator_new(0x1c);
+      MBanner::MBanner(pMVar3);
+      QString::QString__QString(aQStack_60,"InformationBanner");
+      MWidgetController::setStyleName((QString *)pMVar3);
+      QString::QString__D_QString(aQStack_60);
+      QString::QString__QString(aQStack_64,"Storing key failed");
+      MBanner::setTitle((QString *)pMVar3);
+      QString::QString__D_QString(aQStack_64);
+      goto LAB_0000ddcc;
+    }
+    iVar13 = CertificatePasswordDialog::exec();
+    if (iVar13 != 0) {
+      CertificatePasswordDialog::changedPassword();
+      QString::operator=((QString *)&local_34,aQStack_58);
+      QString::QString__D_QString(aQStack_58);
+      if (local_34 != *(Data **)(iVar12 + iVar5)) goto LAB_0000dbc8;
+    }
+  }
+LAB_0000d9fc:
+  uVar9 = 0;
+LAB_0000da00:
+  CertificatePasswordDialog::~CertificatePasswordDialog(aCStack_1a0);
+  CertificatePasswordDialog::~CertificatePasswordDialog(aCStack_164);
+  CertificatePasswordDialog::~CertificatePasswordDialog(aCStack_128);
+  return uVar9;
+}
+
+// ===== 0000e270 CertificatesApplet::saveSelection(QList<QModelIndex> const&)
+
+/* CertificatesApplet::saveSelection(QList<QModelIndex> const&) */
+
+void __thiscall
+CertificatesApplet::CertificatesApplet__saveSelection(CertificatesApplet *this,QList *param_1)
+
+{
+  
+  iVar10 = 0x190c4 + 0xe28c;
+  local_3c = *(int **)param_1;
+  if ((*(byte *)(local_3c + 4) & 1) == 0) {
+    QList<QModelIndex>::QList_QModelIndex___detach_helper((int)&local_3c);
+  }
+  iVar5 = @QMetaTypeId<CertificateItem*>::qt_metatype_id()::metatype_id;
+  iVar4 = @QVariant::handler;
+  iVar3 = @void* qMetaTypeConstructHelper<CertificateItem*>(CertificateItem* const*);
+  iVar2 = @void qMetaTypeDeleteHelper<CertificateItem*>(CertificateItem**);
+  local_38 = 0;
+  local_34 = local_3c + local_3c[2] + 5;
+  local_30 = local_3c + local_3c[3] + 5;
+  if (local_34 != local_30) {
+    pcVar7 = "CertificateItem*";
+    do {
+      puVar9 = *local_34;
+      local_40 = (int *)puVar9[3];
+      local_4c = *puVar9;
+      local_48 = puVar9[1];
+      local_44 = puVar9[2];
+      if (local_40 == (int *)0x0) {
+        local_58 = 0x80000000;
+        iVar8 = **(int **)(iVar10 + iVar5);
+        local_60[0] = 0;
+      }
+      else {
+        (**(code **)(*local_40 + 0x44))((QVariant *)local_60,local_40,&local_4c,0x22);
+        iVar8 = **(int **)(iVar10 + iVar5);
+      }
+      if (iVar8 == 0) {
+        uVar6 = QMetaType::registerType
+                          (pcVar7,*(_func_void_void_ptr **)(iVar10 + iVar2),
+                           *(_func_void_ptr_void_ptr **)(iVar10 + iVar3));
+        **(undefined4 **)(iVar10 + iVar5) = uVar6;
+      }
+      iVar12 = **(int **)(iVar10 + iVar5);
+      iVar8 = QVariant::userType();
+      if (iVar8 == iVar12) {
+        QVariant::constData();
+      }
+      else if (iVar12 < 0x100) {
+        (**(code **)(**(int **)(iVar10 + iVar4) + 0x18))((QVariant *)local_60,iVar12,auStack_2c,0);
+      }
+      QVariant::~QVariant((QVariant *)local_60);
+      local_40 = (int *)0x0;
+      local_34 = local_34 + 1;
+      local_44 = 0;
+    } while ((local_38 == 0) && (local_34 != local_30));
+  }
+  QList<QModelIndex>::QList_QModelIndex___D_QList((QList<QModelIndex> *)&local_3c);
+  piVar11 = *(int **)param_1;
+  if (*(int **)(this + 0x34) != piVar11) {
+    piVar13 = *(int **)(this + 0x34);
+    if (iVar10 + -1 == 0) {
+      QList<QModelIndex>::QList_QModelIndex___free
+                ((QList<QModelIndex> *)(this + 0x34),*(Data **)(this + 0x34));
+    }
+    *(int **)(this + 0x34) = piVar11;
+    if ((*(byte *)(piVar11 + 4) & 1) == 0) {
+      QList<QModelIndex>::QList_QModelIndex___detach_helper((int)(this + 0x34));
+    }
+  }
+  return;
+}
+
+// ===== 0000e53c CertificatesApplet::popSelection()
+
+/* CertificatesApplet::popSelection() */
+
+void __thiscall CertificatesApplet::CertificatesApplet__popSelection(CertificatesApplet *this)
+
+{
+  
+  iVar12 = 0x18df8 + 0xe558;
+  local_3c = *(int **)(this + 0x38);
+  if ((*(byte *)(local_3c + 4) & 1) == 0) {
+    QList<QModelIndex>::QList_QModelIndex___detach_helper((int)&local_3c);
+  }
+  iVar5 = @QMetaTypeId<CertificateItem*>::qt_metatype_id()::metatype_id;
+  iVar4 = @QVariant::handler;
+  iVar3 = @void* qMetaTypeConstructHelper<CertificateItem*>(CertificateItem* const*);
+  iVar2 = @void qMetaTypeDeleteHelper<CertificateItem*>(CertificateItem**);
+  local_38 = 0;
+  local_34 = local_3c + local_3c[2] + 5;
+  local_30 = local_3c + local_3c[3] + 5;
+  if (local_34 != local_30) {
+    pcVar7 = "CertificateItem*";
+    do {
+      puVar10 = *local_34;
+      local_40 = (int *)puVar10[3];
+      local_4c = *puVar10;
+      local_48 = puVar10[1];
+      local_44 = puVar10[2];
+      if (local_40 == (int *)0x0) {
+        local_58 = 0x80000000;
+        iVar8 = **(int **)(iVar12 + iVar5);
+        local_60[0] = 0;
+      }
+      else {
+        (**(code **)(*local_40 + 0x44))((QVariant *)local_60,local_40,&local_4c,0x22);
+        iVar8 = **(int **)(iVar12 + iVar5);
+      }
+      if (iVar8 == 0) {
+        uVar6 = QMetaType::registerType
+                          (pcVar7,*(_func_void_void_ptr **)(iVar12 + iVar2),
+                           *(_func_void_ptr_void_ptr **)(iVar12 + iVar3));
+        **(undefined4 **)(iVar12 + iVar5) = uVar6;
+      }
+      iVar13 = **(int **)(iVar12 + iVar5);
+      iVar8 = QVariant::userType();
+      if (iVar8 == iVar13) {
+        QVariant::constData();
+      }
+      else if (iVar13 < 0x100) {
+        (**(code **)(**(int **)(iVar12 + iVar4) + 0x18))((QVariant *)local_60,iVar13,auStack_2c,0);
+      }
+      QVariant::~QVariant((QVariant *)local_60);
+      local_40 = (int *)0x0;
+      local_34 = local_34 + 1;
+      local_44 = 0;
+    } while ((local_38 == 0) && (local_34 != local_30));
+  }
+  QList<QModelIndex>::QList_QModelIndex___D_QList((QList<QModelIndex> *)&local_3c);
+  if (*(int *)(this + 0x48) != 0) {
+  }
+  piVar11 = *(int **)(this + 0x38);
+  iVar12 = piVar11[3];
+  if (iVar12 != piVar11[2]) {
+    if (*piVar11 != 1) {
+      QList<QModelIndex>::QList_QModelIndex___detach_helper((int)(this + 0x38));
+      piVar11 = *(int **)(this + 0x38);
+      iVar12 = piVar11[3];
+    }
+    pvVar9 = (void *)piVar11[iVar12 + 4];
+    if (pvVar9 != (void *)0x0) {
+      *((int)pvVar9 + 0xc) = 0;
+      *((int)pvVar9 + 8) = 0;
+      operator_delete(pvVar9);
+    }
+    QListData::erase((void **)(this + 0x38));
+  }
+  return;
+}
+
+// ===== 0000e808 CertificatesApplet::deleteCertificate()
+
+/* CertificatesApplet::deleteCertificate() */
+
+void __thiscall CertificatesApplet::CertificatesApplet__deleteCertificate(CertificatesApplet *this)
+
+{
+  
+  iVar5 = "com.nokia.certman";
+  iVar12 = 0x18b30 + 0xe820;
+  local_34 = QString("com.nokia.certman");
+  local_38 = QString("/request");
+  local_3c = (Data *)QString::fromAscii_helper((iVar12 + iVar5),-1);
+  QDBusConnection::systemBus();
+  this_00 = operator_new(8);
+  QDBusInterface::QDBusInterface
+            (this_00,(QString *)&local_34,(QString *)&local_38,(QString *)&local_3c,aQStack_30,
+             (QObject *)0x0);
+  QDBusConnection::~QDBusConnection(aQStack_30);
+  iVar5 = @QMetaTypeId<CertificateItem*>::qt_metatype_id()::metatype_id;
+  piVar8 = *(int **)(this + 0x38);
+  iVar6 = piVar8[3];
+  if (iVar6 == piVar8[2]) {
+    piVar8 = *(int **)(this + 0x30);
+    if (piVar8 == (int *)0x0) {
+      local_98 = 0x80000000;
+      iVar6 = **(int **)(@QMetaTypeId<CertificateItem*>::qt_metatype_id()::metatype_id);
+      local_a0[0] = 0;
+    }
+    else {
+      (**(code **)(*piVar8 + 0x44))(local_a0,piVar8,this + 0x24,0x22);
+      iVar6 = **(int **)(iVar12 + iVar5);
+    }
+    if (iVar6 == 0) {
+      uVar4 = QMetaType::registerType
+                        ("CertificateItem*",
+                         *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<CertificateItem*>(CertificateItem**)),
+                         *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<CertificateItem*>(CertificateItem* const*)));
+      **(undefined4 **)(iVar12 + iVar5) = uVar4;
+    }
+    iVar11 = **(int **)(iVar12 + iVar5);
+    iVar6 = QVariant::userType();
+    if (iVar6 == iVar11) {
+      QVariant::constData();
+    }
+    else if (iVar11 < 0x100) {
+      (**(code **)(**(int **)@QVariant::handler + 0x18))
+                ((QVariant *)local_a0,iVar11,&local_88,0);
+    }
+    QVariant::~QVariant((QVariant *)local_a0);
+  }
+  else {
+    if (*piVar8 != 1) {
+      QList<QModelIndex>::QList_QModelIndex___detach_helper((int)(this + 0x38));
+      piVar8 = *(int **)(this + 0x38);
+      iVar6 = piVar8[3];
+    }
+    iVar5 = @QMetaTypeId<CertificateItem*>::qt_metatype_id()::metatype_id;
+    piVar3 = *(int **)(piVar8[iVar6 + 4] + 0xc);
+    if (piVar3 == (int *)0x0) {
+      local_a8 = 0x80000000;
+      iVar6 = **(int **)(@QMetaTypeId<CertificateItem*>::qt_metatype_id()::metatype_id);
+      local_b0[0] = 0;
+    }
+    else {
+      (**(code **)(*piVar3 + 0x44))(local_b0,piVar3,piVar8[iVar6 + 4],0x22);
+      iVar6 = **(int **)(iVar12 + iVar5);
+    }
+    if (iVar6 == 0) {
+      uVar4 = QMetaType::registerType
+                        ("CertificateItem*",
+                         *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<CertificateItem*>(CertificateItem**)),
+                         *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<CertificateItem*>(CertificateItem* const*)));
+      **(undefined4 **)(iVar12 + iVar5) = uVar4;
+    }
+    iVar11 = **(int **)(iVar12 + iVar5);
+    iVar6 = QVariant::userType();
+    if (iVar6 == iVar11) {
+      QVariant::constData();
+    }
+    else if (iVar11 < 0x100) {
+      (**(code **)(**(int **)@QVariant::handler + 0x18))
+                ((QVariant *)local_b0,iVar11,&local_88,0);
+    }
+    QVariant::~QVariant((QVariant *)local_b0);
+    if (**(int **)(this + 0x38) != 1) {
+      QList<QModelIndex>::QList_QModelIndex___detach_helper((int)(this + 0x38));
+    }
+    puVar9 = *(undefined4 **)
+              (*(int *)(this + 0x38) + (*(int *)(*(int *)(this + 0x38) + 0xc) + 4) * 4);
+    uVar4 = puVar9[1];
+    uVar7 = puVar9[2];
+    uVar10 = puVar9[3];
+    *(this + 0x24) = *puVar9;
+    *(this + 0x28) = uVar4;
+    *(this + 0x2c) = uVar7;
+    *(this + 0x30) = uVar10;
+  }
+  piVar8 = *(int **)(this + 0x30);
+  if (piVar8 == (int *)0x0) {
+    local_b8 = 0x80000000;
+    iVar6 = **(int **)(iVar12 + iVar5);
+    local_c0[0] = 0;
+  }
+  else {
+    (**(code **)(*piVar8 + 0x44))(local_c0,piVar8,this + 0x24,0x22);
+    iVar6 = **(int **)(iVar12 + iVar5);
+  }
+  if (iVar6 == 0) {
+    uVar4 = QMetaType::registerType
+                      ("CertificateItem*",
+                       *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<CertificateItem*>(CertificateItem**)),
+                       *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<CertificateItem*>(CertificateItem* const*)));
+    **(undefined4 **)(iVar12 + iVar5) = uVar4;
+  }
+  iVar6 = **(int **)(iVar12 + iVar5);
+  iVar5 = QVariant::userType();
+  if (iVar5 == iVar6) {
+    piVar8 = (int *)QVariant::constData();
+    iVar5 = *piVar8;
+  }
+  else {
+    if ((0xff < iVar6) ||
+       (iVar5 = (**(code **)(**(int **)@QVariant::handler + 0x18))
+                          ((QVariant *)local_c0,iVar6,&local_88,0), iVar5 == 0)) {
+      QVariant::~QVariant((QVariant *)local_c0);
+      return;
+    }
+    iVar5 = local_88;
+  }
+  QVariant::~QVariant((QVariant *)local_c0);
+  if (iVar5 != 0) {
+    local_40 = *(Data **)(iVar5 + 0x20);
+    if (**(int **)@QString::codecForCStrings == 0) {
+      local_90 = "";
+      iVar6 = QString::operator==((QString *)&local_40,(QLatin1String *)&local_90);
+    }
+    else {
+      QString::fromAscii(&local_8c,"");
+      iVar6 = QString::operator==((QString *)&local_40,(QString *)&local_8c);
+    }
+    if (iVar6 == 0) {
+      local_44 = *(Data **)(iVar5 + 0x24);
+      if (((byte)local_44[0x10] & 1) == 0) {
+        QList<QString>::QList_QString___detach_helper((QList<QString> *)&local_44);
+      }
+      piVar8 = *(int **)(this + 0x30);
+      if (piVar8 == (int *)0x0) {
+        local_c8 = 0x80000000;
+        local_d0[0] = 0;
+      }
+      else {
+        (**(code **)(*piVar8 + 0x44))(local_d0,piVar8,this + 0x24,0x28);
+      }
+      iVar6 = QVariant::toInt((bool *)local_d0);
+      QVariant::~QVariant((QVariant *)local_d0);
+      if (iVar6 == 0) {
+        this_01 = operator_new(0x1c);
+        MBanner::MBanner(this_01);
+        local_48 = QString("InformationBanner");
+        MWidgetController::setStyleName((QString *)this_01);
+        qtTrId(&local_4c,"qtn_certman_banner_rootdelete");
+        MBanner::setTitle((QString *)this_01);
+        pcVar13 = *(code **)(*(int *)this_01 + 0xac);
+        local_50 = QString("rootDeleteInfoBanner");
+        (*pcVar13)(this_01,&local_50);
+        (**(code **)(*(int *)this_01 + 0x114))(this_01,1);
+      }
+      else {
+        qtTrId(&local_54,"qtn_certman_deletetitle");
+        CertificateItem::id_strings();
+        local_5c = QString("\n");
+        QtPrivate::QStringList_join((QStringList *)&local_60,(QString *)&local_58);
+        local_64 = &LAB_00014000;
+        MMessageBox::MMessageBox(aMStack_1a0,&local_54,&local_60,&local_64);
+        if (local_58 != (Data *)0x0) {
+          if (iVar6 + -1 == 0) {
+            QList<QString>::QList_QString___free((QList<QString> *)&local_58,local_58);
+          }
+        }
+        iVar6 = MDialog::exec((MWindow *)aMStack_1a0);
+        if (iVar6 == 0x4000) {
+          QString::QString__QString(aQStack_78,"DeleteCertificateFromDomains");
+          local_68 = *(int **)(iVar5 + 0x20);
+          QVariant::QVariant(aQStack_e0,(QString *)&local_68);
+          QString::QString__QString(aQStack_6c,"$");
+          QRegExp::QRegExp(aQStack_70,aQStack_6c,1,0);
+          if (*(iVar5 + 0x30) == '\0') {
+            iVar5 = "-user";
+          }
+          else {
+            iVar5 = "-ca";
+          }
+          QString::QString__QString(aQStack_74,(iVar12 + iVar5));
+          QtPrivate::QStringList_replaceInStrings((QStringList *)&local_44,aQStack_70,aQStack_74);
+          QVariant::QVariant(aQStack_f0,(QStringList *)&local_44);
+          local_f8 = 0x80000000;
+          local_108 = 0x80000000;
+          local_150[0] = 0;
+          local_118 = 0x80000000;
+          local_128 = 0x80000000;
+          local_138 = 0x80000000;
+          local_100[0] = 0;
+          local_110[0] = 0;
+          local_148 = 0x80000000;
+          local_120[0] = 0;
+          local_130[0] = 0;
+          local_140[0] = 0;
+          QDBusAbstractInterface::call
+                    (aQStack_7c,(QVariant *)this_00,(QVariant *)aQStack_78,aQStack_e0,aQStack_f0,
+                     (QVariant *)local_100,(QVariant *)local_110,(QVariant *)local_120,
+                     (QVariant *)local_130);
+          QDBusError::QDBusError(aQStack_184,(DBusError *)0x0);
+          QVariant::QVariant(aQStack_170,1,(void *)0x0);
+          qDBusReplyFill((QDBusMessage *)aQStack_7c,aQStack_184,aQStack_170);
+          iVar5 = QVariant::userType();
+          if (iVar5 == 1) {
+            pcVar2 = QVariant::constData();
+            local_174 = *pcVar2;
+          }
+          else {
+            iVar5 = (**(code **)(**(int **)@QVariant::handler + 0x18))
+                              (aQStack_170,1,local_29,0);
+            local_174 = '\0';
+            if (iVar5 != 0) {
+              local_174 = local_29[0];
+            }
+          }
+          QVariant::~QVariant(aQStack_170);
+          QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_7c);
+          QVariant::~QVariant((QVariant *)local_150);
+          QVariant::~QVariant((QVariant *)local_140);
+          QVariant::~QVariant((QVariant *)local_130);
+          QVariant::~QVariant((QVariant *)local_120);
+          QVariant::~QVariant((QVariant *)local_110);
+          QVariant::~QVariant((QVariant *)local_100);
+          QVariant::~QVariant(aQStack_f0);
+          QString::QString__D_QString(aQStack_74);
+          QRegExp::~QRegExp(aQStack_70);
+          QString::QString__D_QString(aQStack_6c);
+          QVariant::~QVariant(aQStack_e0);
+          QString::QString__D_QString((QString *)&local_68);
+          QString::QString__D_QString(aQStack_78);
+          iVar5 = QDBusError::isValid();
+          if (iVar5 == 0) {
+            if (local_174 != '\0') {
+              QList<QModelIndex>::QList_QModelIndex___clear((QList<QModelIndex> *)(this + 0x38));
+              local_160 = *(this + 0x24);
+              local_15c = *(this + 0x28);
+              local_158 = *(this + 0x2c);
+              local_154 = *(this + 0x30);
+              CertificatesListWidget::CertificatesListWidget__removeCert
+                        (*(CertificatesListWidget **)(this + 0x10),&local_160);
+              local_158 = 0;
+              local_154 = 0;
+              CertificatesListWidget::CertificatesListWidget__gotoPage(*(int *)(this + 0x10));
+              QDBusError::QDBusError__D_QDBusError(aQStack_184);
+              MMessageBox::~MMessageBox(aMStack_1a0);
+              QStringList::QStringList__D_QStringList((QStringList *)&local_44);
+              return;
+            }
+            syslog(3,"%s(%d): ERROR %s: delete failed","certificatesapplet.cpp",0x15d,
+                   "pattern=QT_PLUGIN_VERIFICATION_DATA\nversion=4.7.4\ndebug=false\nbuildkey=armv6 linux g++-4 full-config" + 0x90);
+          }
+          else {
+            QDBusError::message();
+            QString::toUtf8();
+            if ((*local_84 != 1) || (piVar8 = (int *)local_84[3], piVar8 != local_84 + 4)) {
+              QByteArray::realloc((int)&local_84);
+              piVar8 = (int *)local_84[3];
+            }
+            syslog(3,"%s(%d): ERROR %s: dbus error: %s","certificatesapplet.cpp",0x158,
+                   "pattern=QT_PLUGIN_VERIFICATION_DATA\nversion=4.7.4\ndebug=false\nbuildkey=armv6 linux g++-4 full-config" + 0x90,piVar8);
+            QByteArray::QByteArray__D_QByteArray((QByteArray *)&local_84);
+            QString::QString__D_QString(aQStack_80);
+          }
+          QDBusError::QDBusError__D_QDBusError(aQStack_184);
+        }
+        MMessageBox::~MMessageBox(aMStack_1a0);
+      }
+      if (local_44 != (Data *)0x0) {
+        if (iVar5 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)&local_44,local_44);
+        }
+      }
+    }
+  }
+  return;
+}
+
+// ===== 0000f988 non-virtual thunk to CertificatesApplet::viewMenuItems()
+
+/* non-virtual thunk to CertificatesApplet::viewMenuItems() */
+
+void __thiscall
+CertificatesApplet::non_virtual_thunk_to_CertificatesApplet__viewMenuItems(CertificatesApplet *this)
+
+{
+  CertificatesApplet__viewMenuItems();
+  return;
+}
+
+// ===== 0000f990 CertificatesApplet::viewMenuItems()
+
+/* CertificatesApplet::viewMenuItems() */
+
+void CertificatesApplet::CertificatesApplet__viewMenuItems(void)
+
+{
+  QVector<MAction*> *in_r0;
+  QVector<MAction*> *this_02;
+  QVector<MAction*> *this_03;
+  
+  iVar8 = @QVectorData::shared_null;
+  iVar7 = 0x179a4 + 0xf9ac;
+  iVar4 = *(int *)(in_r1 + 0xc);
+  if (iVar4 == 0) {
+    piVar5 = *(int **)(in_r1 + 0x3c);
+    if (piVar5[2] == 0) {
+      if (*(int *)(in_r1 + 0x10) == 0) {
+        this_01 = operator_new(0x4c);
+        CertificatesListWidget::CertificatesListWidget__CertificatesListWidget
+                  (this_01,(QGraphicsWidget *)0x0);
+        *(CertificatesListWidget **)(in_r1 + 0x10) = this_01;
+      }
+      this = operator_new(0x1c);
+      MComboBox::MComboBox(this,(QGraphicsItem *)0x0);
+      pcVar6 = *(code **)(*(int *)this + 0xac);
+      local_30 = QString("certificatesDisplayed");
+      (*pcVar6)(this,&local_30);
+      qtTrId(&local_34,"qtn_certman_certificatesdisplayed");
+      MComboBox::setTitle((QString *)this);
+      piVar5 = (int *)&data_279a8;
+      iVar8 = *(int *)&data_279a8;
+      if (iVar8 != 0) {
+        do {
+          qtTrId(&local_38,iVar8);
+          MComboBox::addItem((QString *)this);
+          piVar5 = piVar5 + 2;
+          iVar8 = *piVar5;
+        } while (iVar8 != 0);
+      }
+      connect(this,"2currentIndexChanged(int)",*(in_r1 + 0x10),"1selectShowCertificates(int)",
+                       0);
+      MComboBox::setCurrentIndex((int)this);
+      this_00 = operator_new(0xc);
+      MWidgetAction::MWidgetAction(this_00,in_r1);
+      MWidgetAction::setWidget((MWidget *)this_00);
+      local_3c = 4;
+      MAction::setLocation(this_00);
+      connect(this,"2clicked()",this_00,"1trigger()",0);
+      iVar8 = "qtn_certman_command_addcertificate";
+      local_40 = this_00;
+      QVector<MAction*>::QVector_MAction____append
+                ((QVector<MAction*> *)(in_r1 + 0x3c),(MAction **)&local_40);
+      qtTrId(&local_44,iVar7 + iVar8);
+      pMVar2 = operator_new(0xc);
+      MAction::MAction(pMVar2,(QString *)&local_44,in_r1);
+      local_2c[0] = pMVar2;
+      pMVar2 = local_2c[0];
+      local_48 = QString("importNew");
+      QObject::setObjectName((QString *)pMVar2);
+      local_4c = 4;
+      MAction::setLocation(local_2c[0]);
+      connect(local_2c[0],"2triggered()");
+      QVector<MAction*>::QVector_MAction____append((QVector<MAction*> *)(in_r1 + 0x3c),local_2c);
+      piVar5 = *(int **)(in_r1 + 0x3c);
+    }
+LAB_0000fc80:
+    *(int **)in_r0 = piVar5;
+    iVar8 = *(int *)in_r0;
+    if ((*(byte *)(iVar8 + 0xc) & 1) == 0) {
+      QVector<MAction*>::QVector_MAction____realloc(in_r0,*(int *)(iVar8 + 8),*(int *)(iVar8 + 4));
+    }
+  }
+  else {
+    if ((iVar4 < 0) || (4 < iVar4)) {
+      if ((*(int *)(*(int *)(in_r1 + 0x40) + 8) == 0) || (*(int *)(*(int *)(in_r1 + 0x44) + 8) == 0)
+         ) {
+        pQVar9 = *(QVectorData **)@QVectorData::shared_null;
+        *(int *)pQVar9 = *(int *)pQVar9 + 1;
+        piVar5 = *(int **)(in_r1 + 0x40);
+        local_74 = pQVar9;
+        if (iVar4 + -1 == 0) {
+          QVectorData::free(*(QVectorData **)(in_r1 + 0x40),4);
+        }
+        *(QVectorData **)(in_r1 + 0x40) = pQVar9;
+        this_02 = (QVector<MAction*> *)(in_r1 + 0x40);
+        if (((byte)pQVar9[0xc] & 1) == 0) {
+          QVector<MAction*>::QVector_MAction____realloc
+                    (this_02,*(int *)(pQVar9 + 8),*(int *)(pQVar9 + 4));
+        }
+        if (local_74 != (QVectorData *)0x0) {
+          if (iVar4 + -1 == 0) {
+            QVectorData::free(local_74,4);
+          }
+        }
+        pQVar9 = *(QVectorData **)(iVar7 + iVar8);
+        *(int *)pQVar9 = *(int *)pQVar9 + 1;
+        piVar5 = *(int **)(in_r1 + 0x44);
+        local_78 = pQVar9;
+        if (iVar8 + -1 == 0) {
+          QVectorData::free(*(QVectorData **)(in_r1 + 0x44),4);
+        }
+        *(QVectorData **)(in_r1 + 0x44) = pQVar9;
+        this_03 = (QVector<MAction*> *)(in_r1 + 0x44);
+        if (((byte)pQVar9[0xc] & 1) == 0) {
+          QVector<MAction*>::QVector_MAction____realloc
+                    (this_03,*(int *)(pQVar9 + 8),*(int *)(pQVar9 + 4));
+        }
+        if (local_78 != (QVectorData *)0x0) {
+          if (iVar8 + -1 == 0) {
+            QVectorData::free(local_78,4);
+          }
+        }
+        qtTrId(&local_50,"qtn_certman_certsettings");
+        pMVar2 = operator_new(0xc);
+        MAction::MAction(pMVar2,(QString *)&local_50,in_r1);
+        local_2c[0] = pMVar2;
+        local_54 = 4;
+        MAction::setLocation(local_2c[0]);
+        pMVar2 = local_2c[0];
+        local_58 = QString("certificateSettings");
+        QObject::setObjectName((QString *)pMVar2);
+        iVar8 = "2triggered()";
+        connect(local_2c[0],"2triggered()");
+        QVector<MAction*>::QVector_MAction____append(this_02,local_2c);
+        QVector<MAction*>::QVector_MAction____append(this_03,local_2c);
+        qtTrId(&local_5c,"qtn_certman_deletecertificate");
+        pMVar2 = operator_new(0xc);
+        MAction::MAction(pMVar2,(QString *)&local_5c,in_r1);
+        local_2c[0] = pMVar2;
+        local_60 = 4;
+        MAction::setLocation(local_2c[0]);
+        pMVar2 = local_2c[0];
+        local_64 = QString("deleteCertificate");
+        QObject::setObjectName((QString *)pMVar2);
+        connect(local_2c[0],iVar7 + iVar8);
+        QVector<MAction*>::QVector_MAction____append(this_02,local_2c);
+        QVector<MAction*>::QVector_MAction____append(this_03,local_2c);
+        qtTrId(&local_68,"qtn_certman_changepassword");
+        pMVar2 = operator_new(0xc);
+        MAction::MAction(pMVar2,(QString *)&local_68,in_r1);
+        local_2c[0] = pMVar2;
+        local_6c = 4;
+        MAction::setLocation(local_2c[0]);
+        pMVar2 = local_2c[0];
+        local_70 = QString("changePassword");
+        QObject::setObjectName((QString *)pMVar2);
+        connect(local_2c[0],iVar7 + iVar8);
+        QVector<MAction*>::QVector_MAction____append(this_02,local_2c);
+      }
+      piVar5 = *(int **)(in_r1 + 0x30);
+      if (piVar5 == (int *)0x0) {
+        local_88 = 0x80000000;
+        iVar4 = **(int **)(@QMetaTypeId<CertificateItem*>::qt_metatype_id()::metatype_id);
+        local_90[0] = 0;
+        iVar8 = @QMetaTypeId<CertificateItem*>::qt_metatype_id()::metatype_id;
+      }
+      else {
+        (**(code **)(*piVar5 + 0x44))(local_90,piVar5,in_r1 + 0x24,0x22);
+        iVar4 = **(int **)(@QMetaTypeId<CertificateItem*>::qt_metatype_id()::metatype_id);
+        iVar8 = @QMetaTypeId<CertificateItem*>::qt_metatype_id()::metatype_id;
+      }
+      @QMetaTypeId<CertificateItem*>::qt_metatype_id()::metatype_id = iVar8;
+      if (iVar4 == 0) {
+        uVar3 = QMetaType::registerType
+                          ("CertificateItem*",
+                           *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<CertificateItem*>(CertificateItem**)),
+                           *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<CertificateItem*>(CertificateItem* const*)));
+        **(undefined4 **)(iVar7 + iVar8) = uVar3;
+      }
+      iVar4 = **(int **)(iVar7 + iVar8);
+      iVar8 = QVariant::userType();
+      if (iVar8 == iVar4) {
+        piVar5 = (int *)QVariant::constData();
+        iVar8 = *piVar5;
+      }
+      else if (iVar4 < 0x100) {
+        iVar4 = (**(code **)(**(int **)@QVariant::handler + 0x18))
+                          ((QVariant *)local_90,iVar4,&local_7c,0);
+        iVar8 = local_7c;
+        if (iVar4 == 0) {
+          iVar8 = 0;
+        }
+      }
+      else {
+        iVar8 = 0;
+      }
+      QVariant::~QVariant((QVariant *)local_90);
+      if (*(iVar8 + 0x32) != '\0') {
+        if (*(iVar8 + 0x31) == '\0') {
+          piVar5 = *(int **)(in_r1 + 0x44);
+        }
+        else {
+          piVar5 = *(int **)(in_r1 + 0x40);
+        }
+        goto LAB_0000fc80;
+      }
+    }
+    piVar5 = *(int **)@QVectorData::shared_null;
+    *(int **)in_r0 = piVar5;
+  }
+  return;
+}
+
+// ===== 000104cc CertificatesApplet::settingsChanged(QStringList, int)
+
+/* CertificatesApplet::settingsChanged(QStringList, int) */
+
+void __thiscall
+CertificatesApplet::CertificatesApplet__settingsChanged
+          (CertificatesApplet *this,int *param_2,int param_3)
+
+{
+  QList<QModelIndex> *local_188;
+  
+  iVar6 = 0x16e68 + 0x104e8;
+  local_34 = *(Data **)@QString::shared_null;
+  iVar3 = @QListData::shared_null;
+  local_40 = *(Data **)@QListData::shared_null;
+  *(int *)local_40 = *(int *)local_40 + 1;
+  local_b4 = *(int **)(this + 0x34);
+  local_3c = local_40;
+  local_38 = local_40;
+  if ((*(byte *)(local_b4 + 4) & 1) == 0) {
+    QList<QModelIndex>::QList_QModelIndex___detach_helper((int)&local_b4);
+  }
+  local_188 = (QList<QModelIndex> *)&local_b4;
+  local_b0 = 0;
+  local_ac = local_b4 + local_b4[2] + 5;
+  local_a8 = local_b4 + local_b4[3] + 5;
+  if (local_ac != local_a8) {
+    iVar16 = &data_279a8;
+    pcVar11 = "CertificateItem*";
+    iVar17 = "-user";
+    iVar18 = "-ca";
+    do {
+      puVar15 = *local_ac;
+      local_b8 = (int *)puVar15[3];
+      local_c4 = *puVar15;
+      local_c0 = puVar15[1];
+      local_bc = puVar15[2];
+      if (local_b8 == (int *)0x0) {
+        local_d0 = 0x80000000;
+        iVar19 = **(int **)(@QMetaTypeId<CertificateItem*>::qt_metatype_id()::metatype_id);
+        local_d8[0] = 0;
+        iVar7 = @QMetaTypeId<CertificateItem*>::qt_metatype_id()::metatype_id;
+      }
+      else {
+        (**(code **)(*local_b8 + 0x44))((QVariant *)local_d8,local_b8,&local_c4,0x22);
+        iVar19 = **(int **)(@QMetaTypeId<CertificateItem*>::qt_metatype_id()::metatype_id);
+        iVar7 = @QMetaTypeId<CertificateItem*>::qt_metatype_id()::metatype_id;
+      }
+      @QMetaTypeId<CertificateItem*>::qt_metatype_id()::metatype_id = iVar7;
+      if (iVar19 == 0) {
+        uVar9 = QMetaType::registerType
+                          (pcVar11,*(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<CertificateItem*>(CertificateItem**)),
+                           *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<CertificateItem*>(CertificateItem* const*)));
+        **(undefined4 **)(iVar6 + iVar7) = uVar9;
+      }
+      iVar19 = **(int **)(iVar6 + iVar7);
+      iVar7 = QVariant::userType();
+      if (iVar7 == iVar19) {
+        puVar15 = QVariant::constData();
+        local_160 = (QByteArray *)*puVar15;
+      }
+      else if ((iVar19 < 0x100) &&
+              (iVar7 = (**(code **)(**(int **)@QVariant::handler + 0x18))
+                                 ((QVariant *)local_d8,iVar19,&local_9c,0), iVar7 != 0)) {
+        local_160 = local_9c;
+      }
+      else {
+        local_160 = (QByteArray *)0x0;
+      }
+      QVariant::~QVariant((QVariant *)local_d8);
+      local_44 = *(int **)@QByteArray::shared_null;
+      if ((local_160[0x31] == (QByteArray)0x0) || (*(int *)(local_160 + 0x34) == param_3)) {
+        bVar1 = false;
+      }
+      else {
+        *(int *)(local_160 + 0x34) = param_3;
+        bVar1 = true;
+      }
+      local_48 = *(Data **)(local_160 + 0x24);
+      if (((byte)local_48[0x10] & 1) == 0) {
+        QList<QString>::QList_QString___detach_helper((QList<QString> *)&local_48);
+      }
+      pDVar4 = local_48;
+      if (local_48 != local_40) {
+        *(int *)local_40 = iVar7 + -1;
+        if (iVar7 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)&local_40,local_40);
+        }
+        local_40 = pDVar4;
+        if (((byte)pDVar4[0x10] & 1) == 0) {
+          QList<QString>::QList_QString___detach_helper((QList<QString> *)&local_40);
+        }
+      }
+      if (local_48 != (Data *)0x0) {
+        if (iVar7 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)&local_48,local_48);
+        }
+      }
+      if (local_160[0x30] == (QByteArray)0x0) {
+        QString::fromAscii(&local_a4,iVar17);
+        QString::operator=((QString *)&local_34,(QString *)&local_a4);
+        *(local_160 + 0x28) = 2;
+      }
+      else {
+        QString::fromAscii(&local_a0,iVar18);
+        QString::operator=((QString *)&local_34,(QString *)&local_a0);
+        *(local_160 + 0x28) = 1;
+      }
+      pcVar8 = *(char **)(iVar16 + 0x2c);
+      if (pcVar8 != 0x0) {
+        iVar7 = iVar16 + 0x38;
+        do {
+          local_4c = (Data *)QString::fromAscii_helper(pcVar8,-1);
+          local_2c[0] = QtPrivate::QStringList_contains(param_2,&local_4c,1);
+          pbVar14 = local_2c;
+          if (local_2c[0] == 0) {
+            pbVar14 = (byte *)0x0;
+          }
+          if (iVar19 + -1 == 0) {
+            QString::free(local_4c);
+            if (pbVar14 == (byte *)0x0) goto LAB_000109a8;
+LAB_000108bc:
+            QString::fromAscii(&local_50,*(int *)(iVar7 + -0xc));
+            QString::append((QString *)&local_50);
+            QList<QString>::QList_QString___append((QList<QString> *)&local_38,(QString *)&local_50)
+            ;
+          }
+          else {
+            if (pbVar14 != (byte *)0x0) goto LAB_000108bc;
+LAB_000109a8:
+            local_54 = (Data *)QString::fromAscii_helper(*(char **)(iVar7 + -0xc),-1);
+            cVar5 = QtPrivate::QStringList_contains(param_2,&local_54,1);
+            cVar5 = cVar5 == '\0';
+            if ((bool)cVar5) {
+              local_58 = (Data *)QString::fromAscii_helper(*(char **)(iVar7 + -0xc),-1);
+              cVar5 = QtPrivate::QStringList_contains(&local_40,&local_58,1);
+            }
+            if (cVar5 != '\0') {
+              QString::fromAscii(&local_5c,*(int *)(iVar7 + -0xc));
+              QString::append((QString *)&local_5c);
+              QList<QString>::QList_QString___append
+                        ((QList<QString> *)&local_3c,(QString *)&local_5c);
+            }
+          }
+          if (iVar7 == 0) break;
+          pcVar8 = *(char **)(iVar7 + 4);
+          iVar7 = iVar7 + 0x10;
+        } while (pcVar8 != 0x0);
+      }
+      if (*(int *)(local_3c + 0xc) == *(int *)(local_3c + 8)) {
+        bVar20 = *(int *)(*param_2 + 0xc) - *(int *)(*param_2 + 8) !=
+                 *(int *)(local_40 + 0xc) - *(int *)(local_40 + 8);
+      }
+      else {
+        bVar20 = true;
+      }
+      if ((bVar20 || bVar1) &&
+         ((*(int *)(local_38 + 0xc) != *(int *)(local_38 + 8) ||
+          (*(int *)(local_3c + 0xc) != *(int *)(local_3c + 8))))) {
+        iVar7 = CertificateItem::serialize(local_160);
+        if (iVar7 == 0) {
+          syslog(3,"%s(%d): ERROR %s: could not serialize the certificate","certificatesapplet.cpp",0x1c6,
+                 "pattern=QT_PLUGIN_VERIFICATION_DATA\nversion=4.7.4\ndebug=false\nbuildkey=armv6 linux g++-4 full-config" + 0xa4);
+          goto LAB_000116e8;
+        }
+        pcVar8 = base64_encode(local_44[3],local_44[2]);
+        if (pcVar8 == 0x0) {
+          syslog(3,"%s(%d): ERROR %s: base64 encoding failed","certificatesapplet.cpp",0x1cd,
+                 "pattern=QT_PLUGIN_VERIFICATION_DATA\nversion=4.7.4\ndebug=false\nbuildkey=armv6 linux g++-4 full-config" + 0xa4);
+          goto LAB_000116e8;
+        }
+        QDBusConnection::systemBus();
+        iVar7 = "com.nokia.certman";
+        local_68 = QString("com.nokia.certman");
+        local_6c = QString("/request");
+        local_70 = (Data *)QString::fromAscii_helper((iVar6 + iVar7),-1);
+        local_74 = QString("InstallCertificateToDomains");
+        QDBusMessage::createMethodCall
+                  (aQStack_64,(QString *)&local_68,(QString *)&local_6c,(QString *)&local_70);
+        local_78 = *(int **)(iVar6 + iVar3);
+        QVariant::QVariant(aQStack_e8,pcVar8);
+        QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_78,aQStack_e8);
+        QVariant::~QVariant(aQStack_e8);
+        QVariant::QVariant(aQStack_f8,(QList<QString> *)&local_38);
+        QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_78,aQStack_f8);
+        QVariant::~QVariant(aQStack_f8);
+        QDBusMessage::setArguments((QList *)aQStack_64);
+        QDBusConnection::call(aQStack_7c,aQStack_60,aQStack_64,1,40000);
+        QDBusError::QDBusError(aQStack_13c,(DBusError *)0x0);
+        QVariant::QVariant(aQStack_128,1,(void *)0x0);
+        qDBusReplyFill(aQStack_7c,aQStack_13c,aQStack_128);
+        iVar7 = QVariant::userType();
+        if (iVar7 == 1) {
+          pcVar10 = QVariant::constData();
+          local_12c = *pcVar10;
+        }
+        else {
+          iVar7 = (**(code **)(**(int **)@QVariant::handler + 0x18))(aQStack_128,1,&local_2d,0);
+          local_12c = '\0';
+          if (iVar7 != 0) {
+            local_12c = local_2d;
+          }
+        }
+        QVariant::~QVariant(aQStack_128);
+        QDBusMessage::~QDBusMessage(aQStack_7c);
+        iVar7 = QDBusError::isValid();
+        if (iVar7 != 0) {
+          QDBusError::message();
+          QString::toUtf8();
+          if ((*local_84 != 1) || (piVar13 = (int *)local_84[3], piVar13 != local_84 + 4)) {
+            QByteArray::realloc((int)&local_84);
+            piVar13 = (int *)local_84[3];
+          }
+          syslog(3,"%s(%d): ERROR %s: dbus error: %s","certificatesapplet.cpp",0x1e1,
+                 "pattern=QT_PLUGIN_VERIFICATION_DATA\nversion=4.7.4\ndebug=false\nbuildkey=armv6 linux g++-4 full-config" + 0xa4,piVar13);
+LAB_00011684:
+          QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)&local_78);
+          QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_64);
+          QDBusConnection::~QDBusConnection(aQStack_60);
+LAB_000116e8:
+          local_b8 = (int *)0x0;
+          local_bc = 0;
+          QList<QModelIndex>::QList_QModelIndex___D_QList(local_188);
+          if (local_40 != (Data *)0x0) {
+            if (iVar6 + -1 == 0) {
+              QList<QString>::QList_QString___free((QList<QString> *)&local_40,local_40);
+            }
+          }
+          if (local_3c != (Data *)0x0) {
+            if (iVar6 + -1 == 0) {
+              QList<QString>::QList_QString___free((QList<QString> *)&local_3c,local_3c);
+            }
+          }
+          if (local_38 != (Data *)0x0) {
+            if (iVar6 + -1 == 0) {
+              QList<QString>::QList_QString___free((QList<QString> *)&local_38,local_38);
+            }
+          }
+          goto LAB_00010c14;
+        }
+        if (local_12c == '\0') {
+          syslog(3,"%s(%d): ERROR %s: insert failed","certificatesapplet.cpp",0x1e6,
+                 "pattern=QT_PLUGIN_VERIFICATION_DATA\nversion=4.7.4\ndebug=false\nbuildkey=armv6 linux g++-4 full-config" + 0xa4);
+          goto LAB_00011684;
+        }
+        if (*(int *)(*param_2 + 0xc) == *(int *)(*param_2 + 8)) {
+          connect(*(this + 0x20),"2destroyed(void)",
+                           *(this + 0x1c),"1certificateDeleted(void)",0);
+          QList<QModelIndex>::QList_QModelIndex___clear((QList<QModelIndex> *)(this + 0x38));
+          local_108 = local_c4;
+          local_104 = local_c0;
+          local_100 = local_bc;
+          local_fc = local_b8;
+          CertificatesListWidget::CertificatesListWidget__removeCert
+                    (*(CertificatesListWidget **)(this + 0x10),&local_108);
+          local_fc = (int *)0x0;
+          local_100 = 0;
+        }
+        else if (*(int *)(local_40 + 0xc) == *(int *)(local_40 + 8)) {
+          local_118 = local_c4;
+          local_114 = local_c0;
+          local_110 = local_bc;
+          local_10c = local_b8;
+          CertificatesListWidget::CertificatesListWidget__addCert
+                    (*(CertificatesListWidget **)(this + 0x10),&local_118);
+          local_10c = (int *)0x0;
+          local_110 = 0;
+        }
+        QList<QString>::QList_QString___clear((QList<QString> *)&local_38);
+        QList<QString>::QList_QString___clear((QList<QString> *)&local_3c);
+        aegis_crypto_free(pcVar8);
+        bVar1 = false;
+        bVar20 = false;
+        local_98 = QString("common");
+        cVar5 = QtPrivate::QStringList_contains(param_2,&local_98,1);
+        if (cVar5 == '\0') {
+          local_94 = QString("common-ca");
+          bVar1 = true;
+          cVar5 = QtPrivate::QStringList_contains(param_2,&local_94,1);
+          if (cVar5 != '\0') goto LAB_000110a0;
+          QString::QString__QString((QString *)&local_90,"common-codesigning");
+          bVar20 = true;
+          cVar5 = QtPrivate::QStringList_contains(param_2,(QString *)&local_90,1);
+          if (cVar5 != '\0') goto LAB_000110a0;
+          QString::QString__QString((QString *)&local_8c,"common-codesigning-ca");
+          cVar5 = QtPrivate::QStringList_contains(param_2,(QString *)&local_8c,1);
+          if (cVar5 == '\0') {
+            QString::QString__QString((QString *)&local_88,"server");
+            cVar5 = QtPrivate::QStringList_contains(param_2,(QString *)&local_88,1);
+            bVar2 = true;
+            if (cVar5 == '\0') {
+              bVar2 = false;
+            }
+          }
+          else {
+            bVar2 = true;
+          }
+LAB_000114d0:
+        }
+        else {
+LAB_000110a0:
+          bVar2 = true;
+          if (bVar20) goto LAB_000114d0;
+        }
+        if (bVar1) {
+        }
+        if (bVar2) {
+          *(local_160 + 0x2c) = 0;
+        }
+        else {
+          *(local_160 + 0x2c) = 1;
+        }
+        piVar13 = (int *)*param_2;
+        if (*(int **)(local_160 + 0x24) != piVar13) {
+          piVar12 = *(int **)(local_160 + 0x24);
+          if (iVar7 + -1 == 0) {
+            QList<QString>::QList_QString___free
+                      ((QList<QString> *)(local_160 + 0x24),*(Data **)(local_160 + 0x24));
+          }
+          *(int **)(local_160 + 0x24) = piVar13;
+          if ((*(byte *)(piVar13 + 4) & 1) == 0) {
+            QList<QString>::QList_QString___detach_helper((QList<QString> *)(local_160 + 0x24));
+          }
+        }
+        local_160[0x32] = (QByteArray)0x1;
+        QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)&local_78);
+        QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_64);
+        QDBusConnection::~QDBusConnection(aQStack_60);
+      }
+      else {
+      }
+      local_b8 = (int *)0x0;
+      local_ac = local_ac + 1;
+      local_bc = 0;
+    } while ((local_b0 == 0) && (local_ac != local_a8));
+  }
+  QList<QModelIndex>::QList_QModelIndex___D_QList(local_188);
+  if (local_40 != (Data *)0x0) {
+    if (iVar6 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_40,local_40);
+    }
+  }
+  if (local_3c != (Data *)0x0) {
+    if (iVar6 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_3c,local_3c);
+    }
+  }
+  if (local_38 != (Data *)0x0) {
+    if (iVar6 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_38,local_38);
+    }
+  }
+LAB_00010c14:
+  return;
+}
+
+// ===== 00011d58 non-virtual thunk to CertificatesApplet::constructStylableWidget(int)
+
+/* non-virtual thunk to CertificatesApplet::constructStylableWidget(int) */
+
+void __thiscall
+CertificatesApplet::non_virtual_thunk_to_CertificatesApplet__constructStylableWidget
+          (CertificatesApplet *this,int param_1)
+
+{
+  CertificatesApplet__constructStylableWidget(this + -8,param_1);
+  return;
+}
+
+// ===== 00011d60 CertificatesApplet::constructStylableWidget(int)
+
+/* CertificatesApplet::constructStylableWidget(int) */
+
+CertificateInstallDialog * __thiscall
+CertificatesApplet::CertificatesApplet__constructStylableWidget
+          (CertificatesApplet *this,int param_1)
+
+{
+  
+  iVar4 = MComponentData::activeWindow();
+  iVar14 = 0x155cc + 0x11d84;
+  if (iVar4 == 0) {
+    syslog(3,"%s(%d): ERROR %s: no active window","certificatesapplet.cpp",0x58,"pattern=QT_PLUGIN_VERIFICATION_DATA\nversion=4.7.4\ndebug=false\nbuildkey=armv6 linux g++-4 full-config" + 0xb4
+          );
+  }
+  else {
+    iVar4 = MWindow::isOrientationLocked();
+    if (iVar4 == 0) {
+      MWindow::setPortraitOrientation();
+      MWindow::lockOrientation();
+    }
+  }
+  switch(param_1) {
+  case 0:
+    this_01 = *(CertificatesListWidget **)(this + 0x10);
+    *(this + 0x48) = 0;
+    if (this_01 == (CertificatesListWidget *)0x0) {
+      this_01 = operator_new(0x4c);
+      CertificatesListWidget::CertificatesListWidget__CertificatesListWidget
+                (this_01,(QGraphicsWidget *)0x0);
+      *(CertificatesListWidget **)(this + 0x10) = this_01;
+    }
+    connect(this_01,"2certificateSelected(QModelIndex)",this,"1saveSelection(QModelIndex)",0);
+    connect(*(this + 0x10),"2destroyed(QObject*)",this,"1mainWidgetExited()",0
+                    );
+    this_00 = *(CertificateDetailsDialog **)(this + 0x10);
+    break;
+  case 1:
+    *(this + 0x48) = 0;
+    this_00 = operator_new(0x28);
+    CertificateSettingsDialog::CertificateSettingsDialog__CertificateSettingsDialog
+              ((CertificateSettingsDialog *)this_00,(QGraphicsWidget *)0x0);
+    *(CertificateDetailsDialog **)(this + 0x20) = this_00;
+    CertificateSettingsDialog::CertificateSettingsDialog__setCertificates
+              ((CertificateSettingsDialog *)this_00,(QList *)(this + 0x34));
+    connect(*(this + 0x20),"2newSettings(QStringList,int)",this,"1settingsChanged(QStringList,int)",0
+                    );
+    break;
+  case 2:
+    *(this + 0x48) = 0;
+    this_00 = operator_new(0x44);
+    CertificateFileListDialog::CertificateFileListDialog__CertificateFileListDialog
+              ((CertificateFileListDialog *)this_00,(QGraphicsWidget *)0x0);
+    iVar13 = "2fileSelected(QModelIndex)";
+    iVar4 = "1saveSelection(QModelIndex)";
+    *(CertificateDetailsDialog **)(this + 0x14) = this_00;
+    connect(this_00,iVar14 + iVar13,this,iVar14 + iVar4,0);
+    break;
+  case 3:
+    *(this + 0x48) = 0;
+    this_00 = operator_new(0x28);
+    CertificateInstallDialog::CertificateInstallDialog__CertificateInstallDialog
+              ((CertificateInstallDialog *)this_00,(QGraphicsWidget *)0x0);
+    *(CertificateDetailsDialog **)(this + 0x18) = this_00;
+    iVar4 = CertificateInstallDialog::CertificateInstallDialog__certificateFileSelected
+                      ((CertificateInstallDialog *)this_00,(QModelIndex *)(this + 0x24));
+    if (iVar4 == 0) {
+      return (CertificateInstallDialog *)0x0;
+    }
+    connect(*(this + 0x18),"2certificateSelected(QModelIndex)",this,"1saveSelection(QModelIndex)",0
+                    );
+    connect(*(this + 0x18),"2installCertificates(QModelIndexList)",this,"1saveSelection(QModelIndexList)",0
+                    );
+    break;
+  default:
+    local_3c = *(int **)(this + 0x38);
+    if ((*(byte *)(local_3c + 4) & 1) == 0) {
+      QList<QModelIndex>::QList_QModelIndex___detach_helper((int)&local_3c);
+    }
+    iVar3 = @QMetaTypeId<CertificateItem*>::qt_metatype_id()::metatype_id;
+    iVar2 = @QVariant::handler;
+    iVar13 = @void* qMetaTypeConstructHelper<CertificateItem*>(CertificateItem* const*);
+    iVar4 = @void qMetaTypeDeleteHelper<CertificateItem*>(CertificateItem**);
+    local_38 = 0;
+    local_34 = local_3c + local_3c[2] + 5;
+    local_30 = local_3c + local_3c[3] + 5;
+    if (local_34 != local_30) {
+      pcVar8 = "CertificateItem*";
+      do {
+        puVar5 = *local_34;
+        local_40 = (int *)puVar5[3];
+        local_4c = *puVar5;
+        local_48 = puVar5[1];
+        local_44 = puVar5[2];
+        if (local_40 == (int *)0x0) {
+          local_58 = 0x80000000;
+          iVar9 = **(int **)(iVar14 + iVar3);
+          local_60[0] = 0;
+        }
+        else {
+          (**(code **)(*local_40 + 0x44))((QVariant *)local_60,local_40,&local_4c,0x22);
+          iVar9 = **(int **)(iVar14 + iVar3);
+        }
+        if (iVar9 == 0) {
+          uVar7 = QMetaType::registerType
+                            (pcVar8,*(_func_void_void_ptr **)(iVar14 + iVar4),
+                             *(_func_void_ptr_void_ptr **)(iVar14 + iVar13));
+          **(undefined4 **)(iVar14 + iVar3) = uVar7;
+        }
+        iVar15 = **(int **)(iVar14 + iVar3);
+        iVar9 = QVariant::userType();
+        if (iVar9 == iVar15) {
+          QVariant::constData();
+        }
+        else if (iVar15 < 0x100) {
+          (**(code **)(**(int **)(iVar14 + iVar2) + 0x18))((QVariant *)local_60,iVar15,auStack_2c,0)
+          ;
+        }
+        QVariant::~QVariant((QVariant *)local_60);
+        local_40 = (int *)0x0;
+        local_34 = local_34 + 1;
+        local_44 = 0;
+      } while ((local_38 == 0) && (local_34 != local_30));
+    }
+    QList<QModelIndex>::QList_QModelIndex___D_QList((QList<QModelIndex> *)&local_3c);
+    piVar11 = *(int **)(this + 0x38);
+    iVar4 = piVar11[3];
+    if (iVar4 == piVar11[2]) {
+      piVar11 = *(int **)(this + 0x30);
+      if (piVar11 == (int *)0x0) {
+        local_68 = 0x80000000;
+        local_70[0] = 0;
+      }
+      else {
+        (**(code **)(*piVar11 + 0x44))(local_70,piVar11,this + 0x24,0x22);
+      }
+      if (**(int **)(iVar14 + iVar3) == 0) {
+        uVar7 = QMetaType::registerType
+                          ("CertificateItem*",
+                           *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<CertificateItem*>(CertificateItem**)),
+                           *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<CertificateItem*>(CertificateItem* const*)));
+        **(undefined4 **)(iVar14 + iVar3) = uVar7;
+      }
+      iVar13 = **(int **)(iVar14 + iVar3);
+      iVar4 = QVariant::userType();
+      if (iVar4 == iVar13) {
+        QVariant::constData();
+      }
+      else if (iVar13 < 0x100) {
+        (**(code **)(**(int **)@QVariant::handler + 0x18))
+                  ((QVariant *)local_70,iVar13,auStack_2c,0);
+      }
+      QVariant::~QVariant((QVariant *)local_70);
+    }
+    else {
+      if (*piVar11 != 1) {
+        QList<QModelIndex>::QList_QModelIndex___detach_helper((int)(this + 0x38));
+        piVar11 = *(int **)(this + 0x38);
+        iVar4 = piVar11[3];
+      }
+      piVar6 = *(int **)(piVar11[iVar4 + 4] + 0xc);
+      if (piVar6 == (int *)0x0) {
+        local_78 = 0x80000000;
+        local_80[0] = 0;
+      }
+      else {
+        (**(code **)(*piVar6 + 0x44))(local_80,piVar6,piVar11[iVar4 + 4],0x22);
+      }
+      if (**(int **)(iVar14 + iVar3) == 0) {
+        uVar7 = QMetaType::registerType
+                          ("CertificateItem*",
+                           *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<CertificateItem*>(CertificateItem**)),
+                           *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<CertificateItem*>(CertificateItem* const*)));
+        **(undefined4 **)(iVar14 + iVar3) = uVar7;
+      }
+      iVar13 = **(int **)(iVar14 + iVar3);
+      iVar4 = QVariant::userType();
+      if (iVar4 == iVar13) {
+        QVariant::constData();
+      }
+      else if (iVar13 < 0x100) {
+        (**(code **)(**(int **)@QVariant::handler + 0x18))
+                  ((QVariant *)local_80,iVar13,auStack_2c,0);
+      }
+      QVariant::~QVariant((QVariant *)local_80);
+      if (**(int **)(this + 0x38) != 1) {
+        QList<QModelIndex>::QList_QModelIndex___detach_helper((int)(this + 0x38));
+      }
+      puVar5 = *(undefined4 **)
+                (*(int *)(this + 0x38) + (*(int *)(*(int *)(this + 0x38) + 0xc) + 4) * 4);
+      uVar7 = puVar5[1];
+      uVar10 = puVar5[2];
+      uVar12 = puVar5[3];
+      *(this + 0x24) = *puVar5;
+      *(this + 0x28) = uVar7;
+      *(this + 0x2c) = uVar10;
+      *(this + 0x30) = uVar12;
+    }
+    this_00 = operator_new(0x34);
+    CertificateDetailsDialog::CertificateDetailsDialog__CertificateDetailsDialog
+              (this_00,*(uint *)(this + 0x48),(QGraphicsWidget *)0x0);
+    *(CertificateDetailsDialog **)(this + 0x1c) = this_00;
+    CertificateDetailsDialog::CertificateDetailsDialog__certificateSelected
+              (this_00,(QModelIndex *)(this + 0x24));
+    connect(*(this + 0x1c),"2certificateItemSelected(CertificateItem*)",this,"1saveSelection(CertificateItem*)",0
+                    );
+    connect(*(this + 0x1c),"2detailsDone()",this,"1popSelection()",0
+                    );
+  }
+  *(int *)(this + 0xc) = param_1;
+  return (CertificateInstallDialog *)this_00;
+}
+
+// ===== 00012534 CertificatesApplet::changePassword()
+
+/* CertificatesApplet::changePassword() */
+
+void __thiscall CertificatesApplet::CertificatesApplet__changePassword(CertificatesApplet *this)
+
+{
+  
+  iVar2 = @QMetaTypeId<CertificateItem*>::qt_metatype_id()::metatype_id;
+  iVar7 = 0x14e04 + 0x1254c;
+  piVar5 = *(int **)(this + 0x30);
+  if (piVar5 == (int *)0x0) {
+    local_70 = 0x80000000;
+    iVar6 = **(int **)(@QMetaTypeId<CertificateItem*>::qt_metatype_id()::metatype_id);
+    local_78[0] = 0;
+  }
+  else {
+    (**(code **)(*piVar5 + 0x44))(local_78,piVar5,this + 0x24,0x22);
+    iVar6 = **(int **)(iVar7 + iVar2);
+  }
+  if (iVar6 == 0) {
+    uVar3 = QMetaType::registerType
+                      ("CertificateItem*",
+                       *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<CertificateItem*>(CertificateItem**)),
+                       *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<CertificateItem*>(CertificateItem* const*)));
+    **(undefined4 **)(iVar7 + iVar2) = uVar3;
+  }
+  iVar6 = **(int **)(iVar7 + iVar2);
+  iVar2 = QVariant::userType();
+  if (iVar2 == iVar6) {
+    piVar5 = (int *)QVariant::constData();
+    iVar2 = *piVar5;
+  }
+  else if (iVar6 < 0x100) {
+    iVar6 = (**(code **)(**(int **)@QVariant::handler + 0x18))
+                      ((QVariant *)local_78,iVar6,&local_64,0);
+    iVar2 = local_64;
+    if (iVar6 == 0) {
+      iVar2 = 0;
+    }
+  }
+  else {
+    iVar2 = 0;
+  }
+  QVariant::~QVariant((QVariant *)local_78);
+  iVar6 = "com.nokia.certman";
+  if (*(iVar2 + 0x31) == '\0') {
+    this_00 = operator_new(0x1c);
+    MBanner::MBanner(this_00);
+    local_30 = QString("InformationBanner");
+    MWidgetController::setStyleName((QString *)this_00);
+    qtTrId(&local_34,"qtn_certman_issuer_none");
+    MBanner::setTitle((QString *)this_00);
+    (**(code **)(*(int *)this_00 + 0x114))(this_00,1);
+    return;
+  }
+  QDBusConnection::systemBus();
+  local_40 = (Data *)QString::fromAscii_helper((iVar7 + iVar6),-1);
+  local_44 = QString("/request");
+  local_48 = (Data *)QString::fromAscii_helper((iVar7 + iVar6),-1);
+  local_4c = QString("ChangePrivateKeyPassword");
+  QDBusMessage::createMethodCall
+            (aQStack_3c,(QString *)&local_40,(QString *)&local_44,(QString *)&local_48);
+  local_50 = *(int **)@QListData::shared_null;
+  local_54 = *(Data **)(iVar2 + 0x20);
+  QVariant::QVariant(aQStack_88,(QString *)&local_54);
+  QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_50,aQStack_88);
+  QVariant::~QVariant(aQStack_88);
+  QDBusMessage::setArguments((QList *)aQStack_3c);
+  QDBusConnection::call(aQStack_58,aQStack_38,aQStack_3c,1,40000);
+  QDBusError::QDBusError(aQStack_ac,(DBusError *)0x0);
+  QVariant::QVariant(aQStack_98,1,(void *)0x0);
+  qDBusReplyFill(aQStack_58,aQStack_ac,aQStack_98);
+  iVar2 = QVariant::userType();
+  if (iVar2 == 1) {
+    pcVar4 = QVariant::constData();
+    local_9c = *pcVar4;
+  }
+  else {
+    iVar2 = (**(code **)(**(int **)@QVariant::handler + 0x18))(aQStack_98,1,local_29,0);
+    local_9c = '\0';
+    if (iVar2 != 0) {
+      local_9c = local_29[0];
+    }
+  }
+  QVariant::~QVariant(aQStack_98);
+  QDBusMessage::~QDBusMessage(aQStack_58);
+  iVar2 = QDBusError::isValid();
+  if (iVar2 == 0) {
+    if (local_9c != '\0') {
+      goto LAB_000128f0;
+    }
+    syslog(3,"%s(%d): ERROR %s: changing password failed","certificatesapplet.cpp",0x187,"pattern=QT_PLUGIN_VERIFICATION_DATA\nversion=4.7.4\ndebug=false\nbuildkey=armv6 linux g++-4 full-config" + 0xcc);
+  }
+  else {
+    QDBusError::message();
+    QString::toUtf8();
+    if ((*local_60 != 1) || (piVar5 = (int *)local_60[3], piVar5 != local_60 + 4)) {
+      QByteArray::realloc((int)&local_60);
+      piVar5 = (int *)local_60[3];
+    }
+    syslog(3,"%s(%d): ERROR %s: dbus error: %s","certificatesapplet.cpp",0x182,"pattern=QT_PLUGIN_VERIFICATION_DATA\nversion=4.7.4\ndebug=false\nbuildkey=armv6 linux g++-4 full-config" + 0xcc,
+           piVar5);
+  }
+LAB_000128f0:
+  QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)&local_50);
+  QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_3c);
+  QDBusConnection::~QDBusConnection(aQStack_38);
+  return;
+}
+
+// ===== 00012d6c DcpAppletIf::~DcpAppletIf()
+
+/* DcpAppletIf::~DcpAppletIf() */
+
+void __thiscall DcpAppletIf::DcpAppletIf__D_DcpAppletIf(DcpAppletIf *this)
+
+{
+  *(int *)this = *(int *)(0x145d4 + 0x12d7c + @vtable for DcpAppletIf) + 8;
+  return;
+}
+
+// ===== 00012da0 DcpAppletIf::init()
+
+/* DcpAppletIf::init() */
+
+void DcpAppletIf::DcpAppletIf__init(void)
+
+{
+  return;
+}
+
+// ===== 00012db4 DcpAppletIf::constructWidget(int)
+
+/* DcpAppletIf::constructWidget(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructWidget(int param_1)
+
+{
+  return 0;
+}
+
+// ===== 00012dcc DcpAppletIf::title() const
+
+/* DcpAppletIf::title() const */
+
+void __thiscall DcpAppletIf::DcpAppletIf__title(DcpAppletIf *this)
+
+{
+  
+  piVar2 = *(int **)(0x14574 + 0x12ddc + @QString::shared_null);
+  *(int **)this = piVar2;
+  return;
+}
+
+// ===== 00012e10 DcpAppletIf::constructBrief(int)
+
+/* DcpAppletIf::constructBrief(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructBrief(int param_1)
+
+{
+  return 0;
+}
+
+// ===== 00012e28 DcpAppletIf::partID(QString const&)
+
+/* DcpAppletIf::partID(QString const&) */
+
+undefined4 DcpAppletIf::DcpAppletIf__partID(QString *param_1)
+
+{
+  return 0;
+}
+
+// ===== 00012e40 DcpAppletIf::interfaceVersion()
+
+/* DcpAppletIf::interfaceVersion() */
+
+undefined4 DcpAppletIf::DcpAppletIf__interfaceVersion(void)
+
+{
+  return 10;
+}
+
+// ===== 00012e58 DcpAppletIf::constructStylableWidget(int)
+
+/* DcpAppletIf::constructStylableWidget(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructStylableWidget(int param_1)
+
+{
+  return 0;
+}
+
+// ===== 00012e70 DcpAppletIf::constructSheet(int)
+
+/* DcpAppletIf::constructSheet(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructSheet(int param_1)
+
+{
+  return 0;
+}
+
+// ===== 00012e88 MWidgetNullCreator<CertificateItemWidget>::create() const
+
+/* MWidgetNullCreator<CertificateItemWidget>::create() const */
+
+undefined4
+MWidgetNullCreator<CertificateItemWidget>::MWidgetNullCreator_CertificateItemWidget___create(void)
+
+{
+  return 0;
+}
+
+// ===== 00012ea0 MWidgetNullCreator<CertificateItemWidget>::metaObject() const
+
+/* MWidgetNullCreator<CertificateItemWidget>::metaObject() const */
+
+undefined4
+MWidgetNullCreator<CertificateItemWidget>::MWidgetNullCreator_CertificateItemWidget___metaObject
+          (void)
+
+{
+  return *(0x144a0 + 0x12eb0 + @CertificateItemWidget::staticMetaObject);
+}
+
+// ===== 00012ecc QString::QString(char const*)
+
+/* QString::QString(char const*) */
+
+QString * __thiscall QString::QString__QString(QString *this,char *param_1)
+
+{
+  
+  uVar1 = QString::fromAscii_helper(param_1,-1);
+  *this = uVar1;
+  return this;
+}
+
+// ===== 00012ef0 MWidgetNullCreator<CertificateItemWidget>::~MWidgetNullCreator()
+
+/* MWidgetNullCreator<CertificateItemWidget>::~MWidgetNullCreator() */
+
+MWidgetNullCreator<CertificateItemWidget> * __thiscall
+MWidgetNullCreator<CertificateItemWidget>::
+MWidgetNullCreator_CertificateItemWidget___D_MWidgetNullCreator
+          (MWidgetNullCreator<CertificateItemWidget> *this)
+
+{
+  *(int *)this = *(int *)(0x1444c + 0x12f04 + @vtable for MWidgetNullCreator<CertificateItemWidget>) + 8;
+  MWidgetCreatorBase::~MWidgetCreatorBase((MWidgetCreatorBase *)this);
+  return this;
+}
+
+// ===== 00012f28 MWidgetNullCreator<CertificateItemWidget>::~MWidgetNullCreator()
+
+/* MWidgetNullCreator<CertificateItemWidget>::~MWidgetNullCreator() */
+
+MWidgetNullCreator<CertificateItemWidget> * __thiscall
+MWidgetNullCreator<CertificateItemWidget>::
+MWidgetNullCreator_CertificateItemWidget___D_MWidgetNullCreator
+          (MWidgetNullCreator<CertificateItemWidget> *this)
+
+{
+  *(int *)this = *(int *)(0x14414 + 0x12f3c + @vtable for MWidgetNullCreator<CertificateItemWidget>) + 8;
+  MWidgetCreatorBase::~MWidgetCreatorBase((MWidgetCreatorBase *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00012f68 void qMetaTypeDeleteHelper<CertificateItem*>(CertificateItem**)
+
+/* void qMetaTypeDeleteHelper<CertificateItem*>(CertificateItem**) */
+
+void void_qMetaTypeDeleteHelper_CertificateItem__(CertificateItem **param_1)
+
+{
+  operator_delete(param_1);
+  return;
+}
+
+// ===== 00012f7c DcpAppletIf::~DcpAppletIf()
+
+/* DcpAppletIf::~DcpAppletIf() */
+
+DcpAppletIf * __thiscall DcpAppletIf::DcpAppletIf__D_DcpAppletIf(DcpAppletIf *this)
+
+{
+  *(int *)this = *(int *)(0x143c0 + 0x12f90 + @vtable for DcpAppletIf) + 8;
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00012fb4 QString::~QString()
+
+/* QString::~QString() */
+
+QString * __thiscall QString::QString__D_QString(QString *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  return this;
+}
+
+// ===== 00012ff0 QList<QModelIndex>::free(QListData::Data*)
+
+/* QList<QModelIndex>::free(QListData::Data*) */
+
+void __thiscall QList<QModelIndex>::QList_QModelIndex___free(QList<QModelIndex> *this,Data *param_1)
+
+{
+  
+  pDVar4 = param_1 + *(int *)(param_1 + 8) * 4 + 0x14;
+  pDVar2 = param_1 + *(int *)(param_1 + 0xc) * 4 + 0x14;
+  if (pDVar4 != pDVar2) {
+    pvVar1 = *(void **)(pDVar2 + -4);
+    if (pvVar1 != (void *)0x0) {
+      *((int)pvVar1 + 8) = 0;
+      *((int)pvVar1 + 0xc) = 0;
+      operator_delete(pvVar1);
+    }
+    pDVar3 = pDVar2 + -4;
+    if (pDVar4 != pDVar3) {
+      if ((int)(pDVar2 + (-4 - (int)pDVar4)) * 0x20000000 < 0) {
+        pvVar1 = *(void **)(pDVar2 + -8);
+        if (pvVar1 != (void *)0x0) {
+          *((int)pvVar1 + 8) = 0;
+          *((int)pvVar1 + 0xc) = 0;
+          operator_delete(pvVar1);
+        }
+        pDVar3 = pDVar2 + -8;
+        if (pDVar4 == pDVar3) goto LAB_000130c8;
+      }
+      do {
+        pvVar1 = *(void **)(pDVar3 + -4);
+        if (pvVar1 != (void *)0x0) {
+          *((int)pvVar1 + 8) = 0;
+          *((int)pvVar1 + 0xc) = 0;
+          operator_delete(pvVar1);
+        }
+        pvVar1 = *(void **)(pDVar3 + -8);
+        if (pvVar1 != (void *)0x0) {
+          *((int)pvVar1 + 8) = 0;
+          *((int)pvVar1 + 0xc) = 0;
+          operator_delete(pvVar1);
+        }
+        pDVar3 = pDVar3 + -8;
+      } while (pDVar4 != pDVar3);
+    }
+  }
+LAB_000130c8:
+  if (*(int *)param_1 == 0) {
+    qFree(param_1);
+    return;
+  }
+  return;
+}
+
+// ===== 000130e0 QList<QModelIndex>::~QList()
+
+/* QList<QModelIndex>::~QList() */
+
+QList<QModelIndex> * __thiscall
+QList<QModelIndex>::QList_QModelIndex___D_QList(QList<QModelIndex> *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList_QModelIndex___free(this,*(Data **)this);
+    }
+  }
+  return this;
+}
+
+// ===== 00013124 QByteArray::~QByteArray()
+
+/* QByteArray::~QByteArray() */
+
+QByteArray * __thiscall QByteArray::QByteArray__D_QByteArray(QByteArray *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  return this;
+}
+
+// ===== 00013160 void* qMetaTypeConstructHelper<CertificateItem*>(CertificateItem* const*)
+
+/* void* qMetaTypeConstructHelper<CertificateItem*>(CertificateItem* const*) */
+
+void * void__qMetaTypeConstructHelper_CertificateItem__(CertificateItem **param_1)
+
+{
+  
+  if (param_1 == (CertificateItem **)0x0) {
+    puVar1 = operator_new(4);
+    *puVar1 = 0;
+    return puVar1;
+  }
+  puVar1 = operator_new(4);
+  *puVar1 = *param_1;
+  return puVar1;
+}
+
+// ===== 00013190 QMetaTypeId<CertificateItem*>::qt_metatype_id()
+
+/* QMetaTypeId<CertificateItem*>::qt_metatype_id() */
+
+undefined4 QMetaTypeId<CertificateItem*>::QMetaTypeId_CertificateItem____qt_metatype_id(void)
+
+{
+  
+  iVar1 = @QMetaTypeId<CertificateItem*>::qt_metatype_id()::metatype_id;
+  iVar3 = 0x141a8 + 0x131a8;
+  piVar4 = *(int **)(@QMetaTypeId<CertificateItem*>::qt_metatype_id()::metatype_id);
+  if (*piVar4 == 0) {
+    iVar2 = QMetaType::registerType
+                      ("CertificateItem*",
+                       *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<CertificateItem*>(CertificateItem**)),
+                       *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<CertificateItem*>(CertificateItem* const*)));
+    *piVar4 = iVar2;
+  }
+  return **(undefined4 **)(iVar3 + iVar1);
+}
+
+// ===== 000131f4 QVector<MAction*>::~QVector()
+
+/* QVector<MAction*>::~QVector() */
+
+QVector<MAction*> * __thiscall
+QVector<MAction*>::QVector_MAction____D_QVector(QVector<MAction*> *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QVectorData::free(*(QVectorData **)this,4);
+    }
+  }
+  return this;
+}
+
+// ===== 0001323c QVector<MAction*>::realloc(int, int)
+
+/* QVector<MAction*>::realloc(int, int) */
+
+void __thiscall
+QVector<MAction*>::QVector_MAction____realloc(QVector<MAction*> *this,int param_1,int param_2)
+
+{
+  
+  __dest = *(QVectorData **)this;
+  if ((*(int *)(__dest + 4) != param_2) || (*(int *)__dest != 1)) {
+    if (*(int *)__dest == 1) {
+      __dest = (QVectorData *)
+               QVectorData::reallocate(__dest,param_2 * 4 + 0x10,*(int *)(__dest + 4) * 4 + 0x10,4);
+      if (__dest == (QVectorData *)0x0) {
+        qBadAlloc();
+      }
+      *(QVectorData **)this = __dest;
+      pQVar3 = __dest;
+    }
+    else {
+      __dest = (QVectorData *)QVectorData::allocate(param_2 * 4 + 0x10,4);
+      if (__dest == (QVectorData *)0x0) {
+        qBadAlloc();
+        qBadAlloc();
+      }
+      iVar4 = *(int *)((int)*(void **)this + 4);
+      if (param_2 < iVar4) {
+        iVar4 = param_2;
+      }
+      memcpy(__dest,*(void **)this,iVar4 * 4 + 0x10);
+      pQVar3 = *(QVectorData **)this;
+      *(int *)(__dest + 8) = *(int *)(pQVar3 + 8);
+    }
+    QVar1 = __dest[0xc];
+    *(int *)(__dest + 4) = param_2;
+    *(int *)__dest = 1;
+    __dest[0xc] = (QVectorData)((byte)QVar1 | 1);
+    __dest[0xc] = (QVectorData)((byte)QVar1 & 0xfd | 1 | (byte)pQVar3[0xc] & 2);
+    *(uint *)(__dest + 0xc) = *(uint *)(__dest + 0xc) & 3;
+  }
+  iVar4 = *(int *)(__dest + 8);
+  if (iVar4 < param_1) {
+    qMemSet(__dest + (iVar4 + 4) * 4,0,(param_1 - iVar4) * 4);
+    *(int *)(__dest + 8) = param_1;
+    pQVar3 = *(QVectorData **)this;
+    if (pQVar3 == __dest) {
+      return;
+    }
+  }
+  else {
+    *(int *)(__dest + 8) = param_1;
+    pQVar3 = *(QVectorData **)this;
+    if (pQVar3 == __dest) {
+      return;
+    }
+  }
+  if (iVar4 + -1 == 0) {
+    QVectorData::free(*(QVectorData **)this,4);
+  }
+  *(QVectorData **)this = __dest;
+  return;
+}
+
+// ===== 000133fc QVector<MAction*>::append(MAction* const&)
+
+/* QVector<MAction*>::append(MAction* const&) */
+
+void __thiscall
+QVector<MAction*>::QVector_MAction____append(QVector<MAction*> *this,MAction **param_1)
+
+{
+  
+  piVar2 = *(int **)this;
+  if (*piVar2 == 1) {
+    iVar3 = piVar2[2];
+    iVar1 = iVar3 + 1;
+    if (iVar1 <= piVar2[1]) {
+      pMVar4 = *param_1;
+      piVar2[2] = iVar3 + 1;
+      piVar2[iVar3 + 4] = (int)pMVar4;
+      return;
+    }
+  }
+  else {
+    iVar3 = piVar2[2];
+    iVar1 = iVar3 + 1;
+  }
+  pMVar4 = *param_1;
+  iVar1 = QVectorData::grow(0x14,iVar1,4,false);
+  QVector_MAction____realloc(this,iVar3,iVar1);
+  *(MAction **)(*(int *)this + (*(int *)(*(int *)this + 8) + 4) * 4) = pMVar4;
+  return;
+}
+
+// ===== 00013498 QPointer<QObject>::~QPointer()
+
+/* QPointer<QObject>::~QPointer() */
+
+QPointer<QObject> * __thiscall
+QPointer<QObject>::QPointer_QObject___D_QPointer(QPointer<QObject> *this)
+
+{
+  QMetaObject::removeGuard((QObject **)this);
+  return this;
+}
+
+// ===== 000134b0 QList<QVariant>::free(QListData::Data*)
+
+/* QList<QVariant>::free(QListData::Data*) */
+
+void __thiscall QList<QVariant>::QList_QVariant___free(QList<QVariant> *this,Data *param_1)
+
+{
+  
+  pDVar4 = param_1 + *(int *)(param_1 + 8) * 4 + 0x14;
+  pDVar1 = param_1 + *(int *)(param_1 + 0xc) * 4 + 0x14;
+  if (pDVar4 != pDVar1) {
+    pQVar3 = *(QVariant **)(pDVar1 + -4);
+    if (pQVar3 != (QVariant *)0x0) {
+      QVariant::~QVariant(pQVar3);
+      operator_delete(pQVar3);
+    }
+    pDVar2 = pDVar1 + -4;
+    if (pDVar4 != pDVar2) {
+      if ((int)(pDVar1 + (-4 - (int)pDVar4)) * 0x20000000 < 0) {
+        pQVar3 = *(QVariant **)(pDVar1 + -8);
+        if (pQVar3 != (QVariant *)0x0) {
+          QVariant::~QVariant(pQVar3);
+          operator_delete(pQVar3);
+        }
+        pDVar2 = pDVar1 + -8;
+        if (pDVar4 == pDVar2) goto LAB_00013584;
+      }
+      do {
+        pQVar3 = *(QVariant **)(pDVar2 + -4);
+        if (pQVar3 != (QVariant *)0x0) {
+          QVariant::~QVariant(pQVar3);
+          operator_delete(pQVar3);
+        }
+        pQVar3 = *(QVariant **)(pDVar2 + -8);
+        if (pQVar3 != (QVariant *)0x0) {
+          QVariant::~QVariant(pQVar3);
+          operator_delete(pQVar3);
+        }
+        pDVar2 = pDVar2 + -8;
+      } while (pDVar4 != pDVar2);
+    }
+  }
+LAB_00013584:
+  if (*(int *)param_1 == 0) {
+    qFree(param_1);
+    return;
+  }
+  return;
+}
+
+// ===== 0001359c QList<QVariant>::~QList()
+
+/* QList<QVariant>::~QList() */
+
+QList<QVariant> * __thiscall QList<QVariant>::QList_QVariant___D_QList(QList<QVariant> *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList_QVariant___free(this,*(Data **)this);
+    }
+  }
+  return this;
+}
+
+// ===== 000135e0 QList<QModelIndex>::detach_helper(int)
+
+/* QList<QModelIndex>::detach_helper(int) */
+
+void QList<QModelIndex>::QList_QModelIndex___detach_helper(int param_1)
+
+{
+  
+  iVar9 = *(int *)param_1;
+  iVar10 = *(int *)(iVar9 + 8);
+  pDVar2 = (Data *)QListData::detach(param_1);
+  iVar4 = *(int *)param_1;
+  iVar12 = iVar4 + *(int *)(iVar4 + 8) * 4;
+  puVar14 = (iVar4 + *(int *)(iVar4 + 0xc) * 4 + 0x14);
+  puVar13 = (iVar12 + 0x14);
+  if (puVar13 != puVar14) {
+    puVar7 = (iVar12 + 0x18);
+    puVar11 = (iVar9 + iVar10 * 4 + 0x14);
+    iVar4 = 0;
+    puVar8 = puVar7;
+    if (((int)puVar14 - (int)puVar7 & 4U) != 0) {
+      puVar3 = operator_new(0x10);
+      puVar16 = *puVar11;
+      iVar4 = 4;
+      puVar8 = (iVar12 + 0x1c);
+      uVar15 = puVar16[2];
+      uVar5 = puVar16[3];
+      uVar6 = puVar16[1];
+      *puVar3 = *puVar16;
+      puVar3[1] = uVar6;
+      puVar3[2] = uVar15;
+      puVar3[3] = uVar5;
+      *puVar13 = puVar3;
+      puVar13 = puVar7;
+    }
+    while( true ) {
+      puVar7 = operator_new(0x10);
+      puVar3 = *(undefined4 **)((int)puVar11 + iVar4);
+      uVar5 = *puVar3;
+      uVar6 = puVar3[1];
+      uVar15 = puVar3[3];
+      puVar7[2] = puVar3[2];
+      *puVar7 = uVar5;
+      *puVar13 = puVar7;
+      puVar7[1] = uVar6;
+      puVar7[3] = uVar15;
+      if (puVar14 == puVar8) break;
+      puVar13 = puVar8 + 1;
+      puVar7 = operator_new(0x10);
+      puVar3 = *(undefined4 **)((int)puVar11 + iVar4 + 4);
+      iVar4 = iVar4 + 8;
+      uVar6 = puVar3[3];
+      uVar5 = *puVar3;
+      uVar15 = puVar3[1];
+      puVar7[2] = puVar3[2];
+      *puVar8 = puVar7;
+      puVar8 = puVar8 + 2;
+      *puVar7 = uVar5;
+      puVar7[1] = uVar15;
+      puVar7[3] = uVar6;
+    }
+  }
+  if (iVar4 + -1 == 0) {
+    QList_QModelIndex___free((QList<QModelIndex> *)param_1,pDVar2);
+    return;
+  }
+  return;
+}
+
+// ===== 00013794 QList<QModelIndex>::clear()
+
+/* QList<QModelIndex>::clear() */
+
+void __thiscall QList<QModelIndex>::QList_QModelIndex___clear(QList<QModelIndex> *this)
+
+{
+  
+  piVar2 = *(int **)(0x13ba0 + 0x137b0 + @QListData::shared_null);
+  local_14 = piVar2;
+  if (*(int **)this != piVar2) {
+    piVar4 = *(int **)this;
+    if (iVar3 + -1 == 0) {
+      QList_QModelIndex___free(this,*(Data **)this);
+    }
+    *(int **)this = piVar2;
+    if ((*(byte *)(piVar2 + 4) & 1) == 0) {
+      QList_QModelIndex___detach_helper((int)this);
+    }
+  }
+  QList_QModelIndex___D_QList((QList<QModelIndex> *)&local_14);
+  return;
+}
+
+// ===== 00013868 QList<QModelIndex>::append(QModelIndex const&)
+
+/* QList<QModelIndex>::append(QModelIndex const&) */
+
+void __thiscall
+QList<QModelIndex>::QList_QModelIndex___append(QList<QModelIndex> *this,QModelIndex *param_1)
+
+{
+  
+  piVar6 = *(int **)this;
+  if (*piVar6 == 1) {
+    puVar15 = QListData::append();
+    puVar13 = operator_new(0x10);
+    uVar8 = *(param_1 + 0xc);
+    uVar5 = *param_1;
+    uVar16 = *(param_1 + 4);
+    puVar13[2] = *(param_1 + 8);
+    *puVar13 = uVar5;
+    *puVar15 = puVar13;
+    puVar13[1] = uVar16;
+    puVar13[3] = uVar8;
+  }
+  else {
+    local_2c[0] = 0x7fffffff;
+    iVar10 = piVar6[2];
+    pDVar2 = (Data *)QListData::detach_grow((int *)this,(int)local_2c);
+    piVar6 = piVar6 + iVar10 + 5;
+    iVar7 = *(int *)this;
+    iVar10 = local_2c[0] * 4;
+    iVar4 = *(int *)(iVar7 + 8) + 4;
+    iVar14 = iVar7 + iVar4 * 4;
+    puVar15 = (iVar14 + 4);
+    puVar13 = puVar15 + local_2c[0];
+    if (puVar15 != puVar13) {
+      puVar11 = (iVar14 + 8);
+      iVar10 = 0;
+      puVar12 = puVar11;
+      if (((int)puVar13 - (int)puVar11 & 4U) != 0) {
+        puVar3 = operator_new(0x10);
+        puVar17 = *piVar6;
+        iVar10 = 4;
+        puVar12 = (iVar14 + 0xc);
+        uVar16 = puVar17[3];
+        uVar5 = *puVar17;
+        uVar8 = puVar17[1];
+        puVar3[2] = puVar17[2];
+        *puVar3 = uVar5;
+        puVar3[1] = uVar8;
+        puVar3[3] = uVar16;
+        *puVar15 = puVar3;
+        puVar15 = puVar11;
+      }
+      while( true ) {
+        puVar11 = operator_new(0x10);
+        puVar3 = *(undefined4 **)((int)piVar6 + iVar10);
+        uVar5 = *puVar3;
+        uVar8 = puVar3[1];
+        uVar16 = puVar3[3];
+        puVar11[2] = puVar3[2];
+        *puVar11 = uVar5;
+        *puVar15 = puVar11;
+        puVar11[1] = uVar8;
+        puVar11[3] = uVar16;
+        if (puVar13 == puVar12) break;
+        puVar15 = puVar12 + 1;
+        puVar11 = operator_new(0x10);
+        puVar3 = *(undefined4 **)((int)piVar6 + iVar10 + 4);
+        iVar10 = iVar10 + 8;
+        uVar8 = puVar3[3];
+        uVar5 = *puVar3;
+        uVar16 = puVar3[1];
+        puVar11[2] = puVar3[2];
+        *puVar12 = puVar11;
+        puVar12 = puVar12 + 2;
+        *puVar11 = uVar5;
+        puVar11[1] = uVar16;
+        puVar11[3] = uVar8;
+      }
+      iVar7 = *(int *)this;
+      iVar10 = local_2c[0] << 2;
+      iVar4 = *(int *)(iVar7 + 8) + 4;
+    }
+    iVar4 = iVar7 + iVar4 * 4 + local_2c[0] * 4;
+    puVar15 = (iVar4 + 8);
+    puVar13 = (iVar7 + *(int *)(iVar7 + 0xc) * 4 + 0x14);
+    if (puVar15 != puVar13) {
+      puVar11 = (iVar4 + 0xc);
+      puVar3 = ((int)piVar6 + iVar10);
+      iVar10 = 0;
+      puVar12 = puVar11;
+      if (((int)puVar13 - (int)puVar11 & 4U) != 0) {
+        puVar17 = operator_new(0x10);
+        puVar9 = *puVar3;
+        iVar10 = 4;
+        puVar12 = (iVar4 + 0x10);
+        uVar16 = puVar9[3];
+        uVar5 = *puVar9;
+        uVar8 = puVar9[1];
+        puVar17[2] = puVar9[2];
+        *puVar17 = uVar5;
+        puVar17[1] = uVar8;
+        puVar17[3] = uVar16;
+        *puVar15 = puVar17;
+        puVar15 = puVar11;
+      }
+      while( true ) {
+        puVar11 = operator_new(0x10);
+        puVar17 = *(undefined4 **)((int)puVar3 + iVar10);
+        uVar5 = *puVar17;
+        uVar8 = puVar17[1];
+        uVar16 = puVar17[3];
+        puVar11[2] = puVar17[2];
+        *puVar11 = uVar5;
+        *puVar15 = puVar11;
+        puVar11[1] = uVar8;
+        puVar11[3] = uVar16;
+        if (puVar13 == puVar12) break;
+        puVar15 = puVar12 + 1;
+        puVar11 = operator_new(0x10);
+        puVar17 = *(undefined4 **)((int)puVar3 + iVar10 + 4);
+        iVar10 = iVar10 + 8;
+        uVar5 = *puVar17;
+        uVar8 = puVar17[1];
+        uVar16 = puVar17[3];
+        puVar11[2] = puVar17[2];
+        *puVar12 = puVar11;
+        puVar12 = puVar12 + 2;
+        *puVar11 = uVar5;
+        puVar11[1] = uVar8;
+        puVar11[3] = uVar16;
+      }
+    }
+    if (iVar10 + -1 == 0) {
+      QList_QModelIndex___free(this,pDVar2);
+    }
+    iVar10 = local_2c[0];
+    iVar4 = *(int *)this;
+    iVar7 = *(int *)(iVar4 + 8);
+    puVar15 = operator_new(0x10);
+    uVar5 = *param_1;
+    uVar8 = *(param_1 + 4);
+    uVar16 = *(param_1 + 0xc);
+    puVar15[2] = *(param_1 + 8);
+    *puVar15 = uVar5;
+    *(undefined4 **)(iVar4 + iVar7 * 4 + 0x14 + iVar10 * 4) = puVar15;
+    puVar15[1] = uVar8;
+    puVar15[3] = uVar16;
+  }
+  return;
+}
+
+// ===== 00013cc4 QList<QVariant>::append(QVariant const&)
+
+/* QList<QVariant>::append(QVariant const&) */
+
+void __thiscall QList<QVariant>::QList_QVariant___append(QList<QVariant> *this,QVariant *param_1)
+
+{
+  
+  piVar7 = *(int **)this;
+  if (*piVar7 == 1) {
+    puVar4 = QListData::append();
+    pQVar5 = operator_new(0x10);
+    QVariant::QVariant(pQVar5,param_1);
+    *puVar4 = pQVar5;
+    return;
+  }
+  local_2c[0] = 0x7fffffff;
+  iVar13 = piVar7[2];
+  piVar14 = piVar7 + iVar13 + 5;
+  pDVar2 = (Data *)QListData::detach_grow((int *)this,(int)local_2c);
+  iVar11 = local_2c[0] * 4;
+  iVar8 = *(int *)this;
+  iVar6 = *(int *)(iVar8 + 8) + 4;
+  iVar3 = iVar8 + iVar6 * 4;
+  puVar4 = (iVar3 + 4);
+  puVar12 = puVar4 + local_2c[0];
+  if (puVar4 != puVar12) {
+    puVar15 = (iVar3 + 8);
+    pQVar5 = operator_new(0x10);
+    QVariant::QVariant(pQVar5,(QVariant *)*piVar14);
+    *puVar4 = pQVar5;
+    iVar11 = 4;
+    puVar4 = (iVar3 + 0xc);
+    if (puVar12 != puVar15) {
+      puVar9 = puVar4;
+      if (((int)puVar12 - (int)puVar15 & 7U) >> 2 != 0) {
+        pQVar5 = operator_new(0x10);
+        QVariant::QVariant(pQVar5,(QVariant *)piVar7[iVar13 + 6]);
+        *puVar15 = pQVar5;
+        iVar11 = 8;
+        puVar9 = (iVar3 + 0x10);
+        puVar15 = puVar4;
+        if (puVar12 == puVar4) goto LAB_00013e08;
+      }
+      do {
+        pQVar5 = operator_new(0x10);
+        QVariant::QVariant(pQVar5,*(QVariant **)((int)piVar14 + iVar11));
+        *puVar15 = pQVar5;
+        puVar15 = puVar9 + 1;
+        pQVar5 = operator_new(0x10);
+        QVariant::QVariant(pQVar5,*(QVariant **)((int)piVar14 + iVar11 + 4));
+        *puVar9 = pQVar5;
+        iVar11 = iVar11 + 8;
+        puVar9 = puVar9 + 2;
+      } while (puVar12 != puVar15);
+    }
+LAB_00013e08:
+    iVar8 = *(int *)this;
+    iVar11 = local_2c[0] << 2;
+    iVar6 = *(int *)(iVar8 + 8) + 4;
+  }
+  iVar3 = iVar8 + iVar6 * 4 + local_2c[0] * 4;
+  puVar4 = (iVar8 + *(int *)(iVar8 + 0xc) * 4 + 0x14);
+  if ((iVar3 + 8) != puVar4) {
+    puVar12 = (iVar3 + 0xc);
+    puVar9 = ((int)piVar14 + iVar11);
+    pQVar5 = operator_new(0x10);
+    QVariant::QVariant(pQVar5,(QVariant *)*puVar9);
+    iVar11 = 4;
+    puVar15 = (iVar3 + 0x10);
+    *(iVar3 + 8) = pQVar5;
+    if (puVar4 != puVar12) {
+      puVar10 = puVar15;
+      if (((int)puVar4 - (int)puVar12) * 0x20000000 < 0) {
+        pQVar5 = operator_new(0x10);
+        QVariant::QVariant(pQVar5,(QVariant *)puVar9[1]);
+        iVar11 = 8;
+        puVar10 = (iVar3 + 0x14);
+        *puVar12 = pQVar5;
+        puVar12 = puVar15;
+        if (puVar4 == puVar15) goto LAB_00013f1c;
+      }
+      do {
+        pQVar5 = operator_new(0x10);
+        QVariant::QVariant(pQVar5,*(QVariant **)((int)puVar9 + iVar11));
+        *puVar12 = pQVar5;
+        puVar12 = puVar10 + 1;
+        pQVar5 = operator_new(0x10);
+        QVariant::QVariant(pQVar5,*(QVariant **)((int)puVar9 + iVar11 + 4));
+        *puVar10 = pQVar5;
+        iVar11 = iVar11 + 8;
+        puVar10 = puVar10 + 2;
+      } while (puVar4 != puVar12);
+    }
+  }
+LAB_00013f1c:
+  if (iVar11 + -1 == 0) {
+    QList_QVariant___free(this,pDVar2);
+  }
+  iVar11 = local_2c[0];
+  iVar6 = *(int *)this;
+  iVar3 = *(int *)(iVar6 + 8);
+  pQVar5 = operator_new(0x10);
+  QVariant::QVariant(pQVar5,param_1);
+  *(QVariant **)(iVar6 + iVar3 * 4 + 0x14 + iVar11 * 4) = pQVar5;
+  return;
+}
+
+// ===== 00014180 QList<QString>::free(QListData::Data*)
+
+/* QList<QString>::free(QListData::Data*) */
+
+void __thiscall QList<QString>::QList_QString___free(QList<QString> *this,Data *param_1)
+
+{
+  
+  pDVar6 = param_1 + *(int *)(param_1 + 8) * 4 + 0x14;
+  pDVar4 = param_1 + *(int *)(param_1 + 0xc) * 4 + 0x14;
+  if (pDVar6 != pDVar4) {
+    piVar2 = *(int **)(pDVar4 + -4);
+    pDVar5 = pDVar4 + -4;
+    if (pDVar6 != pDVar5) {
+      if ((int)(pDVar4 + (-4 - (int)pDVar6)) * 0x20000000 < 0) {
+        piVar2 = *(int **)(pDVar4 + -8);
+        pDVar5 = pDVar4 + -8;
+        if (pDVar6 == pDVar5) goto LAB_00014284;
+      }
+      do {
+        piVar2 = *(int **)(pDVar5 + -4);
+        piVar2 = *(int **)(pDVar5 + -8);
+        pDVar5 = pDVar5 + -8;
+      } while (pDVar6 != pDVar5);
+    }
+  }
+LAB_00014284:
+  if (*(int *)param_1 == 0) {
+    qFree(param_1);
+    return;
+  }
+  return;
+}
+
+// ===== 0001429c QStringList::~QStringList()
+
+/* QStringList::~QStringList() */
+
+QStringList * __thiscall QStringList::QStringList__D_QStringList(QStringList *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)this,*(Data **)this);
+    }
+  }
+  return this;
+}
+
+// ===== 000142e0 QList<QString>::detach_helper()
+
+/* QList<QString>::detach_helper() */
+
+void __thiscall QList<QString>::QList_QString___detach_helper(QList<QString> *this)
+
+{
+  
+  iVar5 = *(int *)this;
+  iVar7 = *(int *)(iVar5 + 8);
+  pDVar2 = (Data *)QListData::detach((int)this);
+  iVar4 = *(int *)this;
+  iVar9 = iVar4 + *(int *)(iVar4 + 8) * 4;
+  puVar10 = (iVar9 + 0x14);
+  puVar8 = (iVar4 + *(int *)(iVar4 + 0xc) * 4 + 0x14);
+  if (puVar10 != puVar8) {
+    puVar6 = (iVar5 + iVar7 * 4 + 0x14);
+    if (puVar10 != 0x0) {
+      piVar11 = (int *)*puVar6;
+      *puVar10 = piVar11;
+    }
+    puVar3 = (iVar9 + 0x18);
+    iVar4 = 4;
+    if (puVar8 != puVar3) {
+      if (-1 < ((int)puVar8 + (-4 - (int)puVar10)) * 0x20000000) goto LAB_0001437c;
+      while( true ) {
+        if (puVar3 != 0x0) {
+          piVar11 = *(int **)((int)puVar6 + iVar4);
+          *(int **)((int)puVar10 + iVar4) = piVar11;
+        }
+        puVar3 = puVar3 + 1;
+        iVar4 = iVar4 + 4;
+        if (puVar8 == puVar3) break;
+LAB_0001437c:
+        if (puVar3 != 0x0) {
+          piVar11 = *(int **)((int)puVar6 + iVar4);
+          *(int **)((int)puVar10 + iVar4) = piVar11;
+        }
+        puVar3 = puVar3 + 1;
+        iVar4 = iVar4 + 4;
+      }
+    }
+  }
+  if (iVar4 + -1 == 0) {
+    QList_QString___free(this,pDVar2);
+    return;
+  }
+  return;
+}
+
+// ===== 00014400 QList<QString>::clear()
+
+/* QList<QString>::clear() */
+
+void __thiscall QList<QString>::QList_QString___clear(QList<QString> *this)
+
+{
+  
+  pDVar2 = *(Data **)(0x12f34 + 0x1441c + @QListData::shared_null);
+  pDVar4 = *(Data **)this;
+  local_14 = pDVar2;
+  if (*(Data **)this != pDVar2) {
+    piVar3 = *(int **)this;
+    if (iVar5 + -1 == 0) {
+      QList_QString___free(this,*(Data **)this);
+    }
+    *(Data **)this = pDVar2;
+    if (((byte)pDVar2[0x10] & 1) == 0) {
+      QList_QString___detach_helper(this);
+    }
+    pDVar4 = local_14;
+  }
+  if (pDVar4 != (Data *)0x0) {
+    if (iVar5 + -1 == 0) {
+      QList_QString___free((QList<QString> *)&local_14,local_14);
+    }
+  }
+  return;
+}
+
+// ===== 00014528 QList<QString>::append(QString const&)
+
+/* QList<QString>::append(QString const&) */
+
+void __thiscall QList<QString>::QList_QString___append(QList<QString> *this,QString *param_1)
+
+{
+  
+  piVar6 = *(int **)this;
+  if (*piVar6 == 1) {
+    local_24 = *(int **)param_1;
+    puVar12 = QListData::append();
+    *puVar12 = local_24;
+  }
+  else {
+    local_28 = 0x7fffffff;
+    iVar10 = piVar6[2];
+    pDVar2 = (Data *)QListData::detach_grow((int *)this,(int)&local_28);
+    iVar7 = *(int *)this;
+    piVar6 = piVar6 + iVar10 + 5;
+    iVar10 = local_28 * 4;
+    iVar13 = *(int *)(iVar7 + 8) + 4;
+    iVar3 = iVar7 + iVar13 * 4;
+    piVar4 = (int *)(iVar3 + 4);
+    piVar11 = piVar4 + local_28;
+    if (piVar4 != piVar11) {
+      if (piVar4 != (int *)0x0) {
+        piVar15 = (int *)*piVar6;
+        *piVar4 = (int)piVar15;
+      }
+      piVar15 = (int *)(iVar3 + 8);
+      iVar10 = 4;
+      if (piVar11 != piVar15) {
+        if (-1 < ((int)piVar11 + (-4 - (int)piVar4)) * 0x20000000) goto LAB_000145e8;
+        while( true ) {
+          if (piVar15 != (int *)0x0) {
+            piVar8 = *(int **)((int)piVar6 + iVar10);
+            *(int **)((int)piVar4 + iVar10) = piVar8;
+          }
+          piVar15 = piVar15 + 1;
+          iVar10 = iVar10 + 4;
+          if (piVar11 == piVar15) break;
+LAB_000145e8:
+          if (piVar15 != (int *)0x0) {
+            piVar8 = *(int **)((int)piVar6 + iVar10);
+            *(int **)((int)piVar4 + iVar10) = piVar8;
+          }
+          piVar15 = piVar15 + 1;
+          iVar10 = iVar10 + 4;
+        }
+      }
+      iVar7 = *(int *)this;
+      iVar10 = local_28 << 2;
+      iVar13 = *(int *)(iVar7 + 8) + 4;
+    }
+    iVar3 = iVar7 + iVar13 * 4 + local_28 * 4;
+    puVar14 = (iVar3 + 8);
+    puVar12 = (iVar7 + *(int *)(iVar7 + 0xc) * 4 + 0x14);
+    if (puVar14 != puVar12) {
+      puVar9 = ((int)piVar6 + iVar10);
+      if (puVar14 != 0x0) {
+        piVar6 = (int *)*puVar9;
+        *puVar14 = piVar6;
+      }
+      puVar5 = (iVar3 + 0xc);
+      iVar10 = 4;
+      if (puVar12 != puVar5) {
+        if (-1 < ((int)puVar12 + (-4 - (int)puVar14)) * 0x20000000) goto LAB_000146d0;
+        while( true ) {
+          if (puVar5 != 0x0) {
+            piVar6 = *(int **)((int)puVar9 + iVar10);
+            *(int **)((int)puVar14 + iVar10) = piVar6;
+          }
+          puVar5 = puVar5 + 1;
+          iVar10 = iVar10 + 4;
+          if (puVar12 == puVar5) break;
+LAB_000146d0:
+          if (puVar5 != 0x0) {
+            piVar6 = *(int **)((int)puVar9 + iVar10);
+            *(int **)((int)puVar14 + iVar10) = piVar6;
+          }
+          puVar5 = puVar5 + 1;
+          iVar10 = iVar10 + 4;
+        }
+      }
+    }
+    if (iVar10 + -1 == 0) {
+      QList_QString___free(this,pDVar2);
+    }
+    iVar10 = *(int *)this + *(int *)(*(int *)this + 8) * 4 + 0x14;
+    if (iVar10 + local_28 * 4 != 0) {
+      piVar6 = *(int **)param_1;
+      *(int **)(iVar10 + local_28 * 4) = piVar6;
+    }
+  }
+  return;
+}
+
+// ===== 000147e8 QDBusError::~QDBusError()
+
+/* QDBusError::~QDBusError() */
+
+QDBusError * __thiscall QDBusError::QDBusError__D_QDBusError(QDBusError *this)
+
+{
+  
+  piVar3 = *(int **)(this + 8);
+  piVar3 = *(int **)(this + 4);
+  return this;
+}
+

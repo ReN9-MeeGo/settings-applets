@@ -10,7 +10,7 @@
 class QDBusObjectPath;
 class QDBusPendingCallWatcher;
 class QDBusVariant;
-class QVariantMap;
+
 
 namespace ConnUi {
 
@@ -48,7 +48,7 @@ public:
     void getProperties();    // ?
     void savedDiscoverableStatus() const;    // ?
     void setSavedDiscoverableStatus(bool);
-    void isValid() const;    // ?
+    bool isValid() const;
 
 private:
     // members: see notes

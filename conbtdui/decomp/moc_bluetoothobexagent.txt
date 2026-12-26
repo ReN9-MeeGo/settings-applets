@@ -1,0 +1,264 @@
+// ===== 4e03cf84 ConnUi::BluetoothObexAgent::metaObject() const
+
+/* ConnUi::BluetoothObexAgent::metaObject() const */
+
+int __thiscall
+ConnUi::BluetoothObexAgent::ConnUi__BluetoothObexAgent__metaObject(BluetoothObexAgent *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x19e9c + 0x4e03cf9c + @ConnUi::BluetoothObexAgent::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e03cfc4 ConnUi::BluetoothObexAgent::serviceUnregistered()
+
+/* ConnUi::BluetoothObexAgent::serviceUnregistered() */
+
+void __thiscall
+ConnUi::BluetoothObexAgent::ConnUi__BluetoothObexAgent__serviceUnregistered
+          (BluetoothObexAgent *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x19e5c + 0x4e03cfdc + @ConnUi::BluetoothObexAgent::staticMetaObject),6,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e03cff8 ConnUi::BluetoothObexAgent::serviceRegistered()
+
+/* ConnUi::BluetoothObexAgent::serviceRegistered() */
+
+void __thiscall
+ConnUi::BluetoothObexAgent::ConnUi__BluetoothObexAgent__serviceRegistered(BluetoothObexAgent *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x19e28 + 0x4e03d010 + @ConnUi::BluetoothObexAgent::staticMetaObject),5,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e03d02c ConnUi::BluetoothObexAgent::cancel()
+
+/* ConnUi::BluetoothObexAgent::cancel() */
+
+void __thiscall
+ConnUi::BluetoothObexAgent::ConnUi__BluetoothObexAgent__cancel(BluetoothObexAgent *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x19df4 + 0x4e03d044 + @ConnUi::BluetoothObexAgent::staticMetaObject),4,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e03d060 ConnUi::BluetoothObexAgent::error(QString const&, QString const&)
+
+/* ConnUi::BluetoothObexAgent::error(QString const&, QString const&) */
+
+void __thiscall
+ConnUi::BluetoothObexAgent::ConnUi__BluetoothObexAgent__error
+          (BluetoothObexAgent *this,QString *param_1,QString *param_2)
+
+{
+  
+  local_14 = (void *)0x0;
+  local_10 = param_1;
+  local_c = param_2;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x19db8 + 0x4e03d080 + @ConnUi::BluetoothObexAgent::staticMetaObject),3,&local_14
+            );
+  return;
+}
+
+// ===== 4e03d0a8 ConnUi::BluetoothObexAgent::complete(QString const&)
+
+/* ConnUi::BluetoothObexAgent::complete(QString const&) */
+
+void __thiscall
+ConnUi::BluetoothObexAgent::ConnUi__BluetoothObexAgent__complete
+          (BluetoothObexAgent *this,QString *param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x19d70 + 0x4e03d0c8 + @ConnUi::BluetoothObexAgent::staticMetaObject),2,&local_10
+            );
+  return;
+}
+
+// ===== 4e03d0ec ConnUi::BluetoothObexAgent::progress(QString const&, unsigned long long, unsigned long long)
+
+/* ConnUi::BluetoothObexAgent::progress(QString const&, unsigned long long, unsigned long long) */
+
+void __thiscall
+ConnUi::BluetoothObexAgent::ConnUi__BluetoothObexAgent__progress
+          (BluetoothObexAgent *this,QString *param_1,ulonglong param_2,ulonglong param_3)
+
+{
+  
+  local_18 = (void *)0x0;
+  local_10 = &local_20;
+  local_20 = param_2;
+  local_14 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x19d2c + 0x4e03d10c + @ConnUi::BluetoothObexAgent::staticMetaObject),1,&local_18
+            );
+  return;
+}
+
+// ===== 4e03d144 ConnUi::BluetoothObexAgent::authorizationRequested(QString const&, QString const&, QString const&, unsigned long long, int)
+
+/* ConnUi::BluetoothObexAgent::authorizationRequested(QString const&, QString const&, QString
+   const&, unsigned long long, int) */
+
+void ConnUi::BluetoothObexAgent::ConnUi__BluetoothObexAgent__authorizationRequested
+               (QString *param_1,QString *param_2,QString *param_3,ulonglong param_4,int param_5)
+
+{
+  
+  local_20 = (void *)0x0;
+  local_1c = param_2;
+  local_18 = param_3;
+  QMetaObject::activate
+            ((QObject *)param_1,*(QMetaObject **)(0x19cd4 + 0x4e03d164 + @ConnUi::BluetoothObexAgent::staticMetaObject),0,
+             &local_20);
+  return;
+}
+
+// ===== 4e03d1a0 ConnUi::BluetoothObexAgent::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::BluetoothObexAgent::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::BluetoothObexAgent::ConnUi__BluetoothObexAgent__qt_metacall
+          (BluetoothObexAgent *this,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar2 = QObject::qt_metacall();
+  if (-1 < iVar2) {
+    if (param_2 == 0) {
+      switch(iVar2) {
+      case 0:
+        iVar2 = iVar2 + -10;
+        ConnUi__BluetoothObexAgent__authorizationRequested
+                  ((QString *)this,(QString *)param_4[1],(QString *)param_4[2],
+                   *(ulonglong *)param_4[4],*(int *)param_4[5]);
+        break;
+      case 1:
+        iVar2 = iVar2 + -10;
+        ConnUi__BluetoothObexAgent__progress
+                  (this,(QString *)param_4[1],*(ulonglong *)param_4[2],*(ulonglong *)param_4[3]);
+        break;
+      case 2:
+        ConnUi__BluetoothObexAgent__complete(this,(QString *)param_4[1]);
+        iVar2 = iVar2 + -10;
+        break;
+      case 3:
+        iVar2 = iVar2 + -10;
+        ConnUi__BluetoothObexAgent__error(this,(QString *)param_4[1],(QString *)param_4[2]);
+        break;
+      case 4:
+        iVar2 = iVar2 + -10;
+        ConnUi__BluetoothObexAgent__cancel(this);
+        break;
+      case 5:
+        iVar2 = iVar2 + -10;
+        ConnUi__BluetoothObexAgent__serviceRegistered(this);
+        break;
+      case 6:
+        iVar2 = iVar2 + -10;
+        ConnUi__BluetoothObexAgent__serviceUnregistered(this);
+        break;
+      case 7:
+        iVar2 = iVar2 + -10;
+        ConnUi__BluetoothObexAgent__authorizeTransfer
+                  (this,(QString *)param_4[1],(QString *)param_4[2]);
+        break;
+      case 8:
+        ConnUi__BluetoothObexAgent__rejectTransfer(this,(QString *)param_4[1]);
+        iVar2 = iVar2 + -10;
+        break;
+      case 9:
+        ConnUi__BluetoothObexAgent__cancelTransfer(this,(QString *)param_4[1]);
+      default:
+        iVar2 = iVar2 + -10;
+      }
+    }
+    else {
+      if (param_2 == 1) {
+        this_00 = (QString *)*param_4;
+        switch(iVar2) {
+        case 0:
+          ConnUi__BluetoothObexAgent__path();
+          QString::operator=(this_00,(QString *)&local_1c);
+          if (iVar3 + -1 == 0) {
+            QString::free(local_1c);
+            return iVar2 + -4;
+          }
+          break;
+        case 1:
+          ConnUi__BluetoothObexAgent__remoteDeviceAddress();
+          QString::operator=(this_00,(QString *)&local_20);
+          if (iVar3 + -1 == 0) {
+            QString::free(local_20);
+            return iVar2 + -4;
+          }
+          break;
+        case 2:
+          ConnUi__BluetoothObexAgent__fileName();
+          QString::operator=(this_00,(QString *)&local_24);
+          if (iVar3 + -1 == 0) {
+            QString::free(local_24);
+            return iVar2 + -4;
+          }
+          break;
+        case 3:
+          ConnUi__BluetoothObexAgent__mimeType();
+          QString::operator=(this_00,(QString *)&local_28);
+        }
+      }
+      else if ((((param_2 != 2) && (param_2 != 3)) && (param_2 != 4)) &&
+              (((param_2 != 5 && (param_2 != 6)) && ((param_2 != 7 && (param_2 != 8)))))) {
+        return iVar2;
+      }
+      iVar2 = iVar2 + -4;
+    }
+  }
+  return iVar2;
+}
+
+// ===== 4e03d490 ConnUi::BluetoothObexAgent::qt_metacast(char const*)
+
+/* ConnUi::BluetoothObexAgent::qt_metacast(char const*) */
+
+BluetoothObexAgent * __thiscall
+ConnUi::BluetoothObexAgent::ConnUi__BluetoothObexAgent__qt_metacast
+          (BluetoothObexAgent *this,char *param_1)
+
+{
+  
+  iVar3 = 0x19988 + 0x4e03d4b0;
+  if (param_1 == 0x0) {
+    return (BluetoothObexAgent *)0x0;
+  }
+  iVar2 = strcmp(param_1,"ConnUi::BluetoothObexAgent");
+  if (iVar2 == 0) {
+    return this;
+  }
+  iVar3 = strcmp(param_1,"QDBusContext");
+  if (iVar3 == 0) {
+    return this + 8;
+  }
+  pBVar1 = (BluetoothObexAgent *)(*(code *)PTR_qt_metacast_4e057aa8)(this,param_1);
+  return pBVar1;
+}
+

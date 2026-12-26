@@ -1,0 +1,47 @@
+// ===== 000514f8 ConnUi::WapiSheet::metaObject() const
+
+/* ConnUi::WapiSheet::metaObject() const */
+
+int __thiscall ConnUi::WapiSheet::ConnUi__WapiSheet__metaObject(WapiSheet *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x12590 + 0x51510 + @ConnUi::WapiSheet::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00051538 ConnUi::WapiSheet::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::WapiSheet::qt_metacall(QMetaObject::Call, int, void**) */
+
+void ConnUi::WapiSheet::ConnUi__WapiSheet__qt_metacall(void)
+
+{
+  EasyWlanSheet::ConnUi__EasyWlanSheet__qt_metacall();
+  return;
+}
+
+// ===== 0005154c ConnUi::WapiSheet::qt_metacast(char const*)
+
+/* ConnUi::WapiSheet::qt_metacast(char const*) */
+
+void __thiscall ConnUi::WapiSheet::ConnUi__WapiSheet__qt_metacast(WapiSheet *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x1253c + 0x51564 + "ConnUi::WapiSheet"));
+  if (iVar1 == 0) {
+    return;
+  }
+                    /* WARNING: Could not recover jumptable at 0x0001fb78. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*(code *)PTR_ConnUi__EasyWlanSheet__qt_metacast_00064218)(this,param_1);
+  return;
+}
+

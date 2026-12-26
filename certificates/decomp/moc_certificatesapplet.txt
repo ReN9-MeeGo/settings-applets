@@ -1,0 +1,152 @@
+// ===== 00019e68 CertificatesApplet::metaObject() const
+
+/* CertificatesApplet::metaObject() const */
+
+int __thiscall CertificatesApplet::CertificatesApplet__metaObject(CertificatesApplet *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(54480 + 0x19e80 + @CertificatesApplet::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00019ea8 CertificatesApplet::qt_metacall(QMetaObject::Call, int, void**)
+
+/* CertificatesApplet::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+CertificatesApplet::CertificatesApplet__qt_metacall
+          (CertificatesApplet *this,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar3 = QObject::qt_metacall();
+  if ((-1 < iVar3) && (param_2 == 0)) {
+    switch(iVar3) {
+    case 0:
+      CertificatesApplet__saveSelection(this,(QModelIndex *)param_4[1]);
+      iVar3 = iVar3 + -0xb;
+      break;
+    case 1:
+      CertificatesApplet__saveSelection(this,(QList *)param_4[1]);
+      iVar3 = iVar3 + -0xb;
+      break;
+    case 2:
+      iVar3 = iVar3 + -0xb;
+      CertificatesApplet__saveSelection(this,*(CertificateItem **)param_4[1]);
+      break;
+    case 3:
+      pDVar9 = *(Data **)param_4[1];
+      local_2c[0] = pDVar9;
+      if (((byte)pDVar9[0x10] & 1) == 0) {
+        iVar10 = *(int *)(pDVar9 + 8);
+        pDVar5 = (Data *)QListData::detach((int)local_2c);
+        iVar4 = *(int *)(local_2c[0] + 8);
+        pDVar11 = local_2c[0] + iVar4 * 4 + 0x14;
+        pDVar6 = local_2c[0] + *(int *)(local_2c[0] + 0xc) * 4 + 0x14;
+        if (pDVar11 != pDVar6) {
+          pDVar9 = pDVar9 + iVar10 * 4 + 0x14;
+          if (pDVar11 != (Data *)0x0) {
+            piVar8 = *(int **)pDVar9;
+            *(int **)pDVar11 = piVar8;
+          }
+          pDVar7 = local_2c[0] + iVar4 * 4 + 0x18;
+          iVar4 = 4;
+          if (pDVar6 != pDVar7) {
+            if (-1 < (int)(pDVar6 + (-4 - (int)pDVar11)) * 0x20000000) goto LAB_0001a0f4;
+            while( true ) {
+              if (pDVar7 != (Data *)0x0) {
+                piVar8 = *(int **)(pDVar9 + iVar4);
+                *(int **)(pDVar11 + iVar4) = piVar8;
+              }
+              pDVar7 = pDVar7 + 4;
+              iVar4 = iVar4 + 4;
+              if (pDVar6 == pDVar7) break;
+LAB_0001a0f4:
+              if (pDVar7 != (Data *)0x0) {
+                piVar8 = *(int **)(pDVar9 + iVar4);
+                *(int **)(pDVar11 + iVar4) = piVar8;
+              }
+              pDVar7 = pDVar7 + 4;
+              iVar4 = iVar4 + 4;
+            }
+          }
+        }
+        if (iVar4 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)local_2c,pDVar5);
+        }
+      }
+      CertificatesApplet__settingsChanged(this,(QList<QString> *)local_2c,*param_4[2])
+      ;
+      if (local_2c[0] != (Data *)0x0) {
+        if (iVar4 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)local_2c,local_2c[0]);
+        }
+      }
+    default:
+      iVar3 = iVar3 + -0xb;
+      break;
+    case 4:
+      iVar3 = iVar3 + -0xb;
+      uVar2 = CertificatesApplet__preferenceChanged
+                        (this,*(CertificateItem **)param_4[1],*(int *)param_4[2]);
+      if ((undefined1 *)*param_4 != (undefined1 *)0x0) {
+        *(undefined1 *)*param_4 = uVar2;
+      }
+      break;
+    case 5:
+      iVar3 = iVar3 + -0xb;
+      CertificatesApplet__mainWidgetExited(this);
+      break;
+    case 6:
+      iVar3 = iVar3 + -0xb;
+      CertificatesApplet__deleteCertificate(this);
+      break;
+    case 7:
+      iVar3 = iVar3 + -0xb;
+      CertificatesApplet__changePassword(this);
+      break;
+    case 8:
+      iVar3 = iVar3 + -0xb;
+      CertificatesApplet__openSettingsPage(this);
+      break;
+    case 9:
+      iVar3 = iVar3 + -0xb;
+      CertificatesApplet__openFileListPage(this);
+      break;
+    case 10:
+      iVar3 = iVar3 + -0xb;
+      CertificatesApplet__popSelection(this);
+    }
+  }
+  return iVar3;
+}
+
+// ===== 0001a1bc CertificatesApplet::qt_metacast(char const*)
+
+/* CertificatesApplet::qt_metacast(char const*) */
+
+CertificatesApplet * __thiscall
+CertificatesApplet::CertificatesApplet__qt_metacast(CertificatesApplet *this,char *param_1)
+
+{
+  
+  iVar3 = 53620 + 0x1a1dc;
+  if (param_1 == 0x0) {
+    return (CertificatesApplet *)0x0;
+  }
+  iVar2 = strcmp(param_1,"CertificatesApplet");
+  if (iVar2 == 0) {
+    return this;
+  }
+  iVar2 = strcmp(param_1,"DcpAppletIf");
+  if ((iVar2 == 0) || (iVar3 = strcmp(param_1,"com.nokia.m.core.DcpAppletIf/1.0"), iVar3 == 0)) {
+    return this + 8;
+  }
+  pCVar1 = (CertificatesApplet *)(*(code *)PTR_qt_metacast_000276f4)(this,param_1);
+  return pCVar1;
+}
+

@@ -1,0 +1,158 @@
+// ===== 4e03c544 ConnUi::BluetoothPairingProcess::metaObject() const
+
+/* ConnUi::BluetoothPairingProcess::metaObject() const */
+
+int __thiscall
+ConnUi::BluetoothPairingProcess::ConnUi__BluetoothPairingProcess__metaObject
+          (BluetoothPairingProcess *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x1a8dc + 0x4e03c55c + @ConnUi::BluetoothPairingProcess::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e03c584 ConnUi::BluetoothPairingProcess::finished()
+
+/* ConnUi::BluetoothPairingProcess::finished() */
+
+void __thiscall
+ConnUi::BluetoothPairingProcess::ConnUi__BluetoothPairingProcess__finished
+          (BluetoothPairingProcess *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1a89c + 0x4e03c59c + @ConnUi::BluetoothPairingProcess::staticMetaObject),1,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e03c5b8 ConnUi::BluetoothPairingProcess::started()
+
+/* ConnUi::BluetoothPairingProcess::started() */
+
+void __thiscall
+ConnUi::BluetoothPairingProcess::ConnUi__BluetoothPairingProcess__started
+          (BluetoothPairingProcess *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1a868 + 0x4e03c5d0 + @ConnUi::BluetoothPairingProcess::staticMetaObject),0,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e03c5ec ConnUi::BluetoothPairingProcess::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::BluetoothPairingProcess::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::BluetoothPairingProcess::ConnUi__BluetoothPairingProcess__qt_metacall
+          (BluetoothPairingProcess *this,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar3 = QObject::qt_metacall();
+  if (iVar3 < 0) {
+    return iVar3;
+  }
+  if (param_2 == 0) {
+    if (iVar3 == 1) {
+      ConnUi__BluetoothPairingProcess__finished(this);
+      return -2;
+    }
+    if (iVar3 == 2) {
+      ConnUi__BluetoothPairingProcess__start(this,(BluetoothDevice *)param_4[1]);
+      return -1;
+    }
+    if (iVar3 == 0) {
+      ConnUi__BluetoothPairingProcess__started(this);
+    }
+    return iVar3 + -3;
+  }
+  if (param_2 == 1) {
+    pQVar4 = (QString *)*param_4;
+    switch(iVar3) {
+    case 0:
+      QVar2 = (QString)ConnUi__BluetoothPairingProcess__isFinished(this);
+      *pQVar4 = QVar2;
+      break;
+    case 1:
+      QVar2 = (QString)ConnUi__BluetoothPairingProcess__isErrorNotification(this);
+      *pQVar4 = QVar2;
+      break;
+    case 2:
+      QVar2 = (QString)ConnUi__BluetoothPairingProcess__isAutoTrusted(this);
+      *pQVar4 = QVar2;
+      break;
+    case 3:
+      QVar2 = (QString)ConnUi__BluetoothPairingProcess__isAutoConnected(this);
+      *pQVar4 = QVar2;
+      break;
+    case 4:
+      QVar2 = (QString)ConnUi__BluetoothPairingProcess__isIgnoreLegacyPairing(this);
+      *pQVar4 = QVar2;
+      break;
+    case 5:
+      ConnUi__BluetoothPairingProcess__pinCode();
+      QString::operator=(pQVar4,(QString *)&local_1c);
+      if (iVar5 + -1 == 0) {
+        QString::free(local_1c);
+        return iVar3 + -6;
+      }
+    default:
+switchD_4e03c6e8_default:
+    }
+    return iVar3 + -6;
+  }
+  if (param_2 == 2) {
+    pQVar4 = (QString *)*param_4;
+    switch(iVar3) {
+    case 1:
+      ConnUi__BluetoothPairingProcess__setErrorNotification(this,(bool)*pQVar4);
+      return iVar3 + -6;
+    case 2:
+      ConnUi__BluetoothPairingProcess__setAutoTrusted(this,(bool)*pQVar4);
+      return iVar3 + -6;
+    case 3:
+      ConnUi__BluetoothPairingProcess__setAutoConnected(this,(bool)*pQVar4);
+      return iVar3 + -6;
+    case 4:
+      ConnUi__BluetoothPairingProcess__setIgnoreLegacyPairing(this,(bool)*pQVar4);
+      return iVar3 + -6;
+    case 5:
+      ConnUi__BluetoothPairingProcess__setPinCode(this,pQVar4);
+      return iVar3 + -6;
+    }
+  }
+  else if ((((param_2 != 3) && (param_2 != 4)) && (param_2 != 5)) &&
+          (((param_2 != 6 && (param_2 != 7)) && (param_2 != 8)))) {
+    return iVar3;
+  }
+  goto switchD_4e03c6e8_default;
+}
+
+// ===== 4e03c814 ConnUi::BluetoothPairingProcess::qt_metacast(char const*)
+
+/* ConnUi::BluetoothPairingProcess::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::BluetoothPairingProcess::ConnUi__BluetoothPairingProcess__qt_metacast
+          (BluetoothPairingProcess *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x1a60c + 0x4e03c82c + "ConnUi::BluetoothPairingProcess"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e057aa8)(this,param_1);
+  return;
+}
+

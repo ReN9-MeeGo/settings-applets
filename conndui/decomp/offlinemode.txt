@@ -1,0 +1,573 @@
+// ===== 4e1af730 ConnUi::OfflineMode::set(bool)
+
+/* ConnUi::OfflineMode::set(bool) */
+
+void __thiscall ConnUi::OfflineMode::ConnUi__OfflineMode__set(OfflineMode *this,bool param_1)
+
+{
+  RadioState::ConnUi__RadioState__setEnabled((RadioState *)(*(int *)(this + 8) + 8),!param_1);
+  return;
+}
+
+// ===== 4e1af750 ConnUi::OfflineModePrivate::~OfflineModePrivate()
+
+QObject * ConnUi__OfflineModePrivate__D_OfflineModePrivate(QObject *param_1)
+
+{
+  *(int *)param_1 = *(int *)(0x2109c + 0x4e1af76c + @data_rel_ro_4e1d0578) + 8;
+  if (*(int **)(param_1 + 0x18) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x18) + 0x10))();
+  }
+  FUN_4e1b0230(param_1 + 0x14);
+  ConnUi::RadioState::ConnUi__RadioState__D_RadioState((RadioState *)(param_1 + 8));
+  QObject::~QObject(param_1);
+  return param_1;
+}
+
+// ===== 4e1af7b4 FUN_4e1af7b4
+
+QObject * FUN_4e1af7b4(QObject *param_1)
+
+{
+  *(int *)param_1 = *(int *)(0x21038 + 0x4e1af7d0 + @data_rel_ro_4e1d0578) + 8;
+  if (*(int **)(param_1 + 0x18) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x18) + 0x10))();
+  }
+  FUN_4e1b0230(param_1 + 0x14);
+  ConnUi::RadioState::ConnUi__RadioState__D_RadioState((RadioState *)(param_1 + 8));
+  QObject::~QObject(param_1);
+  return param_1;
+}
+
+// ===== 4e1af818 ConnUi::OfflineModePrivate::~OfflineModePrivate()
+
+QObject * ConnUi__OfflineModePrivate__D_OfflineModePrivate(QObject *param_1)
+
+{
+  *(int *)param_1 = *(int *)(0x20fd4 + 0x4e1af834 + @data_rel_ro_4e1d0578) + 8;
+  if (*(int **)(param_1 + 0x18) != (int *)0x0) {
+    (**(code **)(**(int **)(param_1 + 0x18) + 0x10))();
+  }
+  FUN_4e1b0230(param_1 + 0x14);
+  ConnUi::RadioState::ConnUi__RadioState__D_RadioState((RadioState *)(param_1 + 8));
+  QObject::~QObject(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 4e1af884 FUN_4e1af884
+
+QObject * FUN_4e1af884(QObject *param_1)
+
+{
+  
+  iVar4 = 0x20f5c;
+  QObject::QObject(param_1,(QObject *)0x0);
+  iVar4 = iVar4 + 0x4e1af8ac;
+  local_1c = 1;
+  *(int *)param_1 = *(int *)@data_rel_ro_4e1d0578 + 8;
+  ConnUi::RadioState::ConnUi__RadioState__RadioState((RadioState *)(param_1 + 8),&local_1c,0);
+  piVar3 = *(int **)@QListData::shared_null;
+  *(int **)(param_1 + 0x14) = piVar3;
+  *(param_1 + 0x18) = 0;
+  MLocale::MLocale(aMStack_2c,(QObject *)0x0);
+  local_20 = QString("offline");
+  MLocale::installTrCatalog((QString *)aMStack_2c);
+  MLocale::setDefault(aMStack_2c);
+  connect((RadioState *)(param_1 + 8),"2enabledChanged(bool)",param_1,"1radioEnabledChanged(bool)",0);
+  MLocale::~MLocale(aMStack_2c);
+  return param_1;
+}
+
+// ===== 4e1af9ac FUN_4e1af9ac
+
+QObject * FUN_4e1af9ac(QObject *param_1)
+
+{
+  
+  iVar4 = 0x20e34;
+  QObject::QObject(param_1,(QObject *)0x0);
+  iVar4 = iVar4 + 0x4e1af9d4;
+  local_1c = 1;
+  *(int *)param_1 = *(int *)@data_rel_ro_4e1d0578 + 8;
+  ConnUi::RadioState::ConnUi__RadioState__RadioState((RadioState *)(param_1 + 8),&local_1c,0);
+  piVar3 = *(int **)@QListData::shared_null;
+  *(int **)(param_1 + 0x14) = piVar3;
+  *(param_1 + 0x18) = 0;
+  MLocale::MLocale(aMStack_2c,(QObject *)0x0);
+  local_20 = QString("offline");
+  MLocale::installTrCatalog((QString *)aMStack_2c);
+  MLocale::setDefault(aMStack_2c);
+  connect((RadioState *)(param_1 + 8),"2enabledChanged(bool)",param_1,"1radioEnabledChanged(bool)",0);
+  MLocale::~MLocale(aMStack_2c);
+  return param_1;
+}
+
+// ===== 4e1afad4 ConnUi::OfflineMode::currentStatus() const
+
+/* ConnUi::OfflineMode::currentStatus() const */
+
+void __thiscall ConnUi::OfflineMode::ConnUi__OfflineMode__currentStatus(OfflineMode *this)
+
+{
+  RadioState::ConnUi__RadioState__enabled((RadioState *)(*(int *)(this + 8) + 8));
+  return;
+}
+
+// ===== 4e1afaec ConnUi::OfflineMode::requestExitAsync()
+
+/* ConnUi::OfflineMode::requestExitAsync() */
+
+void __thiscall ConnUi::OfflineMode::ConnUi__OfflineMode__requestExitAsync(OfflineMode *this)
+
+{
+  
+  iVar5 = 0x20cfc;
+  iVar2 = ConnUi__OfflineMode__currentStatus(this);
+  iVar5 = iVar5 + 0x4e1afb0c;
+  if (iVar2 != 1) {
+    piVar3 = *(int **)(*(int *)(this + 8) + 0x18);
+    if (piVar3 == (int *)0x0) {
+      qtTrId(local_24,"qtn_offl_exiting");
+      local_28 = 0x14000;
+      pMVar4 = operator_new(0x1c);
+      MMessageBox::MMessageBox(pMVar4,local_24,&local_28);
+      *(MMessageBox **)(*(int *)(this + 8) + 0x18) = pMVar4;
+      MDialog::setSystem(SUB41(*(*(int *)(this + 8) + 0x18),0));
+      connect(*(*(int *)(this + 8) + 0x18),"2finished(int)",
+                       *(int *)(this + 8),"1queryDialogFinished(int)",0);
+      piVar3 = *(int **)(*(int *)(this + 8) + 0x18);
+    }
+    (**(code **)(*piVar3 + 0x114))(piVar3,0);
+  }
+  return;
+}
+
+// ===== 4e1afbf8 ConnUi::OfflineMode::requestExit()
+
+/* ConnUi::OfflineMode::requestExit() */
+
+bool __thiscall ConnUi::OfflineMode::ConnUi__OfflineMode__requestExit(OfflineMode *this)
+
+{
+  
+  iVar2 = 0x20bf0;
+  iVar1 = ConnUi__OfflineMode__currentStatus(this);
+  if (iVar1 == 1) {
+    bVar3 = true;
+  }
+  else {
+    qtTrId(&local_1c,iVar2 + 0x4e1afc18 + "qtn_offl_exiting");
+    local_20 = 0x14000;
+    MMessageBox::MMessageBox((MMessageBox *)aMStack_3c,&local_1c,&local_20);
+    MDialog::setSystem(SUB41(aMStack_3c,0));
+    MDialog::exec(aMStack_3c);
+    iVar2 = MDialog::result();
+    bVar3 = iVar2 == 0x400;
+    if (bVar3) {
+      ConnUi__OfflineMode__set(this,false);
+    }
+    MMessageBox::~MMessageBox((MMessageBox *)aMStack_3c);
+  }
+  return bVar3;
+}
+
+// ===== 4e1afcdc ConnUi::OfflineModePrivate::queryDialogFinished(int)
+
+void ConnUi__OfflineModePrivate__queryDialogFinished(int param_1,int param_2)
+
+{
+  
+  if (param_2 == 0x400) {
+    ConnUi::RadioState::ConnUi__RadioState__setEnabled((RadioState *)(param_1 + 8),true);
+  }
+  else {
+    local_20 = *(int **)(param_1 + 0x14);
+    if ((*(byte *)(local_20 + 4) & 1) == 0) {
+      FUN_4e1b0288(&local_20);
+    }
+    local_1c = 0;
+    local_18 = local_20 + local_20[2] + 5;
+    local_14 = local_20 + local_20[3] + 5;
+    if (local_18 != local_14) {
+      do {
+        ConnUi::OfflineMode::ConnUi__OfflineMode__status((OfflineMode *)*local_18,true);
+        local_18 = local_18 + 1;
+        if (local_1c != 0) break;
+      } while (local_18 != local_14);
+    }
+    FUN_4e1b0230(&local_20);
+  }
+  return;
+}
+
+// ===== 4e1afdb4 ConnUi::OfflineModePrivate::radioEnabledChanged(bool)
+
+void ConnUi__OfflineModePrivate__radioEnabledChanged(int param_1,int param_2)
+
+{
+  
+  if ((*(int *)(param_1 + 0x18) != 0) &&
+     ((iVar2 = MSceneWindow::sceneWindowState(), iVar2 == 0 ||
+      (iVar2 = MSceneWindow::sceneWindowState(), iVar2 == 1)))) {
+    if (param_2 == 0) {
+      return;
+    }
+    MSceneWindow::dismiss();
+  }
+  local_20 = *(int **)(param_1 + 0x14);
+  if ((*(byte *)(local_20 + 4) & 1) == 0) {
+    FUN_4e1b0288(&local_20);
+  }
+  local_1c = 0;
+  local_18 = local_20 + local_20[2] + 5;
+  local_14 = local_20 + local_20[3] + 5;
+  if (local_18 != local_14) {
+    do {
+      ConnUi::OfflineMode::ConnUi__OfflineMode__status
+                ((OfflineMode *)*local_18,(bool)((byte)param_2 ^ 1));
+      local_18 = local_18 + 1;
+      if (local_1c != 0) break;
+    } while (local_18 != local_14);
+  }
+  FUN_4e1b0230(&local_20);
+  return;
+}
+
+// ===== 4e1afebc ConnUi::OfflineMode::~OfflineMode()
+
+/* ConnUi::OfflineMode::~OfflineMode() */
+
+OfflineMode * __thiscall ConnUi::OfflineMode::ConnUi__OfflineMode__D_OfflineMode(OfflineMode *this)
+
+{
+  
+  iVar1 = &bss_4e1d141c;
+  iVar4 = 0x20930 + 0x4e1afed8;
+  iVar5 = &bss_4e1d141c;
+  *(int *)this = *(int *)@vtable for ConnUi::OfflineMode + 8;
+  FUN_4e1b031c(*(int *)(this + 8) + 0x14);
+  iVar3 = *(int *)(iVar4 + iVar1) + -1;
+  *(int *)(iVar4 + iVar1) = iVar3;
+  if (iVar3 < 1) {
+    piVar2 = *(int **)(iVar5 + 4);
+    if (piVar2 != (int *)0x0) {
+      (**(code **)(*piVar2 + 0x10))();
+      *(iVar5 + 4) = 0;
+    }
+    *(iVar4 + iVar1) = 0;
+  }
+  *(this + 8) = 0;
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4e1aff70 ConnUi::OfflineMode::~OfflineMode()
+
+/* ConnUi::OfflineMode::~OfflineMode() */
+
+OfflineMode * __thiscall ConnUi::OfflineMode::ConnUi__OfflineMode__D_OfflineMode(OfflineMode *this)
+
+{
+  
+  iVar1 = &bss_4e1d141c;
+  iVar4 = 0x2087c + 0x4e1aff8c;
+  iVar5 = &bss_4e1d141c;
+  *(int *)this = *(int *)@vtable for ConnUi::OfflineMode + 8;
+  FUN_4e1b031c(*(int *)(this + 8) + 0x14);
+  iVar3 = *(int *)(iVar4 + iVar1) + -1;
+  *(int *)(iVar4 + iVar1) = iVar3;
+  if (iVar3 < 1) {
+    piVar2 = *(int **)(iVar5 + 4);
+    if (piVar2 != (int *)0x0) {
+      (**(code **)(*piVar2 + 0x10))();
+      *(iVar5 + 4) = 0;
+    }
+    *(iVar4 + iVar1) = 0;
+  }
+  *(this + 8) = 0;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4e1b001c ConnUi::OfflineMode::~OfflineMode()
+
+/* ConnUi::OfflineMode::~OfflineMode() */
+
+OfflineMode * __thiscall ConnUi::OfflineMode::ConnUi__OfflineMode__D_OfflineMode(OfflineMode *this)
+
+{
+  
+  iVar1 = &bss_4e1d141c;
+  iVar4 = 0x207d0 + 0x4e1b0038;
+  iVar5 = &bss_4e1d141c;
+  *(int *)this = *(int *)@vtable for ConnUi::OfflineMode + 8;
+  FUN_4e1b031c(*(int *)(this + 8) + 0x14);
+  iVar3 = *(int *)(iVar4 + iVar1) + -1;
+  *(int *)(iVar4 + iVar1) = iVar3;
+  if (iVar3 < 1) {
+    piVar2 = *(int **)(iVar5 + 4);
+    if (piVar2 != (int *)0x0) {
+      (**(code **)(*piVar2 + 0x10))();
+      *(iVar5 + 4) = 0;
+    }
+    *(iVar4 + iVar1) = 0;
+  }
+  *(this + 8) = 0;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4e1b00c8 ConnUi::OfflineMode::OfflineMode(QObject*)
+
+/* ConnUi::OfflineMode::OfflineMode(QObject*) */
+
+OfflineMode * __thiscall
+ConnUi::OfflineMode::ConnUi__OfflineMode__OfflineMode(OfflineMode *this,QObject *param_1)
+
+{
+  
+  iVar4 = 0x2071c;
+  QObject::QObject((QObject *)this,param_1);
+  iVar1 = &bss_4e1d141c;
+  iVar4 = iVar4 + 0x4e1b00ec;
+  iVar6 = &bss_4e1d141c;
+  pvVar5 = *(void **)(iVar6 + 4);
+  iVar3 = *(int *)@vtable for ConnUi::OfflineMode;
+  *(void **)(this + 8) = pvVar5;
+  *(int *)this = iVar3 + 8;
+  if (pvVar5 == (void *)0x0) {
+    *(iVar4 + iVar1) = 1;
+    pvVar5 = operator_new(0x1c);
+    FUN_4e1af884();
+    *(void **)(iVar6 + 4) = pvVar5;
+    *(void **)(this + 8) = pvVar5;
+  }
+  else {
+  }
+  FUN_4e1b03cc((int)pvVar5 + 0x14);
+  bVar2 = (bool)RadioState::ConnUi__RadioState__enabled((RadioState *)(*(int *)(this + 8) + 8));
+  ConnUi__OfflineMode__status(this,bVar2);
+  return this;
+}
+
+// ===== 4e1b017c ConnUi::OfflineMode::OfflineMode(QObject*)
+
+/* ConnUi::OfflineMode::OfflineMode(QObject*) */
+
+OfflineMode * __thiscall
+ConnUi::OfflineMode::ConnUi__OfflineMode__OfflineMode(OfflineMode *this,QObject *param_1)
+
+{
+  
+  iVar4 = 0x20668;
+  QObject::QObject((QObject *)this,param_1);
+  iVar1 = &bss_4e1d141c;
+  iVar4 = iVar4 + 0x4e1b01a0;
+  iVar6 = &bss_4e1d141c;
+  pvVar5 = *(void **)(iVar6 + 4);
+  iVar3 = *(int *)@vtable for ConnUi::OfflineMode;
+  *(void **)(this + 8) = pvVar5;
+  *(int *)this = iVar3 + 8;
+  if (pvVar5 == (void *)0x0) {
+    *(iVar4 + iVar1) = 1;
+    pvVar5 = operator_new(0x1c);
+    FUN_4e1af884();
+    *(void **)(iVar6 + 4) = pvVar5;
+    *(void **)(this + 8) = pvVar5;
+  }
+  else {
+  }
+  FUN_4e1b03cc((int)pvVar5 + 0x14);
+  bVar2 = (bool)RadioState::ConnUi__RadioState__enabled((RadioState *)(*(int *)(this + 8) + 8));
+  ConnUi__OfflineMode__status(this,bVar2);
+  return this;
+}
+
+// ===== 4e1b0230 FUN_4e1b0230
+
+undefined4 * FUN_4e1b0230(undefined4 *param_1)
+
+{
+  
+  piVar3 = (int *)*param_1;
+  if (piVar3 != (int *)0x0) {
+    if ((iVar2 + -1 == 0) && (*(int *)*param_1 == 0)) {
+      qFree((int *)*param_1);
+      return param_1;
+    }
+  }
+  return param_1;
+}
+
+// ===== 4e1b0288 FUN_4e1b0288
+
+void FUN_4e1b0288(int *param_1)
+
+{
+  
+  iVar5 = *param_1;
+  iVar3 = *(int *)(iVar5 + 8);
+  piVar2 = (int *)QListData::detach((int)param_1);
+  iVar6 = *param_1;
+  __src = (void *)(iVar5 + iVar3 * 4 + 0x14);
+  __dest = (void *)(iVar6 + *(int *)(iVar6 + 8) * 4 + 0x14);
+  if ((__src != __dest) &&
+     (uVar4 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14) - (int)__dest, 3 < (int)uVar4)) {
+    memcpy(__dest,__src,uVar4 & 0xfffffffc);
+  }
+  if (iVar3 + -1 != 0) {
+    return;
+  }
+  if (*piVar2 == 0) {
+    qFree(piVar2);
+    return;
+  }
+  return;
+}
+
+// ===== 4e1b031c FUN_4e1b031c
+
+int FUN_4e1b031c(int *param_1,int *param_2)
+
+{
+  
+  if ((*(int *)*param_1 != 1) &&
+     ((int *)*param_1 != *(int **)(0x204c8 + 0x4e1b0340 + @QListData::shared_null))) {
+    FUN_4e1b0288();
+  }
+  iVar3 = *param_1;
+  iVar4 = 0;
+  iVar5 = *param_2;
+  iVar6 = 0;
+  iVar2 = *(int *)(iVar3 + 8);
+  iVar1 = *(int *)(iVar3 + 0xc) - iVar2;
+  while (iVar4 < iVar1) {
+    if (iVar5 == *(int *)(iVar3 + (iVar2 + iVar4) * 4 + 0x14)) {
+      QListData::remove((int)param_1);
+      iVar3 = *param_1;
+      iVar6 = iVar6 + 1;
+      iVar2 = *(int *)(iVar3 + 8);
+      iVar1 = *(int *)(iVar3 + 0xc) - iVar2;
+    }
+    else {
+      iVar4 = iVar4 + 1;
+    }
+  }
+  return iVar6;
+}
+
+// ===== 4e1b03cc FUN_4e1b03cc
+
+void FUN_4e1b03cc(int *param_1,undefined4 *param_2)
+
+{
+  
+  piVar5 = (int *)*param_1;
+  if (*piVar5 == 1) {
+    uVar8 = *param_2;
+    puVar3 = QListData::append();
+    *puVar3 = uVar8;
+  }
+  else {
+    local_24[0] = 0x7fffffff;
+    iVar7 = piVar5[2];
+    piVar2 = (int *)QListData::detach_grow(param_1,(int)local_24);
+    iVar6 = *param_1;
+    piVar5 = piVar5 + iVar7 + 5;
+    __n = local_24[0] * 4;
+    iVar7 = *(int *)(iVar6 + 8) + 4;
+    __dest = (int *)(iVar6 + iVar7 * 4 + 4);
+    if ((piVar5 != __dest) && (3 < (int)__n)) {
+      memcpy(__dest,piVar5,__n);
+      iVar6 = *param_1;
+      __n = local_24[0] << 2;
+      iVar7 = *(int *)(iVar6 + 8) + 4;
+    }
+    __dest_00 = (void *)(iVar6 + iVar7 * 4 + local_24[0] * 4 + 8);
+    if ((__dest_00 != (void *)((int)piVar5 + __n)) &&
+       (uVar4 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14) - (int)__dest_00, 3 < (int)uVar4)) {
+      memcpy(__dest_00,(void *)((int)piVar5 + __n),uVar4 & 0xfffffffc);
+    }
+    if ((iVar6 + -1 == 0) && (*piVar2 == 0)) {
+      qFree(piVar2);
+    }
+    *(*param_1 + *(int *)(*param_1 + 8) * 4 + 0x14 + local_24[0] * 4) = *param_2;
+  }
+  return;
+}
+
+// ===== 4e1b0508 FUN_4e1b0508
+
+void FUN_4e1b0508(uint *param_1,uint param_2)
+
+{
+  *param_1 = 0;
+  if ((param_2 & 1) != 0) {
+    *param_1 = 1;
+  }
+  if ((param_2 & 2) != 0) {
+    *param_1 = *param_1 | 2;
+  }
+  if ((param_2 & 4) != 0) {
+    *param_1 = *param_1 | 4;
+  }
+  if ((param_2 & 8) != 0) {
+    *param_1 = *param_1 | 8;
+  }
+  if ((param_2 & 0x10) != 0) {
+    *param_1 = *param_1 | 0x10;
+  }
+  return;
+}
+
+// ===== 4e1b0570 FUN_4e1b0570
+
+uint FUN_4e1b0570(uint *param_1)
+
+{
+  
+  uVar2 = *param_1;
+  uVar1 = uVar2 & 1;
+  if ((uVar2 & 2) != 0) {
+    uVar1 = uVar1 | 2;
+  }
+  if ((uVar2 & 4) != 0) {
+    uVar1 = uVar1 | 4;
+  }
+  if ((uVar2 & 8) != 0) {
+    uVar1 = uVar1 | 8;
+  }
+  if ((uVar2 & 0x10) != 0) {
+    uVar1 = uVar1 | 0x10;
+  }
+  return uVar1;
+}
+
+// ===== 4e1b05ac FUN_4e1b05ac
+
+bool FUN_4e1b05ac(int param_1,uint param_2)
+
+{
+  
+  iVar2 = *(int *)(param_1 + 0x10);
+  if ((*(int *)(iVar2 + 0x3c) != 0) && (iVar6 = *(int *)(iVar2 + 0x38), -1 < iVar6)) {
+    iVar5 = iVar6 << 2;
+    iVar4 = iVar2;
+    do {
+      while ((iVar3 = *(int *)(iVar5 + iVar4 + 4), iVar1 = iVar2, iVar2 != iVar3 &&
+             (iVar1 = iVar3, *(uint *)(iVar3 + -8) < param_2))) {
+        iVar4 = iVar3;
+      }
+      bVar7 = iVar6 != 0;
+      iVar5 = (iVar6 + -1) * 4;
+      iVar6 = iVar6 + -1;
+    } while (bVar7);
+    if ((iVar2 != iVar1) && (*(uint *)(iVar1 + -8) <= param_2)) {
+      return (*(uint *)(iVar1 + -4) & *(uint *)(param_1 + 8)) == *(uint *)(iVar1 + -4);
+    }
+  }
+  return true;
+}
+

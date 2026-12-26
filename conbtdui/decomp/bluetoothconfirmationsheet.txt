@@ -1,0 +1,265 @@
+// ===== 4e00d6d4 ConnUi::BluetoothConfirmationSheet::isTrusted() const
+
+/* ConnUi::BluetoothConfirmationSheet::isTrusted() const */
+
+void ConnUi::BluetoothConfirmationSheet::ConnUi__BluetoothConfirmationSheet__isTrusted(void)
+
+{
+  BluetoothTrustPanel::ConnUi__BluetoothTrustPanel__isTrusted();
+  return;
+}
+
+// ===== 4e00d6f0 ConnUi::BluetoothConfirmationSheet::createContent()
+
+/* ConnUi::BluetoothConfirmationSheet::createContent() */
+
+void __thiscall
+ConnUi::BluetoothConfirmationSheet::ConnUi__BluetoothConfirmationSheet__createContent
+          (BluetoothConfirmationSheet *this)
+
+{
+  
+  piVar3 = *(int **)(this + 0x20);
+  this_00 = operator_new(0x1c);
+  MWidget::MWidget(this_00,(QGraphicsItem *)0x0);
+  this_01 = operator_new(0x20);
+  BluetoothTrustPanel::ConnUi__BluetoothTrustPanel__BluetoothTrustPanel
+            (this_01,true,(QGraphicsItem *)0x0);
+  piVar3[1] = (int)this_01;
+  this_02 = operator_new(0xc);
+  MLayout::MLayout(this_02,(QGraphicsLayoutItem *)0x0);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this_00);
+  pMVar1 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar1,this_02,2);
+  MAbstractLayoutPolicy::setContentsMargins(@dynamic_4e056d08,@dynamic_4e056d08,@dynamic_4e056d08,@dynamic_4e056d08);
+  (**(code **)(*(int *)pMVar1 + 0x1c))@dynamic_4e056d08,pMVar1;
+  if (*piVar3 != 0) {
+    (**(code **)(*(int *)pMVar1 + 0x34))(pMVar1,*piVar3 + 0x10);
+  }
+  iVar2 = piVar3[1];
+  if (iVar2 != 0) {
+    iVar2 = iVar2 + 0x10;
+  }
+  (**(code **)(*(int *)pMVar1 + 0x34))(pMVar1,iVar2);
+  this_03 = operator_new(0x20);
+  ConnUi::DialogHelperWidget::DialogHelperWidget(this_03,this_00,(QGraphicsItem *)0x0);
+  ConnUi::SimpleSheet::setContent((QGraphicsWidget *)this);
+  return;
+}
+
+// ===== 4e00d7fc non-virtual thunk to ConnUi::BluetoothConfirmationSheet::~BluetoothConfirmationSheet()
+
+/* non-virtual thunk to ConnUi::BluetoothConfirmationSheet::~BluetoothConfirmationSheet() */
+
+void __thiscall
+ConnUi::BluetoothConfirmationSheet::
+non_virtual_thunk_to_ConnUi__BluetoothConfirmationSheet__D_BluetoothConfirmationSheet
+          (BluetoothConfirmationSheet *this)
+
+{
+  ConnUi__BluetoothConfirmationSheet__D_BluetoothConfirmationSheet(this + -0x10);
+  return;
+}
+
+// ===== 4e00d804 non-virtual thunk to ConnUi::BluetoothConfirmationSheet::~BluetoothConfirmationSheet()
+
+/* non-virtual thunk to ConnUi::BluetoothConfirmationSheet::~BluetoothConfirmationSheet() */
+
+void __thiscall
+ConnUi::BluetoothConfirmationSheet::
+non_virtual_thunk_to_ConnUi__BluetoothConfirmationSheet__D_BluetoothConfirmationSheet
+          (BluetoothConfirmationSheet *this)
+
+{
+  ConnUi__BluetoothConfirmationSheet__D_BluetoothConfirmationSheet(this + -8);
+  return;
+}
+
+// ===== 4e00d80c ConnUi::BluetoothConfirmationSheet::~BluetoothConfirmationSheet()
+
+/* ConnUi::BluetoothConfirmationSheet::~BluetoothConfirmationSheet() */
+
+BluetoothConfirmationSheet * __thiscall
+ConnUi::BluetoothConfirmationSheet::ConnUi__BluetoothConfirmationSheet__D_BluetoothConfirmationSheet
+          (BluetoothConfirmationSheet *this)
+
+{
+  
+  pvVar4 = *(void **)(this + 0x20);
+  iVar2 = *(int *)(0x49614 + 0x4e00d824 + @vtable for ConnUi::BluetoothConfirmationSheet);
+  *(int *)(this + 0x10) = iVar2 + 0x1dc;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x140;
+  if (pvVar4 != (void *)0x0) {
+    piVar3 = *(int **)((int)pvVar4 + 8);
+    operator_delete(pvVar4);
+  }
+  ConnUi::SimpleSheet::~SimpleSheet((SimpleSheet *)this);
+  return this;
+}
+
+// ===== 4e00d898 ConnUi::BluetoothConfirmationSheet::BluetoothConfirmationSheet(QString, unsigned int, bool)
+
+/* ConnUi::BluetoothConfirmationSheet::BluetoothConfirmationSheet(QString, unsigned int, bool) */
+
+BluetoothConfirmationSheet * __thiscall
+ConnUi::BluetoothConfirmationSheet::ConnUi__BluetoothConfirmationSheet__BluetoothConfirmationSheet
+          (BluetoothConfirmationSheet *this,QString *param_2,uint param_3,undefined1 param_4)
+
+{
+  
+  iVar4 = 0x49570;
+  ConnUi::SimpleSheet::SimpleSheet((SimpleSheet *)this);
+  iVar4 = iVar4 + 0x4e00d8c8;
+  iVar3 = *(int *)@vtable for ConnUi::BluetoothConfirmationSheet;
+  *(int *)(this + 0x10) = iVar3 + 0x1dc;
+  *(int *)(this + 8) = iVar3 + 0x140;
+  *(int *)this = iVar3 + 8;
+  puVar2 = operator_new(0x10);
+  piVar5 = *(int **)@QString::shared_null;
+  puVar2[2] = piVar5;
+  *(undefined4 **)(this + 0x20) = puVar2;
+  local_28 = QString("Inverted");
+  MWidgetController::setStyleName((QString *)this);
+  *(undefined1 *)(puVar2 + 3) = param_4;
+  QString::operator=((QString *)(puVar2 + 2),param_2);
+  if (*(puVar2 + 3) == '\0') {
+    *puVar2 = 0;
+  }
+  else {
+    this_00 = operator_new(0x1c);
+    BluetoothCodePanel::ConnUi__BluetoothCodePanel__BluetoothCodePanel(this_00,param_3);
+    *puVar2 = this_00;
+  }
+  qtTrId(&local_2c,"qtn_conn_bt_pair_with");
+  local_24 = 0x20;
+  QString::arg((QString *)&local_30,(int)&local_2c,(QChar *)param_2);
+  ConnUi::SimpleSheet::setTitle((QString *)this);
+  qtTrId(&local_34,"qtn_conn_bt_confirm");
+  ConnUi::SimpleSheet::setAcceptLabel((QString *)this);
+  qtTrId(&local_38,"qtn_comm_cancel");
+  ConnUi::SimpleSheet::setRejectLabel((QString *)this);
+  ConnUi__BluetoothConfirmationSheet__createContent(this);
+  return this;
+}
+
+// ===== 4e00daf8 ConnUi::BluetoothConfirmationSheet::BluetoothConfirmationSheet(QString, unsigned int, bool)
+
+/* ConnUi::BluetoothConfirmationSheet::BluetoothConfirmationSheet(QString, unsigned int, bool) */
+
+BluetoothConfirmationSheet * __thiscall
+ConnUi::BluetoothConfirmationSheet::ConnUi__BluetoothConfirmationSheet__BluetoothConfirmationSheet
+          (BluetoothConfirmationSheet *this,QString *param_2,uint param_3,undefined1 param_4)
+
+{
+  
+  iVar4 = 0x49310;
+  ConnUi::SimpleSheet::SimpleSheet((SimpleSheet *)this);
+  iVar4 = iVar4 + 0x4e00db28;
+  iVar3 = *(int *)@vtable for ConnUi::BluetoothConfirmationSheet;
+  *(int *)(this + 0x10) = iVar3 + 0x1dc;
+  *(int *)(this + 8) = iVar3 + 0x140;
+  *(int *)this = iVar3 + 8;
+  puVar2 = operator_new(0x10);
+  piVar5 = *(int **)@QString::shared_null;
+  puVar2[2] = piVar5;
+  *(undefined4 **)(this + 0x20) = puVar2;
+  local_28 = QString("Inverted");
+  MWidgetController::setStyleName((QString *)this);
+  *(undefined1 *)(puVar2 + 3) = param_4;
+  QString::operator=((QString *)(puVar2 + 2),param_2);
+  if (*(puVar2 + 3) == '\0') {
+    *puVar2 = 0;
+  }
+  else {
+    this_00 = operator_new(0x1c);
+    BluetoothCodePanel::ConnUi__BluetoothCodePanel__BluetoothCodePanel(this_00,param_3);
+    *puVar2 = this_00;
+  }
+  qtTrId(&local_2c,"qtn_conn_bt_pair_with");
+  local_24 = 0x20;
+  QString::arg((QString *)&local_30,(int)&local_2c,(QChar *)param_2);
+  ConnUi::SimpleSheet::setTitle((QString *)this);
+  qtTrId(&local_34,"qtn_conn_bt_confirm");
+  ConnUi::SimpleSheet::setAcceptLabel((QString *)this);
+  qtTrId(&local_38,"qtn_comm_cancel");
+  ConnUi::SimpleSheet::setRejectLabel((QString *)this);
+  ConnUi__BluetoothConfirmationSheet__createContent(this);
+  return this;
+}
+
+// ===== 4e00dd58 ConnUi::BluetoothConfirmationSheet::~BluetoothConfirmationSheet()
+
+/* ConnUi::BluetoothConfirmationSheet::~BluetoothConfirmationSheet() */
+
+BluetoothConfirmationSheet * __thiscall
+ConnUi::BluetoothConfirmationSheet::ConnUi__BluetoothConfirmationSheet__D_BluetoothConfirmationSheet
+          (BluetoothConfirmationSheet *this)
+
+{
+  
+  pvVar4 = *(void **)(this + 0x20);
+  iVar2 = *(int *)(0x490c8 + 0x4e00dd70 + @vtable for ConnUi::BluetoothConfirmationSheet);
+  *(int *)(this + 0x10) = iVar2 + 0x1dc;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x140;
+  if (pvVar4 != (void *)0x0) {
+    piVar3 = *(int **)((int)pvVar4 + 8);
+    operator_delete(pvVar4);
+  }
+  ConnUi::SimpleSheet::~SimpleSheet((SimpleSheet *)this);
+  return this;
+}
+
+// ===== 4e00dde4 non-virtual thunk to ConnUi::BluetoothConfirmationSheet::~BluetoothConfirmationSheet()
+
+/* non-virtual thunk to ConnUi::BluetoothConfirmationSheet::~BluetoothConfirmationSheet() */
+
+void __thiscall
+ConnUi::BluetoothConfirmationSheet::
+non_virtual_thunk_to_ConnUi__BluetoothConfirmationSheet__D_BluetoothConfirmationSheet
+          (BluetoothConfirmationSheet *this)
+
+{
+  ConnUi__BluetoothConfirmationSheet__D_BluetoothConfirmationSheet(this + -0x10);
+  return;
+}
+
+// ===== 4e00ddec non-virtual thunk to ConnUi::BluetoothConfirmationSheet::~BluetoothConfirmationSheet()
+
+/* non-virtual thunk to ConnUi::BluetoothConfirmationSheet::~BluetoothConfirmationSheet() */
+
+void __thiscall
+ConnUi::BluetoothConfirmationSheet::
+non_virtual_thunk_to_ConnUi__BluetoothConfirmationSheet__D_BluetoothConfirmationSheet
+          (BluetoothConfirmationSheet *this)
+
+{
+  ConnUi__BluetoothConfirmationSheet__D_BluetoothConfirmationSheet(this + -8);
+  return;
+}
+
+// ===== 4e00ddf4 ConnUi::BluetoothConfirmationSheet::~BluetoothConfirmationSheet()
+
+/* ConnUi::BluetoothConfirmationSheet::~BluetoothConfirmationSheet() */
+
+BluetoothConfirmationSheet * __thiscall
+ConnUi::BluetoothConfirmationSheet::ConnUi__BluetoothConfirmationSheet__D_BluetoothConfirmationSheet
+          (BluetoothConfirmationSheet *this)
+
+{
+  
+  pvVar4 = *(void **)(this + 0x20);
+  iVar2 = *(int *)(0x4902c + 0x4e00de0c + @vtable for ConnUi::BluetoothConfirmationSheet);
+  *(int *)(this + 0x10) = iVar2 + 0x1dc;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x140;
+  if (pvVar4 != (void *)0x0) {
+    piVar3 = *(int **)((int)pvVar4 + 8);
+    operator_delete(pvVar4);
+  }
+  ConnUi::SimpleSheet::~SimpleSheet((SimpleSheet *)this);
+  operator_delete(this);
+  return this;
+}
+

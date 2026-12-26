@@ -1,0 +1,97 @@
+// ===== 4e03c860 ConnUi::PairedDeviceSettingsView::metaObject() const
+
+/* ConnUi::PairedDeviceSettingsView::metaObject() const */
+
+int __thiscall
+ConnUi::PairedDeviceSettingsView::ConnUi__PairedDeviceSettingsView__metaObject
+          (PairedDeviceSettingsView *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x1a5c0 + 0x4e03c878 + @ConnUi::PairedDeviceSettingsView::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e03c8a0 ConnUi::PairedDeviceSettingsView::mandatoryValuesProvided(bool)
+
+/* ConnUi::PairedDeviceSettingsView::mandatoryValuesProvided(bool) */
+
+void __thiscall
+ConnUi::PairedDeviceSettingsView::ConnUi__PairedDeviceSettingsView__mandatoryValuesProvided
+          (PairedDeviceSettingsView *this,bool param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_11;
+  local_11 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1a578 + 0x4e03c8c0 + @ConnUi::PairedDeviceSettingsView::staticMetaObject),1,&local_10
+            );
+  return;
+}
+
+// ===== 4e03c8ec ConnUi::PairedDeviceSettingsView::pairingRemoved()
+
+/* ConnUi::PairedDeviceSettingsView::pairingRemoved() */
+
+void __thiscall
+ConnUi::PairedDeviceSettingsView::ConnUi__PairedDeviceSettingsView__pairingRemoved
+          (PairedDeviceSettingsView *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1a534 + 0x4e03c904 + @ConnUi::PairedDeviceSettingsView::staticMetaObject),0,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e03c920 ConnUi::PairedDeviceSettingsView::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::PairedDeviceSettingsView::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::PairedDeviceSettingsView::ConnUi__PairedDeviceSettingsView__qt_metacall
+          (PairedDeviceSettingsView *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = MWidget::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      ConnUi__PairedDeviceSettingsView__pairingRemoved(this);
+    }
+    else if (iVar1 == 1) {
+      ConnUi__PairedDeviceSettingsView__mandatoryValuesProvided
+                (this,*(bool *)*(param_4 + 4));
+      return -1;
+    }
+    iVar1 = iVar1 + -2;
+  }
+  return iVar1;
+}
+
+// ===== 4e03c984 ConnUi::PairedDeviceSettingsView::qt_metacast(char const*)
+
+/* ConnUi::PairedDeviceSettingsView::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::PairedDeviceSettingsView::ConnUi__PairedDeviceSettingsView__qt_metacast
+          (PairedDeviceSettingsView *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x1a49c + 0x4e03c99c + "ConnUi::PairedDeviceSettingsView"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e0579e4)(this,param_1);
+  return;
+}
+

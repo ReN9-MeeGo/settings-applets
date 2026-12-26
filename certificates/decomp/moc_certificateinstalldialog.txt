@@ -1,0 +1,116 @@
+// ===== 0001aac4 CertificateInstallDialog::metaObject() const
+
+/* CertificateInstallDialog::metaObject() const */
+
+int __thiscall
+CertificateInstallDialog::CertificateInstallDialog__metaObject(CertificateInstallDialog *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(51316 + 0x1aadc + @CertificateInstallDialog::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0001ab04 CertificateInstallDialog::installCertificates(QList<QModelIndex> const&)
+
+/* CertificateInstallDialog::installCertificates(QList<QModelIndex> const&) */
+
+void __thiscall
+CertificateInstallDialog::CertificateInstallDialog__installCertificates
+          (CertificateInstallDialog *this,QList *param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(51244 + 0x1ab24 + @CertificateInstallDialog::staticMetaObject),1,&local_10);
+  return;
+}
+
+// ===== 0001ab48 CertificateInstallDialog::certificateSelected(QModelIndex const&)
+
+/* CertificateInstallDialog::certificateSelected(QModelIndex const&) */
+
+void __thiscall
+CertificateInstallDialog::CertificateInstallDialog__certificateSelected
+          (CertificateInstallDialog *this,QModelIndex *param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(51176 + 0x1ab68 + @CertificateInstallDialog::staticMetaObject),0,&local_10);
+  return;
+}
+
+// ===== 0001ab8c CertificateInstallDialog::qt_metacall(QMetaObject::Call, int, void**)
+
+/* CertificateInstallDialog::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+CertificateInstallDialog::CertificateInstallDialog__qt_metacall
+          (CertificateInstallDialog *this,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar2 = DcpStylableWidget::qt_metacall();
+  if ((-1 < iVar2) && (param_2 == 0)) {
+    switch(iVar2) {
+    case 0:
+      CertificateInstallDialog__certificateSelected(this,(QModelIndex *)param_4[1]);
+      iVar2 = iVar2 + -6;
+      break;
+    case 1:
+      CertificateInstallDialog__installCertificates(this,(QList *)param_4[1]);
+      iVar2 = iVar2 + -6;
+      break;
+    case 2:
+      CertificateInstallDialog__openSettingsPage(this,(QList *)param_4[1]);
+      iVar2 = iVar2 + -6;
+      break;
+    case 3:
+      iVar2 = iVar2 + -6;
+      CertificateInstallDialog__operationCancelled();
+      break;
+    case 4:
+      uVar1 = CertificateInstallDialog__certificateFileSelected(this,(QModelIndex *)param_4[1]);
+      if ((undefined1 *)*param_4 != (undefined1 *)0x0) {
+        *(undefined1 *)*param_4 = uVar1;
+      }
+    default:
+      iVar2 = iVar2 + -6;
+      break;
+    case 5:
+      CertificateInstallDialog__openDetailsPage(this,(QModelIndex *)param_4[1]);
+      iVar2 = iVar2 + -6;
+    }
+  }
+  return iVar2;
+}
+
+// ===== 0001ac5c CertificateInstallDialog::qt_metacast(char const*)
+
+/* CertificateInstallDialog::qt_metacast(char const*) */
+
+void __thiscall
+CertificateInstallDialog::CertificateInstallDialog__qt_metacast
+          (CertificateInstallDialog *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(50908 + 0x1ac74 + "CertificateInstallDialog"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00027410)(this,param_1);
+  return;
+}
+

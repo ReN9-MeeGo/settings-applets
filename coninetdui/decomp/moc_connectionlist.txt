@@ -1,0 +1,191 @@
+// ===== 4e0ba508 ConnUi::ConnectionList::metaObject() const
+
+/* ConnUi::ConnectionList::metaObject() const */
+
+int __thiscall ConnUi::ConnectionList::ConnUi__ConnectionList__metaObject(ConnectionList *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x15b50 + 0x4e0ba520 + @ConnUi::ConnectionList::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e0ba548 ConnUi::ConnectionList::internetAccessPointDisconnectSelected()
+
+/* ConnUi::ConnectionList::internetAccessPointDisconnectSelected() */
+
+void __thiscall
+ConnUi::ConnectionList::ConnUi__ConnectionList__internetAccessPointDisconnectSelected
+          (ConnectionList *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x15b10 + 0x4e0ba560 + @ConnUi::ConnectionList::staticMetaObject),3,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e0ba57c ConnUi::ConnectionList::internetAccessPointConnectSelected()
+
+/* ConnUi::ConnectionList::internetAccessPointConnectSelected() */
+
+void __thiscall
+ConnUi::ConnectionList::ConnUi__ConnectionList__internetAccessPointConnectSelected
+          (ConnectionList *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x15adc + 0x4e0ba594 + @ConnUi::ConnectionList::staticMetaObject),2,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e0ba5b0 ConnUi::ConnectionList::internetAccessPointEditSelected()
+
+/* ConnUi::ConnectionList::internetAccessPointEditSelected() */
+
+void __thiscall
+ConnUi::ConnectionList::ConnUi__ConnectionList__internetAccessPointEditSelected
+          (ConnectionList *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x15aa8 + 0x4e0ba5c8 + @ConnUi::ConnectionList::staticMetaObject),1,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e0ba5e4 ConnUi::ConnectionList::internetAccessPointSelected()
+
+/* ConnUi::ConnectionList::internetAccessPointSelected() */
+
+void __thiscall
+ConnUi::ConnectionList::ConnUi__ConnectionList__internetAccessPointSelected(ConnectionList *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x15a74 + 0x4e0ba5fc + @ConnUi::ConnectionList::staticMetaObject),0,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e0ba618 ConnUi::ConnectionList::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::ConnectionList::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::ConnectionList::ConnUi__ConnectionList__qt_metacall
+          (ConnectionList *this,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar2 = MList::qt_metacall();
+  if (iVar2 < 0) {
+    return iVar2;
+  }
+  if (param_2 == 0) {
+    switch(iVar2) {
+    case 0:
+      ConnUi__ConnectionList__internetAccessPointSelected(this);
+      break;
+    case 1:
+      ConnUi__ConnectionList__internetAccessPointEditSelected(this);
+      break;
+    case 2:
+      ConnUi__ConnectionList__internetAccessPointConnectSelected(this);
+      break;
+    case 3:
+      ConnUi__ConnectionList__internetAccessPointDisconnectSelected(this);
+      break;
+    case 4:
+      ConnUi__ConnectionList__scrollToSelected(this);
+    }
+    return iVar2 + -5;
+  }
+  if (param_2 == 1) {
+    puVar4 = (undefined1 *)*param_4;
+    switch(iVar2) {
+    case 0:
+      uVar1 = ConnUi__ConnectionList__isEditActionEnabled(this);
+      *puVar4 = uVar1;
+      break;
+    case 1:
+      uVar1 = ConnUi__ConnectionList__isConnectActionEnabled(this);
+      *puVar4 = uVar1;
+      break;
+    case 2:
+      uVar1 = ConnUi__ConnectionList__isForgetActionEnabled(this);
+      *puVar4 = uVar1;
+      break;
+    case 3:
+      uVar1 = ConnUi__ConnectionList__isClearModelOnEnterDisplayEvent(this);
+      *puVar4 = uVar1;
+      break;
+    case 4:
+      uVar1 = ConnUi__ConnectionList__isHeaderSuppressionEnabled(this);
+      *puVar4 = uVar1;
+      break;
+    case 5:
+      uVar1 = ConnUi__ConnectionList__isFollowSelectionEnabled(this);
+      *puVar4 = uVar1;
+      break;
+    case 6:
+      uVar1 = ConnUi__ConnectionList__isInternetAccessPointCreationEnabled(this);
+      *puVar4 = uVar1;
+    }
+  }
+  else if (param_2 == 2) {
+    uVar3 = *param_4;
+    switch(iVar2) {
+    case 0:
+      ConnUi__ConnectionList__setEditActionEnabled(this,*(bool *)uVar3);
+      break;
+    case 1:
+      ConnUi__ConnectionList__setConnectActionEnabled(this,*(bool *)uVar3);
+      break;
+    case 2:
+      ConnUi__ConnectionList__setForgetActionEnabled(this,*(bool *)uVar3);
+      break;
+    case 3:
+      ConnUi__ConnectionList__setClearModelOnEnterDisplayEvent(this,*(bool *)uVar3);
+      break;
+    case 4:
+      ConnUi__ConnectionList__setHeaderSuppressionEnabled(this,*(bool *)uVar3);
+      break;
+    case 5:
+      ConnUi__ConnectionList__setFollowSelectionEnabled(this,*(bool *)uVar3);
+      break;
+    case 6:
+      ConnUi__ConnectionList__setInternetAccessPointCreationEnabled(this,*(bool *)uVar3);
+    }
+  }
+  else if ((((param_2 != 3) && (param_2 != 4)) && (param_2 != 5)) &&
+          (((param_2 != 6 && (param_2 != 7)) && (param_2 != 8)))) {
+    return iVar2;
+  }
+  return iVar2 + -7;
+}
+
+// ===== 4e0ba870 ConnUi::ConnectionList::qt_metacast(char const*)
+
+/* ConnUi::ConnectionList::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::ConnectionList::ConnUi__ConnectionList__qt_metacast(ConnectionList *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x157e8 + 0x4e0ba888 + "ConnUi::ConnectionList"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e0d0104)(this,param_1);
+  return;
+}
+

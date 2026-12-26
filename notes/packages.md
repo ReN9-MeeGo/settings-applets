@@ -48,3 +48,32 @@ With two writers: call, network and sim to one (426 KB), everything else to the 
 A shared unit lives in common-cellular/ and is compiled and compared in every target that has it.
 Only its owner changes it. The original code of all shared units is byte for byte the same in the
 targets that have them, except for names in drilldownlistitem that the tools give.
+
+# Tier 2
+
+The scaffold of all eleven targets is committed: units, flags, draft headers, generated units, Ghidra
+text and notes. Other writers can start from it. First in line, by the author of the scaffold: conndui, nfc, bluetooth,
+internet (169064 bytes). What is left after them, three packages without a common unit:
+
+| package | targets | units | bytes |
+|---|---|---|---|
+| Bluetooth | conbtdui | 29 | 277824 |
+| Internet and certificates | coninetdui, certificates | 37 | 268084 |
+| WLAN and NFC | conwlandui, connfcdui | 50 | 313296 |
+| Location and lock | location, locksettings | 12 | 154488 |
+
+The last row is small and goes to whoever is done first; with it on top of "Internet and certificates" or split
+over the packages there are three.
+
+No class of the project is compiled into two of these targets: the only common functions are inline ones of DcpAppletIf
+and MCellCreator. The ConnUi classes are shared by linking. Their headers are in one place each, the src/ of the library that has
+the class, and XINC in config.mk points there:
+
+    conndui <- all others;  coninetdui <- internet, conwlandui;  conbtdui <- bluetooth, connfcdui, nfc;  connfcdui <- nfc
+
+Only the owner of a library changes its headers. A class layout that another target needs (sizeof, inline functions) is settled first.
+
+Open sources looked for: Nokia's PR1.2 DVD has libconninet, libconnsettings, aegis-certman, aegis-crypto, bluez, libcontentaction and
+libthumbnailer, but nothing of conn-dui-*, devicelock or locationsettings. The SDK sysroot has headers of conndui 0.120.1,
+devicelock, aegis_certman, TUIClient and contentaction. A search of GitHub (sailfishos and all repositories) for conndui and conn-dui
+found nothing. The Software Heritage copy of Gitorious has not been searched yet.

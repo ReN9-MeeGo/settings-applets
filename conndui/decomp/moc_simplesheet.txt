@@ -1,0 +1,194 @@
+// ===== 4e1c1194 ConnUi::SimpleSheet::metaObject() const
+
+/* ConnUi::SimpleSheet::metaObject() const */
+
+int __thiscall ConnUi::SimpleSheet::ConnUi__SimpleSheet__metaObject(SimpleSheet *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(63068 + 0x4e1c11ac + @ConnUi::SimpleSheet::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e1c11d4 ConnUi::SimpleSheet::finished(bool)
+
+/* ConnUi::SimpleSheet::finished(bool) */
+
+void __thiscall ConnUi::SimpleSheet::ConnUi__SimpleSheet__finished(SimpleSheet *this,bool param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = &local_11;
+  local_11 = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(62996 + 0x4e1c11f4 + @ConnUi::SimpleSheet::staticMetaObject),2,&local_10
+            );
+  return;
+}
+
+// ===== 4e1c1220 ConnUi::SimpleSheet::rejected()
+
+/* ConnUi::SimpleSheet::rejected() */
+
+void __thiscall ConnUi::SimpleSheet::ConnUi__SimpleSheet__rejected(SimpleSheet *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(62928 + 0x4e1c1238 + @ConnUi::SimpleSheet::staticMetaObject),1,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e1c1254 ConnUi::SimpleSheet::accepted()
+
+/* ConnUi::SimpleSheet::accepted() */
+
+void __thiscall ConnUi::SimpleSheet::ConnUi__SimpleSheet__accepted(SimpleSheet *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(62876 + 0x4e1c126c + @ConnUi::SimpleSheet::staticMetaObject),0,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e1c1288 ConnUi::SimpleSheet::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::SimpleSheet::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::SimpleSheet::ConnUi__SimpleSheet__qt_metacall
+          (SimpleSheet *this,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar4 = MSheet::qt_metacall();
+  if (iVar4 < 0) {
+    return iVar4;
+  }
+  if (param_2 != 0) {
+    if (param_2 == 1) {
+      this_00 = (QString *)*param_4;
+      switch(iVar4) {
+      case 0:
+        ConnUi__SimpleSheet__title();
+        QString::operator=(this_00,(QString *)&local_1c);
+        break;
+      case 1:
+        ConnUi__SimpleSheet__acceptLabel();
+        QString::operator=(this_00,(QString *)&local_20);
+        if (iVar5 + -1 == 0) {
+          QString::free(local_20);
+          return iVar4 + -5;
+        }
+        break;
+      case 2:
+        ConnUi__SimpleSheet__rejectLabel();
+        QString::operator=(this_00,(QString *)&local_24);
+        if (iVar5 + -1 == 0) {
+          QString::free(local_24);
+          return iVar4 + -5;
+        }
+        break;
+      case 3:
+        QVar3 = (QString)ConnUi__SimpleSheet__isProgressIndicatorVisible(this);
+        *this_00 = QVar3;
+        return iVar4 + -5;
+      case 4:
+        QVar3 = (QString)ConnUi__SimpleSheet__isAcceptEnabled(this);
+        *this_00 = QVar3;
+        return iVar4 + -5;
+      }
+    }
+    else if (param_2 == 2) {
+      switch(iVar4) {
+      case 0:
+        ConnUi__SimpleSheet__setTitle(this,(QString *)*param_4);
+        return iVar4 + -5;
+      case 1:
+        ConnUi__SimpleSheet__setAcceptLabel((QString *)this);
+        return iVar4 + -5;
+      case 2:
+        ConnUi__SimpleSheet__setRejectLabel((QString *)this);
+        return iVar4 + -5;
+      case 3:
+        ConnUi__SimpleSheet__setProgressIndicatorVisible(SUB41(this,0));
+        return iVar4 + -5;
+      case 4:
+        ConnUi__SimpleSheet__setAcceptEnabled(this,(bool)*(QString *)*param_4);
+        return iVar4 + -5;
+      }
+    }
+    else if ((((param_2 != 3) && (param_2 != 4)) && (param_2 != 5)) &&
+            (((param_2 != 6 && (param_2 != 7)) && (param_2 != 8)))) {
+      return iVar4;
+    }
+    return iVar4 + -5;
+  }
+  switch(iVar4) {
+  case 0:
+    ConnUi__SimpleSheet__accepted(this);
+  default:
+switchD_4e1c1304_default:
+    break;
+  case 1:
+    ConnUi__SimpleSheet__rejected(this);
+    break;
+  case 2:
+    ConnUi__SimpleSheet__finished(this,*(bool *)param_4[1]);
+    break;
+  case 3:
+    ConnUi__SimpleSheet__setAcceptEnabled(this,*(bool *)param_4[1]);
+    break;
+  case 4:
+    (**(code **)(*(int *)this + 0x120))(this);
+    break;
+  case 5:
+    (**(code **)(*(int *)this + 0x124))(this);
+    break;
+  case 6:
+    (**(code **)(*(int *)this + 0x128))(this,*(undefined1 *)param_4[1]);
+    break;
+  case 7:
+    uVar2 = ConnUi__SimpleSheet__exec(this,*(MWindow **)param_4[1]);
+    if ((undefined1 *)*param_4 != (undefined1 *)0x0) {
+      *(undefined1 *)*param_4 = uVar2;
+LAB_4e1c1484:
+      return iVar4 + -9;
+    }
+    goto switchD_4e1c1304_default;
+  case 8:
+    uVar2 = ConnUi__SimpleSheet__exec(this,(MWindow *)0x0);
+    if ((undefined1 *)*param_4 != (undefined1 *)0x0) {
+      *(undefined1 *)*param_4 = uVar2;
+      goto LAB_4e1c1484;
+    }
+    goto switchD_4e1c1304_default;
+  }
+  return iVar4 + -9;
+}
+
+// ===== 4e1c15c4 ConnUi::SimpleSheet::qt_metacast(char const*)
+
+/* ConnUi::SimpleSheet::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::SimpleSheet::ConnUi__SimpleSheet__qt_metacast(SimpleSheet *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(61996 + 0x4e1c15dc + "ConnUi::SimpleSheet"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e1d0fb0)(this,param_1);
+  return;
+}
+

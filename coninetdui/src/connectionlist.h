@@ -40,13 +40,13 @@ private:
 class ConnectionList : public MList    // sizeof 0x20
 {
     Q_OBJECT
-    Q_PROPERTY(bool editActionEnabled READ editActionEnabled WRITE setEditActionEnabled)
-    Q_PROPERTY(bool connectActionEnabled READ connectActionEnabled WRITE setConnectActionEnabled)
-    Q_PROPERTY(bool forgetActionEnabled READ forgetActionEnabled WRITE setForgetActionEnabled)
-    Q_PROPERTY(bool clearModelOnEnterDisplayEvent READ clearModelOnEnterDisplayEvent WRITE setClearModelOnEnterDisplayEvent)
-    Q_PROPERTY(bool headerSuppressionEnabled READ headerSuppressionEnabled WRITE setHeaderSuppressionEnabled)
-    Q_PROPERTY(bool followSelectionEnabled READ followSelectionEnabled WRITE setFollowSelectionEnabled)
-    Q_PROPERTY(bool internetAccessPointCreationEnabled READ internetAccessPointCreationEnabled WRITE setInternetAccessPointCreationEnabled)
+    Q_PROPERTY(bool editActionEnabled READ isEditActionEnabled WRITE setEditActionEnabled)
+    Q_PROPERTY(bool connectActionEnabled READ isConnectActionEnabled WRITE setConnectActionEnabled)
+    Q_PROPERTY(bool forgetActionEnabled READ isForgetActionEnabled WRITE setForgetActionEnabled)
+    Q_PROPERTY(bool clearModelOnEnterDisplayEvent READ isClearModelOnEnterDisplayEvent WRITE setClearModelOnEnterDisplayEvent)
+    Q_PROPERTY(bool headerSuppressionEnabled READ isHeaderSuppressionEnabled WRITE setHeaderSuppressionEnabled)
+    Q_PROPERTY(bool followSelectionEnabled READ isFollowSelectionEnabled WRITE setFollowSelectionEnabled)
+    Q_PROPERTY(bool internetAccessPointCreationEnabled READ isInternetAccessPointCreationEnabled WRITE setInternetAccessPointCreationEnabled)
 
 public:
     explicit ConnectionList(MWidget *);
@@ -71,17 +71,17 @@ public:
     void setConnectActionEnabled(bool);
     void setForgetActionEnabled(bool);
     void setFollowSelectionEnabled(bool);
-    void isFollowSelectionEnabled() const;    // ?
+    bool isFollowSelectionEnabled() const;
     void setInternetAccessPointCreationEnabled(bool);
-    void isInternetAccessPointCreationEnabled() const;    // ?
+    bool isInternetAccessPointCreationEnabled() const;
     void setClearModelOnEnterDisplayEvent(bool);
-    void isClearModelOnEnterDisplayEvent() const;    // ?
+    bool isClearModelOnEnterDisplayEvent() const;
     void setShowDrillDownIcon(bool);
     void setHeaderSuppressionEnabled(bool);
-    void isHeaderSuppressionEnabled();    // ?
-    void isForgetActionEnabled() const;    // ?
-    void isConnectActionEnabled() const;    // ?
-    void isEditActionEnabled() const;    // ?
+    bool isHeaderSuppressionEnabled();
+    bool isForgetActionEnabled() const;
+    bool isConnectActionEnabled() const;
+    bool isEditActionEnabled() const;
 
 private:
     // members: see notes

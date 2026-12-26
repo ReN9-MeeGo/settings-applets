@@ -1,0 +1,172 @@
+// ===== 00049230 FUN_00049230
+
+void FUN_00049230(void)
+
+{
+  
+  iVar5 = @QString::~QString();
+  iVar2 = 0x1a858 + 0x49248;
+  uVar1 = QString::fromAscii_helper("FullEventBanner",-1);
+  uVar4 = *(iVar2 + iVar5);
+  uVar3 = *@data_647b0;
+  iVar5 = &bss_648c8;
+  *&bss_648c8 = uVar1;
+  __aeabi_atexit(iVar5,uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("ShortEventBanner",-1);
+  *(iVar5 + 4) = uVar1;
+  __aeabi_atexit((iVar5 + 4),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("PrivateEventBanner",-1);
+  *(iVar5 + 8) = uVar1;
+  __aeabi_atexit((iVar5 + 8),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("InformationBanner",-1);
+  *(iVar5 + 0xc) = uVar1;
+  __aeabi_atexit((iVar5 + 0xc),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("LockScreenEventBanner",-1);
+  *(iVar5 + 0x10) = uVar1;
+  __aeabi_atexit((iVar5 + 0x10),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("SystemBanner",-1);
+  *(iVar5 + 0x14) = uVar1;
+  __aeabi_atexit((iVar5 + 0x14),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("GenericBanner",-1);
+  *(iVar5 + 0x18) = uVar1;
+  __aeabi_atexit((iVar5 + 0x18),uVar4,uVar3);
+  return;
+}
+
+// ===== 00049398 ConnUi::WapiPskPropertyMapper::invalidKeys() const
+
+/* ConnUi::WapiPskPropertyMapper::invalidKeys() const */
+
+void __thiscall
+ConnUi::WapiPskPropertyMapper::ConnUi__WapiPskPropertyMapper__invalidKeys
+          (WapiPskPropertyMapper *this)
+
+{
+  
+  piVar2 = *(int **)(0x1a6f8 + 0x493a8 + @QListData::shared_null);
+  *(int **)this = piVar2;
+  return;
+}
+
+// ===== 000493dc ConnUi::WapiPskPropertyMapper::value() const
+
+/* ConnUi::WapiPskPropertyMapper::value() const */
+
+void ConnUi::WapiPskPropertyMapper::ConnUi__WapiPskPropertyMapper__value(void)
+
+{
+  
+  MTextEdit::text();
+  iVar2 = WapiPresharedKeyTextEdit::ConnUi__WapiPresharedKeyTextEdit__isHexMode
+                    ((WapiPresharedKeyTextEdit *)**(undefined4 **)(in_r1 + 4));
+  if (iVar2 == 0) {
+    QString::toAscii();
+  }
+  else {
+    QString::toAscii();
+    QByteArray::fromHex((QByteArray *)&local_24);
+  }
+  QVariant::QVariant(in_r0,(QByteArray *)&local_24);
+  return;
+}
+
+// ===== 000494ec ConnUi::WapiPskPropertyMapper::key() const
+
+/* ConnUi::WapiPskPropertyMapper::key() const */
+
+WapiPskPropertyMapper * __thiscall
+ConnUi::WapiPskPropertyMapper::ConnUi__WapiPskPropertyMapper__key(WapiPskPropertyMapper *this)
+
+{
+  
+  uVar1 = QString::fromAscii_helper((0x1a59c + 0x49504 + "EAP_wpa_preshared_key"),-1);
+  *this = uVar1;
+  return this;
+}
+
+// ===== 00049524 ConnUi::WapiPskPropertyMapper::~WapiPskPropertyMapper()
+
+/* ConnUi::WapiPskPropertyMapper::~WapiPskPropertyMapper() */
+
+WapiPskPropertyMapper * __thiscall
+ConnUi::WapiPskPropertyMapper::ConnUi__WapiPskPropertyMapper__D_WapiPskPropertyMapper
+          (WapiPskPropertyMapper *this)
+
+{
+  
+  iVar1 = 0x1a564 + 0x4953c;
+  *(int *)this = *(int *)@vtable for ConnUi::WapiPskPropertyMapper + 8;
+  operator_delete(*(void **)(this + 4));
+  *(int *)this = *(int *)@vtable for ConnUi::ValueKeyMapperIf + 8;
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0004957c ConnUi::WapiPskPropertyMapper::~WapiPskPropertyMapper()
+
+/* ConnUi::WapiPskPropertyMapper::~WapiPskPropertyMapper() */
+
+WapiPskPropertyMapper * __thiscall
+ConnUi::WapiPskPropertyMapper::ConnUi__WapiPskPropertyMapper__D_WapiPskPropertyMapper
+          (WapiPskPropertyMapper *this)
+
+{
+  
+  iVar1 = 0x1a50c + 0x49594;
+  *(int *)this = *(int *)@vtable for ConnUi::WapiPskPropertyMapper + 8;
+  operator_delete(*(void **)(this + 4));
+  *(int *)this = *(int *)@vtable for ConnUi::ValueKeyMapperIf + 8;
+  return this;
+}
+
+// ===== 000495cc ConnUi::WapiPskPropertyMapper::~WapiPskPropertyMapper()
+
+/* ConnUi::WapiPskPropertyMapper::~WapiPskPropertyMapper() */
+
+WapiPskPropertyMapper * __thiscall
+ConnUi::WapiPskPropertyMapper::ConnUi__WapiPskPropertyMapper__D_WapiPskPropertyMapper
+          (WapiPskPropertyMapper *this)
+
+{
+  
+  iVar1 = 0x1a4bc + 0x495e4;
+  *(int *)this = *(int *)@vtable for ConnUi::WapiPskPropertyMapper + 8;
+  operator_delete(*(void **)(this + 4));
+  *(int *)this = *(int *)@vtable for ConnUi::ValueKeyMapperIf + 8;
+  return this;
+}
+
+// ===== 0004961c ConnUi::WapiPskPropertyMapper::WapiPskPropertyMapper(ConnUi::WapiPresharedKeyTextEdit*)
+
+/* ConnUi::WapiPskPropertyMapper::WapiPskPropertyMapper(ConnUi::WapiPresharedKeyTextEdit*) */
+
+WapiPskPropertyMapper * __thiscall
+ConnUi::WapiPskPropertyMapper::ConnUi__WapiPskPropertyMapper__WapiPskPropertyMapper
+          (WapiPskPropertyMapper *this,WapiPresharedKeyTextEdit *param_1)
+
+{
+  
+  *(int *)this = *(int *)(0x1a46c + 0x49634 + @vtable for ConnUi::WapiPskPropertyMapper) + 8;
+  puVar1 = operator_new(4);
+  *puVar1 = param_1;
+  *(undefined4 **)(this + 4) = puVar1;
+  return this;
+}
+
+// ===== 00049668 ConnUi::WapiPskPropertyMapper::WapiPskPropertyMapper(ConnUi::WapiPresharedKeyTextEdit*)
+
+/* ConnUi::WapiPskPropertyMapper::WapiPskPropertyMapper(ConnUi::WapiPresharedKeyTextEdit*) */
+
+WapiPskPropertyMapper * __thiscall
+ConnUi::WapiPskPropertyMapper::ConnUi__WapiPskPropertyMapper__WapiPskPropertyMapper
+          (WapiPskPropertyMapper *this,WapiPresharedKeyTextEdit *param_1)
+
+{
+  
+  *(int *)this = *(int *)(0x1a420 + 0x49680 + @vtable for ConnUi::WapiPskPropertyMapper) + 8;
+  puVar1 = operator_new(4);
+  *puVar1 = param_1;
+  *(undefined4 **)(this + 4) = puVar1;
+  return this;
+}
+

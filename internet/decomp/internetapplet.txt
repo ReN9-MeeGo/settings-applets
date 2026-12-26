@@ -1,0 +1,1029 @@
+// ===== 0000d670 qt_plugin_query_verification_data
+
+int qt_plugin_query_verification_data(void)
+
+{
+  return 0x11fc0 + 0xd680 + "pattern=QT_PLUGIN_VERIFICATION_DATA\nversion=4.7.4\ndebug=false\nbuildkey=armv6 linux g++-4 full-config";
+}
+
+// ===== 0000d69c non-virtual thunk to ConnUi::InternetApplet::title() const
+
+/* non-virtual thunk to ConnUi::InternetApplet::title() const */
+
+void __thiscall
+ConnUi::InternetApplet::non_virtual_thunk_to_ConnUi__InternetApplet__title(InternetApplet *this)
+
+{
+  ConnUi__InternetApplet__title(this);
+  return;
+}
+
+// ===== 0000d6a4 ConnUi::InternetApplet::title() const
+
+/* ConnUi::InternetApplet::title() const */
+
+void __thiscall ConnUi::InternetApplet::ConnUi__InternetApplet__title(InternetApplet *this)
+
+{
+  
+  piVar2 = *(int **)(0x11f8c + 0xd6b4 + @QString::shared_null);
+  *(int **)this = piVar2;
+  return;
+}
+
+// ===== 0000d6e8 non-virtual thunk to ConnUi::InternetApplet::viewMenuItems()
+
+/* non-virtual thunk to ConnUi::InternetApplet::viewMenuItems() */
+
+void __thiscall
+ConnUi::InternetApplet::non_virtual_thunk_to_ConnUi__InternetApplet__viewMenuItems
+          (InternetApplet *this)
+
+{
+  ConnUi__InternetApplet__viewMenuItems(this);
+  return;
+}
+
+// ===== 0000d6f0 ConnUi::InternetApplet::viewMenuItems()
+
+/* ConnUi::InternetApplet::viewMenuItems() */
+
+void __thiscall ConnUi::InternetApplet::ConnUi__InternetApplet__viewMenuItems(InternetApplet *this)
+
+{
+  
+  piVar2 = *(int **)(0x11f40 + 0xd700 + @QVectorData::shared_null);
+  *(int **)this = piVar2;
+  return;
+}
+
+// ===== 0000d734 ConnUi::InternetApplet::connectionError(QString const&)
+
+/* ConnUi::InternetApplet::connectionError(QString const&) */
+
+void ConnUi::InternetApplet::ConnUi__InternetApplet__connectionError(QString *param_1)
+
+{
+  QObject::deleteLater();
+  *(param_1 + 0x44) = 0;
+  return;
+}
+
+// ===== 0000d754 ConnUi::InternetApplet::connectionFinished()
+
+/* ConnUi::InternetApplet::connectionFinished() */
+
+void __thiscall
+ConnUi::InternetApplet::ConnUi__InternetApplet__connectionFinished(InternetApplet *this)
+
+{
+  QObject::deleteLater();
+  *(this + 0x44) = 0;
+  return;
+}
+
+// ===== 0000d774 ConnUi::InternetApplet::connectActivated()
+
+/* ConnUi::InternetApplet::connectActivated() */
+
+void __thiscall
+ConnUi::InternetApplet::ConnUi__InternetApplet__connectActivated(InternetApplet *this)
+
+{
+  
+  iVar3 = 0x11eb0 + 0xd790;
+  if (*(int *)(this + 0x44) == 0) {
+    this_00 = operator_new(0xc);
+    ConnUi::ConnectionProcess::ConnectionProcess
+              (this_00,(InternetAccessPoint *)(this + 0x34),(QObject *)0x0);
+    iVar1 = "1connectionFinished()";
+    iVar2 = "2finished()";
+    *(ConnectionProcess **)(this + 0x44) = this_00;
+    connect(this_00,iVar2,this,iVar3 + iVar1,0);
+    connect(*(this + 0x44),"2error(QString)",this,"1connectionError(QString)",0);
+    ConnUi::ConnectionProcess::start();
+    if (*(InternetKnownNetworksWidget **)(this + 0x10) != (InternetKnownNetworksWidget *)0x0) {
+      InternetKnownNetworksWidget::ConnUi__InternetKnownNetworksWidget__editorStartedConnecting
+                (*(InternetKnownNetworksWidget **)(this + 0x10));
+      return;
+    }
+  }
+  return;
+}
+
+// ===== 0000d830 ConnUi::InternetApplet::dataCounterPage()
+
+/* ConnUi::InternetApplet::dataCounterPage() */
+
+DataCounterWidget * __thiscall
+ConnUi::InternetApplet::ConnUi__InternetApplet__dataCounterPage(InternetApplet *this)
+
+{
+  
+  pDVar1 = *(DataCounterWidget **)(this + 0x1c);
+  if (pDVar1 == (DataCounterWidget *)0x0) {
+    this_00 = operator_new(0x34);
+    DataCounterWidget::DataCounterWidget(this_00,true,(QGraphicsWidget *)0x0);
+    pDVar1 = *(DataCounterWidget **)(this + 0x1c);
+    if (pDVar1 != this_00) {
+      QMetaObject::changeGuard((QObject **)(this + 0x1c),(QObject *)this_00);
+      pDVar1 = *(DataCounterWidget **)(this + 0x1c);
+    }
+  }
+  return pDVar1;
+}
+
+// ===== 0000d888 ConnUi::InternetApplet::knownNetworksPage()
+
+/* ConnUi::InternetApplet::knownNetworksPage() */
+
+InternetKnownNetworksWidget * __thiscall
+ConnUi::InternetApplet::ConnUi__InternetApplet__knownNetworksPage(InternetApplet *this)
+
+{
+  
+  pIVar1 = *(InternetKnownNetworksWidget **)(this + 0x10);
+  if (pIVar1 == (InternetKnownNetworksWidget *)0x0) {
+    this_00 = operator_new(0x44);
+    InternetKnownNetworksWidget::ConnUi__InternetKnownNetworksWidget__InternetKnownNetworksWidget
+              (this_00,this,(QGraphicsWidget *)0x0);
+    pIVar1 = *(InternetKnownNetworksWidget **)(this + 0x10);
+    if (pIVar1 != this_00) {
+      QMetaObject::changeGuard((QObject **)(this + 0x10),(QObject *)this_00);
+      pIVar1 = *(InternetKnownNetworksWidget **)(this + 0x10);
+    }
+  }
+  return pIVar1;
+}
+
+// ===== 0000d8e0 ConnUi::InternetApplet::mainPage()
+
+/* ConnUi::InternetApplet::mainPage() */
+
+undefined4 __thiscall ConnUi::InternetApplet::ConnUi__InternetApplet__mainPage(InternetApplet *this)
+
+{
+  
+  iVar1 = 0x11d40 + 0xd900;
+  if (*(int *)(this + 0xc) == 0) {
+    this_00 = operator_new(0x38);
+    InternetWidget::ConnUi__InternetWidget__InternetWidget(this_00,this,(QGraphicsWidget *)0x0);
+    if (*(InternetWidget **)(this + 0xc) != this_00) {
+      QMetaObject::changeGuard((QObject **)(this + 0xc),(QObject *)this_00);
+    }
+  }
+  if (this[0x24] == (InternetApplet)0x0) {
+    QTimer::singleShot(0,(QObject *)this,"1registerDBusService()");
+  }
+  return *(this + 0xc);
+}
+
+// ===== 0000d960 non-virtual thunk to ConnUi::InternetApplet::constructWidget(int)
+
+/* non-virtual thunk to ConnUi::InternetApplet::constructWidget(int) */
+
+void __thiscall
+ConnUi::InternetApplet::non_virtual_thunk_to_ConnUi__InternetApplet__constructWidget
+          (InternetApplet *this,int param_1)
+
+{
+  ConnUi__InternetApplet__constructWidget(this + -8,param_1);
+  return;
+}
+
+// ===== 0000d968 ConnUi::InternetApplet::constructWidget(int)
+
+/* ConnUi::InternetApplet::constructWidget(int) */
+
+void __thiscall
+ConnUi::InternetApplet::ConnUi__InternetApplet__constructWidget(InternetApplet *this,int param_1)
+
+{
+  *(int *)(this + 0x20) = param_1;
+  if (param_1 == 1) {
+                    /* WARNING: Could not recover jumptable at 0x0000d3ac. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    (*(code *)PTR_ConnUi__InternetApplet__knownNetworksPage_0001fb94)();
+    return;
+  }
+  if (param_1 == 2) {
+                    /* WARNING: Could not recover jumptable at 0x0000cbc0. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    (*(code *)PTR_ConnUi__InternetApplet__dataCounterPage_0001f8f0)();
+    return;
+  }
+                    /* WARNING: Could not recover jumptable at 0x0000d304. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*(code *)PTR_ConnUi__InternetApplet__mainPage_0001fb5c)();
+  return;
+}
+
+// ===== 0000d9a8 non-virtual thunk to ConnUi::InternetApplet::constructBrief(int)
+
+/* non-virtual thunk to ConnUi::InternetApplet::constructBrief(int) */
+
+void __thiscall
+ConnUi::InternetApplet::non_virtual_thunk_to_ConnUi__InternetApplet__constructBrief
+          (InternetApplet *this,int param_1)
+
+{
+  ConnUi__InternetApplet__constructBrief((int)(this + -8));
+  return;
+}
+
+// ===== 0000d9b0 ConnUi::InternetApplet::constructBrief(int)
+
+/* ConnUi::InternetApplet::constructBrief(int) */
+
+InternetBrief * ConnUi::InternetApplet::ConnUi__InternetApplet__constructBrief(int param_1)
+
+{
+  
+  this = operator_new(8);
+  InternetBrief::ConnUi__InternetBrief__InternetBrief(this,0);
+  return this;
+}
+
+// ===== 0000d9d4 ConnUi::InternetApplet::InternetApplet()
+
+/* ConnUi::InternetApplet::InternetApplet() */
+
+InternetApplet * __thiscall
+ConnUi::InternetApplet::ConnUi__InternetApplet__InternetApplet(InternetApplet *this)
+
+{
+  
+  iVar2 = 0x11c44;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar1 = @vtable for ConnUi::InternetApplet;
+  *(this + 0xc) = 0;
+  iVar2 = *(int *)(iVar2 + 0xd9fc + iVar1);
+  *(this + 0x10) = 0;
+  *(int *)(this + 8) = iVar2 + 0x54;
+  *(int *)this = iVar2 + 8;
+  *(this + 0x14) = 0;
+  *(this + 0x18) = 0;
+  *(this + 0x1c) = 0;
+  *(this + 0x20) = 0;
+  this[0x24] = (InternetApplet)0x0;
+  ConnUi::InternetAccessPoint::InternetAccessPoint((InternetAccessPoint *)(this + 0x28));
+  ConnUi::InternetAccessPoint::InternetAccessPoint((InternetAccessPoint *)(this + 0x34));
+  *(this + 0x44) = 0;
+  *(this + 0x40) = 0;
+  return this;
+}
+
+// ===== 0000da50 ConnUi::InternetApplet::InternetApplet()
+
+/* ConnUi::InternetApplet::InternetApplet() */
+
+InternetApplet * __thiscall
+ConnUi::InternetApplet::ConnUi__InternetApplet__InternetApplet(InternetApplet *this)
+
+{
+  
+  iVar2 = 0x11bc8;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar1 = @vtable for ConnUi::InternetApplet;
+  *(this + 0xc) = 0;
+  iVar2 = *(int *)(iVar2 + 0xda78 + iVar1);
+  *(this + 0x10) = 0;
+  *(int *)(this + 8) = iVar2 + 0x54;
+  *(int *)this = iVar2 + 8;
+  *(this + 0x14) = 0;
+  *(this + 0x18) = 0;
+  *(this + 0x1c) = 0;
+  *(this + 0x20) = 0;
+  this[0x24] = (InternetApplet)0x0;
+  ConnUi::InternetAccessPoint::InternetAccessPoint((InternetAccessPoint *)(this + 0x28));
+  ConnUi::InternetAccessPoint::InternetAccessPoint((InternetAccessPoint *)(this + 0x34));
+  *(this + 0x44) = 0;
+  *(this + 0x40) = 0;
+  return this;
+}
+
+// ===== 0000dacc qt_plugin_instance
+
+InternetApplet * qt_plugin_instance(void)
+
+{
+  
+  iVar1 = &bss_1fcc4;
+  iVar4 = 0x11b5c + 0xdae4;
+  iVar5 = &bss_1fcc4;
+  if (((*(uint *)&bss_1fcc4 & 1) == 0) &&
+     (iVar3 = __cxa_guard_acquire(iVar5), iVar3 != 0)) {
+    *(iVar5 + 4) = 0;
+    __cxa_guard_release(iVar5);
+    __aeabi_atexit(iVar5 + 4,*(@QPointer<QObject>::~QPointer()),
+                   *@data_1fcbc);
+    pIVar2 = *(InternetApplet **)(iVar4 + iVar1 + 4);
+    if (pIVar2 != (InternetApplet *)0x0) {
+      return pIVar2;
+    }
+  }
+  else {
+    pIVar2 = *(InternetApplet **)(iVar4 + iVar1 + 4);
+    if (pIVar2 != (InternetApplet *)0x0) {
+      return pIVar2;
+    }
+  }
+  iVar4 = iVar4 + iVar1;
+  pIVar2 = operator_new(0x48);
+  ConnUi::InternetApplet::ConnUi__InternetApplet__InternetApplet(pIVar2);
+  if (pIVar2 == *(InternetApplet **)(iVar4 + 4)) {
+    return pIVar2;
+  }
+  QMetaObject::changeGuard((QObject **)(iVar4 + 4),(QObject *)pIVar2);
+  return *(InternetApplet **)(iVar4 + 4);
+}
+
+// ===== 0000db8c ConnUi::InternetApplet::currentInternetAccessPoint()
+
+/* ConnUi::InternetApplet::currentInternetAccessPoint() */
+
+InternetAccessPoint *
+ConnUi::InternetApplet::ConnUi__InternetApplet__currentInternetAccessPoint(void)
+
+{
+  
+  this = (InternetAccessPoint *)(in_r1 + 0x28);
+  iVar6 = 0x11a8c + 0xdbb4;
+  iVar3 = ConnUi::InternetAccessPoint::isValid();
+  if (iVar3 != 0) {
+LAB_0000dd34:
+    ConnUi::InternetAccessPoint::InternetAccessPoint(in_r0,this);
+    return in_r0;
+  }
+  if (*(int *)(in_r1 + 0x10) != 0) {
+    InternetKnownNetworksWidget::ConnUi__InternetKnownNetworksWidget__selectedInternetAccessPoint();
+    ConnUi::InternetAccessPoint::operator=(this,aIStack_50);
+    ConnUi::InternetAccessPoint::~InternetAccessPoint(aIStack_50);
+    iVar3 = ConnUi::InternetAccessPoint::isValid();
+    if (iVar3 != 0) goto LAB_0000dd34;
+  }
+  if (*(int *)(in_r1 + 0xc) == 0) goto LAB_0000dd20;
+  ConnUi::InternetAccessPointFactory::InternetAccessPointFactory(aIStack_5c,(QObject *)0x0);
+  ConnUi::InternetAccessPointFactory::defaultConnections();
+  local_78 = local_2c[0];
+  if ((*(byte *)(local_2c[0] + 4) & 1) == 0) {
+    iVar9 = local_2c[0][2];
+    piVar12 = local_2c[0] + iVar9 + 5;
+    pDVar4 = (Data *)QListData::detach((int)&local_78);
+    piVar2 = local_78;
+    iVar3 = local_78[2];
+    piVar10 = local_78 + iVar3 + 5;
+    piVar7 = local_78 + local_78[3] + 5;
+    if (piVar10 != piVar7) {
+      iVar8 = 4;
+      pIVar5 = operator_new(0xc);
+      ConnUi::InternetAccessPoint::InternetAccessPoint(pIVar5,(InternetAccessPoint *)*piVar12);
+      *piVar10 = (int)pIVar5;
+      if (piVar7 != piVar2 + iVar3 + 6) {
+        if (((int)piVar7 + (-4 - (int)piVar10) & 7U) >> 2 != 0) {
+          iVar8 = 8;
+          pIVar5 = operator_new(0xc);
+          ConnUi::InternetAccessPoint::InternetAccessPoint
+                    (pIVar5,(InternetAccessPoint *)local_2c[0][iVar9 + 6]);
+          piVar2[iVar3 + 6] = (int)pIVar5;
+          if (piVar7 == piVar2 + iVar3 + 7) goto LAB_0000df78;
+        }
+        do {
+          iVar3 = iVar8 + 4;
+          pIVar5 = operator_new(0xc);
+          ConnUi::InternetAccessPoint::InternetAccessPoint
+                    (pIVar5,*(InternetAccessPoint **)((int)piVar12 + iVar8));
+          *(InternetAccessPoint **)((int)piVar10 + iVar8) = pIVar5;
+          pIVar5 = operator_new(0xc);
+          iVar8 = iVar8 + 8;
+          ConnUi::InternetAccessPoint::InternetAccessPoint
+                    (pIVar5,*(InternetAccessPoint **)((int)piVar12 + iVar3));
+          *(InternetAccessPoint **)((int)piVar10 + iVar3) = pIVar5;
+        } while (piVar7 != (int *)(iVar8 + (int)piVar10));
+      }
+    }
+LAB_0000df78:
+    if (iVar3 + -1 == 0) {
+      QList<ConnUi::InternetAccessPoint>::QList_ConnUi__InternetAccessPoint___free
+                ((QList<ConnUi::InternetAccessPoint> *)&local_78,pDVar4);
+    }
+  }
+  local_74 = 0;
+  local_70 = local_78 + local_78[2] + 5;
+  local_6c = local_78 + local_78[3] + 5;
+  if (local_70 != local_6c) {
+    pcVar11 = "NEW";
+    do {
+      local_74 = 0;
+      ConnUi::InternetAccessPoint::InternetAccessPoint(aIStack_68,(InternetAccessPoint *)*local_70);
+      iVar3 = ConnUi::InternetAccessPoint::isValid();
+      if (iVar3 != 0) {
+        ConnUi::InternetAccessPoint::type();
+        local_34 = (Data *)QString::fromAscii_helper(pcVar11,-1);
+        iVar3 = QString::endsWith(&local_30,&local_34,1);
+        if (iVar3 != 0) {
+          ConnUi::InternetAccessPoint::operator=(this,aIStack_68);
+          ConnUi::ScanResult::ScanResult(aSStack_3c,this);
+          ConnUi::InternetAccessPointFactory::filterScanResult(aSStack_44);
+          ConnUi::InternetAccessPointFactory::create((ScanResult *)in_r0);
+          ConnUi::ScanResult::~ScanResult(aSStack_44);
+          ConnUi::ScanResult::~ScanResult(aSStack_3c);
+          ConnUi::InternetAccessPoint::~InternetAccessPoint(aIStack_68);
+          QList<ConnUi::InternetAccessPoint>::QList_ConnUi__InternetAccessPoint___D_QList
+                    ((QList<ConnUi::InternetAccessPoint> *)&local_78);
+          QList<ConnUi::InternetAccessPoint>::QList_ConnUi__InternetAccessPoint___D_QList
+                    ((QList<ConnUi::InternetAccessPoint> *)local_2c);
+          ConnUi::InternetAccessPointFactory::~InternetAccessPointFactory(aIStack_5c);
+          return in_r0;
+        }
+      }
+      local_74 = local_74 + -1;
+      ConnUi::InternetAccessPoint::~InternetAccessPoint(aIStack_68);
+      local_74 = local_74 + 1;
+      local_70 = local_70 + 1;
+    } while ((local_74 == 0) && (local_70 != local_6c));
+  }
+  QList<ConnUi::InternetAccessPoint>::QList_ConnUi__InternetAccessPoint___D_QList
+            ((QList<ConnUi::InternetAccessPoint> *)&local_78);
+  QList<ConnUi::InternetAccessPoint>::QList_ConnUi__InternetAccessPoint___D_QList
+            ((QList<ConnUi::InternetAccessPoint> *)local_2c);
+  ConnUi::InternetAccessPointFactory::~InternetAccessPointFactory(aIStack_5c);
+LAB_0000dd20:
+  ConnUi::InternetAccessPoint::InternetAccessPoint(in_r0);
+  return in_r0;
+}
+
+// ===== 0000dfac ConnUi::InternetApplet::newConnectionWindow()
+
+/* ConnUi::InternetApplet::newConnectionWindow() */
+
+int __thiscall
+ConnUi::InternetApplet::ConnUi__InternetApplet__newConnectionWindow(InternetApplet *this)
+
+{
+  
+  iVar4 = 0x11678 + 0xdfc8;
+  iVar3 = *(int *)(this + 0x18);
+  if (iVar3 == 0) {
+    ConnUi__InternetApplet__currentInternetAccessPoint();
+    ConnUi::InternetAccessPoint::operator=((InternetAccessPoint *)(this + 0x34),aIStack_2c);
+    ConnUi::InternetAccessPoint::~InternetAccessPoint(aIStack_2c);
+    iVar3 = ConnUi::InternetAccessPoint::isValid();
+    if (iVar3 == 0) {
+      qWarning("Unable to create editor - no selected IAP!");
+      return 0;
+    }
+    if (*(int **)(this + 0x40) != (int *)0x0) {
+      (**(code **)(**(int **)(this + 0x40) + 0x10))();
+      *(this + 0x40) = 0;
+    }
+    ConnUi::InternetAccessPointFactory::InternetAccessPointFactory(aIStack_38,(QObject *)0x0);
+    uVar1 = ConnUi::InternetAccessPointFactory::editor((InternetAccessPoint *)aIStack_38);
+    *(this + 0x40) = uVar1;
+    ConnUi::InternetAccessPoint::InternetAccessPoint
+              (aIStack_44,(InternetAccessPoint *)(this + 0x34));
+    pQVar2 = operator_new(0x34);
+    NewConnectionSheet::ConnUi__NewConnectionSheet__NewConnectionSheet
+              ((NewConnectionSheet *)pQVar2,aIStack_44,*(this + 0x40));
+    if (*(QObject **)(this + 0x18) != pQVar2) {
+      QMetaObject::changeGuard((QObject **)(this + 0x18),pQVar2);
+    }
+    ConnUi::InternetAccessPoint::~InternetAccessPoint(aIStack_44);
+    ConnUi::InternetAccessPoint::InternetAccessPoint(aIStack_50);
+    ConnUi::InternetAccessPoint::operator=((InternetAccessPoint *)(this + 0x28),aIStack_50);
+    ConnUi::InternetAccessPoint::~InternetAccessPoint(aIStack_50);
+    ConnUi::InternetAccessPointFactory::~InternetAccessPointFactory(aIStack_38);
+    iVar3 = *(int *)(this + 0x18);
+  }
+  return iVar3;
+}
+
+// ===== 0000e0e4 ConnUi::InternetApplet::connectionEditorWindow()
+
+/* ConnUi::InternetApplet::connectionEditorWindow() */
+
+int __thiscall
+ConnUi::InternetApplet::ConnUi__InternetApplet__connectionEditorWindow(InternetApplet *this)
+
+{
+  
+  iVar5 = 0x11540 + 0xe100;
+  iVar4 = *(int *)(this + 0x14);
+  if (iVar4 == 0) {
+    ConnUi__InternetApplet__currentInternetAccessPoint();
+    ConnUi::InternetAccessPoint::operator=((InternetAccessPoint *)(this + 0x34),aIStack_2c);
+    ConnUi::InternetAccessPoint::~InternetAccessPoint(aIStack_2c);
+    iVar1 = ConnUi::InternetAccessPoint::isValid();
+    if (iVar1 == 0) {
+      qWarning("Unable to create editor - no selected IAP!");
+    }
+    else {
+      if (*(int **)(this + 0x40) != (int *)0x0) {
+        (**(code **)(**(int **)(this + 0x40) + 0x10))();
+        *(this + 0x40) = 0;
+      }
+      ConnUi::InternetAccessPointFactory::InternetAccessPointFactory(aIStack_38,(QObject *)0x0);
+      uVar2 = ConnUi::InternetAccessPointFactory::editor((InternetAccessPoint *)aIStack_38);
+      *(this + 0x40) = uVar2;
+      ConnUi::InternetAccessPoint::InternetAccessPoint
+                (aIStack_44,(InternetAccessPoint *)(this + 0x34));
+      pQVar3 = operator_new(0x44);
+      InternetEditorSheet::ConnUi__InternetEditorSheet__InternetEditorSheet
+                ((InternetEditorSheet *)pQVar3,aIStack_44,*(this + 0x40));
+      if (*(QObject **)(this + 0x14) != pQVar3) {
+        QMetaObject::changeGuard((QObject **)(this + 0x14),pQVar3);
+      }
+      ConnUi::InternetAccessPoint::~InternetAccessPoint(aIStack_44);
+      connect(*(this + 0x14),"2connecting()",this,"1connectActivated()",0
+                      );
+      ConnUi::InternetAccessPoint::InternetAccessPoint(aIStack_50);
+      ConnUi::InternetAccessPoint::operator=((InternetAccessPoint *)(this + 0x28),aIStack_50);
+      ConnUi::InternetAccessPoint::~InternetAccessPoint(aIStack_50);
+      ConnUi::InternetAccessPointFactory::~InternetAccessPointFactory(aIStack_38);
+      iVar4 = *(int *)(this + 0x14);
+    }
+  }
+  return iVar4;
+}
+
+// ===== 0000e244 ConnUi::InternetApplet::launchEditor(QString const&)
+
+/* ConnUi::InternetApplet::launchEditor(QString const&) */
+
+void ConnUi::InternetApplet::ConnUi__InternetApplet__launchEditor(QString *param_1)
+
+{
+  
+  iVar6 = 0x113e0 + 0xe260;
+  if ((*(int *)(param_1 + 0xc) == 0) && (*(int *)(param_1 + 0x14) == 0)) {
+    qWarning("launchEditor() called, but no widget active!");
+  }
+  else {
+    ConnUi::InternetAccessPointFactory::InternetAccessPointFactory(aIStack_38,(QObject *)0x0);
+    ConnUi::InternetAccessPointFactory::create(aQStack_44);
+    pIVar2 = (InternetAccessPoint *)
+             ConnUi::InternetAccessPoint::operator=
+                       ((InternetAccessPoint *)(param_1 + 0x28),(InternetAccessPoint *)aQStack_44);
+    ConnUi::InternetAccessPoint::operator=((InternetAccessPoint *)(param_1 + 0x34),pIVar2);
+    ConnUi::InternetAccessPoint::~InternetAccessPoint((InternetAccessPoint *)aQStack_44);
+    iVar3 = ConnUi::InternetAccessPoint::isValid();
+    if (iVar3 == 0) {
+      QString::toUtf8();
+      qWarning("launchEditor() called, but IAP %s does not exist.",local_2c[3]);
+    }
+    else {
+      if (*(int **)(param_1 + 0x40) != (int *)0x0) {
+        (**(code **)(**(int **)(param_1 + 0x40) + 0x10))();
+        *(param_1 + 0x40) = 0;
+      }
+      iVar6 = MApplication::activeWindow();
+      if (iVar6 != 0) {
+        MApplication::activeWindow();
+        QWidget::raise();
+      }
+      if (*(int *)(param_1 + 0x14) == 0) {
+        pQVar5 = (QObject *)
+                 ConnUi__InternetApplet__connectionEditorWindow((InternetApplet *)param_1);
+        if (*(QObject **)(param_1 + 0x14) != pQVar5) {
+          QMetaObject::changeGuard((QObject **)(param_1 + 0x14),pQVar5);
+          pQVar5 = *(QObject **)(param_1 + 0x14);
+        }
+        (**(code **)(*(int *)pQVar5 + 0x114))(pQVar5,1);
+        ConnUi::InternetAccessPointFactory::~InternetAccessPointFactory(aIStack_38);
+        return;
+      }
+      pIVar4 = (InternetAccessPointEditorInterface *)
+               ConnUi::InternetAccessPointFactory::editor((InternetAccessPoint *)aIStack_38);
+      *(InternetAccessPointEditorInterface **)(param_1 + 0x40) = pIVar4;
+      InternetEditorSheet::ConnUi__InternetEditorSheet__setEditor
+                (*(InternetEditorSheet **)(param_1 + 0x14),pIVar4);
+      InternetEditorSheet::ConnUi__InternetEditorSheet__setInternetAccessPoint
+                (*(InternetEditorSheet **)(param_1 + 0x14),(InternetAccessPoint *)(param_1 + 0x34));
+    }
+    ConnUi::InternetAccessPointFactory::~InternetAccessPointFactory(aIStack_38);
+  }
+  return;
+}
+
+// ===== 0000e3f4 non-virtual thunk to ConnUi::InternetApplet::init()
+
+/* non-virtual thunk to ConnUi::InternetApplet::init() */
+
+void __thiscall
+ConnUi::InternetApplet::non_virtual_thunk_to_ConnUi__InternetApplet__init(InternetApplet *this)
+
+{
+  ConnUi__InternetApplet__init();
+  return;
+}
+
+// ===== 0000e3fc ConnUi::InternetApplet::init()
+
+/* ConnUi::InternetApplet::init() */
+
+void ConnUi::InternetApplet::ConnUi__InternetApplet__init(void)
+
+{
+  
+  iVar3 = 0x11218;
+  MLocale::MLocale(aMStack_28,(QObject *)0x0);
+  iVar3 = iVar3 + 0xe428;
+  local_14 = QString("conn-dui-internet");
+  MLocale::installTrCatalog((QString *)aMStack_28);
+  local_18 = QString("conn-dui-wlan");
+  MLocale::installTrCatalog((QString *)aMStack_28);
+  local_1c = QString("conn-dui-cellular");
+  MLocale::installTrCatalog((QString *)aMStack_28);
+  MLocale::setDefault(aMStack_28);
+  MLocale::~MLocale(aMStack_28);
+  return;
+}
+
+// ===== 0000e520 ConnUi::InternetApplet::registerDBusService()
+
+/* ConnUi::InternetApplet::registerDBusService() */
+
+void __thiscall
+ConnUi::InternetApplet::ConnUi__InternetApplet__registerDBusService(InternetApplet *this)
+
+{
+  
+  iVar5 = 0x11104 + 0xe53c;
+  if (this[0x24] == (InternetApplet)0x0) {
+    this_00 = operator_new(0xc);
+    QDBusAbstractAdaptor::QDBusAbstractAdaptor(this_00,(QObject *)this);
+    iVar2 = @vtable for ConnUi::InternetEditorInterfaceAdaptor;
+    *(InternetApplet **)(this_00 + 8) = this;
+    *(int *)this_00 = *(int *)(iVar5 + iVar2) + 8;
+    iVar2 = "/internetsettings";
+    QDBusConnection::sessionBus();
+    local_20 = (Data *)QString::fromAscii_helper((iVar5 + iVar2),-1);
+    local_24 = 1;
+    iVar2 = QDBusConnection::registerObject(aQStack_1c,&local_20,this,&local_24);
+    if (iVar2 == 0) {
+      qWarning("Unable to register IAP editor DBUS API!");
+    }
+    else {
+      pDVar3 = QString("com.nokia.internetsettings");
+      iVar2 = QDBusConnection::registerService(aQStack_1c);
+      if (iVar2 == 0) {
+        qWarning("Unable to register IAP editor DBUS service!");
+      }
+    }
+    this[0x24] = (InternetApplet)0x1;
+    QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_1c);
+  }
+  return;
+}
+
+// ===== 0000e684 non-virtual thunk to ConnUi::InternetApplet::~InternetApplet()
+
+/* non-virtual thunk to ConnUi::InternetApplet::~InternetApplet() */
+
+void __thiscall
+ConnUi::InternetApplet::non_virtual_thunk_to_ConnUi__InternetApplet__D_InternetApplet
+          (InternetApplet *this)
+
+{
+  ConnUi__InternetApplet__D_InternetApplet(this + -8);
+  return;
+}
+
+// ===== 0000e68c ConnUi::InternetApplet::~InternetApplet()
+
+/* ConnUi::InternetApplet::~InternetApplet() */
+
+InternetApplet * __thiscall
+ConnUi::InternetApplet::ConnUi__InternetApplet__D_InternetApplet(InternetApplet *this)
+
+{
+  
+  iVar3 = 0x10f98 + 0xe6a8;
+  iVar2 = *(int *)@vtable for ConnUi::InternetApplet;
+  *(int *)(this + 8) = iVar2 + 0x54;
+  *(int *)this = iVar2 + 8;
+  if (this[0x24] != (InternetApplet)0x0) {
+    QDBusConnection::sessionBus();
+    local_20 = QString("com.nokia.internetsettings");
+    QDBusConnection::unregisterService(aQStack_1c);
+    local_24 = QString("/");
+    QDBusConnection::unregisterObject(aQStack_1c,&local_24,0);
+    if (iVar2 + -1 == 0) {
+      QString::free(local_24);
+      QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_1c);
+    }
+    else {
+      QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_1c);
+    }
+  }
+  if (*(int **)(this + 0x40) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x40) + 0x10))();
+    *(this + 0x40) = 0;
+  }
+  if (*(int **)(this + 0x44) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x44) + 0x10))();
+    *(this + 0x44) = 0;
+  }
+  ConnUi::InternetAccessPoint::~InternetAccessPoint((InternetAccessPoint *)(this + 0x34));
+  ConnUi::InternetAccessPoint::~InternetAccessPoint((InternetAccessPoint *)(this + 0x28));
+  QMetaObject::removeGuard((QObject **)(this + 0x1c));
+  QMetaObject::removeGuard((QObject **)(this + 0x18));
+  QMetaObject::removeGuard((QObject **)(this + 0x14));
+  QMetaObject::removeGuard((QObject **)(this + 0x10));
+  QMetaObject::removeGuard((QObject **)(this + 0xc));
+  *(int *)(this + 8) = *(int *)@vtable for DcpAppletIf + 8;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 0000e834 non-virtual thunk to ConnUi::InternetApplet::~InternetApplet()
+
+/* non-virtual thunk to ConnUi::InternetApplet::~InternetApplet() */
+
+void __thiscall
+ConnUi::InternetApplet::non_virtual_thunk_to_ConnUi__InternetApplet__D_InternetApplet
+          (InternetApplet *this)
+
+{
+  ConnUi__InternetApplet__D_InternetApplet(this + -8);
+  return;
+}
+
+// ===== 0000e83c ConnUi::InternetApplet::~InternetApplet()
+
+/* ConnUi::InternetApplet::~InternetApplet() */
+
+InternetApplet * __thiscall
+ConnUi::InternetApplet::ConnUi__InternetApplet__D_InternetApplet(InternetApplet *this)
+
+{
+  
+  iVar3 = 0x10de8 + 0xe858;
+  iVar2 = *(int *)@vtable for ConnUi::InternetApplet;
+  *(int *)(this + 8) = iVar2 + 0x54;
+  *(int *)this = iVar2 + 8;
+  if (this[0x24] != (InternetApplet)0x0) {
+    QDBusConnection::sessionBus();
+    local_20 = QString("com.nokia.internetsettings");
+    QDBusConnection::unregisterService(aQStack_1c);
+    local_24 = QString("/");
+    QDBusConnection::unregisterObject(aQStack_1c,&local_24,0);
+    if (iVar2 + -1 == 0) {
+      QString::free(local_24);
+      QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_1c);
+    }
+    else {
+      QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_1c);
+    }
+  }
+  if (*(int **)(this + 0x40) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x40) + 0x10))();
+    *(this + 0x40) = 0;
+  }
+  if (*(int **)(this + 0x44) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x44) + 0x10))();
+    *(this + 0x44) = 0;
+  }
+  ConnUi::InternetAccessPoint::~InternetAccessPoint((InternetAccessPoint *)(this + 0x34));
+  ConnUi::InternetAccessPoint::~InternetAccessPoint((InternetAccessPoint *)(this + 0x28));
+  QMetaObject::removeGuard((QObject **)(this + 0x1c));
+  QMetaObject::removeGuard((QObject **)(this + 0x18));
+  QMetaObject::removeGuard((QObject **)(this + 0x14));
+  QMetaObject::removeGuard((QObject **)(this + 0x10));
+  QMetaObject::removeGuard((QObject **)(this + 0xc));
+  *(int *)(this + 8) = *(int *)@vtable for DcpAppletIf + 8;
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0000e9ec ConnUi::InternetApplet::~InternetApplet()
+
+/* ConnUi::InternetApplet::~InternetApplet() */
+
+InternetApplet * __thiscall
+ConnUi::InternetApplet::ConnUi__InternetApplet__D_InternetApplet(InternetApplet *this)
+
+{
+  
+  iVar3 = 0x10c38 + 0xea08;
+  iVar2 = *(int *)@vtable for ConnUi::InternetApplet;
+  *(int *)(this + 8) = iVar2 + 0x54;
+  *(int *)this = iVar2 + 8;
+  if (this[0x24] != (InternetApplet)0x0) {
+    QDBusConnection::sessionBus();
+    local_20 = QString("com.nokia.internetsettings");
+    QDBusConnection::unregisterService(aQStack_1c);
+    local_24 = QString("/");
+    QDBusConnection::unregisterObject(aQStack_1c,&local_24,0);
+    if (iVar2 + -1 == 0) {
+      QString::free(local_24);
+      QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_1c);
+    }
+    else {
+      QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_1c);
+    }
+  }
+  if (*(int **)(this + 0x40) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x40) + 0x10))();
+    *(this + 0x40) = 0;
+  }
+  if (*(int **)(this + 0x44) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x44) + 0x10))();
+    *(this + 0x44) = 0;
+  }
+  ConnUi::InternetAccessPoint::~InternetAccessPoint((InternetAccessPoint *)(this + 0x34));
+  ConnUi::InternetAccessPoint::~InternetAccessPoint((InternetAccessPoint *)(this + 0x28));
+  QMetaObject::removeGuard((QObject **)(this + 0x1c));
+  QMetaObject::removeGuard((QObject **)(this + 0x18));
+  QMetaObject::removeGuard((QObject **)(this + 0x14));
+  QMetaObject::removeGuard((QObject **)(this + 0x10));
+  QMetaObject::removeGuard((QObject **)(this + 0xc));
+  *(int *)(this + 8) = *(int *)@vtable for DcpAppletIf + 8;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 0000eb94 DcpAppletIf::~DcpAppletIf()
+
+/* DcpAppletIf::~DcpAppletIf() */
+
+void __thiscall DcpAppletIf::DcpAppletIf__D_DcpAppletIf(DcpAppletIf *this)
+
+{
+  *(int *)this = *(int *)(0x10a9c + 0xeba4 + @vtable for DcpAppletIf) + 8;
+  return;
+}
+
+// ===== 0000ebc8 DcpAppletIf::init()
+
+/* DcpAppletIf::init() */
+
+void DcpAppletIf::DcpAppletIf__init(void)
+
+{
+  return;
+}
+
+// ===== 0000ebdc DcpAppletIf::constructWidget(int)
+
+/* DcpAppletIf::constructWidget(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructWidget(int param_1)
+
+{
+  return 0;
+}
+
+// ===== 0000ebf4 DcpAppletIf::title() const
+
+/* DcpAppletIf::title() const */
+
+void __thiscall DcpAppletIf::DcpAppletIf__title(DcpAppletIf *this)
+
+{
+  
+  piVar2 = *(int **)(0x10a3c + 0xec04 + @QString::shared_null);
+  *(int **)this = piVar2;
+  return;
+}
+
+// ===== 0000ec38 DcpAppletIf::constructBrief(int)
+
+/* DcpAppletIf::constructBrief(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructBrief(int param_1)
+
+{
+  return 0;
+}
+
+// ===== 0000ec50 DcpAppletIf::partID(QString const&)
+
+/* DcpAppletIf::partID(QString const&) */
+
+undefined4 DcpAppletIf::DcpAppletIf__partID(QString *param_1)
+
+{
+  return 0;
+}
+
+// ===== 0000ec68 DcpAppletIf::interfaceVersion()
+
+/* DcpAppletIf::interfaceVersion() */
+
+undefined4 DcpAppletIf::DcpAppletIf__interfaceVersion(void)
+
+{
+  return 10;
+}
+
+// ===== 0000ec80 DcpAppletIf::constructStylableWidget(int)
+
+/* DcpAppletIf::constructStylableWidget(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructStylableWidget(int param_1)
+
+{
+  return 0;
+}
+
+// ===== 0000ec98 DcpAppletIf::constructSheet(int)
+
+/* DcpAppletIf::constructSheet(int) */
+
+undefined4 DcpAppletIf::DcpAppletIf__constructSheet(int param_1)
+
+{
+  return 0;
+}
+
+// ===== 0000ecb0 QList<ConnUi::InternetAccessPoint>::free(QListData::Data*)
+
+/* QList<ConnUi::InternetAccessPoint>::free(QListData::Data*) */
+
+void __thiscall
+QList<ConnUi::InternetAccessPoint>::QList_ConnUi__InternetAccessPoint___free
+          (QList<ConnUi::InternetAccessPoint> *this,Data *param_1)
+
+{
+  
+  pDVar4 = param_1 + *(int *)(param_1 + 8) * 4 + 0x14;
+  pDVar2 = param_1 + *(int *)(param_1 + 0xc) * 4 + 0x14;
+  if (pDVar4 != pDVar2) {
+    if (*(int **)(pDVar2 + -4) != (int *)0x0) {
+      (**(code **)(**(int **)(pDVar2 + -4) + 0x10))();
+    }
+    pDVar3 = pDVar2 + -4;
+    if (pDVar4 != pDVar3) {
+      if ((int)(pDVar2 + (-4 - (int)pDVar4)) * 0x20000000 < 0) {
+        if (*(int **)(pDVar2 + -8) != (int *)0x0) {
+          (**(code **)(**(int **)(pDVar2 + -8) + 0x10))();
+        }
+        pDVar3 = pDVar2 + -8;
+        if (pDVar4 == pDVar3) goto LAB_0000ed7c;
+      }
+      do {
+        piVar1 = *(int **)(pDVar3 + -4);
+        if (piVar1 != (int *)0x0) {
+          (**(code **)(*piVar1 + 0x10))(piVar1);
+        }
+        piVar1 = *(int **)(pDVar3 + -8);
+        if (piVar1 != (int *)0x0) {
+          (**(code **)(*piVar1 + 0x10))(piVar1);
+        }
+        pDVar3 = pDVar3 + -8;
+      } while (pDVar4 != pDVar3);
+    }
+  }
+LAB_0000ed7c:
+  if (*(int *)param_1 == 0) {
+    qFree(param_1);
+    return;
+  }
+  return;
+}
+
+// ===== 0000ed94 QList<ConnUi::InternetAccessPoint>::~QList()
+
+/* QList<ConnUi::InternetAccessPoint>::~QList() */
+
+QList<ConnUi::InternetAccessPoint> * __thiscall
+QList<ConnUi::InternetAccessPoint>::QList_ConnUi__InternetAccessPoint___D_QList
+          (QList<ConnUi::InternetAccessPoint> *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList_ConnUi__InternetAccessPoint___free(this,*(Data **)this);
+    }
+  }
+  return this;
+}
+
+// ===== 0000edd8 DcpAppletIf::~DcpAppletIf()
+
+/* DcpAppletIf::~DcpAppletIf() */
+
+DcpAppletIf * __thiscall DcpAppletIf::DcpAppletIf__D_DcpAppletIf(DcpAppletIf *this)
+
+{
+  *(int *)this = *(int *)(0x10854 + 0xedec + @vtable for DcpAppletIf) + 8;
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0000ee10 QPointer<QObject>::~QPointer()
+
+/* QPointer<QObject>::~QPointer() */
+
+QPointer<QObject> * __thiscall
+QPointer<QObject>::QPointer_QObject___D_QPointer(QPointer<QObject> *this)
+
+{
+  QMetaObject::removeGuard((QObject **)this);
+  return this;
+}
+

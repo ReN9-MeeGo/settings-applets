@@ -1,0 +1,200 @@
+// ===== 4e03e71c ConnUi::BluetoothAgentPrivate::metaObject() const
+
+/* ConnUi::BluetoothAgentPrivate::metaObject() const */
+
+int __thiscall
+ConnUi::BluetoothAgentPrivate::ConnUi__BluetoothAgentPrivate__metaObject
+          (BluetoothAgentPrivate *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x18704 + 0x4e03e734 + @ConnUi::BluetoothAgentPrivate::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e03e75c ConnUi::BluetoothAgentPrivate::qt_metacast(char const*)
+
+/* ConnUi::BluetoothAgentPrivate::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::BluetoothAgentPrivate::ConnUi__BluetoothAgentPrivate__qt_metacast
+          (BluetoothAgentPrivate *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x186c4 + 0x4e03e774 + "ConnUi::BluetoothAgentPrivate"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e056e78)(this,param_1);
+  return;
+}
+
+// ===== 4e03e7a8 ConnUi::BluetoothAgentPrivate::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::BluetoothAgentPrivate::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::BluetoothAgentPrivate::ConnUi__BluetoothAgentPrivate__qt_metacall
+          (BluetoothAgentPrivate *this,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar3 = QDBusAbstractAdaptor::qt_metacall();
+  iVar7 = 0x18668 + 0x4e03e7d0;
+  if (iVar3 < 0) {
+    return iVar3;
+  }
+  if (param_2 != 0) {
+    return iVar3;
+  }
+  switch(iVar3) {
+  case 0:
+    BluetoothAgent::ConnUi__BluetoothAgent__release(*(BluetoothAgent **)(this + 8));
+    ConnUi__BluetoothAgentPrivate__cancelPendingRequests(this);
+    return iVar3 + -8;
+  case 1:
+    BluetoothAgent::ConnUi__BluetoothAgent__cancel(*(BluetoothAgent **)(this + 8));
+    ConnUi__BluetoothAgentPrivate__cancelPendingRequests(this);
+    return iVar3 + -8;
+  case 2:
+    local_28 = *(Data **)param_4[1];
+    uVar8 = param_4[2];
+    this[0x14] = (BluetoothAgentPrivate)0x1;
+    ConnUi__BluetoothAgentPrivate__addPendingRequest(aBStack_4c,this,0,&local_28,uVar8);
+    BluetoothAgent::ConnUi__BluetoothAgent__pinCodeRequested
+              (*(BluetoothAgent **)(this + 8),aBStack_4c);
+    local_24[0] = *(Data **)@QString::shared_null;
+    BluetoothDevice::ConnUi__BluetoothDevice__D_BluetoothDevice(aBStack_4c);
+    if ((QString *)*param_4 != (QString *)0x0) {
+      QString::operator=((QString *)*param_4,(QString *)local_24);
+    }
+    break;
+  case 3:
+    local_2c = *(Data **)param_4[1];
+    uVar8 = param_4[2];
+    this[0x14] = (BluetoothAgentPrivate)0x1;
+    ConnUi__BluetoothAgentPrivate__addPendingRequest(aBStack_4c,this,1,&local_2c,uVar8);
+    BluetoothAgent::ConnUi__BluetoothAgent__passkeyRequested
+              (*(BluetoothAgent **)(this + 8),aBStack_4c);
+    BluetoothDevice::ConnUi__BluetoothDevice__D_BluetoothDevice(aBStack_4c);
+    if (*param_4 == 0x0) {
+      return iVar3 + -8;
+    }
+    **param_4 = 0;
+    return iVar3 + -8;
+  case 4:
+    pDVar5 = *(Data **)param_4[1];
+    iVar2 = "BluetoothAgent does not handle DisplayPasskey";
+    this[0x14] = (BluetoothAgentPrivate)0x1;
+    qWarning((iVar7 + iVar2));
+    if (iVar7 + -1 == 0) {
+      QString::free(pDVar5);
+      return iVar3 + -8;
+    }
+    break;
+  case 5:
+    local_30 = *(Data **)param_4[1];
+    uVar8 = param_4[3];
+    uVar6 = *(uint *)param_4[2];
+    this[0x14] = (BluetoothAgentPrivate)0x1;
+    ConnUi__BluetoothAgentPrivate__addPendingRequest(aBStack_4c,this,2,&local_30,uVar8);
+    BluetoothAgent::ConnUi__BluetoothAgent__confirmationRequested
+              (*(BluetoothAgent **)(this + 8),aBStack_4c,uVar6);
+    BluetoothDevice::ConnUi__BluetoothDevice__D_BluetoothDevice(aBStack_4c);
+    if (iVar7 + -1 == 0) {
+      QString::free(local_30);
+      return iVar3 + -8;
+    }
+    break;
+  case 6:
+    local_34 = *(Data **)param_4[1];
+    local_38 = *(Data **)param_4[2];
+    ConnUi__BluetoothAgentPrivate__addPendingRequest(aBStack_4c,this,3,&local_34,param_4[3]);
+    BluetoothAgent::ConnUi__BluetoothAgent__authorizationRequested
+              (*(BluetoothAgent **)(this + 8),aBStack_4c,(QString *)&local_38);
+    BluetoothDevice::ConnUi__BluetoothDevice__D_BluetoothDevice(aBStack_4c);
+    if (iVar7 + -1 == 0) {
+      QString::free(local_34);
+      return iVar3 + -8;
+    }
+    break;
+  case 7:
+    local_3c = *(Data **)param_4[1];
+    pQVar4 = (QDBusMessage *)param_4[2];
+    if (*(int *)(this + 0x10) != 0) {
+      local_40 = QString("org.bluez.Error.Canceled");
+      ConnUi__BluetoothAgentPrivate__replyModeConfirmationMessage(this,(QString *)&local_40);
+    }
+    QDBusMessage::setDelayedReply(SUB41(pQVar4,0));
+    this_00 = operator_new(4);
+    QDBusMessage::QDBusMessage(this_00,pQVar4);
+    *(QDBusMessage **)(this + 0x10) = this_00;
+    BluetoothAgent::ConnUi__BluetoothAgent__modeChangeConfirmationRequested
+              (*(BluetoothAgent **)(this + 8),(QString *)&local_3c);
+    if (iVar7 + -1 == 0) {
+      QString::free(local_3c);
+      return iVar3 + -8;
+    }
+  }
+  return iVar3 + -8;
+}
+
+// ===== 4e03ec74 ConnUi::BluetoothAgentPrivate::~BluetoothAgentPrivate()
+
+/* ConnUi::BluetoothAgentPrivate::~BluetoothAgentPrivate() */
+
+BluetoothAgentPrivate * __thiscall
+ConnUi::BluetoothAgentPrivate::ConnUi__BluetoothAgentPrivate__D_BluetoothAgentPrivate
+          (BluetoothAgentPrivate *this)
+
+{
+  
+  *(int *)this = *(int *)(0x181b0 + 0x4e03ec88 + @vtable for ConnUi::BluetoothAgentPrivate) + 8;
+  ConnUi__BluetoothAgentPrivate__cancelPendingRequests(this);
+  piVar3 = *(int **)(this + 0x18);
+  piVar3 = *(int **)(this + 0xc);
+  if (piVar3 != (int *)0x0) {
+    if ((iVar2 + -1 == 0) && (**(int **)(this + 0xc) == 0)) {
+      qFree(*(int **)(this + 0xc));
+      QDBusAbstractAdaptor::~QDBusAbstractAdaptor((QDBusAbstractAdaptor *)this);
+      return this;
+    }
+  }
+  QDBusAbstractAdaptor::~QDBusAbstractAdaptor((QDBusAbstractAdaptor *)this);
+  return this;
+}
+
+// ===== 4e03ed28 ConnUi::BluetoothAgentPrivate::~BluetoothAgentPrivate()
+
+/* ConnUi::BluetoothAgentPrivate::~BluetoothAgentPrivate() */
+
+BluetoothAgentPrivate * __thiscall
+ConnUi::BluetoothAgentPrivate::ConnUi__BluetoothAgentPrivate__D_BluetoothAgentPrivate
+          (BluetoothAgentPrivate *this)
+
+{
+  
+  *(int *)this = *(int *)(0x180fc + 0x4e03ed3c + @vtable for ConnUi::BluetoothAgentPrivate) + 8;
+  ConnUi__BluetoothAgentPrivate__cancelPendingRequests(this);
+  piVar3 = *(int **)(this + 0x18);
+  piVar3 = *(int **)(this + 0xc);
+  if (piVar3 != (int *)0x0) {
+    if ((iVar2 + -1 == 0) && (**(int **)(this + 0xc) == 0)) {
+      qFree(*(int **)(this + 0xc));
+      QDBusAbstractAdaptor::~QDBusAbstractAdaptor((QDBusAbstractAdaptor *)this);
+      operator_delete(this);
+      return this;
+    }
+  }
+  QDBusAbstractAdaptor::~QDBusAbstractAdaptor((QDBusAbstractAdaptor *)this);
+  operator_delete(this);
+  return this;
+}
+

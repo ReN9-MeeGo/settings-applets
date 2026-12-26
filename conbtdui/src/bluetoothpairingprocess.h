@@ -14,11 +14,11 @@ class ConnectivityDialogServerInterface;
 class BluetoothPairingProcess : public QObject    // sizeof 0xc
 {
     Q_OBJECT
-    Q_PROPERTY(bool finished READ finished)
-    Q_PROPERTY(bool errorNotification READ errorNotification WRITE setErrorNotification)
-    Q_PROPERTY(bool autoTrusted READ autoTrusted WRITE setAutoTrusted)
-    Q_PROPERTY(bool autoConnected READ autoConnected WRITE setAutoConnected)
-    Q_PROPERTY(bool ignoreLegacyPairing READ ignoreLegacyPairing WRITE setIgnoreLegacyPairing)
+    Q_PROPERTY(bool finished READ isFinished)
+    Q_PROPERTY(bool errorNotification READ isErrorNotification WRITE setErrorNotification)
+    Q_PROPERTY(bool autoTrusted READ isAutoTrusted WRITE setAutoTrusted)
+    Q_PROPERTY(bool autoConnected READ isAutoConnected WRITE setAutoConnected)
+    Q_PROPERTY(bool ignoreLegacyPairing READ isIgnoreLegacyPairing WRITE setIgnoreLegacyPairing)
     Q_PROPERTY(QString pinCode READ pinCode WRITE setPinCode)
 
 public:
@@ -36,17 +36,17 @@ public:
     void setPinCode(const QString &);
     void error() const;    // ?
     void setDialogServer(ConnectivityDialogServerInterface *);
-    void isIgnoreLegacyPairing() const;    // ?
+    bool isIgnoreLegacyPairing() const;
     void setIgnoreLegacyPairing(bool);
     void setAutoConnected(bool);
-    void isAutoConnected() const;    // ?
+    bool isAutoConnected() const;
     void setAutoTrusted(bool);
-    void isAutoTrusted() const;    // ?
+    bool isAutoTrusted() const;
     QString pinCode() const;
     void setErrorNotification(bool);
-    void isErrorNotification() const;    // ?
-    void isPairing() const;    // ?
-    void isFinished() const;    // ?
+    bool isErrorNotification() const;
+    bool isPairing() const;
+    bool isFinished() const;
 
 private:
     // members: see notes

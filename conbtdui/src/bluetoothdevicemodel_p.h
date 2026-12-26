@@ -21,7 +21,7 @@ public:
     virtual ~BluetoothDeviceModelPrivate();
 
 public slots:
-    void updateDevice(const BluetoothDevice &device, bool foundInScan = bool(), bool onlyUpdate = bool());
+    void updateDevice(const BluetoothDevice &device, bool foundInScan = true, bool onlyUpdate = false);
     void deviceDiscovered(const BluetoothDevice &device);
     void deviceCreated(const BluetoothDevice &device);
     void deviceRemoved(const BluetoothDevice &device);
@@ -34,7 +34,7 @@ public slots:
 public:
     void loadPairedDevices();    // ?
     void filterDevice(const BluetoothDevice &);    // ?
-    void hasDeviceChanged(const BluetoothDevice &, const BluetoothDevice &) const;    // ?
+    bool hasDeviceChanged(const BluetoothDevice &, const BluetoothDevice &) const;
     void deletePairingDevice();    // ?
     void activeDeviceIndex() const;    // ?
     void deviceSortCmp(const BluetoothDevice &, const BluetoothDevice &);    // ?

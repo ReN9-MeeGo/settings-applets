@@ -1,0 +1,75 @@
+// ===== 4e03f5b4 ConnUi::BluetoothDeviceSelectionSheetPrivate::metaObject() const
+
+/* ConnUi::BluetoothDeviceSelectionSheetPrivate::metaObject() const */
+
+int __thiscall
+ConnUi::BluetoothDeviceSelectionSheetPrivate::
+ConnUi__BluetoothDeviceSelectionSheetPrivate__metaObject(BluetoothDeviceSelectionSheetPrivate *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x1786c + 0x4e03f5cc + @ConnUi::BluetoothDeviceSelectionSheetPrivate::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e03f5f4 ConnUi::BluetoothDeviceSelectionSheetPrivate::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::BluetoothDeviceSelectionSheetPrivate::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::BluetoothDeviceSelectionSheetPrivate::
+ConnUi__BluetoothDeviceSelectionSheetPrivate__qt_metacall
+          (BluetoothDeviceSelectionSheetPrivate *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      ConnUi__BluetoothDeviceSelectionSheetPrivate__deviceSelectedFromList((BluetoothDevice *)this);
+      iVar1 = iVar1 + -4;
+      break;
+    case 1:
+      ConnUi__BluetoothDeviceSelectionSheetPrivate__adapterPropertyChanged
+                (this,*(QString **)(param_4 + 4));
+      iVar1 = iVar1 + -4;
+      break;
+    case 2:
+      iVar1 = iVar1 + -4;
+      ConnUi__BluetoothDeviceSelectionSheetPrivate__updateDiscovery(this);
+      break;
+    case 3:
+      ConnUi__BluetoothDeviceSelectionSheetPrivate__sheetAppeared(this);
+    default:
+      iVar1 = iVar1 + -4;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 4e03f684 ConnUi::BluetoothDeviceSelectionSheetPrivate::qt_metacast(char const*)
+
+/* ConnUi::BluetoothDeviceSelectionSheetPrivate::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::BluetoothDeviceSelectionSheetPrivate::
+ConnUi__BluetoothDeviceSelectionSheetPrivate__qt_metacast
+          (BluetoothDeviceSelectionSheetPrivate *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x1779c + 0x4e03f69c + "ConnUi::BluetoothDeviceSelectionSheetPrivate"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e057aa8)(this,param_1);
+  return;
+}
+

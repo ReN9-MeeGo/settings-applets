@@ -1,0 +1,84 @@
+// ===== 0001a978 CertificateFileListDialog::metaObject() const
+
+/* CertificateFileListDialog::metaObject() const */
+
+int __thiscall
+CertificateFileListDialog::CertificateFileListDialog__metaObject(CertificateFileListDialog *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(51648 + 0x1a990 + @CertificateFileListDialog::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0001a9b8 CertificateFileListDialog::fileSelected(QModelIndex const&)
+
+/* CertificateFileListDialog::fileSelected(QModelIndex const&) */
+
+void __thiscall
+CertificateFileListDialog::CertificateFileListDialog__fileSelected
+          (CertificateFileListDialog *this,QModelIndex *param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(51576 + 0x1a9d8 + @CertificateFileListDialog::staticMetaObject),0,&local_10);
+  return;
+}
+
+// ===== 0001a9fc CertificateFileListDialog::qt_metacall(QMetaObject::Call, int, void**)
+
+/* CertificateFileListDialog::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+CertificateFileListDialog::CertificateFileListDialog__qt_metacall
+          (CertificateFileListDialog *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = DcpStylableWidget::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 1) {
+      CertificateFileListDialog__fileItemClicked(this,*(QModelIndex **)(param_4 + 4));
+      iVar1 = -2;
+    }
+    else if (iVar1 == 2) {
+      iVar1 = -1;
+      CertificateFileListDialog__modelPopulated(this);
+    }
+    else {
+      if (iVar1 == 0) {
+        CertificateFileListDialog__fileSelected(this,*(QModelIndex **)(param_4 + 4));
+      }
+      iVar1 = iVar1 + -3;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 0001aa78 CertificateFileListDialog::qt_metacast(char const*)
+
+/* CertificateFileListDialog::qt_metacast(char const*) */
+
+void __thiscall
+CertificateFileListDialog::CertificateFileListDialog__qt_metacast
+          (CertificateFileListDialog *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(51392 + 0x1aa90 + "CertificateFileListDialog"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00027410)(this,param_1);
+  return;
+}
+

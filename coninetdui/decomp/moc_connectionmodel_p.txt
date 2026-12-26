@@ -1,0 +1,117 @@
+// ===== 4e0bc288 ConnUi::ConnectionModelPrivate::metaObject() const
+
+/* ConnUi::ConnectionModelPrivate::metaObject() const */
+
+int __thiscall
+ConnUi::ConnectionModelPrivate::ConnUi__ConnectionModelPrivate__metaObject
+          (ConnectionModelPrivate *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x13dd0 + 0x4e0bc2a0 + @ConnUi::ConnectionModelPrivate::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e0bc2c8 ConnUi::ConnectionModelPrivate::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::ConnectionModelPrivate::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::ConnectionModelPrivate::ConnUi__ConnectionModelPrivate__qt_metacall
+          (ConnectionModelPrivate *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      ConnUi__ConnectionModelPrivate__scanResultUpdated(this,*(ScanResult **)(param_4 + 4));
+      iVar1 = iVar1 + -0xf;
+      break;
+    case 1:
+      ConnUi__ConnectionModelPrivate__scanResultExpired(this,*(ScanResult **)(param_4 + 4));
+      iVar1 = iVar1 + -0xf;
+      break;
+    case 2:
+      ConnUi__ConnectionModelPrivate__scanResultExpired(this,*(QString **)(param_4 + 4));
+      iVar1 = iVar1 + -0xf;
+      break;
+    case 3:
+      iVar1 = iVar1 + -0xf;
+      ConnUi__ConnectionModelPrivate__scanStarted(this);
+      break;
+    case 4:
+      iVar1 = iVar1 + -0xf;
+      ConnUi__ConnectionModelPrivate__scanCompleted(this);
+      break;
+    case 5:
+      iVar1 = iVar1 + -0xf;
+      ConnUi__ConnectionModelPrivate__scanError(this);
+      break;
+    case 6:
+      iVar1 = iVar1 + -0xf;
+      ConnUi__ConnectionModelPrivate__startScan(this);
+      break;
+    case 7:
+      iVar1 = iVar1 + -0xf;
+      ConnUi__ConnectionModelPrivate__stopScan(this);
+      break;
+    case 8:
+      iVar1 = iVar1 + -0xf;
+      ConnUi__ConnectionModelPrivate__pauseScan(this);
+      break;
+    case 9:
+      iVar1 = iVar1 + -0xf;
+      ConnUi__ConnectionModelPrivate__resumeScan(this);
+      break;
+    case 10:
+      ConnUi__ConnectionModelPrivate__disconnected(this,*(InternetAccessPoint **)(param_4 + 4));
+      iVar1 = iVar1 + -0xf;
+      break;
+    case 0xb:
+      ConnUi__ConnectionModelPrivate__connecting(this,*(InternetAccessPoint **)(param_4 + 4));
+      iVar1 = iVar1 + -0xf;
+      break;
+    case 0xc:
+      ConnUi__ConnectionModelPrivate__connected(this,*(InternetAccessPoint **)(param_4 + 4));
+      iVar1 = iVar1 + -0xf;
+      break;
+    case 0xd:
+      ConnUi__ConnectionModelPrivate__disconnecting(this,*(InternetAccessPoint **)(param_4 + 4));
+      iVar1 = iVar1 + -0xf;
+      break;
+    case 0xe:
+      ConnUi__ConnectionModelPrivate__internetEnabledChanged
+                (this,*(bool *)*(param_4 + 4));
+    default:
+      iVar1 = iVar1 + -0xf;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 4e0bc450 ConnUi::ConnectionModelPrivate::qt_metacast(char const*)
+
+/* ConnUi::ConnectionModelPrivate::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::ConnectionModelPrivate::ConnUi__ConnectionModelPrivate__qt_metacast
+          (ConnectionModelPrivate *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x13c08 + 0x4e0bc468 + "ConnUi::ConnectionModelPrivate"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e0d0b1c)(this,param_1);
+  return;
+}
+

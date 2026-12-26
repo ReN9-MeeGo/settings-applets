@@ -1,0 +1,310 @@
+// ===== 0001017c LocationSettingsListItem::clearLayout()
+
+/* LocationSettingsListItem::clearLayout() */
+
+void LocationSettingsListItem::LocationSettingsListItem__clearLayout(void)
+
+{
+  return;
+}
+
+// ===== 00010190 LocationSettingsListItem::titleLabelWidget()
+
+/* LocationSettingsListItem::titleLabelWidget() */
+
+undefined4 __thiscall
+LocationSettingsListItem::LocationSettingsListItem__titleLabelWidget(LocationSettingsListItem *this)
+
+{
+  return *(this + 0x1c);
+}
+
+// ===== 000101a8 LocationSettingsListItem::subtitleLabelWidget()
+
+/* LocationSettingsListItem::subtitleLabelWidget() */
+
+undefined4 __thiscall
+LocationSettingsListItem::LocationSettingsListItem__subtitleLabelWidget
+          (LocationSettingsListItem *this)
+
+{
+  return *(this + 0x20);
+}
+
+// ===== 000101c0 LocationSettingsListItem::setSubtitle(QString)
+
+/* LocationSettingsListItem::setSubtitle(QString) */
+
+void LocationSettingsListItem::LocationSettingsListItem__setSubtitle(int param_1)
+
+{
+  (*(code *)PTR_setText_0003420c)(*(param_1 + 0x20));
+  return;
+}
+
+// ===== 000101d8 LocationSettingsListItem::setTitle(QString)
+
+/* LocationSettingsListItem::setTitle(QString) */
+
+void LocationSettingsListItem::LocationSettingsListItem__setTitle(int param_1)
+
+{
+  (*(code *)PTR_setText_0003420c)(*(param_1 + 0x1c));
+  return;
+}
+
+// ===== 000101f0 LocationSettingsListItem::subtitle()
+
+/* LocationSettingsListItem::subtitle() */
+
+LocationSettingsListItem * __thiscall
+LocationSettingsListItem::LocationSettingsListItem__subtitle(LocationSettingsListItem *this)
+
+{
+  MLabel::text();
+  return this;
+}
+
+// ===== 0001020c LocationSettingsListItem::title()
+
+/* LocationSettingsListItem::title() */
+
+LocationSettingsListItem * __thiscall
+LocationSettingsListItem::LocationSettingsListItem__title(LocationSettingsListItem *this)
+
+{
+  MLabel::text();
+  return this;
+}
+
+// ===== 00010228 LocationSettingsListItem::createLayout()
+
+/* LocationSettingsListItem::createLayout() */
+
+void __thiscall
+LocationSettingsListItem::LocationSettingsListItem__createLayout(LocationSettingsListItem *this)
+
+{
+  
+  this_00 = operator_new(0xc);
+  MLayout::MLayout(this_00,(QGraphicsLayoutItem *)0x0);
+  *(MLayout **)(this + 0x24) = this_00;
+  pMVar1 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar1,*(this + 0x24),2);
+  *(MLinearLayoutPolicy **)(this + 0x28) = pMVar1;
+  pMVar1 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar1,*(this + 0x24),2);
+  iVar2 = *(int *)(this + 0x1c);
+  *(MLinearLayoutPolicy **)(this + 0x2c) = pMVar1;
+  if (iVar2 != 0) {
+    iVar2 = iVar2 + 0x10;
+  }
+  (**(code **)(**(int **)(this + 0x28) + 0x30))(*(int **)(this + 0x28),0,iVar2);
+  iVar2 = *(int *)(this + 0x20);
+  if (iVar2 != 0) {
+    iVar2 = iVar2 + 0x10;
+  }
+  (**(code **)(**(int **)(this + 0x28) + 0x30))(*(int **)(this + 0x28),1,iVar2);
+  iVar2 = *(int *)(this + 0x1c);
+  if (iVar2 != 0) {
+    iVar2 = iVar2 + 0x10;
+  }
+  (**(code **)(**(int **)(this + 0x2c) + 0x30))(*(int **)(this + 0x2c),0,iVar2);
+  iVar2 = *(int *)(this + 0x20);
+  if (iVar2 != 0) {
+    iVar2 = iVar2 + 0x10;
+  }
+  (**(code **)(**(int **)(this + 0x2c) + 0x30))(*(int **)(this + 0x2c),1,iVar2);
+  MLayout::setLandscapePolicy(*(MAbstractLayoutPolicy **)(this + 0x24));
+  MLayout::setPortraitPolicy(*(MAbstractLayoutPolicy **)(this + 0x24));
+  MAbstractLayoutPolicy::setContentsMargins(@dynamic_34018,@dynamic_34018,@dynamic_34018,@dynamic_34018);
+  MAbstractLayoutPolicy::setContentsMargins(@dynamic_34018,@dynamic_34018,@dynamic_34018,@dynamic_34018);
+  (**(code **)(**(int **)(this + 0x28) + 0x1c))@dynamic_34018;
+  (**(code **)(**(int **)(this + 0x2c) + 0x1c))@dynamic_34018;
+  return;
+}
+
+// ===== 00010398 non-virtual thunk to LocationSettingsListItem::~LocationSettingsListItem()
+
+/* non-virtual thunk to LocationSettingsListItem::~LocationSettingsListItem() */
+
+void __thiscall
+LocationSettingsListItem::non_virtual_thunk_to_LocationSettingsListItem__D_LocationSettingsListItem
+          (LocationSettingsListItem *this)
+
+{
+  LocationSettingsListItem__D_LocationSettingsListItem(this + -0x10);
+  return;
+}
+
+// ===== 000103a0 non-virtual thunk to LocationSettingsListItem::~LocationSettingsListItem()
+
+/* non-virtual thunk to LocationSettingsListItem::~LocationSettingsListItem() */
+
+void __thiscall
+LocationSettingsListItem::non_virtual_thunk_to_LocationSettingsListItem__D_LocationSettingsListItem
+          (LocationSettingsListItem *this)
+
+{
+  LocationSettingsListItem__D_LocationSettingsListItem(this + -8);
+  return;
+}
+
+// ===== 000103a8 LocationSettingsListItem::~LocationSettingsListItem()
+
+/* LocationSettingsListItem::~LocationSettingsListItem() */
+
+LocationSettingsListItem * __thiscall
+LocationSettingsListItem::LocationSettingsListItem__D_LocationSettingsListItem
+          (LocationSettingsListItem *this)
+
+{
+  
+  iVar1 = *(int *)(0x23d94 + 0x103bc + @vtable for LocationSettingsListItem);
+  *(int *)(this + 0x10) = iVar1 + 0x1dc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x140;
+  LocationSettingsListItem__clearLayout();
+  MStylableWidget::~MStylableWidget((MStylableWidget *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00010414 non-virtual thunk to LocationSettingsListItem::~LocationSettingsListItem()
+
+/* non-virtual thunk to LocationSettingsListItem::~LocationSettingsListItem() */
+
+void __thiscall
+LocationSettingsListItem::non_virtual_thunk_to_LocationSettingsListItem__D_LocationSettingsListItem
+          (LocationSettingsListItem *this)
+
+{
+  LocationSettingsListItem__D_LocationSettingsListItem(this + -0x10);
+  return;
+}
+
+// ===== 0001041c non-virtual thunk to LocationSettingsListItem::~LocationSettingsListItem()
+
+/* non-virtual thunk to LocationSettingsListItem::~LocationSettingsListItem() */
+
+void __thiscall
+LocationSettingsListItem::non_virtual_thunk_to_LocationSettingsListItem__D_LocationSettingsListItem
+          (LocationSettingsListItem *this)
+
+{
+  LocationSettingsListItem__D_LocationSettingsListItem(this + -8);
+  return;
+}
+
+// ===== 00010424 LocationSettingsListItem::~LocationSettingsListItem()
+
+/* LocationSettingsListItem::~LocationSettingsListItem() */
+
+LocationSettingsListItem * __thiscall
+LocationSettingsListItem::LocationSettingsListItem__D_LocationSettingsListItem
+          (LocationSettingsListItem *this)
+
+{
+  
+  iVar1 = *(int *)(0x23d18 + 0x10438 + @vtable for LocationSettingsListItem);
+  *(int *)(this + 0x10) = iVar1 + 0x1dc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x140;
+  LocationSettingsListItem__clearLayout();
+  MStylableWidget::~MStylableWidget((MStylableWidget *)this);
+  return this;
+}
+
+// ===== 00010488 LocationSettingsListItem::~LocationSettingsListItem()
+
+/* LocationSettingsListItem::~LocationSettingsListItem() */
+
+LocationSettingsListItem * __thiscall
+LocationSettingsListItem::LocationSettingsListItem__D_LocationSettingsListItem
+          (LocationSettingsListItem *this)
+
+{
+  
+  iVar1 = *(int *)(0x23cb4 + 0x1049c + @vtable for LocationSettingsListItem);
+  *(int *)(this + 0x10) = iVar1 + 0x1dc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x140;
+  LocationSettingsListItem__clearLayout();
+  MStylableWidget::~MStylableWidget((MStylableWidget *)this);
+  return this;
+}
+
+// ===== 000104ec LocationSettingsListItem::LocationSettingsListItem(QGraphicsItem*)
+
+/* LocationSettingsListItem::LocationSettingsListItem(QGraphicsItem*) */
+
+LocationSettingsListItem * __thiscall
+LocationSettingsListItem::LocationSettingsListItem__LocationSettingsListItem
+          (LocationSettingsListItem *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar7 = @vtable for LocationSettingsListItem;
+  iVar6 = 0x23c4c + 0x10504;
+  MStylableWidget::MStylableWidget((MStylableWidget *)this,param_1);
+  iVar7 = *(int *)(iVar6 + iVar7);
+  pcVar2 = "titleLabelWidget";
+  *(int *)(this + 0x10) = iVar7 + 0x1dc;
+  *(int *)this = iVar7 + 8;
+  *(int *)(this + 8) = iVar7 + 0x140;
+  local_24 = (Data *)QString::fromAscii_helper(pcVar2,-1);
+  pMVar3 = operator_new(0x1c);
+  MLabel::MLabel(pMVar3,(QString *)&local_24,(QGraphicsItem *)(this + 8));
+  *(MLabel **)(this + 0x1c) = pMVar3;
+  local_28 = QString("subTitleLabelWidget");
+  pMVar3 = operator_new(0x1c);
+  MLabel::MLabel(pMVar3,(QString *)&local_28,(QGraphicsItem *)(this + 8));
+  *(MLabel **)(this + 0x20) = pMVar3;
+  pQVar4 = (QString *)LocationSettingsListItem__titleLabelWidget(this);
+  pDVar5 = QString("CommonTitleInverted");
+  MWidgetController::setStyleName(pQVar4);
+  pQVar4 = (QString *)LocationSettingsListItem__subtitleLabelWidget(this);
+  pDVar5 = QString("CommonSubTextInverted");
+  MWidgetController::setStyleName(pQVar4);
+  LocationSettingsListItem__createLayout(this);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  return this;
+}
+
+// ===== 00010758 LocationSettingsListItem::LocationSettingsListItem(QGraphicsItem*)
+
+/* LocationSettingsListItem::LocationSettingsListItem(QGraphicsItem*) */
+
+LocationSettingsListItem * __thiscall
+LocationSettingsListItem::LocationSettingsListItem__LocationSettingsListItem
+          (LocationSettingsListItem *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar7 = @vtable for LocationSettingsListItem;
+  iVar6 = 0x239e0 + 0x10770;
+  MStylableWidget::MStylableWidget((MStylableWidget *)this,param_1);
+  iVar7 = *(int *)(iVar6 + iVar7);
+  pcVar2 = "titleLabelWidget";
+  *(int *)(this + 0x10) = iVar7 + 0x1dc;
+  *(int *)this = iVar7 + 8;
+  *(int *)(this + 8) = iVar7 + 0x140;
+  local_24 = (Data *)QString::fromAscii_helper(pcVar2,-1);
+  pMVar3 = operator_new(0x1c);
+  MLabel::MLabel(pMVar3,(QString *)&local_24,(QGraphicsItem *)(this + 8));
+  *(MLabel **)(this + 0x1c) = pMVar3;
+  local_28 = QString("subTitleLabelWidget");
+  pMVar3 = operator_new(0x1c);
+  MLabel::MLabel(pMVar3,(QString *)&local_28,(QGraphicsItem *)(this + 8));
+  *(MLabel **)(this + 0x20) = pMVar3;
+  pQVar4 = (QString *)LocationSettingsListItem__titleLabelWidget(this);
+  pDVar5 = QString("CommonTitleInverted");
+  MWidgetController::setStyleName(pQVar4);
+  pQVar4 = (QString *)LocationSettingsListItem__subtitleLabelWidget(this);
+  pDVar5 = QString("CommonSubTextInverted");
+  MWidgetController::setStyleName(pQVar4);
+  LocationSettingsListItem__createLayout(this);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  return this;
+}
+

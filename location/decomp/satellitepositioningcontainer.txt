@@ -1,0 +1,2328 @@
+// ===== 000157b0 FUN_000157b0
+
+void FUN_000157b0(void)
+
+{
+  
+  iVar2 = 0x1e988 + 0x157c8;
+  this = (Init *)&bss_34790;
+  std::ios_base::Init::Init(this);
+  uVar3 = *@data_34758;
+  __aeabi_atexit(this,*(@std::ios_base::Init::~Init()),uVar3);
+  MWidgetCreatorBase::MWidgetCreatorBase
+            ((MWidgetCreatorBase *)(this + 4),"SatellitePositioningContainer","liblocationsettingsapplet",0);
+  uVar1 = *(@MWidgetCreator<SatellitePositioningContainer>::~MWidgetCreator());
+  *(int *)(this + 4) = *(int *)@vtable for MWidgetCreator<SatellitePositioningContainer> + 8;
+  __aeabi_atexit((MWidgetCreatorBase *)(this + 4),uVar1,uVar3);
+  return;
+}
+
+// ===== 00015854 SatellitePositioningContainer::~SatellitePositioningContainer()
+
+/* SatellitePositioningContainer::~SatellitePositioningContainer() */
+
+SatellitePositioningContainer * __thiscall
+SatellitePositioningContainer::SatellitePositioningContainer__D_SatellitePositioningContainer
+          (SatellitePositioningContainer *this)
+
+{
+  
+  iVar9 = 0x1e8e0 + 0x15870;
+  iVar3 = *(int *)@vtable for SatellitePositioningContainer;
+  *(int *)(this + 0x10) = iVar3 + 0x1c0;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x124;
+  pQVar2 = operator_new(0x18);
+  QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+  piVar7 = *(int **)@QString::shared_null;
+  *(int **)(pQVar2 + 8) = piVar7;
+  pcVar4 = "SatellitePositioningContainer::~SatellitePositioningContainer()";
+  *(pQVar2 + 0x10) = 0;
+  pQVar2[0x15] = (QTextStream)0x1;
+  *(pQVar2 + 0xc) = 1;
+  pQVar2[0x14] = (QTextStream)0x1;
+  local_24[0] = pQVar2;
+  this_00 = (QDebug *)QDebug::QDebug__operator___char_const__((QDebug *)local_24,pcVar4);
+  QDebug::QDebug__operator___char_const__(this_00,"\n");
+  QDebug::QDebug__D_QDebug((QDebug *)local_24);
+  if (*(int **)(this + 0x60) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x60) + 0x10))();
+  }
+  piVar7 = *(int **)(this + 0x68);
+  *(this + 0x60) = 0;
+  piVar7 = *(int **)(this + 100);
+  QDBusMessage::~QDBusMessage((QDBusMessage *)(this + 0x2c));
+  QDBusConnection::~QDBusConnection((QDBusConnection *)(this + 0x28));
+  piVar7 = *(int **)(this + 0x24);
+  if (piVar7 != (int *)0x0) {
+    if (iVar3 + -1 == 0) {
+      piVar10 = *(int **)(this + 0x24);
+      piVar8 = piVar10 + piVar10[2] + 5;
+      piVar7 = piVar10 + piVar10[3] + 5;
+      if (piVar8 != piVar7) {
+        piVar5 = (int *)piVar7[-1];
+        piVar5 = piVar7 + -1;
+        if (piVar8 != piVar5) {
+          piVar6 = piVar5;
+          if (-1 < ((int)piVar7 + (-4 - (int)piVar8)) * 0x20000000) goto LAB_00015a34;
+          piVar7 = (int *)piVar7[-2];
+          if (iVar3 + -1 == 0) goto LAB_00015a78;
+          while (piVar6 = piVar5 + -1, piVar8 != piVar6) {
+LAB_00015a34:
+            while( true ) {
+              piVar7 = (int *)piVar6[-1];
+              piVar5 = piVar6 + -1;
+              piVar7 = (int *)piVar6[-2];
+              if (iVar3 + -1 != 0) break;
+LAB_00015a78:
+              QString::free((Data *)piVar5[-1]);
+              piVar6 = piVar5 + -1;
+              if (piVar8 == piVar6) goto LAB_00015a8c;
+            }
+          }
+        }
+      }
+LAB_00015a8c:
+      if (*piVar10 == 0) {
+        qFree(piVar10);
+      }
+    }
+  }
+  QList<MButton*>::QList_MButton____D_QList((QList<MButton*> *)(this + 0x20));
+  QList<MComboBox*>::QList_MComboBox____D_QList((QList<MComboBox*> *)(this + 0x1c));
+  MContainer::~MContainer((MContainer *)this);
+  return this;
+}
+
+// ===== 00015bac SatellitePositioningContainer::buildPortraitLayout()
+
+/* SatellitePositioningContainer::buildPortraitLayout() */
+
+void __thiscall
+SatellitePositioningContainer::SatellitePositioningContainer__buildPortraitLayout
+          (SatellitePositioningContainer *this)
+
+{
+  
+  pQVar3 = operator_new(0x18);
+  local_20 = 2;
+  iVar6 = 0x1e574 + 0x15bdc;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  piVar7 = *(int **)@QString::shared_null;
+  *(int **)(pQVar3 + 8) = piVar7;
+  iVar4 = "SatellitePositioningContainer::buildPortraitLayout";
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0xc) = 1;
+  pQVar3[0x14] = (QTextStream)0x1;
+  *(pQVar3 + 0x10) = 0;
+  local_1c = pQVar3;
+  QString::fromAscii(&local_24,iVar6 + iVar4);
+  QTextStream::operator<<(pQVar3,(QString *)&local_24);
+  if (iVar4 + -1 == 0) {
+    QString::free(local_24);
+    QVar1 = local_1c[0x14];
+  }
+  else {
+    QVar1 = local_1c[0x14];
+  }
+  if (QVar1 != (QTextStream)0x0) {
+    QTextStream::operator<<(local_1c,' ');
+  }
+  pQVar3 = local_1c;
+  QString::fromAscii(&local_28,"\n");
+  QTextStream::operator<<(pQVar3,(QString *)&local_28);
+  if (local_1c[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_1c,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_1c);
+  MLinearLayoutPolicy::setOrientation(*(this + 0x4c),2);
+  MLinearLayoutPolicy::setOrientation(*(this + 0x54),1);
+  piVar7 = *(int **)(this + 0x5c);
+  pcVar5 = *(code **)(*piVar7 + 0x30);
+  if (**(int **)(this + 0x1c) != 1) {
+    QList<MComboBox*>::QList_MComboBox____detach_helper((int)(this + 0x1c));
+  }
+  iVar6 = *(int *)(*(int *)(this + 0x1c) + *(int *)(*(int *)(this + 0x1c) + 8) * 4 + 0x14);
+  if (iVar6 != 0) {
+    iVar6 = iVar6 + 0x10;
+  }
+  (*pcVar5)(piVar7,0,iVar6);
+  (**(code **)(**(int **)(this + 0x4c) + 0x30))
+            (*(int **)(this + 0x4c),0,*(this + 0x44));
+  return;
+}
+
+// ===== 00015df0 SatellitePositioningContainer::onLocationSettingsButtonClicked()
+
+/* SatellitePositioningContainer::onLocationSettingsButtonClicked() */
+
+void SatellitePositioningContainer::SatellitePositioningContainer__onLocationSettingsButtonClicked
+               (void)
+
+{
+  
+  pQVar3 = operator_new(0x18);
+  local_30 = 2;
+  iVar6 = 0x1e330 + 0x15e20;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  piVar7 = *(int **)@QString::shared_null;
+  *(int **)(pQVar3 + 8) = piVar7;
+  iVar5 = "SatellitePositioningContainer::onLocationSettingsButtonClicked( )  QObject::sender() = ";
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0xc) = 1;
+  pQVar3[0x14] = (QTextStream)0x1;
+  *(pQVar3 + 0x10) = 0;
+  local_24[0] = pQVar3;
+  QString::fromAscii(&local_34,iVar6 + iVar5);
+  QTextStream::operator<<(pQVar3,(QString *)&local_34);
+  if (iVar5 + -1 == 0) {
+    QString::free(local_34);
+    QVar1 = local_24[0][0x14];
+  }
+  else {
+    QVar1 = local_24[0][0x14];
+  }
+  if (QVar1 != (QTextStream)0x0) {
+    QTextStream::operator<<(local_24[0],' ');
+  }
+  local_28 = local_24[0];
+  uVar4 = QObject::sender();
+  operator<<((QDebug *)&local_2c,(QDebug *)&local_28,uVar4);
+  pQVar3 = local_2c;
+  QString::fromAscii(&local_38,"\n");
+  QTextStream::operator<<(pQVar3,(QString *)&local_38);
+  if (local_2c[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_2c,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_2c);
+  QDebug::QDebug__D_QDebug((QDebug *)&local_28);
+  QDebug::QDebug__D_QDebug((QDebug *)local_24);
+  return;
+}
+
+// ===== 00016020 SatellitePositioningContainer::onLocationSettingsSwitchButtonToggled(bool)
+
+/* SatellitePositioningContainer::onLocationSettingsSwitchButtonToggled(bool) */
+
+void __thiscall
+SatellitePositioningContainer::SatellitePositioningContainer__onLocationSettingsSwitchButtonToggled
+          (SatellitePositioningContainer *this,bool param_1)
+
+{
+  
+  pQVar3 = operator_new(0x18);
+  local_48 = 2;
+  iVar6 = 0x1e0fc + 0x16054;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  iVar2 = @QString::shared_null;
+  piVar7 = *(int **)@QString::shared_null;
+  *(int **)(pQVar3 + 8) = piVar7;
+  iVar5 = "SatellitePositioningContainer::onLocationSettingsSwitchButtonToggled( checked = ";
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0xc) = 1;
+  pQVar3[0x14] = (QTextStream)0x1;
+  *(pQVar3 + 0x10) = 0;
+  local_2c[0] = pQVar3;
+  QString::fromAscii(&local_4c,iVar6 + iVar5);
+  QTextStream::operator<<(pQVar3,(QString *)&local_4c);
+  if (local_2c[0][0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_2c[0],' ');
+  }
+  if (param_1) {
+    iVar5 = "true";
+  }
+  else {
+    iVar5 = "false";
+  }
+  QTextStream::operator<<(local_2c[0],(iVar6 + iVar5));
+  if (local_2c[0][0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_2c[0],' ');
+  }
+  pQVar3 = local_2c[0];
+  QString::fromAscii(&local_50,"  )");
+  QTextStream::operator<<(pQVar3,(QString *)&local_50);
+  if (local_2c[0][0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_2c[0],' ');
+  }
+  pQVar3 = local_2c[0];
+  QString::fromAscii(&local_54,"  QObject::sender() = ");
+  QTextStream::operator<<(pQVar3,(QString *)&local_54);
+  if (local_2c[0][0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_2c[0],' ');
+  }
+  local_30 = local_2c[0];
+  uVar4 = QObject::sender();
+  operator<<((QDebug *)&local_34,(QDebug *)&local_30,uVar4);
+  pQVar3 = local_34;
+  QString::fromAscii(&local_58,"\n");
+  QTextStream::operator<<(pQVar3,(QString *)&local_58);
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_34);
+  QDebug::QDebug__D_QDebug((QDebug *)&local_30);
+  QDebug::QDebug__D_QDebug((QDebug *)local_2c);
+  QObject::sender();
+  iVar5 = "ls_satellite_positioning_switch_button";
+  QObject::objectName();
+  local_3c = (Data *)QString::fromAscii_helper((iVar6 + iVar5),-1);
+  iVar5 = QString::operator==((QString *)&local_38,(QString *)&local_3c);
+  if (iVar5 != 0) {
+    if (**(int **)(this + 0x1c) != 1) {
+      QList<MComboBox*>::QList_MComboBox____detach_helper((int)(this + 0x1c));
+    }
+    QGraphicsItem::setEnabled
+              ((bool)((char)*
+                             (*(int *)(this + 0x1c) + *(int *)(*(int *)(this + 0x1c) + 8) * 4 + 0x14
+                             ) + '\b'));
+    pSVar8 = *(SettingsInterface **)(this + 0x60);
+    local_40 = QString("SatellitePositioning");
+    QVariant::QVariant(aQStack_70,param_1);
+    iVar5 = SettingsInterface::SettingsInterface__setValue(pSVar8,&local_40,aQStack_70);
+    QVariant::~QVariant(aQStack_70);
+    if (iVar5 == 0) {
+      pQVar3 = operator_new(0x18);
+      local_5c = 2;
+      QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+      piVar7 = *(int **)(iVar6 + iVar2);
+      *(int **)(pQVar3 + 8) = piVar7;
+      iVar2 = "SatellitePositioningContainer::onLocationSettingsSwitchButtonToggled ls_satellite_positioning_switch_button value not set";
+      pQVar3[0x15] = (QTextStream)0x1;
+      *(pQVar3 + 0xc) = 1;
+      *(pQVar3 + 0x10) = 1;
+      pQVar3[0x14] = (QTextStream)0x1;
+      local_44 = pQVar3;
+      QDebug::QDebug__operator___char_const__((QDebug *)&local_44,(iVar6 + iVar2));
+      QDebug::QDebug__D_QDebug((QDebug *)&local_44);
+      if (**(int **)(this + 0x20) != 1) {
+        QList<MButton*>::QList_MButton____detach_helper((int)(this + 0x20));
+      }
+      MButton::setChecked(SUB41(*
+                                 (*(int *)(this + 0x20) + *(int *)(*(int *)(this + 0x20) + 8) * 4 +
+                                 0x14),0));
+    }
+    else {
+      SatellitePositioningContainer__satellitePositioningSwitchButtonClicked(this,param_1);
+    }
+  }
+  return;
+}
+
+// ===== 00016618 SatellitePositioningContainer::onLocationSettingsButtonCurrentIndexChanged(int)
+
+/* SatellitePositioningContainer::onLocationSettingsButtonCurrentIndexChanged(int) */
+
+void __thiscall
+SatellitePositioningContainer::
+SatellitePositioningContainer__onLocationSettingsButtonCurrentIndexChanged
+          (SatellitePositioningContainer *this,int param_1)
+
+{
+  
+  pQVar3 = operator_new(0x18);
+  local_30 = 2;
+  iVar6 = 0x1db04 + 0x1664c;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  piVar7 = *(int **)@QString::shared_null;
+  *(int **)(pQVar3 + 8) = piVar7;
+  iVar5 = "SatellitePositioningContainer::onLocationSettingsButtonCurrentIndexChanged( index = ";
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0xc) = 1;
+  pQVar3[0x14] = (QTextStream)0x1;
+  *(pQVar3 + 0x10) = 0;
+  local_24[0] = pQVar3;
+  QString::fromAscii(&local_34,iVar6 + iVar5);
+  QTextStream::operator<<(pQVar3,(QString *)&local_34);
+  if (iVar5 + -1 == 0) {
+    QString::free(local_34);
+    QVar1 = local_24[0][0x14];
+  }
+  else {
+    QVar1 = local_24[0][0x14];
+  }
+  if (QVar1 != (QTextStream)0x0) {
+    QTextStream::operator<<(local_24[0],' ');
+  }
+  QTextStream::operator<<(local_24[0],param_1);
+  if (local_24[0][0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_24[0],' ');
+  }
+  pQVar3 = local_24[0];
+  QString::fromAscii(&local_38," )  QObject::sender() = ");
+  QTextStream::operator<<(pQVar3,(QString *)&local_38);
+  if (local_24[0][0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_24[0],' ');
+  }
+  local_28 = local_24[0];
+  uVar4 = QObject::sender();
+  operator<<((QDebug *)&local_2c,(QDebug *)&local_28,uVar4);
+  pQVar3 = local_2c;
+  QString::fromAscii(&local_3c,"\n");
+  QTextStream::operator<<(pQVar3,(QString *)&local_3c);
+  if (local_2c[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_2c,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_2c);
+  QDebug::QDebug__D_QDebug((QDebug *)&local_28);
+  QDebug::QDebug__D_QDebug((QDebug *)local_24);
+  return;
+}
+
+// ===== 000168fc SatellitePositioningContainer::createContent()
+
+/* SatellitePositioningContainer::createContent() */
+
+void __thiscall
+SatellitePositioningContainer::SatellitePositioningContainer__createContent
+          (SatellitePositioningContainer *this)
+
+{
+  QList<MButton*> *this_04;
+  QList<MComboBox*> *this_05;
+  
+  pQVar2 = operator_new(0x18);
+  local_9c = 2;
+  iVar5 = 0x1d824 + 0x1692c;
+  QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+  iVar7 = @QString::shared_null;
+  piVar8 = *(int **)@QString::shared_null;
+  *(int **)(pQVar2 + 8) = piVar8;
+  iVar6 = "SatellitePositioningContainer::createContent()";
+  pQVar2[0x15] = (QTextStream)0x1;
+  *(pQVar2 + 0xc) = 1;
+  pQVar2[0x14] = (QTextStream)0x1;
+  *(pQVar2 + 0x10) = 0;
+  local_2c[0] = pQVar2;
+  QString::fromAscii(&local_a0,iVar5 + iVar6);
+  QTextStream::operator<<(pQVar2,(QString *)&local_a0);
+  if (local_2c[0][0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_2c[0],' ');
+  }
+  pQVar2 = local_2c[0];
+  iVar6 = "\n";
+  QString::fromAscii(&local_a4,"\n");
+  QTextStream::operator<<(pQVar2,(QString *)&local_a4);
+  if (local_2c[0][0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_2c[0],' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)local_2c);
+  pcVar9 = *(code **)(*(int *)this + 0xac);
+  local_30 = QString("ls_satellite_positioning_container");
+  (*pcVar9)(this,&local_30);
+  MContainer::setHeaderVisible(SUB41(this,0));
+  qtTrId(&local_34,"qtn_locfw_satellite_positioning");
+  MContainer::setTitle((QString *)this);
+  qtTrId(&local_38,"qtn_locfw_gps_device");
+  this_00 = operator_new(0x1c);
+  MLabel::MLabel(this_00,(QString *)&local_38,(QGraphicsItem *)0x0);
+  *(MLabel **)(this + 0x34) = this_00;
+  piVar8 = *(int **)(this + 0x34);
+  pcVar9 = *(code **)(*piVar8 + 0xac);
+  local_3c = QString("ls_select_gps_device_label");
+  (*pcVar9)(piVar8,&local_3c);
+  pQVar10 = *(QString **)(this + 0x34);
+  local_40 = QString("CommonLargeHeaderInverted");
+  MWidgetController::setStyleName(pQVar10);
+  MLabel::setWrapMode(*(this + 0x34),1);
+  this_04 = (QList<MButton*> *)(this + 0x20);
+  MLabel::setWordWrap(SUB41(*(this + 0x34),0));
+  MLabel::setTextElide(SUB41(*(this + 0x34),0));
+  this_01 = operator_new(0x1c);
+  MButton::MButton(this_01,(QGraphicsItem *)0x0,(MButtonModel *)0x0);
+  local_44 = this_01;
+  QList<MButton*>::QList_MButton____append(this_04,&local_44);
+  if (**(int **)(this + 0x20) != 1) {
+    QList<MButton*>::QList_MButton____detach_helper((int)this_04);
+  }
+  piVar8 = *(int **)(*(int *)(this + 0x20) + *(int *)(*(int *)(this + 0x20) + 8) * 4 + 0x14);
+  pcVar9 = *(code **)(*piVar8 + 0xac);
+  local_48 = QString("ls_satellite_positioning_switch_button");
+  (*pcVar9)(piVar8,&local_48);
+  if (**(int **)(this + 0x20) != 1) {
+    QList<MButton*>::QList_MButton____detach_helper((int)this_04);
+  }
+  pQVar10 = *(QString **)(*(int *)(this + 0x20) + *(int *)(*(int *)(this + 0x20) + 8) * 4 + 0x14);
+  local_4c = QString("CommonRightSwitchInverted");
+  MWidgetController::setStyleName(pQVar10);
+  if (**(int **)(this + 0x20) != 1) {
+    QList<MButton*>::QList_MButton____detach_helper((int)this_04);
+  }
+  MWidgetController::setViewType
+            (*(QString **)(*(int *)(this + 0x20) + *(int *)(*(int *)(this + 0x20) + 8) * 4 + 0x14));
+  if (**(int **)(this + 0x20) != 1) {
+    QList<MButton*>::QList_MButton____detach_helper((int)this_04);
+  }
+  MButton::setCheckable
+            (SUB41(*
+                    (*(int *)(this + 0x20) + *(int *)(*(int *)(this + 0x20) + 8) * 4 + 0x14),0));
+  if (**(int **)(this + 0x20) != 1) {
+    QList<MButton*>::QList_MButton____detach_helper((int)this_04);
+  }
+  uVar12 = *(this + 0x60);
+  uVar11 = *(*(int *)(this + 0x20) + *(int *)(*(int *)(this + 0x20) + 8) * 4 + 0x14);
+  local_50 = QString("SatellitePositioning");
+  SettingsInterface::SettingsInterface__getValue(aQStack_c0,uVar12,&local_50);
+  QVariant::toBool();
+  MButton::setChecked(SUB41(uVar11,0));
+  QVariant::~QVariant(aQStack_c0);
+  this_02 = operator_new(0x1c);
+  MStylableWidget::MStylableWidget(this_02,(QGraphicsItem *)0x0);
+  iVar15 = "ls_gps_device_button_spacer";
+  iVar14 = *(int *)this_02;
+  *(MStylableWidget **)(this + 0x38) = this_02;
+  pcVar9 = *(code **)(iVar14 + 0xac);
+  local_54 = (Data *)QString::fromAscii_helper((iVar5 + iVar15),-1);
+  (*pcVar9)(this_02,&local_54);
+  pQVar10 = *(QString **)(this + 0x38);
+  local_58 = QString("CommonSpacer");
+  MWidgetController::setStyleName(pQVar10);
+  this_05 = (QList<MComboBox*> *)(this + 0x1c);
+  this_03 = operator_new(0x1c);
+  MComboBox::MComboBox(this_03,(QGraphicsItem *)0x0);
+  local_5c = this_03;
+  QList<MComboBox*>::QList_MComboBox____append(this_05,&local_5c);
+  if (**(int **)(this + 0x1c) != 1) {
+    QList<MComboBox*>::QList_MComboBox____detach_helper((int)this_05);
+  }
+  iVar15 = "qtn_locfw_select_gps_device";
+  piVar8 = (int *)MComboBox::itemModel();
+  pcVar9 = *(code **)(*piVar8 + 0x50);
+  qtTrId(&local_60,iVar5 + iVar15);
+  QVariant::QVariant(aQStack_d0,(QString *)&local_60);
+  (*pcVar9)(piVar8,0,1,aQStack_d0,2);
+  QVariant::~QVariant(aQStack_d0);
+  if (**(int **)(this + 0x1c) != 1) {
+    QList<MComboBox*>::QList_MComboBox____detach_helper((int)this_05);
+  }
+  MComboBox::setIconVisible
+            (SUB41(*
+                    (*(int *)(this + 0x1c) + *(int *)(*(int *)(this + 0x1c) + 8) * 4 + 0x14),0));
+  if (**(int **)(this + 0x1c) != 1) {
+    QList<MComboBox*>::QList_MComboBox____detach_helper((int)this_05);
+  }
+  piVar8 = *(int **)(*(int *)(this + 0x1c) + *(int *)(*(int *)(this + 0x1c) + 8) * 4 + 0x14);
+  pcVar9 = *(code **)(*piVar8 + 0xac);
+  local_64 = QString("ls_gps_device_button");
+  (*pcVar9)(piVar8,&local_64);
+  if (**(int **)(this + 0x1c) != 1) {
+    QList<MComboBox*>::QList_MComboBox____detach_helper((int)this_05);
+  }
+  pQVar10 = *(QString **)(*(int *)(this + 0x1c) + *(int *)(*(int *)(this + 0x1c) + 8) * 4 + 0x14);
+  local_68 = QString("CommonComboBoxInverted");
+  MWidgetController::setStyleName(pQVar10);
+  if (**(int **)(this + 0x1c) != 1) {
+    QList<MComboBox*>::QList_MComboBox____detach_helper((int)this_05);
+  }
+  pQVar10 = *(QString **)(*(int *)(this + 0x1c) + *(int *)(*(int *)(this + 0x1c) + 8) * 4 + 0x14);
+  qtTrId(&local_6c,"qtn_locfw_gpsdevice");
+  MComboBox::setTitle(pQVar10);
+  if (**(int **)(this + 0x1c) != 1) {
+    QList<MComboBox*>::QList_MComboBox____detach_helper((int)this_05);
+  }
+  MComboBox::clear();
+  pQVar2 = operator_new(0x18);
+  local_a8 = 2;
+  QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+  piVar8 = *(int **)(iVar5 + iVar7);
+  *(int **)(pQVar2 + 8) = piVar8;
+  iVar7 = "SatellitePositioningContainer::createContent() InternalGpsDisabled = ";
+  pQVar2[0x15] = (QTextStream)0x1;
+  *(pQVar2 + 0xc) = 1;
+  pQVar2[0x14] = (QTextStream)0x1;
+  *(pQVar2 + 0x10) = 0;
+  local_70 = pQVar2;
+  QString::fromAscii(&local_ac,iVar5 + iVar7);
+  QTextStream::operator<<(pQVar2,(QString *)&local_ac);
+  if (local_70[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_70,' ');
+  }
+  iVar7 = "InternalGpsDisabled";
+  uVar11 = *(this + 0x60);
+  local_74 = QString("InternalGpsDisabled");
+  SettingsInterface::SettingsInterface__getValue(aQStack_e0,uVar11,&local_74);
+  iVar15 = QVariant::toBool();
+  if (iVar15 == 0) {
+    iVar15 = "false";
+  }
+  else {
+    iVar15 = "true";
+  }
+  QTextStream::operator<<(local_70,(iVar5 + iVar15));
+  if (local_70[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_70,' ');
+  }
+  pQVar2 = local_70;
+  QString::fromAscii(&local_b0,iVar5 + iVar6);
+  QTextStream::operator<<(pQVar2,(QString *)&local_b0);
+  if (local_70[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_70,' ');
+  }
+  QVariant::~QVariant(aQStack_e0);
+  QDebug::QDebug__D_QDebug((QDebug *)&local_70);
+  uVar11 = *(this + 0x60);
+  local_78 = (Data *)QString::fromAscii_helper((iVar5 + iVar7),-1);
+  SettingsInterface::SettingsInterface__getValue(aQStack_f0,uVar11,&local_78);
+  iVar6 = QVariant::toBool();
+  QVariant::~QVariant(aQStack_f0);
+  if (iVar6 == 0) {
+    if (**(int **)(this + 0x1c) != 1) {
+      QList<MComboBox*>::QList_MComboBox____detach_helper((int)this_05);
+    }
+    pQVar10 = *(QString **)(*(int *)(this + 0x1c) + *(int *)(*(int *)(this + 0x1c) + 8) * 4 + 0x14);
+    qtTrId(&local_7c,"qtn_locfw_internalgps");
+    MComboBox::addItem(pQVar10);
+  }
+  else {
+    pSVar13 = *(SettingsInterface **)(this + 0x60);
+    local_80 = QString("SatellitePositioningInternal");
+    QVariant::QVariant(aQStack_100,false);
+    SettingsInterface::SettingsInterface__setValue(pSVar13,&local_80,aQStack_100);
+    QVariant::~QVariant(aQStack_100);
+  }
+  uVar11 = *(this + 0x60);
+  local_84 = QString("SatellitePositioningExternalName");
+  SettingsInterface::SettingsInterface__getValue(aQStack_110,uVar11,&local_84);
+  QVariant::toString();
+  QString::operator=((QString *)(this + 100),(QString *)&local_88);
+  QVariant::~QVariant(aQStack_110);
+  if (*(int *)(*(int *)(this + 100) + 8) == 0) {
+    if (**(int **)(this + 0x1c) != 1) {
+      QList<MComboBox*>::QList_MComboBox____detach_helper((int)this_05);
+    }
+    pQVar10 = *(QString **)(*(int *)(this + 0x1c) + *(int *)(*(int *)(this + 0x1c) + 8) * 4 + 0x14);
+    qtTrId(&local_90,"qtn_locfw_select_external_gps_device");
+    MComboBox::addItem(pQVar10);
+  }
+  else {
+    if (**(int **)(this + 0x1c) != 1) {
+      QList<MComboBox*>::QList_MComboBox____detach_helper((int)this_05);
+    }
+    MComboBox::addItem(*(QString **)
+                        (*(int *)(this + 0x1c) + *(int *)(*(int *)(this + 0x1c) + 8) * 4 + 0x14));
+    if (**(int **)(this + 0x1c) != 1) {
+      QList<MComboBox*>::QList_MComboBox____detach_helper((int)this_05);
+    }
+    pQVar10 = *(QString **)(*(int *)(this + 0x1c) + *(int *)(*(int *)(this + 0x1c) + 8) * 4 + 0x14);
+    qtTrId(&local_8c,"qtn_locfw_select_another_external_gps");
+    MComboBox::addItem(pQVar10);
+  }
+  uVar11 = *(this + 0x60);
+  local_94 = QString("SatellitePositioningInternal");
+  SettingsInterface::SettingsInterface__getValue(aQStack_120,uVar11,&local_94);
+  iVar6 = QVariant::toBool();
+  QVariant::~QVariant(aQStack_120);
+  if (iVar6 == 0) {
+    uVar11 = *(this + 0x60);
+    local_98 = (Data *)QString::fromAscii_helper((iVar5 + iVar7),-1);
+    SettingsInterface::SettingsInterface__getValue(aQStack_130,uVar11,&local_98);
+    iVar7 = QVariant::toBool();
+    QVariant::~QVariant(aQStack_130);
+    if (iVar7 == 0) {
+      if (**(int **)(this + 0x1c) != 1) {
+        QList<MComboBox*>::QList_MComboBox____detach_helper((int)this_05);
+      }
+      MComboBox::setCurrentIndex
+                (*(int *)(*(int *)(this + 0x1c) + *(int *)(*(int *)(this + 0x1c) + 8) * 4 + 0x14));
+      goto LAB_000176ac;
+    }
+  }
+  if (**(int **)(this + 0x1c) != 1) {
+    QList<MComboBox*>::QList_MComboBox____detach_helper((int)this_05);
+  }
+  MComboBox::setCurrentIndex
+            (*(int *)(*(int *)(this + 0x1c) + *(int *)(*(int *)(this + 0x1c) + 8) * 4 + 0x14));
+LAB_000176ac:
+  pMVar3 = operator_new(0xc);
+  MLayout::MLayout(pMVar3,(QGraphicsLayoutItem *)0x0);
+  *(MLayout **)(this + 0x3c) = pMVar3;
+  pMVar4 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar4,*(this + 0x3c),2);
+  *(MLinearLayoutPolicy **)(this + 0x48) = pMVar4;
+  pMVar4 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar4,*(this + 0x3c),2);
+  *(MLinearLayoutPolicy **)(this + 0x4c) = pMVar4;
+  pMVar3 = operator_new(0xc);
+  MLayout::MLayout(pMVar3,(QGraphicsLayoutItem *)0x0);
+  *(MLayout **)(this + 0x40) = pMVar3;
+  pMVar4 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar4,*(this + 0x40),1);
+  *(MLinearLayoutPolicy **)(this + 0x50) = pMVar4;
+  pMVar4 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar4,*(this + 0x40),1);
+  *(MLinearLayoutPolicy **)(this + 0x54) = pMVar4;
+  pMVar3 = operator_new(0xc);
+  MLayout::MLayout(pMVar3,(QGraphicsLayoutItem *)0x0);
+  *(MLayout **)(this + 0x44) = pMVar3;
+  pMVar4 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar4,*(this + 0x44),1);
+  *(MLinearLayoutPolicy **)(this + 0x58) = pMVar4;
+  pMVar4 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar4,*(this + 0x44),1);
+  *(MLinearLayoutPolicy **)(this + 0x5c) = pMVar4;
+  return;
+}
+
+// ===== 00017cfc SatellitePositioningContainer::init()
+
+/* SatellitePositioningContainer::init() */
+
+void __thiscall
+SatellitePositioningContainer::SatellitePositioningContainer__init
+          (SatellitePositioningContainer *this)
+
+{
+  
+  iVar7 = 0x1c42c;
+  iVar2 = QDBusConnection::isConnected();
+  iVar7 = iVar7 + 0x17d24;
+  if (iVar2 == 0) {
+    QDBusMessage::QDBusMessage(aQStack_2c);
+    QDBusMessage::~QDBusMessage(aQStack_2c);
+  }
+  pQVar3 = operator_new(0x18);
+  local_64 = 2;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  iVar2 = @QString::shared_null;
+  piVar4 = *(int **)@QString::shared_null;
+  *(int **)(pQVar3 + 8) = piVar4;
+  iVar9 = "Cannot connect to the D-Bus system bus.";
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0xc) = 1;
+  *(pQVar3 + 0x10) = 0;
+  pQVar3[0x14] = (QTextStream)0x1;
+  local_30 = pQVar3;
+  QString::fromAscii(&local_68,iVar7 + iVar9);
+  QTextStream::operator<<(pQVar3,(QString *)&local_68);
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_30);
+  pQVar3 = operator_new(0x18);
+  local_6c = 2;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  piVar4 = *(int **)(iVar7 + iVar2);
+  *(int **)(pQVar3 + 8) = piVar4;
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0xc) = 1;
+  *(pQVar3 + 0x10) = 1;
+  pQVar3[0x14] = (QTextStream)0x1;
+  local_34 = pQVar3;
+  QString::fromAscii(&local_70,iVar7 + iVar9);
+  QTextStream::operator<<(pQVar3,(QString *)&local_70);
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_34);
+  pQVar3 = operator_new(0x18);
+  local_74 = 2;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  piVar4 = *(int **)(iVar7 + iVar2);
+  *(int **)(pQVar3 + 8) = piVar4;
+  iVar2 = "SatellitePositioningContainer::onPairNewDeviceButtonClicked systemBus.connect(...)";
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0x10) = 0;
+  *(pQVar3 + 0xc) = 1;
+  pQVar3[0x14] = (QTextStream)0x1;
+  local_38 = pQVar3;
+  QString::fromAscii(&local_78,iVar7 + iVar2);
+  QTextStream::operator<<(pQVar3,(QString *)&local_78);
+  if (local_38[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_38,' ');
+  }
+  pQVar3 = local_38;
+  QString::fromAscii(&local_7c,"\n");
+  QTextStream::operator<<(pQVar3,(QString *)&local_7c);
+  if (local_38[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_38,' ');
+  }
+  iVar2 = "com.nokia.bt_ui";
+  QDebug::QDebug__D_QDebug((QDebug *)&local_38);
+  iVar9 = "/com/nokia/bt_ui";
+  local_3c = (Data *)QString::fromAscii_helper((iVar7 + iVar2),-1);
+  local_40 = (Data *)QString::fromAscii_helper((iVar7 + iVar9),-1);
+  local_44 = (Data *)QString::fromAscii_helper((iVar7 + iVar2),-1);
+  local_48 = QString("search_result");
+  QDBusConnection::connect
+            ((QString *)(this + 0x28),(QString *)&local_3c,(QString *)&local_40,(QString *)&local_44
+             ,(QObject *)&local_48,this);
+  local_4c = (Data *)QString::fromAscii_helper((iVar7 + iVar2),-1);
+  local_50 = (Data *)QString::fromAscii_helper((iVar7 + iVar9),-1);
+  local_54 = (Data *)QString::fromAscii_helper((iVar7 + iVar2),-1);
+  local_58 = QString("show_search_dlg");
+  QDBusMessage::createMethodCall
+            (aQStack_5c,(QString *)&local_4c,(QString *)&local_50,(QString *)&local_54);
+  QDBusMessage::operator=((QDBusMessage *)(this + 0x2c),(QDBusMessage *)aQStack_5c);
+  QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_5c);
+  iVar2 = "";
+  QVariant::QVariant(aQStack_90,"");
+  pQVar5 = (QDBusMessage *)QDBusMessage::operator<<((QDBusMessage *)(this + 0x2c),aQStack_90);
+  QVariant::QVariant(aQStack_a0,(iVar7 + iVar2));
+  pQVar5 = (QDBusMessage *)QDBusMessage::operator<<(pQVar5,aQStack_a0);
+  local_60 = *(int **)@QListData::shared_null;
+  QVariant::QVariant(aQStack_b0,(QStringList *)&local_60);
+  pQVar5 = (QDBusMessage *)QDBusMessage::operator<<(pQVar5,aQStack_b0);
+  QVariant::QVariant(aQStack_c0,"require");
+  QDBusMessage::operator<<(pQVar5,aQStack_c0);
+  QVariant::~QVariant(aQStack_c0);
+  QVariant::~QVariant(aQStack_b0);
+  piVar4 = local_60;
+  if (local_60 != (int *)0x0) {
+    if (iVar7 + -1 == 0) {
+      piVar10 = local_60 + local_60[2] + 5;
+      piVar12 = local_60 + local_60[3] + 5;
+      if (piVar10 != piVar12) {
+        piVar6 = (int *)piVar12[-1];
+        piVar6 = piVar12 + -1;
+        if (piVar10 != piVar6) {
+          piVar8 = piVar6;
+          if (-1 < ((int)piVar12 + (-4 - (int)piVar10)) * 0x20000000) goto LAB_0001832c;
+          piVar12 = (int *)piVar12[-2];
+          if (iVar7 + -1 == 0) goto LAB_00018370;
+          while (piVar8 = piVar6 + -1, piVar10 != piVar8) {
+LAB_0001832c:
+            while( true ) {
+              piVar12 = (int *)piVar8[-1];
+              piVar6 = piVar8 + -1;
+              piVar12 = (int *)piVar8[-2];
+              if (iVar7 + -1 != 0) break;
+LAB_00018370:
+              QString::free((Data *)piVar6[-1]);
+              piVar8 = piVar6 + -1;
+              if (piVar10 == piVar8) goto LAB_00018384;
+            }
+          }
+        }
+      }
+LAB_00018384:
+      if (*piVar4 == 0) {
+        qFree(piVar4);
+      }
+    }
+  }
+  QVariant::~QVariant(aQStack_a0);
+  QVariant::~QVariant(aQStack_90);
+  return;
+}
+
+// ===== 00018648 SatellitePositioningContainer::buildLandscapeLayout()
+
+/* SatellitePositioningContainer::buildLandscapeLayout() */
+
+void SatellitePositioningContainer::SatellitePositioningContainer__buildLandscapeLayout(void)
+
+{
+  
+  iVar5 = 0x1bae0;
+  pQVar3 = operator_new(0x18);
+  iVar5 = iVar5 + 0x18670;
+  local_20 = 2;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  piVar6 = *(int **)@QString::shared_null;
+  *(int **)(pQVar3 + 8) = piVar6;
+  iVar4 = "SatellitePositioningContainer::buildlandscapeLayout";
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0xc) = 1;
+  pQVar3[0x14] = (QTextStream)0x1;
+  *(pQVar3 + 0x10) = 0;
+  local_1c[0] = pQVar3;
+  QString::fromAscii(&local_24,iVar5 + iVar4);
+  QTextStream::operator<<(pQVar3,(QString *)&local_24);
+  if (iVar4 + -1 == 0) {
+    QString::free(local_24);
+    QVar1 = local_1c[0][0x14];
+  }
+  else {
+    QVar1 = local_1c[0][0x14];
+  }
+  if (QVar1 != (QTextStream)0x0) {
+    QTextStream::operator<<(local_1c[0],' ');
+  }
+  pQVar3 = local_1c[0];
+  QString::fromAscii(&local_28,"\n");
+  QTextStream::operator<<(pQVar3,(QString *)&local_28);
+  if (local_1c[0][0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_1c[0],' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)local_1c);
+  return;
+}
+
+// ===== 0001880c SatellitePositioningContainer::SatellitePositioningContainer(QGraphicsItem*)
+
+/* SatellitePositioningContainer::SatellitePositioningContainer(QGraphicsItem*) */
+
+SatellitePositioningContainer * __thiscall
+SatellitePositioningContainer::SatellitePositioningContainer__SatellitePositioningContainer
+          (SatellitePositioningContainer *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar2 = @QListData::shared_null;
+  iVar8 = 0x1b928 + 0x18828;
+  MContainer::MContainer((MContainer *)this,param_1);
+  piVar6 = *(int **)(iVar8 + iVar2);
+  iVar2 = *(int *)@vtable for SatellitePositioningContainer;
+  *(int **)(this + 0x1c) = piVar6;
+  *(int *)(this + 0x10) = iVar2 + 0x1c0;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x124;
+  *(int **)(this + 0x20) = piVar6;
+  *(int **)(this + 0x24) = piVar6;
+  QDBusConnection::systemBus();
+  QDBusMessage::QDBusMessage((QDBusMessage *)(this + 0x2c));
+  iVar2 = @QString::shared_null;
+  *(this + 0x60) = 0;
+  *(this + 0x30) = 0;
+  piVar6 = *(int **)(iVar8 + iVar2);
+  *(this + 0x34) = 0;
+  *(this + 0x3c) = 0;
+  *(this + 0x40) = 0;
+  *(this + 0x44) = 0;
+  *(this + 0x48) = 0;
+  *(this + 0x4c) = 0;
+  *(this + 0x50) = 0;
+  *(this + 0x54) = 0;
+  *(this + 0x58) = 0;
+  *(this + 0x5c) = 0;
+  *(int **)(this + 100) = piVar6;
+  *(int **)(this + 0x68) = piVar6;
+  pQVar3 = operator_new(0x18);
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  piVar6 = *(int **)(iVar8 + iVar2);
+  *(int **)(pQVar3 + 8) = piVar6;
+  iVar2 = "SatellitePositioningContainer::SatellitePositioningContainer()";
+  *(pQVar3 + 0x10) = 0;
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0xc) = 1;
+  pQVar3[0x14] = (QTextStream)0x1;
+  local_2c[0] = pQVar3;
+  this_00 = (QDebug *)
+            QDebug::QDebug__operator___char_const__((QDebug *)local_2c,(iVar8 + iVar2));
+  QDebug::QDebug__operator___char_const__(this_00,"\n");
+  QDebug::QDebug__D_QDebug((QDebug *)local_2c);
+  this_01 = operator_new(0xc);
+  SettingsInterface::SettingsInterface__SettingsInterface(this_01);
+  iVar2 = "ls_settings_interface";
+  *(SettingsInterface **)(this + 0x60) = this_01;
+  pDVar4 = (Data *)QString::fromAscii_helper((iVar8 + iVar2),-1);
+  QObject::setObjectName((QString *)this_01);
+  SatellitePositioningContainer__createContent(this);
+  connect(*(this + 0x60),"2valueChanged(QString)",this,"1onLocationSettingsChanged(QString)",0);
+  iVar2 = *(int *)(this + 0x1c);
+  if (0 < *(int *)(iVar2 + 0xc) - *(int *)(iVar2 + 8)) {
+    iVar7 = 0;
+    iVar9 = "2activated(int)";
+    iVar10 = "1onLocationSettingsButtonActivated(int)";
+    do {
+      if (**(int **)(this + 0x1c) != 1) {
+        QList<MComboBox*>::QList_MComboBox____detach_helper((int)(this + 0x1c));
+        iVar2 = *(int *)(this + 0x1c);
+      }
+      connect(*(iVar2 + (iVar7 + *(int *)(iVar2 + 8)) * 4 + 0x14),iVar9,this,
+                       iVar10,0);
+      iVar2 = *(int *)(this + 0x1c);
+      iVar7 = iVar7 + 1;
+    } while (iVar7 < *(int *)(iVar2 + 0xc) - *(int *)(iVar2 + 8));
+  }
+  iVar2 = *(int *)(this + 0x20);
+  if (0 < *(int *)(iVar2 + 0xc) - *(int *)(iVar2 + 8)) {
+    iVar7 = 0;
+    iVar9 = "2toggled( bool )";
+    iVar8 = "1onLocationSettingsSwitchButtonToggled( bool )";
+    do {
+      if (**(int **)(this + 0x20) != 1) {
+        QList<MButton*>::QList_MButton____detach_helper((int)(this + 0x20));
+        iVar2 = *(int *)(this + 0x20);
+      }
+      connect(*(iVar2 + (iVar7 + *(int *)(iVar2 + 8)) * 4 + 0x14),iVar9,this,
+                       iVar8,0);
+      iVar2 = *(int *)(this + 0x20);
+      iVar7 = iVar7 + 1;
+    } while (iVar7 < *(int *)(iVar2 + 0xc) - *(int *)(iVar2 + 8));
+  }
+  SatellitePositioningContainer__buildLandscapeLayout();
+  MLayout::setLandscapePolicy(*(MAbstractLayoutPolicy **)(this + 0x3c));
+  MLayout::setLandscapePolicy(*(MAbstractLayoutPolicy **)(this + 0x40));
+  MLayout::setLandscapePolicy(*(MAbstractLayoutPolicy **)(this + 0x44));
+  SatellitePositioningContainer__buildPortraitLayout(this);
+  MLayout::setPortraitPolicy(*(MAbstractLayoutPolicy **)(this + 0x3c));
+  MLayout::setPortraitPolicy(*(MAbstractLayoutPolicy **)(this + 0x40));
+  MLayout::setPortraitPolicy(*(MAbstractLayoutPolicy **)(this + 0x44));
+  pQVar5 = (QGraphicsLayout *)MContainer::centralWidget();
+  QGraphicsWidget::setLayout(pQVar5);
+  SatellitePositioningContainer__init(this);
+  return this;
+}
+
+// ===== 00018d50 SatellitePositioningContainer::onLocationSettingsChanged(QString)
+
+/* SatellitePositioningContainer::onLocationSettingsChanged(QString) */
+
+void __thiscall
+SatellitePositioningContainer::SatellitePositioningContainer__onLocationSettingsChanged
+          (undefined4 param_1,QString *param_2)
+
+{
+  
+  pQVar3 = operator_new(0x18);
+  local_20 = 2;
+  iVar5 = 0x1b3d0 + 0x18d80;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  piVar6 = *(int **)@QString::shared_null;
+  *(int **)(pQVar3 + 8) = piVar6;
+  iVar4 = "SatellitePositioningContainer::onLocationSettingsChanged( key = ";
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0xc) = 1;
+  pQVar3[0x14] = (QTextStream)0x1;
+  *(pQVar3 + 0x10) = 0;
+  local_1c = pQVar3;
+  QString::fromAscii(&local_24,iVar5 + iVar4);
+  QTextStream::operator<<(pQVar3,(QString *)&local_24);
+  if (iVar4 + -1 == 0) {
+    QString::free(local_24);
+    QVar1 = local_1c[0x14];
+  }
+  else {
+    QVar1 = local_1c[0x14];
+  }
+  if (QVar1 != (QTextStream)0x0) {
+    QTextStream::operator<<(local_1c,' ');
+  }
+  pQVar3 = (QTextStream *)QTextStream::operator<<(local_1c,'\"');
+  pQVar3 = (QTextStream *)QTextStream::operator<<(pQVar3,param_2);
+  QTextStream::operator<<(pQVar3,'\"');
+  if (local_1c[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_1c,' ');
+  }
+  pQVar3 = local_1c;
+  QString::fromAscii(&local_28,")");
+  QTextStream::operator<<(pQVar3,(QString *)&local_28);
+  if (local_1c[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_1c,' ');
+  }
+  pQVar3 = local_1c;
+  QString::fromAscii(&local_2c,"\n");
+  QTextStream::operator<<(pQVar3,(QString *)&local_2c);
+  if (local_1c[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_1c,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_1c);
+  return;
+}
+
+// ===== 00018fd8 SatellitePositioningContainer::onPairNewDeviceButtonClicked()
+
+/* SatellitePositioningContainer::onPairNewDeviceButtonClicked() */
+
+void __thiscall
+SatellitePositioningContainer::SatellitePositioningContainer__onPairNewDeviceButtonClicked
+          (SatellitePositioningContainer *this)
+
+{
+  
+  iVar6 = 0x1b158 + 0x18ff8;
+  pQVar3 = operator_new(0x18);
+  local_40 = 2;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  iVar5 = @QString::shared_null;
+  piVar7 = *(int **)@QString::shared_null;
+  *(int **)(pQVar3 + 8) = piVar7;
+  iVar4 = "SatellitePositioningContainer::onPairNewDeviceButtonClic ked";
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0xc) = 1;
+  pQVar3[0x14] = (QTextStream)0x1;
+  *(pQVar3 + 0x10) = 0;
+  local_2c[0] = pQVar3;
+  QString::fromAscii(&local_44,iVar6 + iVar4);
+  QTextStream::operator<<(pQVar3,(QString *)&local_44);
+  if (iVar4 + -1 == 0) {
+    QString::free(local_44);
+    QVar1 = local_2c[0][0x14];
+  }
+  else {
+    QVar1 = local_2c[0][0x14];
+  }
+  if (QVar1 != (QTextStream)0x0) {
+    QTextStream::operator<<(local_2c[0],' ');
+  }
+  pQVar3 = local_2c[0];
+  iVar4 = "\n";
+  QString::fromAscii(&local_48,"\n");
+  QTextStream::operator<<(pQVar3,(QString *)&local_48);
+  if (local_2c[0][0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_2c[0],' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)local_2c);
+  pQVar3 = operator_new(0x18);
+  local_4c = 2;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  piVar7 = *(int **)(iVar6 + iVar5);
+  *(int **)(pQVar3 + 8) = piVar7;
+  iVar5 = "SatellitePositioningContainer::onPairNewDeviceButtonClicked systemBus.call(";
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0xc) = 1;
+  pQVar3[0x14] = (QTextStream)0x1;
+  *(pQVar3 + 0x10) = 0;
+  local_30 = pQVar3;
+  QString::fromAscii(&local_50,iVar6 + iVar5);
+  QTextStream::operator<<(pQVar3,(QString *)&local_50);
+  if (local_30[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_30,' ');
+  }
+  local_34 = local_30;
+  operator<<((QDebug *)&local_38,(QDebug *)&local_34,this + 0x2c);
+  pQVar3 = local_38;
+  QString::fromAscii(&local_54,")");
+  QTextStream::operator<<(pQVar3,(QString *)&local_54);
+  if (local_38[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_38,' ');
+  }
+  pQVar3 = local_38;
+  QString::fromAscii(&local_58,iVar6 + iVar4);
+  QTextStream::operator<<(pQVar3,(QString *)&local_58);
+  if (local_38[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_38,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_38);
+  QDebug::QDebug__D_QDebug((QDebug *)&local_34);
+  QDebug::QDebug__D_QDebug((QDebug *)&local_30);
+  QDBusConnection::call(aQStack_3c,this + 0x28,this + 0x2c,1,0xffffffff);
+  QDBusMessage::~QDBusMessage(aQStack_3c);
+  return;
+}
+
+// ===== 00019430 SatellitePositioningContainer::onLocationSettingsButtonActivated(int)
+
+/* SatellitePositioningContainer::onLocationSettingsButtonActivated(int) */
+
+void __thiscall
+SatellitePositioningContainer::SatellitePositioningContainer__onLocationSettingsButtonActivated
+          (SatellitePositioningContainer *this,int param_1)
+
+{
+  
+  pQVar2 = operator_new(0x18);
+  local_58 = 2;
+  iVar8 = 0x1acec + 0x19464;
+  QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+  iVar6 = @QString::shared_null;
+  piVar11 = *(int **)@QString::shared_null;
+  *(int **)(pQVar2 + 8) = piVar11;
+  iVar9 = "SatellitePositioningContainer::onLocationSettingsButtonActivated( index = ";
+  pQVar2[0x15] = (QTextStream)0x1;
+  *(pQVar2 + 0xc) = 1;
+  pQVar2[0x14] = (QTextStream)0x1;
+  *(pQVar2 + 0x10) = 0;
+  local_2c[0] = pQVar2;
+  QString::fromAscii(&local_5c,iVar8 + iVar9);
+  QTextStream::operator<<(pQVar2,(QString *)&local_5c);
+  if (local_2c[0][0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_2c[0],' ');
+  }
+  QTextStream::operator<<(local_2c[0],param_1);
+  if (local_2c[0][0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_2c[0],' ');
+  }
+  pQVar2 = local_2c[0];
+  QString::fromAscii(&local_60," ) QObject::sender() = ");
+  QTextStream::operator<<(pQVar2,(QString *)&local_60);
+  if (local_2c[0][0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_2c[0],' ');
+  }
+  local_30 = local_2c[0];
+  uVar3 = QObject::sender();
+  operator<<((QDebug *)&local_34,(QDebug *)&local_30,uVar3);
+  pQVar2 = local_34;
+  iVar9 = "\n";
+  QString::fromAscii(&local_64,"\n");
+  QTextStream::operator<<(pQVar2,(QString *)&local_64);
+  if (local_34[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_34,' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)&local_34);
+  QDebug::QDebug__D_QDebug((QDebug *)&local_30);
+  QDebug::QDebug__D_QDebug((QDebug *)local_2c);
+  QObject::sender();
+  iVar12 = "ls_gps_device_button";
+  QObject::objectName();
+  local_3c = (Data *)QString::fromAscii_helper((iVar8 + iVar12),-1);
+  iVar12 = QString::operator==((QString *)&local_38,(QString *)&local_3c);
+  if (iVar12 == 0) {
+    pQVar2 = operator_new(0x18);
+    local_6c = 2;
+    QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+    piVar11 = *(int **)(iVar8 + iVar6);
+    *(int **)(pQVar2 + 8) = piVar11;
+    iVar12 = "SatellitePositioningContainer::onLocationSettingsButtonClicked QObject::sender not recognized";
+    pcVar7 = "SatellitePositioningContainer::onLocationSettingsButtonClicked QObject::sender not recognized";
+    pQVar2[0x15] = (QTextStream)0x1;
+    *(pQVar2 + 0x10) = 0;
+    *(pQVar2 + 0xc) = 1;
+    pQVar2[0x14] = (QTextStream)0x1;
+    local_44 = pQVar2;
+    pQVar5 = (QDebug *)QDebug::QDebug__operator___char_const__((QDebug *)&local_44,pcVar7);
+    QDebug::QDebug__operator___char_const__(pQVar5,(iVar8 + iVar9));
+    QDebug::QDebug__D_QDebug((QDebug *)&local_44);
+    pQVar2 = operator_new(0x18);
+    local_70 = 2;
+    QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+    piVar11 = *(int **)(iVar8 + iVar6);
+    *(int **)(pQVar2 + 8) = piVar11;
+    pQVar2[0x15] = (QTextStream)0x1;
+    *(pQVar2 + 0xc) = 1;
+    *(pQVar2 + 0x10) = 1;
+    pQVar2[0x14] = (QTextStream)0x1;
+    local_48 = pQVar2;
+    QDebug::QDebug__operator___char_const__((QDebug *)&local_48,(iVar8 + iVar12));
+    QDebug::QDebug__D_QDebug((QDebug *)&local_48);
+                    /* WARNING: Subroutine does not return */
+    exit(1);
+  }
+  pQVar2 = operator_new(0x18);
+  local_68 = 2;
+  QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+  piVar11 = *(int **)(iVar8 + iVar6);
+  *(int **)(pQVar2 + 8) = piVar11;
+  pcVar7 = "SatellitePositioningContainer::onLocationSettingsButtonClicked ls_gps_device_button";
+  pQVar2[0x15] = (QTextStream)0x1;
+  *(pQVar2 + 0xc) = 1;
+  *(pQVar2 + 0x10) = 0;
+  pQVar2[0x14] = (QTextStream)0x1;
+  local_40 = pQVar2;
+  pQVar5 = (QDebug *)QDebug::QDebug__operator___char_const__((QDebug *)&local_40,pcVar7);
+  QDebug::QDebug__operator___char_const__(pQVar5,(iVar8 + iVar9));
+  QDebug::QDebug__D_QDebug((QDebug *)&local_40);
+  SatellitePositioningContainer__gpsDeviceButtonClicked(this);
+  if (param_1 == 0) {
+    uVar3 = *(this + 0x60);
+    local_4c = QString("InternalGpsDisabled");
+    SettingsInterface::SettingsInterface__getValue(aQStack_80,uVar3,&local_4c);
+    iVar6 = QVariant::toBool();
+    QVariant::~QVariant(aQStack_80);
+    if (iVar6 == 0) {
+      pSVar10 = *(SettingsInterface **)(this + 0x60);
+      local_50 = QString("SatellitePositioningInternal");
+      QVariant::QVariant(aQStack_90,true);
+      SettingsInterface::SettingsInterface__setValue(pSVar10,&local_50,aQStack_90);
+      QVariant::~QVariant(aQStack_90);
+      if (iVar6 + -1 == 0) {
+        QString::free(local_50);
+        return;
+      }
+      return;
+    }
+    if (**(int **)(this + 0x1c) != 1) {
+      QList<MComboBox*>::QList_MComboBox____detach_helper((int)(this + 0x1c));
+    }
+    iVar6 = MComboBox::count();
+    if (iVar6 != 1) {
+      return;
+    }
+  }
+  else {
+    if (**(int **)(this + 0x1c) != 1) {
+      QList<MComboBox*>::QList_MComboBox____detach_helper((int)(this + 0x1c));
+    }
+    iVar6 = MComboBox::count();
+    if (param_1 == iVar6 + -2) {
+      pSVar10 = *(SettingsInterface **)(this + 0x60);
+      local_54 = QString::fromAscii_helper("SatellitePositioningInternal",-1);
+      QVariant::QVariant(aQStack_a0,false);
+      SettingsInterface::SettingsInterface__setValue(pSVar10,(QString *)&local_54,aQStack_a0);
+      QVariant::~QVariant(aQStack_a0);
+      QString::QString__D_QString((QString *)&local_54);
+      return;
+    }
+    if (**(int **)(this + 0x1c) != 1) {
+      QList<MComboBox*>::QList_MComboBox____detach_helper((int)(this + 0x1c));
+    }
+    iVar6 = MComboBox::count();
+    if (param_1 != iVar6 + -1) {
+      return;
+    }
+  }
+  SatellitePositioningContainer__onPairNewDeviceButtonClicked(this);
+  return;
+}
+
+// ===== 00019c1c SatellitePositioningContainer::onPairNewDeviceDone(QString, QString)
+
+/* SatellitePositioningContainer::onPairNewDeviceDone(QString, QString) */
+
+void __thiscall
+SatellitePositioningContainer::SatellitePositioningContainer__onPairNewDeviceDone
+          (SatellitePositioningContainer *this,QString *param_2,QString *param_3)
+
+{
+  QList<MComboBox*> *pQVar14;
+  
+  pQVar3 = operator_new(0x18);
+  local_b8 = 2;
+  iVar12 = 0x1a4fc + 0x19c54;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  iVar6 = @QString::shared_null;
+  piVar13 = *(int **)@QString::shared_null;
+  *(int **)(pQVar3 + 8) = piVar13;
+  iVar9 = "SatellitePositioningContainer::onPairNewDeviceDone(";
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0xc) = 1;
+  pQVar3[0x14] = (QTextStream)0x1;
+  *(pQVar3 + 0x10) = 0;
+  local_2c[0] = pQVar3;
+  QString::fromAscii(&local_bc,iVar12 + iVar9);
+  QTextStream::operator<<(pQVar3,(QString *)&local_bc);
+  if (local_2c[0][0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_2c[0],' ');
+  }
+  pQVar3 = local_2c[0];
+  iVar9 = "address = ";
+  QString::fromAscii(&local_c0,"address = ");
+  QTextStream::operator<<(pQVar3,(QString *)&local_c0);
+  if (iVar4 + -1 == 0) {
+    QString::free(local_c0);
+    QVar1 = local_2c[0][0x14];
+  }
+  else {
+    QVar1 = local_2c[0][0x14];
+  }
+  if (QVar1 != (QTextStream)0x0) {
+    QTextStream::operator<<(local_2c[0],' ');
+  }
+  pQVar3 = (QTextStream *)QTextStream::operator<<(local_2c[0],'\"');
+  pQVar3 = (QTextStream *)QTextStream::operator<<(pQVar3,param_2);
+  QTextStream::operator<<(pQVar3,'\"');
+  if (local_2c[0][0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_2c[0],' ');
+  }
+  pQVar3 = local_2c[0];
+  iVar4 = "name = ";
+  QString::fromAscii(&local_c4,"name = ");
+  QTextStream::operator<<(pQVar3,(QString *)&local_c4);
+  if (local_2c[0][0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_2c[0],' ');
+  }
+  pQVar3 = (QTextStream *)QTextStream::operator<<(local_2c[0],'\"');
+  pQVar3 = (QTextStream *)QTextStream::operator<<(pQVar3,param_3);
+  QTextStream::operator<<(pQVar3,'\"');
+  if (local_2c[0][0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_2c[0],' ');
+  }
+  pQVar3 = local_2c[0];
+  QString::fromAscii(&local_c8,")");
+  QTextStream::operator<<(pQVar3,(QString *)&local_c8);
+  if (local_2c[0][0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_2c[0],' ');
+  }
+  pQVar3 = local_2c[0];
+  QString::fromAscii(&local_cc,"\n");
+  QTextStream::operator<<(pQVar3,(QString *)&local_cc);
+  if (local_2c[0][0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_2c[0],' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)local_2c);
+  if (*(int *)(*(int *)param_2 + 8) == 0) {
+    pQVar3 = operator_new(0x18);
+    local_d0 = 2;
+    QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+    piVar13 = *(int **)(iVar12 + iVar6);
+    *(int **)(pQVar3 + 8) = piVar13;
+    pcVar8 = "Reponse is empty";
+    pQVar3[0x15] = (QTextStream)0x1;
+    *(pQVar3 + 0xc) = 1;
+    *(pQVar3 + 0x10) = 0;
+    pQVar3[0x14] = (QTextStream)0x1;
+    local_30 = pQVar3;
+    QDebug::QDebug__operator___char_const__((QDebug *)&local_30,pcVar8);
+    pQVar14 = (QList<MComboBox*> *)(this + 0x1c);
+    QDebug::QDebug__D_QDebug((QDebug *)&local_30);
+    if (**(int **)(this + 0x1c) != 1) {
+      QList<MComboBox*>::QList_MComboBox____detach_helper((int)pQVar14);
+    }
+    uVar5 = MComboBox::count();
+    switch(uVar5) {
+    case 0:
+      qWarning("GPS device item list is empty");
+      return;
+    case 1:
+      if (**(int **)(this + 0x1c) != 1) {
+        QList<MComboBox*>::QList_MComboBox____detach_helper((int)pQVar14);
+      }
+      MComboBox::setCurrentIndex
+                (*(int *)(*(int *)(this + 0x1c) + *(int *)(*(int *)(this + 0x1c) + 8) * 4 + 0x14));
+      if (**(int **)(this + 0x1c) != 1) {
+        QList<MComboBox*>::QList_MComboBox____detach_helper((int)pQVar14);
+      }
+      iVar6 = *(int *)(*(int *)(this + 0x1c) + *(int *)(*(int *)(this + 0x1c) + 8) * 4 + 0x14);
+      qtTrId(&local_34,"qtn_locfw_select_external_gps_device");
+      MComboBox::setItemText(iVar6,(QString *)0x0);
+      if (iVar6 + -1 == 0) {
+        QString::free(local_34);
+        return;
+      }
+      return;
+    case 2:
+      uVar5 = *(this + 0x60);
+      local_38 = QString("InternalGpsDisabled");
+      SettingsInterface::SettingsInterface__getValue(aQStack_e8,uVar5,&local_38);
+      iVar6 = QVariant::toBool();
+      QVariant::~QVariant(aQStack_e8);
+      if (iVar6 == 0) {
+        piVar13 = (int *)QList<MComboBox*>::QList_MComboBox____operator___int_(pQVar14,0);
+        pQVar11 = aQStack_40;
+        MComboBox::setCurrentIndex(*piVar13);
+        piVar13 = (int *)QList<MComboBox*>::QList_MComboBox____operator___int_(pQVar14,0);
+        iVar6 = *piVar13;
+        qtTrId(pQVar11,"qtn_locfw_select_external_gps_device");
+        MComboBox::setItemText(iVar6,(QString *)Elf32_Ehdr_00000000.e_ident_magic_str);
+      }
+      else {
+        piVar13 = (int *)QList<MComboBox*>::QList_MComboBox____operator___int_(pQVar14,0);
+        pQVar11 = aQStack_3c;
+        MComboBox::setCurrentIndex(*piVar13);
+        piVar13 = (int *)QList<MComboBox*>::QList_MComboBox____operator___int_(pQVar14,0);
+        iVar6 = *piVar13;
+        qtTrId(pQVar11,"qtn_locfw_select_another_external_gps");
+        MComboBox::setItemText(iVar6,(QString *)Elf32_Ehdr_00000000.e_ident_magic_str);
+      }
+      QString::QString__D_QString(pQVar11);
+      return;
+    case 3:
+      uVar5 = *(this + 0x60);
+      local_44 = QString("SatellitePositioningInternal");
+      SettingsInterface::SettingsInterface__getValue(aQStack_f8,uVar5,&local_44);
+      iVar6 = QVariant::toBool();
+      QVariant::~QVariant(aQStack_f8);
+      uVar5 = *(this + 0x60);
+      if (iVar6 == 0) {
+        local_54 = QString::fromAscii_helper("SatellitePositioningExternalName",-1);
+        SettingsInterface::SettingsInterface__getValue(aQStack_118,uVar5,(QString *)&local_54);
+        QVariant::toString();
+        iVar6 = *(int *)(local_58 + 8);
+        QString::QString__D_QString((QString *)&local_58);
+        QVariant::~QVariant(aQStack_118);
+        QString::QString__D_QString((QString *)&local_54);
+        if (iVar6 != 0) {
+          piVar13 = (int *)QList<MComboBox*>::QList_MComboBox____operator___int_(pQVar14,0);
+          MComboBox::setCurrentIndex(*piVar13);
+          return;
+        }
+        piVar13 = (int *)QList<MComboBox*>::QList_MComboBox____operator___int_(pQVar14,0);
+        pQVar11 = aQStack_5c;
+        MComboBox::removeItem(*piVar13);
+        piVar13 = (int *)QList<MComboBox*>::QList_MComboBox____operator___int_(pQVar14,0);
+        MComboBox::setCurrentIndex(*piVar13);
+        piVar13 = (int *)QList<MComboBox*>::QList_MComboBox____operator___int_(pQVar14,0);
+        iVar6 = *piVar13;
+        qtTrId(pQVar11,"qtn_locfw_select_external_gps_device");
+        MComboBox::setItemText(iVar6,(QString *)Elf32_Ehdr_00000000.e_ident_magic_str);
+      }
+      else {
+        local_48 = QString::fromAscii_helper("SatellitePositioningExternalName",-1);
+        SettingsInterface::SettingsInterface__getValue(aQStack_108,uVar5,(QString *)&local_48);
+        QVariant::toString();
+        iVar6 = *(int *)(local_4c + 8);
+        QString::QString__D_QString((QString *)&local_4c);
+        QVariant::~QVariant(aQStack_108);
+        QString::QString__D_QString((QString *)&local_48);
+        if (iVar6 != 0) {
+          piVar13 = (int *)QList<MComboBox*>::QList_MComboBox____operator___int_(pQVar14,0);
+          MComboBox::setCurrentIndex(*piVar13);
+          return;
+        }
+        piVar13 = (int *)QList<MComboBox*>::QList_MComboBox____operator___int_(pQVar14,0);
+        pQVar11 = aQStack_50;
+        MComboBox::removeItem(*piVar13);
+        piVar13 = (int *)QList<MComboBox*>::QList_MComboBox____operator___int_(pQVar14,0);
+        MComboBox::setCurrentIndex(*piVar13);
+        iVar6 = "qtn_locfw_select_external_gps_device";
+        piVar13 = (int *)QList<MComboBox*>::QList_MComboBox____operator___int_(pQVar14,0);
+        iVar9 = *piVar13;
+        qtTrId(pQVar11,iVar12 + iVar6);
+        MComboBox::setItemText(iVar9,(QString *)Elf32_Ehdr_00000000.e_ident_magic_str);
+      }
+      break;
+    default:
+      qWarning("count must be [1|2|3] for choice of external GPS with empty external GPS name");
+      return;
+    }
+LAB_0001a948:
+    QString::QString__D_QString(pQVar11);
+    return;
+  }
+  pQVar3 = operator_new(0x18);
+  local_d4 = 2;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  piVar13 = *(int **)(iVar12 + iVar6);
+  *(int **)(pQVar3 + 8) = piVar13;
+  pcVar8 = "Changed to use external BT GPS";
+  *(pQVar3 + 0x10) = 0;
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0xc) = 1;
+  pQVar3[0x14] = (QTextStream)0x1;
+  local_60 = pQVar3;
+  QDebug::QDebug__operator___char_const__((QDebug *)&local_60,pcVar8);
+  iVar10 = "SatellitePositioningExternalAddress";
+  QDebug::QDebug__D_QDebug((QDebug *)&local_60);
+  pSVar15 = *(SettingsInterface **)(this + 0x60);
+  local_64 = (Data *)QString::fromAscii_helper((iVar12 + iVar10),-1);
+  QVariant::QVariant(aQStack_128,param_2);
+  SettingsInterface::SettingsInterface__setValue(pSVar15,&local_64,aQStack_128);
+  QVariant::~QVariant(aQStack_128);
+  pSVar15 = *(SettingsInterface **)(this + 0x60);
+  local_68 = QString("SatellitePositioningInternal");
+  QVariant::QVariant(aQStack_138,false);
+  SettingsInterface::SettingsInterface__setValue(pSVar15,&local_68,aQStack_138);
+  QVariant::~QVariant(aQStack_138);
+  pSVar15 = *(SettingsInterface **)(this + 0x60);
+  local_6c = QString("SatellitePositioningExternalName");
+  QVariant::QVariant(aQStack_148,param_3);
+  SettingsInterface::SettingsInterface__setValue(pSVar15,&local_6c,aQStack_148);
+  QVariant::~QVariant(aQStack_148);
+  if (iVar10 + -1 == 0) {
+    QString::free(local_6c);
+    iVar10 = *(int *)(*(int *)param_3 + 8);
+  }
+  else {
+    iVar10 = *(int *)(*(int *)param_3 + 8);
+  }
+  if (iVar10 == 0) {
+    return;
+  }
+  pQVar3 = operator_new(0x18);
+  local_d8 = 2;
+  QTextStream::QTextStream(pQVar3,pQVar3 + 8);
+  piVar13 = *(int **)(iVar12 + iVar6);
+  *(int **)(pQVar3 + 8) = piVar13;
+  pcVar8 = "SatellitePositioningContainer::onPairNewDeviceDone()  external GPS Device returned address is non-empty";
+  pQVar3[0x15] = (QTextStream)0x1;
+  *(pQVar3 + 0xc) = 1;
+  *(pQVar3 + 0x10) = 0;
+  pQVar3[0x14] = (QTextStream)0x1;
+  local_70 = pQVar3;
+  QDebug::QDebug__operator___char_const__((QDebug *)&local_70,pcVar8);
+  pQVar14 = (QList<MComboBox*> *)(this + 0x1c);
+  QDebug::QDebug__D_QDebug((QDebug *)&local_70);
+  if (**(int **)(this + 0x1c) != 1) {
+    QList<MComboBox*>::QList_MComboBox____detach_helper((int)pQVar14);
+  }
+  uVar5 = MComboBox::count();
+  iVar6 = "SatellitePositioningContainer::onPairNewDeviceDone() case 0: non-empty external BT GPS name returned, was 0 list items";
+  switch(uVar5) {
+  case 0:
+    qWarning("GPS device item list is empty");
+    qDebug();
+    QDebug::QDebug__operator___char_const__(aQStack_74,(iVar12 + iVar6));
+    QDebug::QDebug__D_QDebug(aQStack_74);
+    qDebug();
+    pQVar7 = (QDebug *)QDebug::QDebug__operator___char_const__(aQStack_78,(iVar12 + iVar4));
+    QDebug::QDebug__operator___QString_const__(pQVar7,param_3);
+    QDebug::QDebug__D_QDebug(aQStack_78);
+    qDebug();
+    pQVar7 = (QDebug *)QDebug::QDebug__operator___char_const__(aQStack_7c,(iVar12 + iVar9));
+    QDebug::QDebug__operator___QString_const__(pQVar7,param_2);
+    QDebug::QDebug__D_QDebug(aQStack_7c);
+    return;
+  case 1:
+    qDebug();
+    QDebug::QDebug__operator___char_const__(aQStack_80,"SatellitePositioningContainer::onPairNewDeviceDone() case 1: non-empty external BT GPS name returned, was 1 list items");
+    QDebug::QDebug__D_QDebug(aQStack_80);
+    qDebug();
+    pQVar7 = (QDebug *)QDebug::QDebug__operator___char_const__(aQStack_84,(iVar12 + iVar4));
+    QDebug::QDebug__operator___QString_const__(pQVar7,param_3);
+    QDebug::QDebug__D_QDebug(aQStack_84);
+    qDebug();
+    pQVar7 = (QDebug *)QDebug::QDebug__operator___char_const__(aQStack_88,(iVar12 + iVar9));
+    QDebug::QDebug__operator___QString_const__(pQVar7,param_2);
+    pQVar11 = aQStack_8c;
+    QDebug::QDebug__D_QDebug(aQStack_88);
+    QString::operator=((QString *)(this + 100),param_3);
+    QString::operator=((QString *)(this + 0x68),param_2);
+    piVar13 = (int *)QList<MComboBox*>::QList_MComboBox____operator___int_(pQVar14,0);
+    MComboBox::insertItem(*piVar13,(QString *)0x0);
+    piVar13 = (int *)QList<MComboBox*>::QList_MComboBox____operator___int_(pQVar14,0);
+    MComboBox::setCurrentIndex(*piVar13);
+    iVar6 = "qtn_locfw_select_another_external_gps";
+    piVar13 = (int *)QList<MComboBox*>::QList_MComboBox____operator___int_(pQVar14,0);
+    iVar9 = *piVar13;
+    qtTrId(pQVar11,iVar12 + iVar6);
+    MComboBox::setItemText(iVar9,(QString *)Elf32_Ehdr_00000000.e_ident_magic_str);
+    break;
+  case 2:
+    qDebug();
+    QDebug::QDebug__operator___char_const__(aQStack_90,"SatellitePositioningContainer::onPairNewDeviceDone() case 2: non-empty external BT GPS name returned, was 2 list items");
+    QDebug::QDebug__D_QDebug(aQStack_90);
+    qDebug();
+    pQVar7 = (QDebug *)QDebug::QDebug__operator___char_const__(aQStack_94,(iVar12 + iVar4));
+    QDebug::QDebug__operator___QString_const__(pQVar7,param_3);
+    QDebug::QDebug__D_QDebug(aQStack_94);
+    qDebug();
+    pQVar7 = (QDebug *)QDebug::QDebug__operator___char_const__(aQStack_98,(iVar12 + iVar9));
+    QDebug::QDebug__operator___QString_const__(pQVar7,param_2);
+    QDebug::QDebug__D_QDebug(aQStack_98);
+    QString::operator=((QString *)(this + 100),param_3);
+    QString::operator=((QString *)(this + 0x68),param_2);
+    uVar5 = *(this + 0x60);
+    local_9c = QString::fromAscii_helper("InternalGpsDisabled",-1);
+    SettingsInterface::SettingsInterface__getValue(aQStack_158,uVar5,(QString *)&local_9c);
+    iVar6 = QVariant::toBool();
+    QVariant::~QVariant(aQStack_158);
+    QString::QString__D_QString((QString *)&local_9c);
+    if (iVar6 != 0) {
+      piVar13 = (int *)QList<MComboBox*>::QList_MComboBox____operator___int_(pQVar14,0);
+      pQVar11 = aQStack_a0;
+      MComboBox::setItemText(*piVar13,(QString *)0x0);
+      piVar13 = (int *)QList<MComboBox*>::QList_MComboBox____operator___int_(pQVar14,0);
+      MComboBox::setCurrentIndex(*piVar13);
+      piVar13 = (int *)QList<MComboBox*>::QList_MComboBox____operator___int_(pQVar14,0);
+      iVar6 = *piVar13;
+      qtTrId(pQVar11,"qtn_locfw_select_another_external_gps");
+      MComboBox::setItemText(iVar6,(QString *)Elf32_Ehdr_00000000.e_ident_magic_str);
+      goto LAB_0001a948;
+    }
+    piVar13 = (int *)QList<MComboBox*>::QList_MComboBox____operator___int_(pQVar14,0);
+    pQVar11 = aQStack_a4;
+    MComboBox::insertItem(*piVar13,(QString *)Elf32_Ehdr_00000000.e_ident_magic_str);
+    piVar13 = (int *)QList<MComboBox*>::QList_MComboBox____operator___int_(pQVar14,0);
+    MComboBox::setCurrentIndex(*piVar13);
+    iVar6 = "qtn_locfw_select_another_external_gps";
+    piVar13 = (int *)QList<MComboBox*>::QList_MComboBox____operator___int_(pQVar14,0);
+    iVar9 = *piVar13;
+    qtTrId(pQVar11,iVar12 + iVar6);
+    MComboBox::setItemText(iVar9,(QString *)(Elf32_Ehdr_00000000.e_ident_magic_str + 1));
+    break;
+  case 3:
+    qDebug();
+    QDebug::QDebug__operator___char_const__(aQStack_a8,"SatellitePositioningContainer::onPairNewDeviceDone() case 23: non-empty external BT GPS name returned, was 3 list items");
+    QDebug::QDebug__D_QDebug(aQStack_a8);
+    qDebug();
+    pQVar7 = (QDebug *)QDebug::QDebug__operator___char_const__(aQStack_ac,(iVar12 + iVar4));
+    QDebug::QDebug__operator___QString_const__(pQVar7,param_3);
+    QDebug::QDebug__D_QDebug(aQStack_ac);
+    qDebug();
+    pQVar7 = (QDebug *)QDebug::QDebug__operator___char_const__(aQStack_b0,(iVar12 + iVar9));
+    QDebug::QDebug__operator___QString_const__(pQVar7,param_2);
+    pQVar11 = aQStack_b4;
+    QDebug::QDebug__D_QDebug(aQStack_b0);
+    QString::operator=((QString *)(this + 100),param_3);
+    QString::operator=((QString *)(this + 0x68),param_2);
+    piVar13 = (int *)QList<MComboBox*>::QList_MComboBox____operator___int_(pQVar14,0);
+    MComboBox::setItemText(*piVar13,(QString *)Elf32_Ehdr_00000000.e_ident_magic_str);
+    piVar13 = (int *)QList<MComboBox*>::QList_MComboBox____operator___int_(pQVar14,0);
+    MComboBox::setCurrentIndex(*piVar13);
+    piVar13 = (int *)QList<MComboBox*>::QList_MComboBox____operator___int_(pQVar14,0);
+    iVar6 = *piVar13;
+    qtTrId(pQVar11,"qtn_locfw_select_another_external_gps");
+    MComboBox::setItemText(iVar6,(QString *)(Elf32_Ehdr_00000000.e_ident_magic_str + 1));
+    break;
+  default:
+    qWarning("count must be [1|2|3] for choice of external GPS with non-empty external GPS name");
+    return;
+  }
+  QString::QString__D_QString(pQVar11);
+  return;
+}
+
+// ===== 0001af7c SatellitePositioningContainer::SatellitePositioningContainer(QGraphicsItem*)
+
+/* SatellitePositioningContainer::SatellitePositioningContainer(QGraphicsItem*) */
+
+SatellitePositioningContainer * __thiscall
+SatellitePositioningContainer::SatellitePositioningContainer__SatellitePositioningContainer
+          (SatellitePositioningContainer *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar3 = @QListData::shared_null;
+  iVar8 = 0x191b8 + 0x1af98;
+  MContainer::MContainer((MContainer *)this,param_1);
+  piVar6 = *(int **)(iVar8 + iVar3);
+  iVar3 = *(int *)@vtable for SatellitePositioningContainer;
+  *(int **)(this + 0x1c) = piVar6;
+  *(int *)(this + 0x10) = iVar3 + 0x1c0;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x124;
+  *(int **)(this + 0x20) = piVar6;
+  *(int **)(this + 0x24) = piVar6;
+  QDBusConnection::systemBus();
+  QDBusMessage::QDBusMessage((QDBusMessage *)(this + 0x2c));
+  iVar3 = @QString::shared_null;
+  *(this + 0x60) = 0;
+  *(this + 0x30) = 0;
+  piVar6 = *(int **)(iVar8 + iVar3);
+  *(this + 0x34) = 0;
+  *(this + 0x3c) = 0;
+  *(this + 0x40) = 0;
+  *(this + 0x44) = 0;
+  *(this + 0x48) = 0;
+  *(this + 0x4c) = 0;
+  *(this + 0x50) = 0;
+  *(this + 0x54) = 0;
+  *(this + 0x58) = 0;
+  *(this + 0x5c) = 0;
+  *(int **)(this + 100) = piVar6;
+  *(int **)(this + 0x68) = piVar6;
+  pQVar4 = operator_new(0x18);
+  local_34 = 2;
+  QTextStream::QTextStream(pQVar4,pQVar4 + 8);
+  piVar6 = *(int **)(iVar8 + iVar3);
+  *(int **)(pQVar4 + 8) = piVar6;
+  iVar3 = "SatellitePositioningContainer::SatellitePositioningContainer()";
+  pQVar4[0x15] = (QTextStream)0x1;
+  *(pQVar4 + 0x10) = 0;
+  *(pQVar4 + 0xc) = 1;
+  pQVar4[0x14] = (QTextStream)0x1;
+  local_2c[0] = pQVar4;
+  QString::fromAscii(&local_38,iVar8 + iVar3);
+  QTextStream::operator<<(pQVar4,(QString *)&local_38);
+  if (iVar3 + -1 == 0) {
+    QString::free(local_38);
+    QVar1 = local_2c[0][0x14];
+  }
+  else {
+    QVar1 = local_2c[0][0x14];
+  }
+  if (QVar1 != (QTextStream)0x0) {
+    QTextStream::operator<<(local_2c[0],' ');
+  }
+  pQVar4 = local_2c[0];
+  QString::fromAscii(&local_3c,"\n");
+  QTextStream::operator<<(pQVar4,(QString *)&local_3c);
+  if (local_2c[0][0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_2c[0],' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)local_2c);
+  this_00 = operator_new(0xc);
+  SettingsInterface::SettingsInterface__SettingsInterface(this_00);
+  iVar3 = "ls_settings_interface";
+  *(SettingsInterface **)(this + 0x60) = this_00;
+  local_30 = (Data *)QString::fromAscii_helper((iVar8 + iVar3),-1);
+  QObject::setObjectName((QString *)this_00);
+  SatellitePositioningContainer__createContent(this);
+  connect(*(this + 0x60),"2valueChanged(QString)",this,"1onLocationSettingsChanged(QString)",0);
+  iVar3 = *(int *)(this + 0x1c);
+  if (0 < *(int *)(iVar3 + 0xc) - *(int *)(iVar3 + 8)) {
+    iVar7 = 0;
+    iVar9 = "2activated(int)";
+    iVar10 = "1onLocationSettingsButtonActivated(int)";
+    do {
+      if (**(int **)(this + 0x1c) != 1) {
+        QList<MComboBox*>::QList_MComboBox____detach_helper((int)(this + 0x1c));
+        iVar3 = *(int *)(this + 0x1c);
+      }
+      connect(*(iVar3 + (iVar7 + *(int *)(iVar3 + 8)) * 4 + 0x14),iVar9,this,
+                       iVar10,0);
+      iVar3 = *(int *)(this + 0x1c);
+      iVar7 = iVar7 + 1;
+    } while (iVar7 < *(int *)(iVar3 + 0xc) - *(int *)(iVar3 + 8));
+  }
+  iVar3 = *(int *)(this + 0x20);
+  if (0 < *(int *)(iVar3 + 0xc) - *(int *)(iVar3 + 8)) {
+    iVar7 = 0;
+    iVar9 = "2toggled( bool )";
+    iVar8 = "1onLocationSettingsSwitchButtonToggled( bool )";
+    do {
+      if (**(int **)(this + 0x20) != 1) {
+        QList<MButton*>::QList_MButton____detach_helper((int)(this + 0x20));
+        iVar3 = *(int *)(this + 0x20);
+      }
+      connect(*(iVar3 + (iVar7 + *(int *)(iVar3 + 8)) * 4 + 0x14),iVar9,this,
+                       iVar8,0);
+      iVar3 = *(int *)(this + 0x20);
+      iVar7 = iVar7 + 1;
+    } while (iVar7 < *(int *)(iVar3 + 0xc) - *(int *)(iVar3 + 8));
+  }
+  SatellitePositioningContainer__buildLandscapeLayout();
+  MLayout::setLandscapePolicy(*(MAbstractLayoutPolicy **)(this + 0x3c));
+  MLayout::setLandscapePolicy(*(MAbstractLayoutPolicy **)(this + 0x40));
+  MLayout::setLandscapePolicy(*(MAbstractLayoutPolicy **)(this + 0x44));
+  SatellitePositioningContainer__buildPortraitLayout(this);
+  MLayout::setPortraitPolicy(*(MAbstractLayoutPolicy **)(this + 0x3c));
+  MLayout::setPortraitPolicy(*(MAbstractLayoutPolicy **)(this + 0x40));
+  MLayout::setPortraitPolicy(*(MAbstractLayoutPolicy **)(this + 0x44));
+  pQVar5 = (QGraphicsLayout *)MContainer::centralWidget();
+  QGraphicsWidget::setLayout(pQVar5);
+  SatellitePositioningContainer__init(this);
+  return this;
+}
+
+// ===== 0001b5b4 non-virtual thunk to SatellitePositioningContainer::~SatellitePositioningContainer()
+
+/* non-virtual thunk to SatellitePositioningContainer::~SatellitePositioningContainer() */
+
+void __thiscall
+SatellitePositioningContainer::
+non_virtual_thunk_to_SatellitePositioningContainer__D_SatellitePositioningContainer
+          (SatellitePositioningContainer *this)
+
+{
+  SatellitePositioningContainer__D_SatellitePositioningContainer(this + -0x10);
+  return;
+}
+
+// ===== 0001b5bc non-virtual thunk to SatellitePositioningContainer::~SatellitePositioningContainer()
+
+/* non-virtual thunk to SatellitePositioningContainer::~SatellitePositioningContainer() */
+
+void __thiscall
+SatellitePositioningContainer::
+non_virtual_thunk_to_SatellitePositioningContainer__D_SatellitePositioningContainer
+          (SatellitePositioningContainer *this)
+
+{
+  SatellitePositioningContainer__D_SatellitePositioningContainer(this + -8);
+  return;
+}
+
+// ===== 0001b5c4 SatellitePositioningContainer::~SatellitePositioningContainer()
+
+/* SatellitePositioningContainer::~SatellitePositioningContainer() */
+
+SatellitePositioningContainer * __thiscall
+SatellitePositioningContainer::SatellitePositioningContainer__D_SatellitePositioningContainer
+          (SatellitePositioningContainer *this)
+
+{
+  
+  iVar6 = 0x18b70 + 0x1b5e0;
+  iVar3 = *(int *)@vtable for SatellitePositioningContainer;
+  *(int *)(this + 0x10) = iVar3 + 0x1c0;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x124;
+  pQVar2 = operator_new(0x18);
+  local_28 = 2;
+  QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+  piVar8 = *(int **)@QString::shared_null;
+  *(int **)(pQVar2 + 8) = piVar8;
+  iVar3 = "SatellitePositioningContainer::~SatellitePositioningContainer()";
+  pQVar2[0x15] = (QTextStream)0x1;
+  *(pQVar2 + 0x10) = 0;
+  *(pQVar2 + 0xc) = 1;
+  pQVar2[0x14] = (QTextStream)0x1;
+  local_24[0] = pQVar2;
+  QString::fromAscii(&local_2c,iVar6 + iVar3);
+  QTextStream::operator<<(pQVar2,(QString *)&local_2c);
+  if (local_24[0][0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_24[0],' ');
+  }
+  pQVar2 = local_24[0];
+  QString::fromAscii(&local_30,"\n");
+  QTextStream::operator<<(pQVar2,(QString *)&local_30);
+  if (local_24[0][0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_24[0],' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)local_24);
+  if (*(int **)(this + 0x60) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x60) + 0x10))();
+  }
+  piVar8 = *(int **)(this + 0x68);
+  *(this + 0x60) = 0;
+  piVar8 = *(int **)(this + 100);
+  QDBusMessage::~QDBusMessage((QDBusMessage *)(this + 0x2c));
+  QDBusConnection::~QDBusConnection((QDBusConnection *)(this + 0x28));
+  piVar8 = *(int **)(this + 0x24);
+  if (piVar8 != (int *)0x0) {
+    if (iVar3 + -1 == 0) {
+      piVar9 = *(int **)(this + 0x24);
+      piVar7 = piVar9 + piVar9[2] + 5;
+      piVar8 = piVar9 + piVar9[3] + 5;
+      if (piVar7 != piVar8) {
+        piVar4 = (int *)piVar8[-1];
+        piVar4 = piVar8 + -1;
+        if (piVar7 != piVar4) {
+          piVar5 = piVar4;
+          if (-1 < ((int)piVar8 + (-4 - (int)piVar7)) * 0x20000000) goto LAB_0001b82c;
+          piVar8 = (int *)piVar8[-2];
+          if (iVar3 + -1 == 0) goto LAB_0001b870;
+          while (piVar5 = piVar4 + -1, piVar7 != piVar5) {
+LAB_0001b82c:
+            while( true ) {
+              piVar8 = (int *)piVar5[-1];
+              piVar4 = piVar5 + -1;
+              piVar8 = (int *)piVar5[-2];
+              if (iVar3 + -1 != 0) break;
+LAB_0001b870:
+              QString::free((Data *)piVar4[-1]);
+              piVar5 = piVar4 + -1;
+              if (piVar7 == piVar5) goto LAB_0001b884;
+            }
+          }
+        }
+      }
+LAB_0001b884:
+      if (*piVar9 == 0) {
+        qFree(piVar9);
+      }
+    }
+  }
+  QList<MButton*>::QList_MButton____D_QList((QList<MButton*> *)(this + 0x20));
+  QList<MComboBox*>::QList_MComboBox____D_QList((QList<MComboBox*> *)(this + 0x1c));
+  MContainer::~MContainer((MContainer *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0001ba04 non-virtual thunk to SatellitePositioningContainer::~SatellitePositioningContainer()
+
+/* non-virtual thunk to SatellitePositioningContainer::~SatellitePositioningContainer() */
+
+void __thiscall
+SatellitePositioningContainer::
+non_virtual_thunk_to_SatellitePositioningContainer__D_SatellitePositioningContainer
+          (SatellitePositioningContainer *this)
+
+{
+  SatellitePositioningContainer__D_SatellitePositioningContainer(this + -0x10);
+  return;
+}
+
+// ===== 0001ba0c non-virtual thunk to SatellitePositioningContainer::~SatellitePositioningContainer()
+
+/* non-virtual thunk to SatellitePositioningContainer::~SatellitePositioningContainer() */
+
+void __thiscall
+SatellitePositioningContainer::
+non_virtual_thunk_to_SatellitePositioningContainer__D_SatellitePositioningContainer
+          (SatellitePositioningContainer *this)
+
+{
+  SatellitePositioningContainer__D_SatellitePositioningContainer(this + -8);
+  return;
+}
+
+// ===== 0001ba14 SatellitePositioningContainer::~SatellitePositioningContainer()
+
+/* SatellitePositioningContainer::~SatellitePositioningContainer() */
+
+SatellitePositioningContainer * __thiscall
+SatellitePositioningContainer::SatellitePositioningContainer__D_SatellitePositioningContainer
+          (SatellitePositioningContainer *this)
+
+{
+  
+  iVar6 = 0x18720 + 0x1ba30;
+  iVar3 = *(int *)@vtable for SatellitePositioningContainer;
+  *(int *)(this + 0x10) = iVar3 + 0x1c0;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x124;
+  pQVar2 = operator_new(0x18);
+  local_28 = 2;
+  QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+  piVar8 = *(int **)@QString::shared_null;
+  *(int **)(pQVar2 + 8) = piVar8;
+  iVar3 = "SatellitePositioningContainer::~SatellitePositioningContainer()";
+  pQVar2[0x15] = (QTextStream)0x1;
+  *(pQVar2 + 0x10) = 0;
+  *(pQVar2 + 0xc) = 1;
+  pQVar2[0x14] = (QTextStream)0x1;
+  local_24[0] = pQVar2;
+  QString::fromAscii(&local_2c,iVar6 + iVar3);
+  QTextStream::operator<<(pQVar2,(QString *)&local_2c);
+  if (local_24[0][0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_24[0],' ');
+  }
+  pQVar2 = local_24[0];
+  QString::fromAscii(&local_30,"\n");
+  QTextStream::operator<<(pQVar2,(QString *)&local_30);
+  if (local_24[0][0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(local_24[0],' ');
+  }
+  QDebug::QDebug__D_QDebug((QDebug *)local_24);
+  if (*(int **)(this + 0x60) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x60) + 0x10))();
+  }
+  piVar8 = *(int **)(this + 0x68);
+  *(this + 0x60) = 0;
+  piVar8 = *(int **)(this + 100);
+  QDBusMessage::~QDBusMessage((QDBusMessage *)(this + 0x2c));
+  QDBusConnection::~QDBusConnection((QDBusConnection *)(this + 0x28));
+  piVar8 = *(int **)(this + 0x24);
+  if (piVar8 != (int *)0x0) {
+    if (iVar3 + -1 == 0) {
+      piVar9 = *(int **)(this + 0x24);
+      piVar7 = piVar9 + piVar9[2] + 5;
+      piVar8 = piVar9 + piVar9[3] + 5;
+      if (piVar7 != piVar8) {
+        piVar4 = (int *)piVar8[-1];
+        piVar4 = piVar8 + -1;
+        if (piVar7 != piVar4) {
+          piVar5 = piVar4;
+          if (-1 < ((int)piVar8 + (-4 - (int)piVar7)) * 0x20000000) goto LAB_0001bc7c;
+          piVar8 = (int *)piVar8[-2];
+          if (iVar3 + -1 == 0) goto LAB_0001bcc0;
+          while (piVar5 = piVar4 + -1, piVar7 != piVar5) {
+LAB_0001bc7c:
+            while( true ) {
+              piVar8 = (int *)piVar5[-1];
+              piVar4 = piVar5 + -1;
+              piVar8 = (int *)piVar5[-2];
+              if (iVar3 + -1 != 0) break;
+LAB_0001bcc0:
+              QString::free((Data *)piVar4[-1]);
+              piVar5 = piVar4 + -1;
+              if (piVar7 == piVar5) goto LAB_0001bcd4;
+            }
+          }
+        }
+      }
+LAB_0001bcd4:
+      if (*piVar9 == 0) {
+        qFree(piVar9);
+      }
+    }
+  }
+  QList<MButton*>::QList_MButton____D_QList((QList<MButton*> *)(this + 0x20));
+  QList<MComboBox*>::QList_MComboBox____D_QList((QList<MComboBox*> *)(this + 0x1c));
+  MContainer::~MContainer((MContainer *)this);
+  return this;
+}
+
+// ===== 0001be4c MWidgetCreator<SatellitePositioningContainer>::metaObject() const
+
+/* MWidgetCreator<SatellitePositioningContainer>::metaObject() const */
+
+undefined4
+MWidgetCreator<SatellitePositioningContainer>::
+MWidgetCreator_SatellitePositioningContainer___metaObject(void)
+
+{
+  return *(0x182f4 + 0x1be5c + @SatellitePositioningContainer::staticMetaObject);
+}
+
+// ===== 0001be78 MWidgetCreator<SatellitePositioningContainer>::~MWidgetCreator()
+
+/* MWidgetCreator<SatellitePositioningContainer>::~MWidgetCreator() */
+
+MWidgetCreator<SatellitePositioningContainer> * __thiscall
+MWidgetCreator<SatellitePositioningContainer>::
+MWidgetCreator_SatellitePositioningContainer___D_MWidgetCreator
+          (MWidgetCreator<SatellitePositioningContainer> *this)
+
+{
+  *(int *)this = *(int *)(0x182c4 + 0x1be8c + @vtable for MWidgetCreator<SatellitePositioningContainer>) + 8;
+  MWidgetCreatorBase::~MWidgetCreatorBase((MWidgetCreatorBase *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0001beb8 MWidgetCreator<SatellitePositioningContainer>::~MWidgetCreator()
+
+/* MWidgetCreator<SatellitePositioningContainer>::~MWidgetCreator() */
+
+MWidgetCreator<SatellitePositioningContainer> * __thiscall
+MWidgetCreator<SatellitePositioningContainer>::
+MWidgetCreator_SatellitePositioningContainer___D_MWidgetCreator
+          (MWidgetCreator<SatellitePositioningContainer> *this)
+
+{
+  *(int *)this = *(int *)(0x18284 + 0x1becc + @vtable for MWidgetCreator<SatellitePositioningContainer>) + 8;
+  MWidgetCreatorBase::~MWidgetCreatorBase((MWidgetCreatorBase *)this);
+  return this;
+}
+
+// ===== 0001bef0 QDebug::operator<<(QString const&)
+
+/* QDebug::TEMPNAMEPLACEHOLDERVALUE(QString const&) */
+
+QDebug * __thiscall QDebug::QDebug__operator___QString_const__(QDebug *this,QString *param_1)
+
+{
+  
+  pQVar1 = (QTextStream *)QTextStream::operator<<(*(QTextStream **)this,'\"');
+  pQVar1 = (QTextStream *)QTextStream::operator<<(pQVar1,param_1);
+  QTextStream::operator<<(pQVar1,'\"');
+  if ((*(QTextStream **)this)[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(*(QTextStream **)this,' ');
+  }
+  return this;
+}
+
+// ===== 0001bf3c QList<MComboBox*>::~QList()
+
+/* QList<MComboBox*>::~QList() */
+
+QList<MComboBox*> * __thiscall
+QList<MComboBox*>::QList_MComboBox____D_QList(QList<MComboBox*> *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  if (piVar3 != (int *)0x0) {
+    if ((iVar2 + -1 == 0) && (**(int **)this == 0)) {
+      qFree(*(int **)this);
+      return this;
+    }
+  }
+  return this;
+}
+
+// ===== 0001bf94 QList<MButton*>::~QList()
+
+/* QList<MButton*>::~QList() */
+
+QList<MButton*> * __thiscall QList<MButton*>::QList_MButton____D_QList(QList<MButton*> *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  if (piVar3 != (int *)0x0) {
+    if ((iVar2 + -1 == 0) && (**(int **)this == 0)) {
+      qFree(*(int **)this);
+      return this;
+    }
+  }
+  return this;
+}
+
+// ===== 0001bfec QList<MComboBox*>::detach_helper(int)
+
+/* QList<MComboBox*>::detach_helper(int) */
+
+void QList<MComboBox*>::QList_MComboBox____detach_helper(int param_1)
+
+{
+  
+  iVar5 = *(int *)param_1;
+  iVar3 = *(int *)(iVar5 + 8);
+  piVar2 = (int *)QListData::detach(param_1);
+  iVar6 = *(int *)param_1;
+  __src = (void *)(iVar5 + iVar3 * 4 + 0x14);
+  __dest = (void *)(iVar6 + *(int *)(iVar6 + 8) * 4 + 0x14);
+  if ((__src != __dest) &&
+     (uVar4 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14) - (int)__dest, 3 < (int)uVar4)) {
+    memcpy(__dest,__src,uVar4 & 0xfffffffc);
+  }
+  if (iVar3 + -1 != 0) {
+    return;
+  }
+  if (*piVar2 == 0) {
+    qFree(piVar2);
+    return;
+  }
+  return;
+}
+
+// ===== 0001c080 QList<MComboBox*>::operator[](int)
+
+/* QList<MComboBox*>::operator[](int) */
+
+int __thiscall
+QList<MComboBox*>::QList_MComboBox____operator___int_(QList<MComboBox*> *this,int param_1)
+
+{
+  if (**(int **)this != 1) {
+    QList_MComboBox____detach_helper((int)this);
+  }
+  return *(int *)this + (param_1 + *(int *)(*(int *)this + 8)) * 4 + 0x14;
+}
+
+// ===== 0001c0c0 QList<MComboBox*>::append(MComboBox* const&)
+
+/* QList<MComboBox*>::append(MComboBox* const&) */
+
+void __thiscall
+QList<MComboBox*>::QList_MComboBox____append(QList<MComboBox*> *this,MComboBox **param_1)
+
+{
+  
+  piVar5 = *(int **)this;
+  if (*piVar5 == 1) {
+    pMVar8 = *param_1;
+    puVar3 = QListData::append();
+    *puVar3 = pMVar8;
+  }
+  else {
+    local_24[0] = 0x7fffffff;
+    iVar7 = piVar5[2];
+    piVar2 = (int *)QListData::detach_grow((int *)this,(int)local_24);
+    iVar6 = *(int *)this;
+    piVar5 = piVar5 + iVar7 + 5;
+    __n = local_24[0] * 4;
+    iVar7 = *(int *)(iVar6 + 8) + 4;
+    __dest = (int *)(iVar6 + iVar7 * 4 + 4);
+    if ((piVar5 != __dest) && (3 < (int)__n)) {
+      memcpy(__dest,piVar5,__n);
+      iVar6 = *(int *)this;
+      __n = local_24[0] << 2;
+      iVar7 = *(int *)(iVar6 + 8) + 4;
+    }
+    __dest_00 = (void *)(iVar6 + iVar7 * 4 + local_24[0] * 4 + 8);
+    if ((__dest_00 != (void *)((int)piVar5 + __n)) &&
+       (uVar4 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14) - (int)__dest_00, 3 < (int)uVar4)) {
+      memcpy(__dest_00,(void *)((int)piVar5 + __n),uVar4 & 0xfffffffc);
+    }
+    if ((iVar6 + -1 == 0) && (*piVar2 == 0)) {
+      qFree(piVar2);
+    }
+    *(MComboBox **)(*(int *)this + *(int *)(*(int *)this + 8) * 4 + 0x14 + local_24[0] * 4) =
+         *param_1;
+  }
+  return;
+}
+
+// ===== 0001c214 QList<MButton*>::detach_helper(int)
+
+/* QList<MButton*>::detach_helper(int) */
+
+void QList<MButton*>::QList_MButton____detach_helper(int param_1)
+
+{
+  
+  iVar5 = *(int *)param_1;
+  iVar3 = *(int *)(iVar5 + 8);
+  piVar2 = (int *)QListData::detach(param_1);
+  iVar6 = *(int *)param_1;
+  __src = (void *)(iVar5 + iVar3 * 4 + 0x14);
+  __dest = (void *)(iVar6 + *(int *)(iVar6 + 8) * 4 + 0x14);
+  if ((__src != __dest) &&
+     (uVar4 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14) - (int)__dest, 3 < (int)uVar4)) {
+    memcpy(__dest,__src,uVar4 & 0xfffffffc);
+  }
+  if (iVar3 + -1 != 0) {
+    return;
+  }
+  if (*piVar2 == 0) {
+    qFree(piVar2);
+    return;
+  }
+  return;
+}
+
+// ===== 0001c2a8 QList<MButton*>::append(MButton* const&)
+
+/* QList<MButton*>::append(MButton* const&) */
+
+void __thiscall QList<MButton*>::QList_MButton____append(QList<MButton*> *this,MButton **param_1)
+
+{
+  
+  piVar5 = *(int **)this;
+  if (*piVar5 == 1) {
+    pMVar8 = *param_1;
+    puVar3 = QListData::append();
+    *puVar3 = pMVar8;
+  }
+  else {
+    local_24[0] = 0x7fffffff;
+    iVar7 = piVar5[2];
+    piVar2 = (int *)QListData::detach_grow((int *)this,(int)local_24);
+    iVar6 = *(int *)this;
+    piVar5 = piVar5 + iVar7 + 5;
+    __n = local_24[0] * 4;
+    iVar7 = *(int *)(iVar6 + 8) + 4;
+    __dest = (int *)(iVar6 + iVar7 * 4 + 4);
+    if ((piVar5 != __dest) && (3 < (int)__n)) {
+      memcpy(__dest,piVar5,__n);
+      iVar6 = *(int *)this;
+      __n = local_24[0] << 2;
+      iVar7 = *(int *)(iVar6 + 8) + 4;
+    }
+    __dest_00 = (void *)(iVar6 + iVar7 * 4 + local_24[0] * 4 + 8);
+    if ((__dest_00 != (void *)((int)piVar5 + __n)) &&
+       (uVar4 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14) - (int)__dest_00, 3 < (int)uVar4)) {
+      memcpy(__dest_00,(void *)((int)piVar5 + __n),uVar4 & 0xfffffffc);
+    }
+    if ((iVar6 + -1 == 0) && (*piVar2 == 0)) {
+      qFree(piVar2);
+    }
+    *(MButton **)(*(int *)this + *(int *)(*(int *)this + 8) * 4 + 0x14 + local_24[0] * 4) = *param_1
+    ;
+  }
+  return;
+}
+
+// ===== 0001c3fc qDebug()
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+/* qDebug() */
+
+void qDebug(void)
+
+{
+  
+  pQVar2 = operator_new(0x18);
+  iVar4 = 0x17d24 + 0x1c42c;
+  QTextStream::QTextStream(pQVar2,pQVar2 + 8);
+  piVar3 = *(int **)@QString::shared_null;
+  *(int **)(pQVar2 + 8) = piVar3;
+  *in_r0 = pQVar2;
+  pQVar2[0x15] = (QTextStream)0x1;
+  *(pQVar2 + 0xc) = 1;
+  *(pQVar2 + 0x10) = 0;
+  pQVar2[0x14] = (QTextStream)0x1;
+  return;
+}
+
+// ===== 0001c498 QStringList::~QStringList()
+
+/* QStringList::~QStringList() */
+
+QStringList * __thiscall QStringList::QStringList__D_QStringList(QStringList *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  if (piVar3 == (int *)0x0) {
+    return this;
+  }
+  if (iVar2 + -1 != 0) {
+    return this;
+  }
+  piVar5 = *(int **)this;
+  piVar4 = piVar5 + piVar5[2] + 5;
+  piVar3 = piVar5 + piVar5[3] + 5;
+  if (piVar4 != piVar3) {
+    piVar6 = (int *)piVar3[-1];
+    piVar6 = piVar3 + -1;
+    if (piVar4 != piVar6) {
+      if (((int)piVar3 + (-4 - (int)piVar4)) * 0x20000000 < 0) {
+        piVar6 = (int *)piVar3[-2];
+        piVar6 = piVar3 + -2;
+        if (piVar4 == piVar6) goto LAB_0001c5c8;
+      }
+      do {
+        piVar3 = (int *)piVar6[-1];
+        piVar3 = (int *)piVar6[-2];
+        piVar6 = piVar6 + -2;
+      } while (piVar4 != piVar6);
+    }
+  }
+LAB_0001c5c8:
+  if (*piVar5 == 0) {
+    qFree(piVar5);
+  }
+  return this;
+}
+
+// ===== 0001c5e4 QDebug::operator<<(char const*)
+
+/* QDebug::TEMPNAMEPLACEHOLDERVALUE(char const*) */
+
+QDebug * __thiscall QDebug::QDebug__operator___char_const__(QDebug *this,char *param_1)
+
+{
+  
+  this_00 = *(QTextStream **)this;
+  QString::fromAscii(local_1c,(int)param_1);
+  QTextStream::operator<<(this_00,(QString *)local_1c);
+  if ((*(QTextStream **)this)[0x14] != (QTextStream)0x0) {
+    QTextStream::operator<<(*(QTextStream **)this,' ');
+  }
+  return this;
+}
+
+// ===== 0001c674 MWidgetCreator<SatellitePositioningContainer>::create() const
+
+/* MWidgetCreator<SatellitePositioningContainer>::create() const */
+
+SatellitePositioningContainer *
+MWidgetCreator<SatellitePositioningContainer>::MWidgetCreator_SatellitePositioningContainer___create
+          (void)
+
+{
+  
+  this = operator_new(0x6c);
+  SatellitePositioningContainer::SatellitePositioningContainer__SatellitePositioningContainer
+            (this,(QGraphicsItem *)0x0);
+  return this;
+}
+

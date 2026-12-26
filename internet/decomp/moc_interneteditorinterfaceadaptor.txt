@@ -1,0 +1,88 @@
+// ===== 000147c4 ConnUi::InternetEditorInterfaceAdaptor::metaObject() const
+
+/* ConnUi::InternetEditorInterfaceAdaptor::metaObject() const */
+
+int __thiscall
+ConnUi::InternetEditorInterfaceAdaptor::ConnUi__InternetEditorInterfaceAdaptor__metaObject
+          (InternetEditorInterfaceAdaptor *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(44644 + 0x147dc + @ConnUi::InternetEditorInterfaceAdaptor::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00014804 ConnUi::InternetEditorInterfaceAdaptor::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::InternetEditorInterfaceAdaptor::qt_metacall(QMetaObject::Call, int, void**) */
+
+int ConnUi::InternetEditorInterfaceAdaptor::ConnUi__InternetEditorInterfaceAdaptor__qt_metacall
+              (int param_1,int param_2)
+
+{
+  
+  iVar1 = QDBusAbstractAdaptor::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      InternetApplet::ConnUi__InternetApplet__launchEditor(*(QString **)(param_1 + 8));
+    }
+    iVar1 = iVar1 + -1;
+  }
+  return iVar1;
+}
+
+// ===== 0001484c ConnUi::InternetEditorInterfaceAdaptor::qt_metacast(char const*)
+
+/* ConnUi::InternetEditorInterfaceAdaptor::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::InternetEditorInterfaceAdaptor::ConnUi__InternetEditorInterfaceAdaptor__qt_metacast
+          (InternetEditorInterfaceAdaptor *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(44508 + 0x14864 + "ConnUi::InternetEditorInterfaceAdaptor"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_0001f65c)(this,param_1);
+  return;
+}
+
+// ===== 00014898 ConnUi::InternetEditorInterfaceAdaptor::~InternetEditorInterfaceAdaptor()
+
+/* ConnUi::InternetEditorInterfaceAdaptor::~InternetEditorInterfaceAdaptor() */
+
+InternetEditorInterfaceAdaptor * __thiscall
+ConnUi::InternetEditorInterfaceAdaptor::
+ConnUi__InternetEditorInterfaceAdaptor__D_InternetEditorInterfaceAdaptor
+          (InternetEditorInterfaceAdaptor *this)
+
+{
+  *(int *)this = *(int *)(44436 + 0x148ac + @vtable for ConnUi::InternetEditorInterfaceAdaptor) + 8;
+  QDBusAbstractAdaptor::~QDBusAbstractAdaptor((QDBusAbstractAdaptor *)this);
+  return this;
+}
+
+// ===== 000148d0 ConnUi::InternetEditorInterfaceAdaptor::~InternetEditorInterfaceAdaptor()
+
+/* ConnUi::InternetEditorInterfaceAdaptor::~InternetEditorInterfaceAdaptor() */
+
+InternetEditorInterfaceAdaptor * __thiscall
+ConnUi::InternetEditorInterfaceAdaptor::
+ConnUi__InternetEditorInterfaceAdaptor__D_InternetEditorInterfaceAdaptor
+          (InternetEditorInterfaceAdaptor *this)
+
+{
+  *(int *)this = *(int *)(44380 + 0x148e4 + @vtable for ConnUi::InternetEditorInterfaceAdaptor) + 8;
+  QDBusAbstractAdaptor::~QDBusAbstractAdaptor((QDBusAbstractAdaptor *)this);
+  operator_delete(this);
+  return this;
+}
+

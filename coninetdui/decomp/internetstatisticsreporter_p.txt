@@ -1,0 +1,355 @@
+// ===== 4e0b5f04 ConnUi::InternetStatisticsReporterPrivate::callReply(QString const&, QList<QVariant> const&, QString const&)
+
+/* ConnUi::InternetStatisticsReporterPrivate::callReply(QString const&, QList<QVariant> const&,
+   QString const&) */
+
+void ConnUi::InternetStatisticsReporterPrivate::ConnUi__InternetStatisticsReporterPrivate__callReply
+               (QString *param_1,QList *param_2,QString *param_3)
+
+{
+  
+  iVar2 = 0x1a154 + 0x4e0b5f1c;
+  if (*(int *)(*in_r3 + 8) != 0) {
+    QString::toAscii();
+    qWarning("Error while requesting internet statistics, error=%s",local_14[3]);
+  }
+  return;
+}
+
+// ===== 4e0b5f84 ConnUi::InternetStatisticsReporterPrivate::stop()
+
+/* ConnUi::InternetStatisticsReporterPrivate::stop() */
+
+void ConnUi::InternetStatisticsReporterPrivate::ConnUi__InternetStatisticsReporterPrivate__stop
+               (void)
+
+{
+  QTimer::stop();
+  return;
+}
+
+// ===== 4e0b5f9c ConnUi::InternetStatisticsReporterPrivate::~InternetStatisticsReporterPrivate()
+
+/* ConnUi::InternetStatisticsReporterPrivate::~InternetStatisticsReporterPrivate() */
+
+InternetStatisticsReporterPrivate * __thiscall
+ConnUi::InternetStatisticsReporterPrivate::
+ConnUi__InternetStatisticsReporterPrivate__D_InternetStatisticsReporterPrivate
+          (InternetStatisticsReporterPrivate *this)
+
+{
+  *(int *)this = *(int *)(0x1a0c0 + 0x4e0b5fb0 + @vtable for ConnUi::InternetStatisticsReporterPrivate) + 8;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4e0b5fd4 ConnUi::InternetStatisticsReporterPrivate::~InternetStatisticsReporterPrivate()
+
+/* ConnUi::InternetStatisticsReporterPrivate::~InternetStatisticsReporterPrivate() */
+
+InternetStatisticsReporterPrivate * __thiscall
+ConnUi::InternetStatisticsReporterPrivate::
+ConnUi__InternetStatisticsReporterPrivate__D_InternetStatisticsReporterPrivate
+          (InternetStatisticsReporterPrivate *this)
+
+{
+  *(int *)this = *(int *)(0x1a088 + 0x4e0b5fe8 + @vtable for ConnUi::InternetStatisticsReporterPrivate) + 8;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4e0b600c ConnUi::InternetStatisticsReporterPrivate::~InternetStatisticsReporterPrivate()
+
+/* ConnUi::InternetStatisticsReporterPrivate::~InternetStatisticsReporterPrivate() */
+
+InternetStatisticsReporterPrivate * __thiscall
+ConnUi::InternetStatisticsReporterPrivate::
+ConnUi__InternetStatisticsReporterPrivate__D_InternetStatisticsReporterPrivate
+          (InternetStatisticsReporterPrivate *this)
+
+{
+  *(int *)this = *(int *)(0x1a050 + 0x4e0b6020 + @vtable for ConnUi::InternetStatisticsReporterPrivate) + 8;
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4e0b604c ConnUi::InternetStatisticsReporterPrivate::sendStatisticsRequest()
+
+/* ConnUi::InternetStatisticsReporterPrivate::sendStatisticsRequest() */
+
+void __thiscall
+ConnUi::InternetStatisticsReporterPrivate::
+ConnUi__InternetStatisticsReporterPrivate__sendStatisticsRequest
+          (InternetStatisticsReporterPrivate *this)
+
+{
+  
+  iVar5 = 0x1a008 + 0x4e0b6068;
+  pQVar4 = *(QString **)(this + 0xc);
+  local_2c[0] = QString("statistics_req");
+  local_38 = 0x80000000;
+  local_48 = 0x80000000;
+  local_b0[0] = 0;
+  local_58 = 0x80000000;
+  local_68 = 0x80000000;
+  local_98 = 0x80000000;
+  local_a8 = 0x80000000;
+  local_78 = 0x80000000;
+  local_88 = 0x80000000;
+  local_40[0] = 0;
+  local_50[0] = 0;
+  local_60[0] = 0;
+  local_70[0] = 0;
+  local_80[0] = 0;
+  local_90[0] = 0;
+  local_a0[0] = 0;
+  iVar2 = ConnUi::DBusDispatcher::callAsynchronous
+                    (pQVar4,(QVariant *)local_2c,(QVariant *)local_40,(QVariant *)local_50,
+                     (QVariant *)local_60,(QVariant *)local_70,(QVariant *)local_80,
+                     (QVariant *)local_90,(QVariant *)local_a0);
+  QVariant::~QVariant((QVariant *)local_b0);
+  QVariant::~QVariant((QVariant *)local_a0);
+  QVariant::~QVariant((QVariant *)local_90);
+  QVariant::~QVariant((QVariant *)local_80);
+  QVariant::~QVariant((QVariant *)local_70);
+  QVariant::~QVariant((QVariant *)local_60);
+  QVariant::~QVariant((QVariant *)local_50);
+  QVariant::~QVariant((QVariant *)local_40);
+  if (iVar2 == 0) {
+    qWarning("icd2 statistics request failed");
+  }
+  return;
+}
+
+// ===== 4e0b62c0 ConnUi::InternetStatisticsReporterPrivate::start(int)
+
+/* ConnUi::InternetStatisticsReporterPrivate::start(int) */
+
+void ConnUi::InternetStatisticsReporterPrivate::ConnUi__InternetStatisticsReporterPrivate__start
+               (int param_1)
+
+{
+  if (*(int *)(*(int *)(param_1 + 0x10) + 8) < 0) {
+    ConnUi__InternetStatisticsReporterPrivate__sendStatisticsRequest
+              ((InternetStatisticsReporterPrivate *)param_1);
+    QTimer::start(*(int *)(param_1 + 0x10));
+    return;
+  }
+  return;
+}
+
+// ===== 4e0b630c ConnUi::InternetStatisticsReporterPrivate::InternetStatisticsReporterPrivate(ConnUi::InternetStatisticsReporter*)
+
+/* ConnUi::InternetStatisticsReporterPrivate::InternetStatisticsReporterPrivate(ConnUi::InternetStatisticsReporter*)
+    */
+
+InternetStatisticsReporterPrivate * __thiscall
+ConnUi::InternetStatisticsReporterPrivate::
+ConnUi__InternetStatisticsReporterPrivate__InternetStatisticsReporterPrivate
+          (InternetStatisticsReporterPrivate *this,InternetStatisticsReporter *param_1)
+
+{
+  
+  iVar4 = 0x19d3c;
+  QObject::QObject((QObject *)this,(QObject *)param_1);
+  iVar2 = "com.nokia.icd2";
+  iVar3 = @vtable for ConnUi::InternetStatisticsReporterPrivate;
+  iVar4 = iVar4 + 0x4e0b6334;
+  *(InternetStatisticsReporter **)(this + 8) = param_1;
+  *(int *)this = *(int *)(iVar4 + iVar3) + 8;
+  local_1c = (Data *)QString::fromAscii_helper((iVar4 + iVar2),-1);
+  local_20 = QString("/com/nokia/icd2");
+  local_24 = (Data *)QString::fromAscii_helper((iVar4 + iVar2),-1);
+  this_00 = operator_new(0xc);
+  ConnUi::DBusDispatcher::DBusDispatcher
+            (this_00,(QString *)&local_1c,(QString *)&local_20,(QString *)&local_24,(QObject *)this)
+  ;
+  *(DBusDispatcher **)(this + 0xc) = this_00;
+  connect(*(this + 0xc),"2signalReceived(QString,QString,QList<QVariant>)",this,"1signalReceived(QString,QString,QList<QVariant>)",0);
+  connect(*(this + 0xc),"2callReply(QString,QList<QVariant>,QString)",this,"1callReply(QString,QList<QVariant>,QString)",0);
+  this_01 = operator_new(0x18);
+  QTimer::QTimer(this_01,(QObject *)this);
+  iVar2 = "1sendStatisticsRequest()";
+  iVar3 = "2timeout()";
+  *(QTimer **)(this + 0x10) = this_01;
+  connect(this_01,iVar4 + iVar3,this,iVar4 + iVar2,0);
+  return this;
+}
+
+// ===== 4e0b64c8 ConnUi::InternetStatisticsReporterPrivate::InternetStatisticsReporterPrivate(ConnUi::InternetStatisticsReporter*)
+
+/* ConnUi::InternetStatisticsReporterPrivate::InternetStatisticsReporterPrivate(ConnUi::InternetStatisticsReporter*)
+    */
+
+InternetStatisticsReporterPrivate * __thiscall
+ConnUi::InternetStatisticsReporterPrivate::
+ConnUi__InternetStatisticsReporterPrivate__InternetStatisticsReporterPrivate
+          (InternetStatisticsReporterPrivate *this,InternetStatisticsReporter *param_1)
+
+{
+  
+  iVar4 = 0x19b80;
+  QObject::QObject((QObject *)this,(QObject *)param_1);
+  iVar2 = "com.nokia.icd2";
+  iVar3 = @vtable for ConnUi::InternetStatisticsReporterPrivate;
+  iVar4 = iVar4 + 0x4e0b64f0;
+  *(InternetStatisticsReporter **)(this + 8) = param_1;
+  *(int *)this = *(int *)(iVar4 + iVar3) + 8;
+  local_1c = (Data *)QString::fromAscii_helper((iVar4 + iVar2),-1);
+  local_20 = QString("/com/nokia/icd2");
+  local_24 = (Data *)QString::fromAscii_helper((iVar4 + iVar2),-1);
+  this_00 = operator_new(0xc);
+  ConnUi::DBusDispatcher::DBusDispatcher
+            (this_00,(QString *)&local_1c,(QString *)&local_20,(QString *)&local_24,(QObject *)this)
+  ;
+  *(DBusDispatcher **)(this + 0xc) = this_00;
+  connect(*(this + 0xc),"2signalReceived(QString,QString,QList<QVariant>)",this,"1signalReceived(QString,QString,QList<QVariant>)",0);
+  connect(*(this + 0xc),"2callReply(QString,QList<QVariant>,QString)",this,"1callReply(QString,QList<QVariant>,QString)",0);
+  this_01 = operator_new(0x18);
+  QTimer::QTimer(this_01,(QObject *)this);
+  iVar2 = "1sendStatisticsRequest()";
+  iVar3 = "2timeout()";
+  *(QTimer **)(this + 0x10) = this_01;
+  connect(this_01,iVar4 + iVar3,this,iVar4 + iVar2,0);
+  return this;
+}
+
+// ===== 4e0b6684 ConnUi::InternetStatisticsReporterPrivate::signalReceived(QString const&, QString const&, QList<QVariant> const&)
+
+/* ConnUi::InternetStatisticsReporterPrivate::signalReceived(QString const&, QString const&,
+   QList<QVariant> const&) */
+
+void __thiscall
+ConnUi::InternetStatisticsReporterPrivate::ConnUi__InternetStatisticsReporterPrivate__signalReceived
+          (InternetStatisticsReporterPrivate *this,QString *param_1,QString *param_2,QList *param_3)
+
+{
+  
+  iVar3 = @QString::codecForCStrings;
+  iVar7 = 0x199d0 + 0x4e0b66a0;
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_30 = "com.nokia.icd2";
+    iVar2 = QString::operator==(param_1,(QLatin1String *)&local_30);
+  }
+  else {
+    QString::fromAscii(local_2c,"com.nokia.icd2");
+    iVar2 = QString::operator==(param_1,(QString *)local_2c);
+  }
+  if (iVar2 != 0) {
+    if (**(int **)(iVar7 + iVar3) == 0) {
+      local_38 = "statistics_sig";
+      iVar3 = QString::operator==(param_2,(QLatin1String *)&local_38);
+    }
+    else {
+      QString::fromAscii(&local_34,"statistics_sig");
+      iVar3 = QString::operator==(param_2,(QString *)&local_34);
+    }
+    if (iVar3 != 0) {
+      if ((*(int *)(this + 0x10) == 0) || (*(int *)(*(int *)(this + 0x10) + 8) < 0)) {
+        qWarning("Statistics signal received when not running");
+        return;
+      }
+      iVar2 = *(int *)param_3;
+      iVar3 = *(int *)(iVar2 + 0xc) - *(int *)(iVar2 + 8);
+      if ((iVar3 == 1) || (iVar3 == 10)) {
+        uVar8 = *(uint *)(this + 8);
+        iVar3 = QVariant::toUInt(*(bool **)(iVar2 + *(int *)(iVar2 + 8) * 4 + 0x2c));
+        uVar4 = QVariant::toInt(*(bool **)(*(int *)param_3 + *(int *)(*(int *)param_3 + 8) * 4 +
+                                          0x30));
+        uVar5 = QVariant::toUInt(*(bool **)(*(int *)param_3 + *(int *)(*(int *)param_3 + 8) * 4 +
+                                           0x34));
+        QVariant::toUInt(*(bool **)(*(int *)param_3 + *(int *)(*(int *)param_3 + 8) * 4 + 0x38));
+        InternetStatisticsReporter::ConnUi__InternetStatisticsReporter__statistics
+                  (uVar8,iVar3,uVar4,uVar5);
+        return;
+      }
+      qWarning("Statistics signal from ICd2 contained wrong number of arguments: %d");
+      return;
+    }
+  }
+  qWarning("Wrong signal");
+  return;
+}
+
+// ===== 4e0b68d0 FUN_4e0b68d0
+
+int FUN_4e0b68d0(QList<QVariant> *param_1)
+
+{
+  
+  local_2c[0] = 0x7fffffff;
+  iVar6 = *(int *)param_1 + *(int *)(*(int *)param_1 + 8) * 4;
+  pDVar2 = (Data *)QListData::detach_grow((int *)param_1,(int)local_2c);
+  puVar7 = (iVar6 + 0x14);
+  iVar8 = local_2c[0] * 4;
+  iVar5 = *(int *)param_1;
+  iVar4 = *(int *)(iVar5 + 8) + 4;
+  iVar9 = iVar5 + iVar4 * 4;
+  puVar10 = (iVar9 + 4);
+  puVar11 = puVar10 + local_2c[0];
+  if (puVar10 != puVar11) {
+    pQVar3 = operator_new(0x10);
+    iVar8 = 4;
+    QVariant::QVariant(pQVar3,(QVariant *)*puVar7);
+    *puVar10 = pQVar3;
+    if (puVar11 != (iVar9 + 8)) {
+      if (((int)puVar11 + (-4 - (int)puVar10)) * 0x20000000 < 0) {
+        iVar8 = 8;
+        pQVar3 = operator_new(0x10);
+        QVariant::QVariant(pQVar3,*(QVariant **)(iVar6 + 0x18));
+        *(QVariant **)(iVar9 + 8) = pQVar3;
+        if (puVar11 == (iVar9 + 0xc)) goto LAB_4e0b69d8;
+      }
+      do {
+        iVar4 = iVar8 + 4;
+        pQVar3 = operator_new(0x10);
+        QVariant::QVariant(pQVar3,*(QVariant **)((int)puVar7 + iVar8));
+        *(QVariant **)((int)puVar10 + iVar8) = pQVar3;
+        pQVar3 = operator_new(0x10);
+        iVar8 = iVar8 + 8;
+        QVariant::QVariant(pQVar3,*(QVariant **)((int)puVar7 + iVar4));
+        *(QVariant **)((int)puVar10 + iVar4) = pQVar3;
+      } while (puVar11 != (iVar8 + (int)puVar10));
+    }
+LAB_4e0b69d8:
+    iVar5 = *(int *)param_1;
+    iVar8 = local_2c[0] << 2;
+    iVar4 = *(int *)(iVar5 + 8) + 4;
+  }
+  iVar4 = iVar5 + iVar4 * 4 + local_2c[0] * 4;
+  puVar10 = (iVar4 + 8);
+  puVar11 = (iVar5 + *(int *)(iVar5 + 0xc) * 4 + 0x14);
+  if (puVar10 != puVar11) {
+    puVar7 = ((int)puVar7 + iVar8);
+    pQVar3 = operator_new(0x10);
+    QVariant::QVariant(pQVar3,(QVariant *)*puVar7);
+    *puVar10 = pQVar3;
+    iVar8 = 4;
+    if (puVar11 != (iVar4 + 0xc)) {
+      if (((int)puVar11 + (-4 - (int)puVar10)) * 0x20000000 < 0) {
+        iVar8 = 8;
+        pQVar3 = operator_new(0x10);
+        QVariant::QVariant(pQVar3,(QVariant *)puVar7[1]);
+        *(QVariant **)(iVar4 + 0xc) = pQVar3;
+        if (puVar11 == (iVar4 + 0x10)) goto LAB_4e0b6abc;
+      }
+      do {
+        iVar4 = iVar8 + 4;
+        pQVar3 = operator_new(0x10);
+        QVariant::QVariant(pQVar3,*(QVariant **)((int)puVar7 + iVar8));
+        *(QVariant **)((int)puVar10 + iVar8) = pQVar3;
+        pQVar3 = operator_new(0x10);
+        iVar8 = iVar8 + 8;
+        QVariant::QVariant(pQVar3,*(QVariant **)((int)puVar7 + iVar4));
+        *(QVariant **)((int)puVar10 + iVar4) = pQVar3;
+      } while (puVar11 != (iVar8 + (int)puVar10));
+    }
+  }
+LAB_4e0b6abc:
+  if (iVar8 + -1 == 0) {
+    QList<QVariant>::QList_QVariant___free(param_1,pDVar2);
+  }
+  return *(int *)param_1 + *(int *)(*(int *)param_1 + 8) * 4 + 0x14 + local_2c[0] * 4;
+}
+

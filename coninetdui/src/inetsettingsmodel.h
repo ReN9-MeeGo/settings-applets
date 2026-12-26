@@ -15,10 +15,10 @@ class InetSettingsModel : public QObject    // sizeof 0xc
     Q_PROPERTY(bool keepMeConnected READ keepMeConnected WRITE setKeepMeConnected NOTIFY keepMeConnectedChanged)
     Q_PROPERTY(bool allowBackgroundConnections READ allowBackgroundConnections WRITE setAllowBackgroundConnections NOTIFY allowBackgroundConnectionsChanged)
     Q_PROPERTY(bool allowBackgroundConnectionsRoaming READ allowBackgroundConnectionsRoaming WRITE setAllowBackgroundConnectionsRoaming NOTIFY allowBackgroundConnectionsRoamingChanged)
-    // moc: enum TxPower { TxPower100mw = 0, TxPower10mw = 1 }
+    Q_ENUMS(TxPower)
 
 public:
-    enum TxPower { TxPower_0 };    // values unknown
+    enum TxPower { TxPower100mw = 0, TxPower10mw = 1 };
 
 public:
     explicit InetSettingsModel(QObject *);
@@ -40,8 +40,6 @@ public slots:
 
 public:
     bool allowBackgroundConnectionsRoaming() const;
-    void setWlanTxPower(InetSettingsModel::TxPower);
-    void setWlanTxPower(int);
     bool keepMeConnected() const;
     TxPower wlanTxPower() const;
     bool allowBackgroundConnections() const;

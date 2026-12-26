@@ -1,0 +1,105 @@
+// ===== 4e03f044 ConnUi::BluetoothPairingProcessHandler::metaObject() const
+
+/* ConnUi::BluetoothPairingProcessHandler::metaObject() const */
+
+int __thiscall
+ConnUi::BluetoothPairingProcessHandler::ConnUi__BluetoothPairingProcessHandler__metaObject
+          (BluetoothPairingProcessHandler *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x17ddc + 0x4e03f05c + @ConnUi::BluetoothPairingProcessHandler::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e03f084 ConnUi::BluetoothPairingProcessHandler::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::BluetoothPairingProcessHandler::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::BluetoothPairingProcessHandler::ConnUi__BluetoothPairingProcessHandler__qt_metacall
+          (BluetoothPairingProcessHandler *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      ConnUi__BluetoothPairingProcessHandler__pinCodeRequested
+                (this,*(BluetoothDevice **)(param_4 + 4));
+      iVar1 = iVar1 + -0xb;
+      break;
+    case 1:
+      ConnUi__BluetoothPairingProcessHandler__passkeyRequested((BluetoothDevice *)this);
+      iVar1 = iVar1 + -0xb;
+      break;
+    case 2:
+      iVar1 = iVar1 + -0xb;
+      ConnUi__BluetoothPairingProcessHandler__confirmationRequested
+                (this,*(BluetoothDevice **)(param_4 + 4),**(uint **)(param_4 + 8));
+      break;
+    case 3:
+      iVar1 = iVar1 + -0xb;
+      ConnUi__BluetoothPairingProcessHandler__cancel(this);
+      break;
+    case 4:
+      ConnUi__BluetoothPairingProcessHandler__deviceCreated(this,*(BluetoothDevice **)(param_4 + 4))
+      ;
+      iVar1 = iVar1 + -0xb;
+      break;
+    case 5:
+      ConnUi__BluetoothPairingProcessHandler__deviceCreationFailed(this,*(QString **)(param_4 + 4));
+      iVar1 = iVar1 + -0xb;
+      break;
+    case 6:
+      iVar1 = iVar1 + -0xb;
+      ConnUi__BluetoothPairingProcessHandler__sheetFinished(this);
+      break;
+    case 7:
+      iVar1 = iVar1 + -0xb;
+      ConnUi__BluetoothPairingProcessHandler__hideWindows(this);
+      break;
+    case 8:
+      iVar1 = iVar1 + -0xb;
+      ConnUi__BluetoothPairingProcessHandler__showPinCodeSheet(this);
+      break;
+    case 9:
+      iVar1 = iVar1 + -0xb;
+      ConnUi__BluetoothPairingProcessHandler__showConfirmationSheet
+                (this,**(uint **)(param_4 + 4),*(bool *)*(param_4 + 8));
+      break;
+    case 10:
+      ConnUi__BluetoothPairingProcessHandler__showConfirmationSheet
+                (this,**(uint **)(param_4 + 4),true);
+    default:
+      iVar1 = iVar1 + -0xb;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 4e03f1d0 ConnUi::BluetoothPairingProcessHandler::qt_metacast(char const*)
+
+/* ConnUi::BluetoothPairingProcessHandler::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::BluetoothPairingProcessHandler::ConnUi__BluetoothPairingProcessHandler__qt_metacast
+          (BluetoothPairingProcessHandler *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x17c50 + 0x4e03f1e8 + "ConnUi::BluetoothPairingProcessHandler"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e057aa8)(this,param_1);
+  return;
+}
+

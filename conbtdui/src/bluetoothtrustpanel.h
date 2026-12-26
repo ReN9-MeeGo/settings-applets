@@ -14,7 +14,7 @@ namespace ConnUi {
 class BluetoothTrustPanel : public MWidgetController    // sizeof 0x20
 {
     Q_OBJECT
-    Q_PROPERTY(bool trusted READ trusted WRITE setTrusted)
+    Q_PROPERTY(bool trusted READ isTrusted WRITE setTrusted)
 
 public:
     explicit BluetoothTrustPanel(QGraphicsItem *);
@@ -27,7 +27,7 @@ signals:
 
 public:
     void initPanel();    // ?
-    void isTrusted() const;    // ?
+    bool isTrusted() const;
     void setTrusted(bool);
     void setEnabled(bool);
 

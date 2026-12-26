@@ -4,7 +4,6 @@
 // Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
 
 #include <MMessageBox>
-#include <QObject>
 #include <QString>
 #include <QStringList>
 
@@ -17,7 +16,7 @@ class NfcTagReadPermissionDialog : public MMessageBox
 {
     Q_OBJECT
     Q_PROPERTY(QString selectedApplication READ selectedApplication)
-    Q_PROPERTY(bool directActionSelected READ directActionSelected)
+    Q_PROPERTY(bool directActionSelected READ isDirectActionSelected)
 
 public:
     explicit NfcTagReadPermissionDialog(const QString &);
@@ -35,28 +34,8 @@ public:
 
 public:
     void applicationSelected();    // ?
-    void isDirectActionSelected() const;    // ?
+    bool isDirectActionSelected() const;
     QString selectedApplication() const;
-
-private:
-    // members: see notes
-};
-
-class NfcTagReadPermissionDialogPrivate : public QObject    // sizeof 0x24
-{
-    Q_OBJECT
-
-public:
-    explicit NfcTagReadPermissionDialogPrivate(NfcTagReadPermissionDialog *);
-    virtual ~NfcTagReadPermissionDialogPrivate();
-
-public slots:
-    void applicationSelectionFinished(int result);
-
-public:
-    void getApplicationInfo(const QString &, QString &, QString &) const;    // ?
-    void createContent(const QString &, const QString &, const QString &);    // ?
-    void addLeftToRightMark(QString &);    // ?
 
 private:
     // members: see notes

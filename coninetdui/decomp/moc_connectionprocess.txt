@@ -1,0 +1,99 @@
+// ===== 4e0bb7d0 ConnUi::ConnectionProcess::metaObject() const
+
+/* ConnUi::ConnectionProcess::metaObject() const */
+
+int __thiscall
+ConnUi::ConnectionProcess::ConnUi__ConnectionProcess__metaObject(ConnectionProcess *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x14888 + 0x4e0bb7e8 + @ConnUi::ConnectionProcess::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e0bb810 ConnUi::ConnectionProcess::error(QString const&)
+
+/* ConnUi::ConnectionProcess::error(QString const&) */
+
+void __thiscall
+ConnUi::ConnectionProcess::ConnUi__ConnectionProcess__error
+          (ConnectionProcess *this,QString *param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x14840 + 0x4e0bb830 + @ConnUi::ConnectionProcess::staticMetaObject),1,&local_10
+            );
+  return;
+}
+
+// ===== 4e0bb854 ConnUi::ConnectionProcess::finished()
+
+/* ConnUi::ConnectionProcess::finished() */
+
+void __thiscall
+ConnUi::ConnectionProcess::ConnUi__ConnectionProcess__finished(ConnectionProcess *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x14804 + 0x4e0bb86c + @ConnUi::ConnectionProcess::staticMetaObject),0,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e0bb888 ConnUi::ConnectionProcess::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::ConnectionProcess::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::ConnectionProcess::ConnUi__ConnectionProcess__qt_metacall
+          (ConnectionProcess *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 1) {
+      ConnUi__ConnectionProcess__error(this,*(QString **)(param_4 + 4));
+      iVar1 = -2;
+    }
+    else if (iVar1 == 2) {
+      iVar1 = -1;
+      ConnUi__ConnectionProcess__start();
+    }
+    else {
+      if (iVar1 == 0) {
+        ConnUi__ConnectionProcess__finished(this);
+      }
+      iVar1 = iVar1 + -3;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 4e0bb900 ConnUi::ConnectionProcess::qt_metacast(char const*)
+
+/* ConnUi::ConnectionProcess::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::ConnectionProcess::ConnUi__ConnectionProcess__qt_metacast
+          (ConnectionProcess *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x14758 + 0x4e0bb918 + "ConnUi::ConnectionProcess"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e0d0b1c)(this,param_1);
+  return;
+}
+

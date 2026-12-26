@@ -1,0 +1,728 @@
+// ===== 0000acd4 ConnUi::DeviceListWidget::adapterDisappeared()
+
+/* ConnUi::DeviceListWidget::adapterDisappeared() */
+
+void __thiscall
+ConnUi::DeviceListWidget::ConnUi__DeviceListWidget__adapterDisappeared(DeviceListWidget *this)
+
+{
+  this[0x39] = (DeviceListWidget)0x0;
+  return;
+}
+
+// ===== 0000acf0 ConnUi::DeviceListWidget::updateDiscovery()
+
+/* ConnUi::DeviceListWidget::updateDiscovery() */
+
+void __thiscall
+ConnUi::DeviceListWidget::ConnUi__DeviceListWidget__updateDiscovery(DeviceListWidget *this)
+
+{
+  
+  if (*(int *)(this + 0x24) == 0) {
+    return;
+  }
+  iVar3 = ConnUi::BluetoothAdapter::isPowered();
+  if (iVar3 == 0) {
+    return;
+  }
+  iVar3 = MWidget::isOnDisplay();
+  cVar2 = ConnUi::BluetoothPairingProcess::isPairing();
+  iVar4 = MApplication::activeApplicationWindow();
+  if (iVar4 != 0) {
+    MApplication::activeApplicationWindow();
+    iVar4 = MWindow::isInSwitcher();
+    if (iVar4 != 0) {
+      bVar1 = true;
+      goto LAB_0000ad50;
+    }
+  }
+  bVar1 = false;
+LAB_0000ad50:
+  if ((((iVar3 == 0) || (bVar1)) || (cVar2 == '\x01')) ||
+     ((this[0x38] != (DeviceListWidget)0x0 || (this[0x3a] != (DeviceListWidget)0x0)))) {
+    if (this[0x39] == (DeviceListWidget)0x0) {
+      return;
+    }
+    ConnUi::BluetoothAdapter::stopDiscovery();
+    this[0x39] = (DeviceListWidget)0x0;
+    return;
+  }
+  if (this[0x39] == (DeviceListWidget)0x0) {
+    ConnUi::BluetoothAdapter::startDiscovery();
+    this[0x39] = (DeviceListWidget)0x1;
+    return;
+  }
+  return;
+}
+
+// ===== 0000adc4 ConnUi::DeviceListWidget::nfcPairingFinished()
+
+/* ConnUi::DeviceListWidget::nfcPairingFinished() */
+
+void __thiscall
+ConnUi::DeviceListWidget::ConnUi__DeviceListWidget__nfcPairingFinished(DeviceListWidget *this)
+
+{
+  this[0x3a] = (DeviceListWidget)0x0;
+  ConnUi__DeviceListWidget__updateDiscovery(this);
+  return;
+}
+
+// ===== 0000ade0 ConnUi::DeviceListWidget::nfcPairingStarted()
+
+/* ConnUi::DeviceListWidget::nfcPairingStarted() */
+
+void __thiscall
+ConnUi::DeviceListWidget::ConnUi__DeviceListWidget__nfcPairingStarted(DeviceListWidget *this)
+
+{
+  this[0x3a] = (DeviceListWidget)0x1;
+  ConnUi__DeviceListWidget__updateDiscovery(this);
+  return;
+}
+
+// ===== 0000adfc ConnUi::DeviceListWidget::adapterAppeared()
+
+/* ConnUi::DeviceListWidget::adapterAppeared() */
+
+void __thiscall
+ConnUi::DeviceListWidget::ConnUi__DeviceListWidget__adapterAppeared(DeviceListWidget *this)
+
+{
+  ConnUi__DeviceListWidget__updateDiscovery(this);
+  return;
+}
+
+// ===== 0000ae10 ConnUi::DeviceListWidget::exitDisplayEvent()
+
+/* ConnUi::DeviceListWidget::exitDisplayEvent() */
+
+void __thiscall
+ConnUi::DeviceListWidget::ConnUi__DeviceListWidget__exitDisplayEvent(DeviceListWidget *this)
+
+{
+  ConnUi__DeviceListWidget__updateDiscovery(this);
+  return;
+}
+
+// ===== 0000ae24 ConnUi::DeviceListWidget::enterDisplayEvent()
+
+/* ConnUi::DeviceListWidget::enterDisplayEvent() */
+
+void __thiscall
+ConnUi::DeviceListWidget::ConnUi__DeviceListWidget__enterDisplayEvent(DeviceListWidget *this)
+
+{
+  ConnUi__DeviceListWidget__updateDiscovery(this);
+  return;
+}
+
+// ===== 0000ae38 ConnUi::DeviceListWidget::connectingStopped()
+
+/* ConnUi::DeviceListWidget::connectingStopped() */
+
+void __thiscall
+ConnUi::DeviceListWidget::ConnUi__DeviceListWidget__connectingStopped(DeviceListWidget *this)
+
+{
+  this[0x38] = (DeviceListWidget)0x0;
+  ConnUi__DeviceListWidget__updateDiscovery(this);
+  return;
+}
+
+// ===== 0000ae54 ConnUi::DeviceListWidget::connectingStarted()
+
+/* ConnUi::DeviceListWidget::connectingStarted() */
+
+void __thiscall
+ConnUi::DeviceListWidget::ConnUi__DeviceListWidget__connectingStarted(DeviceListWidget *this)
+
+{
+  this[0x38] = (DeviceListWidget)0x1;
+  ConnUi__DeviceListWidget__updateDiscovery(this);
+  return;
+}
+
+// ===== 0000ae70 ConnUi::DeviceListWidget::back()
+
+/* ConnUi::DeviceListWidget::back() */
+
+undefined4 __thiscall
+ConnUi::DeviceListWidget::ConnUi__DeviceListWidget__back(DeviceListWidget *this)
+
+{
+  if (this[0x39] != (DeviceListWidget)0x0) {
+    ConnUi::BluetoothAdapter::stopDiscovery();
+    this[0x39] = (DeviceListWidget)0x0;
+  }
+  return 1;
+}
+
+// ===== 0000aea0 ConnUi::DeviceListWidget::pairingStarted()
+
+/* ConnUi::DeviceListWidget::pairingStarted() */
+
+void __thiscall
+ConnUi::DeviceListWidget::ConnUi__DeviceListWidget__pairingStarted(DeviceListWidget *this)
+
+{
+  ConnUi__DeviceListWidget__updateDiscovery(this);
+  if (*(int *)(this + 0x28) == 0) {
+    return;
+  }
+  (*(code *)PTR_setPairingDevice_00017b9c)(*(this + 0x2c));
+  return;
+}
+
+// ===== 0000aec8 ConnUi::DeviceListWidget::title() const
+
+/* ConnUi::DeviceListWidget::title() const */
+
+DeviceListWidget * __thiscall
+ConnUi::DeviceListWidget::ConnUi__DeviceListWidget__title(DeviceListWidget *this)
+
+{
+  qtTrId(this,52160 + 0xaee0 + "qtn_conn_bluetooth_devices");
+  return this;
+}
+
+// ===== 0000aefc ConnUi::DeviceListWidget::selectedDevice() const
+
+/* ConnUi::DeviceListWidget::selectedDevice() const */
+
+void ConnUi::DeviceListWidget::ConnUi__DeviceListWidget__selectedDevice(void)
+
+{
+  
+  if (*(BluetoothDevice **)(in_r1 + 0x28) == (BluetoothDevice *)0x0) {
+    qWarning((52100 + 0xaf1c + "DeviceListWidget::selectedDevice() called without selected device!"));
+    ConnUi::BluetoothDevice::BluetoothDevice(in_r0);
+    return;
+  }
+  ConnUi::BluetoothDevice::BluetoothDevice(in_r0,*(BluetoothDevice **)(in_r1 + 0x28));
+  return;
+}
+
+// ===== 0000af4c non-virtual thunk to ConnUi::DeviceListWidget::~DeviceListWidget()
+
+/* non-virtual thunk to ConnUi::DeviceListWidget::~DeviceListWidget() */
+
+void __thiscall
+ConnUi::DeviceListWidget::non_virtual_thunk_to_ConnUi__DeviceListWidget__D_DeviceListWidget
+          (DeviceListWidget *this)
+
+{
+  ConnUi__DeviceListWidget__D_DeviceListWidget(this + -0x10);
+  return;
+}
+
+// ===== 0000af54 non-virtual thunk to ConnUi::DeviceListWidget::~DeviceListWidget()
+
+/* non-virtual thunk to ConnUi::DeviceListWidget::~DeviceListWidget() */
+
+void __thiscall
+ConnUi::DeviceListWidget::non_virtual_thunk_to_ConnUi__DeviceListWidget__D_DeviceListWidget
+          (DeviceListWidget *this)
+
+{
+  ConnUi__DeviceListWidget__D_DeviceListWidget(this + -8);
+  return;
+}
+
+// ===== 0000af5c ConnUi::DeviceListWidget::~DeviceListWidget()
+
+/* ConnUi::DeviceListWidget::~DeviceListWidget() */
+
+DeviceListWidget * __thiscall
+ConnUi::DeviceListWidget::ConnUi__DeviceListWidget__D_DeviceListWidget(DeviceListWidget *this)
+
+{
+  
+  iVar2 = "/com/nokia/nfc_ui";
+  iVar3 = "";
+  iVar5 = 52008 + 0xaf78;
+  iVar7 = *(int *)@vtable for ConnUi::DeviceListWidget;
+  pcVar6 = "";
+  *(int *)(this + 0x10) = iVar7 + 0x1a8;
+  *(int *)this = iVar7 + 8;
+  *(int *)(this + 8) = iVar7 + 0x10c;
+  QDBusConnection::systemBus();
+  iVar7 = "com.nokia.nfc_ui";
+  local_30 = (Data *)QString::fromAscii_helper(pcVar6,-1);
+  local_34 = (Data *)QString::fromAscii_helper((iVar5 + iVar2),-1);
+  local_38 = (Data *)QString::fromAscii_helper((iVar5 + iVar7),-1);
+  local_3c = QString("NfcPairingStarts");
+  local_40 = (Data *)QString::fromAscii_helper(pcVar6,-1);
+  QDBusConnection::disconnect
+            (aQStack_2c,(QString *)&local_30,(QString *)&local_34,(QString *)&local_38,
+             (QString *)&local_3c,(QObject *)&local_40,this);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_2c);
+  QDBusConnection::systemBus();
+  local_48 = (Data *)QString::fromAscii_helper((iVar5 + iVar3),-1);
+  local_4c = (Data *)QString::fromAscii_helper((iVar5 + iVar2),-1);
+  local_50 = (Data *)QString::fromAscii_helper((iVar5 + iVar7),-1);
+  local_54 = QString("NfcPairingFinished");
+  local_58 = (Data *)QString::fromAscii_helper((iVar5 + iVar3),-1);
+  QDBusConnection::disconnect
+            (aQStack_44,(QString *)&local_48,(QString *)&local_4c,(QString *)&local_50,
+             (QString *)&local_54,(QObject *)&local_58,this);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_44);
+  if (this[0x39] != (DeviceListWidget)0x0) {
+    ConnUi::BluetoothAdapter::stopDiscovery();
+  }
+  if (*(int **)(this + 0x28) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x28) + 0x10))();
+  }
+  DcpWidget::~DcpWidget((DcpWidget *)this);
+  return this;
+}
+
+// ===== 0000b2d4 ConnUi::DeviceListWidget::~DeviceListWidget()
+
+/* ConnUi::DeviceListWidget::~DeviceListWidget() */
+
+DeviceListWidget * __thiscall
+ConnUi::DeviceListWidget::ConnUi__DeviceListWidget__D_DeviceListWidget(DeviceListWidget *this)
+
+{
+  
+  iVar2 = "/com/nokia/nfc_ui";
+  iVar3 = "";
+  iVar5 = 51120 + 0xb2f0;
+  iVar7 = *(int *)@vtable for ConnUi::DeviceListWidget;
+  pcVar6 = "";
+  *(int *)(this + 0x10) = iVar7 + 0x1a8;
+  *(int *)this = iVar7 + 8;
+  *(int *)(this + 8) = iVar7 + 0x10c;
+  QDBusConnection::systemBus();
+  iVar7 = "com.nokia.nfc_ui";
+  local_30 = (Data *)QString::fromAscii_helper(pcVar6,-1);
+  local_34 = (Data *)QString::fromAscii_helper((iVar5 + iVar2),-1);
+  local_38 = (Data *)QString::fromAscii_helper((iVar5 + iVar7),-1);
+  local_3c = QString("NfcPairingStarts");
+  local_40 = (Data *)QString::fromAscii_helper(pcVar6,-1);
+  QDBusConnection::disconnect
+            (aQStack_2c,(QString *)&local_30,(QString *)&local_34,(QString *)&local_38,
+             (QString *)&local_3c,(QObject *)&local_40,this);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_2c);
+  QDBusConnection::systemBus();
+  local_48 = (Data *)QString::fromAscii_helper((iVar5 + iVar3),-1);
+  local_4c = (Data *)QString::fromAscii_helper((iVar5 + iVar2),-1);
+  local_50 = (Data *)QString::fromAscii_helper((iVar5 + iVar7),-1);
+  local_54 = QString("NfcPairingFinished");
+  local_58 = (Data *)QString::fromAscii_helper((iVar5 + iVar3),-1);
+  QDBusConnection::disconnect
+            (aQStack_44,(QString *)&local_48,(QString *)&local_4c,(QString *)&local_50,
+             (QString *)&local_54,(QObject *)&local_58,this);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_44);
+  if (this[0x39] != (DeviceListWidget)0x0) {
+    ConnUi::BluetoothAdapter::stopDiscovery();
+  }
+  if (*(int **)(this + 0x28) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x28) + 0x10))();
+  }
+  DcpWidget::~DcpWidget((DcpWidget *)this);
+  return this;
+}
+
+// ===== 0000b64c ConnUi::DeviceListWidget::initWidget()
+
+/* ConnUi::DeviceListWidget::initWidget() */
+
+void __thiscall
+ConnUi::DeviceListWidget::ConnUi__DeviceListWidget__initWidget(DeviceListWidget *this)
+
+{
+  
+  iVar5 = 50216 + 0xb678;
+  (**(code **)(*(int *)this + 0xf8))((QString *)local_24,this);
+  this_00 = operator_new(0x1c);
+  MLabel::MLabel(this_00,(QString *)local_24,(QGraphicsItem *)0x0);
+  pDVar2 = QString("CommonHeader");
+  MWidgetController::setStyleName((QString *)this_00);
+  this_01 = operator_new(0xc);
+  ConnUi::BluetoothDeviceModel::BluetoothDeviceModel
+            (this_01,*(BluetoothAdapter **)(this + 0x24),(QObject *)this);
+  *(BluetoothDeviceModel **)(this + 0x2c) = this_01;
+  this_02 = operator_new(0x20);
+  ConnUi::BluetoothDeviceList::BluetoothDeviceList(this_02,(MWidget *)this);
+  *(BluetoothDeviceList **)(this + 0x30) = this_02;
+  ConnUi::BluetoothDeviceList::setBluetoothDeviceModel((BluetoothDeviceModel *)this_02);
+  iVar4 = "1connectingStarted()";
+  connect(*(this + 0x30),"2bluetoothdeviceSelected(BluetoothDevice)",this,"1deviceSelectedFromList(BluetoothDevice)",0);
+  connect(*(this + 0x30),"2connectingStarted()",this,iVar5 + iVar4,0);
+  connect(*(this + 0x30),"2connectingStopped()",this,"1connectingStopped()",0);
+  this_03 = operator_new(0x1c);
+  MWidget::MWidget(this_03,(QGraphicsItem *)0x0);
+  pQVar3 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar3,2,0);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this_03);
+  QGraphicsLayout::setContentsMargins(@dynamic_17978,@dynamic_17978,@dynamic_17978,@dynamic_17978);
+  QGraphicsLinearLayout::setSpacing(@dynamic_17978);
+  QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
+  pQVar3 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar3,2,this + 0x10);
+  QGraphicsLayout::setContentsMargins(@dynamic_17978,@dynamic_17978,@dynamic_17978,@dynamic_17978);
+  QGraphicsLinearLayout::setSpacing(@dynamic_17978);
+  this_04 = operator_new(0x20);
+  ConnUi::DialogHelperWidget::DialogHelperWidget(this_04,this_03,(QGraphicsItem *)0x0);
+  QGraphicsLinearLayout::insertItem((int)pQVar3,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertStretch((int)pQVar3,-1);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  return;
+}
+
+// ===== 0000b8e8 ConnUi::DeviceListWidget::DeviceListWidget(ConnUi::BluetoothApplet*, ConnUi::BluetoothAdapter*, QGraphicsWidget*)
+
+/* ConnUi::DeviceListWidget::DeviceListWidget(ConnUi::BluetoothApplet*, ConnUi::BluetoothAdapter*,
+   QGraphicsWidget*) */
+
+DeviceListWidget * __thiscall
+ConnUi::DeviceListWidget::ConnUi__DeviceListWidget__DeviceListWidget
+          (DeviceListWidget *this,BluetoothApplet *param_1,BluetoothAdapter *param_2,
+          QGraphicsWidget *param_3)
+
+{
+  
+  iVar8 = @vtable for ConnUi::DeviceListWidget;
+  iVar5 = 49568 + 0xb900;
+  DcpWidget::DcpWidget((DcpWidget *)this,param_3);
+  iVar8 = *(int *)(iVar5 + iVar8);
+  *(BluetoothApplet **)(this + 0x20) = param_1;
+  *(int *)(this + 0x10) = iVar8 + 0x1a8;
+  *(BluetoothAdapter **)(this + 0x24) = param_2;
+  *(int *)this = iVar8 + 8;
+  *(int *)(this + 8) = iVar8 + 0x10c;
+  *(this + 0x28) = 0;
+  *(this + 0x2c) = 0;
+  *(this + 0x30) = 0;
+  this_00 = operator_new(0xc);
+  iVar8 = "1updateDiscovery()";
+  ConnUi::BluetoothPairingProcess::BluetoothPairingProcess(this_00,(QObject *)this);
+  iVar7 = "1pairingStarted()";
+  iVar3 = "2started()";
+  *(BluetoothPairingProcess **)(this + 0x34) = this_00;
+  this[0x38] = (DeviceListWidget)0x0;
+  this[0x39] = (DeviceListWidget)0x0;
+  this[0x3a] = (DeviceListWidget)0x0;
+  connect(this_00,iVar3,this,iVar5 + iVar7,0);
+  iVar7 = "1adapterPropertyChanged(QString)";
+  connect(*(this + 0x34),"2finished()",this,iVar5 + iVar8,0);
+  connect(param_2,"2propertyChanged(QString)",this,iVar5 + iVar7,0);
+  iVar7 = "1adapterAppeared()";
+  connect(param_2,"2adapterInvalid()",this,"1adapterDisappeared()",0);
+  iVar3 = "";
+  pcVar6 = "";
+  connect(param_2,"2adapterValid()",this,iVar5 + iVar7,0);
+  iVar7 = "/com/nokia/nfc_ui";
+  QDBusConnection::systemBus();
+  local_30 = (Data *)QString::fromAscii_helper(pcVar6,-1);
+  iVar2 = "com.nokia.nfc_ui";
+  local_34 = (Data *)QString::fromAscii_helper((iVar5 + iVar7),-1);
+  local_38 = (Data *)QString::fromAscii_helper((iVar5 + iVar2),-1);
+  local_3c = QString("NfcPairingStarts");
+  local_40 = (Data *)QString::fromAscii_helper(pcVar6,-1);
+  QDBusConnection::connect
+            (aQStack_2c,(QString *)&local_30,(QString *)&local_34,(QString *)&local_38,
+             (QString *)&local_3c,(QObject *)&local_40,this);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_2c);
+  QDBusConnection::systemBus();
+  local_48 = (Data *)QString::fromAscii_helper((iVar5 + iVar3),-1);
+  local_4c = (Data *)QString::fromAscii_helper((iVar5 + iVar7),-1);
+  local_50 = (Data *)QString::fromAscii_helper((iVar5 + iVar2),-1);
+  local_54 = QString("NfcPairingFinished");
+  local_58 = (Data *)QString::fromAscii_helper((iVar5 + iVar3),-1);
+  QDBusConnection::connect
+            (aQStack_44,(QString *)&local_48,(QString *)&local_4c,(QString *)&local_50,
+             (QString *)&local_54,(QObject *)&local_58,this);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_44);
+  ConnUi__DeviceListWidget__initWidget(this);
+  iVar7 = MApplication::activeApplicationWindow();
+  if (iVar7 != 0) {
+    connect(iVar7,"2switcherEntered()",this,iVar5 + iVar8,0);
+    connect(iVar7,"2switcherExited()",this,iVar5 + iVar8,0);
+  }
+  QTimer::singleShot(500,(QObject *)this,(iVar5 + iVar8));
+  return this;
+}
+
+// ===== 0000bdb4 non-virtual thunk to ConnUi::DeviceListWidget::~DeviceListWidget()
+
+/* non-virtual thunk to ConnUi::DeviceListWidget::~DeviceListWidget() */
+
+void __thiscall
+ConnUi::DeviceListWidget::non_virtual_thunk_to_ConnUi__DeviceListWidget__D_DeviceListWidget
+          (DeviceListWidget *this)
+
+{
+  ConnUi__DeviceListWidget__D_DeviceListWidget(this + -0x10);
+  return;
+}
+
+// ===== 0000bdbc non-virtual thunk to ConnUi::DeviceListWidget::~DeviceListWidget()
+
+/* non-virtual thunk to ConnUi::DeviceListWidget::~DeviceListWidget() */
+
+void __thiscall
+ConnUi::DeviceListWidget::non_virtual_thunk_to_ConnUi__DeviceListWidget__D_DeviceListWidget
+          (DeviceListWidget *this)
+
+{
+  ConnUi__DeviceListWidget__D_DeviceListWidget(this + -8);
+  return;
+}
+
+// ===== 0000bdc4 ConnUi::DeviceListWidget::~DeviceListWidget()
+
+/* ConnUi::DeviceListWidget::~DeviceListWidget() */
+
+DeviceListWidget * __thiscall
+ConnUi::DeviceListWidget::ConnUi__DeviceListWidget__D_DeviceListWidget(DeviceListWidget *this)
+
+{
+  
+  iVar2 = "/com/nokia/nfc_ui";
+  iVar3 = "";
+  iVar5 = 48320 + 0xbde0;
+  iVar7 = *(int *)@vtable for ConnUi::DeviceListWidget;
+  pcVar6 = "";
+  *(int *)(this + 0x10) = iVar7 + 0x1a8;
+  *(int *)this = iVar7 + 8;
+  *(int *)(this + 8) = iVar7 + 0x10c;
+  QDBusConnection::systemBus();
+  iVar7 = "com.nokia.nfc_ui";
+  local_30 = (Data *)QString::fromAscii_helper(pcVar6,-1);
+  local_34 = (Data *)QString::fromAscii_helper((iVar5 + iVar2),-1);
+  local_38 = (Data *)QString::fromAscii_helper((iVar5 + iVar7),-1);
+  local_3c = QString("NfcPairingStarts");
+  local_40 = (Data *)QString::fromAscii_helper(pcVar6,-1);
+  QDBusConnection::disconnect
+            (aQStack_2c,(QString *)&local_30,(QString *)&local_34,(QString *)&local_38,
+             (QString *)&local_3c,(QObject *)&local_40,this);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_2c);
+  QDBusConnection::systemBus();
+  local_48 = (Data *)QString::fromAscii_helper((iVar5 + iVar3),-1);
+  local_4c = (Data *)QString::fromAscii_helper((iVar5 + iVar2),-1);
+  local_50 = (Data *)QString::fromAscii_helper((iVar5 + iVar7),-1);
+  local_54 = QString("NfcPairingFinished");
+  local_58 = (Data *)QString::fromAscii_helper((iVar5 + iVar3),-1);
+  QDBusConnection::disconnect
+            (aQStack_44,(QString *)&local_48,(QString *)&local_4c,(QString *)&local_50,
+             (QString *)&local_54,(QObject *)&local_58,this);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_44);
+  if (this[0x39] != (DeviceListWidget)0x0) {
+    ConnUi::BluetoothAdapter::stopDiscovery();
+  }
+  if (*(int **)(this + 0x28) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x28) + 0x10))();
+  }
+  DcpWidget::~DcpWidget((DcpWidget *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0000c144 ConnUi::DeviceListWidget::DeviceListWidget(ConnUi::BluetoothApplet*, ConnUi::BluetoothAdapter*, QGraphicsWidget*)
+
+/* ConnUi::DeviceListWidget::DeviceListWidget(ConnUi::BluetoothApplet*, ConnUi::BluetoothAdapter*,
+   QGraphicsWidget*) */
+
+DeviceListWidget * __thiscall
+ConnUi::DeviceListWidget::ConnUi__DeviceListWidget__DeviceListWidget
+          (DeviceListWidget *this,BluetoothApplet *param_1,BluetoothAdapter *param_2,
+          QGraphicsWidget *param_3)
+
+{
+  
+  iVar8 = @vtable for ConnUi::DeviceListWidget;
+  iVar5 = 47428 + 0xc15c;
+  DcpWidget::DcpWidget((DcpWidget *)this,param_3);
+  iVar8 = *(int *)(iVar5 + iVar8);
+  *(BluetoothApplet **)(this + 0x20) = param_1;
+  *(int *)(this + 0x10) = iVar8 + 0x1a8;
+  *(BluetoothAdapter **)(this + 0x24) = param_2;
+  *(int *)this = iVar8 + 8;
+  *(int *)(this + 8) = iVar8 + 0x10c;
+  *(this + 0x28) = 0;
+  *(this + 0x2c) = 0;
+  *(this + 0x30) = 0;
+  this_00 = operator_new(0xc);
+  iVar8 = "1updateDiscovery()";
+  ConnUi::BluetoothPairingProcess::BluetoothPairingProcess(this_00,(QObject *)this);
+  iVar7 = "1pairingStarted()";
+  iVar3 = "2started()";
+  *(BluetoothPairingProcess **)(this + 0x34) = this_00;
+  this[0x38] = (DeviceListWidget)0x0;
+  this[0x39] = (DeviceListWidget)0x0;
+  this[0x3a] = (DeviceListWidget)0x0;
+  connect(this_00,iVar3,this,iVar5 + iVar7,0);
+  iVar7 = "1adapterPropertyChanged(QString)";
+  connect(*(this + 0x34),"2finished()",this,iVar5 + iVar8,0);
+  connect(param_2,"2propertyChanged(QString)",this,iVar5 + iVar7,0);
+  iVar7 = "1adapterAppeared()";
+  connect(param_2,"2adapterInvalid()",this,"1adapterDisappeared()",0);
+  iVar3 = "";
+  pcVar6 = "";
+  connect(param_2,"2adapterValid()",this,iVar5 + iVar7,0);
+  iVar7 = "/com/nokia/nfc_ui";
+  QDBusConnection::systemBus();
+  local_30 = (Data *)QString::fromAscii_helper(pcVar6,-1);
+  iVar2 = "com.nokia.nfc_ui";
+  local_34 = (Data *)QString::fromAscii_helper((iVar5 + iVar7),-1);
+  local_38 = (Data *)QString::fromAscii_helper((iVar5 + iVar2),-1);
+  local_3c = QString("NfcPairingStarts");
+  local_40 = (Data *)QString::fromAscii_helper(pcVar6,-1);
+  QDBusConnection::connect
+            (aQStack_2c,(QString *)&local_30,(QString *)&local_34,(QString *)&local_38,
+             (QString *)&local_3c,(QObject *)&local_40,this);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_2c);
+  QDBusConnection::systemBus();
+  local_48 = (Data *)QString::fromAscii_helper((iVar5 + iVar3),-1);
+  local_4c = (Data *)QString::fromAscii_helper((iVar5 + iVar7),-1);
+  local_50 = (Data *)QString::fromAscii_helper((iVar5 + iVar2),-1);
+  local_54 = QString("NfcPairingFinished");
+  local_58 = (Data *)QString::fromAscii_helper((iVar5 + iVar3),-1);
+  QDBusConnection::connect
+            (aQStack_44,(QString *)&local_48,(QString *)&local_4c,(QString *)&local_50,
+             (QString *)&local_54,(QObject *)&local_58,this);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_44);
+  ConnUi__DeviceListWidget__initWidget(this);
+  iVar7 = MApplication::activeApplicationWindow();
+  if (iVar7 != 0) {
+    connect(iVar7,"2switcherEntered()",this,iVar5 + iVar8,0);
+    connect(iVar7,"2switcherExited()",this,iVar5 + iVar8,0);
+  }
+  QTimer::singleShot(500,(QObject *)this,(iVar5 + iVar8));
+  return this;
+}
+
+// ===== 0000c610 ConnUi::DeviceListWidget::adapterPropertyChanged(QString const&)
+
+/* ConnUi::DeviceListWidget::adapterPropertyChanged(QString const&) */
+
+void __thiscall
+ConnUi::DeviceListWidget::ConnUi__DeviceListWidget__adapterPropertyChanged
+          (DeviceListWidget *this,QString *param_1)
+
+{
+  
+  iVar3 = @QString::codecForCStrings;
+  iVar5 = 46196 + 0xc62c;
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_28 = "powered";
+    iVar2 = QString::operator==(param_1,(QLatin1String *)&local_28);
+  }
+  else {
+    QString::fromAscii(local_24,"powered");
+    iVar2 = QString::operator==(param_1,(QString *)local_24);
+  }
+  if (iVar2 == 0) {
+    iVar3 = **(int **)(iVar5 + iVar3);
+  }
+  else {
+    ConnUi__DeviceListWidget__updateDiscovery(this);
+    uVar6 = *(this + 0x30);
+    ConnUi::BluetoothAdapter::isPowered();
+    ConnUi::BluetoothDeviceList::setScanFinished(SUB41(uVar6,0));
+    iVar3 = **(int **)(iVar5 + iVar3);
+  }
+  if (iVar3 == 0) {
+    local_30 = "discovering";
+    iVar3 = QString::operator==(param_1,(QLatin1String *)&local_30);
+  }
+  else {
+    QString::fromAscii(&local_2c,"discovering");
+    iVar3 = QString::operator==(param_1,(QString *)&local_2c);
+  }
+  if (iVar3 != 0) {
+    uVar6 = *(this + 0x30);
+    ConnUi::BluetoothAdapter::isDiscovering();
+    ConnUi::BluetoothDeviceList::setScanFinished(SUB41(uVar6,0));
+  }
+  return;
+}
+
+// ===== 0000c7b4 ConnUi::DeviceListWidget::deviceSelectedFromList(ConnUi::BluetoothDevice const&)
+
+/* ConnUi::DeviceListWidget::deviceSelectedFromList(ConnUi::BluetoothDevice const&) */
+
+void __thiscall
+ConnUi::DeviceListWidget::ConnUi__DeviceListWidget__deviceSelectedFromList
+          (DeviceListWidget *this,BluetoothDevice *param_1)
+
+{
+  
+  iVar4 = 45764;
+  this_00 = (BluetoothDevice *)ConnUi::BluetoothDeviceModel::pairingDevice();
+  iVar4 = iVar4 + 0xc7dc;
+  if ((this_00 == (BluetoothDevice *)0x0) ||
+     (iVar2 = ConnUi::BluetoothDevice::operator==(this_00,param_1), iVar2 == 0)) {
+    if (*(int **)(this + 0x28) != (int *)0x0) {
+      (**(code **)(**(int **)(this + 0x28) + 0x10))();
+    }
+    this_01 = operator_new(0xc);
+    ConnUi::BluetoothDevice::BluetoothDevice(this_01,param_1);
+    *(BluetoothDevice **)(this + 0x28) = this_01;
+    iVar2 = ConnUi::BluetoothDevice::isBlocked();
+    if (iVar2 == 0) {
+      iVar2 = ConnUi::BluetoothDevice::isPaired();
+      if (iVar2 == 0) {
+        if (this_00 != (BluetoothDevice *)0x0) {
+          ConnUi::BluetoothAdapter::cancelDeviceCreation(*(BluetoothDevice **)(this + 0x24));
+        }
+        ConnUi::BluetoothPairingProcess::start(*(BluetoothDevice **)(this + 0x34));
+      }
+      else {
+        piVar3 = (int *)BluetoothApplet::ConnUi__BluetoothApplet__pairedDeviceSettingsWindow
+                                  (*(BluetoothApplet **)(this + 0x20));
+        if (piVar3 == (int *)0x0) {
+          qWarning("BluetoothApplet: Unable to create PairedDeviceSettingsSheet");
+        }
+        else {
+          (**(code **)(*piVar3 + 0x114))(piVar3,1);
+        }
+      }
+    }
+    else {
+      qtTrId(&local_48,"qtn_conn_bt_remove_block_q");
+      qtTrId(&local_4c,"qtn_conn_bt_remove_block_i");
+      ConnUi::BluetoothDevice::name();
+      local_24[0] = 0x20;
+      puVar5 = local_24;
+      QString::arg((QString *)&local_54,(int)&local_4c,(QChar *)&local_50);
+      local_58 = 0x14000;
+      MMessageBox::MMessageBox
+                ((MMessageBox *)aMStack_74,&local_48,(QString *)&local_54,&local_58,puVar5);
+      MDialog::exec(aMStack_74);
+      iVar4 = MDialog::result();
+      if (iVar4 == 0x400) {
+        ConnUi::BluetoothDevice::setBlocked(SUB41(*(this + 0x28),0));
+      }
+      MMessageBox::~MMessageBox((MMessageBox *)aMStack_74);
+    }
+  }
+  else {
+    iVar2 = ConnUi::BluetoothPairingProcess::isPairing();
+    if (iVar2 == 0) {
+      local_40 = QString("x-nokia.bluetooth");
+      local_44 = *(Data **)@QString::shared_null;
+      local_38 = local_44;
+      qtTrId(&local_3c,"qtn_conn_bt_pair_fail_too_little_time");
+      ConnUi::SimpleNotification::show
+                ((QString *)&local_40,(QString *)&local_38,(QString *)&local_3c,(QString *)&local_44
+                );
+    }
+    else {
+      local_30 = QString("x-nokia.bluetooth");
+      local_34 = *(Data **)@QString::shared_null;
+      local_28 = local_34;
+      qtTrId(&local_2c,"qtn_conn_bt_pairing_ongoing");
+      ConnUi::SimpleNotification::show
+                ((QString *)&local_30,(QString *)&local_28,(QString *)&local_2c,(QString *)&local_34
+                );
+    }
+  }
+  return;
+}
+

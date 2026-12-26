@@ -1,0 +1,203 @@
+// ===== 00037cd4 ConnUi::NfcAdapter::metaObject() const
+
+/* ConnUi::NfcAdapter::metaObject() const */
+
+int __thiscall ConnUi::NfcAdapter::ConnUi__NfcAdapter__metaObject(NfcAdapter *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(41388 + 0x37cec + @ConnUi::NfcAdapter::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00037d14 ConnUi::NfcAdapter::handoverFailed(QString const&)
+
+/* ConnUi::NfcAdapter::handoverFailed(QString const&) */
+
+void __thiscall
+ConnUi::NfcAdapter::ConnUi__NfcAdapter__handoverFailed(NfcAdapter *this,QString *param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(41316 + 0x37d34 + @ConnUi::NfcAdapter::staticMetaObject),6,&local_10);
+  return;
+}
+
+// ===== 00037d58 ConnUi::NfcAdapter::handoverCompleted(QString const&, QVariant const&)
+
+/* ConnUi::NfcAdapter::handoverCompleted(QString const&, QVariant const&) */
+
+void __thiscall
+ConnUi::NfcAdapter::ConnUi__NfcAdapter__handoverCompleted
+          (NfcAdapter *this,QString *param_1,QVariant *param_2)
+
+{
+  
+  local_14 = (void *)0x0;
+  local_10 = param_1;
+  local_c = param_2;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(41248 + 0x37d78 + @ConnUi::NfcAdapter::staticMetaObject),5,&local_14);
+  return;
+}
+
+// ===== 00037da0 ConnUi::NfcAdapter::handoverCarrierSelected(QString const&)
+
+/* ConnUi::NfcAdapter::handoverCarrierSelected(QString const&) */
+
+void __thiscall
+ConnUi::NfcAdapter::ConnUi__NfcAdapter__handoverCarrierSelected(NfcAdapter *this,QString *param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(41176 + 0x37dc0 + @ConnUi::NfcAdapter::staticMetaObject),4,&local_10);
+  return;
+}
+
+// ===== 00037de4 ConnUi::NfcAdapter::handoverStarted()
+
+/* ConnUi::NfcAdapter::handoverStarted() */
+
+void __thiscall ConnUi::NfcAdapter::ConnUi__NfcAdapter__handoverStarted(NfcAdapter *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(41116 + 0x37dfc + @ConnUi::NfcAdapter::staticMetaObject),3,(void **)0x0
+            );
+  return;
+}
+
+// ===== 00037e18 ConnUi::NfcAdapter::adapterValid()
+
+/* ConnUi::NfcAdapter::adapterValid() */
+
+void __thiscall ConnUi::NfcAdapter::ConnUi__NfcAdapter__adapterValid(NfcAdapter *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(41064 + 0x37e30 + @ConnUi::NfcAdapter::staticMetaObject),2,(void **)0x0
+            );
+  return;
+}
+
+// ===== 00037e4c ConnUi::NfcAdapter::adapterInvalid()
+
+/* ConnUi::NfcAdapter::adapterInvalid() */
+
+void __thiscall ConnUi::NfcAdapter::ConnUi__NfcAdapter__adapterInvalid(NfcAdapter *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(41012 + 0x37e64 + @ConnUi::NfcAdapter::staticMetaObject),1,(void **)0x0
+            );
+  return;
+}
+
+// ===== 00037e80 ConnUi::NfcAdapter::propertyChanged(QString const&)
+
+/* ConnUi::NfcAdapter::propertyChanged(QString const&) */
+
+void __thiscall
+ConnUi::NfcAdapter::ConnUi__NfcAdapter__propertyChanged(NfcAdapter *this,QString *param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(40952 + 0x37ea0 + @ConnUi::NfcAdapter::staticMetaObject),0,&local_10);
+  return;
+}
+
+// ===== 00037ec4 ConnUi::NfcAdapter::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::NfcAdapter::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::NfcAdapter::ConnUi__NfcAdapter__qt_metacall
+          (NfcAdapter *this,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar2 = QObject::qt_metacall();
+  if (iVar2 < 0) {
+    return iVar2;
+  }
+  if (param_2 == 0) {
+    switch(iVar2) {
+    case 0:
+      ConnUi__NfcAdapter__propertyChanged(this,(QString *)param_4[1]);
+      break;
+    case 1:
+      ConnUi__NfcAdapter__adapterInvalid(this);
+      break;
+    case 2:
+      ConnUi__NfcAdapter__adapterValid(this);
+      break;
+    case 3:
+      ConnUi__NfcAdapter__handoverStarted(this);
+      break;
+    case 4:
+      ConnUi__NfcAdapter__handoverCarrierSelected(this,(QString *)param_4[1]);
+      break;
+    case 5:
+      ConnUi__NfcAdapter__handoverCompleted(this,(QString *)param_4[1],(QVariant *)param_4[2]);
+      break;
+    case 6:
+      ConnUi__NfcAdapter__handoverFailed(this,(QString *)param_4[1]);
+      break;
+    case 7:
+      ConnUi__NfcAdapter__requestHandover(this,(QString *)param_4[1],(QString *)param_4[2]);
+      break;
+    case 8:
+      ConnUi__NfcAdapter__cancelHandoverRequest(this,(QString *)param_4[1]);
+    }
+    return iVar2 + -9;
+  }
+  if (param_2 == 1) {
+    puVar3 = (undefined1 *)*param_4;
+    if (iVar2 == 0) {
+      uVar1 = ConnUi__NfcAdapter__isPowered(this);
+      *puVar3 = uVar1;
+    }
+  }
+  else if (param_2 == 2) {
+    if (iVar2 == 0) {
+      ConnUi__NfcAdapter__setPowered(this,*(bool *)*param_4);
+    }
+  }
+  else if ((((param_2 != 3) && (param_2 != 4)) && (param_2 != 5)) &&
+          (((param_2 != 6 && (param_2 != 7)) && (param_2 != 8)))) {
+    return iVar2;
+  }
+  return iVar2 + -1;
+}
+
+// ===== 00038054 ConnUi::NfcAdapter::qt_metacast(char const*)
+
+/* ConnUi::NfcAdapter::qt_metacast(char const*) */
+
+void __thiscall ConnUi::NfcAdapter::ConnUi__NfcAdapter__qt_metacast(NfcAdapter *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(40492 + 0x3806c + "ConnUi::NfcAdapter"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00042750)(this,param_1);
+  return;
+}
+

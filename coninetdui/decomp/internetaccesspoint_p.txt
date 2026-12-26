@@ -1,0 +1,1392 @@
+// ===== 4e0afcc4 ConnUi::InternetAccessPointPrivate::deleteConfiguration()
+
+/* ConnUi::InternetAccessPointPrivate::deleteConfiguration() */
+
+undefined4 __thiscall
+ConnUi::InternetAccessPointPrivate::ConnUi__InternetAccessPointPrivate__deleteConfiguration
+          (InternetAccessPointPrivate *this)
+
+{
+  if (*(int *)(this + 0x18) == 0) {
+    return 0;
+  }
+  ConnUi::ConnectivitySettings::remove();
+  return 1;
+}
+
+// ===== 4e0afce4 ConnUi::InternetAccessPointPrivate::setProperty(QString const&, QVariant const&)
+
+/* ConnUi::InternetAccessPointPrivate::setProperty(QString const&, QVariant const&) */
+
+void __thiscall
+ConnUi::InternetAccessPointPrivate::ConnUi__InternetAccessPointPrivate__setProperty
+          (InternetAccessPointPrivate *this,QString *param_1,QVariant *param_2)
+
+{
+  
+  if (*(int *)(this + 0x18) != 0) {
+    ConnUi::ConnectivitySettings::get(aQStack_30);
+    if (((local_28 & 0x3fffffff) == 0) ||
+       (iVar1 = QVariant::cmp((QVariant *)aQStack_30), iVar1 == 0)) {
+      uVar2 = *(this + 0x18);
+      QVariant::QVariant(aQStack_40,param_2);
+      ConnUi::ConnectivitySettings::set(uVar2,param_1,aQStack_40);
+      QVariant::~QVariant(aQStack_40);
+    }
+    QVariant::~QVariant((QVariant *)aQStack_30);
+  }
+  return;
+}
+
+// ===== 4e0afd7c ConnUi::InternetAccessPointPrivate::id() const
+
+/* ConnUi::InternetAccessPointPrivate::id() const */
+
+void ConnUi::InternetAccessPointPrivate::ConnUi__InternetAccessPointPrivate__id(void)
+
+{
+  
+  iVar4 = 0x202d8 + 0x4e0afd98;
+  if (*(int *)(in_r1 + 0x18) == 0) {
+    if (*(int *)(*(int *)(in_r1 + 8) + 0xc) - *(int *)(*(int *)(in_r1 + 8) + 8) == 6) {
+      QVariant::toString();
+      iVar5 = *(int *)(local_1c + 8);
+      if (iVar5 != 0) {
+        QVariant::toString();
+        return;
+      }
+    }
+    piVar2 = *(int **)@QString::shared_null;
+    *in_r0 = piVar2;
+  }
+  else {
+    piVar2 = *(int **)(in_r1 + 0x14);
+    *in_r0 = piVar2;
+  }
+  return;
+}
+
+// ===== 4e0afe70 ConnUi::InternetAccessPointPrivate::properties() const
+
+/* ConnUi::InternetAccessPointPrivate::properties() const */
+
+QMap<QString,QVariant> *
+ConnUi::InternetAccessPointPrivate::ConnUi__InternetAccessPointPrivate__properties(void)
+
+{
+  QMap<QString,QVariant> *in_r0;
+  
+  local_2c[0] = *(QMapData **)(0x201e4 + 0x4e0afe8c + @QMapData::shared_null);
+  pQVar5 = local_2c[0] + 0x34;
+  if (*(int *)(in_r1 + 0x18) == 0) {
+    *(QMapData **)in_r0 = local_2c[0];
+  }
+  else {
+    ConnUi::ConnectivitySettings::getAllKeys();
+    local_44 = local_30;
+    if (((byte)local_30[0x10] & 1) == 0) {
+      pDVar8 = local_30 + *(int *)(local_30 + 8) * 4 + 0x14;
+      pDVar4 = (Data *)QListData::detach((int)&local_44);
+      iVar3 = *(int *)(local_44 + 8);
+      pDVar14 = local_44 + iVar3 * 4 + 0x14;
+      pDVar9 = local_44 + *(int *)(local_44 + 0xc) * 4 + 0x14;
+      if (pDVar14 != pDVar9) {
+        if (pDVar14 != (Data *)0x0) {
+          piVar7 = *(int **)pDVar8;
+          *(int **)pDVar14 = piVar7;
+        }
+        pDVar6 = local_44 + iVar3 * 4 + 0x18;
+        iVar3 = 4;
+        if (pDVar9 != pDVar6) {
+          if (-1 < (int)(pDVar9 + (-4 - (int)pDVar14)) * 0x20000000) goto LAB_4e0b02cc;
+          while( true ) {
+            if (pDVar6 != (Data *)0x0) {
+              piVar7 = *(int **)(pDVar8 + iVar3);
+              *(int **)(pDVar14 + iVar3) = piVar7;
+            }
+            pDVar6 = pDVar6 + 4;
+            iVar3 = iVar3 + 4;
+            if (pDVar9 == pDVar6) break;
+LAB_4e0b02cc:
+            if (pDVar6 != (Data *)0x0) {
+              piVar7 = *(int **)(pDVar8 + iVar3);
+              *(int **)(pDVar14 + iVar3) = piVar7;
+            }
+            pDVar6 = pDVar6 + 4;
+            iVar3 = iVar3 + 4;
+          }
+        }
+      }
+      if (iVar3 + -1 == 0) {
+        QList<QString>::QList_QString___free((QList<QString> *)&local_44,pDVar4);
+      }
+    }
+    local_40 = 0;
+    local_3c = local_44 + *(int *)(local_44 + 8) * 4 + 0x14;
+    local_38 = local_44 + *(int *)(local_44 + 0xc) * 4 + 0x14;
+    if (local_3c != local_38) {
+      do {
+        local_40 = 0;
+        local_34 = *(Data **)local_3c;
+        if (*(Node **)(local_2c[0] + 0x34) != (Node *)0x1) {
+          QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+                    ((QMap<QString,QVariant> *)local_2c);
+        }
+        pNVar11 = *(Node **)(local_2c[0] + 0x38);
+        pQVar5 = local_2c[0];
+        if ((int)pNVar11 < 0) {
+LAB_4e0b0020:
+          local_60 = 0x80000000;
+          local_68[0] = 0;
+          iVar3 = QMapData::node_create((Node **)pQVar5,(int)auStack_98,0x1c);
+          if (iVar3 != 0x1c) {
+            *(Data **)(iVar3 + -0x1c) = local_34;
+          }
+          this = (QVariant *)(iVar3 + -0x14);
+          if (this != (QVariant *)0x0) {
+            QVariant::QVariant(this,(QVariant *)local_68);
+          }
+          QVariant::~QVariant((QVariant *)local_68);
+        }
+        else {
+          iVar3 = (int)pNVar11 << 2;
+          pQVar12 = local_2c[0];
+          iVar13 = iVar3;
+          do {
+            pQVar5 = *(QMapData **)(pQVar12 + iVar3 + 4);
+            if (pQVar5 != local_2c[0]) {
+              do {
+                pQVar10 = pQVar5;
+                iVar2 = QString::operator<((QString *)(pQVar10 + -0x1c),(QString *)&local_34);
+                pQVar5 = pQVar10;
+                if (iVar2 == 0) break;
+                pQVar5 = *(QMapData **)(pQVar10 + iVar3 + 4);
+                pQVar12 = pQVar10;
+              } while (pQVar5 != local_2c[0]);
+            }
+            pNVar11 = pNVar11 + -1;
+            *(QMapData **)((int)auStack_98 + iVar13) = pQVar12;
+            iVar3 = (int)pNVar11 * 4;
+            iVar13 = iVar13 + -4;
+          } while (-1 < (int)pNVar11);
+          if (local_2c[0] == pQVar5) goto LAB_4e0b0020;
+          iVar3 = QString::operator<((QString *)&local_34,(QString *)(pQVar5 + -0x1c));
+          if (iVar3 != 0) {
+            pQVar5 = local_2c[0];
+            goto LAB_4e0b0020;
+          }
+          if (local_2c[0] == pQVar5) goto LAB_4e0b0020;
+          this = (QVariant *)(pQVar5 + -0x14);
+        }
+        ConnUi::ConnectivitySettings::get(aQStack_58);
+        QVariant::operator=(this,(QVariant *)aQStack_58);
+        QVariant::~QVariant((QVariant *)aQStack_58);
+        local_40 = local_40 + -1;
+        local_40 = local_40 + 1;
+        local_3c = local_3c + 4;
+      } while ((local_40 == 0) && (local_3c != local_38));
+    }
+    if (local_44 != (Data *)0x0) {
+      if (iVar3 + -1 == 0) {
+        QList<QString>::QList_QString___free((QList<QString> *)&local_44,local_44);
+      }
+    }
+    pQVar5 = local_2c[0] + 0x34;
+    *(QMapData **)in_r0 = local_2c[0];
+    if (((*(byte *)(*(int *)in_r0 + 0x44) & 2) == 0) && (*(int *)(*(int *)in_r0 + 0x34) != 1)) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper(in_r0);
+    }
+    if (local_30 != (Data *)0x0) {
+      if (iVar3 + -1 == 0) {
+        QList<QString>::QList_QString___free((QList<QString> *)&local_30,local_30);
+      }
+    }
+    if (local_2c[0] != (QMapData *)0x0) {
+      pQVar5 = local_2c[0] + 0x34;
+      if (iVar3 + -1 == 0) {
+        QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                  ((QMap<QString,QVariant> *)local_2c,local_2c[0]);
+      }
+    }
+  }
+  return in_r0;
+}
+
+// ===== 4e0b0374 ConnUi::InternetAccessPointPrivate::connect()
+
+/* ConnUi::InternetAccessPointPrivate::connect() */
+
+void __thiscall
+ConnUi::InternetAccessPointPrivate::ConnUi__InternetAccessPointPrivate__connect
+          (InternetAccessPointPrivate *this)
+
+{
+  
+  iVar3 = 0x1fce4 + 0x4e0b038c;
+  pcVar4 = "com.nokia.icd2";
+  local_2c[0] = (Data *)QString::fromAscii_helper(pcVar4,-1);
+  local_30 = QString("/com/nokia/icd2");
+  local_34 = (Data *)QString::fromAscii_helper(pcVar4,-1);
+  this_00 = operator_new(0xc);
+  ConnUi::DBusDispatcher::DBusDispatcher
+            (this_00,(QString *)local_2c,(QString *)&local_30,(QString *)&local_34,(QObject *)0x0);
+  local_38 = *(int **)@QListData::shared_null;
+  QVariant::QVariant(aQStack_50,(QList *)(this + 8));
+  iVar2 = "connect_req";
+  QList<QVariant>::QList_QVariant___append((QList<QVariant> *)&local_38,aQStack_50);
+  QVariant::~QVariant(aQStack_50);
+  local_40 = (Data *)QString::fromAscii_helper((iVar3 + iVar2),-1);
+  QVariant::QVariant(aQStack_70,0x8000);
+  QVariant::QVariant(aQStack_60,(QList *)&local_38);
+  local_78 = 0x80000000;
+  local_88 = 0x80000000;
+  local_d0[0] = 0;
+  local_98 = 0x80000000;
+  local_a8 = 0x80000000;
+  local_b8 = 0x80000000;
+  local_80[0] = 0;
+  local_90[0] = 0;
+  local_a0[0] = 0;
+  local_b0[0] = 0;
+  local_c0[0] = 0;
+  local_c8 = 0x80000000;
+  ConnUi::DBusDispatcher::call
+            (aQStack_3c,(QVariant *)this_00,(QVariant *)&local_40,aQStack_70,aQStack_60,
+             (QVariant *)local_80,(QVariant *)local_90,(QVariant *)local_a0,(QVariant *)local_b0);
+  QVariant::~QVariant((QVariant *)local_d0);
+  QVariant::~QVariant((QVariant *)local_c0);
+  QVariant::~QVariant((QVariant *)local_b0);
+  QVariant::~QVariant((QVariant *)local_a0);
+  QVariant::~QVariant((QVariant *)local_90);
+  QVariant::~QVariant((QVariant *)local_80);
+  QVariant::~QVariant(aQStack_60);
+  QVariant::~QVariant(aQStack_70);
+  QObject::deleteLater();
+  QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)aQStack_3c);
+  QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)&local_38);
+  return;
+}
+
+// ===== 4e0b06f4 ConnUi::InternetAccessPointPrivate::~InternetAccessPointPrivate()
+
+/* ConnUi::InternetAccessPointPrivate::~InternetAccessPointPrivate() */
+
+InternetAccessPointPrivate * __thiscall
+ConnUi::InternetAccessPointPrivate::ConnUi__InternetAccessPointPrivate__D_InternetAccessPointPrivate
+          (InternetAccessPointPrivate *this)
+
+{
+  
+  *(int *)this = *(int *)(0x1f964 + 0x4e0b070c + @vtable for ConnUi::InternetAccessPointPrivate) + 8;
+  if (this[0x1c] != (InternetAccessPointPrivate)0x0) {
+    if (*(int **)(this + 0x18) != (int *)0x0) {
+      (**(code **)(**(int **)(this + 0x18) + 0x10))();
+    }
+    *(this + 0x18) = 0;
+  }
+  piVar3 = *(int **)(this + 0x14);
+  piVar3 = (int *)(*(int *)(this + 0x10) + 8);
+  if (*(int *)(this + 0xc) != 0) {
+    piVar3 = (int *)(*(int *)(this + 0xc) + 0x34);
+    if (iVar2 + -1 == 0) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                ((QMap<QString,QVariant> *)(this + 0xc),*(QMapData **)(this + 0xc));
+    }
+  }
+  QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)(this + 8));
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4e0b07fc ConnUi::InternetAccessPointPrivate::~InternetAccessPointPrivate()
+
+/* ConnUi::InternetAccessPointPrivate::~InternetAccessPointPrivate() */
+
+InternetAccessPointPrivate * __thiscall
+ConnUi::InternetAccessPointPrivate::ConnUi__InternetAccessPointPrivate__D_InternetAccessPointPrivate
+          (InternetAccessPointPrivate *this)
+
+{
+  
+  *(int *)this = *(int *)(0x1f85c + 0x4e0b0814 + @vtable for ConnUi::InternetAccessPointPrivate) + 8;
+  if (this[0x1c] != (InternetAccessPointPrivate)0x0) {
+    if (*(int **)(this + 0x18) != (int *)0x0) {
+      (**(code **)(**(int **)(this + 0x18) + 0x10))();
+    }
+    *(this + 0x18) = 0;
+  }
+  piVar3 = *(int **)(this + 0x14);
+  piVar3 = (int *)(*(int *)(this + 0x10) + 8);
+  if (*(int *)(this + 0xc) != 0) {
+    piVar3 = (int *)(*(int *)(this + 0xc) + 0x34);
+    if (iVar2 + -1 == 0) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                ((QMap<QString,QVariant> *)(this + 0xc),*(QMapData **)(this + 0xc));
+    }
+  }
+  QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)(this + 8));
+  return this;
+}
+
+// ===== 4e0b08fc ConnUi::InternetAccessPointPrivate::~InternetAccessPointPrivate()
+
+/* ConnUi::InternetAccessPointPrivate::~InternetAccessPointPrivate() */
+
+InternetAccessPointPrivate * __thiscall
+ConnUi::InternetAccessPointPrivate::ConnUi__InternetAccessPointPrivate__D_InternetAccessPointPrivate
+          (InternetAccessPointPrivate *this)
+
+{
+  
+  *(int *)this = *(int *)(0x1f75c + 0x4e0b0914 + @vtable for ConnUi::InternetAccessPointPrivate) + 8;
+  if (this[0x1c] != (InternetAccessPointPrivate)0x0) {
+    if (*(int **)(this + 0x18) != (int *)0x0) {
+      (**(code **)(**(int **)(this + 0x18) + 0x10))();
+    }
+    *(this + 0x18) = 0;
+  }
+  piVar3 = *(int **)(this + 0x14);
+  piVar3 = (int *)(*(int *)(this + 0x10) + 8);
+  if (*(int *)(this + 0xc) != 0) {
+    piVar3 = (int *)(*(int *)(this + 0xc) + 0x34);
+    if (iVar2 + -1 == 0) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                ((QMap<QString,QVariant> *)(this + 0xc),*(QMapData **)(this + 0xc));
+    }
+  }
+  QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)(this + 8));
+  return this;
+}
+
+// ===== 4e0b09fc ConnUi::InternetAccessPointPrivate::disconnect()
+
+/* ConnUi::InternetAccessPointPrivate::disconnect() */
+
+void __thiscall
+ConnUi::InternetAccessPointPrivate::ConnUi__InternetAccessPointPrivate__disconnect
+          (InternetAccessPointPrivate *this)
+
+{
+  QList<QVariant> *this_01;
+  
+  iVar8 = "/com/nokia/icd2";
+  iVar6 = 0x1f654 + 0x4e0b0a1c;
+  if (5 < *(int *)(*(int *)(this + 8) + 0xc) - *(int *)(*(int *)(this + 8) + 8)) {
+    pcVar9 = "com.nokia.icd2";
+    local_2c[0] = (Data *)QString::fromAscii_helper(pcVar9,-1);
+    local_30 = (Data *)QString::fromAscii_helper((iVar6 + iVar8),-1);
+    local_34 = (Data *)QString::fromAscii_helper(pcVar9,-1);
+    this_00 = operator_new(0xc);
+    ConnUi::DBusDispatcher::DBusDispatcher
+              (this_00,(QString *)local_2c,(QString *)&local_30,(QString *)&local_34,(QObject *)0x0)
+    ;
+    this_01 = (QList<QVariant> *)(this + 8);
+    local_3c = QString("disconnect_req");
+    QVariant::QVariant(aQStack_50,0x8000);
+    piVar3 = *(int **)(this + 8);
+    if (*piVar3 != 1) {
+      QList<QVariant>::QList_QVariant___detach_helper(this_01);
+      piVar3 = *(int **)(this + 8);
+    }
+    piVar5 = *(int **)(this + 8);
+    iVar8 = piVar5[2];
+    pQVar10 = (QVariant *)piVar5[iVar8 + 5];
+    if (*piVar3 != 1) {
+      QList<QVariant>::QList_QVariant___detach_helper(this_01);
+      piVar3 = *(int **)(this + 8);
+      iVar8 = piVar3[2];
+      piVar5 = piVar3;
+    }
+    pQVar11 = (QVariant *)piVar5[iVar8 + 6];
+    if (*piVar3 != 1) {
+      QList<QVariant>::QList_QVariant___detach_helper(this_01);
+      piVar3 = *(int **)(this + 8);
+      iVar8 = piVar3[2];
+      piVar5 = piVar3;
+    }
+    pQVar7 = (QVariant *)piVar5[iVar8 + 7];
+    if (*piVar3 != 1) {
+      QList<QVariant>::QList_QVariant___detach_helper(this_01);
+      piVar3 = *(int **)(this + 8);
+      iVar8 = piVar3[2];
+      piVar5 = piVar3;
+    }
+    pQVar2 = (QVariant *)piVar5[iVar8 + 8];
+    if (*piVar3 != 1) {
+      QList<QVariant>::QList_QVariant___detach_helper(this_01);
+      piVar3 = *(int **)(this + 8);
+      iVar8 = piVar3[2];
+      piVar5 = piVar3;
+    }
+    pQVar4 = (QVariant *)piVar5[iVar8 + 9];
+    if (*piVar3 != 1) {
+      QList<QVariant>::QList_QVariant___detach_helper(this_01);
+    }
+    local_60[0] = 0;
+    local_58 = 0x80000000;
+    ConnUi::DBusDispatcher::call
+              (aQStack_38,(QVariant *)this_00,(QVariant *)&local_3c,aQStack_50,pQVar10,pQVar11,
+               pQVar7,pQVar2,pQVar4);
+    QVariant::~QVariant((QVariant *)local_60);
+    QVariant::~QVariant(aQStack_50);
+    QObject::deleteLater();
+    QList<QVariant>::QList_QVariant___D_QList((QList<QVariant> *)aQStack_38);
+  }
+  return;
+}
+
+// ===== 4e0b0cf0 ConnUi::InternetAccessPointPrivate::operator==(ConnUi::InternetAccessPointPrivate const&) const
+
+/* ConnUi::InternetAccessPointPrivate::TEMPNAMEPLACEHOLDERVALUE(ConnUi::InternetAccessPointPrivate
+   const&) const */
+
+undefined4 __thiscall
+ConnUi::InternetAccessPointPrivate::
+ConnUi__InternetAccessPointPrivate__operator___ConnUi__InternetAccessPointPrivate_const___const
+          (InternetAccessPointPrivate *this,InternetAccessPointPrivate *param_1)
+
+{
+  
+  ConnUi__InternetAccessPointPrivate__id();
+  ConnUi__InternetAccessPointPrivate__id();
+  iVar3 = QString::operator==((QString *)local_24,(QString *)&local_28);
+  if (iVar3 != 0) {
+    return 1;
+  }
+  if ((this[4] == (InternetAccessPointPrivate)0x0) ||
+     (param_1[4] == (InternetAccessPointPrivate)0x0)) {
+    bVar1 = false;
+    bVar6 = false;
+  }
+  else {
+    QVariant::toString();
+    if (*(int *)(local_2c + 8) == 0) {
+      bVar1 = false;
+      bVar6 = true;
+    }
+    else {
+      QVariant::toString();
+      if (*(int *)(local_30 + 8) != 0) {
+        QVariant::toString();
+        QVariant::toString();
+        iVar3 = QString::operator==((QString *)&local_34,(QString *)&local_38);
+        if (iVar3 == 0) {
+          uVar5 = 0;
+        }
+        else {
+          QVariant::toString();
+          QVariant::toString();
+          uVar5 = QString::operator==((QString *)&local_3c,(QString *)&local_40);
+        }
+        bVar6 = true;
+        bVar1 = true;
+        goto LAB_4e0b0db4;
+      }
+      bVar1 = true;
+      bVar6 = bVar1;
+    }
+  }
+  uVar5 = 0;
+LAB_4e0b0db4:
+  if (bVar1) {
+  }
+  if (bVar6) {
+  }
+  return uVar5;
+}
+
+// ===== 4e0b0fd4 ConnUi::InternetAccessPointPrivate::InternetAccessPointPrivate(ConnUi::InternetAccessPointPrivate const&)
+
+/* ConnUi::InternetAccessPointPrivate::InternetAccessPointPrivate(ConnUi::InternetAccessPointPrivate
+   const&) */
+
+InternetAccessPointPrivate * __thiscall
+ConnUi::InternetAccessPointPrivate::ConnUi__InternetAccessPointPrivate__InternetAccessPointPrivate
+          (InternetAccessPointPrivate *this,InternetAccessPointPrivate *param_1)
+
+{
+  
+  iVar10 = 0x1f080 + 0x4e0b0ff0;
+  piVar3 = *(int **)@QListData::shared_null;
+  iVar8 = *(int *)@vtable for ConnUi::InternetAccessPointPrivate;
+  *(int **)(this + 8) = piVar3;
+  *(int *)this = iVar8 + 8;
+  piVar3 = (int *)(*(int *)@QMapData::shared_null + 0x34);
+  *(int *)(this + 0xc) = *(int *)@QMapData::shared_null;
+  piVar3 = (int *)(*(int *)@QHashData::shared_null + 8);
+  *(int *)(this + 0x10) = *(int *)@QHashData::shared_null;
+  piVar3 = *(int **)@QString::shared_null;
+  this_00 = (QString *)(this + 0x14);
+  *(int **)this_00 = piVar3;
+  QString::operator=(this_00,(QString *)(param_1 + 0x14));
+  pCVar4 = operator_new(0xc);
+  ConnUi::ConnectivitySettings::ConnectivitySettings(pCVar4,3,this_00);
+  piVar3 = *(int **)(param_1 + 8);
+  *(ConnectivitySettings **)(this + 0x18) = pCVar4;
+  if (*(int **)(this + 8) != piVar3) {
+    piVar9 = *(int **)(this + 8);
+    if (iVar8 + -1 == 0) {
+      QList<QVariant>::QList_QVariant___free((QList<QVariant> *)(this + 8),*(Data **)(this + 8));
+    }
+    *(int **)(this + 8) = piVar3;
+    if ((*(byte *)(piVar3 + 4) & 1) == 0) {
+      QList<QVariant>::QList_QVariant___detach_helper((QList<QVariant> *)(this + 8));
+    }
+  }
+  iVar8 = *(int *)(param_1 + 0xc);
+  if (*(int *)(this + 0xc) != iVar8) {
+    piVar3 = (int *)(iVar8 + 0x34);
+    piVar3 = (int *)(*(int *)(this + 0xc) + 0x34);
+    if (iVar5 + -1 == 0) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                ((QMap<QString,QVariant> *)(this + 0xc),*(QMapData **)(this + 0xc));
+    }
+    *(int *)(this + 0xc) = iVar8;
+    if ((*(byte *)(iVar8 + 0x44) & 2) == 0) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+                ((QMap<QString,QVariant> *)(this + 0xc));
+    }
+  }
+  p_Var11 = *(_func_void_Node_ptr_void_ptr **)(param_1 + 0x10);
+  if (*(_func_void_Node_ptr_void_ptr **)(this + 0x10) != p_Var11) {
+    pcVar6 = p_Var11 + 8;
+    piVar3 = (int *)(*(int *)(this + 0x10) + 8);
+    *(_func_void_Node_ptr_void_ptr **)(this + 0x10) = p_Var11;
+    if (((byte)p_Var11[0x1c] & 1) == 0) {
+      uVar7 = QHashData::detach_helper2
+                        (p_Var11,*(_func_void_Node_ptr **)(@QHash<QString, QString>::duplicateNode(QHashData::Node*, void*)),
+                         *(int *)(@QHash<QString, QString>::deleteNode2(QHashData::Node*)),0x10);
+      piVar3 = (int *)(*(int *)(this + 0x10) + 8);
+      *(this + 0x10) = uVar7;
+    }
+  }
+  IVar1 = param_1[4];
+  this[0x1c] = (InternetAccessPointPrivate)0x1;
+  this[4] = IVar1;
+  return this;
+}
+
+// ===== 4e0b12ac ConnUi::InternetAccessPointPrivate::InternetAccessPointPrivate(ConnUi::InternetAccessPointPrivate const&)
+
+/* ConnUi::InternetAccessPointPrivate::InternetAccessPointPrivate(ConnUi::InternetAccessPointPrivate
+   const&) */
+
+InternetAccessPointPrivate * __thiscall
+ConnUi::InternetAccessPointPrivate::ConnUi__InternetAccessPointPrivate__InternetAccessPointPrivate
+          (InternetAccessPointPrivate *this,InternetAccessPointPrivate *param_1)
+
+{
+  
+  iVar10 = 0x1eda8 + 0x4e0b12c8;
+  piVar3 = *(int **)@QListData::shared_null;
+  iVar8 = *(int *)@vtable for ConnUi::InternetAccessPointPrivate;
+  *(int **)(this + 8) = piVar3;
+  *(int *)this = iVar8 + 8;
+  piVar3 = (int *)(*(int *)@QMapData::shared_null + 0x34);
+  *(int *)(this + 0xc) = *(int *)@QMapData::shared_null;
+  piVar3 = (int *)(*(int *)@QHashData::shared_null + 8);
+  *(int *)(this + 0x10) = *(int *)@QHashData::shared_null;
+  piVar3 = *(int **)@QString::shared_null;
+  this_00 = (QString *)(this + 0x14);
+  *(int **)this_00 = piVar3;
+  QString::operator=(this_00,(QString *)(param_1 + 0x14));
+  pCVar4 = operator_new(0xc);
+  ConnUi::ConnectivitySettings::ConnectivitySettings(pCVar4,3,this_00);
+  piVar3 = *(int **)(param_1 + 8);
+  *(ConnectivitySettings **)(this + 0x18) = pCVar4;
+  if (*(int **)(this + 8) != piVar3) {
+    piVar9 = *(int **)(this + 8);
+    if (iVar8 + -1 == 0) {
+      QList<QVariant>::QList_QVariant___free((QList<QVariant> *)(this + 8),*(Data **)(this + 8));
+    }
+    *(int **)(this + 8) = piVar3;
+    if ((*(byte *)(piVar3 + 4) & 1) == 0) {
+      QList<QVariant>::QList_QVariant___detach_helper((QList<QVariant> *)(this + 8));
+    }
+  }
+  iVar8 = *(int *)(param_1 + 0xc);
+  if (*(int *)(this + 0xc) != iVar8) {
+    piVar3 = (int *)(iVar8 + 0x34);
+    piVar3 = (int *)(*(int *)(this + 0xc) + 0x34);
+    if (iVar5 + -1 == 0) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                ((QMap<QString,QVariant> *)(this + 0xc),*(QMapData **)(this + 0xc));
+    }
+    *(int *)(this + 0xc) = iVar8;
+    if ((*(byte *)(iVar8 + 0x44) & 2) == 0) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+                ((QMap<QString,QVariant> *)(this + 0xc));
+    }
+  }
+  p_Var11 = *(_func_void_Node_ptr_void_ptr **)(param_1 + 0x10);
+  if (*(_func_void_Node_ptr_void_ptr **)(this + 0x10) != p_Var11) {
+    pcVar6 = p_Var11 + 8;
+    piVar3 = (int *)(*(int *)(this + 0x10) + 8);
+    *(_func_void_Node_ptr_void_ptr **)(this + 0x10) = p_Var11;
+    if (((byte)p_Var11[0x1c] & 1) == 0) {
+      uVar7 = QHashData::detach_helper2
+                        (p_Var11,*(_func_void_Node_ptr **)(@QHash<QString, QString>::duplicateNode(QHashData::Node*, void*)),
+                         *(int *)(@QHash<QString, QString>::deleteNode2(QHashData::Node*)),0x10);
+      piVar3 = (int *)(*(int *)(this + 0x10) + 8);
+      *(this + 0x10) = uVar7;
+    }
+  }
+  IVar1 = param_1[4];
+  this[0x1c] = (InternetAccessPointPrivate)0x1;
+  this[4] = IVar1;
+  return this;
+}
+
+// ===== 4e0b1584 ConnUi::InternetAccessPointPrivate::InternetAccessPointPrivate(QList<QVariant> const&)
+
+/* ConnUi::InternetAccessPointPrivate::InternetAccessPointPrivate(QList<QVariant> const&) */
+
+InternetAccessPointPrivate * __thiscall
+ConnUi::InternetAccessPointPrivate::ConnUi__InternetAccessPointPrivate__InternetAccessPointPrivate
+          (InternetAccessPointPrivate *this,QList *param_1)
+
+{
+  
+  iVar5 = 0x1ead0 + 0x4e0b15a0;
+  piVar8 = *(int **)@QListData::shared_null;
+  iVar6 = *(int *)@vtable for ConnUi::InternetAccessPointPrivate;
+  *(int **)(this + 8) = piVar8;
+  *(int *)this = iVar6 + 8;
+  piVar8 = (int *)(*(int *)@QMapData::shared_null + 0x34);
+  *(int *)(this + 0xc) = *(int *)@QMapData::shared_null;
+  piVar8 = (int *)(*(int *)@QHashData::shared_null + 8);
+  *(int *)(this + 0x10) = *(int *)@QHashData::shared_null;
+  piVar8 = *(int **)@QString::shared_null;
+  *(int **)(this + 0x14) = piVar8;
+  QVariant::toString();
+  uVar2 = QVariant::toUInt(*(bool **)(*(int *)param_1 + *(int *)(*(int *)param_1 + 8) * 4 + 0x24));
+  QVariant::toByteArray();
+  QString::fromUtf8(&local_34,local_30[3]);
+  this[4] = (InternetAccessPointPrivate)0x1;
+  this[0x1c] = (InternetAccessPointPrivate)0x1;
+  if ((uVar2 & 0x1000000) != 0) {
+    QString::operator=((QString *)(this + 0x14),(QString *)&local_34);
+    pCVar3 = operator_new(0xc);
+    ConnUi::ConnectivitySettings::ConnectivitySettings(pCVar3,3,(QString *)(this + 0x14));
+    *(ConnectivitySettings **)(this + 0x18) = pCVar3;
+    piVar8 = *(int **)param_1;
+    if (*(int **)(this + 8) != piVar8) {
+      piVar4 = *(int **)(this + 8);
+      if (iVar5 + -1 == 0) {
+        QList<QVariant>::QList_QVariant___free((QList<QVariant> *)(this + 8),*(Data **)(this + 8));
+      }
+      *(int **)(this + 8) = piVar8;
+      if ((*(byte *)(piVar8 + 4) & 1) == 0) {
+        QList<QVariant>::QList_QVariant___detach_helper((QList<QVariant> *)(this + 8));
+      }
+    }
+    goto LAB_4e0b1764;
+  }
+  QUuid::createUuid();
+  QUuid::toString();
+  QString::mid((int)&local_3c,(int)&local_38);
+  QString::operator=((QString *)(this + 0x14),(QString *)&local_3c);
+  pCVar3 = operator_new(0xc);
+  ConnUi::ConnectivitySettings::ConnectivitySettings(pCVar3,3,(QString *)(this + 0x14));
+  iVar6 = "temporary";
+  *(ConnectivitySettings **)(this + 0x18) = pCVar3;
+  local_40 = (Data *)QString::fromAscii_helper((iVar5 + iVar6),-1);
+  QVariant::QVariant(aQStack_68,true);
+  ConnUi__InternetAccessPointPrivate__setProperty(this,(QString *)&local_40,aQStack_68);
+  QVariant::~QVariant(aQStack_68);
+  local_44 = QString("type");
+  QVariant::QVariant(aQStack_78,(QString *)local_2c);
+  ConnUi__InternetAccessPointPrivate__setProperty(this,(QString *)&local_44,aQStack_78);
+  QVariant::~QVariant(aQStack_78);
+  if (iVar5 + -1 == 0) {
+    QString::free(local_44);
+    piVar8 = *(int **)param_1;
+    if (*(int **)(this + 8) != piVar8) goto LAB_4e0b1934;
+LAB_4e0b1978:
+    iVar5 = *piVar8;
+  }
+  else {
+    piVar8 = *(int **)param_1;
+    if (*(int **)(this + 8) == piVar8) goto LAB_4e0b1978;
+LAB_4e0b1934:
+    piVar4 = *(int **)(this + 8);
+    if (iVar5 + -1 == 0) {
+      QList<QVariant>::QList_QVariant___free((QList<QVariant> *)(this + 8),*(Data **)(this + 8));
+    }
+    *(int **)(this + 8) = piVar8;
+    if ((*(byte *)(piVar8 + 4) & 1) != 0) goto LAB_4e0b1978;
+    QList<QVariant>::QList_QVariant___detach_helper((QList<QVariant> *)(this + 8));
+    iVar5 = **(int **)(this + 8);
+  }
+  if (iVar5 != 1) {
+    QList<QVariant>::QList_QVariant___detach_helper((QList<QVariant> *)(this + 8));
+  }
+  iVar5 = *(int *)(this + 8);
+  pQVar7 = *(QVariant **)(iVar5 + *(int *)(iVar5 + 8) * 4 + 0x24);
+  QVariant::QVariant(aQStack_88,uVar2 | 0x1000000);
+  QVariant::operator=(pQVar7,aQStack_88);
+  QVariant::~QVariant(aQStack_88);
+  if (**(int **)(this + 8) != 1) {
+    QList<QVariant>::QList_QVariant___detach_helper((QList<QVariant> *)(this + 8));
+  }
+  pQVar7 = *(QVariant **)(*(int *)(this + 8) + *(int *)(*(int *)(this + 8) + 8) * 4 + 0x28);
+  QString::toUtf8();
+  QVariant::QVariant(aQStack_98,(QByteArray *)&local_48);
+  QVariant::operator=(pQVar7,aQStack_98);
+  QVariant::~QVariant(aQStack_98);
+LAB_4e0b1764:
+  return this;
+}
+
+// ===== 4e0b1af4 ConnUi::InternetAccessPointPrivate::InternetAccessPointPrivate(QList<QVariant> const&)
+
+/* ConnUi::InternetAccessPointPrivate::InternetAccessPointPrivate(QList<QVariant> const&) */
+
+InternetAccessPointPrivate * __thiscall
+ConnUi::InternetAccessPointPrivate::ConnUi__InternetAccessPointPrivate__InternetAccessPointPrivate
+          (InternetAccessPointPrivate *this,QList *param_1)
+
+{
+  
+  iVar5 = 0x1e560 + 0x4e0b1b10;
+  piVar8 = *(int **)@QListData::shared_null;
+  iVar6 = *(int *)@vtable for ConnUi::InternetAccessPointPrivate;
+  *(int **)(this + 8) = piVar8;
+  *(int *)this = iVar6 + 8;
+  piVar8 = (int *)(*(int *)@QMapData::shared_null + 0x34);
+  *(int *)(this + 0xc) = *(int *)@QMapData::shared_null;
+  piVar8 = (int *)(*(int *)@QHashData::shared_null + 8);
+  *(int *)(this + 0x10) = *(int *)@QHashData::shared_null;
+  piVar8 = *(int **)@QString::shared_null;
+  *(int **)(this + 0x14) = piVar8;
+  QVariant::toString();
+  uVar2 = QVariant::toUInt(*(bool **)(*(int *)param_1 + *(int *)(*(int *)param_1 + 8) * 4 + 0x24));
+  QVariant::toByteArray();
+  QString::fromUtf8(&local_34,local_30[3]);
+  this[4] = (InternetAccessPointPrivate)0x1;
+  this[0x1c] = (InternetAccessPointPrivate)0x1;
+  if ((uVar2 & 0x1000000) != 0) {
+    QString::operator=((QString *)(this + 0x14),(QString *)&local_34);
+    pCVar3 = operator_new(0xc);
+    ConnUi::ConnectivitySettings::ConnectivitySettings(pCVar3,3,(QString *)(this + 0x14));
+    *(ConnectivitySettings **)(this + 0x18) = pCVar3;
+    piVar8 = *(int **)param_1;
+    if (*(int **)(this + 8) != piVar8) {
+      piVar4 = *(int **)(this + 8);
+      if (iVar5 + -1 == 0) {
+        QList<QVariant>::QList_QVariant___free((QList<QVariant> *)(this + 8),*(Data **)(this + 8));
+      }
+      *(int **)(this + 8) = piVar8;
+      if ((*(byte *)(piVar8 + 4) & 1) == 0) {
+        QList<QVariant>::QList_QVariant___detach_helper((QList<QVariant> *)(this + 8));
+      }
+    }
+    goto LAB_4e0b1cd4;
+  }
+  QUuid::createUuid();
+  QUuid::toString();
+  QString::mid((int)&local_3c,(int)&local_38);
+  QString::operator=((QString *)(this + 0x14),(QString *)&local_3c);
+  pCVar3 = operator_new(0xc);
+  ConnUi::ConnectivitySettings::ConnectivitySettings(pCVar3,3,(QString *)(this + 0x14));
+  iVar6 = "temporary";
+  *(ConnectivitySettings **)(this + 0x18) = pCVar3;
+  local_40 = (Data *)QString::fromAscii_helper((iVar5 + iVar6),-1);
+  QVariant::QVariant(aQStack_68,true);
+  ConnUi__InternetAccessPointPrivate__setProperty(this,(QString *)&local_40,aQStack_68);
+  QVariant::~QVariant(aQStack_68);
+  local_44 = QString("type");
+  QVariant::QVariant(aQStack_78,(QString *)local_2c);
+  ConnUi__InternetAccessPointPrivate__setProperty(this,(QString *)&local_44,aQStack_78);
+  QVariant::~QVariant(aQStack_78);
+  if (iVar5 + -1 == 0) {
+    QString::free(local_44);
+    piVar8 = *(int **)param_1;
+    if (*(int **)(this + 8) != piVar8) goto LAB_4e0b1ea4;
+LAB_4e0b1ee8:
+    iVar5 = *piVar8;
+  }
+  else {
+    piVar8 = *(int **)param_1;
+    if (*(int **)(this + 8) == piVar8) goto LAB_4e0b1ee8;
+LAB_4e0b1ea4:
+    piVar4 = *(int **)(this + 8);
+    if (iVar5 + -1 == 0) {
+      QList<QVariant>::QList_QVariant___free((QList<QVariant> *)(this + 8),*(Data **)(this + 8));
+    }
+    *(int **)(this + 8) = piVar8;
+    if ((*(byte *)(piVar8 + 4) & 1) != 0) goto LAB_4e0b1ee8;
+    QList<QVariant>::QList_QVariant___detach_helper((QList<QVariant> *)(this + 8));
+    iVar5 = **(int **)(this + 8);
+  }
+  if (iVar5 != 1) {
+    QList<QVariant>::QList_QVariant___detach_helper((QList<QVariant> *)(this + 8));
+  }
+  iVar5 = *(int *)(this + 8);
+  pQVar7 = *(QVariant **)(iVar5 + *(int *)(iVar5 + 8) * 4 + 0x24);
+  QVariant::QVariant(aQStack_88,uVar2 | 0x1000000);
+  QVariant::operator=(pQVar7,aQStack_88);
+  QVariant::~QVariant(aQStack_88);
+  if (**(int **)(this + 8) != 1) {
+    QList<QVariant>::QList_QVariant___detach_helper((QList<QVariant> *)(this + 8));
+  }
+  pQVar7 = *(QVariant **)(*(int *)(this + 8) + *(int *)(*(int *)(this + 8) + 8) * 4 + 0x28);
+  QString::toUtf8();
+  QVariant::QVariant(aQStack_98,(QByteArray *)&local_48);
+  QVariant::operator=(pQVar7,aQStack_98);
+  QVariant::~QVariant(aQStack_98);
+LAB_4e0b1cd4:
+  return this;
+}
+
+// ===== 4e0b2064 ConnUi::InternetAccessPointPrivate::property(QString const&) const
+
+/* ConnUi::InternetAccessPointPrivate::property(QString const&) const */
+
+QString * ConnUi::InternetAccessPointPrivate::ConnUi__InternetAccessPointPrivate__property
+                    (QString *param_1)
+
+{
+  
+  iVar2 = 0x1dfe4 + 0x4e0b208c;
+  if (*(int *)(*(int *)(in_r1 + 0x10) + 0xc) == 0) {
+LAB_4e0b2094:
+    local_2c[0] = *(Data **)@QString::shared_null;
+  }
+  else {
+    iVar4 = qHash(in_r2);
+    iVar6 = *(int *)(in_r1 + 0x10);
+    if (*(int *)(iVar6 + 0x18) == 0) {
+      iVar4 = iVar6;
+    }
+    else {
+      __aeabi_uidivmod();
+      piVar5 = (int *)(*(int *)(iVar6 + 4) + extraout_r1 * 4);
+      iVar3 = *(int *)(*(int *)(iVar6 + 4) + extraout_r1 * 4);
+      bVar7 = iVar3 != iVar6;
+      iVar6 = iVar3;
+      if (bVar7) {
+        do {
+          if ((iVar4 == *(int *)(iVar3 + 4)) &&
+             (iVar6 = QString::operator==(in_r2,(QString *)(iVar3 + 8)), iVar6 != 0)) {
+            iVar4 = *piVar5;
+            iVar6 = *(int *)(in_r1 + 0x10);
+            goto LAB_4e0b2298;
+          }
+          piVar5 = (int *)*piVar5;
+          iVar3 = *piVar5;
+          iVar6 = iVar3;
+        } while (iVar3 != *(int *)(in_r1 + 0x10));
+      }
+      iVar4 = iVar6;
+    }
+LAB_4e0b2298:
+    if (iVar6 == iVar4) goto LAB_4e0b2094;
+    local_2c[0] = *(Data **)(iVar4 + 0xc);
+  }
+  if (*(int *)(local_2c[0] + 8) == 0) {
+    QString::operator=((QString *)local_2c,in_r2);
+  }
+  *param_1 = 0;
+  *(uint *)(param_1 + 8) = *(uint *)(param_1 + 8) & 0xc0000000;
+  param_1[0xb] = (QString)0x80;
+  if (*(int *)(in_r1 + 0x18) != 0) {
+    ConnUi::ConnectivitySettings::get(aQStack_40);
+    QVariant::operator=((QVariant *)param_1,(QVariant *)aQStack_40);
+    QVariant::~QVariant((QVariant *)aQStack_40);
+  }
+  if ((*(uint *)(param_1 + 8) & 0x3fffffff) != 0) goto LAB_4e0b2128;
+  piVar5 = (int *)(in_r1 + 0xc);
+  iVar2 = *(int *)(*(int *)(in_r1 + 0xc) + 0x38);
+  if (iVar2 < 0) goto LAB_4e0b2128;
+  iVar6 = iVar2 << 2;
+  iVar4 = *(int *)(in_r1 + 0xc);
+  do {
+    while( true ) {
+      iVar3 = *(int *)(iVar6 + iVar4 + 4);
+      if ((iVar3 == *piVar5) ||
+         (iVar1 = QString::operator<((QString *)(iVar3 + -0x1c),(QString *)local_2c), iVar1 == 0))
+      break;
+      iVar4 = iVar3;
+    }
+    iVar2 = iVar2 + -1;
+    iVar6 = iVar2 * 4;
+  } while (-1 < iVar2);
+  if (*(int *)(in_r1 + 0xc) == iVar3) goto LAB_4e0b2128;
+  iVar2 = QString::operator<((QString *)local_2c,(QString *)(iVar3 + -0x1c));
+  if ((iVar2 != 0) || (iVar2 = *(int *)(in_r1 + 0xc), iVar2 == iVar3)) goto LAB_4e0b2128;
+  if (*(int *)(iVar2 + 0x3c) == 0) {
+LAB_4e0b21f0:
+    local_48 = 0x80000000;
+    local_50[0] = 0;
+  }
+  else {
+    iVar6 = *(int *)(iVar2 + 0x38);
+    iVar4 = iVar2;
+    if (-1 < iVar6) {
+      iVar3 = iVar6 << 2;
+      do {
+        iVar4 = *(int *)(iVar3 + iVar2 + 4);
+        if (iVar4 == *piVar5) goto joined_r0x4e0b2330;
+        while (iVar1 = QString::operator<((QString *)(iVar4 + -0x1c),(QString *)local_2c),
+              iVar1 == 0) {
+joined_r0x4e0b2330:
+          do {
+            iVar6 = iVar6 + -1;
+            if (iVar6 < 0) {
+              iVar2 = *(int *)(in_r1 + 0xc);
+              goto LAB_4e0b236c;
+            }
+            iVar3 = iVar6 * 4;
+            iVar4 = *(int *)(iVar3 + iVar2 + 4);
+          } while (iVar4 == *piVar5);
+        }
+        iVar2 = iVar4;
+      } while( true );
+    }
+LAB_4e0b236c:
+    if (((iVar2 == iVar4) ||
+        (iVar2 = QString::operator<((QString *)local_2c,(QString *)(iVar4 + -0x1c)), iVar2 != 0)) ||
+       (*(int *)(in_r1 + 0xc) == iVar4)) goto LAB_4e0b21f0;
+    QVariant::QVariant((QVariant *)local_50,(QVariant *)(iVar4 + -0x14));
+  }
+  QVariant::operator=((QVariant *)param_1,(QVariant *)local_50);
+  QVariant::~QVariant((QVariant *)local_50);
+LAB_4e0b2128:
+  return param_1;
+}
+
+// ===== 4e0b23b0 ConnUi::InternetAccessPointPrivate::priority() const
+
+/* ConnUi::InternetAccessPointPrivate::priority() const */
+
+undefined4 ConnUi::InternetAccessPointPrivate::ConnUi__InternetAccessPointPrivate__priority(void)
+
+{
+  
+  local_14 = (Data *)QString::fromAscii_helper
+                               ((0x1dca4 + 0x4e0b23cc + "priority"),-1);
+  ConnUi__InternetAccessPointPrivate__property(aQStack_28);
+  uVar2 = 0;
+  if ((local_20 & 0x3fffffff) != 0) {
+    uVar2 = QVariant::toInt((bool *)aQStack_28);
+  }
+  QVariant::~QVariant((QVariant *)aQStack_28);
+  return uVar2;
+}
+
+// ===== 4e0b2450 ConnUi::InternetAccessPointPrivate::type() const
+
+/* ConnUi::InternetAccessPointPrivate::type() const */
+
+void ConnUi::InternetAccessPointPrivate::ConnUi__InternetAccessPointPrivate__type(void)
+
+{
+  
+  iVar5 = 0x1dc04 + 0x4e0b246c;
+  local_24 = QString("type");
+  ConnUi__InternetAccessPointPrivate__property(aQStack_38);
+  if ((local_30 & 0x3fffffff) == 0) {
+    if (*(int *)(*(int *)(in_r1 + 8) + 0xc) - *(int *)(*(int *)(in_r1 + 8) + 8) == 6) {
+      QVariant::toString();
+      iVar3 = *(int *)(local_28 + 8);
+      if (iVar3 != 0) {
+        QVariant::toString();
+        goto LAB_4e0b24f8;
+      }
+    }
+    uVar2 = QString::fromAscii_helper("",-1);
+    *in_r0 = uVar2;
+  }
+  else {
+    QVariant::toString();
+  }
+LAB_4e0b24f8:
+  QVariant::~QVariant((QVariant *)aQStack_38);
+  return;
+}
+
+// ===== 4e0b2588 ConnUi::InternetAccessPointPrivate::name() const
+
+/* ConnUi::InternetAccessPointPrivate::name() const */
+
+void ConnUi::InternetAccessPointPrivate::ConnUi__InternetAccessPointPrivate__name(void)
+
+{
+  
+  local_1c = (Data *)QString::fromAscii_helper
+                               ((0x1dac8 + 0x4e0b25a8 + "name"),-1);
+  ConnUi__InternetAccessPointPrivate__property(aQStack_30);
+  if ((local_28 & 0x3fffffff) == 0) {
+    if (*(int *)(*(int *)(in_r1 + 8) + 0xc) - *(int *)(*(int *)(in_r1 + 8) + 8) == 6) {
+      QVariant::toString();
+      iVar2 = *(int *)(local_20 + 8);
+      if (iVar2 != 0) {
+        QVariant::toString();
+        goto LAB_4e0b2628;
+      }
+    }
+    ConnUi__InternetAccessPointPrivate__id();
+  }
+  else {
+    QVariant::toString();
+  }
+LAB_4e0b2628:
+  QVariant::~QVariant((QVariant *)aQStack_30);
+  return;
+}
+
+// ===== 4e0b26b4 ConnUi::InternetAccessPointPrivate::isKnown() const
+
+/* ConnUi::InternetAccessPointPrivate::isKnown() const */
+
+undefined4 __thiscall
+ConnUi::InternetAccessPointPrivate::ConnUi__InternetAccessPointPrivate__isKnown
+          (InternetAccessPointPrivate *this)
+
+{
+  
+  iVar4 = 0x1d9a0 + 0x4e0b26d0;
+  if (*(int *)(*(int *)(this + 8) + 0xc) != *(int *)(*(int *)(this + 8) + 8)) {
+    QVariant::toString();
+    iVar5 = *(int *)(local_1c + 8);
+    if (iVar5 == 0) {
+      local_20 = QString("temporary");
+      ConnUi__InternetAccessPointPrivate__property(aQStack_38);
+      if (((local_30 & 0x3fffffff) == 0) || (iVar5 = QVariant::toBool(), iVar5 == 0)) {
+        local_24 = QString("unknown");
+        ConnUi__InternetAccessPointPrivate__property(aQStack_48);
+        if (((local_40 & 0x3fffffff) == 0) || (iVar4 = QVariant::toBool(), iVar4 == 0)) {
+          uVar3 = 1;
+        }
+        else {
+          uVar3 = 0;
+        }
+        QVariant::~QVariant((QVariant *)aQStack_48);
+      }
+      else {
+        uVar3 = 0;
+      }
+      QVariant::~QVariant((QVariant *)aQStack_38);
+      return uVar3;
+    }
+  }
+  return 0;
+}
+
+// ===== 4e0b2858 ConnUi::InternetAccessPointPrivate::isAutoConnect() const
+
+/* ConnUi::InternetAccessPointPrivate::isAutoConnect() const */
+
+undefined4
+ConnUi::InternetAccessPointPrivate::ConnUi__InternetAccessPointPrivate__isAutoConnect(void)
+
+{
+  
+  local_14 = (Data *)QString::fromAscii_helper
+                               ((0x1d7fc + 0x4e0b2874 + "autoconnect"),-1);
+  ConnUi__InternetAccessPointPrivate__property(aQStack_28);
+  uVar2 = QVariant::toBool();
+  QVariant::~QVariant((QVariant *)aQStack_28);
+  return uVar2;
+}
+
+// ===== 4e0b28e8 ConnUi::InternetAccessPointPrivate::InternetAccessPointPrivate(QString const&, ConnUi::ConnectivitySettings*)
+
+/* ConnUi::InternetAccessPointPrivate::InternetAccessPointPrivate(QString const&,
+   ConnUi::ConnectivitySettings*) */
+
+InternetAccessPointPrivate * __thiscall
+ConnUi::InternetAccessPointPrivate::ConnUi__InternetAccessPointPrivate__InternetAccessPointPrivate
+          (InternetAccessPointPrivate *this,QString *param_1,ConnectivitySettings *param_2)
+
+{
+  QList<QVariant> *this_01;
+  
+  iVar4 = 0x1d76c + 0x4e0b2904;
+  piVar6 = *(int **)@QListData::shared_null;
+  iVar7 = *(int *)@vtable for ConnUi::InternetAccessPointPrivate;
+  *(int **)(this + 8) = piVar6;
+  *(int *)this = iVar7 + 8;
+  piVar6 = (int *)(*(int *)@QMapData::shared_null + 0x34);
+  *(int *)(this + 0xc) = *(int *)@QMapData::shared_null;
+  piVar6 = (int *)(*(int *)@QHashData::shared_null + 8);
+  *(int *)(this + 0x10) = *(int *)@QHashData::shared_null;
+  piVar6 = *(int **)@QString::shared_null;
+  *(int **)(this + 0x14) = piVar6;
+  if (*(int *)(*(int *)param_1 + 8) == 0) {
+    if (param_2 == (ConnectivitySettings *)0x0) {
+      this[0x1c] = (InternetAccessPointPrivate)0x0;
+      *(this + 0x18) = 0;
+      this[4] = (InternetAccessPointPrivate)0x0;
+      return this;
+    }
+    QString::operator=((QString *)(this + 0x14),param_1);
+    this[4] = (InternetAccessPointPrivate)0x1;
+  }
+  else {
+    QString::operator=((QString *)(this + 0x14),param_1);
+    this[4] = (InternetAccessPointPrivate)0x1;
+    if (param_2 == (ConnectivitySettings *)0x0) {
+      pCVar2 = operator_new(0xc);
+      ConnUi::ConnectivitySettings::ConnectivitySettings(pCVar2,3,(QString *)(this + 0x14));
+      *(ConnectivitySettings **)(this + 0x18) = pCVar2;
+      this[0x1c] = (InternetAccessPointPrivate)0x1;
+      goto LAB_4e0b29e0;
+    }
+  }
+  *(ConnectivitySettings **)(this + 0x18) = param_2;
+  this[0x1c] = (InternetAccessPointPrivate)0x0;
+LAB_4e0b29e0:
+  this_01 = (QList<QVariant> *)(this + 8);
+  QList<QVariant>::QList_QVariant___clear(this_01);
+  pcVar5 = "";
+  QVariant::QVariant(aQStack_40,pcVar5);
+  QList<QVariant>::QList_QVariant___append(this_01,aQStack_40);
+  QVariant::~QVariant(aQStack_40);
+  QVariant::QVariant(aQStack_50,0);
+  QList<QVariant>::QList_QVariant___append(this_01,aQStack_50);
+  QVariant::~QVariant(aQStack_50);
+  QVariant::QVariant(aQStack_60,pcVar5);
+  QList<QVariant>::QList_QVariant___append(this_01,aQStack_60);
+  QVariant::~QVariant(aQStack_60);
+  ConnUi__InternetAccessPointPrivate__type();
+  QVariant::QVariant(aQStack_70,(QString *)local_2c);
+  QList<QVariant>::QList_QVariant___append(this_01,aQStack_70);
+  QVariant::~QVariant(aQStack_70);
+  QVariant::QVariant(aQStack_80,0x1000000);
+  QList<QVariant>::QList_QVariant___append(this_01,aQStack_80);
+  QVariant::~QVariant(aQStack_80);
+  QString::toUtf8();
+  QVariant::QVariant(aQStack_90,(QByteArray *)&local_30);
+  QList<QVariant>::QList_QVariant___append(this_01,aQStack_90);
+  QVariant::~QVariant(aQStack_90);
+  iVar4 = ConnUi__InternetAccessPointPrivate__isAutoConnect();
+  if (iVar4 != 0) {
+    piVar6 = *(int **)(this + 8);
+    if (*piVar6 != 1) {
+      QList<QVariant>::QList_QVariant___detach_helper(this_01);
+      piVar6 = *(int **)(this + 8);
+    }
+    iVar4 = *(int *)(this + 8);
+    iVar7 = *(int *)(iVar4 + 8) + 8;
+    this_00 = *(QVariant **)(iVar4 + iVar7 * 4 + 4);
+    if (*piVar6 != 1) {
+      QList<QVariant>::QList_QVariant___detach_helper(this_01);
+      iVar4 = *(int *)(this + 8);
+      iVar7 = *(int *)(iVar4 + 8) + 8;
+    }
+    uVar3 = QVariant::toUInt(*(bool **)(iVar4 + iVar7 * 4 + 4));
+    QVariant::QVariant(aQStack_a0,uVar3 | 0x4000000);
+    QVariant::operator=(this_00,aQStack_a0);
+    QVariant::~QVariant(aQStack_a0);
+  }
+  return this;
+}
+
+// ===== 4e0b2c44 ConnUi::InternetAccessPointPrivate::InternetAccessPointPrivate(QString const&, ConnUi::ConnectivitySettings*)
+
+/* ConnUi::InternetAccessPointPrivate::InternetAccessPointPrivate(QString const&,
+   ConnUi::ConnectivitySettings*) */
+
+InternetAccessPointPrivate * __thiscall
+ConnUi::InternetAccessPointPrivate::ConnUi__InternetAccessPointPrivate__InternetAccessPointPrivate
+          (InternetAccessPointPrivate *this,QString *param_1,ConnectivitySettings *param_2)
+
+{
+  QList<QVariant> *this_01;
+  
+  iVar4 = 0x1d410 + 0x4e0b2c60;
+  piVar6 = *(int **)@QListData::shared_null;
+  iVar7 = *(int *)@vtable for ConnUi::InternetAccessPointPrivate;
+  *(int **)(this + 8) = piVar6;
+  *(int *)this = iVar7 + 8;
+  piVar6 = (int *)(*(int *)@QMapData::shared_null + 0x34);
+  *(int *)(this + 0xc) = *(int *)@QMapData::shared_null;
+  piVar6 = (int *)(*(int *)@QHashData::shared_null + 8);
+  *(int *)(this + 0x10) = *(int *)@QHashData::shared_null;
+  piVar6 = *(int **)@QString::shared_null;
+  *(int **)(this + 0x14) = piVar6;
+  if (*(int *)(*(int *)param_1 + 8) == 0) {
+    if (param_2 == (ConnectivitySettings *)0x0) {
+      this[0x1c] = (InternetAccessPointPrivate)0x0;
+      *(this + 0x18) = 0;
+      this[4] = (InternetAccessPointPrivate)0x0;
+      return this;
+    }
+    QString::operator=((QString *)(this + 0x14),param_1);
+    this[4] = (InternetAccessPointPrivate)0x1;
+  }
+  else {
+    QString::operator=((QString *)(this + 0x14),param_1);
+    this[4] = (InternetAccessPointPrivate)0x1;
+    if (param_2 == (ConnectivitySettings *)0x0) {
+      pCVar2 = operator_new(0xc);
+      ConnUi::ConnectivitySettings::ConnectivitySettings(pCVar2,3,(QString *)(this + 0x14));
+      *(ConnectivitySettings **)(this + 0x18) = pCVar2;
+      this[0x1c] = (InternetAccessPointPrivate)0x1;
+      goto LAB_4e0b2d3c;
+    }
+  }
+  *(ConnectivitySettings **)(this + 0x18) = param_2;
+  this[0x1c] = (InternetAccessPointPrivate)0x0;
+LAB_4e0b2d3c:
+  this_01 = (QList<QVariant> *)(this + 8);
+  QList<QVariant>::QList_QVariant___clear(this_01);
+  pcVar5 = "";
+  QVariant::QVariant(aQStack_40,pcVar5);
+  QList<QVariant>::QList_QVariant___append(this_01,aQStack_40);
+  QVariant::~QVariant(aQStack_40);
+  QVariant::QVariant(aQStack_50,0);
+  QList<QVariant>::QList_QVariant___append(this_01,aQStack_50);
+  QVariant::~QVariant(aQStack_50);
+  QVariant::QVariant(aQStack_60,pcVar5);
+  QList<QVariant>::QList_QVariant___append(this_01,aQStack_60);
+  QVariant::~QVariant(aQStack_60);
+  ConnUi__InternetAccessPointPrivate__type();
+  QVariant::QVariant(aQStack_70,(QString *)local_2c);
+  QList<QVariant>::QList_QVariant___append(this_01,aQStack_70);
+  QVariant::~QVariant(aQStack_70);
+  QVariant::QVariant(aQStack_80,0x1000000);
+  QList<QVariant>::QList_QVariant___append(this_01,aQStack_80);
+  QVariant::~QVariant(aQStack_80);
+  QString::toUtf8();
+  QVariant::QVariant(aQStack_90,(QByteArray *)&local_30);
+  QList<QVariant>::QList_QVariant___append(this_01,aQStack_90);
+  QVariant::~QVariant(aQStack_90);
+  iVar4 = ConnUi__InternetAccessPointPrivate__isAutoConnect();
+  if (iVar4 != 0) {
+    piVar6 = *(int **)(this + 8);
+    if (*piVar6 != 1) {
+      QList<QVariant>::QList_QVariant___detach_helper(this_01);
+      piVar6 = *(int **)(this + 8);
+    }
+    iVar4 = *(int *)(this + 8);
+    iVar7 = *(int *)(iVar4 + 8) + 8;
+    this_00 = *(QVariant **)(iVar4 + iVar7 * 4 + 4);
+    if (*piVar6 != 1) {
+      QList<QVariant>::QList_QVariant___detach_helper(this_01);
+      iVar4 = *(int *)(this + 8);
+      iVar7 = *(int *)(iVar4 + 8) + 8;
+    }
+    uVar3 = QVariant::toUInt(*(bool **)(iVar4 + iVar7 * 4 + 4));
+    QVariant::QVariant(aQStack_a0,uVar3 | 0x4000000);
+    QVariant::operator=(this_00,aQStack_a0);
+    QVariant::~QVariant(aQStack_a0);
+  }
+  return this;
+}
+
+// ===== 4e0b2fa0 QList<QVariant>::detach_helper()
+
+/* QList<QVariant>::detach_helper() */
+
+void __thiscall QList<QVariant>::QList_QVariant___detach_helper(QList<QVariant> *this)
+
+{
+  
+  iVar5 = *(int *)this;
+  iVar8 = *(int *)(iVar5 + 8);
+  pDVar2 = (Data *)QListData::detach((int)this);
+  iVar4 = *(int *)this;
+  iVar6 = iVar4 + *(int *)(iVar4 + 8) * 4;
+  puVar7 = (iVar6 + 0x14);
+  puVar10 = (iVar4 + *(int *)(iVar4 + 0xc) * 4 + 0x14);
+  if (puVar7 != puVar10) {
+    pQVar3 = operator_new(0x10);
+    iVar5 = iVar5 + (iVar8 + 4) * 4;
+    iVar4 = 4;
+    puVar9 = (iVar5 + 4);
+    QVariant::QVariant(pQVar3,(QVariant *)*puVar9);
+    *puVar7 = pQVar3;
+    if (puVar10 != (iVar6 + 0x18)) {
+      if (((int)puVar10 + (-4 - (int)puVar7)) * 0x20000000 < 0) {
+        iVar4 = 8;
+        pQVar3 = operator_new(0x10);
+        QVariant::QVariant(pQVar3,*(QVariant **)(iVar5 + 8));
+        *(QVariant **)(iVar6 + 0x18) = pQVar3;
+        if (puVar10 == (iVar6 + 0x1c)) goto LAB_4e0b3098;
+      }
+      do {
+        iVar5 = iVar4 + 4;
+        pQVar3 = operator_new(0x10);
+        QVariant::QVariant(pQVar3,*(QVariant **)((int)puVar9 + iVar4));
+        *(QVariant **)((int)puVar7 + iVar4) = pQVar3;
+        pQVar3 = operator_new(0x10);
+        iVar4 = iVar4 + 8;
+        QVariant::QVariant(pQVar3,*(QVariant **)((int)puVar9 + iVar5));
+        *(QVariant **)((int)puVar7 + iVar5) = pQVar3;
+      } while (puVar10 != (iVar4 + (int)puVar7));
+    }
+  }
+LAB_4e0b3098:
+  if (iVar4 + -1 == 0) {
+    QList_QVariant___free(this,pDVar2);
+    return;
+  }
+  return;
+}
+
+// ===== 4e0b30d0 QMap<QString, QVariant>::detach_helper()
+
+/* QMap<QString, QVariant>::detach_helper() */
+
+void __thiscall
+QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper(QMap<QString,QVariant> *this)
+
+{
+  
+  ppNVar2 = (Node **)QMapData::createData(8);
+  iVar4 = *(int *)this;
+  if (*(int *)(iVar4 + 0x3c) != 0) {
+    *(byte *)(ppNVar2 + 0x11) = *(byte *)(ppNVar2 + 0x11) | 1;
+    iVar4 = *(int *)(*(int *)this + 4);
+    local_48[0] = ppNVar2;
+    if (*(int *)this != iVar4) {
+      do {
+        iVar3 = QMapData::node_create(ppNVar2,(int)local_48,0x1c);
+        if (iVar3 != 0x1c) {
+          piVar5 = *(int **)(iVar4 + -0x1c);
+          *(int **)(iVar3 + -0x1c) = piVar5;
+        }
+        if ((QVariant *)(iVar3 + -0x14) != (QVariant *)0x0) {
+          QVariant::QVariant((QVariant *)(iVar3 + -0x14),(QVariant *)(iVar4 + -0x14));
+        }
+        iVar4 = *(int *)(iVar4 + 4);
+      } while (*(int *)this != iVar4);
+    }
+    *(byte *)(ppNVar2 + 0x11) = *(byte *)(ppNVar2 + 0x11) & 0xfe;
+    iVar4 = *(int *)this;
+  }
+  piVar5 = (int *)(iVar4 + 0x34);
+  if (iVar4 + -1 == 0) {
+    QMap_QString__QVariant___freeData(this,*(QMapData **)this);
+  }
+  *(Node ***)this = ppNVar2;
+  return;
+}
+
+// ===== 4e0b31c4 QList<QVariant>::clear()
+
+/* QList<QVariant>::clear() */
+
+void __thiscall QList<QVariant>::QList_QVariant___clear(QList<QVariant> *this)
+
+{
+  
+  piVar2 = *(int **)(0x1ce90 + 0x4e0b31e0 + @QListData::shared_null);
+  local_14 = piVar2;
+  if (*(int **)this != piVar2) {
+    piVar4 = *(int **)this;
+    if (iVar3 + -1 == 0) {
+      QList_QVariant___free(this,*(Data **)this);
+    }
+    *(int **)this = piVar2;
+    if ((*(byte *)(piVar2 + 4) & 1) == 0) {
+      QList_QVariant___detach_helper(this);
+    }
+  }
+  QList_QVariant___D_QList((QList<QVariant> *)&local_14);
+  return;
+}
+

@@ -1,0 +1,566 @@
+// ===== 4e0aae74 ConnUi::FlatConnectionUiModel::index(int, int, QModelIndex const&) const
+
+/* ConnUi::FlatConnectionUiModel::index(int, int, QModelIndex const&) const */
+
+int ConnUi::FlatConnectionUiModel::ConnUi__FlatConnectionUiModel__index
+              (int param_1,int param_2,QModelIndex *param_3)
+
+{
+  
+  if ((((*in_stack_00000000 < 0) || (in_stack_00000000[1] < 0)) || (in_stack_00000000[3] == 0)) &&
+     (in_r3 == 0)) {
+    piVar1 = *(int **)(*(int *)(param_2 + 8) + 4);
+    local_30 = 0xffffffff;
+    local_2c = 0xffffffff;
+    iVar2 = (**(code **)(*piVar1 + 0x38))(piVar1,&local_30);
+    if ((int)param_3 < iVar2) {
+      *(QModelIndex **)param_1 = param_3;
+      *(param_1 + 8) = 0;
+      *(int *)(param_1 + 0xc) = param_2;
+      *(param_1 + 4) = 0;
+    }
+    else {
+      *(param_1 + 4) = 0xffffffff;
+      *(param_1 + 0xc) = 0;
+      *param_1 = 0xffffffff;
+      *(param_1 + 8) = 0;
+    }
+  }
+  else {
+    *(param_1 + 4) = 0xffffffff;
+    *param_1 = 0xffffffff;
+    *(param_1 + 0xc) = 0;
+    *(param_1 + 8) = 0;
+  }
+  return param_1;
+}
+
+// ===== 4e0aaf38 ConnUi::FlatConnectionUiModel::parent(QModelIndex const&) const
+
+/* ConnUi::FlatConnectionUiModel::parent(QModelIndex const&) const */
+
+void ConnUi::FlatConnectionUiModel::ConnUi__FlatConnectionUiModel__parent(QModelIndex *param_1)
+
+{
+  *(param_1 + 4) = 0xffffffff;
+  *(param_1 + 0xc) = 0;
+  *param_1 = 0xffffffff;
+  *(param_1 + 8) = 0;
+  return;
+}
+
+// ===== 4e0aaf64 ConnUi::FlatConnectionUiModel::rowCount(QModelIndex const&) const
+
+/* ConnUi::FlatConnectionUiModel::rowCount(QModelIndex const&) const */
+
+undefined4 __thiscall
+ConnUi::FlatConnectionUiModel::ConnUi__FlatConnectionUiModel__rowCount
+          (FlatConnectionUiModel *this,QModelIndex *param_1)
+
+{
+  
+  if (((*(int *)param_1 < 0) || (*(int *)(param_1 + 4) < 0)) || (*(int *)(param_1 + 0xc) == 0)) {
+    local_10 = (uint)*(byte *)(*(int *)(this + 8) + 8);
+    if (local_10 == 0) {
+      piVar2 = *(int **)(*(int *)(this + 8) + 4);
+      local_14 = 0xffffffff;
+      local_18 = 0xffffffff;
+      local_c = local_10;
+      uVar1 = (**(code **)(*piVar2 + 0x38))(piVar2,&local_18);
+    }
+    else {
+      uVar1 = 1;
+    }
+  }
+  else {
+    uVar1 = 0;
+  }
+  return uVar1;
+}
+
+// ===== 4e0aafe0 ConnUi::FlatConnectionUiModel::columnCount(QModelIndex const&) const
+
+/* ConnUi::FlatConnectionUiModel::columnCount(QModelIndex const&) const */
+
+undefined4
+ConnUi::FlatConnectionUiModel::ConnUi__FlatConnectionUiModel__columnCount(QModelIndex *param_1)
+
+{
+  return 1;
+}
+
+// ===== 4e0aaff8 ConnUi::FlatConnectionUiModel::mapFromSource(QModelIndex const&) const
+
+/* ConnUi::FlatConnectionUiModel::mapFromSource(QModelIndex const&) const */
+
+void ConnUi::FlatConnectionUiModel::ConnUi__FlatConnectionUiModel__mapFromSource
+               (QModelIndex *param_1)
+
+{
+  
+  if (((*in_r2 < 0) || (in_r2[1] < 0)) || (in_r2[3] == 0)) {
+    *(param_1 + 4) = 0xffffffff;
+    *param_1 = 0xffffffff;
+    *(param_1 + 0xc) = 0;
+    *(param_1 + 8) = 0;
+  }
+  else {
+    *(int *)param_1 = *in_r2;
+    *(param_1 + 0xc) = in_r1;
+    *(param_1 + 8) = 0;
+    *(param_1 + 4) = 0;
+  }
+  return;
+}
+
+// ===== 4e0ab060 ConnUi::FlatConnectionUiModel::mapToSource(QModelIndex const&) const
+
+/* ConnUi::FlatConnectionUiModel::mapToSource(QModelIndex const&) const */
+
+QModelIndex *
+ConnUi::FlatConnectionUiModel::ConnUi__FlatConnectionUiModel__mapToSource(QModelIndex *param_1)
+
+{
+  
+  if (((*in_r2 < 0) || (in_r2[1] < 0)) || (in_r2[3] == 0)) {
+    *(param_1 + 4) = 0xffffffff;
+    *param_1 = 0xffffffff;
+    *(param_1 + 0xc) = 0;
+    *(param_1 + 8) = 0;
+  }
+  else if (*(*(int *)(in_r1 + 8) + 8) == '\x01') {
+    *(param_1 + 0xc) = 0;
+    *(param_1 + 4) = 0xffffffff;
+    *(param_1 + 8) = 0;
+    *param_1 = 0xffffffff;
+  }
+  else {
+    piVar1 = *(int **)(*(int *)(in_r1 + 8) + 4);
+    local_1c = 0xffffffff;
+    local_20 = 0xffffffff;
+    local_14 = 0;
+    local_18 = 0;
+    (**(code **)(*piVar1 + 0x30))(param_1,piVar1,*in_r2,1,&local_20);
+  }
+  return param_1;
+}
+
+// ===== 4e0ab118 ConnUi::FlatConnectionUiModel::sourceDataChanged(QModelIndex const&, QModelIndex const&)
+
+/* ConnUi::FlatConnectionUiModel::sourceDataChanged(QModelIndex const&, QModelIndex const&) */
+
+void __thiscall
+ConnUi::FlatConnectionUiModel::ConnUi__FlatConnectionUiModel__sourceDataChanged
+          (FlatConnectionUiModel *this,QModelIndex *param_1,QModelIndex *param_2)
+
+{
+  
+  (**(code **)(*(int *)this + 0xa8))(aQStack_28,this,param_1);
+  (**(code **)(*(int *)this + 0xa8))(auStack_38,this,param_2);
+  QAbstractItemModel::dataChanged((QModelIndex *)this,aQStack_28);
+  return;
+}
+
+// ===== 4e0ab17c ConnUi::FlatConnectionUiModel::~FlatConnectionUiModel()
+
+/* ConnUi::FlatConnectionUiModel::~FlatConnectionUiModel() */
+
+FlatConnectionUiModel * __thiscall
+ConnUi::FlatConnectionUiModel::ConnUi__FlatConnectionUiModel__D_FlatConnectionUiModel
+          (FlatConnectionUiModel *this)
+
+{
+  *(int *)this = *(int *)(0x24ed8 + 0x4e0ab198 + @vtable for ConnUi::FlatConnectionUiModel) + 8;
+  operator_delete(*(void **)(this + 8));
+  *(this + 8) = 0;
+  QAbstractProxyModel::~QAbstractProxyModel((QAbstractProxyModel *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4e0ab1d0 ConnUi::FlatConnectionUiModel::~FlatConnectionUiModel()
+
+/* ConnUi::FlatConnectionUiModel::~FlatConnectionUiModel() */
+
+FlatConnectionUiModel * __thiscall
+ConnUi::FlatConnectionUiModel::ConnUi__FlatConnectionUiModel__D_FlatConnectionUiModel
+          (FlatConnectionUiModel *this)
+
+{
+  *(int *)this = *(int *)(0x24e84 + 0x4e0ab1ec + @vtable for ConnUi::FlatConnectionUiModel) + 8;
+  operator_delete(*(void **)(this + 8));
+  *(this + 8) = 0;
+  QAbstractProxyModel::~QAbstractProxyModel((QAbstractProxyModel *)this);
+  return this;
+}
+
+// ===== 4e0ab21c ConnUi::FlatConnectionUiModel::~FlatConnectionUiModel()
+
+/* ConnUi::FlatConnectionUiModel::~FlatConnectionUiModel() */
+
+FlatConnectionUiModel * __thiscall
+ConnUi::FlatConnectionUiModel::ConnUi__FlatConnectionUiModel__D_FlatConnectionUiModel
+          (FlatConnectionUiModel *this)
+
+{
+  *(int *)this = *(int *)(0x24e38 + 0x4e0ab238 + @vtable for ConnUi::FlatConnectionUiModel) + 8;
+  operator_delete(*(void **)(this + 8));
+  *(this + 8) = 0;
+  QAbstractProxyModel::~QAbstractProxyModel((QAbstractProxyModel *)this);
+  return this;
+}
+
+// ===== 4e0ab268 ConnUi::FlatConnectionUiModel::FlatConnectionUiModel(ConnUi::ConnectionModel*, QObject*)
+
+/* ConnUi::FlatConnectionUiModel::FlatConnectionUiModel(ConnUi::ConnectionModel*, QObject*) */
+
+FlatConnectionUiModel * __thiscall
+ConnUi::FlatConnectionUiModel::ConnUi__FlatConnectionUiModel__FlatConnectionUiModel
+          (FlatConnectionUiModel *this,ConnectionModel *param_1,QObject *param_2)
+
+{
+  
+  iVar4 = 0x24ddc;
+  QAbstractProxyModel::QAbstractProxyModel((QAbstractProxyModel *)this,param_2);
+  iVar4 = iVar4 + 0x4e0ab294;
+  *(int *)this = *(int *)@vtable for ConnUi::FlatConnectionUiModel + 8;
+  pvVar1 = operator_new(0xc);
+  *(ConnectionModel **)((int)pvVar1 + 4) = param_1;
+  *(void **)(this + 8) = pvVar1;
+  ConnectionModel::ConnUi__ConnectionModel__filterNewConnection(param_1,true);
+  iVar5 = *(int *)(this + 8);
+  local_24 = 0xffffffff;
+  piVar2 = *(int **)(iVar5 + 4);
+  local_28 = 0xffffffff;
+  local_20 = 0;
+  local_1c = 0;
+  iVar3 = (**(code **)(*piVar2 + 0x38))(piVar2,&local_28);
+  local_20 = 0;
+  local_1c = 0;
+  *(bool *)(iVar5 + 8) = iVar3 < 1;
+  QAbstractProxyModel::setSourceModel((QAbstractItemModel *)this);
+  connect(*(*(int *)(this + 8) + 4),"2dataChanged(QModelIndex, QModelIndex)",this,
+                   "1sourceDataChanged(QModelIndex, QModelIndex)",0);
+  connect(*(*(int *)(this + 8) + 4),"2rowsInserted(QModelIndex, int, int)",this,
+                   "1sourceRowsInserted(QModelIndex, int, int)",0);
+  connect(*(*(int *)(this + 8) + 4),"2rowsRemoved(QModelIndex, int, int)",this,
+                   "1sourceRowsRemoved(QModelIndex, int, int)",0);
+  **(undefined4 **)(this + 8) = this;
+  return this;
+}
+
+// ===== 4e0ab3b4 ConnUi::FlatConnectionUiModel::FlatConnectionUiModel(ConnUi::ConnectionModel*, QObject*)
+
+/* ConnUi::FlatConnectionUiModel::FlatConnectionUiModel(ConnUi::ConnectionModel*, QObject*) */
+
+FlatConnectionUiModel * __thiscall
+ConnUi::FlatConnectionUiModel::ConnUi__FlatConnectionUiModel__FlatConnectionUiModel
+          (FlatConnectionUiModel *this,ConnectionModel *param_1,QObject *param_2)
+
+{
+  
+  iVar4 = 0x24c90;
+  QAbstractProxyModel::QAbstractProxyModel((QAbstractProxyModel *)this,param_2);
+  iVar4 = iVar4 + 0x4e0ab3e0;
+  *(int *)this = *(int *)@vtable for ConnUi::FlatConnectionUiModel + 8;
+  pvVar1 = operator_new(0xc);
+  *(ConnectionModel **)((int)pvVar1 + 4) = param_1;
+  *(void **)(this + 8) = pvVar1;
+  ConnectionModel::ConnUi__ConnectionModel__filterNewConnection(param_1,true);
+  iVar5 = *(int *)(this + 8);
+  local_24 = 0xffffffff;
+  piVar2 = *(int **)(iVar5 + 4);
+  local_28 = 0xffffffff;
+  local_20 = 0;
+  local_1c = 0;
+  iVar3 = (**(code **)(*piVar2 + 0x38))(piVar2,&local_28);
+  local_20 = 0;
+  local_1c = 0;
+  *(bool *)(iVar5 + 8) = iVar3 < 1;
+  QAbstractProxyModel::setSourceModel((QAbstractItemModel *)this);
+  connect(*(*(int *)(this + 8) + 4),"2dataChanged(QModelIndex, QModelIndex)",this,
+                   "1sourceDataChanged(QModelIndex, QModelIndex)",0);
+  connect(*(*(int *)(this + 8) + 4),"2rowsInserted(QModelIndex, int, int)",this,
+                   "1sourceRowsInserted(QModelIndex, int, int)",0);
+  connect(*(*(int *)(this + 8) + 4),"2rowsRemoved(QModelIndex, int, int)",this,
+                   "1sourceRowsRemoved(QModelIndex, int, int)",0);
+  **(undefined4 **)(this + 8) = this;
+  return this;
+}
+
+// ===== 4e0ab500 ConnUi::FlatConnectionUiModel::data(QModelIndex const&, int) const
+
+/* ConnUi::FlatConnectionUiModel::data(QModelIndex const&, int) const */
+
+FlatConnectionUiModel * __thiscall
+ConnUi::FlatConnectionUiModel::ConnUi__FlatConnectionUiModel__data
+          (FlatConnectionUiModel *this,QModelIndex *param_1,int param_2)
+
+{
+  
+  iVar11 = 0x24b54 + 0x4e0ab51c;
+  iVar5 = *(int *)(param_1 + 8);
+  if (((((*(int *)param_2 < 0) || (*(int *)(param_2 + 4) < 0)) ||
+       (*(int **)(param_2 + 0xc) == (int *)0x0)) || (*(int *)(param_2 + 4) != 0)) ||
+     ((((**(code **)(**(int **)(param_2 + 0xc) + 0x34))&local_44, -1 < local_44 && (-1 < local_40)
+       ) && (local_38 != 0)))) {
+    *this = 0;
+    *(uint *)(this + 8) = *(uint *)(this + 8) & 0xc0000000;
+    this[0xb] = (FlatConnectionUiModel)0x80;
+  }
+  else {
+    local_38 = 0;
+    local_3c = 0;
+    if ((*(int *)param_2 == 0) && (*(iVar5 + 8) != '\0')) {
+      qtTrId(local_2c,"qtn_conn_no_connections");
+      QVariant::QVariant((QVariant *)this,(QString *)local_2c);
+    }
+    else {
+      (**(code **)(*(int *)param_1 + 0xa4))&local_54,param_1,param_2;
+      if ((local_54 < 0) || ((local_50 < 0 || (local_48 == 0)))) {
+        *this = 0;
+        *(uint *)(this + 8) = *(uint *)(this + 8) & 0xc0000000;
+        this[0xb] = (FlatConnectionUiModel)0x80;
+      }
+      else {
+        local_30 = *(Data **)@QListData::shared_null;
+        local_90 = 0;
+        do {
+          local_74 = 0xffffffff;
+          local_70 = 0xffffffff;
+          local_6c = 0;
+          local_68 = 0;
+          (**(code **)(**(int **)(iVar5 + 4) + 0x30))
+                    (auStack_64,*(int **)(iVar5 + 4),local_54,local_90,&local_74);
+          local_6c = 0;
+          local_68 = 0;
+          (**(code **)(**(int **)(iVar5 + 4) + 0x44))(aQStack_88,*(int **)(iVar5 + 4),auStack_64,0);
+          pDVar3 = local_30;
+          if (*(int *)local_30 == 1) {
+            puVar8 = QListData::append();
+            pQVar7 = operator_new(0x10);
+            QVariant::QVariant(pQVar7,aQStack_88);
+            *puVar8 = pQVar7;
+          }
+          else {
+            iVar13 = *(int *)(local_30 + 8) + 4;
+            local_34 = 0x7fffffff;
+            pDVar6 = (Data *)QListData::detach_grow((int *)&local_30,(int)&local_34);
+            pDVar4 = local_30;
+            iVar15 = iVar13 * 4 + 4;
+            iVar11 = local_34 * 4;
+            iVar9 = *(int *)(local_30 + 8) + 4;
+            pDVar12 = local_30 + iVar9 * 4 + 4;
+            pDVar14 = pDVar12 + iVar11;
+            if (pDVar12 != pDVar14) {
+              iVar11 = 4;
+              pQVar7 = operator_new(0x10);
+              QVariant::QVariant(pQVar7,*(QVariant **)(pDVar3 + iVar13 * 4 + 4));
+              *(QVariant **)(pDVar4 + iVar9 * 4 + 4) = pQVar7;
+              if (pDVar14 != pDVar4 + iVar9 * 4 + 8) {
+                if (((uint)(pDVar14 + (-4 - (int)pDVar12)) & 7) >> 2 != 0) {
+                  pQVar7 = operator_new(0x10);
+                  QVariant::QVariant(pQVar7,*(QVariant **)(pDVar3 + iVar13 * 4 + 8));
+                  *(QVariant **)(pDVar4 + iVar9 * 4 + 8) = pQVar7;
+                  iVar11 = 8;
+                  if (pDVar14 == pDVar4 + iVar9 * 4 + 0xc) goto LAB_4e0ab7e0;
+                }
+                do {
+                  iVar9 = iVar11 + 4;
+                  pQVar7 = operator_new(0x10);
+                  QVariant::QVariant(pQVar7,*(QVariant **)(pDVar3 + iVar11 + iVar15));
+                  *(QVariant **)(pDVar12 + iVar11) = pQVar7;
+                  pQVar7 = operator_new(0x10);
+                  iVar11 = iVar11 + 8;
+                  QVariant::QVariant(pQVar7,*(QVariant **)(pDVar3 + iVar9 + iVar15));
+                  *(QVariant **)(pDVar12 + iVar9) = pQVar7;
+                } while (pDVar14 != pDVar12 + iVar11);
+              }
+LAB_4e0ab7e0:
+              iVar11 = local_34 << 2;
+              iVar9 = *(int *)(local_30 + 8) + 4;
+            }
+            pDVar4 = local_30;
+            iVar13 = local_34 + 1;
+            iVar9 = iVar9 * 4 + 4;
+            pDVar12 = local_30 + iVar13 * 4 + iVar9;
+            pDVar14 = local_30 + *(int *)(local_30 + 0xc) * 4 + 0x14;
+            if (pDVar12 != pDVar14) {
+              pQVar7 = operator_new(0x10);
+              iVar10 = 4;
+              iVar2 = iVar11 + iVar15;
+              QVariant::QVariant(pQVar7,*(QVariant **)(pDVar3 + iVar11 + iVar15));
+              *(QVariant **)(pDVar4 + iVar13 * 4 + iVar9) = pQVar7;
+              if (pDVar14 != pDVar12 + 4) {
+                if (((uint)(pDVar14 + (-4 - (int)pDVar12)) & 7) >> 2 != 0) {
+                  pQVar7 = operator_new(0x10);
+                  QVariant::QVariant(pQVar7,*(QVariant **)(pDVar3 + iVar2 + 4));
+                  *(QVariant **)(pDVar12 + 4) = pQVar7;
+                  iVar10 = 8;
+                  if (pDVar14 == pDVar12 + 8) goto LAB_4e0ab8dc;
+                }
+                do {
+                  iVar11 = iVar10 + 4;
+                  pQVar7 = operator_new(0x10);
+                  QVariant::QVariant(pQVar7,*(QVariant **)(pDVar3 + iVar10 + iVar2));
+                  *(QVariant **)(pDVar12 + iVar10) = pQVar7;
+                  pQVar7 = operator_new(0x10);
+                  iVar10 = iVar10 + 8;
+                  QVariant::QVariant(pQVar7,*(QVariant **)(pDVar3 + iVar11 + iVar2));
+                  *(QVariant **)(pDVar12 + iVar11) = pQVar7;
+                } while (pDVar14 != pDVar12 + iVar10);
+              }
+            }
+LAB_4e0ab8dc:
+            if (iVar11 + -1 == 0) {
+              QList<QVariant>::QList_QVariant___free((QList<QVariant> *)&local_30,pDVar6);
+            }
+            pDVar3 = local_30;
+            iVar11 = local_34;
+            iVar15 = *(int *)(local_30 + 8);
+            pQVar7 = operator_new(0x10);
+            QVariant::QVariant(pQVar7,aQStack_88);
+            *(QVariant **)(pDVar3 + iVar11 * 4 + iVar15 * 4 + 0x14) = pQVar7;
+          }
+          local_90 = local_90 + 1;
+          QVariant::~QVariant(aQStack_88);
+          local_5c = 0;
+          local_58 = 0;
+        } while (local_90 != 8);
+        QVariant::QVariant((QVariant *)this,(QList *)&local_30);
+        if (local_30 != (Data *)0x0) {
+          if (iVar5 + -1 == 0) {
+            QList<QVariant>::QList_QVariant___free((QList<QVariant> *)&local_30,local_30);
+          }
+        }
+      }
+    }
+  }
+  return this;
+}
+
+// ===== 4e0aba5c ConnUi::FlatConnectionUiModel::sourceRowsInserted(QModelIndex const&, int, int)
+
+/* ConnUi::FlatConnectionUiModel::sourceRowsInserted(QModelIndex const&, int, int) */
+
+void __thiscall
+ConnUi::FlatConnectionUiModel::ConnUi__FlatConnectionUiModel__sourceRowsInserted
+          (FlatConnectionUiModel *this,QModelIndex *param_1,int param_2,int param_3)
+
+{
+  
+  iVar1 = *(int *)(this + 8);
+  if (*(iVar1 + 8) != '\0') {
+    local_30 = 0;
+    local_34 = 0xffffffff;
+    local_38 = 0xffffffff;
+    local_2c = 0;
+    QAbstractItemModel::beginRemoveRows((QModelIndex *)this,(int)&local_38,0);
+    local_30 = 0;
+    local_2c = 0;
+    QAbstractItemModel::endRemoveRows();
+    *(undefined1 *)(iVar1 + 8) = 0;
+  }
+  if (param_2 <= param_3) {
+    do {
+      local_58 = 0xffffffff;
+      pcVar2 = *(code **)(*(int *)this + 0xa8);
+      local_54 = 0xffffffff;
+      local_50 = 0;
+      local_4c = 0;
+      (**(code **)(**(int **)(iVar1 + 4) + 0x30))
+                (auStack_68,*(int **)(iVar1 + 4),param_2,0,&local_58);
+      (*pcVar2)(local_48,this,auStack_68);
+      local_60 = 0;
+      local_5c = 0;
+      local_50 = 0;
+      local_4c = 0;
+      if (local_3c == (int *)0x0) {
+        local_78 = 0xffffffff;
+        local_74 = 0xffffffff;
+        local_70 = 0;
+        local_6c = 0;
+      }
+      else {
+        (**(code **)(*local_3c + 0x34))&local_78,local_3c,local_48;
+      }
+      param_2 = param_2 + 1;
+      QAbstractItemModel::beginInsertRows((QModelIndex *)this,(int)&local_78,local_48[0]);
+      local_70 = 0;
+      local_6c = 0;
+      QAbstractItemModel::endInsertRows();
+      local_40 = 0;
+      local_3c = (int *)0x0;
+    } while (param_2 <= param_3);
+  }
+  return;
+}
+
+// ===== 4e0abbd0 ConnUi::FlatConnectionUiModel::sourceRowsRemoved(QModelIndex const&, int, int)
+
+/* ConnUi::FlatConnectionUiModel::sourceRowsRemoved(QModelIndex const&, int, int) */
+
+void __thiscall
+ConnUi::FlatConnectionUiModel::ConnUi__FlatConnectionUiModel__sourceRowsRemoved
+          (FlatConnectionUiModel *this,QModelIndex *param_1,int param_2,int param_3)
+
+{
+  
+  iVar3 = *(int *)(this + 8);
+  if (param_2 <= param_3) {
+    do {
+      local_48 = 0xffffffff;
+      pcVar4 = *(code **)(*(int *)this + 0xa8);
+      local_44 = 0xffffffff;
+      local_40 = 0;
+      local_3c = 0;
+      (**(code **)(**(int **)(iVar3 + 4) + 0x30))
+                (auStack_58,*(int **)(iVar3 + 4),param_2,0,&local_48);
+      (*pcVar4)(local_38,this,auStack_58);
+      local_50 = 0;
+      local_4c = 0;
+      local_40 = 0;
+      local_3c = 0;
+      if (-1 < local_38[0]) {
+        if (local_2c == (int *)0x0) {
+          local_68 = 0xffffffff;
+          local_64 = 0xffffffff;
+          local_60 = 0;
+          local_5c = 0;
+        }
+        else {
+          (**(code **)(*local_2c + 0x34))&local_68,local_2c,local_38;
+        }
+        QAbstractItemModel::beginRemoveRows((QModelIndex *)this,(int)&local_68,local_38[0]);
+        local_60 = 0;
+        local_5c = 0;
+        QAbstractItemModel::endRemoveRows();
+      }
+      param_2 = param_2 + 1;
+      local_30 = 0;
+      local_2c = (int *)0x0;
+    } while (param_2 <= param_3);
+    iVar3 = *(int *)(this + 8);
+  }
+  local_70 = 0;
+  local_6c = 0;
+  local_78 = 0xffffffff;
+  local_74 = 0xffffffff;
+  uVar2 = (uint)*(byte *)(iVar3 + 8);
+  iVar1 = (**(code **)(**(int **)(iVar3 + 4) + 0x38))(*(int **)(iVar3 + 4),&local_78);
+  local_6c = 0;
+  local_70 = 0;
+  *(bool *)(iVar3 + 8) = iVar1 < 1;
+  if ((uVar2 == 0) && (*(*(int *)(this + 8) + 8) != '\0')) {
+    local_84 = 0xffffffff;
+    local_88 = 0xffffffff;
+    local_80 = uVar2;
+    local_7c = uVar2;
+    QAbstractItemModel::beginInsertRows((QModelIndex *)this,(int)&local_88,0);
+    local_80 = uVar2;
+    local_7c = uVar2;
+    QAbstractItemModel::endInsertRows();
+  }
+  return;
+}
+

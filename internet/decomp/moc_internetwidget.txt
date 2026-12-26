@@ -1,0 +1,85 @@
+// ===== 000142bc ConnUi::InternetWidget::metaObject() const
+
+/* ConnUi::InternetWidget::metaObject() const */
+
+int __thiscall ConnUi::InternetWidget::ConnUi__InternetWidget__metaObject(InternetWidget *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(45932 + 0x142d4 + @ConnUi::InternetWidget::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 000142fc ConnUi::InternetWidget::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::InternetWidget::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::InternetWidget::ConnUi__InternetWidget__qt_metacall
+          (InternetWidget *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = DcpWidget::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      ConnUi__InternetWidget__disconnected(this,*(InternetAccessPoint **)(param_4 + 4));
+      iVar1 = iVar1 + -8;
+      break;
+    case 1:
+      ConnUi__InternetWidget__connected(this,*(InternetAccessPoint **)(param_4 + 4));
+      iVar1 = iVar1 + -8;
+      break;
+    case 2:
+      iVar1 = iVar1 + -8;
+      ConnUi__InternetWidget__openKnownNetworks(this);
+      break;
+    case 3:
+      iVar1 = iVar1 + -8;
+      ConnUi__InternetWidget__openCreateNewConnection(this);
+      break;
+    case 4:
+      iVar1 = iVar1 + -8;
+      ConnUi__InternetWidget__openSelectConnectionDialog();
+      break;
+    case 5:
+      iVar1 = iVar1 + -8;
+      ConnUi__InternetWidget__openDataCounters(this);
+      break;
+    case 6:
+      iVar1 = iVar1 + -8;
+      ConnUi__InternetWidget__connectButtonClicked(this);
+      break;
+    case 7:
+      ConnUi__InternetWidget__changeToManualDialogFinished(this,**(int **)(param_4 + 4));
+    default:
+      iVar1 = iVar1 + -8;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 000143e4 ConnUi::InternetWidget::qt_metacast(char const*)
+
+/* ConnUi::InternetWidget::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::InternetWidget::ConnUi__InternetWidget__qt_metacast(InternetWidget *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(45636 + 0x143fc + "ConnUi::InternetWidget"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_0001f788)(this,param_1);
+  return;
+}
+

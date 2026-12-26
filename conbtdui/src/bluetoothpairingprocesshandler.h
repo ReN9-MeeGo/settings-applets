@@ -31,7 +31,7 @@ private slots:
     void sheetFinished();
     void hideWindows();
     void showPinCodeSheet();
-    void showConfirmationSheet(uint passkey, bool showPasskey = bool());
+    void showConfirmationSheet(uint passkey, bool showPasskey = true);
 
 public:
     void startLegacyPairing();    // ?

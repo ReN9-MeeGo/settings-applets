@@ -1,0 +1,92 @@
+// ===== 4e0bc050 ConnUi::InternetStatisticsReporter::metaObject() const
+
+/* ConnUi::InternetStatisticsReporter::metaObject() const */
+
+int __thiscall
+ConnUi::InternetStatisticsReporter::ConnUi__InternetStatisticsReporter__metaObject
+          (InternetStatisticsReporter *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x14008 + 0x4e0bc068 + @ConnUi::InternetStatisticsReporter::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e0bc090 ConnUi::InternetStatisticsReporter::statistics(unsigned int, int, unsigned int, unsigned int)
+
+/* ConnUi::InternetStatisticsReporter::statistics(unsigned int, int, unsigned int, unsigned int) */
+
+void ConnUi::InternetStatisticsReporter::ConnUi__InternetStatisticsReporter__statistics
+               (uint param_1,int param_2,uint param_3,uint param_4)
+
+{
+  
+  local_1c = (void *)0x0;
+  local_18 = local_24;
+  local_14 = &local_28;
+  local_10 = &local_2c;
+  local_2c = param_4;
+  local_28 = param_3;
+  local_24[0] = param_2;
+  QMetaObject::activate
+            ((QObject *)param_1,*(QMetaObject **)(0x13fc0 + 0x4e0bc0b0 + @ConnUi::InternetStatisticsReporter::staticMetaObject),0,
+             &local_1c);
+  return;
+}
+
+// ===== 4e0bc0fc ConnUi::InternetStatisticsReporter::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::InternetStatisticsReporter::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::InternetStatisticsReporter::ConnUi__InternetStatisticsReporter__qt_metacall
+          (InternetStatisticsReporter *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 1) {
+      iVar1 = -2;
+      ConnUi__InternetStatisticsReporter__start((int)this);
+    }
+    else if (iVar1 == 2) {
+      iVar1 = -1;
+      ConnUi__InternetStatisticsReporter__stop();
+    }
+    else {
+      if (iVar1 == 0) {
+        ConnUi__InternetStatisticsReporter__statistics
+                  ((uint)this,**(int **)(param_4 + 4),**(uint **)(param_4 + 8),
+                   **(uint **)(param_4 + 0xc));
+      }
+      iVar1 = iVar1 + -3;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 4e0bc19c ConnUi::InternetStatisticsReporter::qt_metacast(char const*)
+
+/* ConnUi::InternetStatisticsReporter::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::InternetStatisticsReporter::ConnUi__InternetStatisticsReporter__qt_metacast
+          (InternetStatisticsReporter *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x13ebc + 0x4e0bc1b4 + "ConnUi::InternetStatisticsReporter"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e0d0b1c)(this,param_1);
+  return;
+}
+

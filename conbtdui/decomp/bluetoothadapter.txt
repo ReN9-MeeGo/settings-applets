@@ -1,0 +1,4376 @@
+// ===== 4dff6fd4 ConnUi::BluetoothAdapter::isDiscoverableSync() const
+
+/* ConnUi::BluetoothAdapter::isDiscoverableSync() const */
+
+undefined1 __thiscall
+ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__isDiscoverableSync(BluetoothAdapter *this)
+
+{
+  return *(undefined1 *)(*(int *)(this + 8) + 0x30);
+}
+
+// ===== 4dff6ff0 ConnUi::BluetoothAdapter::setDiscoverableSync(bool)
+
+/* ConnUi::BluetoothAdapter::setDiscoverableSync(bool) */
+
+void __thiscall
+ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__setDiscoverableSync
+          (BluetoothAdapter *this,bool param_1)
+
+{
+  *(bool *)(*(int *)(this + 8) + 0x30) = param_1;
+  return;
+}
+
+// ===== 4dff700c ConnUi::BluetoothAdapterPrivate::isValid() const
+
+/* ConnUi::BluetoothAdapterPrivate::isValid() const */
+
+void __thiscall
+ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__isValid
+          (BluetoothAdapterPrivate *this)
+
+{
+  if (*(int *)(this + 0x10) == 0) {
+    return;
+  }
+  QDBusAbstractInterface::isValid();
+  return;
+}
+
+// ===== 4dff7038 ConnUi::BluetoothAdapter::isValid() const
+
+/* ConnUi::BluetoothAdapter::isValid() const */
+
+void __thiscall ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__isValid(BluetoothAdapter *this)
+
+{
+  BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__isValid
+            (*(BluetoothAdapterPrivate **)(this + 8));
+  return;
+}
+
+// ===== 4dff7050 ConnUi::BluetoothAdapterPrivate::serviceRegistered()
+
+/* ConnUi::BluetoothAdapterPrivate::serviceRegistered() */
+
+void __thiscall
+ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__serviceRegistered
+          (BluetoothAdapterPrivate *this)
+
+{
+  this[0x1c] = (BluetoothAdapterPrivate)0x1;
+  *(this + 0x24) = 0;
+  QTimer::start(*(int *)(this + 0x20));
+  return;
+}
+
+// ===== 4dff707c FUN_4dff707c
+
+int FUN_4dff707c(QList<QVariant> *param_1)
+
+{
+  
+  local_2c[0] = 0x7fffffff;
+  iVar6 = *(int *)param_1 + *(int *)(*(int *)param_1 + 8) * 4;
+  pDVar2 = (Data *)QListData::detach_grow((int *)param_1,(int)local_2c);
+  puVar7 = (iVar6 + 0x14);
+  iVar8 = local_2c[0] * 4;
+  iVar5 = *(int *)param_1;
+  iVar4 = *(int *)(iVar5 + 8) + 4;
+  iVar9 = iVar5 + iVar4 * 4;
+  puVar10 = (iVar9 + 4);
+  puVar11 = puVar10 + local_2c[0];
+  if (puVar10 != puVar11) {
+    pQVar3 = operator_new(0x10);
+    iVar8 = 4;
+    QVariant::QVariant(pQVar3,(QVariant *)*puVar7);
+    *puVar10 = pQVar3;
+    if (puVar11 != (iVar9 + 8)) {
+      if (((int)puVar11 + (-4 - (int)puVar10)) * 0x20000000 < 0) {
+        iVar8 = 8;
+        pQVar3 = operator_new(0x10);
+        QVariant::QVariant(pQVar3,*(QVariant **)(iVar6 + 0x18));
+        *(QVariant **)(iVar9 + 8) = pQVar3;
+        if (puVar11 == (iVar9 + 0xc)) goto LAB_4dff7184;
+      }
+      do {
+        iVar4 = iVar8 + 4;
+        pQVar3 = operator_new(0x10);
+        QVariant::QVariant(pQVar3,*(QVariant **)((int)puVar7 + iVar8));
+        *(QVariant **)((int)puVar10 + iVar8) = pQVar3;
+        pQVar3 = operator_new(0x10);
+        iVar8 = iVar8 + 8;
+        QVariant::QVariant(pQVar3,*(QVariant **)((int)puVar7 + iVar4));
+        *(QVariant **)((int)puVar10 + iVar4) = pQVar3;
+      } while (puVar11 != (iVar8 + (int)puVar10));
+    }
+LAB_4dff7184:
+    iVar5 = *(int *)param_1;
+    iVar8 = local_2c[0] << 2;
+    iVar4 = *(int *)(iVar5 + 8) + 4;
+  }
+  iVar4 = iVar5 + iVar4 * 4 + local_2c[0] * 4;
+  puVar10 = (iVar4 + 8);
+  puVar11 = (iVar5 + *(int *)(iVar5 + 0xc) * 4 + 0x14);
+  if (puVar10 != puVar11) {
+    puVar7 = ((int)puVar7 + iVar8);
+    pQVar3 = operator_new(0x10);
+    QVariant::QVariant(pQVar3,(QVariant *)*puVar7);
+    *puVar10 = pQVar3;
+    iVar8 = 4;
+    if (puVar11 != (iVar4 + 0xc)) {
+      if (((int)puVar11 + (-4 - (int)puVar10)) * 0x20000000 < 0) {
+        iVar8 = 8;
+        pQVar3 = operator_new(0x10);
+        QVariant::QVariant(pQVar3,(QVariant *)puVar7[1]);
+        *(QVariant **)(iVar4 + 0xc) = pQVar3;
+        if (puVar11 == (iVar4 + 0x10)) goto LAB_4dff7268;
+      }
+      do {
+        iVar4 = iVar8 + 4;
+        pQVar3 = operator_new(0x10);
+        QVariant::QVariant(pQVar3,*(QVariant **)((int)puVar7 + iVar8));
+        *(QVariant **)((int)puVar10 + iVar8) = pQVar3;
+        pQVar3 = operator_new(0x10);
+        iVar8 = iVar8 + 8;
+        QVariant::QVariant(pQVar3,*(QVariant **)((int)puVar7 + iVar4));
+        *(QVariant **)((int)puVar10 + iVar4) = pQVar3;
+      } while (puVar11 != (iVar8 + (int)puVar10));
+    }
+  }
+LAB_4dff7268:
+  if (iVar8 + -1 == 0) {
+    QList<QVariant>::QList_QVariant___free(param_1,pDVar2);
+  }
+  return *(int *)param_1 + *(int *)(*(int *)param_1 + 8) * 4 + 0x14 + local_2c[0] * 4;
+}
+
+// ===== 4dff72b0 ConnUi::BluetoothAdapter::~BluetoothAdapter()
+
+/* ConnUi::BluetoothAdapter::~BluetoothAdapter() */
+
+BluetoothAdapter * __thiscall
+ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__D_BluetoothAdapter(BluetoothAdapter *this)
+
+{
+  
+  iVar1 = @ConnUi::BluetoothAdapterPrivate::refCount;
+  iVar4 = 0x5fb6c + 0x4dff72cc;
+  *(int *)this = *(int *)@vtable for ConnUi::BluetoothAdapter + 8;
+  local_1c = this;
+  QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____removeAll
+            ((QList<ConnUi::BluetoothAdapter*> *)(*(int *)(this + 8) + 0x34),&local_1c);
+  piVar2 = *(int **)(iVar4 + iVar1);
+  iVar3 = *piVar2 + -1;
+  *piVar2 = iVar3;
+  if (iVar3 < 1) {
+    piVar5 = *(int **)@ConnUi::BluetoothAdapterPrivate::globalInstance;
+    piVar2 = (int *)*piVar5;
+    if (piVar2 != (int *)0x0) {
+      (**(code **)(*piVar2 + 0x10))();
+      *piVar5 = 0;
+    }
+    **(undefined4 **)(iVar4 + iVar1) = 0;
+  }
+  *(this + 8) = 0;
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4dff7374 ConnUi::BluetoothAdapter::~BluetoothAdapter()
+
+/* ConnUi::BluetoothAdapter::~BluetoothAdapter() */
+
+BluetoothAdapter * __thiscall
+ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__D_BluetoothAdapter(BluetoothAdapter *this)
+
+{
+  
+  iVar1 = @ConnUi::BluetoothAdapterPrivate::refCount;
+  iVar4 = 0x5faa8 + 0x4dff7390;
+  *(int *)this = *(int *)@vtable for ConnUi::BluetoothAdapter + 8;
+  local_1c = this;
+  QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____removeAll
+            ((QList<ConnUi::BluetoothAdapter*> *)(*(int *)(this + 8) + 0x34),&local_1c);
+  piVar2 = *(int **)(iVar4 + iVar1);
+  iVar3 = *piVar2 + -1;
+  *piVar2 = iVar3;
+  if (iVar3 < 1) {
+    piVar5 = *(int **)@ConnUi::BluetoothAdapterPrivate::globalInstance;
+    piVar2 = (int *)*piVar5;
+    if (piVar2 != (int *)0x0) {
+      (**(code **)(*piVar2 + 0x10))();
+      *piVar5 = 0;
+    }
+    **(undefined4 **)(iVar4 + iVar1) = 0;
+  }
+  *(this + 8) = 0;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4dff7430 ConnUi::BluetoothAdapter::~BluetoothAdapter()
+
+/* ConnUi::BluetoothAdapter::~BluetoothAdapter() */
+
+BluetoothAdapter * __thiscall
+ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__D_BluetoothAdapter(BluetoothAdapter *this)
+
+{
+  
+  iVar1 = @ConnUi::BluetoothAdapterPrivate::refCount;
+  iVar4 = 0x5f9ec + 0x4dff744c;
+  *(int *)this = *(int *)@vtable for ConnUi::BluetoothAdapter + 8;
+  local_1c = this;
+  QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____removeAll
+            ((QList<ConnUi::BluetoothAdapter*> *)(*(int *)(this + 8) + 0x34),&local_1c);
+  piVar2 = *(int **)(iVar4 + iVar1);
+  iVar3 = *piVar2 + -1;
+  *piVar2 = iVar3;
+  if (iVar3 < 1) {
+    piVar5 = *(int **)@ConnUi::BluetoothAdapterPrivate::globalInstance;
+    piVar2 = (int *)*piVar5;
+    if (piVar2 != (int *)0x0) {
+      (**(code **)(*piVar2 + 0x10))();
+      *piVar5 = 0;
+    }
+    **(undefined4 **)(iVar4 + iVar1) = 0;
+  }
+  *(this + 8) = 0;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4dff74ec ConnUi::BluetoothAdapterPrivate::deviceRemoved(QDBusObjectPath const&)
+
+/* ConnUi::BluetoothAdapterPrivate::deviceRemoved(QDBusObjectPath const&) */
+
+void __thiscall
+ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__deviceRemoved
+          (BluetoothAdapterPrivate *this,QDBusObjectPath *param_1)
+
+{
+  
+  BluetoothDevice::ConnUi__BluetoothDevice__BluetoothDevice(aBStack_1c,param_1,(QObject *)0x0);
+  local_2c = *(int **)(this + 0x34);
+  if ((*(byte *)(local_2c + 4) & 1) == 0) {
+    QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____detach_helper
+              ((QList<ConnUi::BluetoothAdapter*> *)&local_2c);
+  }
+  local_28 = 0;
+  local_24 = local_2c + local_2c[2] + 5;
+  local_20 = local_2c + local_2c[3] + 5;
+  if (local_24 != local_20) {
+    do {
+      BluetoothAdapter::ConnUi__BluetoothAdapter__deviceRemoved
+                ((BluetoothAdapter *)*local_24,aBStack_1c);
+      local_24 = local_24 + 1;
+      if (local_28 != 0) break;
+    } while (local_24 != local_20);
+  }
+  QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____D_QList
+            ((QList<ConnUi::BluetoothAdapter*> *)&local_2c);
+  BluetoothDevice::ConnUi__BluetoothDevice__D_BluetoothDevice(aBStack_1c);
+  return;
+}
+
+// ===== 4dff75c8 ConnUi::BluetoothAdapterPrivate::deviceCreated(QDBusObjectPath const&)
+
+/* ConnUi::BluetoothAdapterPrivate::deviceCreated(QDBusObjectPath const&) */
+
+void __thiscall
+ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__deviceCreated
+          (BluetoothAdapterPrivate *this,QDBusObjectPath *param_1)
+
+{
+  
+  BluetoothDevice::ConnUi__BluetoothDevice__BluetoothDevice(aBStack_1c,param_1,(QObject *)0x0);
+  local_2c = *(int **)(this + 0x34);
+  if ((*(byte *)(local_2c + 4) & 1) == 0) {
+    QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____detach_helper
+              ((QList<ConnUi::BluetoothAdapter*> *)&local_2c);
+  }
+  local_28 = 0;
+  local_24 = local_2c + local_2c[2] + 5;
+  local_20 = local_2c + local_2c[3] + 5;
+  if (local_24 != local_20) {
+    do {
+      BluetoothAdapter::ConnUi__BluetoothAdapter__deviceCreated
+                ((BluetoothAdapter *)*local_24,aBStack_1c);
+      local_24 = local_24 + 1;
+      if (local_28 != 0) break;
+    } while (local_24 != local_20);
+  }
+  QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____D_QList
+            ((QList<ConnUi::BluetoothAdapter*> *)&local_2c);
+  BluetoothDevice::ConnUi__BluetoothDevice__D_BluetoothDevice(aBStack_1c);
+  return;
+}
+
+// ===== 4dff76a4 ConnUi::BluetoothAdapterPrivate::serviceUnregistered()
+
+/* ConnUi::BluetoothAdapterPrivate::serviceUnregistered() */
+
+void __thiscall
+ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__serviceUnregistered
+          (BluetoothAdapterPrivate *this)
+
+{
+  
+  this[0x1c] = (BluetoothAdapterPrivate)0x0;
+  if (*(int **)(this + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x10) + 0x10))();
+  }
+  local_20 = *(int **)(this + 0x34);
+  *(this + 0x10) = 0;
+  if ((*(byte *)(local_20 + 4) & 1) == 0) {
+    QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____detach_helper
+              ((QList<ConnUi::BluetoothAdapter*> *)&local_20);
+  }
+  local_1c = 0;
+  local_18 = local_20 + local_20[2] + 5;
+  local_14 = local_20 + local_20[3] + 5;
+  if (local_18 != local_14) {
+    do {
+      BluetoothAdapter::ConnUi__BluetoothAdapter__adapterInvalid((BluetoothAdapter *)*local_18);
+      local_18 = local_18 + 1;
+      if (local_1c != 0) break;
+    } while (local_18 != local_14);
+  }
+  QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____D_QList
+            ((QList<ConnUi::BluetoothAdapter*> *)&local_20);
+  return;
+}
+
+// ===== 4dff778c ConnUi::BluetoothAdapterPrivate::~BluetoothAdapterPrivate()
+
+/* ConnUi::BluetoothAdapterPrivate::~BluetoothAdapterPrivate() */
+
+BluetoothAdapterPrivate * __thiscall
+ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__D_BluetoothAdapterPrivate
+          (BluetoothAdapterPrivate *this)
+
+{
+  
+  local_20 = *(int **)(this + 0x2c);
+  *(int *)this = *(int *)(0x5f690 + 0x4dff77a8 + @vtable for ConnUi::BluetoothAdapterPrivate) + 8;
+  if ((*(byte *)(local_20 + 4) & 1) == 0) {
+    QList<ConnUi::BluetoothDevice*>::QList_ConnUi__BluetoothDevice____detach_helper
+              ((QList<ConnUi::BluetoothDevice*> *)&local_20);
+  }
+  local_1c = 0;
+  local_18 = local_20 + local_20[2] + 5;
+  local_14 = local_20 + local_20[3] + 5;
+  if (local_18 != local_14) {
+    do {
+      piVar3 = (int *)*local_18;
+      if (piVar3 != (int *)0x0) {
+        (**(code **)(*piVar3 + 0x10))(piVar3);
+      }
+      local_18 = local_18 + 1;
+    } while ((local_1c == 0) && (local_18 != local_14));
+  }
+  QList<ConnUi::BluetoothDevice*>::QList_ConnUi__BluetoothDevice____D_QList
+            ((QList<ConnUi::BluetoothDevice*> *)&local_20);
+  if (*(int **)(this + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x10) + 0x10))();
+  }
+  if (*(int **)(this + 0x18) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x18) + 0x10))();
+  }
+  QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____D_QList
+            ((QList<ConnUi::BluetoothAdapter*> *)(this + 0x34));
+  QList<ConnUi::BluetoothDevice*>::QList_ConnUi__BluetoothDevice____D_QList
+            ((QList<ConnUi::BluetoothDevice*> *)(this + 0x2c));
+  if (*(int *)(this + 0xc) != 0) {
+    piVar3 = (int *)(*(int *)(this + 0xc) + 0x34);
+    if (iVar2 + -1 == 0) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                ((QMap<QString,QVariant> *)(this + 0xc),*(QMapData **)(this + 0xc));
+    }
+  }
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4dff790c ConnUi::BluetoothAdapterPrivate::~BluetoothAdapterPrivate()
+
+/* ConnUi::BluetoothAdapterPrivate::~BluetoothAdapterPrivate() */
+
+BluetoothAdapterPrivate * __thiscall
+ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__D_BluetoothAdapterPrivate
+          (BluetoothAdapterPrivate *this)
+
+{
+  
+  local_20 = *(int **)(this + 0x2c);
+  *(int *)this = *(int *)(0x5f510 + 0x4dff7928 + @vtable for ConnUi::BluetoothAdapterPrivate) + 8;
+  if ((*(byte *)(local_20 + 4) & 1) == 0) {
+    QList<ConnUi::BluetoothDevice*>::QList_ConnUi__BluetoothDevice____detach_helper
+              ((QList<ConnUi::BluetoothDevice*> *)&local_20);
+  }
+  local_1c = 0;
+  local_18 = local_20 + local_20[2] + 5;
+  local_14 = local_20 + local_20[3] + 5;
+  if (local_18 != local_14) {
+    do {
+      piVar3 = (int *)*local_18;
+      if (piVar3 != (int *)0x0) {
+        (**(code **)(*piVar3 + 0x10))(piVar3);
+      }
+      local_18 = local_18 + 1;
+    } while ((local_1c == 0) && (local_18 != local_14));
+  }
+  QList<ConnUi::BluetoothDevice*>::QList_ConnUi__BluetoothDevice____D_QList
+            ((QList<ConnUi::BluetoothDevice*> *)&local_20);
+  if (*(int **)(this + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x10) + 0x10))();
+  }
+  if (*(int **)(this + 0x18) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x18) + 0x10))();
+  }
+  QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____D_QList
+            ((QList<ConnUi::BluetoothAdapter*> *)(this + 0x34));
+  QList<ConnUi::BluetoothDevice*>::QList_ConnUi__BluetoothDevice____D_QList
+            ((QList<ConnUi::BluetoothDevice*> *)(this + 0x2c));
+  if (*(int *)(this + 0xc) != 0) {
+    piVar3 = (int *)(*(int *)(this + 0xc) + 0x34);
+    if (iVar2 + -1 == 0) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                ((QMap<QString,QVariant> *)(this + 0xc),*(QMapData **)(this + 0xc));
+    }
+  }
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4dff7a84 ConnUi::BluetoothAdapterPrivate::~BluetoothAdapterPrivate()
+
+/* ConnUi::BluetoothAdapterPrivate::~BluetoothAdapterPrivate() */
+
+BluetoothAdapterPrivate * __thiscall
+ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__D_BluetoothAdapterPrivate
+          (BluetoothAdapterPrivate *this)
+
+{
+  
+  local_20 = *(int **)(this + 0x2c);
+  *(int *)this = *(int *)(0x5f398 + 0x4dff7aa0 + @vtable for ConnUi::BluetoothAdapterPrivate) + 8;
+  if ((*(byte *)(local_20 + 4) & 1) == 0) {
+    QList<ConnUi::BluetoothDevice*>::QList_ConnUi__BluetoothDevice____detach_helper
+              ((QList<ConnUi::BluetoothDevice*> *)&local_20);
+  }
+  local_1c = 0;
+  local_18 = local_20 + local_20[2] + 5;
+  local_14 = local_20 + local_20[3] + 5;
+  if (local_18 != local_14) {
+    do {
+      piVar3 = (int *)*local_18;
+      if (piVar3 != (int *)0x0) {
+        (**(code **)(*piVar3 + 0x10))(piVar3);
+      }
+      local_18 = local_18 + 1;
+    } while ((local_1c == 0) && (local_18 != local_14));
+  }
+  QList<ConnUi::BluetoothDevice*>::QList_ConnUi__BluetoothDevice____D_QList
+            ((QList<ConnUi::BluetoothDevice*> *)&local_20);
+  if (*(int **)(this + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x10) + 0x10))();
+  }
+  if (*(int **)(this + 0x18) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x18) + 0x10))();
+  }
+  QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____D_QList
+            ((QList<ConnUi::BluetoothAdapter*> *)(this + 0x34));
+  QList<ConnUi::BluetoothDevice*>::QList_ConnUi__BluetoothDevice____D_QList
+            ((QList<ConnUi::BluetoothDevice*> *)(this + 0x2c));
+  if (*(int *)(this + 0xc) != 0) {
+    piVar3 = (int *)(*(int *)(this + 0xc) + 0x34);
+    if (iVar2 + -1 == 0) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                ((QMap<QString,QVariant> *)(this + 0xc),*(QMapData **)(this + 0xc));
+    }
+  }
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4dff7bfc ConnUi::BluetoothAdapterPrivate::setSavedDiscoverableStatus(bool)
+
+/* ConnUi::BluetoothAdapterPrivate::setSavedDiscoverableStatus(bool) */
+
+void __thiscall
+ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__setSavedDiscoverableStatus
+          (BluetoothAdapterPrivate *this,bool param_1)
+
+{
+  
+  local_1c[0] = (Data *)QString::fromAscii_helper
+                                  ((0x5f224 + 0x4dff7c14 + "/system/osso/connectivity/BT/visible"),-1);
+  MGConfItem::MGConfItem(aMStack_28,(QString *)local_1c,(QObject *)0x0);
+  QVariant::QVariant(aQStack_38,param_1);
+  MGConfItem::set((QVariant *)aMStack_28);
+  QVariant::~QVariant(aQStack_38);
+  MGConfItem::~MGConfItem(aMStack_28);
+  return;
+}
+
+// ===== 4dff7ca0 ConnUi::BluetoothAdapterPrivate::savedDiscoverableStatus() const
+
+/* ConnUi::BluetoothAdapterPrivate::savedDiscoverableStatus() const */
+
+undefined4 __thiscall
+ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__savedDiscoverableStatus
+          (BluetoothAdapterPrivate *this)
+
+{
+  
+  iVar4 = 0x5f17c + 0x4dff7cbc;
+  local_2c[0] = QString("/system/osso/connectivity/BT/visible");
+  MGConfItem::MGConfItem(aMStack_3c,(QString *)local_2c,(QObject *)0x0);
+  MGConfItem::value();
+  QVariant::~QVariant(aQStack_50);
+  if ((local_48 & 0x3fffffff) != 0) {
+    MGConfItem::value();
+    uVar2 = QVariant::toBool();
+    QVariant::~QVariant(aQStack_60);
+    goto LAB_4dff7db4;
+  }
+  local_30 = QString("Discoverable");
+  iVar4 = *(int *)(this + 0xc);
+  if ((*(int *)(iVar4 + 0x3c) != 0) && (iVar3 = *(int *)(iVar4 + 0x38), -1 < iVar3)) {
+    iVar6 = iVar3 << 2;
+    iVar8 = iVar4;
+    do {
+      iVar5 = *(int *)(iVar6 + iVar8 + 4);
+      iVar7 = iVar8;
+      if (iVar5 != iVar4) {
+        do {
+          iVar8 = iVar5;
+          iVar4 = QString::operator<((QString *)(iVar8 + -0x1c),(QString *)&local_30);
+          if (iVar4 == 0) {
+            iVar4 = *(int *)(this + 0xc);
+            iVar5 = iVar8;
+            iVar8 = iVar7;
+            break;
+          }
+          iVar4 = *(int *)(this + 0xc);
+          iVar5 = *(int *)(iVar6 + iVar8 + 4);
+          iVar7 = iVar8;
+        } while (iVar5 != iVar4);
+      }
+      iVar3 = iVar3 + -1;
+      iVar6 = iVar3 * 4;
+      if (iVar3 < 0) goto code_r0x4dff7e34;
+      iVar4 = *(int *)(this + 0xc);
+    } while( true );
+  }
+LAB_4dff7d54:
+  local_68 = 0x80000000;
+  local_70[0] = 0;
+LAB_4dff7d78:
+  uVar2 = QVariant::toBool();
+  QVariant::~QVariant((QVariant *)local_70);
+LAB_4dff7db4:
+  MGConfItem::~MGConfItem(aMStack_3c);
+  return uVar2;
+code_r0x4dff7e34:
+  if (((iVar4 == iVar5) ||
+      (iVar4 = QString::operator<((QString *)&local_30,(QString *)(iVar5 + -0x1c)), iVar4 != 0)) ||
+     (*(int *)(this + 0xc) == iVar5)) goto LAB_4dff7d54;
+  QVariant::QVariant((QVariant *)local_70,(QVariant *)(iVar5 + -0x14));
+  goto LAB_4dff7d78;
+}
+
+// ===== 4dff7eac ConnUi::BluetoothAdapter::requestSession()
+
+/* ConnUi::BluetoothAdapter::requestSession() */
+
+void __thiscall
+ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__requestSession(BluetoothAdapter *this)
+
+{
+  
+  iVar3 = 0x5ef6c;
+  iVar2 = ConnUi__BluetoothAdapter__isValid(this);
+  iVar3 = iVar3 + 0x4dff7ecc;
+  if (iVar2 != 0) {
+    QDBusAbstractInterface::service();
+    QDBusAbstractInterface::path();
+    QDBusAbstractInterface::interface();
+    local_34 = QString("RequestSession");
+    QDBusMessage::createMethodCall
+              (aQStack_24,(QString *)&local_28,(QString *)&local_2c,(QString *)&local_30);
+    QDBusAbstractInterface::connection();
+    QDBusConnection::asyncCall(aQStack_38,(int)aQStack_3c);
+    QDBusConnection::~QDBusConnection(aQStack_3c);
+    this_00 = operator_new(0xc);
+    QDBusPendingCallWatcher::QDBusPendingCallWatcher
+              (this_00,(QDBusPendingCall *)aQStack_38,(QObject *)this);
+    connect(this_00,"2finished(QDBusPendingCallWatcher*)",*(this + 8),"1sessionRequestReply(QDBusPendingCallWatcher*)",0);
+    QDBusPendingCall::~QDBusPendingCall((QDBusPendingCall *)aQStack_38);
+    QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_24);
+  }
+  return;
+}
+
+// ===== 4dff8080 ConnUi::BluetoothAdapter::cancelDeviceCreation(ConnUi::BluetoothDevice const&)
+
+/* ConnUi::BluetoothAdapter::cancelDeviceCreation(ConnUi::BluetoothDevice const&) */
+
+void ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__cancelDeviceCreation
+               (BluetoothDevice *param_1)
+
+{
+  
+  iVar2 = ConnUi__BluetoothAdapter__isValid((BluetoothAdapter *)param_1);
+  if (iVar2 != 0) {
+    pQVar3 = *(QVariant **)(*(int *)(param_1 + 8) + 0x10);
+    local_30 = (Data *)QString::fromAscii_helper
+                                 ((0x5ed94 + 0x4dff80a4 + "CancelDeviceCreation"),-1);
+    BluetoothDevice::ConnUi__BluetoothDevice__address();
+    QVariant::QVariant(aQStack_48,10,local_2c,0);
+    local_50 = 0x80000000;
+    local_60 = 0x80000000;
+    local_70 = 0x80000000;
+    local_b8[0] = 0;
+    local_80 = 0x80000000;
+    local_90 = 0x80000000;
+    local_a0 = 0x80000000;
+    local_58[0] = 0;
+    local_b0 = 0x80000000;
+    local_68[0] = 0;
+    local_78[0] = 0;
+    local_88[0] = 0;
+    local_98[0] = 0;
+    local_a8[0] = 0;
+    QDBusAbstractInterface::asyncCall
+              (aQStack_34,pQVar3,(QVariant *)&local_30,aQStack_48,(QVariant *)local_58,
+               (QVariant *)local_68,(QVariant *)local_78,(QVariant *)local_88,(QVariant *)local_98);
+    QDBusPendingCall::~QDBusPendingCall((QDBusPendingCall *)aQStack_34);
+    QVariant::~QVariant((QVariant *)local_b8);
+    QVariant::~QVariant((QVariant *)local_a8);
+    QVariant::~QVariant((QVariant *)local_98);
+    QVariant::~QVariant((QVariant *)local_88);
+    QVariant::~QVariant((QVariant *)local_78);
+    QVariant::~QVariant((QVariant *)local_68);
+    QVariant::~QVariant((QVariant *)local_58);
+    QVariant::~QVariant(aQStack_48);
+  }
+  return;
+}
+
+// ===== 4dff8338 ConnUi::BluetoothAdapterPrivate::sessionRequestReply(QDBusPendingCallWatcher*)
+
+/* ConnUi::BluetoothAdapterPrivate::sessionRequestReply(QDBusPendingCallWatcher*) */
+
+void ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__sessionRequestReply
+               (QDBusPendingCallWatcher *param_1)
+
+{
+  
+  QDBusPendingReplyData::QDBusPendingReplyData((QDBusPendingReplyData *)local_2c);
+  iVar3 = 0x5eac4;
+  QDBusPendingReplyData::assign((QDBusPendingCall *)local_2c);
+  if (local_2c[0] != 0) {
+    QDBusPendingReplyData::setMetaTypes((int)local_2c,(int *)0x0);
+  }
+  iVar2 = QDBusPendingCall::isError();
+  if (iVar2 == 0) {
+    local_50 = *(int **)(param_1 + 0x34);
+    if ((*(byte *)(local_50 + 4) & 1) == 0) {
+      QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____detach_helper
+                ((QList<ConnUi::BluetoothAdapter*> *)&local_50);
+    }
+    local_4c = 0;
+    local_48 = local_50 + local_50[2] + 5;
+    local_44 = local_50 + local_50[3] + 5;
+    if (local_48 != local_44) {
+      do {
+        BluetoothAdapter::ConnUi__BluetoothAdapter__sessionObtained((BluetoothAdapter *)*local_48);
+        local_48 = local_48 + 1;
+        if (local_4c != 0) break;
+      } while (local_48 != local_44);
+    }
+    QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____D_QList
+              ((QList<ConnUi::BluetoothAdapter*> *)&local_50);
+  }
+  else {
+    QDBusPendingCall::error();
+    QDBusError::name();
+    QString::toUtf8();
+    iVar2 = local_34[3];
+    QDBusError::message();
+    QString::toUtf8();
+    qWarning((iVar3 + 0x4dff8374 + "Session request failed: %s, %s"),iVar2,local_3c[3]);
+    local_70 = *(int **)(param_1 + 0x34);
+    if ((*(byte *)(local_70 + 4) & 1) == 0) {
+      QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____detach_helper
+                ((QList<ConnUi::BluetoothAdapter*> *)&local_70);
+    }
+    local_6c = 0;
+    local_68 = local_70 + local_70[2] + 5;
+    local_64 = local_70 + local_70[3] + 5;
+    if (local_68 != local_64) {
+      do {
+        BluetoothAdapter::ConnUi__BluetoothAdapter__sessionRejected((BluetoothAdapter *)*local_68);
+        local_68 = local_68 + 1;
+        if (local_6c != 0) break;
+      } while (local_68 != local_64);
+    }
+    QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____D_QList
+              ((QList<ConnUi::BluetoothAdapter*> *)&local_70);
+  }
+  QObject::deleteLater();
+  QDBusPendingReplyData::~QDBusPendingReplyData((QDBusPendingReplyData *)local_2c);
+  return;
+}
+
+// ===== 4dff8678 ConnUi::BluetoothAdapter::registerAgent(ConnUi::BluetoothAgent const&)
+
+/* ConnUi::BluetoothAdapter::registerAgent(ConnUi::BluetoothAgent const&) */
+
+void ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__registerAgent(BluetoothAgent *param_1)
+
+{
+  
+  iVar2 = ConnUi__BluetoothAdapter__isValid((BluetoothAdapter *)param_1);
+  iVar4 = "RegisterAgent";
+  iVar6 = 0x5e79c + 0x4dff869c;
+  if (iVar2 != 0) {
+    pQVar8 = *(QVariant **)(*(int *)(param_1 + 8) + 0x10);
+    local_34 = QString("RegisterAgent");
+    BluetoothAgent::ConnUi__BluetoothAgent__path();
+    local_30 = local_2c;
+    iVar2 = @QMetaTypeId<QDBusObjectPath>::qt_metatype_id()::metatype_id;
+    QDBusObjectPath::check();
+    piVar7 = *(int **)(iVar6 + iVar2);
+    if (*piVar7 == 0) {
+      iVar3 = QMetaType::registerType
+                        ("QDBusObjectPath",
+                         *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusObjectPath>(QDBusObjectPath*)),
+                         *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusObjectPath>(QDBusObjectPath const*)));
+      *piVar7 = iVar3;
+    }
+    iVar3 = "";
+    QVariant::QVariant(aQStack_68,**(int **)(iVar6 + iVar2),&local_30,0);
+    QVariant::QVariant(aQStack_78,(iVar6 + iVar3));
+    local_80 = 0x80000000;
+    local_90 = 0x80000000;
+    local_d8[0] = 0;
+    local_a0 = 0x80000000;
+    local_b0 = 0x80000000;
+    local_c0 = 0x80000000;
+    local_d0 = 0x80000000;
+    local_88[0] = 0;
+    local_98[0] = 0;
+    local_a8[0] = 0;
+    local_b8[0] = 0;
+    local_c8[0] = 0;
+    QDBusAbstractInterface::call
+              (aQStack_38,pQVar8,(QVariant *)&local_34,aQStack_68,aQStack_78,(QVariant *)local_88,
+               (QVariant *)local_98,(QVariant *)local_a8,(QVariant *)local_b8);
+    QDBusError::QDBusError(aQStack_58,(QDBusMessage *)aQStack_38);
+    QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_38);
+    QVariant::~QVariant((QVariant *)local_d8);
+    QVariant::~QVariant((QVariant *)local_c8);
+    QVariant::~QVariant((QVariant *)local_b8);
+    QVariant::~QVariant((QVariant *)local_a8);
+    QVariant::~QVariant((QVariant *)local_98);
+    QVariant::~QVariant((QVariant *)local_88);
+    QVariant::~QVariant(aQStack_78);
+    QVariant::~QVariant(aQStack_68);
+    iVar2 = QDBusError::isValid();
+    if (iVar2 != 0) {
+      QDBusError::name();
+      QString::toUtf8();
+      if ((*local_40 != 1) || (piVar7 = (int *)local_40[3], piVar7 != local_40 + 4)) {
+        QByteArray::realloc((int)&local_40);
+        piVar7 = (int *)local_40[3];
+      }
+      QDBusError::message();
+      QString::toUtf8();
+      if ((*local_48 != 1) || (piVar5 = (int *)local_48[3], piVar5 != local_48 + 4)) {
+        QByteArray::realloc((int)&local_48);
+        piVar5 = (int *)local_48[3];
+      }
+      qWarning("%s returned error '%s': %s",iVar6 + iVar4,piVar7,piVar5);
+    }
+  }
+  return;
+}
+
+// ===== 4dff8b9c ConnUi::BluetoothAdapter::releaseSession()
+
+/* ConnUi::BluetoothAdapter::releaseSession() */
+
+void __thiscall
+ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__releaseSession(BluetoothAdapter *this)
+
+{
+  
+  iVar3 = 0x5e284 + 0x4dff8bb4;
+  iVar2 = ConnUi__BluetoothAdapter__isValid(this);
+  iVar7 = "ReleaseSession";
+  if (iVar2 != 0) {
+    pQVar6 = *(QVariant **)(*(int *)(this + 8) + 0x10);
+    local_2c[0] = QString("ReleaseSession");
+    local_58 = 0x80000000;
+    local_68 = 0x80000000;
+    local_78 = 0x80000000;
+    local_d0[0] = 0;
+    local_88 = 0x80000000;
+    local_b8 = 0x80000000;
+    local_98 = 0x80000000;
+    local_60[0] = 0;
+    local_c8 = 0x80000000;
+    local_70[0] = 0;
+    local_80[0] = 0;
+    local_90[0] = 0;
+    local_a0[0] = 0;
+    local_b0[0] = 0;
+    local_c0[0] = 0;
+    local_a8 = 0x80000000;
+    QDBusAbstractInterface::call
+              (aQStack_30,pQVar6,(QVariant *)local_2c,(QVariant *)local_60,(QVariant *)local_70,
+               (QVariant *)local_80,(QVariant *)local_90,(QVariant *)local_a0,(QVariant *)local_b0);
+    QDBusError::QDBusError(aQStack_50,(QDBusMessage *)aQStack_30);
+    QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_30);
+    QVariant::~QVariant((QVariant *)local_d0);
+    QVariant::~QVariant((QVariant *)local_c0);
+    QVariant::~QVariant((QVariant *)local_b0);
+    QVariant::~QVariant((QVariant *)local_a0);
+    QVariant::~QVariant((QVariant *)local_90);
+    QVariant::~QVariant((QVariant *)local_80);
+    QVariant::~QVariant((QVariant *)local_70);
+    QVariant::~QVariant((QVariant *)local_60);
+    iVar2 = QDBusError::isValid();
+    if (iVar2 != 0) {
+      QDBusError::name();
+      QString::toUtf8();
+      if ((*local_38 != 1) || (piVar5 = (int *)local_38[3], piVar5 != local_38 + 4)) {
+        QByteArray::realloc((int)&local_38);
+        piVar5 = (int *)local_38[3];
+      }
+      QDBusError::message();
+      QString::toUtf8();
+      if ((*local_40 != 1) || (piVar4 = (int *)local_40[3], piVar4 != local_40 + 4)) {
+        QByteArray::realloc((int)&local_40);
+        piVar4 = (int *)local_40[3];
+      }
+      qWarning("%s returned error '%s': %s",iVar3 + iVar7,piVar5,piVar4);
+    }
+  }
+  return;
+}
+
+// ===== 4dff9004 ConnUi::BluetoothAdapter::stopDiscovery()
+
+/* ConnUi::BluetoothAdapter::stopDiscovery() */
+
+void __thiscall
+ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__stopDiscovery(BluetoothAdapter *this)
+
+{
+  
+  iVar4 = 0x5de1c + 0x4dff901c;
+  iVar2 = ConnUi__BluetoothAdapter__isValid(this);
+  if (iVar2 != 0) {
+    QDBusAbstractInterface::connection();
+    QDBusAbstractInterface::service();
+    QDBusAbstractInterface::path();
+    QDBusAbstractInterface::interface();
+    local_3c = QString("DeviceFound");
+    iVar2 = QDBusConnection::disconnect
+                      (aQStack_2c,(QString *)&local_30,(QString *)&local_34,(QString *)&local_38,
+                       (QObject *)&local_3c,*(char **)(this + 8));
+    QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_2c);
+    if (iVar2 == 0) {
+      qWarning("stopDiscovery: Disconnection failed");
+    }
+    iVar2 = "StopDiscovery";
+    pQVar7 = *(QVariant **)(*(int *)(this + 8) + 0x10);
+    local_40 = QString("StopDiscovery");
+    local_70 = 0x80000000;
+    local_80 = 0x80000000;
+    local_90 = 0x80000000;
+    local_e8[0] = 0;
+    local_a0 = 0x80000000;
+    local_d0 = 0x80000000;
+    local_b0 = 0x80000000;
+    local_e0 = 0x80000000;
+    local_78[0] = 0;
+    local_88[0] = 0;
+    local_98[0] = 0;
+    local_a8[0] = 0;
+    local_b8[0] = 0;
+    local_c8[0] = 0;
+    local_d8[0] = 0;
+    local_c0 = 0x80000000;
+    QDBusAbstractInterface::call
+              (aQStack_44,pQVar7,(QVariant *)&local_40,(QVariant *)local_78,(QVariant *)local_88,
+               (QVariant *)local_98,(QVariant *)local_a8,(QVariant *)local_b8,(QVariant *)local_c8);
+    QDBusError::QDBusError(aQStack_64,(QDBusMessage *)aQStack_44);
+    QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_44);
+    QVariant::~QVariant((QVariant *)local_e8);
+    QVariant::~QVariant((QVariant *)local_d8);
+    QVariant::~QVariant((QVariant *)local_c8);
+    QVariant::~QVariant((QVariant *)local_b8);
+    QVariant::~QVariant((QVariant *)local_a8);
+    QVariant::~QVariant((QVariant *)local_98);
+    QVariant::~QVariant((QVariant *)local_88);
+    QVariant::~QVariant((QVariant *)local_78);
+    iVar3 = QDBusError::isValid();
+    if (iVar3 != 0) {
+      QDBusError::name();
+      QString::toUtf8();
+      if ((*local_4c != 1) || (piVar6 = (int *)local_4c[3], piVar6 != local_4c + 4)) {
+        QByteArray::realloc((int)&local_4c);
+        piVar6 = (int *)local_4c[3];
+      }
+      QDBusError::message();
+      QString::toUtf8();
+      if ((*local_54 != 1) || (piVar5 = (int *)local_54[3], piVar5 != local_54 + 4)) {
+        QByteArray::realloc((int)&local_54);
+        piVar5 = (int *)local_54[3];
+      }
+      qWarning("%s returned error '%s': %s",iVar4 + iVar2,piVar6,piVar5);
+    }
+  }
+  return;
+}
+
+// ===== 4dff95dc ConnUi::BluetoothAdapter::startDiscovery()
+
+/* ConnUi::BluetoothAdapter::startDiscovery() */
+
+void __thiscall
+ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__startDiscovery(BluetoothAdapter *this)
+
+{
+  
+  iVar4 = 0x5d844 + 0x4dff95f4;
+  iVar2 = ConnUi__BluetoothAdapter__isValid(this);
+  if (iVar2 != 0) {
+    QDBusAbstractInterface::connection();
+    QDBusAbstractInterface::service();
+    QDBusAbstractInterface::path();
+    QDBusAbstractInterface::interface();
+    local_3c = QString("DeviceFound");
+    iVar2 = QDBusConnection::connect
+                      (aQStack_2c,(QString *)&local_30,(QString *)&local_34,(QString *)&local_38,
+                       (QObject *)&local_3c,*(char **)(this + 8));
+    QDBusConnection::~QDBusConnection((QDBusConnection *)aQStack_2c);
+    if (iVar2 == 0) {
+      qWarning("startDiscovery: Connection failed");
+    }
+    iVar2 = "StartDiscovery";
+    pQVar7 = *(QVariant **)(*(int *)(this + 8) + 0x10);
+    local_40 = QString("StartDiscovery");
+    local_70 = 0x80000000;
+    local_80 = 0x80000000;
+    local_90 = 0x80000000;
+    local_e8[0] = 0;
+    local_a0 = 0x80000000;
+    local_d0 = 0x80000000;
+    local_b0 = 0x80000000;
+    local_e0 = 0x80000000;
+    local_78[0] = 0;
+    local_88[0] = 0;
+    local_98[0] = 0;
+    local_a8[0] = 0;
+    local_b8[0] = 0;
+    local_c8[0] = 0;
+    local_d8[0] = 0;
+    local_c0 = 0x80000000;
+    QDBusAbstractInterface::call
+              (aQStack_44,pQVar7,(QVariant *)&local_40,(QVariant *)local_78,(QVariant *)local_88,
+               (QVariant *)local_98,(QVariant *)local_a8,(QVariant *)local_b8,(QVariant *)local_c8);
+    QDBusError::QDBusError(aQStack_64,(QDBusMessage *)aQStack_44);
+    QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_44);
+    QVariant::~QVariant((QVariant *)local_e8);
+    QVariant::~QVariant((QVariant *)local_d8);
+    QVariant::~QVariant((QVariant *)local_c8);
+    QVariant::~QVariant((QVariant *)local_b8);
+    QVariant::~QVariant((QVariant *)local_a8);
+    QVariant::~QVariant((QVariant *)local_98);
+    QVariant::~QVariant((QVariant *)local_88);
+    QVariant::~QVariant((QVariant *)local_78);
+    iVar3 = QDBusError::isValid();
+    if (iVar3 != 0) {
+      QDBusError::name();
+      QString::toUtf8();
+      if ((*local_4c != 1) || (piVar6 = (int *)local_4c[3], piVar6 != local_4c + 4)) {
+        QByteArray::realloc((int)&local_4c);
+        piVar6 = (int *)local_4c[3];
+      }
+      QDBusError::message();
+      QString::toUtf8();
+      if ((*local_54 != 1) || (piVar5 = (int *)local_54[3], piVar5 != local_54 + 4)) {
+        QByteArray::realloc((int)&local_54);
+        piVar5 = (int *)local_54[3];
+      }
+      qWarning("%s returned error '%s': %s",iVar4 + iVar2,piVar6,piVar5);
+    }
+  }
+  return;
+}
+
+// ===== 4dff9bb4 ConnUi::BluetoothAdapter::unregisterAgent(ConnUi::BluetoothAgent const&)
+
+/* ConnUi::BluetoothAdapter::unregisterAgent(ConnUi::BluetoothAgent const&) */
+
+void ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__unregisterAgent(BluetoothAgent *param_1)
+
+{
+  
+  iVar2 = ConnUi__BluetoothAdapter__isValid((BluetoothAdapter *)param_1);
+  iVar5 = "UnregisterAgent";
+  iVar8 = 0x5d260 + 0x4dff9bd8;
+  if (iVar2 != 0) {
+    pQVar4 = *(QVariant **)(*(int *)(param_1 + 8) + 0x10);
+    local_34 = QString("UnregisterAgent");
+    BluetoothAgent::ConnUi__BluetoothAgent__path();
+    local_30 = local_2c;
+    iVar2 = @QMetaTypeId<QDBusObjectPath>::qt_metatype_id()::metatype_id;
+    QDBusObjectPath::check();
+    piVar7 = *(int **)(iVar8 + iVar2);
+    if (*piVar7 == 0) {
+      iVar3 = QMetaType::registerType
+                        ("QDBusObjectPath",
+                         *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusObjectPath>(QDBusObjectPath*)),
+                         *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusObjectPath>(QDBusObjectPath const*)));
+      *piVar7 = iVar3;
+    }
+    QVariant::QVariant(aQStack_68,**(int **)(iVar8 + iVar2),&local_30,0);
+    local_70 = 0x80000000;
+    local_80 = 0x80000000;
+    local_d8[0] = 0;
+    local_90 = 0x80000000;
+    local_b0 = 0x80000000;
+    local_c0 = 0x80000000;
+    local_d0 = 0x80000000;
+    local_78[0] = 0;
+    local_88[0] = 0;
+    local_98[0] = 0;
+    local_a8[0] = 0;
+    local_b8[0] = 0;
+    local_c8[0] = 0;
+    local_a0 = 0x80000000;
+    QDBusAbstractInterface::call
+              (aQStack_38,pQVar4,(QVariant *)&local_34,aQStack_68,(QVariant *)local_78,
+               (QVariant *)local_88,(QVariant *)local_98,(QVariant *)local_a8,(QVariant *)local_b8);
+    QDBusError::QDBusError(aQStack_58,(QDBusMessage *)aQStack_38);
+    QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_38);
+    QVariant::~QVariant((QVariant *)local_d8);
+    QVariant::~QVariant((QVariant *)local_c8);
+    QVariant::~QVariant((QVariant *)local_b8);
+    QVariant::~QVariant((QVariant *)local_a8);
+    QVariant::~QVariant((QVariant *)local_98);
+    QVariant::~QVariant((QVariant *)local_88);
+    QVariant::~QVariant((QVariant *)local_78);
+    QVariant::~QVariant(aQStack_68);
+    iVar2 = QDBusError::isValid();
+    if (iVar2 != 0) {
+      QDBusError::name();
+      QString::toUtf8();
+      if ((*local_40 != 1) || (piVar7 = (int *)local_40[3], piVar7 != local_40 + 4)) {
+        QByteArray::realloc((int)&local_40);
+        piVar7 = (int *)local_40[3];
+      }
+      QDBusError::message();
+      QString::toUtf8();
+      if ((*local_48 != 1) || (piVar6 = (int *)local_48[3], piVar6 != local_48 + 4)) {
+        QByteArray::realloc((int)&local_48);
+        piVar6 = (int *)local_48[3];
+      }
+      qWarning("%s returned error '%s': %s",iVar8 + iVar5,piVar7,piVar6);
+    }
+  }
+  return;
+}
+
+// ===== 4dffa0ec ConnUi::BluetoothAdapterPrivate::getProperties()
+
+/* ConnUi::BluetoothAdapterPrivate::getProperties() */
+
+void __thiscall
+ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__getProperties
+          (BluetoothAdapterPrivate *this)
+
+{
+  
+  iVar7 = 0x5cd30 + 0x4dffa108;
+  uVar6 = (uint)(byte)this[9];
+  if ((uVar6 == 0) &&
+     (iVar3 = ConnUi__BluetoothAdapterPrivate__isValid(this), iVar2 = "GetProperties", iVar3 != 0)) {
+    pQVar10 = *(QVariant **)(this + 0x10);
+    local_2c[0] = QString("GetProperties");
+    iVar3 = @QMapData::shared_null;
+    local_58 = 0x80000000;
+    local_68 = 0x80000000;
+    local_78 = 0x80000000;
+    local_88 = 0x80000000;
+    local_98 = 0x80000000;
+    local_b8 = 0x80000000;
+    local_a8 = 0x80000000;
+    local_c8 = 0x80000000;
+    local_d0[0] = uVar6;
+    local_c0[0] = uVar6;
+    local_b0[0] = uVar6;
+    local_a0[0] = uVar6;
+    local_90[0] = uVar6;
+    local_80[0] = uVar6;
+    local_70[0] = uVar6;
+    local_60[0] = uVar6;
+    QDBusAbstractInterface::call
+              (aQStack_30,pQVar10,(QVariant *)local_2c,(QVariant *)local_60,(QVariant *)local_70,
+               (QVariant *)local_80,(QVariant *)local_90,(QVariant *)local_a0,(QVariant *)local_b0);
+    QDBusError::QDBusError(aQStack_f4,(DBusError *)0x0);
+    pQVar9 = *(QMapData **)(iVar7 + iVar3);
+    pQVar11 = pQVar9 + 0x34;
+    local_e4 = pQVar9;
+    QVariant::QVariant(aQStack_e0,8,(void *)0x0);
+    qDBusReplyFill((QDBusMessage *)aQStack_30,aQStack_f4,aQStack_e0);
+    iVar4 = QVariant::userType();
+    if (iVar4 == 8) {
+      piVar8 = (int *)QVariant::constData();
+      local_4c = (QMapData *)*piVar8;
+      pQVar9 = local_4c + 0x34;
+      if ((((byte)local_4c[0x44] & 2) == 0) && (*(int *)(local_4c + 0x34) != 1)) {
+        QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+                  ((QMap<QString,QVariant> *)&local_4c);
+      }
+    }
+    else {
+      local_48 = pQVar9;
+      iVar4 = (**(code **)(**(int **)@QVariant::handler + 0x18))
+                        (aQStack_e0,8,(QMap<QString,QVariant> *)&local_48,0);
+      if (iVar4 == 0) {
+        if (local_48 != (QMapData *)0x0) {
+          pQVar9 = local_48 + 0x34;
+          if (iVar4 + -1 == 0) {
+            QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                      ((QMap<QString,QVariant> *)&local_48,local_48);
+          }
+        }
+        local_4c = *(QMapData **)(iVar7 + iVar3);
+        pQVar9 = local_4c + 0x34;
+      }
+      else {
+        local_4c = local_48;
+        pQVar9 = local_48 + 0x34;
+        if ((((byte)local_48[0x44] & 2) == 0) && (*(int *)(local_48 + 0x34) != 1)) {
+          QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+                    ((QMap<QString,QVariant> *)&local_4c);
+        }
+        if (local_48 != (QMapData *)0x0) {
+          pQVar9 = local_48 + 0x34;
+          if (iVar3 + -1 == 0) {
+            QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                      ((QMap<QString,QVariant> *)&local_48,local_48);
+          }
+        }
+      }
+    }
+    pQVar9 = local_4c;
+    pQVar11 = local_e4;
+    if (local_e4 != local_4c) {
+      pQVar11 = local_4c + 0x34;
+      pQVar11 = local_e4 + 0x34;
+      if (iVar3 + -1 == 0) {
+        QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                  ((QMap<QString,QVariant> *)&local_e4,local_e4);
+      }
+      local_e4 = pQVar9;
+      if (((byte)pQVar9[0x44] & 2) == 0) {
+        QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+                  ((QMap<QString,QVariant> *)&local_e4);
+      }
+      pQVar11 = local_4c;
+    }
+    if (pQVar11 != (QMapData *)0x0) {
+      pQVar11 = pQVar11 + 0x34;
+      if (iVar3 + -1 == 0) {
+        QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                  ((QMap<QString,QVariant> *)&local_4c,local_4c);
+      }
+    }
+    QVariant::~QVariant(aQStack_e0);
+    QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_30);
+    QVariant::~QVariant((QVariant *)local_d0);
+    QVariant::~QVariant((QVariant *)local_c0);
+    QVariant::~QVariant((QVariant *)local_b0);
+    QVariant::~QVariant((QVariant *)local_a0);
+    QVariant::~QVariant((QVariant *)local_90);
+    QVariant::~QVariant((QVariant *)local_80);
+    QVariant::~QVariant((QVariant *)local_70);
+    QVariant::~QVariant((QVariant *)local_60);
+    iVar3 = QDBusError::isValid();
+    if (iVar3 == 0) {
+      pQVar9 = local_e4 + 0x34;
+      local_44 = local_e4;
+      if ((((byte)local_e4[0x44] & 2) == 0) && (*(int *)(local_e4 + 0x34) != 1)) {
+        QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+                  ((QMap<QString,QVariant> *)&local_44);
+      }
+      pQVar9 = local_44;
+      pQVar11 = *(QMapData **)(this + 0xc);
+      if (*(QMapData **)(this + 0xc) != local_44) {
+        pQVar11 = local_44 + 0x34;
+        piVar8 = (int *)(*(int *)(this + 0xc) + 0x34);
+        if (iVar7 + -1 == 0) {
+          QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                    ((QMap<QString,QVariant> *)(this + 0xc),*(QMapData **)(this + 0xc));
+        }
+        *(QMapData **)(this + 0xc) = pQVar9;
+        if (((byte)pQVar9[0x44] & 2) == 0) {
+          QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+                    ((QMap<QString,QVariant> *)(this + 0xc));
+        }
+        pQVar11 = local_44;
+      }
+      if (pQVar11 != (QMapData *)0x0) {
+        pQVar11 = pQVar11 + 0x34;
+        if (iVar7 + -1 == 0) {
+          QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                    ((QMap<QString,QVariant> *)&local_44,local_44);
+        }
+      }
+      this[9] = (BluetoothAdapterPrivate)0x1;
+    }
+    else {
+      QDBusError::name();
+      QString::toUtf8();
+      if ((*local_38 != 1) || (piVar8 = (int *)local_38[3], piVar8 != local_38 + 4)) {
+        QByteArray::realloc((int)&local_38);
+        piVar8 = (int *)local_38[3];
+      }
+      QDBusError::message();
+      QString::toUtf8();
+      if ((*local_40 != 1) || (piVar5 = (int *)local_40[3], piVar5 != local_40 + 4)) {
+        QByteArray::realloc((int)&local_40);
+        piVar5 = (int *)local_40[3];
+      }
+      qWarning("%s returned error '%s': %s",iVar7 + iVar2,piVar8,piVar5);
+    }
+    if (local_e4 != (QMapData *)0x0) {
+      pQVar9 = local_e4 + 0x34;
+      if (iVar7 + -1 == 0) {
+        QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                  ((QMap<QString,QVariant> *)&local_e4,local_e4);
+      }
+    }
+  }
+  return;
+}
+
+// ===== 4dffaa0c ConnUi::BluetoothAdapterPrivate::listDevices() const
+
+/* ConnUi::BluetoothAdapterPrivate::listDevices() const */
+
+void ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__listDevices(void)
+
+{
+  QList<ConnUi::BluetoothDevice> *in_r0;
+  
+  iVar6 = @QListData::shared_null;
+  iVar10 = 0x5c410 + 0x4dffaa28;
+  pDVar8 = *(Data **)@QListData::shared_null;
+  *(Data **)in_r0 = pDVar8;
+  iVar3 = ConnUi__BluetoothAdapterPrivate__isValid(in_r1);
+  iVar2 = "ListDevices";
+  if (iVar3 == 0) {
+    return;
+  }
+  pQVar11 = *(QVariant **)(in_r1 + 0x10);
+  local_2c[0] = QString("ListDevices");
+  local_68 = 0x80000000;
+  local_78 = 0x80000000;
+  local_88 = 0x80000000;
+  local_98 = 0x80000000;
+  local_a8 = 0x80000000;
+  local_b8 = 0x80000000;
+  local_c8 = 0x80000000;
+  local_d8 = 0x80000000;
+  local_70[0] = 0;
+  local_80[0] = 0;
+  local_90[0] = 0;
+  local_a0[0] = 0;
+  local_b0[0] = 0;
+  local_c0[0] = 0;
+  local_d0[0] = 0;
+  local_e0[0] = 0;
+  QDBusAbstractInterface::call
+            (aQStack_30,pQVar11,(QVariant *)local_2c,(QVariant *)local_70,(QVariant *)local_80,
+             (QVariant *)local_90,(QVariant *)local_a0,(QVariant *)local_b0,(QVariant *)local_c0);
+  QDBusError::QDBusError(aQStack_114,(DBusError *)0x0);
+  iVar3 = @QMetaTypeId<QList<QDBusObjectPath> >::qt_metatype_id()::metatype_id;
+  piVar9 = *(int **)(@QMetaTypeId<QList<QDBusObjectPath> >::qt_metatype_id()::metatype_id);
+  local_104 = pDVar8;
+  if (*piVar9 == 0) {
+    iVar4 = QMetaType::registerType
+                      ("QList<QDBusObjectPath>",
+                       *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QList<QDBusObjectPath> >(QList<QDBusObjectPath>*)),
+                       *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QList<QDBusObjectPath> >(QList<QDBusObjectPath> const*)));
+    *piVar9 = iVar4;
+  }
+  piVar9 = *(int **)(iVar10 + iVar3);
+  QVariant::QVariant(aQStack_100,*piVar9,(void *)0x0);
+  qDBusReplyFill((QDBusMessage *)aQStack_30,aQStack_114,aQStack_100);
+  if (*piVar9 == 0) {
+    iVar4 = QMetaType::registerType
+                      ("QList<QDBusObjectPath>",
+                       *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QList<QDBusObjectPath> >(QList<QDBusObjectPath>*)),
+                       *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QList<QDBusObjectPath> >(QList<QDBusObjectPath> const*)));
+    *piVar9 = iVar4;
+  }
+  iVar4 = **(int **)(iVar10 + iVar3);
+  iVar3 = QVariant::userType();
+  if (iVar3 == iVar4) {
+    puVar5 = QVariant::constData();
+    local_50 = (Data *)*puVar5;
+    if (((byte)local_50[0x10] & 1) == 0) {
+      QList<QDBusObjectPath>::QList_QDBusObjectPath___detach_helper
+                ((QList<QDBusObjectPath> *)&local_50);
+    }
+  }
+  else {
+    if (iVar4 < 0x100) {
+      local_4c = *(Data **)(iVar10 + iVar6);
+      iVar3 = (**(code **)(**(int **)@QVariant::handler + 0x18))
+                        (aQStack_100,iVar4,(QList<QDBusObjectPath> *)&local_4c,0);
+      if (iVar3 != 0) {
+        local_50 = local_4c;
+        if (((byte)local_4c[0x10] & 1) == 0) {
+          QList<QDBusObjectPath>::QList_QDBusObjectPath___detach_helper
+                    ((QList<QDBusObjectPath> *)&local_50);
+        }
+        QList<QDBusObjectPath>::QList_QDBusObjectPath___D_QList((QList<QDBusObjectPath> *)&local_4c)
+        ;
+        goto LAB_4dffad84;
+      }
+      QList<QDBusObjectPath>::QList_QDBusObjectPath___D_QList((QList<QDBusObjectPath> *)&local_4c);
+    }
+    local_50 = *(Data **)(iVar10 + iVar6);
+  }
+LAB_4dffad84:
+  pDVar8 = local_50;
+  if (local_50 != local_104) {
+    *(int *)local_104 = iVar6 + -1;
+    if (iVar6 + -1 == 0) {
+      QList<QDBusObjectPath>::QList_QDBusObjectPath___free
+                ((QList<QDBusObjectPath> *)&local_104,local_104);
+    }
+    local_104 = pDVar8;
+    if (((byte)pDVar8[0x10] & 1) == 0) {
+      QList<QDBusObjectPath>::QList_QDBusObjectPath___detach_helper
+                ((QList<QDBusObjectPath> *)&local_104);
+    }
+  }
+  QList<QDBusObjectPath>::QList_QDBusObjectPath___D_QList((QList<QDBusObjectPath> *)&local_50);
+  QVariant::~QVariant(aQStack_100);
+  QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_30);
+  QVariant::~QVariant((QVariant *)local_e0);
+  QVariant::~QVariant((QVariant *)local_d0);
+  QVariant::~QVariant((QVariant *)local_c0);
+  QVariant::~QVariant((QVariant *)local_b0);
+  QVariant::~QVariant((QVariant *)local_a0);
+  QVariant::~QVariant((QVariant *)local_90);
+  QVariant::~QVariant((QVariant *)local_80);
+  QVariant::~QVariant((QVariant *)local_70);
+  iVar6 = QDBusError::isValid();
+  if (iVar6 == 0) {
+    local_44 = *(Data **)@QString::shared_null;
+    local_48 = local_104;
+    if (((byte)local_104[0x10] & 1) == 0) {
+      QList<QDBusObjectPath>::QList_QDBusObjectPath___detach_helper
+                ((QList<QDBusObjectPath> *)&local_48);
+    }
+    local_f0 = local_48;
+    if (((byte)local_48[0x10] & 1) == 0) {
+      QList<QDBusObjectPath>::QList_QDBusObjectPath___detach_helper
+                ((QList<QDBusObjectPath> *)&local_f0);
+    }
+    local_ec = 0;
+    local_e8 = local_f0 + *(int *)(local_f0 + 8) * 4 + 0x14;
+    local_e4 = local_f0 + *(int *)(local_f0 + 0xc) * 4 + 0x14;
+    QList<QDBusObjectPath>::QList_QDBusObjectPath___D_QList((QList<QDBusObjectPath> *)&local_48);
+    if ((local_ec == 0) && (local_e8 != local_e4)) {
+      do {
+        QString::operator=((QString *)&local_44,*(QString **)local_e8);
+        QDBusObjectPath::check();
+        BluetoothDevice::ConnUi__BluetoothDevice__BluetoothDevice
+                  (aBStack_5c,(QDBusObjectPath *)&local_44,(QObject *)0x0);
+        QList<ConnUi::BluetoothDevice>::QList_ConnUi__BluetoothDevice___append(in_r0,aBStack_5c);
+        BluetoothDevice::ConnUi__BluetoothDevice__D_BluetoothDevice(aBStack_5c);
+        local_e8 = local_e8 + 4;
+        if (local_ec != 0) break;
+      } while (local_e8 != local_e4);
+    }
+    QList<QDBusObjectPath>::QList_QDBusObjectPath___D_QList((QList<QDBusObjectPath> *)&local_f0);
+  }
+  else {
+    QDBusError::name();
+    QString::toUtf8();
+    if ((*local_38 != 1) || (piVar9 = (int *)local_38[3], piVar9 != local_38 + 4)) {
+      QByteArray::realloc((int)&local_38);
+      piVar9 = (int *)local_38[3];
+    }
+    QDBusError::message();
+    QString::toUtf8();
+    if ((*local_40 != 1) || (piVar7 = (int *)local_40[3], piVar7 != local_40 + 4)) {
+      QByteArray::realloc((int)&local_40);
+      piVar7 = (int *)local_40[3];
+    }
+    qWarning("%s returned error '%s': %s",iVar10 + iVar2,piVar9,piVar7);
+  }
+  QList<QDBusObjectPath>::QList_QDBusObjectPath___D_QList((QList<QDBusObjectPath> *)&local_104);
+  return;
+}
+
+// ===== 4dffb2f0 ConnUi::BluetoothAdapter::listDevices() const
+
+/* ConnUi::BluetoothAdapter::listDevices() const */
+
+BluetoothAdapter * __thiscall
+ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__listDevices(BluetoothAdapter *this)
+
+{
+  BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__listDevices();
+  return this;
+}
+
+// ===== 4dffb30c ConnUi::BluetoothAdapterPrivate::disconnectAll()
+
+/* ConnUi::BluetoothAdapterPrivate::disconnectAll() */
+
+void __thiscall
+ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__disconnectAll
+          (BluetoothAdapterPrivate *this)
+
+{
+  
+  iVar13 = 0x5bb10 + 0x4dffb328;
+  piVar5 = *(int **)@QListData::shared_null;
+  local_34 = piVar5;
+  if (*(int **)(this + 0x2c) != piVar5) {
+    piVar15 = *(int **)(this + 0x2c);
+    if ((iVar11 + -1 == 0) && (**(int **)(this + 0x2c) == 0)) {
+      qFree(*(int **)(this + 0x2c));
+      *(int **)(this + 0x2c) = piVar5;
+      bVar1 = *(byte *)(piVar5 + 4);
+    }
+    else {
+      *(int **)(this + 0x2c) = piVar5;
+      bVar1 = *(byte *)(piVar5 + 4);
+    }
+    if ((bVar1 & 1) == 0) {
+      QList<ConnUi::BluetoothDevice*>::QList_ConnUi__BluetoothDevice____detach_helper
+                ((QList<ConnUi::BluetoothDevice*> *)(this + 0x2c));
+    }
+  }
+  QList<ConnUi::BluetoothDevice*>::QList_ConnUi__BluetoothDevice____D_QList
+            ((QList<ConnUi::BluetoothDevice*> *)&local_34);
+  ConnUi__BluetoothAdapterPrivate__listDevices();
+  pDVar4 = local_2c[0];
+  local_50 = local_2c[0];
+  if (((byte)local_2c[0][0x10] & 1) != 0) goto LAB_4dffb3ec;
+  iVar6 = *(int *)(local_2c[0] + 8);
+  pDVar12 = local_2c[0] + iVar6 * 4 + 0x14;
+  pDVar8 = (Data *)QListData::detach((int)&local_50);
+  pDVar3 = local_50;
+  iVar11 = *(int *)(local_50 + 8);
+  pDVar14 = local_50 + *(int *)(local_50 + 0xc) * 4 + 0x14;
+  pDVar10 = local_50 + iVar11 * 4 + 0x14;
+  if (pDVar10 != pDVar14) {
+    pBVar7 = operator_new(0xc);
+    iVar9 = 4;
+    BluetoothDevice::ConnUi__BluetoothDevice__BluetoothDevice(pBVar7,*(BluetoothDevice **)pDVar12);
+    *(BluetoothDevice **)pDVar10 = pBVar7;
+    if (pDVar14 != pDVar3 + iVar11 * 4 + 0x18) {
+      if ((int)(pDVar14 + (-4 - (int)pDVar10)) * 0x20000000 < 0) {
+        iVar9 = 8;
+        pBVar7 = operator_new(0xc);
+        BluetoothDevice::ConnUi__BluetoothDevice__BluetoothDevice
+                  (pBVar7,*(BluetoothDevice **)(pDVar4 + iVar6 * 4 + 0x18));
+        *(BluetoothDevice **)(pDVar3 + iVar11 * 4 + 0x18) = pBVar7;
+        if (pDVar14 == pDVar3 + iVar11 * 4 + 0x1c) goto LAB_4dffb678;
+      }
+      do {
+        iVar11 = iVar9 + 4;
+        pBVar7 = operator_new(0xc);
+        BluetoothDevice::ConnUi__BluetoothDevice__BluetoothDevice
+                  (pBVar7,*(BluetoothDevice **)(pDVar12 + iVar9));
+        *(BluetoothDevice **)(pDVar10 + iVar9) = pBVar7;
+        pBVar7 = operator_new(0xc);
+        iVar9 = iVar9 + 8;
+        BluetoothDevice::ConnUi__BluetoothDevice__BluetoothDevice
+                  (pBVar7,*(BluetoothDevice **)(pDVar12 + iVar11));
+        *(BluetoothDevice **)(pDVar10 + iVar11) = pBVar7;
+      } while (pDVar14 != pDVar10 + iVar9);
+    }
+  }
+LAB_4dffb678:
+  if (iVar11 + -1 == 0) {
+    QList<ConnUi::BluetoothDevice>::QList_ConnUi__BluetoothDevice___free
+              ((QList<ConnUi::BluetoothDevice> *)&local_50,pDVar8);
+  }
+LAB_4dffb3ec:
+  local_4c = 0;
+  local_48 = local_50 + *(int *)(local_50 + 8) * 4 + 0x14;
+  local_44 = local_50 + *(int *)(local_50 + 0xc) * 4 + 0x14;
+  if (local_48 != local_44) {
+    iVar11 = "2propertyChanged(QString)";
+    iVar13 = "1deviceDisconnected(QString)";
+    do {
+      local_4c = 0;
+      BluetoothDevice::ConnUi__BluetoothDevice__BluetoothDevice
+                (aBStack_40,*(BluetoothDevice **)local_48);
+      iVar6 = BluetoothDevice::ConnUi__BluetoothDevice__isConnected(aBStack_40);
+      if (iVar6 != 0) {
+        pBVar7 = operator_new(0xc);
+        BluetoothDevice::ConnUi__BluetoothDevice__BluetoothDevice(pBVar7,aBStack_40);
+        local_30 = pBVar7;
+        QList<ConnUi::BluetoothDevice*>::QList_ConnUi__BluetoothDevice____append
+                  ((QList<ConnUi::BluetoothDevice*> *)(this + 0x2c),&local_30);
+        connect(local_30,iVar11,this,iVar13,0);
+        BluetoothDevice::ConnUi__BluetoothDevice__disconnect(local_30);
+      }
+      local_4c = local_4c + -1;
+      BluetoothDevice::ConnUi__BluetoothDevice__D_BluetoothDevice(aBStack_40);
+      local_4c = local_4c + 1;
+      local_48 = local_48 + 4;
+    } while ((local_4c == 0) && (local_48 != local_44));
+  }
+  if (local_50 != (Data *)0x0) {
+    if (iVar13 + -1 == 0) {
+      QList<ConnUi::BluetoothDevice>::QList_ConnUi__BluetoothDevice___free
+                ((QList<ConnUi::BluetoothDevice> *)&local_50,local_50);
+    }
+  }
+  if (local_2c[0] != (Data *)0x0) {
+    if (iVar13 + -1 == 0) {
+      QList<ConnUi::BluetoothDevice>::QList_ConnUi__BluetoothDevice___free
+                ((QList<ConnUi::BluetoothDevice> *)local_2c,local_2c[0]);
+    }
+  }
+  return;
+}
+
+// ===== 4dffb6b4 ConnUi::BluetoothAdapter::removeDevice(ConnUi::BluetoothDevice const&)
+
+/* ConnUi::BluetoothAdapter::removeDevice(ConnUi::BluetoothDevice const&) */
+
+void ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__removeDevice(BluetoothDevice *param_1)
+
+{
+  
+  iVar2 = ConnUi__BluetoothAdapter__isValid((BluetoothAdapter *)param_1);
+  iVar5 = "RemoveDevice";
+  iVar8 = 0x5b760 + 0x4dffb6d8;
+  if (iVar2 != 0) {
+    pQVar4 = *(QVariant **)(*(int *)(param_1 + 8) + 0x10);
+    local_34 = QString("RemoveDevice");
+    BluetoothDevice::ConnUi__BluetoothDevice__path();
+    local_30 = local_2c;
+    iVar2 = @QMetaTypeId<QDBusObjectPath>::qt_metatype_id()::metatype_id;
+    QDBusObjectPath::check();
+    piVar7 = *(int **)(iVar8 + iVar2);
+    if (*piVar7 == 0) {
+      iVar3 = QMetaType::registerType
+                        ("QDBusObjectPath",
+                         *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusObjectPath>(QDBusObjectPath*)),
+                         *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusObjectPath>(QDBusObjectPath const*)));
+      *piVar7 = iVar3;
+    }
+    QVariant::QVariant(aQStack_68,**(int **)(iVar8 + iVar2),&local_30,0);
+    local_70 = 0x80000000;
+    local_80 = 0x80000000;
+    local_d8[0] = 0;
+    local_90 = 0x80000000;
+    local_b0 = 0x80000000;
+    local_c0 = 0x80000000;
+    local_d0 = 0x80000000;
+    local_78[0] = 0;
+    local_88[0] = 0;
+    local_98[0] = 0;
+    local_a8[0] = 0;
+    local_b8[0] = 0;
+    local_c8[0] = 0;
+    local_a0 = 0x80000000;
+    QDBusAbstractInterface::call
+              (aQStack_38,pQVar4,(QVariant *)&local_34,aQStack_68,(QVariant *)local_78,
+               (QVariant *)local_88,(QVariant *)local_98,(QVariant *)local_a8,(QVariant *)local_b8);
+    QDBusError::QDBusError(aQStack_58,(QDBusMessage *)aQStack_38);
+    QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_38);
+    QVariant::~QVariant((QVariant *)local_d8);
+    QVariant::~QVariant((QVariant *)local_c8);
+    QVariant::~QVariant((QVariant *)local_b8);
+    QVariant::~QVariant((QVariant *)local_a8);
+    QVariant::~QVariant((QVariant *)local_98);
+    QVariant::~QVariant((QVariant *)local_88);
+    QVariant::~QVariant((QVariant *)local_78);
+    QVariant::~QVariant(aQStack_68);
+    iVar2 = QDBusError::isValid();
+    if (iVar2 != 0) {
+      QDBusError::name();
+      QString::toUtf8();
+      if ((*local_40 != 1) || (piVar7 = (int *)local_40[3], piVar7 != local_40 + 4)) {
+        QByteArray::realloc((int)&local_40);
+        piVar7 = (int *)local_40[3];
+      }
+      QDBusError::message();
+      QString::toUtf8();
+      if ((*local_48 != 1) || (piVar6 = (int *)local_48[3], piVar6 != local_48 + 4)) {
+        QByteArray::realloc((int)&local_48);
+        piVar6 = (int *)local_48[3];
+      }
+      qWarning("%s returned error '%s': %s",iVar8 + iVar5,piVar7,piVar6);
+    }
+  }
+  return;
+}
+
+// ===== 4dffbbec ConnUi::BluetoothAdapterPrivate::getBluezAdapter()
+
+/* ConnUi::BluetoothAdapterPrivate::getBluezAdapter() */
+
+void __thiscall
+ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__getBluezAdapter
+          (BluetoothAdapterPrivate *this)
+
+{
+  
+  iVar9 = 0x5b22c + 0x4dffbc0c;
+  if (-1 < *(int *)(*(int *)(this + 0x20) + 8)) {
+    iVar6 = *(int *)(this + 0x24);
+    if (iVar6 + 1 < 4) {
+      QTimer::setInterval(*(int *)(this + 0x20));
+    }
+    else {
+      QTimer::stop();
+    }
+  }
+  if (*(int **)(this + 0x10) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x10) + 0x10))();
+    *(this + 0x10) = 0;
+  }
+  iVar6 = "org.bluez";
+  local_30 = QString("org.bluez");
+  local_34 = QString("/");
+  local_38 = QString("org.bluez.Manager");
+  QDBusConnection::systemBus();
+  QDBusInterface::QDBusInterface
+            (aQStack_78,(QString *)&local_30,(QString *)&local_34,(QString *)&local_38,aQStack_2c,
+             (QObject *)0x0);
+  QDBusConnection::~QDBusConnection(aQStack_2c);
+  iVar3 = QDBusAbstractInterface::isValid();
+  iVar7 = "DefaultAdapter";
+  if (iVar3 == 0) {
+    qWarning("Bluez does not exist");
+    goto LAB_4dffbd58;
+  }
+  local_3c = QString("DefaultAdapter");
+  iVar3 = @QString::shared_null;
+  local_80 = 0x80000000;
+  local_90 = 0x80000000;
+  local_a0 = 0x80000000;
+  local_b0 = 0x80000000;
+  local_d0 = 0x80000000;
+  local_c0 = 0x80000000;
+  local_e0 = 0x80000000;
+  local_f0 = 0x80000000;
+  local_88[0] = 0;
+  local_98[0] = 0;
+  local_a8[0] = 0;
+  local_b8[0] = 0;
+  local_c8[0] = 0;
+  local_d8[0] = 0;
+  local_e8[0] = 0;
+  local_f8[0] = 0;
+  QDBusAbstractInterface::call
+            (aQStack_40,(QVariant *)aQStack_78,(QVariant *)&local_3c,(QVariant *)local_88,
+             (QVariant *)local_98,(QVariant *)local_a8,(QVariant *)local_b8,(QVariant *)local_c8,
+             (QVariant *)local_d8);
+  QDBusError::QDBusError(aQStack_12c,(DBusError *)0x0);
+  local_11c = *(Data **)(iVar9 + iVar3);
+  iVar4 = @QMetaTypeId<QDBusObjectPath>::qt_metatype_id()::metatype_id;
+  piVar10 = *(int **)(@QMetaTypeId<QDBusObjectPath>::qt_metatype_id()::metatype_id);
+  if (*piVar10 == 0) {
+    iVar11 = QMetaType::registerType
+                       ("QDBusObjectPath",
+                        *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusObjectPath>(QDBusObjectPath*)),
+                        *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusObjectPath>(QDBusObjectPath const*)));
+    *piVar10 = iVar11;
+  }
+  piVar10 = *(int **)(iVar9 + iVar4);
+  QVariant::QVariant(aQStack_118,*piVar10,(void *)0x0);
+  qDBusReplyFill((QDBusMessage *)aQStack_40,aQStack_12c,aQStack_118);
+  if (*piVar10 == 0) {
+    iVar11 = QMetaType::registerType
+                       ("QDBusObjectPath",
+                        *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusObjectPath>(QDBusObjectPath*)),
+                        *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusObjectPath>(QDBusObjectPath const*)));
+    *piVar10 = iVar11;
+    iVar11 = **(int **)(iVar9 + iVar4);
+    iVar4 = QVariant::userType();
+    if (iVar4 != iVar11) goto LAB_4dffbfdc;
+LAB_4dffc724:
+    puVar5 = QVariant::constData();
+    local_6c = (Data *)*puVar5;
+  }
+  else {
+    iVar11 = **(int **)(iVar9 + iVar4);
+    iVar4 = QVariant::userType();
+    if (iVar4 == iVar11) goto LAB_4dffc724;
+LAB_4dffbfdc:
+    if (iVar11 < 0x100) {
+      local_70 = *(Data **)(iVar9 + iVar3);
+      iVar4 = (**(code **)(**(int **)@QVariant::handler + 0x18))(aQStack_118,iVar11,&local_70,0)
+      ;
+      if (iVar4 == 0) {
+        goto LAB_4dffc0ac;
+      }
+      local_6c = local_70;
+      *(int *)local_70 = iVar3 + -1;
+    }
+    else {
+LAB_4dffc0ac:
+      local_6c = *(Data **)(iVar9 + iVar3);
+    }
+  }
+  QString::operator=((QString *)&local_11c,(QString *)&local_6c);
+  QDBusObjectPath::check();
+  QVariant::~QVariant(aQStack_118);
+  QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_40);
+  QVariant::~QVariant((QVariant *)local_f8);
+  QVariant::~QVariant((QVariant *)local_e8);
+  QVariant::~QVariant((QVariant *)local_d8);
+  QVariant::~QVariant((QVariant *)local_c8);
+  QVariant::~QVariant((QVariant *)local_b8);
+  QVariant::~QVariant((QVariant *)local_a8);
+  QVariant::~QVariant((QVariant *)local_98);
+  QVariant::~QVariant((QVariant *)local_88);
+  iVar3 = QDBusError::isValid();
+  if (iVar3 == 0) {
+    local_5c = (Data *)QString::fromAscii_helper((iVar9 + iVar6),-1);
+    pDVar2 = local_11c;
+    local_54 = local_11c;
+    local_60 = QString("org.bluez.Adapter");
+    QDBusConnection::systemBus();
+    this_00 = operator_new(8);
+    QDBusInterface::QDBusInterface
+              (this_00,(QString *)&local_5c,(QString *)&local_54,(QString *)&local_60,aQStack_58,
+               (QObject *)0x0);
+    *(QDBusInterface **)(this + 0x10) = this_00;
+    QDBusConnection::~QDBusConnection(aQStack_58);
+    iVar6 = QDBusAbstractInterface::isValid();
+    pDVar2 = local_11c;
+    if (iVar6 == 0) {
+      local_64 = local_11c;
+      QString::toUtf8();
+      qWarning("Unable to get adapter proxy for %s",local_68[3]);
+      goto LAB_4dffc2dc;
+    }
+    connect(*(this + 0x10),"2PropertyChanged(QString, QDBusVariant)",this,"1propertyChanged(QString, QDBusVariant)",0);
+    connect(*(this + 0x10),"2DeviceCreated(QDBusObjectPath)",this,"1deviceCreated(QDBusObjectPath)",0);
+    connect(*(this + 0x10),"2DeviceRemoved(QDBusObjectPath)",this,"1deviceRemoved(QDBusObjectPath)",0);
+    QTimer::stop();
+    local_108 = *(int **)(this + 0x34);
+    this[0x1c] = (BluetoothAdapterPrivate)0x1;
+    if ((*(byte *)(local_108 + 4) & 1) == 0) {
+      QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____detach_helper
+                ((QList<ConnUi::BluetoothAdapter*> *)&local_108);
+    }
+    local_104 = 0;
+    local_100 = local_108 + local_108[2] + 5;
+    local_fc = local_108 + local_108[3] + 5;
+    if (local_100 != local_fc) {
+      do {
+        BluetoothAdapter::ConnUi__BluetoothAdapter__adapterValid((BluetoothAdapter *)*local_100);
+        local_100 = local_100 + 1;
+        if (local_104 != 0) break;
+      } while (local_100 != local_fc);
+    }
+    QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____D_QList
+              ((QList<ConnUi::BluetoothAdapter*> *)&local_108);
+    *(int *)local_11c = iVar9;
+  }
+  else {
+    QDBusError::name();
+    QString::toUtf8();
+    if ((*local_48 != 1) || (piVar10 = (int *)local_48[3], piVar10 != local_48 + 4)) {
+      QByteArray::realloc((int)&local_48);
+      piVar10 = (int *)local_48[3];
+    }
+    QDBusError::message();
+    QString::toUtf8();
+    if ((*local_50 != 1) || (piVar8 = (int *)local_50[3], piVar8 != local_50 + 4)) {
+      QByteArray::realloc((int)&local_50);
+      piVar8 = (int *)local_50[3];
+    }
+    qWarning("%s returned error '%s': %s",iVar9 + iVar7,piVar10,piVar8);
+LAB_4dffc2dc:
+    *(int *)local_11c = iVar9;
+  }
+  if (iVar9 == 0) {
+    QString::free(local_11c);
+  }
+LAB_4dffbd58:
+  QDBusInterface::~QDBusInterface(aQStack_78);
+  return;
+}
+
+// ===== 4dffc7ac ConnUi::BluetoothAdapterPrivate::BluetoothAdapterPrivate()
+
+/* ConnUi::BluetoothAdapterPrivate::BluetoothAdapterPrivate() */
+
+BluetoothAdapterPrivate * __thiscall
+ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__BluetoothAdapterPrivate
+          (BluetoothAdapterPrivate *this)
+
+{
+  
+  iVar5 = 0x5a660;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar2 = @vtable for ConnUi::BluetoothAdapterPrivate;
+  iVar6 = @QMapData::shared_null;
+  iVar5 = iVar5 + 0x4dffc7d8;
+  this[8] = (BluetoothAdapterPrivate)0x0;
+  iVar8 = *(int *)(iVar5 + iVar6);
+  iVar6 = *(int *)(iVar5 + iVar2);
+  this[9] = (BluetoothAdapterPrivate)0x0;
+  piVar7 = (int *)(iVar8 + 0x34);
+  *(int *)(this + 0xc) = iVar8;
+  *(int *)this = iVar6 + 8;
+  iVar6 = "org.bluez";
+  *(this + 0x10) = 0;
+  *(this + 0x14) = 0;
+  local_24[0] = (Data *)QString::fromAscii_helper((iVar5 + iVar6),-1);
+  QDBusConnection::systemBus();
+  local_2c = 3;
+  pQVar3 = operator_new(8);
+  QDBusServiceWatcher::QDBusServiceWatcher(pQVar3,local_24,aQStack_28,&local_2c,0);
+  *(QDBusServiceWatcher **)(this + 0x18) = pQVar3;
+  QDBusConnection::~QDBusConnection(aQStack_28);
+  this[0x1c] = (BluetoothAdapterPrivate)0x0;
+  this_00 = operator_new(0x18);
+  QTimer::QTimer(this_00,(QObject *)this);
+  iVar6 = @QListData::shared_null;
+  *(QTimer **)(this + 0x20) = this_00;
+  *(this + 0x24) = 0;
+  piVar7 = *(int **)(iVar5 + iVar6);
+  this[0x28] = (BluetoothAdapterPrivate)0x0;
+  *(int **)(this + 0x2c) = piVar7;
+  this[0x30] = (BluetoothAdapterPrivate)0x0;
+  *(int **)(this + 0x34) = piVar7;
+  connect(*(this + 0x18),"2serviceRegistered(QString)",this,"1serviceRegistered()",0);
+  connect(*(this + 0x18),"2serviceUnregistered(QString)",this,"1serviceUnregistered()",0);
+  connect(*(this + 0x20),"2timeout()",this,"1getBluezAdapter()",0);
+  connect(this,"2discoverableStateInconsistent()",this,"1restoreVisibility()",0);
+  ConnUi__BluetoothAdapterPrivate__getBluezAdapter(this);
+  local_30 = 8;
+  pRVar4 = operator_new(0xc);
+  ConnUi::RadioState::RadioState(pRVar4,&local_30,this);
+  *(RadioState **)(this + 0x14) = pRVar4;
+  return this;
+}
+
+// ===== 4dffc9e4 ConnUi::BluetoothAdapter::BluetoothAdapter(QObject*)
+
+/* ConnUi::BluetoothAdapter::BluetoothAdapter(QObject*) */
+
+BluetoothAdapter * __thiscall
+ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__BluetoothAdapter
+          (BluetoothAdapter *this,QObject *param_1)
+
+{
+  
+  iVar1 = 0x5a430;
+  QObject::QObject((QObject *)this,param_1);
+  iVar1 = iVar1 + 0x4dffca08;
+  puVar2 = *(undefined4 **)@ConnUi::BluetoothAdapterPrivate::globalInstance;
+  this_00 = (BluetoothAdapterPrivate *)*puVar2;
+  *(int *)this = *(int *)@vtable for ConnUi::BluetoothAdapter + 8;
+  *(BluetoothAdapterPrivate **)(this + 8) = this_00;
+  if (this_00 == (BluetoothAdapterPrivate *)0x0) {
+    **(undefined4 **)@ConnUi::BluetoothAdapterPrivate::refCount = 1;
+    this_00 = operator_new(0x38);
+    BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__BluetoothAdapterPrivate(this_00);
+    *puVar2 = this_00;
+    *(BluetoothAdapterPrivate **)(this + 8) = this_00;
+  }
+  else {
+  }
+  local_1c = this;
+  QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____append
+            ((QList<ConnUi::BluetoothAdapter*> *)(this_00 + 0x34),&local_1c);
+  return this;
+}
+
+// ===== 4dffca94 ConnUi::BluetoothAdapter::defaultAdapter()
+
+/* ConnUi::BluetoothAdapter::defaultAdapter() */
+
+BluetoothAdapter * ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__defaultAdapter(void)
+
+{
+  
+  this = operator_new(0xc);
+  ConnUi__BluetoothAdapter__BluetoothAdapter(this,(QObject *)0x0);
+  return this;
+}
+
+// ===== 4dffcab8 ConnUi::BluetoothAdapter::BluetoothAdapter(QObject*)
+
+/* ConnUi::BluetoothAdapter::BluetoothAdapter(QObject*) */
+
+BluetoothAdapter * __thiscall
+ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__BluetoothAdapter
+          (BluetoothAdapter *this,QObject *param_1)
+
+{
+  
+  iVar1 = 0x5a35c;
+  QObject::QObject((QObject *)this,param_1);
+  iVar1 = iVar1 + 0x4dffcadc;
+  puVar2 = *(undefined4 **)@ConnUi::BluetoothAdapterPrivate::globalInstance;
+  this_00 = (BluetoothAdapterPrivate *)*puVar2;
+  *(int *)this = *(int *)@vtable for ConnUi::BluetoothAdapter + 8;
+  *(BluetoothAdapterPrivate **)(this + 8) = this_00;
+  if (this_00 == (BluetoothAdapterPrivate *)0x0) {
+    **(undefined4 **)@ConnUi::BluetoothAdapterPrivate::refCount = 1;
+    this_00 = operator_new(0x38);
+    BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__BluetoothAdapterPrivate(this_00);
+    *puVar2 = this_00;
+    *(BluetoothAdapterPrivate **)(this + 8) = this_00;
+  }
+  else {
+  }
+  local_1c = this;
+  QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____append
+            ((QList<ConnUi::BluetoothAdapter*> *)(this_00 + 0x34),&local_1c);
+  return this;
+}
+
+// ===== 4dffcb68 ConnUi::BluetoothAdapterPrivate::BluetoothAdapterPrivate()
+
+/* ConnUi::BluetoothAdapterPrivate::BluetoothAdapterPrivate() */
+
+BluetoothAdapterPrivate * __thiscall
+ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__BluetoothAdapterPrivate
+          (BluetoothAdapterPrivate *this)
+
+{
+  
+  iVar5 = 0x5a2a4;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar2 = @vtable for ConnUi::BluetoothAdapterPrivate;
+  iVar6 = @QMapData::shared_null;
+  iVar5 = iVar5 + 0x4dffcb94;
+  this[8] = (BluetoothAdapterPrivate)0x0;
+  iVar8 = *(int *)(iVar5 + iVar6);
+  iVar6 = *(int *)(iVar5 + iVar2);
+  this[9] = (BluetoothAdapterPrivate)0x0;
+  piVar7 = (int *)(iVar8 + 0x34);
+  *(int *)(this + 0xc) = iVar8;
+  *(int *)this = iVar6 + 8;
+  iVar6 = "org.bluez";
+  *(this + 0x10) = 0;
+  *(this + 0x14) = 0;
+  local_24[0] = (Data *)QString::fromAscii_helper((iVar5 + iVar6),-1);
+  QDBusConnection::systemBus();
+  local_2c = 3;
+  pQVar3 = operator_new(8);
+  QDBusServiceWatcher::QDBusServiceWatcher(pQVar3,local_24,aQStack_28,&local_2c,0);
+  *(QDBusServiceWatcher **)(this + 0x18) = pQVar3;
+  QDBusConnection::~QDBusConnection(aQStack_28);
+  this[0x1c] = (BluetoothAdapterPrivate)0x0;
+  this_00 = operator_new(0x18);
+  QTimer::QTimer(this_00,(QObject *)this);
+  iVar6 = @QListData::shared_null;
+  *(QTimer **)(this + 0x20) = this_00;
+  *(this + 0x24) = 0;
+  piVar7 = *(int **)(iVar5 + iVar6);
+  this[0x28] = (BluetoothAdapterPrivate)0x0;
+  *(int **)(this + 0x2c) = piVar7;
+  this[0x30] = (BluetoothAdapterPrivate)0x0;
+  *(int **)(this + 0x34) = piVar7;
+  connect(*(this + 0x18),"2serviceRegistered(QString)",this,"1serviceRegistered()",0);
+  connect(*(this + 0x18),"2serviceUnregistered(QString)",this,"1serviceUnregistered()",0);
+  connect(*(this + 0x20),"2timeout()",this,"1getBluezAdapter()",0);
+  connect(this,"2discoverableStateInconsistent()",this,"1restoreVisibility()",0);
+  ConnUi__BluetoothAdapterPrivate__getBluezAdapter(this);
+  local_30 = 8;
+  pRVar4 = operator_new(0xc);
+  ConnUi::RadioState::RadioState(pRVar4,&local_30,this);
+  *(RadioState **)(this + 0x14) = pRVar4;
+  return this;
+}
+
+// ===== 4dffcda0 ConnUi::BluetoothAdapterPrivate::setProperty(QString const&, QVariant const&)
+
+/* ConnUi::BluetoothAdapterPrivate::setProperty(QString const&, QVariant const&) */
+
+void __thiscall
+ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__setProperty
+          (BluetoothAdapterPrivate *this,QString *param_1,QVariant *param_2)
+
+{
+  
+  iVar3 = ConnUi__BluetoothAdapterPrivate__isValid(this);
+  iVar7 = 0x5a070 + 0x4dffcdc8;
+  if (iVar3 != 0) {
+    if (**(int **)@QString::codecForCStrings == 0) {
+      local_44 = "discoverableSync";
+      iVar4 = QString::operator==(param_1,(QLatin1String *)&local_44);
+      iVar3 = "SetProperty";
+    }
+    else {
+      QString::fromAscii(&local_48,"discoverableSync");
+      iVar4 = QString::operator==(param_1,(QString *)&local_48);
+      iVar3 = "SetProperty";
+      if (iVar5 + -1 == 0) {
+        QString::free(local_48);
+        iVar3 = "SetProperty";
+      }
+    }
+    "SetProperty" = iVar3;
+    if (iVar4 == 0) {
+      pQVar9 = *(QVariant **)(this + 0x10);
+      local_2c[0] = (Data *)QString::fromAscii_helper((iVar7 + iVar3),-1);
+      iVar4 = @QMetaTypeId<QDBusVariant>::qt_metatype_id()::metatype_id;
+      QVariant::QVariant(aQStack_88,param_1);
+      QVariant::QVariant(aQStack_68,param_2);
+      piVar8 = *(int **)(iVar7 + iVar4);
+      if (*piVar8 == 0) {
+        iVar5 = QMetaType::registerType
+                          ("QDBusVariant",
+                           *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusVariant>(QDBusVariant*)),
+                           *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusVariant>(QDBusVariant const*)));
+        *piVar8 = iVar5;
+      }
+      QVariant::QVariant(aQStack_78,**(int **)(iVar7 + iVar4),aQStack_68,0);
+      local_90 = 0x80000000;
+      local_a0 = 0x80000000;
+      local_e8[0] = 0;
+      local_b0 = 0x80000000;
+      local_c0 = 0x80000000;
+      local_98[0] = 0;
+      local_e0 = 0x80000000;
+      local_a8[0] = 0;
+      local_b8[0] = 0;
+      local_c8[0] = 0;
+      local_d8[0] = 0;
+      local_d0 = 0x80000000;
+      QDBusAbstractInterface::call
+                (aQStack_30,pQVar9,(QVariant *)local_2c,aQStack_88,aQStack_78,(QVariant *)local_98,
+                 (QVariant *)local_a8,(QVariant *)local_b8,(QVariant *)local_c8);
+      QDBusError::QDBusError(aQStack_58,(QDBusMessage *)aQStack_30);
+      QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_30);
+      QVariant::~QVariant((QVariant *)local_e8);
+      QVariant::~QVariant((QVariant *)local_d8);
+      QVariant::~QVariant((QVariant *)local_c8);
+      QVariant::~QVariant((QVariant *)local_b8);
+      QVariant::~QVariant((QVariant *)local_a8);
+      QVariant::~QVariant((QVariant *)local_98);
+      QVariant::~QVariant(aQStack_78);
+      QVariant::~QVariant(aQStack_68);
+      QVariant::~QVariant(aQStack_88);
+      iVar4 = QDBusError::isValid();
+      if (iVar4 == 0) {
+        this[9] = (BluetoothAdapterPrivate)0x0;
+      }
+      else {
+        QDBusError::name();
+        QString::toUtf8();
+        if ((*local_38 != 1) || (piVar8 = (int *)local_38[3], piVar8 != local_38 + 4)) {
+          QByteArray::realloc((int)&local_38);
+          piVar8 = (int *)local_38[3];
+        }
+        QDBusError::message();
+        QString::toUtf8();
+        if ((*local_40 != 1) || (piVar6 = (int *)local_40[3], piVar6 != local_40 + 4)) {
+          QByteArray::realloc((int)&local_40);
+          piVar6 = (int *)local_40[3];
+        }
+        qWarning("%s returned error '%s': %s",iVar7 + iVar3,piVar8,piVar6);
+      }
+    }
+    else {
+      BVar2 = (BluetoothAdapterPrivate)QVariant::toBool();
+      this[0x30] = BVar2;
+    }
+  }
+  return;
+}
+
+// ===== 4dffd310 ConnUi::BluetoothAdapter::setName(QString const&)
+
+/* ConnUi::BluetoothAdapter::setName(QString const&) */
+
+void __thiscall
+ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__setName(BluetoothAdapter *this,QString *param_1)
+
+{
+  
+  this_00 = *(BluetoothAdapterPrivate **)(this + 8);
+  local_1c[0] = (Data *)QString::fromAscii_helper
+                                  ((0x59b0c + 0x4dffd32c + "Name"),-1);
+  QVariant::QVariant(aQStack_30,param_1);
+  BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__setProperty
+            (this_00,(QString *)local_1c,aQStack_30);
+  QVariant::~QVariant(aQStack_30);
+  return;
+}
+
+// ===== 4dffd3a0 ConnUi::BluetoothAdapterPrivate::restoreVisibility()
+
+/* ConnUi::BluetoothAdapterPrivate::restoreVisibility() */
+
+void __thiscall
+ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__restoreVisibility
+          (BluetoothAdapterPrivate *this)
+
+{
+  
+  iVar2 = 0x59a74;
+  bVar1 = (bool)ConnUi__BluetoothAdapterPrivate__savedDiscoverableStatus(this);
+  local_1c = (Data *)QString::fromAscii_helper((iVar2 + 0x4dffd3c4 + "Discoverable"),-1);
+  QVariant::QVariant(aQStack_30,bVar1);
+  ConnUi__BluetoothAdapterPrivate__setProperty(this,(QString *)&local_1c,aQStack_30);
+  QVariant::~QVariant(aQStack_30);
+  return;
+}
+
+// ===== 4dffd434 ConnUi::BluetoothAdapter::restoreVisibility()
+
+/* ConnUi::BluetoothAdapter::restoreVisibility() */
+
+void __thiscall
+ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__restoreVisibility(BluetoothAdapter *this)
+
+{
+  BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__restoreVisibility
+            (*(BluetoothAdapterPrivate **)(this + 8));
+  return;
+}
+
+// ===== 4dffd44c ConnUi::BluetoothAdapter::startCreatingDevice(ConnUi::BluetoothDevice const&)
+
+/* ConnUi::BluetoothAdapter::startCreatingDevice(ConnUi::BluetoothDevice const&) */
+
+void ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__startCreatingDevice
+               (BluetoothDevice *param_1)
+
+{
+  
+  iVar2 = ConnUi__BluetoothAdapter__isValid((BluetoothAdapter *)param_1);
+  iVar4 = 0x599c8 + 0x4dffd470;
+  if (iVar2 != 0) {
+    QDBusAbstractInterface::service();
+    QDBusAbstractInterface::path();
+    QDBusAbstractInterface::interface();
+    local_3c = QString("CreateDevice");
+    QDBusMessage::createMethodCall
+              (aQStack_2c,(QString *)&local_30,(QString *)&local_34,(QString *)&local_38);
+    local_40 = *(Data **)@QListData::shared_null;
+    BluetoothDevice::ConnUi__BluetoothDevice__address();
+    QVariant::QVariant(aQStack_60,(QString *)&local_44);
+    if (*(int *)local_40 == 1) {
+      puVar3 = QListData::append();
+    }
+    else {
+      puVar3 = FUN_4dff707c((QList<QVariant> *)&local_40);
+    }
+    this = operator_new(0x10);
+    QVariant::QVariant(this,aQStack_60);
+    *puVar3 = this;
+    QDBusMessage::setArguments((QList *)aQStack_2c);
+    QVariant::~QVariant(aQStack_60);
+    if (local_40 != (Data *)0x0) {
+      if (iVar2 + -1 == 0) {
+        QList<QVariant>::QList_QVariant___free((QList<QVariant> *)&local_40,local_40);
+      }
+    }
+    QDBusAbstractInterface::connection();
+    QDBusConnection::asyncCall(aQStack_48,(int)aQStack_4c);
+    QDBusConnection::~QDBusConnection(aQStack_4c);
+    this_00 = operator_new(0xc);
+    QDBusPendingCallWatcher::QDBusPendingCallWatcher
+              (this_00,(QDBusPendingCall *)aQStack_48,(QObject *)param_1);
+    BluetoothDevice::ConnUi__BluetoothDevice__address();
+    QVariant::QVariant(aQStack_70,(QString *)&local_50);
+    QObject::setProperty(this_00,(QVariant *)"BT address");
+    QVariant::~QVariant(aQStack_70);
+    connect(this_00,"2finished(QDBusPendingCallWatcher*)",*(param_1 + 8),"1deviceCreationFinished(QDBusPendingCallWatcher*)",
+                     0);
+    QDBusPendingCall::~QDBusPendingCall((QDBusPendingCall *)aQStack_48);
+    QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_2c);
+  }
+  return;
+}
+
+// ===== 4dffd790 ConnUi::BluetoothAdapter::startCreatingPairedDevice(ConnUi::BluetoothDevice const&, ConnUi::BluetoothAgent const*)
+
+/* ConnUi::BluetoothAdapter::startCreatingPairedDevice(ConnUi::BluetoothDevice const&,
+   ConnUi::BluetoothAgent const*) */
+
+void __thiscall
+ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__startCreatingPairedDevice
+          (BluetoothAdapter *this,BluetoothDevice *param_1,BluetoothAgent *param_2)
+
+{
+  
+  iVar2 = ConnUi__BluetoothAdapter__isValid(this);
+  iVar7 = 0x59680 + 0x4dffd7b8;
+  if (iVar2 != 0) {
+    QDBusAbstractInterface::service();
+    QDBusAbstractInterface::path();
+    QDBusAbstractInterface::interface();
+    local_3c = QString("CreatePairedDevice");
+    QDBusMessage::createMethodCall
+              (aQStack_2c,(QString *)&local_30,(QString *)&local_34,(QString *)&local_38);
+    local_40 = *(Data **)@QListData::shared_null;
+    BluetoothDevice::ConnUi__BluetoothDevice__address();
+    QVariant::QVariant(aQStack_68,(QString *)&local_44);
+    if (*(int *)local_40 == 1) {
+      puVar3 = QListData::append();
+    }
+    else {
+      puVar3 = FUN_4dff707c((QList<QVariant> *)&local_40);
+    }
+    pQVar4 = operator_new(0x10);
+    QVariant::QVariant(pQVar4,aQStack_68);
+    *puVar3 = pQVar4;
+    if (param_2 == (BluetoothAgent *)0x0) {
+      local_8c = "";
+      local_48 = QString("");
+    }
+    else {
+      BluetoothAgent::ConnUi__BluetoothAgent__path();
+      local_8c = "";
+    }
+    iVar2 = @QMetaTypeId<QDBusObjectPath>::qt_metatype_id()::metatype_id;
+    local_4c = local_48;
+    QDBusObjectPath::check();
+    piVar6 = *(int **)(iVar7 + iVar2);
+    if (*piVar6 == 0) {
+      iVar5 = QMetaType::registerType
+                        ("QDBusObjectPath",
+                         *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusObjectPath>(QDBusObjectPath*)),
+                         *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusObjectPath>(QDBusObjectPath const*)));
+      *piVar6 = iVar5;
+    }
+    QVariant::QVariant(aQStack_78,**(int **)(iVar7 + iVar2),&local_4c,0);
+    if (*(int *)local_40 == 1) {
+      puVar3 = QListData::append();
+    }
+    else {
+      puVar3 = FUN_4dff707c((QList<QVariant> *)&local_40);
+    }
+    pQVar4 = operator_new(0x10);
+    QVariant::QVariant(pQVar4,aQStack_78);
+    *puVar3 = pQVar4;
+    QVariant::QVariant(aQStack_88,(iVar7 + local_8c));
+    if (*(int *)local_40 == 1) {
+      puVar3 = QListData::append();
+    }
+    else {
+      puVar3 = FUN_4dff707c((QList<QVariant> *)&local_40);
+    }
+    pQVar4 = operator_new(0x10);
+    QVariant::QVariant(pQVar4,aQStack_88);
+    *puVar3 = pQVar4;
+    QDBusMessage::setArguments((QList *)aQStack_2c);
+    QVariant::~QVariant(aQStack_88);
+    QVariant::~QVariant(aQStack_78);
+    QVariant::~QVariant(aQStack_68);
+    if (local_40 != (Data *)0x0) {
+      if (iVar2 + -1 == 0) {
+        QList<QVariant>::QList_QVariant___free((QList<QVariant> *)&local_40,local_40);
+      }
+    }
+    QDBusAbstractInterface::connection();
+    QDBusConnection::asyncCall(aQStack_50,(int)aQStack_54);
+    QDBusConnection::~QDBusConnection(aQStack_54);
+    this_00 = operator_new(0xc);
+    QDBusPendingCallWatcher::QDBusPendingCallWatcher
+              (this_00,(QDBusPendingCall *)aQStack_50,(QObject *)this);
+    connect(this_00,"2finished(QDBusPendingCallWatcher*)",*(this + 8),"1deviceCreationFinished(QDBusPendingCallWatcher*)",0);
+    QDBusPendingCall::~QDBusPendingCall((QDBusPendingCall *)aQStack_50);
+    QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_2c);
+  }
+  return;
+}
+
+// ===== 4dffdc34 ConnUi::BluetoothAdapter::classOfDevice() const
+
+/* ConnUi::BluetoothAdapter::classOfDevice() const */
+
+undefined4 __thiscall
+ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__classOfDevice(BluetoothAdapter *this)
+
+{
+  
+  iVar4 = 0x591e4 + 0x4dffdc54;
+  BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__getProperties
+            (*(BluetoothAdapterPrivate **)(this + 8));
+  iVar6 = *(int *)(this + 8);
+  local_2c[0] = QString("Class");
+  if (*(int *)(*(int *)(iVar6 + 0xc) + 0x34) != 1) {
+    QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+              ((QMap<QString,QVariant> *)(iVar6 + 0xc));
+  }
+  ppNVar7 = *(Node ***)(iVar6 + 0xc);
+  pNVar5 = ppNVar7[0xe];
+  if (-1 < (int)pNVar5) {
+    iVar4 = (int)pNVar5 << 2;
+    ppNVar8 = ppNVar7;
+    iVar9 = iVar4;
+    do {
+      while( true ) {
+        ppNVar7 = *(Node ***)((int)ppNVar8 + iVar9 + 4);
+        if ((ppNVar7 == *(Node ***)(iVar6 + 0xc)) ||
+           (iVar2 = QString::operator<((QString *)(ppNVar7 + -7),(QString *)local_2c), iVar2 == 0))
+        break;
+        ppNVar8 = ppNVar7;
+      }
+      pNVar5 = pNVar5 + -1;
+      *(Node ***)((int)auStack_70 + iVar4) = ppNVar8;
+      iVar9 = (int)pNVar5 * 4;
+      iVar4 = iVar4 + -4;
+    } while (-1 < (int)pNVar5);
+    if (*(Node ***)(iVar6 + 0xc) != ppNVar7) {
+      iVar4 = QString::operator<((QString *)local_2c,(QString *)(ppNVar7 + -7));
+      if (iVar4 == 0) {
+        if (*(Node ***)(iVar6 + 0xc) != ppNVar7) {
+          this_00 = (QVariant *)(ppNVar7 + -5);
+          goto LAB_4dffddbc;
+        }
+      }
+      else {
+        ppNVar7 = *(Node ***)(iVar6 + 0xc);
+      }
+    }
+  }
+  local_74 = auStack_70;
+  local_40[0] = 0;
+  local_38 = 0x80000000;
+  iVar4 = QMapData::node_create(ppNVar7,(int)local_74,0x1c);
+  if (iVar4 != 0x1c) {
+    *(Data **)(iVar4 + -0x1c) = local_2c[0];
+  }
+  this_00 = (QVariant *)(iVar4 + -0x14);
+  if (this_00 != (QVariant *)0x0) {
+    QVariant::QVariant(this_00,(QVariant *)local_40);
+  }
+  QVariant::~QVariant((QVariant *)local_40);
+LAB_4dffddbc:
+  uVar3 = QVariant::toULongLong((bool *)this_00);
+  return uVar3;
+}
+
+// ===== 4dffde1c ConnUi::BluetoothAdapter::name() const
+
+/* ConnUi::BluetoothAdapter::name() const */
+
+undefined4 ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__name(void)
+
+{
+  
+  iVar3 = 0x58ff8 + 0x4dffde40;
+  BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__getProperties
+            (*(BluetoothAdapterPrivate **)(in_r1 + 8));
+  iVar5 = *(int *)(in_r1 + 8);
+  local_2c[0] = QString("Name");
+  if (*(int *)(*(int *)(iVar5 + 0xc) + 0x34) != 1) {
+    QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+              ((QMap<QString,QVariant> *)(iVar5 + 0xc));
+  }
+  ppNVar6 = *(Node ***)(iVar5 + 0xc);
+  pNVar4 = ppNVar6[0xe];
+  if (-1 < (int)pNVar4) {
+    iVar3 = (int)pNVar4 << 2;
+    ppNVar7 = ppNVar6;
+    iVar8 = iVar3;
+    do {
+      while( true ) {
+        ppNVar6 = *(Node ***)((int)ppNVar7 + iVar8 + 4);
+        if ((ppNVar6 == *(Node ***)(iVar5 + 0xc)) ||
+           (iVar2 = QString::operator<((QString *)(ppNVar6 + -7),(QString *)local_2c), iVar2 == 0))
+        break;
+        ppNVar7 = ppNVar6;
+      }
+      pNVar4 = pNVar4 + -1;
+      *(Node ***)((int)auStack_70 + iVar3) = ppNVar7;
+      iVar8 = (int)pNVar4 * 4;
+      iVar3 = iVar3 + -4;
+    } while (-1 < (int)pNVar4);
+    if (*(Node ***)(iVar5 + 0xc) != ppNVar6) {
+      iVar3 = QString::operator<((QString *)local_2c,(QString *)(ppNVar6 + -7));
+      if (iVar3 == 0) {
+        if (*(Node ***)(iVar5 + 0xc) != ppNVar6) goto LAB_4dffdfa8;
+      }
+      else {
+        ppNVar6 = *(Node ***)(iVar5 + 0xc);
+      }
+    }
+  }
+  local_74 = auStack_70;
+  local_40[0] = 0;
+  local_38 = 0x80000000;
+  iVar3 = QMapData::node_create(ppNVar6,(int)local_74,0x1c);
+  if (iVar3 != 0x1c) {
+    *(Data **)(iVar3 + -0x1c) = local_2c[0];
+  }
+  if ((QVariant *)(iVar3 + -0x14) != (QVariant *)0x0) {
+    QVariant::QVariant((QVariant *)(iVar3 + -0x14),(QVariant *)local_40);
+  }
+  QVariant::~QVariant((QVariant *)local_40);
+LAB_4dffdfa8:
+  QVariant::toString();
+  return in_r0;
+}
+
+// ===== 4dffe004 ConnUi::BluetoothAdapter::address() const
+
+/* ConnUi::BluetoothAdapter::address() const */
+
+undefined4 ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__address(void)
+
+{
+  
+  iVar3 = 0x58e10 + 0x4dffe028;
+  BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__getProperties
+            (*(BluetoothAdapterPrivate **)(in_r1 + 8));
+  iVar5 = *(int *)(in_r1 + 8);
+  local_2c[0] = QString("Address");
+  if (*(int *)(*(int *)(iVar5 + 0xc) + 0x34) != 1) {
+    QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+              ((QMap<QString,QVariant> *)(iVar5 + 0xc));
+  }
+  ppNVar6 = *(Node ***)(iVar5 + 0xc);
+  pNVar4 = ppNVar6[0xe];
+  if (-1 < (int)pNVar4) {
+    iVar3 = (int)pNVar4 << 2;
+    ppNVar7 = ppNVar6;
+    iVar8 = iVar3;
+    do {
+      while( true ) {
+        ppNVar6 = *(Node ***)((int)ppNVar7 + iVar8 + 4);
+        if ((ppNVar6 == *(Node ***)(iVar5 + 0xc)) ||
+           (iVar2 = QString::operator<((QString *)(ppNVar6 + -7),(QString *)local_2c), iVar2 == 0))
+        break;
+        ppNVar7 = ppNVar6;
+      }
+      pNVar4 = pNVar4 + -1;
+      *(Node ***)((int)auStack_70 + iVar3) = ppNVar7;
+      iVar8 = (int)pNVar4 * 4;
+      iVar3 = iVar3 + -4;
+    } while (-1 < (int)pNVar4);
+    if (*(Node ***)(iVar5 + 0xc) != ppNVar6) {
+      iVar3 = QString::operator<((QString *)local_2c,(QString *)(ppNVar6 + -7));
+      if (iVar3 == 0) {
+        if (*(Node ***)(iVar5 + 0xc) != ppNVar6) goto LAB_4dffe190;
+      }
+      else {
+        ppNVar6 = *(Node ***)(iVar5 + 0xc);
+      }
+    }
+  }
+  local_74 = auStack_70;
+  local_40[0] = 0;
+  local_38 = 0x80000000;
+  iVar3 = QMapData::node_create(ppNVar6,(int)local_74,0x1c);
+  if (iVar3 != 0x1c) {
+    *(Data **)(iVar3 + -0x1c) = local_2c[0];
+  }
+  if ((QVariant *)(iVar3 + -0x14) != (QVariant *)0x0) {
+    QVariant::QVariant((QVariant *)(iVar3 + -0x14),(QVariant *)local_40);
+  }
+  QVariant::~QVariant((QVariant *)local_40);
+LAB_4dffe190:
+  QVariant::toString();
+  return in_r0;
+}
+
+// ===== 4dffe1ec ConnUi::BluetoothAdapter::isDiscovering() const
+
+/* ConnUi::BluetoothAdapter::isDiscovering() const */
+
+undefined4 __thiscall
+ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__isDiscovering(BluetoothAdapter *this)
+
+{
+  
+  iVar4 = 0x58c2c + 0x4dffe20c;
+  BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__getProperties
+            (*(BluetoothAdapterPrivate **)(this + 8));
+  iVar6 = *(int *)(this + 8);
+  local_2c[0] = QString("Discovering");
+  if (*(int *)(*(int *)(iVar6 + 0xc) + 0x34) != 1) {
+    QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+              ((QMap<QString,QVariant> *)(iVar6 + 0xc));
+  }
+  ppNVar7 = *(Node ***)(iVar6 + 0xc);
+  pNVar5 = ppNVar7[0xe];
+  if (-1 < (int)pNVar5) {
+    iVar4 = (int)pNVar5 << 2;
+    ppNVar8 = ppNVar7;
+    iVar9 = iVar4;
+    do {
+      while( true ) {
+        ppNVar7 = *(Node ***)((int)ppNVar8 + iVar9 + 4);
+        if ((ppNVar7 == *(Node ***)(iVar6 + 0xc)) ||
+           (iVar2 = QString::operator<((QString *)(ppNVar7 + -7),(QString *)local_2c), iVar2 == 0))
+        break;
+        ppNVar8 = ppNVar7;
+      }
+      pNVar5 = pNVar5 + -1;
+      *(Node ***)((int)auStack_70 + iVar4) = ppNVar8;
+      iVar9 = (int)pNVar5 * 4;
+      iVar4 = iVar4 + -4;
+    } while (-1 < (int)pNVar5);
+    if (*(Node ***)(iVar6 + 0xc) != ppNVar7) {
+      iVar4 = QString::operator<((QString *)local_2c,(QString *)(ppNVar7 + -7));
+      if (iVar4 == 0) {
+        if (*(Node ***)(iVar6 + 0xc) != ppNVar7) goto LAB_4dffe374;
+      }
+      else {
+        ppNVar7 = *(Node ***)(iVar6 + 0xc);
+      }
+    }
+  }
+  local_74 = auStack_70;
+  local_40[0] = 0;
+  local_38 = 0x80000000;
+  iVar4 = QMapData::node_create(ppNVar7,(int)local_74,0x1c);
+  if (iVar4 != 0x1c) {
+    *(Data **)(iVar4 + -0x1c) = local_2c[0];
+  }
+  if ((QVariant *)(iVar4 + -0x14) != (QVariant *)0x0) {
+    QVariant::QVariant((QVariant *)(iVar4 + -0x14),(QVariant *)local_40);
+  }
+  QVariant::~QVariant((QVariant *)local_40);
+LAB_4dffe374:
+  uVar3 = QVariant::toBool();
+  return uVar3;
+}
+
+// ===== 4dffe3d0 ConnUi::BluetoothAdapter::isPowered() const
+
+/* ConnUi::BluetoothAdapter::isPowered() const */
+
+undefined4 __thiscall
+ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__isPowered(BluetoothAdapter *this)
+
+{
+  
+  iVar4 = 0x58a48 + 0x4dffe3f0;
+  BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__getProperties
+            (*(BluetoothAdapterPrivate **)(this + 8));
+  iVar6 = *(int *)(this + 8);
+  local_2c[0] = QString("Powered");
+  if (*(int *)(*(int *)(iVar6 + 0xc) + 0x34) != 1) {
+    QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+              ((QMap<QString,QVariant> *)(iVar6 + 0xc));
+  }
+  ppNVar7 = *(Node ***)(iVar6 + 0xc);
+  pNVar5 = ppNVar7[0xe];
+  if (-1 < (int)pNVar5) {
+    iVar4 = (int)pNVar5 << 2;
+    ppNVar8 = ppNVar7;
+    iVar9 = iVar4;
+    do {
+      while( true ) {
+        ppNVar7 = *(Node ***)((int)ppNVar8 + iVar9 + 4);
+        if ((ppNVar7 == *(Node ***)(iVar6 + 0xc)) ||
+           (iVar2 = QString::operator<((QString *)(ppNVar7 + -7),(QString *)local_2c), iVar2 == 0))
+        break;
+        ppNVar8 = ppNVar7;
+      }
+      pNVar5 = pNVar5 + -1;
+      *(Node ***)((int)auStack_70 + iVar4) = ppNVar8;
+      iVar9 = (int)pNVar5 * 4;
+      iVar4 = iVar4 + -4;
+    } while (-1 < (int)pNVar5);
+    if (*(Node ***)(iVar6 + 0xc) != ppNVar7) {
+      iVar4 = QString::operator<((QString *)local_2c,(QString *)(ppNVar7 + -7));
+      if (iVar4 == 0) {
+        if (*(Node ***)(iVar6 + 0xc) != ppNVar7) goto LAB_4dffe558;
+      }
+      else {
+        ppNVar7 = *(Node ***)(iVar6 + 0xc);
+      }
+    }
+  }
+  local_74 = auStack_70;
+  local_40[0] = 0;
+  local_38 = 0x80000000;
+  iVar4 = QMapData::node_create(ppNVar7,(int)local_74,0x1c);
+  if (iVar4 != 0x1c) {
+    *(Data **)(iVar4 + -0x1c) = local_2c[0];
+  }
+  if ((QVariant *)(iVar4 + -0x14) != (QVariant *)0x0) {
+    QVariant::QVariant((QVariant *)(iVar4 + -0x14),(QVariant *)local_40);
+  }
+  QVariant::~QVariant((QVariant *)local_40);
+LAB_4dffe558:
+  uVar3 = QVariant::toBool();
+  return uVar3;
+}
+
+// ===== 4dffe5b4 ConnUi::BluetoothAdapter::setDiscoverable(bool)
+
+/* ConnUi::BluetoothAdapter::setDiscoverable(bool) */
+
+void __thiscall
+ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__setDiscoverable
+          (BluetoothAdapter *this,bool param_1)
+
+{
+  
+  iVar2 = ConnUi__BluetoothAdapter__isPowered(this);
+  if (iVar2 != 0) {
+    this_00 = *(BluetoothAdapterPrivate **)(this + 8);
+    local_24[0] = (Data *)QString::fromAscii_helper
+                                    ((0x58860 + 0x4dffe5d8 + "Discoverable"),-1);
+    QVariant::QVariant(aQStack_38,param_1);
+    BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__setProperty
+              (this_00,(QString *)local_24,aQStack_38);
+    QVariant::~QVariant(aQStack_38);
+  }
+  BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__setSavedDiscoverableStatus
+            (*(BluetoothAdapterPrivate **)(this + 8),param_1);
+  return;
+}
+
+// ===== 4dffe664 ConnUi::BluetoothAdapterPrivate::deviceFound(QString const&, QMap<QString, QVariant> const&)
+
+/* ConnUi::BluetoothAdapterPrivate::deviceFound(QString const&, QMap<QString, QVariant> const&) */
+
+void __thiscall
+ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__deviceFound
+          (BluetoothAdapterPrivate *this,QString *param_1,QMap *param_2)
+
+{
+  QMap<QString,QVariant> *local_ac;
+  
+  iVar3 = 0x587bc + 0x4dffe67c;
+  local_2c[0] = *(QMapData **)param_2;
+  pQVar5 = local_2c[0] + 0x34;
+  if ((((byte)local_2c[0][0x44] & 2) == 0) && (*(Node **)(local_2c[0] + 0x34) != (Node *)0x1)) {
+    QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+              ((QMap<QString,QVariant> *)local_2c);
+  }
+  local_ac = (QMap<QString,QVariant> *)local_2c;
+  local_30 = QString("Address");
+  if (*(Node **)(local_2c[0] + 0x34) != (Node *)0x1) {
+    QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper(local_ac);
+  }
+  pNVar6 = *(Node **)(local_2c[0] + 0x38);
+  pQVar5 = local_2c[0];
+  if (-1 < (int)pNVar6) {
+    iVar3 = (int)pNVar6 << 2;
+    pQVar7 = local_2c[0];
+    iVar9 = iVar3;
+    do {
+      pQVar5 = *(QMapData **)(pQVar7 + iVar9 + 4);
+      if (pQVar5 != local_2c[0]) {
+        do {
+          pQVar4 = pQVar5;
+          iVar2 = QString::operator<((QString *)(pQVar4 + -0x1c),(QString *)&local_30);
+          pQVar5 = pQVar4;
+          if (iVar2 == 0) break;
+          pQVar5 = *(QMapData **)(pQVar4 + iVar9 + 4);
+          pQVar7 = pQVar4;
+        } while (pQVar5 != local_2c[0]);
+      }
+      pNVar6 = pNVar6 + -1;
+      *(QMapData **)((int)auStack_a8 + iVar3) = pQVar7;
+      iVar9 = (int)pNVar6 * 4;
+      iVar3 = iVar3 + -4;
+    } while (-1 < (int)pNVar6);
+    if (local_2c[0] != pQVar5) {
+      iVar3 = QString::operator<((QString *)&local_30,(QString *)(pQVar5 + -0x1c));
+      if (iVar3 != 0) {
+        pQVar5 = local_2c[0];
+        goto LAB_4dffe930;
+      }
+      if (local_2c[0] != pQVar5) {
+        this_00 = (QVariant *)(pQVar5 + -0x14);
+        goto LAB_4dffe7bc;
+      }
+    }
+  }
+LAB_4dffe930:
+  local_78[0] = 0;
+  local_70 = 0x80000000;
+  iVar3 = QMapData::node_create((Node **)pQVar5,(int)auStack_a8,0x1c);
+  if (iVar3 != 0x1c) {
+    *(Data **)(iVar3 + -0x1c) = local_30;
+  }
+  this_00 = (QVariant *)(iVar3 + -0x14);
+  if (this_00 != (QVariant *)0x0) {
+    QVariant::QVariant(this_00,(QVariant *)local_78);
+  }
+  QVariant::~QVariant((QVariant *)local_78);
+LAB_4dffe7bc:
+  QVariant::QVariant(aQStack_58,param_1);
+  QVariant::operator=(this_00,aQStack_58);
+  QVariant::~QVariant(aQStack_58);
+  BluetoothDevice::ConnUi__BluetoothDevice__BluetoothDevice
+            (aBStack_3c,(QMap *)local_ac,(QObject *)0x0);
+  local_68 = *(int **)(this + 0x34);
+  if ((*(byte *)(local_68 + 4) & 1) == 0) {
+    QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____detach_helper
+              ((QList<ConnUi::BluetoothAdapter*> *)&local_68);
+  }
+  local_64 = 0;
+  local_60 = local_68 + local_68[2] + 5;
+  local_5c = local_68 + local_68[3] + 5;
+  if (local_60 != local_5c) {
+    do {
+      pBVar8 = (BluetoothAdapter *)*local_60;
+      BluetoothDevice::ConnUi__BluetoothDevice__BluetoothDevice(aBStack_48,aBStack_3c);
+      BluetoothAdapter::ConnUi__BluetoothAdapter__deviceDiscovered(pBVar8,aBStack_48);
+      BluetoothDevice::ConnUi__BluetoothDevice__D_BluetoothDevice(aBStack_48);
+      local_60 = local_60 + 1;
+      if (local_64 != 0) break;
+    } while (local_60 != local_5c);
+  }
+  QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____D_QList
+            ((QList<ConnUi::BluetoothAdapter*> *)&local_68);
+  BluetoothDevice::ConnUi__BluetoothDevice__D_BluetoothDevice(aBStack_3c);
+  if (local_2c[0] != (QMapData *)0x0) {
+    pQVar5 = local_2c[0] + 0x34;
+    if (iVar3 + -1 == 0) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___freeData(local_ac,local_2c[0]);
+    }
+  }
+  return;
+}
+
+// ===== 4dffe9bc ConnUi::BluetoothAdapter::isDiscoverable() const
+
+/* ConnUi::BluetoothAdapter::isDiscoverable() const */
+
+undefined4 __thiscall
+ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__isDiscoverable(BluetoothAdapter *this)
+
+{
+  
+  iVar8 = 0x5845c;
+  iVar2 = ConnUi__BluetoothAdapter__isPowered(this);
+  if (iVar2 == 0) {
+    uVar3 = BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__savedDiscoverableStatus
+                      (*(BluetoothAdapterPrivate **)(this + 8));
+    return uVar3;
+  }
+  BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__getProperties
+            (*(BluetoothAdapterPrivate **)(this + 8));
+  iVar2 = *(int *)(this + 8);
+  local_2c[0] = (Data *)QString::fromAscii_helper((iVar8 + 0x4dffe9dc + "Discoverable"),-1);
+  if (*(int *)(*(int *)(iVar2 + 0xc) + 0x34) != 1) {
+    QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+              ((QMap<QString,QVariant> *)(iVar2 + 0xc));
+  }
+  ppNVar6 = *(Node ***)(iVar2 + 0xc);
+  pNVar5 = ppNVar6[0xe];
+  if (-1 < (int)pNVar5) {
+    iVar8 = (int)pNVar5 << 2;
+    ppNVar7 = ppNVar6;
+    iVar9 = iVar8;
+    do {
+      while( true ) {
+        ppNVar6 = *(Node ***)((int)ppNVar7 + iVar9 + 4);
+        if ((ppNVar6 == *(Node ***)(iVar2 + 0xc)) ||
+           (iVar4 = QString::operator<((QString *)(ppNVar6 + -7),(QString *)local_2c), iVar4 == 0))
+        break;
+        ppNVar7 = ppNVar6;
+      }
+      pNVar5 = pNVar5 + -1;
+      *(Node ***)((int)auStack_70 + iVar8) = ppNVar7;
+      iVar9 = (int)pNVar5 * 4;
+      iVar8 = iVar8 + -4;
+    } while (-1 < (int)pNVar5);
+    if (*(Node ***)(iVar2 + 0xc) != ppNVar6) {
+      iVar8 = QString::operator<((QString *)local_2c,(QString *)(ppNVar6 + -7));
+      if (iVar8 == 0) {
+        if (*(Node ***)(iVar2 + 0xc) != ppNVar6) goto LAB_4dffeb54;
+      }
+      else {
+        ppNVar6 = *(Node ***)(iVar2 + 0xc);
+      }
+    }
+  }
+  local_74 = auStack_70;
+  local_40[0] = 0;
+  local_38 = 0x80000000;
+  iVar8 = QMapData::node_create(ppNVar6,(int)local_74,0x1c);
+  if (iVar8 != 0x1c) {
+    *(Data **)(iVar8 + -0x1c) = local_2c[0];
+  }
+  if ((QVariant *)(iVar8 + -0x14) != (QVariant *)0x0) {
+    QVariant::QVariant((QVariant *)(iVar8 + -0x14),(QVariant *)local_40);
+  }
+  QVariant::~QVariant((QVariant *)local_40);
+LAB_4dffeb54:
+  uVar3 = QVariant::toBool();
+  return uVar3;
+}
+
+// ===== 4dffebb0 ConnUi::BluetoothAdapterPrivate::deviceForAddress(QString const&) const
+
+/* ConnUi::BluetoothAdapterPrivate::deviceForAddress(QString const&) const */
+
+QString * ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__deviceForAddress
+                    (QString *param_1)
+
+{
+  
+  iVar2 = ConnUi__BluetoothAdapterPrivate__isValid(in_r1);
+  iVar4 = "FindDevice";
+  iVar9 = 0x5825c + 0x4dffebdc;
+  if (iVar2 == 0) {
+    BluetoothDevice::ConnUi__BluetoothDevice__BluetoothDevice((BluetoothDevice *)param_1);
+    return param_1;
+  }
+  pQVar13 = *(QVariant **)(in_r1 + 0x10);
+  local_2c[0] = QString("FindDevice");
+  iVar2 = @QString::shared_null;
+  QVariant::QVariant(aQStack_68,in_r2);
+  local_70 = 0x80000000;
+  local_80 = 0x80000000;
+  local_90 = 0x80000000;
+  local_a0 = 0x80000000;
+  local_b0 = 0x80000000;
+  local_d0 = 0x80000000;
+  local_c0 = 0x80000000;
+  local_78[0] = 0;
+  local_88[0] = 0;
+  local_98[0] = 0;
+  local_a8[0] = 0;
+  local_b8[0] = 0;
+  local_c8[0] = 0;
+  local_d8[0] = 0;
+  QDBusAbstractInterface::call
+            (aQStack_30,pQVar13,(QVariant *)local_2c,aQStack_68,(QVariant *)local_78,
+             (QVariant *)local_88,(QVariant *)local_98,(QVariant *)local_a8,(QVariant *)local_b8);
+  QDBusError::QDBusError(aQStack_11c,(DBusError *)0x0);
+  local_10c = *(Data **)(iVar9 + iVar2);
+  iVar3 = @QMetaTypeId<QDBusObjectPath>::qt_metatype_id()::metatype_id;
+  piVar7 = *(int **)(@QMetaTypeId<QDBusObjectPath>::qt_metatype_id()::metatype_id);
+  if (*piVar7 == 0) {
+    iVar11 = QMetaType::registerType
+                       ("QDBusObjectPath",
+                        *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusObjectPath>(QDBusObjectPath*)),
+                        *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusObjectPath>(QDBusObjectPath const*)));
+    *piVar7 = iVar11;
+  }
+  piVar7 = *(int **)(iVar9 + iVar3);
+  QVariant::QVariant(aQStack_f8,*piVar7,(void *)0x0);
+  qDBusReplyFill((QDBusMessage *)aQStack_30,aQStack_11c,aQStack_f8);
+  if (*piVar7 == 0) {
+    iVar11 = QMetaType::registerType
+                       ("QDBusObjectPath",
+                        *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusObjectPath>(QDBusObjectPath*)),
+                        *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusObjectPath>(QDBusObjectPath const*)));
+    *piVar7 = iVar11;
+  }
+  iVar11 = **(int **)(iVar9 + iVar3);
+  iVar3 = QVariant::userType();
+  if (iVar3 == iVar11) {
+    puVar5 = QVariant::constData();
+    local_50 = (Data *)*puVar5;
+  }
+  else {
+    if (iVar11 < 0x100) {
+      local_54 = *(Data **)(iVar9 + iVar2);
+      iVar3 = (**(code **)(**(int **)@QVariant::handler + 0x18))(aQStack_f8,iVar11,&local_54,0);
+      if (iVar3 != 0) {
+        local_50 = local_54;
+        *(int *)local_54 = iVar2 + -1;
+        goto LAB_4dffee6c;
+      }
+    }
+    local_50 = *(Data **)(iVar9 + iVar2);
+  }
+LAB_4dffee6c:
+  QString::operator=((QString *)&local_10c,(QString *)&local_50);
+  QDBusObjectPath::check();
+  QVariant::~QVariant(aQStack_f8);
+  QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_30);
+  QVariant::~QVariant((QVariant *)local_d8);
+  QVariant::~QVariant((QVariant *)local_c8);
+  QVariant::~QVariant((QVariant *)local_b8);
+  QVariant::~QVariant((QVariant *)local_a8);
+  QVariant::~QVariant((QVariant *)local_98);
+  QVariant::~QVariant((QVariant *)local_88);
+  QVariant::~QVariant((QVariant *)local_78);
+  QVariant::~QVariant(aQStack_68);
+  iVar2 = QDBusError::isValid();
+  if (iVar2 == 0) {
+    local_4c = local_10c;
+    BluetoothDevice::ConnUi__BluetoothDevice__BluetoothDevice
+              ((BluetoothDevice *)param_1,(QDBusObjectPath *)&local_4c,(QObject *)0x0);
+    goto LAB_4dfff268;
+  }
+  QDBusError::name();
+  QString::toUtf8();
+  if ((*local_38 != 1) || (piVar7 = (int *)local_38[3], piVar7 != local_38 + 4)) {
+    QByteArray::realloc((int)&local_38);
+    piVar7 = (int *)local_38[3];
+  }
+  QDBusError::message();
+  QString::toUtf8();
+  if ((*local_40 != 1) || (piVar6 = (int *)local_40[3], piVar6 != local_40 + 4)) {
+    QByteArray::realloc((int)&local_40);
+    piVar6 = (int *)local_40[3];
+  }
+  qWarning("%s returned error '%s': %s",iVar9 + iVar4,piVar7,piVar6);
+  local_44 = *(QMapData **)@QMapData::shared_null;
+  pQVar14 = local_44 + 0x34;
+  local_48 = QString("Address");
+  if (*(Node **)(local_44 + 0x34) != (Node *)0x1) {
+    QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+              ((QMap<QString,QVariant> *)&local_44);
+  }
+  local_154 = (QMap *)&local_44;
+  pNVar10 = *(Node **)(local_44 + 0x38);
+  pQVar14 = local_44;
+  if ((int)pNVar10 < 0) {
+LAB_4dfff15c:
+    local_108[0] = 0;
+    local_100 = 0x80000000;
+    iVar4 = QMapData::node_create((Node **)pQVar14,(int)auStack_14c,0x1c);
+    if (iVar4 != 0x1c) {
+      *(Data **)(iVar4 + -0x1c) = local_48;
+    }
+    pQVar13 = (QVariant *)(iVar4 + -0x14);
+    if (pQVar13 != (QVariant *)0x0) {
+      QVariant::QVariant(pQVar13,(QVariant *)local_108);
+    }
+    QVariant::~QVariant((QVariant *)local_108);
+  }
+  else {
+    iVar4 = (int)pNVar10 << 2;
+    pQVar12 = local_44;
+    iVar2 = iVar4;
+    do {
+      pQVar14 = *(QMapData **)(pQVar12 + iVar2 + 4);
+      if (pQVar14 != local_44) {
+        do {
+          pQVar8 = pQVar14;
+          iVar9 = QString::operator<((QString *)(pQVar8 + -0x1c),(QString *)&local_48);
+          pQVar14 = pQVar8;
+          if (iVar9 == 0) break;
+          pQVar14 = *(QMapData **)(pQVar8 + iVar2 + 4);
+          pQVar12 = pQVar8;
+        } while (pQVar14 != local_44);
+      }
+      pNVar10 = pNVar10 + -1;
+      *(QMapData **)((int)auStack_14c + iVar4) = pQVar12;
+      iVar2 = (int)pNVar10 * 4;
+      iVar4 = iVar4 + -4;
+    } while (-1 < (int)pNVar10);
+    if (local_44 == pQVar14) goto LAB_4dfff15c;
+    iVar4 = QString::operator<((QString *)&local_48,(QString *)(pQVar14 + -0x1c));
+    if (iVar4 != 0) {
+      pQVar14 = local_44;
+      goto LAB_4dfff15c;
+    }
+    if (local_44 == pQVar14) goto LAB_4dfff15c;
+    pQVar13 = (QVariant *)(pQVar14 + -0x14);
+  }
+  QVariant::QVariant(aQStack_e8,in_r2);
+  QVariant::operator=(pQVar13,aQStack_e8);
+  QVariant::~QVariant(aQStack_e8);
+  BluetoothDevice::ConnUi__BluetoothDevice__BluetoothDevice
+            ((BluetoothDevice *)param_1,local_154,(QObject *)0x0);
+  if (local_44 != (QMapData *)0x0) {
+    pQVar14 = local_44 + 0x34;
+    if (iVar4 + -1 == 0) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+                ((QMap<QString,QVariant> *)local_154,local_44);
+    }
+  }
+LAB_4dfff268:
+  return param_1;
+}
+
+// ===== 4dfff518 ConnUi::BluetoothAdapter::deviceForAddress(QString const&) const
+
+/* ConnUi::BluetoothAdapter::deviceForAddress(QString const&) const */
+
+QString * ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__deviceForAddress(QString *param_1)
+
+{
+  BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__deviceForAddress(param_1);
+  return param_1;
+}
+
+// ===== 4dfff534 ConnUi::BluetoothAdapterPrivate::deviceCreationFinished(QDBusPendingCallWatcher*)
+
+/* ConnUi::BluetoothAdapterPrivate::deviceCreationFinished(QDBusPendingCallWatcher*) */
+
+void ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__deviceCreationFinished
+               (QDBusPendingCallWatcher *param_1)
+
+{
+  
+  iVar7 = @QString::shared_null;
+  iVar8 = 0x578e8 + 0x4dfff550;
+  local_2c[0] = *(Data **)@QString::shared_null;
+  QDBusPendingReplyData::QDBusPendingReplyData((QDBusPendingReplyData *)&local_30);
+  QDBusPendingReplyData::assign((QDBusPendingCall *)&local_30);
+  iVar3 = @QMetaTypeId<QDBusObjectPath>::qt_metatype_id()::metatype_id;
+  if (local_30 != 0) {
+    piVar9 = *(int **)(@QMetaTypeId<QDBusObjectPath>::qt_metatype_id()::metatype_id);
+    if (*piVar9 == 0) {
+      iVar2 = QMetaType::registerType
+                        ("QDBusObjectPath",
+                         *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusObjectPath>(QDBusObjectPath*)),
+                         *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusObjectPath>(QDBusObjectPath const*)));
+      *piVar9 = iVar2;
+    }
+    local_5c = **(undefined4 **)(iVar8 + iVar3);
+    QDBusPendingReplyData::setMetaTypes((int)&local_30,(int *)0x1);
+  }
+  iVar2 = QDBusPendingCall::isError();
+  iVar3 = @QMetaTypeId<QDBusArgument>::qt_metatype_id()::metatype_id;
+  if (iVar2 == 0) {
+    QDBusPendingReplyData::argumentAt((int)aQStack_c0);
+    iVar2 = QVariant::userType();
+    piVar9 = *(int **)(iVar8 + iVar3);
+    if (*piVar9 == 0) {
+      iVar4 = QMetaType::registerType
+                        ("QDBusArgument",
+                         *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusArgument>(QDBusArgument*)),
+                         *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusArgument>(QDBusArgument const*)));
+      *piVar9 = iVar4;
+      piVar9 = *(int **)(iVar8 + iVar3);
+      if (iVar2 == *piVar9) goto LAB_4dfffb8c;
+LAB_4dfff614:
+      iVar3 = @QMetaTypeId<QDBusObjectPath>::qt_metatype_id()::metatype_id;
+      piVar9 = *(int **)(@QMetaTypeId<QDBusObjectPath>::qt_metatype_id()::metatype_id);
+      if (*piVar9 == 0) {
+        iVar2 = QMetaType::registerType
+                          ("QDBusObjectPath",
+                           *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusObjectPath>(QDBusObjectPath*)),
+                           *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusObjectPath>(QDBusObjectPath const*)));
+        *piVar9 = iVar2;
+      }
+      iVar2 = **(int **)(iVar8 + iVar3);
+      iVar3 = QVariant::userType();
+      if (iVar3 == iVar2) {
+        puVar5 = QVariant::constData();
+        local_34 = (Data *)*puVar5;
+      }
+      else {
+        if (iVar2 < 0x100) {
+          local_68 = *(Data **)(iVar8 + iVar7);
+          iVar3 = (**(code **)(**(int **)@QVariant::handler + 0x18))
+                            (aQStack_c0,iVar2,&local_68,0);
+          if (iVar3 != 0) {
+            local_34 = local_68;
+            *(int *)local_68 = iVar7 + -1;
+            goto LAB_4dfff688;
+          }
+        }
+        local_34 = *(Data **)(iVar8 + iVar7);
+      }
+    }
+    else {
+      piVar9 = *(int **)(iVar8 + iVar3);
+      if (iVar2 != *piVar9) goto LAB_4dfff614;
+LAB_4dfffb8c:
+      if (*piVar9 == 0) {
+        iVar2 = QMetaType::registerType
+                          ("QDBusArgument",
+                           *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusArgument>(QDBusArgument*)),
+                           *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusArgument>(QDBusArgument const*)));
+        *piVar9 = iVar2;
+      }
+      iVar2 = **(int **)(iVar8 + iVar3);
+      iVar3 = QVariant::userType();
+      if (iVar3 == iVar2) {
+        pQVar6 = (QDBusArgument *)QVariant::constData();
+        QDBusArgument::QDBusArgument(aQStack_64,pQVar6);
+      }
+      else {
+        if (iVar2 < 0x100) {
+          QDBusArgument::QDBusArgument(aQStack_60);
+          iVar3 = (**(code **)(**(int **)@QVariant::handler + 0x18))
+                            (aQStack_c0,iVar2,aQStack_60,0);
+          if (iVar3 != 0) {
+            QDBusArgument::QDBusArgument(aQStack_64,aQStack_60);
+            QDBusArgument::~QDBusArgument(aQStack_60);
+            goto LAB_4dfffda8;
+          }
+          QDBusArgument::~QDBusArgument(aQStack_60);
+        }
+        QDBusArgument::QDBusArgument(aQStack_64);
+      }
+LAB_4dfffda8:
+      local_34 = *(Data **)(iVar8 + iVar7);
+      QDBusArgument::operator>>(aQStack_64,(QDBusObjectPath *)&local_34);
+      QDBusArgument::~QDBusArgument(aQStack_64);
+    }
+LAB_4dfff688:
+    QVariant::~QVariant(aQStack_c0);
+    QString::operator=((QString *)local_2c,(QString *)&local_34);
+    QDBusObjectPath::check();
+  }
+  else {
+    QDBusPendingCall::error();
+    QDBusError::name();
+    if (**(int **)@QString::codecForCStrings == 0) {
+      local_6c = "org.bluez.Error.AlreadyExists";
+      iVar7 = QString::operator==((QString *)&local_38,(QLatin1String *)&local_6c);
+    }
+    else {
+      QString::fromAscii(&local_70,"org.bluez.Error.AlreadyExists");
+      iVar7 = QString::operator==((QString *)&local_38,(QString *)&local_70);
+    }
+    if (iVar7 != 0) {
+      QObject::property(aQStack_a0);
+      QVariant::toString();
+      QVariant::~QVariant(aQStack_a0);
+      ConnUi__BluetoothAdapterPrivate__deviceForAddress(aQStack_7c);
+      BluetoothDevice::ConnUi__BluetoothDevice__path();
+      local_44 = local_40;
+      QDBusObjectPath::check();
+      QString::operator=((QString *)local_2c,(QString *)&local_44);
+      QDBusObjectPath::check();
+      BluetoothDevice::ConnUi__BluetoothDevice__D_BluetoothDevice((BluetoothDevice *)aQStack_7c);
+    }
+    iVar7 = *(int *)(local_2c[0] + 8);
+    if (iVar7 == 0) {
+      QDBusError::name();
+      QString::toUtf8();
+      iVar7 = local_4c[3];
+      QDBusError::message();
+      QString::toUtf8();
+      qWarning("Device creation failed: %s, %s",iVar7,local_54[3]);
+      local_b0 = *(int **)(param_1 + 0x34);
+      if ((*(byte *)(local_b0 + 4) & 1) == 0) {
+        QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____detach_helper
+                  ((QList<ConnUi::BluetoothAdapter*> *)&local_b0);
+      }
+      local_ac = 0;
+      local_a8 = local_b0 + local_b0[2] + 5;
+      local_a4 = local_b0 + local_b0[3] + 5;
+      if (local_a8 != local_a4) {
+        do {
+          this = (BluetoothAdapter *)*local_a8;
+          QDBusError::name();
+          BluetoothAdapter::ConnUi__BluetoothAdapter__deviceCreationFailed
+                    (this,(QString *)&local_58);
+          local_a8 = local_a8 + 1;
+        } while ((local_ac == 0) && (local_a8 != local_a4));
+      }
+      QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____D_QList
+                ((QList<ConnUi::BluetoothAdapter*> *)&local_b0);
+      QObject::deleteLater();
+      goto LAB_4dfff6e4;
+    }
+  }
+  ConnUi__BluetoothAdapterPrivate__deviceCreated
+            ((BluetoothAdapterPrivate *)param_1,(QDBusObjectPath *)local_2c);
+  QObject::deleteLater();
+LAB_4dfff6e4:
+  QDBusPendingReplyData::~QDBusPendingReplyData((QDBusPendingReplyData *)&local_30);
+  return;
+}
+
+// ===== 4dfffe8c ConnUi::BluetoothAdapterPrivate::propertyChanged(QString const&, QDBusVariant const&)
+
+/* ConnUi::BluetoothAdapterPrivate::propertyChanged(QString const&, QDBusVariant const&) */
+
+void __thiscall
+ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__propertyChanged
+          (BluetoothAdapterPrivate *this,QString *param_1,QDBusVariant *param_2)
+
+{
+  QMap<QString,QVariant> *this_00;
+  
+  iVar4 = "Discoverable";
+  iVar3 = @QString::codecForCStrings;
+  iVar7 = 0x56f84 + 0x4dfffeb4;
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_3c = "Discoverable";
+    iVar2 = QString::operator==(param_1,(QLatin1String *)&local_3c);
+  }
+  else {
+    QString::fromAscii(&local_40,"Discoverable");
+    iVar2 = QString::operator==(param_1,(QString *)&local_40);
+  }
+  if ((iVar2 != 0) && (this[0x28] != (BluetoothAdapterPrivate)0x0)) {
+    iVar3 = ConnUi__BluetoothAdapterPrivate__savedDiscoverableStatus(this);
+    QVariant::QVariant(aQStack_58,(QVariant *)param_2);
+    iVar2 = QVariant::toBool();
+    if ((iVar3 != iVar2) && (this[0x30] != (BluetoothAdapterPrivate)0x0)) {
+      QVariant::~QVariant(aQStack_58);
+      local_2c[0] = (Data *)QString::fromAscii_helper((iVar7 + iVar4),-1);
+      bVar1 = (bool)ConnUi__BluetoothAdapterPrivate__savedDiscoverableStatus(this);
+      QVariant::QVariant(aQStack_68,bVar1);
+      ConnUi__BluetoothAdapterPrivate__setProperty(this,(QString *)local_2c,aQStack_68);
+      QVariant::~QVariant(aQStack_68);
+      goto LAB_4dffffa4;
+    }
+    QVariant::~QVariant(aQStack_58);
+    iVar3 = ConnUi__BluetoothAdapterPrivate__savedDiscoverableStatus(this);
+    QVariant::QVariant(aQStack_78,(QVariant *)param_2);
+    iVar4 = QVariant::toBool();
+    QVariant::~QVariant(aQStack_78);
+    if (iVar3 != iVar4) goto LAB_4dffffa4;
+    if (*(int *)(*(int *)(this + 0xc) + 0x34) != 1) {
+      QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+                ((QMap<QString,QVariant> *)(this + 0xc));
+    }
+    ppNVar11 = *(Node ***)(this + 0xc);
+    pNVar9 = ppNVar11[0xe];
+    if ((int)pNVar9 < 0) {
+LAB_4e0005e4:
+      local_10c = auStack_108;
+      local_b8[0] = 0;
+      local_b0 = 0x80000000;
+      iVar3 = QMapData::node_create(ppNVar11,(int)local_10c,0x1c);
+      if (iVar3 != 0x1c) {
+        piVar6 = *(int **)param_1;
+        *(int **)(iVar3 + -0x1c) = piVar6;
+      }
+      pQVar8 = (QVariant *)(iVar3 + -0x14);
+      if (pQVar8 != (QVariant *)0x0) {
+        QVariant::QVariant(pQVar8,(QVariant *)local_b8);
+      }
+      QVariant::~QVariant((QVariant *)local_b8);
+    }
+    else {
+      iVar3 = (int)pNVar9 << 2;
+      ppNVar10 = ppNVar11;
+      iVar4 = iVar3;
+      do {
+        while( true ) {
+          ppNVar11 = *(Node ***)((int)ppNVar10 + iVar3 + 4);
+          if ((ppNVar11 == *(Node ***)(this + 0xc)) ||
+             (iVar7 = QString::operator<((QString *)(ppNVar11 + -7),param_1), iVar7 == 0)) break;
+          ppNVar10 = ppNVar11;
+        }
+        pNVar9 = pNVar9 + -1;
+        *(Node ***)((int)auStack_108 + iVar4) = ppNVar10;
+        iVar3 = (int)pNVar9 * 4;
+        iVar4 = iVar4 + -4;
+      } while (-1 < (int)pNVar9);
+      if (*(Node ***)(this + 0xc) == ppNVar11) goto LAB_4e0005e4;
+      iVar3 = QString::operator<(param_1,(QString *)(ppNVar11 + -7));
+      if (iVar3 != 0) {
+        ppNVar11 = *(Node ***)(this + 0xc);
+        goto LAB_4e0005e4;
+      }
+      if (*(Node ***)(this + 0xc) == ppNVar11) goto LAB_4e0005e4;
+      pQVar8 = (QVariant *)(ppNVar11 + -5);
+    }
+    QVariant::QVariant(aQStack_88,(QVariant *)param_2);
+    QVariant::operator=(pQVar8,aQStack_88);
+    QVariant::~QVariant(aQStack_88);
+LAB_4dffffa4:
+    this[0x28] = (BluetoothAdapterPrivate)0x0;
+    return;
+  }
+  this_00 = (QMap<QString,QVariant> *)(this + 0xc);
+  if (*(int *)(*(int *)(this + 0xc) + 0x34) != 1) {
+    QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper(this_00);
+  }
+  ppNVar11 = *(Node ***)(this + 0xc);
+  pNVar9 = ppNVar11[0xe];
+  if ((int)pNVar9 < 0) {
+LAB_4dffffec:
+    local_110 = auStack_108;
+    local_c8[0] = 0;
+    local_c0 = 0x80000000;
+    iVar4 = QMapData::node_create(ppNVar11,(int)local_110,0x1c);
+    if (iVar4 != 0x1c) {
+      piVar6 = *(int **)param_1;
+      *(int **)(iVar4 + -0x1c) = piVar6;
+    }
+    pQVar8 = (QVariant *)(iVar4 + -0x14);
+    if (pQVar8 != (QVariant *)0x0) {
+      QVariant::QVariant(pQVar8,(QVariant *)local_c8);
+    }
+    QVariant::~QVariant((QVariant *)local_c8);
+  }
+  else {
+    iVar4 = (int)pNVar9 << 2;
+    iVar2 = iVar4;
+    ppNVar10 = ppNVar11;
+    do {
+      while( true ) {
+        ppNVar11 = *(Node ***)((int)ppNVar10 + iVar4 + 4);
+        if ((ppNVar11 == *(Node ***)this_00) ||
+           (iVar5 = QString::operator<((QString *)(ppNVar11 + -7),param_1), iVar5 == 0)) break;
+        ppNVar10 = ppNVar11;
+      }
+      pNVar9 = pNVar9 + -1;
+      iVar4 = (int)pNVar9 * 4;
+      *(Node ***)((int)auStack_108 + iVar2) = ppNVar10;
+      iVar2 = iVar2 + -4;
+    } while (-1 < (int)pNVar9);
+    if (*(Node ***)(this + 0xc) == ppNVar11) goto LAB_4dffffec;
+    iVar4 = QString::operator<(param_1,(QString *)(ppNVar11 + -7));
+    if (iVar4 != 0) {
+      ppNVar11 = *(Node ***)(this + 0xc);
+      goto LAB_4dffffec;
+    }
+    if (*(Node ***)(this + 0xc) == ppNVar11) goto LAB_4dffffec;
+    pQVar8 = (QVariant *)(ppNVar11 + -5);
+  }
+  local_110 = auStack_108;
+  QVariant::QVariant(aQStack_98,(QVariant *)param_2);
+  QVariant::operator=(pQVar8,aQStack_98);
+  QVariant::~QVariant(aQStack_98);
+  QString::toLower();
+  QString::toUtf8();
+  iVar4 = QMetaObject::indexOfProperty(*(char **)@ConnUi::BluetoothAdapter::staticMetaObject);
+  if (-1 < iVar4) {
+    local_a8 = *(int **)(this + 0x34);
+    if ((*(byte *)(local_a8 + 4) & 1) == 0) {
+      QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____detach_helper
+                ((QList<ConnUi::BluetoothAdapter*> *)&local_a8);
+    }
+    local_a4 = 0;
+    local_a0 = local_a8 + local_a8[2] + 5;
+    local_9c = local_a8 + local_a8[3] + 5;
+    if (local_a0 != local_9c) {
+      do {
+        BluetoothAdapter::ConnUi__BluetoothAdapter__propertyChanged
+                  ((BluetoothAdapter *)*local_a0,(QString *)&local_30);
+        local_a0 = local_a0 + 1;
+        if (local_a4 != 0) break;
+      } while (local_a0 != local_9c);
+    }
+    QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____D_QList
+              ((QList<ConnUi::BluetoothAdapter*> *)&local_a8);
+  }
+  iVar4 = "Powered";
+  if (**(int **)(iVar7 + iVar3) == 0) {
+    local_44 = "Powered";
+    iVar3 = QString::operator==(param_1,(QLatin1String *)&local_44);
+  }
+  else {
+    QString::fromAscii(&local_48,"Powered");
+    iVar3 = QString::operator==(param_1,(QString *)&local_48);
+  }
+  if (iVar3 == 0) goto LAB_4e000204;
+  local_38 = (Data *)QString::fromAscii_helper((iVar7 + iVar4),-1);
+  if (*(int *)(*(int *)(this + 0xc) + 0x34) != 1) {
+    QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper(this_00);
+  }
+  ppNVar11 = *(Node ***)(this + 0xc);
+  pNVar9 = ppNVar11[0xe];
+  if ((int)pNVar9 < 0) {
+LAB_4e0003b4:
+    local_d8[0] = 0;
+    local_d0 = 0x80000000;
+    iVar3 = QMapData::node_create(ppNVar11,(int)local_110,0x1c);
+    if (iVar3 != 0x1c) {
+      *(Data **)(iVar3 + -0x1c) = local_38;
+    }
+    if ((QVariant *)(iVar3 + -0x14) != (QVariant *)0x0) {
+      QVariant::QVariant((QVariant *)(iVar3 + -0x14),(QVariant *)local_d8);
+    }
+    QVariant::~QVariant((QVariant *)local_d8);
+  }
+  else {
+    iVar3 = (int)pNVar9 << 2;
+    ppNVar10 = ppNVar11;
+    iVar4 = iVar3;
+    do {
+      while( true ) {
+        ppNVar11 = *(Node ***)((int)ppNVar10 + iVar3 + 4);
+        if ((ppNVar11 == *(Node ***)this_00) ||
+           (iVar7 = QString::operator<((QString *)(ppNVar11 + -7),(QString *)&local_38), iVar7 == 0)
+           ) break;
+        ppNVar10 = ppNVar11;
+      }
+      pNVar9 = pNVar9 + -1;
+      *(Node ***)((int)local_110 + iVar4) = ppNVar10;
+      iVar3 = (int)pNVar9 * 4;
+      iVar4 = iVar4 + -4;
+    } while (-1 < (int)pNVar9);
+    if (*(Node ***)(this + 0xc) == ppNVar11) goto LAB_4e0003b4;
+    iVar3 = QString::operator<((QString *)&local_38,(QString *)(ppNVar11 + -7));
+    if (iVar3 != 0) {
+      ppNVar11 = *(Node ***)(this + 0xc);
+      goto LAB_4e0003b4;
+    }
+    if (*(Node ***)(this + 0xc) == ppNVar11) goto LAB_4e0003b4;
+  }
+  iVar3 = QVariant::toBool();
+  if (iVar3 != 0) {
+    this[0x28] = (BluetoothAdapterPrivate)0x1;
+  }
+LAB_4e000204:
+  return;
+}
+
+// ===== 4e0006b4 ConnUi::BluetoothAdapterPrivate::powerOff()
+
+/* ConnUi::BluetoothAdapterPrivate::powerOff() */
+
+void __thiscall
+ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__powerOff
+          (BluetoothAdapterPrivate *this)
+
+{
+  
+  iVar2 = 0x56750;
+  ConnUi::RadioState::setEnabled(SUB41(*(this + 0x14),0));
+  local_1c = (Data *)QString::fromAscii_helper((iVar2 + 0x4e0006e8 + "Powered"),-1);
+  QVariant::QVariant(aQStack_30,false);
+  QVariant::QVariant(aQStack_40,aQStack_30);
+  ConnUi__BluetoothAdapterPrivate__propertyChanged
+            (this,(QString *)&local_1c,(QDBusVariant *)aQStack_40);
+  QVariant::~QVariant(aQStack_40);
+  QVariant::~QVariant(aQStack_30);
+  return;
+}
+
+// ===== 4e000764 ConnUi::BluetoothAdapterPrivate::deviceDisconnected(QString const&)
+
+/* ConnUi::BluetoothAdapterPrivate::deviceDisconnected(QString const&) */
+
+void __thiscall
+ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__deviceDisconnected
+          (BluetoothAdapterPrivate *this,QString *param_1)
+
+{
+  
+  iVar4 = 0x566b4 + 0x4e000784;
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_1c = "connected";
+    iVar2 = QString::operator==(param_1,(QLatin1String *)&local_1c);
+  }
+  else {
+    QString::fromAscii(&local_20,"connected");
+    iVar2 = QString::operator==(param_1,(QString *)&local_20);
+  }
+  if (iVar2 != 0) {
+    QObject::sender();
+    this_00 = (BluetoothDevice *)QMetaObject::cast(*(QObject **)@ConnUi::BluetoothDevice::staticMetaObject);
+    if ((this_00 != (BluetoothDevice *)0x0) &&
+       (iVar2 = BluetoothDevice::ConnUi__BluetoothDevice__isConnected(this_00), iVar2 == 0)) {
+      QObject::disconnect((QObject *)this_00,"2propertyChanged(QString)",(QObject *)this,
+                          "1deviceDisconnected(QString)");
+      if ((**(int **)(this + 0x2c) != 1) &&
+         (*(int **)(this + 0x2c) != *(int **)@QListData::shared_null)) {
+        QList<ConnUi::BluetoothDevice*>::QList_ConnUi__BluetoothDevice____detach_helper
+                  ((QList<ConnUi::BluetoothDevice*> *)(this + 0x2c));
+      }
+      iVar3 = *(int *)(this + 0x2c);
+      iVar5 = 0;
+      iVar2 = *(int *)(iVar3 + 8);
+      iVar4 = *(int *)(iVar3 + 0xc) - iVar2;
+      while (iVar5 < iVar4) {
+        if (this_00 == *(BluetoothDevice **)(iVar3 + (iVar2 + iVar5) * 4 + 0x14)) {
+          QListData::remove((int)(this + 0x2c));
+          iVar3 = *(int *)(this + 0x2c);
+          iVar2 = *(int *)(iVar3 + 8);
+          iVar4 = *(int *)(iVar3 + 0xc) - iVar2;
+        }
+        else {
+          iVar5 = iVar5 + 1;
+        }
+      }
+      QObject::deleteLater();
+      if (*(int *)(*(int *)(this + 0x2c) + 0xc) == *(int *)(*(int *)(this + 0x2c) + 8)) {
+        ConnUi__BluetoothAdapterPrivate__powerOff(this);
+      }
+    }
+  }
+  return;
+}
+
+// ===== 4e000934 ConnUi::BluetoothAdapterPrivate::disconnectAndPowerOff()
+
+/* ConnUi::BluetoothAdapterPrivate::disconnectAndPowerOff() */
+
+void __thiscall
+ConnUi::BluetoothAdapterPrivate::ConnUi__BluetoothAdapterPrivate__disconnectAndPowerOff
+          (BluetoothAdapterPrivate *this)
+
+{
+  ConnUi__BluetoothAdapterPrivate__disconnectAll(this);
+  if (*(int *)(*(int *)(this + 0x2c) + 0xc) == *(int *)(*(int *)(this + 0x2c) + 8)) {
+    ConnUi__BluetoothAdapterPrivate__powerOff(this);
+    return;
+  }
+  return;
+}
+
+// ===== 4e000964 ConnUi::BluetoothAdapter::setPowered(bool)
+
+/* ConnUi::BluetoothAdapter::setPowered(bool) */
+
+void __thiscall
+ConnUi::BluetoothAdapter::ConnUi__BluetoothAdapter__setPowered(BluetoothAdapter *this,bool param_1)
+
+{
+  if (param_1) {
+    ConnUi::RadioState::setEnabled(SUB41(*(*(int *)(this + 8) + 0x14),0));
+    return;
+  }
+                    /* WARNING: Could not recover jumptable at 0x4dff422c. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*(code *)PTR_ConnUi__BluetoothAdapterPrivate__disconnectAndPowerOff_4e057074)
+            (*(this + 8));
+  return;
+}
+
+// ===== 4e00099c QMetaTypeId<QDBusObjectPath>::qt_metatype_id()
+
+/* QMetaTypeId<QDBusObjectPath>::qt_metatype_id() */
+
+undefined4 QMetaTypeId<QDBusObjectPath>::QMetaTypeId_QDBusObjectPath___qt_metatype_id(void)
+
+{
+  
+  iVar1 = @QMetaTypeId<QDBusObjectPath>::qt_metatype_id()::metatype_id;
+  iVar3 = 0x56484 + 0x4e0009b4;
+  piVar4 = *(int **)(@QMetaTypeId<QDBusObjectPath>::qt_metatype_id()::metatype_id);
+  if (*piVar4 == 0) {
+    iVar2 = QMetaType::registerType
+                      ("QDBusObjectPath",
+                       *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusObjectPath>(QDBusObjectPath*)),
+                       *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusObjectPath>(QDBusObjectPath const*)));
+    *piVar4 = iVar2;
+  }
+  return **(undefined4 **)(iVar3 + iVar1);
+}
+
+// ===== 4e000a00 QMetaTypeId<QList<QDBusObjectPath> >::qt_metatype_id()
+
+/* QMetaTypeId<QList<QDBusObjectPath> >::qt_metatype_id() */
+
+undefined4
+QMetaTypeId<QList<QDBusObjectPath>>::QMetaTypeId_QList_QDBusObjectPath_____qt_metatype_id(void)
+
+{
+  
+  iVar1 = @QMetaTypeId<QList<QDBusObjectPath> >::qt_metatype_id()::metatype_id;
+  iVar3 = 0x56420 + 0x4e000a18;
+  piVar4 = *(int **)(@QMetaTypeId<QList<QDBusObjectPath> >::qt_metatype_id()::metatype_id);
+  if (*piVar4 == 0) {
+    iVar2 = QMetaType::registerType
+                      ("QList<QDBusObjectPath>",
+                       *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QList<QDBusObjectPath> >(QList<QDBusObjectPath>*)),
+                       *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QList<QDBusObjectPath> >(QList<QDBusObjectPath> const*)));
+    *piVar4 = iVar2;
+  }
+  return **(undefined4 **)(iVar3 + iVar1);
+}
+
+// ===== 4e000a64 QMetaTypeId<QDBusArgument>::qt_metatype_id()
+
+/* QMetaTypeId<QDBusArgument>::qt_metatype_id() */
+
+undefined4 QMetaTypeId<QDBusArgument>::QMetaTypeId_QDBusArgument___qt_metatype_id(void)
+
+{
+  
+  iVar1 = @QMetaTypeId<QDBusArgument>::qt_metatype_id()::metatype_id;
+  iVar3 = 0x563bc + 0x4e000a7c;
+  piVar4 = *(int **)(@QMetaTypeId<QDBusArgument>::qt_metatype_id()::metatype_id);
+  if (*piVar4 == 0) {
+    iVar2 = QMetaType::registerType
+                      ("QDBusArgument",
+                       *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusArgument>(QDBusArgument*)),
+                       *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusArgument>(QDBusArgument const*)));
+    *piVar4 = iVar2;
+  }
+  return **(undefined4 **)(iVar3 + iVar1);
+}
+
+// ===== 4e000ac8 QMetaTypeId<QDBusVariant>::qt_metatype_id()
+
+/* QMetaTypeId<QDBusVariant>::qt_metatype_id() */
+
+undefined4 QMetaTypeId<QDBusVariant>::QMetaTypeId_QDBusVariant___qt_metatype_id(void)
+
+{
+  
+  iVar1 = @QMetaTypeId<QDBusVariant>::qt_metatype_id()::metatype_id;
+  iVar3 = 0x56358 + 0x4e000ae0;
+  piVar4 = *(int **)(@QMetaTypeId<QDBusVariant>::qt_metatype_id()::metatype_id);
+  if (*piVar4 == 0) {
+    iVar2 = QMetaType::registerType
+                      ("QDBusVariant",
+                       *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QDBusVariant>(QDBusVariant*)),
+                       *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QDBusVariant>(QDBusVariant const*)));
+    *piVar4 = iVar2;
+  }
+  return **(undefined4 **)(iVar3 + iVar1);
+}
+
+// ===== 4e000b2c void* qMetaTypeConstructHelper<QDBusObjectPath>(QDBusObjectPath const*)
+
+/* void* qMetaTypeConstructHelper<QDBusObjectPath>(QDBusObjectPath const*) */
+
+void * void__qMetaTypeConstructHelper_QDBusObjectPath_(QDBusObjectPath *param_1)
+
+{
+  
+  iVar3 = 0x562f0 + 0x4e000b48;
+  if (param_1 == (QDBusObjectPath *)0x0) {
+    puVar2 = operator_new(4);
+    piVar4 = *(int **)@QString::shared_null;
+    *puVar2 = piVar4;
+    return puVar2;
+  }
+  puVar2 = operator_new(4);
+  piVar4 = *(int **)param_1;
+  *puVar2 = piVar4;
+  return puVar2;
+}
+
+// ===== 4e000b9c QList<QVariant>::free(QListData::Data*)
+
+/* QList<QVariant>::free(QListData::Data*) */
+
+void __thiscall QList<QVariant>::QList_QVariant___free(QList<QVariant> *this,Data *param_1)
+
+{
+  
+  pDVar4 = param_1 + *(int *)(param_1 + 8) * 4 + 0x14;
+  pDVar1 = param_1 + *(int *)(param_1 + 0xc) * 4 + 0x14;
+  if (pDVar4 != pDVar1) {
+    pQVar3 = *(QVariant **)(pDVar1 + -4);
+    if (pQVar3 != (QVariant *)0x0) {
+      QVariant::~QVariant(pQVar3);
+      operator_delete(pQVar3);
+    }
+    pDVar2 = pDVar1 + -4;
+    if (pDVar4 != pDVar2) {
+      if ((int)(pDVar1 + (-4 - (int)pDVar4)) * 0x20000000 < 0) {
+        pQVar3 = *(QVariant **)(pDVar1 + -8);
+        if (pQVar3 != (QVariant *)0x0) {
+          QVariant::~QVariant(pQVar3);
+          operator_delete(pQVar3);
+        }
+        pDVar2 = pDVar1 + -8;
+        if (pDVar4 == pDVar2) goto LAB_4e000c70;
+      }
+      do {
+        pQVar3 = *(QVariant **)(pDVar2 + -4);
+        if (pQVar3 != (QVariant *)0x0) {
+          QVariant::~QVariant(pQVar3);
+          operator_delete(pQVar3);
+        }
+        pQVar3 = *(QVariant **)(pDVar2 + -8);
+        if (pQVar3 != (QVariant *)0x0) {
+          QVariant::~QVariant(pQVar3);
+          operator_delete(pQVar3);
+        }
+        pDVar2 = pDVar2 + -8;
+      } while (pDVar4 != pDVar2);
+    }
+  }
+LAB_4e000c70:
+  if (*(int *)param_1 == 0) {
+    qFree(param_1);
+    return;
+  }
+  return;
+}
+
+// ===== 4e000c88 QList<ConnUi::BluetoothAdapter*>::~QList()
+
+/* QList<ConnUi::BluetoothAdapter*>::~QList() */
+
+QList<ConnUi::BluetoothAdapter*> * __thiscall
+QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____D_QList
+          (QList<ConnUi::BluetoothAdapter*> *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  if (piVar3 != (int *)0x0) {
+    if ((iVar2 + -1 == 0) && (**(int **)this == 0)) {
+      qFree(*(int **)this);
+      return this;
+    }
+  }
+  return this;
+}
+
+// ===== 4e000ce0 QList<ConnUi::BluetoothDevice*>::~QList()
+
+/* QList<ConnUi::BluetoothDevice*>::~QList() */
+
+QList<ConnUi::BluetoothDevice*> * __thiscall
+QList<ConnUi::BluetoothDevice*>::QList_ConnUi__BluetoothDevice____D_QList
+          (QList<ConnUi::BluetoothDevice*> *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  if (piVar3 != (int *)0x0) {
+    if ((iVar2 + -1 == 0) && (**(int **)this == 0)) {
+      qFree(*(int **)this);
+      return this;
+    }
+  }
+  return this;
+}
+
+// ===== 4e000d38 QList<ConnUi::BluetoothDevice>::free(QListData::Data*)
+
+/* QList<ConnUi::BluetoothDevice>::free(QListData::Data*) */
+
+void __thiscall
+QList<ConnUi::BluetoothDevice>::QList_ConnUi__BluetoothDevice___free
+          (QList<ConnUi::BluetoothDevice> *this,Data *param_1)
+
+{
+  
+  pDVar4 = param_1 + *(int *)(param_1 + 8) * 4 + 0x14;
+  pDVar2 = param_1 + *(int *)(param_1 + 0xc) * 4 + 0x14;
+  if (pDVar4 != pDVar2) {
+    if (*(int **)(pDVar2 + -4) != (int *)0x0) {
+      (**(code **)(**(int **)(pDVar2 + -4) + 0x10))();
+    }
+    pDVar3 = pDVar2 + -4;
+    if (pDVar4 != pDVar3) {
+      if ((int)(pDVar2 + (-4 - (int)pDVar4)) * 0x20000000 < 0) {
+        if (*(int **)(pDVar2 + -8) != (int *)0x0) {
+          (**(code **)(**(int **)(pDVar2 + -8) + 0x10))();
+        }
+        pDVar3 = pDVar2 + -8;
+        if (pDVar4 == pDVar3) goto LAB_4e000e04;
+      }
+      do {
+        piVar1 = *(int **)(pDVar3 + -4);
+        if (piVar1 != (int *)0x0) {
+          (**(code **)(*piVar1 + 0x10))(piVar1);
+        }
+        piVar1 = *(int **)(pDVar3 + -8);
+        if (piVar1 != (int *)0x0) {
+          (**(code **)(*piVar1 + 0x10))(piVar1);
+        }
+        pDVar3 = pDVar3 + -8;
+      } while (pDVar4 != pDVar3);
+    }
+  }
+LAB_4e000e04:
+  if (*(int *)param_1 == 0) {
+    qFree(param_1);
+    return;
+  }
+  return;
+}
+
+// ===== 4e000e1c void* qMetaTypeConstructHelper<QDBusVariant>(QDBusVariant const*)
+
+/* void* qMetaTypeConstructHelper<QDBusVariant>(QDBusVariant const*) */
+
+void * void__qMetaTypeConstructHelper_QDBusVariant_(QDBusVariant *param_1)
+
+{
+  
+  if (param_1 == (QDBusVariant *)0x0) {
+    puVar1 = operator_new(0x10);
+    *puVar1 = 0;
+    puVar1[2] = puVar1[2] & 0xc0000000;
+    *(undefined1 *)((int)puVar1 + 0xb) = 0x80;
+    return puVar1;
+  }
+  this = operator_new(0x10);
+  QVariant::QVariant(this,(QVariant *)param_1);
+  return this;
+}
+
+// ===== 4e000e7c void qMetaTypeDeleteHelper<QDBusVariant>(QDBusVariant*)
+
+/* void qMetaTypeDeleteHelper<QDBusVariant>(QDBusVariant*) */
+
+void void_qMetaTypeDeleteHelper_QDBusVariant_(QDBusVariant *param_1)
+
+{
+  if (param_1 == (QDBusVariant *)0x0) {
+    return;
+  }
+  QVariant::~QVariant((QVariant *)param_1);
+  operator_delete(param_1);
+  return;
+}
+
+// ===== 4e000e9c void qMetaTypeDeleteHelper<QDBusArgument>(QDBusArgument*)
+
+/* void qMetaTypeDeleteHelper<QDBusArgument>(QDBusArgument*) */
+
+void void_qMetaTypeDeleteHelper_QDBusArgument_(QDBusArgument *param_1)
+
+{
+  if (param_1 == (QDBusArgument *)0x0) {
+    return;
+  }
+  QDBusArgument::~QDBusArgument(param_1);
+  operator_delete(param_1);
+  return;
+}
+
+// ===== 4e000ebc void* qMetaTypeConstructHelper<QDBusArgument>(QDBusArgument const*)
+
+/* void* qMetaTypeConstructHelper<QDBusArgument>(QDBusArgument const*) */
+
+void * void__qMetaTypeConstructHelper_QDBusArgument_(QDBusArgument *param_1)
+
+{
+  
+  if (param_1 == (QDBusArgument *)0x0) {
+    pQVar1 = operator_new(4);
+    QDBusArgument::QDBusArgument(pQVar1);
+    return pQVar1;
+  }
+  pQVar1 = operator_new(4);
+  QDBusArgument::QDBusArgument(pQVar1,param_1);
+  return pQVar1;
+}
+
+// ===== 4e000efc QList<QDBusObjectPath>::free(QListData::Data*)
+
+/* QList<QDBusObjectPath>::free(QListData::Data*) */
+
+void __thiscall
+QList<QDBusObjectPath>::QList_QDBusObjectPath___free(QList<QDBusObjectPath> *this,Data *param_1)
+
+{
+  
+  pDVar6 = param_1 + *(int *)(param_1 + 8) * 4 + 0x14;
+  pDVar3 = param_1 + *(int *)(param_1 + 0xc) * 4 + 0x14;
+  if (pDVar6 != pDVar3) {
+    puVar5 = *(undefined4 **)(pDVar3 + -4);
+    if (puVar5 != 0x0) {
+      piVar2 = (int *)*puVar5;
+      operator_delete(puVar5);
+    }
+    pDVar4 = pDVar3 + -4;
+    if (pDVar6 != pDVar4) {
+      if (-1 < (int)(pDVar3 + (-4 - (int)pDVar6)) * 0x20000000) goto LAB_4e000f88;
+      puVar5 = *(undefined4 **)(pDVar3 + -8);
+      pDVar3 = pDVar4;
+      while( true ) {
+        if (puVar5 != 0x0) {
+          piVar2 = (int *)*puVar5;
+          operator_delete(puVar5);
+        }
+        pDVar4 = pDVar3 + -4;
+        if (pDVar6 == pDVar4) break;
+LAB_4e000f88:
+        puVar5 = *(undefined4 **)(pDVar4 + -4);
+        if (puVar5 != 0x0) {
+          piVar2 = (int *)*puVar5;
+          operator_delete(puVar5);
+        }
+        pDVar3 = pDVar4 + -4;
+        puVar5 = *(undefined4 **)(pDVar4 + -8);
+      }
+    }
+  }
+  if (*(int *)param_1 == 0) {
+    qFree(param_1);
+    return;
+  }
+  return;
+}
+
+// ===== 4e001034 QList<QDBusObjectPath>::~QList()
+
+/* QList<QDBusObjectPath>::~QList() */
+
+QList<QDBusObjectPath> * __thiscall
+QList<QDBusObjectPath>::QList_QDBusObjectPath___D_QList(QList<QDBusObjectPath> *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList_QDBusObjectPath___free(this,*(Data **)this);
+    }
+  }
+  return this;
+}
+
+// ===== 4e001078 void qMetaTypeDeleteHelper<QList<QDBusObjectPath> >(QList<QDBusObjectPath>*)
+
+/* void qMetaTypeDeleteHelper<QList<QDBusObjectPath> >(QList<QDBusObjectPath>*) */
+
+void void_qMetaTypeDeleteHelper_QList_QDBusObjectPath___(QList *param_1)
+
+{
+  if (param_1 == (QList *)0x0) {
+    return;
+  }
+  QList<QDBusObjectPath>::QList_QDBusObjectPath___D_QList((QList<QDBusObjectPath> *)param_1);
+  operator_delete(param_1);
+  return;
+}
+
+// ===== 4e001098 QList<QDBusObjectPath>::detach_helper()
+
+/* QList<QDBusObjectPath>::detach_helper() */
+
+void __thiscall
+QList<QDBusObjectPath>::QList_QDBusObjectPath___detach_helper(QList<QDBusObjectPath> *this)
+
+{
+  
+  iVar5 = *(int *)this;
+  iVar7 = *(int *)(iVar5 + 8);
+  pDVar2 = (Data *)QListData::detach((int)this);
+  iVar4 = *(int *)this;
+  iVar9 = iVar4 + *(int *)(iVar4 + 8) * 4;
+  puVar10 = (iVar9 + 0x14);
+  puVar11 = (iVar4 + *(int *)(iVar4 + 0xc) * 4 + 0x14);
+  if (puVar10 != puVar11) {
+    iVar5 = (iVar7 + 4) * 4 + iVar5;
+    puVar3 = operator_new(4);
+    puVar6 = (iVar5 + 4);
+    piVar8 = *(int **)*puVar6;
+    *puVar3 = piVar8;
+    iVar4 = 4;
+    *puVar10 = puVar3;
+    if (puVar11 != (iVar9 + 0x18)) {
+      if (((int)puVar11 + (-4 - (int)puVar10)) * 0x20000000 < 0) {
+        puVar3 = operator_new(4);
+        piVar8 = (int *)**(undefined4 **)(iVar5 + 8);
+        *puVar3 = piVar8;
+        iVar4 = 8;
+        *(undefined4 **)(iVar9 + 0x18) = puVar3;
+        if (puVar11 == (iVar9 + 0x1c)) goto LAB_4e0011dc;
+      }
+      do {
+        puVar3 = operator_new(4);
+        piVar8 = (int *)**(undefined4 **)((int)puVar6 + iVar4);
+        *puVar3 = piVar8;
+        *(undefined4 **)((int)puVar10 + iVar4) = puVar3;
+        puVar3 = operator_new(4);
+        iVar5 = iVar4 + 4;
+        piVar8 = (int *)**(undefined4 **)((int)puVar6 + iVar5);
+        *puVar3 = piVar8;
+        iVar4 = iVar4 + 8;
+        *(undefined4 **)((int)puVar10 + iVar5) = puVar3;
+      } while (puVar11 != (iVar4 + (int)puVar10));
+    }
+  }
+LAB_4e0011dc:
+  if (iVar4 + -1 == 0) {
+    QList_QDBusObjectPath___free(this,pDVar2);
+    return;
+  }
+  return;
+}
+
+// ===== 4e001214 void* qMetaTypeConstructHelper<QList<QDBusObjectPath> >(QList<QDBusObjectPath> const*)
+
+/* void* qMetaTypeConstructHelper<QList<QDBusObjectPath> >(QList<QDBusObjectPath> const*) */
+
+void * void__qMetaTypeConstructHelper_QList_QDBusObjectPath___(QList *param_1)
+
+{
+  QList<QDBusObjectPath> *this;
+  
+  iVar3 = 0x55c08 + 0x4e001230;
+  if (param_1 == (QList *)0x0) {
+    puVar2 = operator_new(4);
+    piVar4 = *(int **)@QListData::shared_null;
+    *puVar2 = piVar4;
+    return puVar2;
+  }
+  this = operator_new(4);
+  piVar4 = *(int **)param_1;
+  *(int **)this = piVar4;
+  if ((*(byte *)(*(int *)this + 0x10) & 1) == 0) {
+    QList<QDBusObjectPath>::QList_QDBusObjectPath___detach_helper(this);
+  }
+  return this;
+}
+
+// ===== 4e0012a8 void qMetaTypeDeleteHelper<QDBusObjectPath>(QDBusObjectPath*)
+
+/* void qMetaTypeDeleteHelper<QDBusObjectPath>(QDBusObjectPath*) */
+
+void void_qMetaTypeDeleteHelper_QDBusObjectPath_(QDBusObjectPath *param_1)
+
+{
+  
+  if (param_1 == (QDBusObjectPath *)0x0) {
+    return;
+  }
+  piVar3 = *(int **)param_1;
+  operator_delete(param_1);
+  return;
+}
+
+// ===== 4e0012f0 QList<ConnUi::BluetoothDevice*>::detach_helper()
+
+/* QList<ConnUi::BluetoothDevice*>::detach_helper() */
+
+void __thiscall
+QList<ConnUi::BluetoothDevice*>::QList_ConnUi__BluetoothDevice____detach_helper
+          (QList<ConnUi::BluetoothDevice*> *this)
+
+{
+  
+  iVar5 = *(int *)this;
+  iVar3 = *(int *)(iVar5 + 8);
+  piVar2 = (int *)QListData::detach((int)this);
+  iVar6 = *(int *)this;
+  __src = (void *)(iVar5 + iVar3 * 4 + 0x14);
+  __dest = (void *)(iVar6 + *(int *)(iVar6 + 8) * 4 + 0x14);
+  if ((__src != __dest) &&
+     (uVar4 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14) - (int)__dest, 3 < (int)uVar4)) {
+    memcpy(__dest,__src,uVar4 & 0xfffffffc);
+  }
+  if (iVar3 + -1 != 0) {
+    return;
+  }
+  if (*piVar2 == 0) {
+    qFree(piVar2);
+    return;
+  }
+  return;
+}
+
+// ===== 4e001384 QList<ConnUi::BluetoothAdapter*>::detach_helper()
+
+/* QList<ConnUi::BluetoothAdapter*>::detach_helper() */
+
+void __thiscall
+QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____detach_helper
+          (QList<ConnUi::BluetoothAdapter*> *this)
+
+{
+  
+  iVar5 = *(int *)this;
+  iVar3 = *(int *)(iVar5 + 8);
+  piVar2 = (int *)QListData::detach((int)this);
+  iVar6 = *(int *)this;
+  __src = (void *)(iVar5 + iVar3 * 4 + 0x14);
+  __dest = (void *)(iVar6 + *(int *)(iVar6 + 8) * 4 + 0x14);
+  if ((__src != __dest) &&
+     (uVar4 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14) - (int)__dest, 3 < (int)uVar4)) {
+    memcpy(__dest,__src,uVar4 & 0xfffffffc);
+  }
+  if (iVar3 + -1 != 0) {
+    return;
+  }
+  if (*piVar2 == 0) {
+    qFree(piVar2);
+    return;
+  }
+  return;
+}
+
+// ===== 4e001418 QList<ConnUi::BluetoothAdapter*>::removeAll(ConnUi::BluetoothAdapter* const&)
+
+/* QList<ConnUi::BluetoothAdapter*>::removeAll(ConnUi::BluetoothAdapter* const&) */
+
+int __thiscall
+QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____removeAll
+          (QList<ConnUi::BluetoothAdapter*> *this,BluetoothAdapter **param_1)
+
+{
+  
+  if ((**(int **)this != 1) &&
+     (*(int **)this != *(int **)(0x559fc + 0x4e00143c + @QListData::shared_null))) {
+    QList_ConnUi__BluetoothAdapter____detach_helper(this);
+  }
+  iVar3 = *(int *)this;
+  iVar4 = 0;
+  pBVar5 = *param_1;
+  iVar6 = 0;
+  iVar2 = *(int *)(iVar3 + 8);
+  iVar1 = *(int *)(iVar3 + 0xc) - iVar2;
+  while (iVar4 < iVar1) {
+    if (pBVar5 == *(BluetoothAdapter **)(iVar3 + (iVar2 + iVar4) * 4 + 0x14)) {
+      QListData::remove((int)this);
+      iVar3 = *(int *)this;
+      iVar6 = iVar6 + 1;
+      iVar2 = *(int *)(iVar3 + 8);
+      iVar1 = *(int *)(iVar3 + 0xc) - iVar2;
+    }
+    else {
+      iVar4 = iVar4 + 1;
+    }
+  }
+  return iVar6;
+}
+
+// ===== 4e0014c8 QList<ConnUi::BluetoothDevice>::append(ConnUi::BluetoothDevice const&)
+
+/* QList<ConnUi::BluetoothDevice>::append(ConnUi::BluetoothDevice const&) */
+
+void __thiscall
+QList<ConnUi::BluetoothDevice>::QList_ConnUi__BluetoothDevice___append
+          (QList<ConnUi::BluetoothDevice> *this,BluetoothDevice *param_1)
+
+{
+  
+  piVar5 = *(int **)this;
+  if (*piVar5 == 1) {
+    puVar12 = QListData::append();
+    pBVar3 = operator_new(0xc);
+    ConnUi::BluetoothDevice::ConnUi__BluetoothDevice__BluetoothDevice(pBVar3,param_1);
+    *puVar12 = pBVar3;
+    return;
+  }
+  local_2c[0] = 0x7fffffff;
+  iVar9 = piVar5[2];
+  pDVar2 = (Data *)QListData::detach_grow((int *)this,(int)local_2c);
+  piVar7 = piVar5 + iVar9 + 5;
+  iVar10 = local_2c[0] * 4;
+  iVar6 = *(int *)this;
+  iVar4 = *(int *)(iVar6 + 8) + 4;
+  iVar11 = iVar6 + iVar4 * 4;
+  puVar12 = (iVar11 + 4);
+  puVar13 = puVar12 + local_2c[0];
+  if (puVar12 != puVar13) {
+    pBVar3 = operator_new(0xc);
+    iVar10 = 4;
+    ConnUi::BluetoothDevice::ConnUi__BluetoothDevice__BluetoothDevice
+              (pBVar3,(BluetoothDevice *)*piVar7);
+    *puVar12 = pBVar3;
+    if (puVar13 != (iVar11 + 8)) {
+      if (((int)puVar13 + (-4 - (int)puVar12)) * 0x20000000 < 0) {
+        iVar10 = 8;
+        pBVar3 = operator_new(0xc);
+        ConnUi::BluetoothDevice::ConnUi__BluetoothDevice__BluetoothDevice
+                  (pBVar3,(BluetoothDevice *)piVar5[iVar9 + 6]);
+        *(BluetoothDevice **)(iVar11 + 8) = pBVar3;
+        if (puVar13 == (iVar11 + 0xc)) goto LAB_4e0015e0;
+      }
+      do {
+        iVar4 = iVar10 + 4;
+        pBVar3 = operator_new(0xc);
+        ConnUi::BluetoothDevice::ConnUi__BluetoothDevice__BluetoothDevice
+                  (pBVar3,*(BluetoothDevice **)((int)piVar7 + iVar10));
+        *(BluetoothDevice **)((int)puVar12 + iVar10) = pBVar3;
+        pBVar3 = operator_new(0xc);
+        iVar10 = iVar10 + 8;
+        ConnUi::BluetoothDevice::ConnUi__BluetoothDevice__BluetoothDevice
+                  (pBVar3,*(BluetoothDevice **)((int)piVar7 + iVar4));
+        *(BluetoothDevice **)((int)puVar12 + iVar4) = pBVar3;
+      } while (puVar13 != (iVar10 + (int)puVar12));
+    }
+LAB_4e0015e0:
+    iVar6 = *(int *)this;
+    iVar10 = local_2c[0] << 2;
+    iVar4 = *(int *)(iVar6 + 8) + 4;
+  }
+  iVar4 = iVar6 + iVar4 * 4 + local_2c[0] * 4;
+  puVar12 = (iVar4 + 8);
+  puVar13 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14);
+  if (puVar12 != puVar13) {
+    puVar8 = ((int)piVar7 + iVar10);
+    pBVar3 = operator_new(0xc);
+    ConnUi::BluetoothDevice::ConnUi__BluetoothDevice__BluetoothDevice
+              (pBVar3,(BluetoothDevice *)*puVar8);
+    *puVar12 = pBVar3;
+    iVar10 = 4;
+    if (puVar13 != (iVar4 + 0xc)) {
+      if (((int)puVar13 + (-4 - (int)puVar12)) * 0x20000000 < 0) {
+        iVar10 = 8;
+        pBVar3 = operator_new(0xc);
+        ConnUi::BluetoothDevice::ConnUi__BluetoothDevice__BluetoothDevice
+                  (pBVar3,(BluetoothDevice *)puVar8[1]);
+        *(BluetoothDevice **)(iVar4 + 0xc) = pBVar3;
+        if (puVar13 == (iVar4 + 0x10)) goto LAB_4e0016c4;
+      }
+      do {
+        iVar4 = iVar10 + 4;
+        pBVar3 = operator_new(0xc);
+        ConnUi::BluetoothDevice::ConnUi__BluetoothDevice__BluetoothDevice
+                  (pBVar3,*(BluetoothDevice **)((int)puVar8 + iVar10));
+        *(BluetoothDevice **)((int)puVar12 + iVar10) = pBVar3;
+        pBVar3 = operator_new(0xc);
+        iVar10 = iVar10 + 8;
+        ConnUi::BluetoothDevice::ConnUi__BluetoothDevice__BluetoothDevice
+                  (pBVar3,*(BluetoothDevice **)((int)puVar8 + iVar4));
+        *(BluetoothDevice **)((int)puVar12 + iVar4) = pBVar3;
+      } while (puVar13 != (iVar10 + (int)puVar12));
+    }
+  }
+LAB_4e0016c4:
+  if (iVar10 + -1 == 0) {
+    QList_ConnUi__BluetoothDevice___free(this,pDVar2);
+  }
+  iVar10 = local_2c[0];
+  iVar4 = *(int *)this;
+  iVar6 = *(int *)(iVar4 + 8);
+  pBVar3 = operator_new(0xc);
+  ConnUi::BluetoothDevice::ConnUi__BluetoothDevice__BluetoothDevice(pBVar3,param_1);
+  *(BluetoothDevice **)(iVar4 + iVar6 * 4 + 0x14 + iVar10 * 4) = pBVar3;
+  return;
+}
+
+// ===== 4e001748 QList<ConnUi::BluetoothAdapter*>::append(ConnUi::BluetoothAdapter* const&)
+
+/* QList<ConnUi::BluetoothAdapter*>::append(ConnUi::BluetoothAdapter* const&) */
+
+void __thiscall
+QList<ConnUi::BluetoothAdapter*>::QList_ConnUi__BluetoothAdapter____append
+          (QList<ConnUi::BluetoothAdapter*> *this,BluetoothAdapter **param_1)
+
+{
+  
+  piVar5 = *(int **)this;
+  if (*piVar5 == 1) {
+    pBVar8 = *param_1;
+    puVar3 = QListData::append();
+    *puVar3 = pBVar8;
+  }
+  else {
+    local_24[0] = 0x7fffffff;
+    iVar7 = piVar5[2];
+    piVar2 = (int *)QListData::detach_grow((int *)this,(int)local_24);
+    iVar6 = *(int *)this;
+    piVar5 = piVar5 + iVar7 + 5;
+    __n = local_24[0] * 4;
+    iVar7 = *(int *)(iVar6 + 8) + 4;
+    __dest = (int *)(iVar6 + iVar7 * 4 + 4);
+    if ((piVar5 != __dest) && (3 < (int)__n)) {
+      memcpy(__dest,piVar5,__n);
+      iVar6 = *(int *)this;
+      __n = local_24[0] << 2;
+      iVar7 = *(int *)(iVar6 + 8) + 4;
+    }
+    __dest_00 = (void *)(iVar6 + iVar7 * 4 + local_24[0] * 4 + 8);
+    if ((__dest_00 != (void *)((int)piVar5 + __n)) &&
+       (uVar4 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14) - (int)__dest_00, 3 < (int)uVar4)) {
+      memcpy(__dest_00,(void *)((int)piVar5 + __n),uVar4 & 0xfffffffc);
+    }
+    if ((iVar6 + -1 == 0) && (*piVar2 == 0)) {
+      qFree(piVar2);
+    }
+    *(BluetoothAdapter **)(*(int *)this + *(int *)(*(int *)this + 8) * 4 + 0x14 + local_24[0] * 4) =
+         *param_1;
+  }
+  return;
+}
+
+// ===== 4e001884 QList<ConnUi::BluetoothDevice*>::append(ConnUi::BluetoothDevice* const&)
+
+/* QList<ConnUi::BluetoothDevice*>::append(ConnUi::BluetoothDevice* const&) */
+
+void __thiscall
+QList<ConnUi::BluetoothDevice*>::QList_ConnUi__BluetoothDevice____append
+          (QList<ConnUi::BluetoothDevice*> *this,BluetoothDevice **param_1)
+
+{
+  
+  piVar5 = *(int **)this;
+  if (*piVar5 == 1) {
+    pBVar8 = *param_1;
+    puVar3 = QListData::append();
+    *puVar3 = pBVar8;
+  }
+  else {
+    local_24[0] = 0x7fffffff;
+    iVar7 = piVar5[2];
+    piVar2 = (int *)QListData::detach_grow((int *)this,(int)local_24);
+    iVar6 = *(int *)this;
+    piVar5 = piVar5 + iVar7 + 5;
+    __n = local_24[0] * 4;
+    iVar7 = *(int *)(iVar6 + 8) + 4;
+    __dest = (int *)(iVar6 + iVar7 * 4 + 4);
+    if ((piVar5 != __dest) && (3 < (int)__n)) {
+      memcpy(__dest,piVar5,__n);
+      iVar6 = *(int *)this;
+      __n = local_24[0] << 2;
+      iVar7 = *(int *)(iVar6 + 8) + 4;
+    }
+    __dest_00 = (void *)(iVar6 + iVar7 * 4 + local_24[0] * 4 + 8);
+    if ((__dest_00 != (void *)((int)piVar5 + __n)) &&
+       (uVar4 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14) - (int)__dest_00, 3 < (int)uVar4)) {
+      memcpy(__dest_00,(void *)((int)piVar5 + __n),uVar4 & 0xfffffffc);
+    }
+    if ((iVar6 + -1 == 0) && (*piVar2 == 0)) {
+      qFree(piVar2);
+    }
+    *(BluetoothDevice **)(*(int *)this + *(int *)(*(int *)this + 8) * 4 + 0x14 + local_24[0] * 4) =
+         *param_1;
+  }
+  return;
+}
+
+// ===== 4e0019c0 QMap<QString, QVariant>::freeData(QMapData*)
+
+/* QMap<QString, QVariant>::freeData(QMapData*) */
+
+void __thiscall
+QMap<QString,QVariant>::QMap_QString__QVariant___freeData
+          (QMap<QString,QVariant> *this,QMapData *param_1)
+
+{
+  
+  pQVar2 = *(QMapData **)(param_1 + 4);
+  if (param_1 != pQVar2) {
+    do {
+      pQVar5 = *(QMapData **)(pQVar2 + 4);
+      piVar4 = *(int **)(pQVar2 + -0x1c);
+      QVariant::~QVariant((QVariant *)(pQVar2 + -0x14));
+      pQVar2 = pQVar5;
+    } while (param_1 != pQVar5);
+    pQVar2 = param_1;
+  }
+  QMapData::continueFreeData((int)pQVar2);
+  return;
+}
+
+// ===== 4e001a2c QMap<QString, QVariant>::detach_helper()
+
+/* QMap<QString, QVariant>::detach_helper() */
+
+void __thiscall
+QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper(QMap<QString,QVariant> *this)
+
+{
+  
+  ppNVar2 = (Node **)QMapData::createData(8);
+  iVar4 = *(int *)this;
+  if (*(int *)(iVar4 + 0x3c) != 0) {
+    *(byte *)(ppNVar2 + 0x11) = *(byte *)(ppNVar2 + 0x11) | 1;
+    iVar4 = *(int *)(*(int *)this + 4);
+    local_48[0] = ppNVar2;
+    if (*(int *)this != iVar4) {
+      do {
+        iVar3 = QMapData::node_create(ppNVar2,(int)local_48,0x1c);
+        if (iVar3 != 0x1c) {
+          piVar5 = *(int **)(iVar4 + -0x1c);
+          *(int **)(iVar3 + -0x1c) = piVar5;
+        }
+        if ((QVariant *)(iVar3 + -0x14) != (QVariant *)0x0) {
+          QVariant::QVariant((QVariant *)(iVar3 + -0x14),(QVariant *)(iVar4 + -0x14));
+        }
+        iVar4 = *(int *)(iVar4 + 4);
+      } while (*(int *)this != iVar4);
+    }
+    *(byte *)(ppNVar2 + 0x11) = *(byte *)(ppNVar2 + 0x11) & 0xfe;
+    iVar4 = *(int *)this;
+  }
+  piVar5 = (int *)(iVar4 + 0x34);
+  if (iVar4 + -1 == 0) {
+    QMap_QString__QVariant___freeData(this,*(QMapData **)this);
+  }
+  *(Node ***)this = ppNVar2;
+  return;
+}
+

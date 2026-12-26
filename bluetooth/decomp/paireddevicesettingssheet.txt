@@ -1,0 +1,241 @@
+// ===== 0000d1a8 ConnUi::PairedDeviceSettingsSheet::initWidget()
+
+/* ConnUi::PairedDeviceSettingsSheet::initWidget() */
+
+void __thiscall
+ConnUi::PairedDeviceSettingsSheet::ConnUi__PairedDeviceSettingsSheet__initWidget
+          (PairedDeviceSettingsSheet *this)
+
+{
+  
+  this_00 = operator_new(0x20);
+  iVar3 = 43208 + 0xd1d8;
+  ConnUi::PairedDeviceSettingsView::PairedDeviceSettingsView
+            (this_00,(BluetoothDevice *)(this + 0x20),*(BluetoothAdapter **)(this + 0x2c),
+             (MWidget *)this);
+  iVar1 = "1reject()";
+  iVar2 = "2pairingRemoved()";
+  *(PairedDeviceSettingsView **)(this + 0x30) = this_00;
+  connect(this_00,iVar2,this,iVar3 + iVar1,0);
+  connect(*(this + 0x30),"2mandatoryValuesProvided(bool)",this,"1setAcceptEnabled(bool)",0);
+  this_01 = operator_new(0x20);
+  ConnUi::DialogHelperWidget::DialogHelperWidget
+            (this_01,*(MWidget **)(this + 0x30),(QGraphicsItem *)0x0);
+  ConnUi::SimpleSheet::setContent((QGraphicsWidget *)this);
+  return;
+}
+
+// ===== 0000d264 ConnUi::PairedDeviceSettingsSheet::reject()
+
+/* ConnUi::PairedDeviceSettingsSheet::reject() */
+
+void __thiscall
+ConnUi::PairedDeviceSettingsSheet::ConnUi__PairedDeviceSettingsSheet__reject
+          (PairedDeviceSettingsSheet *this)
+
+{
+  ConnUi::SimpleSheet::reject();
+  (**(code **)(*(int *)this + 0x118))(this);
+  return;
+}
+
+// ===== 0000d288 ConnUi::PairedDeviceSettingsSheet::accept()
+
+/* ConnUi::PairedDeviceSettingsSheet::accept() */
+
+void __thiscall
+ConnUi::PairedDeviceSettingsSheet::ConnUi__PairedDeviceSettingsSheet__accept
+          (PairedDeviceSettingsSheet *this)
+
+{
+  
+  iVar1 = ConnUi::PairedDeviceSettingsView::save();
+  if (iVar1 == 0) {
+    qWarning((43000 + 0xd2a8 + "PairedDeviceSettingsSheet: unable to save settings"));
+    return;
+  }
+  ConnUi::SimpleSheet::accept();
+  (**(code **)(*(int *)this + 0x118))(this);
+  return;
+}
+
+// ===== 0000d2e0 non-virtual thunk to ConnUi::PairedDeviceSettingsSheet::~PairedDeviceSettingsSheet()
+
+/* non-virtual thunk to ConnUi::PairedDeviceSettingsSheet::~PairedDeviceSettingsSheet() */
+
+void __thiscall
+ConnUi::PairedDeviceSettingsSheet::
+non_virtual_thunk_to_ConnUi__PairedDeviceSettingsSheet__D_PairedDeviceSettingsSheet
+          (PairedDeviceSettingsSheet *this)
+
+{
+  ConnUi__PairedDeviceSettingsSheet__D_PairedDeviceSettingsSheet(this + -0x10);
+  return;
+}
+
+// ===== 0000d2e8 non-virtual thunk to ConnUi::PairedDeviceSettingsSheet::~PairedDeviceSettingsSheet()
+
+/* non-virtual thunk to ConnUi::PairedDeviceSettingsSheet::~PairedDeviceSettingsSheet() */
+
+void __thiscall
+ConnUi::PairedDeviceSettingsSheet::
+non_virtual_thunk_to_ConnUi__PairedDeviceSettingsSheet__D_PairedDeviceSettingsSheet
+          (PairedDeviceSettingsSheet *this)
+
+{
+  ConnUi__PairedDeviceSettingsSheet__D_PairedDeviceSettingsSheet(this + -8);
+  return;
+}
+
+// ===== 0000d2f0 ConnUi::PairedDeviceSettingsSheet::~PairedDeviceSettingsSheet()
+
+/* ConnUi::PairedDeviceSettingsSheet::~PairedDeviceSettingsSheet() */
+
+PairedDeviceSettingsSheet * __thiscall
+ConnUi::PairedDeviceSettingsSheet::ConnUi__PairedDeviceSettingsSheet__D_PairedDeviceSettingsSheet
+          (PairedDeviceSettingsSheet *this)
+
+{
+  
+  iVar1 = *(int *)(42904 + 0xd308 + @vtable for ConnUi::PairedDeviceSettingsSheet);
+  *(int *)(this + 0x10) = iVar1 + 0x1d8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x13c;
+  ConnUi::BluetoothDevice::~BluetoothDevice((BluetoothDevice *)(this + 0x20));
+  ConnUi::SimpleSheet::~SimpleSheet((SimpleSheet *)this);
+  return this;
+}
+
+// ===== 0000d344 ConnUi::PairedDeviceSettingsSheet::~PairedDeviceSettingsSheet()
+
+/* ConnUi::PairedDeviceSettingsSheet::~PairedDeviceSettingsSheet() */
+
+PairedDeviceSettingsSheet * __thiscall
+ConnUi::PairedDeviceSettingsSheet::ConnUi__PairedDeviceSettingsSheet__D_PairedDeviceSettingsSheet
+          (PairedDeviceSettingsSheet *this)
+
+{
+  
+  iVar1 = *(int *)(42820 + 0xd35c + @vtable for ConnUi::PairedDeviceSettingsSheet);
+  *(int *)(this + 0x10) = iVar1 + 0x1d8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x13c;
+  ConnUi::BluetoothDevice::~BluetoothDevice((BluetoothDevice *)(this + 0x20));
+  ConnUi::SimpleSheet::~SimpleSheet((SimpleSheet *)this);
+  return this;
+}
+
+// ===== 0000d398 non-virtual thunk to ConnUi::PairedDeviceSettingsSheet::~PairedDeviceSettingsSheet()
+
+/* non-virtual thunk to ConnUi::PairedDeviceSettingsSheet::~PairedDeviceSettingsSheet() */
+
+void __thiscall
+ConnUi::PairedDeviceSettingsSheet::
+non_virtual_thunk_to_ConnUi__PairedDeviceSettingsSheet__D_PairedDeviceSettingsSheet
+          (PairedDeviceSettingsSheet *this)
+
+{
+  ConnUi__PairedDeviceSettingsSheet__D_PairedDeviceSettingsSheet(this + -0x10);
+  return;
+}
+
+// ===== 0000d3a0 non-virtual thunk to ConnUi::PairedDeviceSettingsSheet::~PairedDeviceSettingsSheet()
+
+/* non-virtual thunk to ConnUi::PairedDeviceSettingsSheet::~PairedDeviceSettingsSheet() */
+
+void __thiscall
+ConnUi::PairedDeviceSettingsSheet::
+non_virtual_thunk_to_ConnUi__PairedDeviceSettingsSheet__D_PairedDeviceSettingsSheet
+          (PairedDeviceSettingsSheet *this)
+
+{
+  ConnUi__PairedDeviceSettingsSheet__D_PairedDeviceSettingsSheet(this + -8);
+  return;
+}
+
+// ===== 0000d3a8 ConnUi::PairedDeviceSettingsSheet::~PairedDeviceSettingsSheet()
+
+/* ConnUi::PairedDeviceSettingsSheet::~PairedDeviceSettingsSheet() */
+
+PairedDeviceSettingsSheet * __thiscall
+ConnUi::PairedDeviceSettingsSheet::ConnUi__PairedDeviceSettingsSheet__D_PairedDeviceSettingsSheet
+          (PairedDeviceSettingsSheet *this)
+
+{
+  
+  iVar1 = *(int *)(42720 + 0xd3c0 + @vtable for ConnUi::PairedDeviceSettingsSheet);
+  *(int *)(this + 0x10) = iVar1 + 0x1d8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x13c;
+  ConnUi::BluetoothDevice::~BluetoothDevice((BluetoothDevice *)(this + 0x20));
+  ConnUi::SimpleSheet::~SimpleSheet((SimpleSheet *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0000d404 ConnUi::PairedDeviceSettingsSheet::PairedDeviceSettingsSheet(ConnUi::BluetoothDevice, ConnUi::BluetoothAdapter*)
+
+/* ConnUi::PairedDeviceSettingsSheet::PairedDeviceSettingsSheet(ConnUi::BluetoothDevice,
+   ConnUi::BluetoothAdapter*) */
+
+PairedDeviceSettingsSheet * __thiscall
+ConnUi::PairedDeviceSettingsSheet::ConnUi__PairedDeviceSettingsSheet__PairedDeviceSettingsSheet
+          (PairedDeviceSettingsSheet *this,BluetoothDevice *param_2,undefined4 param_3)
+
+{
+  
+  iVar3 = 42608;
+  ConnUi::SimpleSheet::SimpleSheet((SimpleSheet *)this);
+  iVar3 = iVar3 + 0xd430;
+  iVar2 = *(int *)@vtable for ConnUi::PairedDeviceSettingsSheet;
+  *(int *)(this + 0x10) = iVar2 + 0x1d8;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x13c;
+  ConnUi::BluetoothDevice::BluetoothDevice((BluetoothDevice *)(this + 0x20),param_2);
+  iVar2 = "Inverted";
+  *(this + 0x2c) = param_3;
+  local_1c = (Data *)QString::fromAscii_helper((iVar3 + iVar2),-1);
+  MWidgetController::setStyleName((QString *)this);
+  qtTrId(&local_20,"qtn_conn_bt_manage_paired");
+  ConnUi::SimpleSheet::setTitle((QString *)this);
+  qtTrId(&local_24,"qtn_comm_save");
+  ConnUi::SimpleSheet::setAcceptLabel((QString *)this);
+  qtTrId(&local_28,"qtn_comm_cancel");
+  ConnUi::SimpleSheet::setRejectLabel((QString *)this);
+  ConnUi__PairedDeviceSettingsSheet__initWidget(this);
+  return this;
+}
+
+// ===== 0000d5b0 ConnUi::PairedDeviceSettingsSheet::PairedDeviceSettingsSheet(ConnUi::BluetoothDevice, ConnUi::BluetoothAdapter*)
+
+/* ConnUi::PairedDeviceSettingsSheet::PairedDeviceSettingsSheet(ConnUi::BluetoothDevice,
+   ConnUi::BluetoothAdapter*) */
+
+PairedDeviceSettingsSheet * __thiscall
+ConnUi::PairedDeviceSettingsSheet::ConnUi__PairedDeviceSettingsSheet__PairedDeviceSettingsSheet
+          (PairedDeviceSettingsSheet *this,BluetoothDevice *param_2,undefined4 param_3)
+
+{
+  
+  iVar3 = 42180;
+  ConnUi::SimpleSheet::SimpleSheet((SimpleSheet *)this);
+  iVar3 = iVar3 + 0xd5dc;
+  iVar2 = *(int *)@vtable for ConnUi::PairedDeviceSettingsSheet;
+  *(int *)(this + 0x10) = iVar2 + 0x1d8;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x13c;
+  ConnUi::BluetoothDevice::BluetoothDevice((BluetoothDevice *)(this + 0x20),param_2);
+  iVar2 = "Inverted";
+  *(this + 0x2c) = param_3;
+  local_1c = (Data *)QString::fromAscii_helper((iVar3 + iVar2),-1);
+  MWidgetController::setStyleName((QString *)this);
+  qtTrId(&local_20,"qtn_conn_bt_manage_paired");
+  ConnUi::SimpleSheet::setTitle((QString *)this);
+  qtTrId(&local_24,"qtn_comm_save");
+  ConnUi::SimpleSheet::setAcceptLabel((QString *)this);
+  qtTrId(&local_28,"qtn_comm_cancel");
+  ConnUi::SimpleSheet::setRejectLabel((QString *)this);
+  ConnUi__PairedDeviceSettingsSheet__initWidget(this);
+  return this;
+}
+

@@ -1,0 +1,359 @@
+// ===== 0002067c ConnUi::EasyWlanDialog::configurationWidgets()
+
+/* ConnUi::EasyWlanDialog::configurationWidgets() */
+
+void __thiscall
+ConnUi::EasyWlanDialog::ConnUi__EasyWlanDialog__configurationWidgets(EasyWlanDialog *this)
+
+{
+  
+  piVar2 = *(int **)(0x43414 + 0x2068c + @QListData::shared_null);
+  *(int **)this = piVar2;
+  return;
+}
+
+// ===== 000206c0 ConnUi::EasyWlanDialog::ssid() const
+
+/* ConnUi::EasyWlanDialog::ssid() const */
+
+void ConnUi::EasyWlanDialog::ConnUi__EasyWlanDialog__ssid(void)
+
+{
+  
+  piVar2 = (int *)**(undefined4 **)(in_r1 + 0x1c);
+  *in_r0 = piVar2;
+  return;
+}
+
+// ===== 000206f4 ConnUi::EasyWlanDialog::addItem(QGraphicsWidget*)
+
+/* ConnUi::EasyWlanDialog::addItem(QGraphicsWidget*) */
+
+void __thiscall
+ConnUi::EasyWlanDialog::ConnUi__EasyWlanDialog__addItem
+          (EasyWlanDialog *this,QGraphicsWidget *param_1)
+
+{
+  
+  piVar1 = *(int **)(*(int *)(this + 0x1c) + 8);
+  if (piVar1 == (int *)0x0) {
+    (**(code **)(*(int *)this + 300))();
+    piVar1 = *(int **)(*(int *)(this + 0x1c) + 8);
+  }
+  if (param_1 != (QGraphicsWidget *)0x0) {
+    param_1 = param_1 + 0x10;
+  }
+  (**(code **)(*piVar1 + 0x34))(piVar1,param_1);
+  return;
+}
+
+// ===== 00020754 ConnUi::EasyWlanDialog::deleteItem(QGraphicsWidget*)
+
+/* ConnUi::EasyWlanDialog::deleteItem(QGraphicsWidget*) */
+
+void __thiscall
+ConnUi::EasyWlanDialog::ConnUi__EasyWlanDialog__deleteItem
+          (EasyWlanDialog *this,QGraphicsWidget *param_1)
+
+{
+  
+  piVar1 = *(int **)(*(int *)(this + 0x1c) + 4);
+  if (piVar1 == (int *)0x0) {
+    return;
+  }
+  if (param_1 != (QGraphicsWidget *)0x0) {
+    param_1 = param_1 + 0x10;
+  }
+  (**(code **)(*piVar1 + 0x34))(piVar1,param_1);
+  return;
+}
+
+// ===== 00020784 ConnUi::EasyWlanDialog::createContent()
+
+/* ConnUi::EasyWlanDialog::createContent() */
+
+void __thiscall ConnUi::EasyWlanDialog::ConnUi__EasyWlanDialog__createContent(EasyWlanDialog *this)
+
+{
+  
+  this_00 = operator_new(0x1c);
+  MWidget::MWidget(this_00,(QGraphicsItem *)0x0);
+  this_01 = operator_new(0xc);
+  if (this_00 == (MWidget *)0x0) {
+    pQVar6 = (QGraphicsLayoutItem *)0x0;
+  }
+  else {
+    pQVar6 = (QGraphicsLayoutItem *)(this_00 + 0x10);
+  }
+  MLayout::MLayout(this_01,pQVar6);
+  *(MLayout **)(*(int *)(this + 0x1c) + 4) = this_01;
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this_00);
+  pMVar3 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar3,*(*(int *)(this + 0x1c) + 4),2);
+  fVar2 = @dynamic_63968;
+  *(MLinearLayoutPolicy **)(*(int *)(this + 0x1c) + 8) = pMVar3;
+  MAbstractLayoutPolicy::setContentsMargins(fVar2,fVar2,fVar2,fVar2);
+  (**(code **)(**(int **)(*(int *)(this + 0x1c) + 8) + 0x1c))@dynamic_63968;
+  (**(code **)(*(int *)this + 0x130))&local_1c,this;
+  local_2c = local_1c;
+  if ((*(byte *)(local_1c + 4) & 1) == 0) {
+    __src = local_1c + local_1c[2] + 5;
+    piVar5 = (int *)QListData::detach((int)&local_2c);
+    __dest = local_2c + local_2c[2] + 5;
+    if ((__src != __dest) &&
+       (uVar7 = (int)local_2c + ((local_2c[3] * 4 + 0x14) - (int)__dest), 3 < (int)uVar7)) {
+      memcpy(__dest,__src,uVar7 & 0xfffffffc);
+    }
+    if ((iVar4 + -1 == 0) && (*piVar5 == 0)) {
+      qFree(piVar5);
+    }
+  }
+  local_28 = 0;
+  local_24 = local_2c + local_2c[2] + 5;
+  local_20 = local_2c + local_2c[3] + 5;
+  if (local_24 != local_20) {
+    do {
+      iVar4 = *local_24 + 0x10;
+      if (*local_24 == 0) {
+        iVar4 = 0;
+      }
+      (**(code **)(**(int **)(*(int *)(this + 0x1c) + 8) + 0x34))
+                (*(int **)(*(int *)(this + 0x1c) + 8),iVar4);
+      local_24 = local_24 + 1;
+    } while ((local_28 == 0) && (local_24 != local_20));
+  }
+  if (local_2c != (int *)0x0) {
+    if ((iVar4 + -1 == 0) && (*local_2c == 0)) {
+      qFree(local_2c);
+    }
+  }
+  this_02 = operator_new(0x20);
+  ConnUi::DialogHelperWidget::DialogHelperWidget(this_02,this_00,(QGraphicsItem *)0x0);
+  MDialog::setCentralWidget((QGraphicsWidget *)this);
+  if (local_1c != (int *)0x0) {
+    if ((iVar4 + -1 == 0) && (*local_1c == 0)) {
+      qFree(local_1c);
+    }
+  }
+  return;
+}
+
+// ===== 00020a2c ConnUi::EasyWlanDialog::~EasyWlanDialog()
+
+/* ConnUi::EasyWlanDialog::~EasyWlanDialog() */
+
+EasyWlanDialog * __thiscall
+ConnUi::EasyWlanDialog::ConnUi__EasyWlanDialog__D_EasyWlanDialog(EasyWlanDialog *this)
+
+{
+  
+  puVar4 = *(undefined4 **)(this + 0x1c);
+  iVar2 = *(int *)(0x4305c + 0x20a44 + @vtable for ConnUi::EasyWlanDialog);
+  *(int *)(this + 0x10) = iVar2 + 0x1e0;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x144;
+  if (puVar4 != 0x0) {
+    piVar3 = (int *)*puVar4;
+    operator_delete(puVar4);
+  }
+  MDialog::~MDialog((MDialog *)this);
+  return this;
+}
+
+// ===== 00020ab8 non-virtual thunk to ConnUi::EasyWlanDialog::~EasyWlanDialog()
+
+/* non-virtual thunk to ConnUi::EasyWlanDialog::~EasyWlanDialog() */
+
+void __thiscall
+ConnUi::EasyWlanDialog::non_virtual_thunk_to_ConnUi__EasyWlanDialog__D_EasyWlanDialog
+          (EasyWlanDialog *this)
+
+{
+  ConnUi__EasyWlanDialog__D_EasyWlanDialog(this + -0x10);
+  return;
+}
+
+// ===== 00020ac0 non-virtual thunk to ConnUi::EasyWlanDialog::~EasyWlanDialog()
+
+/* non-virtual thunk to ConnUi::EasyWlanDialog::~EasyWlanDialog() */
+
+void __thiscall
+ConnUi::EasyWlanDialog::non_virtual_thunk_to_ConnUi__EasyWlanDialog__D_EasyWlanDialog
+          (EasyWlanDialog *this)
+
+{
+  ConnUi__EasyWlanDialog__D_EasyWlanDialog(this + -8);
+  return;
+}
+
+// ===== 00020ac8 ConnUi::EasyWlanDialog::~EasyWlanDialog()
+
+/* ConnUi::EasyWlanDialog::~EasyWlanDialog() */
+
+EasyWlanDialog * __thiscall
+ConnUi::EasyWlanDialog::ConnUi__EasyWlanDialog__D_EasyWlanDialog(EasyWlanDialog *this)
+
+{
+  
+  puVar4 = *(undefined4 **)(this + 0x1c);
+  iVar2 = *(int *)(0x42fc0 + 0x20ae0 + @vtable for ConnUi::EasyWlanDialog);
+  *(int *)(this + 0x10) = iVar2 + 0x1e0;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x144;
+  if (puVar4 != 0x0) {
+    piVar3 = (int *)*puVar4;
+    operator_delete(puVar4);
+  }
+  MDialog::~MDialog((MDialog *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00020b5c non-virtual thunk to ConnUi::EasyWlanDialog::~EasyWlanDialog()
+
+/* non-virtual thunk to ConnUi::EasyWlanDialog::~EasyWlanDialog() */
+
+void __thiscall
+ConnUi::EasyWlanDialog::non_virtual_thunk_to_ConnUi__EasyWlanDialog__D_EasyWlanDialog
+          (EasyWlanDialog *this)
+
+{
+  ConnUi__EasyWlanDialog__D_EasyWlanDialog(this + -0x10);
+  return;
+}
+
+// ===== 00020b64 non-virtual thunk to ConnUi::EasyWlanDialog::~EasyWlanDialog()
+
+/* non-virtual thunk to ConnUi::EasyWlanDialog::~EasyWlanDialog() */
+
+void __thiscall
+ConnUi::EasyWlanDialog::non_virtual_thunk_to_ConnUi__EasyWlanDialog__D_EasyWlanDialog
+          (EasyWlanDialog *this)
+
+{
+  ConnUi__EasyWlanDialog__D_EasyWlanDialog(this + -8);
+  return;
+}
+
+// ===== 00020b6c ConnUi::EasyWlanDialog::~EasyWlanDialog()
+
+/* ConnUi::EasyWlanDialog::~EasyWlanDialog() */
+
+EasyWlanDialog * __thiscall
+ConnUi::EasyWlanDialog::ConnUi__EasyWlanDialog__D_EasyWlanDialog(EasyWlanDialog *this)
+
+{
+  
+  puVar4 = *(undefined4 **)(this + 0x1c);
+  iVar2 = *(int *)(0x42f1c + 0x20b84 + @vtable for ConnUi::EasyWlanDialog);
+  *(int *)(this + 0x10) = iVar2 + 0x1e0;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x144;
+  if (puVar4 != 0x0) {
+    piVar3 = (int *)*puVar4;
+    operator_delete(puVar4);
+  }
+  MDialog::~MDialog((MDialog *)this);
+  return this;
+}
+
+// ===== 00020bf8 ConnUi::EasyWlanDialog::EasyWlanDialog(QString const&, QGraphicsItem*)
+
+/* ConnUi::EasyWlanDialog::EasyWlanDialog(QString const&, QGraphicsItem*) */
+
+EasyWlanDialog * __thiscall
+ConnUi::EasyWlanDialog::ConnUi__EasyWlanDialog__EasyWlanDialog
+          (EasyWlanDialog *this,QString *param_1,QGraphicsItem *param_2)
+
+{
+  
+  iVar4 = @QString::shared_null;
+  iVar6 = 0x42e8c + 0x20c14;
+  local_28 = *(Data **)@QString::shared_null;
+  local_2c = 0x400;
+  MDialog::MDialog((MDialog *)this,&local_28,&local_2c);
+  iVar3 = *(int *)@vtable for ConnUi::EasyWlanDialog;
+  *(int *)(this + 0x10) = iVar3 + 0x1e0;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x144;
+  pQVar2 = operator_new(0xc);
+  piVar5 = *(int **)(iVar6 + iVar4);
+  *(int **)pQVar2 = piVar5;
+  iVar4 = *(int *)param_1;
+  *(QString **)(this + 0x1c) = pQVar2;
+  if (*(int *)(iVar4 + 8) != 0) {
+    qtTrId(&local_30,"qtn_conn_connect_to_dialog_title");
+    local_24 = 0x20;
+    QString::arg((QString *)&local_34,(int)&local_30,(QChar *)param_1);
+    MDialog::setTitle((QString *)this);
+    if (iVar4 + -1 == 0) {
+      QString::free(local_30);
+      pQVar2 = *(QString **)(this + 0x1c);
+    }
+    else {
+      pQVar2 = *(QString **)(this + 0x1c);
+    }
+  }
+  QString::operator=(pQVar2,param_1);
+  iVar4 = *(int *)(this + 0x1c);
+  *(iVar4 + 8) = 0;
+  *(iVar4 + 4) = 0;
+  if (param_2 != (QGraphicsItem *)0x0) {
+    QGraphicsItem::setParentItem((QGraphicsItem *)(this + 8));
+  }
+  pQVar2 = (QString *)MDialog::button(this,0x400);
+  qtTrId(&local_38,"qtn_conn_connect");
+  MButtonModel::setText(pQVar2);
+  return this;
+}
+
+// ===== 00020e20 ConnUi::EasyWlanDialog::EasyWlanDialog(QString const&, QGraphicsItem*)
+
+/* ConnUi::EasyWlanDialog::EasyWlanDialog(QString const&, QGraphicsItem*) */
+
+EasyWlanDialog * __thiscall
+ConnUi::EasyWlanDialog::ConnUi__EasyWlanDialog__EasyWlanDialog
+          (EasyWlanDialog *this,QString *param_1,QGraphicsItem *param_2)
+
+{
+  
+  iVar4 = @QString::shared_null;
+  iVar6 = 0x42c64 + 0x20e3c;
+  local_28 = *(Data **)@QString::shared_null;
+  local_2c = 0x400;
+  MDialog::MDialog((MDialog *)this,&local_28,&local_2c);
+  iVar3 = *(int *)@vtable for ConnUi::EasyWlanDialog;
+  *(int *)(this + 0x10) = iVar3 + 0x1e0;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x144;
+  pQVar2 = operator_new(0xc);
+  piVar5 = *(int **)(iVar6 + iVar4);
+  *(int **)pQVar2 = piVar5;
+  iVar4 = *(int *)param_1;
+  *(QString **)(this + 0x1c) = pQVar2;
+  if (*(int *)(iVar4 + 8) != 0) {
+    qtTrId(&local_30,"qtn_conn_connect_to_dialog_title");
+    local_24 = 0x20;
+    QString::arg((QString *)&local_34,(int)&local_30,(QChar *)param_1);
+    MDialog::setTitle((QString *)this);
+    if (iVar4 + -1 == 0) {
+      QString::free(local_30);
+      pQVar2 = *(QString **)(this + 0x1c);
+    }
+    else {
+      pQVar2 = *(QString **)(this + 0x1c);
+    }
+  }
+  QString::operator=(pQVar2,param_1);
+  iVar4 = *(int *)(this + 0x1c);
+  *(iVar4 + 8) = 0;
+  *(iVar4 + 4) = 0;
+  if (param_2 != (QGraphicsItem *)0x0) {
+    QGraphicsItem::setParentItem((QGraphicsItem *)(this + 8));
+  }
+  pQVar2 = (QString *)MDialog::button(this,0x400);
+  qtTrId(&local_38,"qtn_conn_connect");
+  MButtonModel::setText(pQVar2);
+  return this;
+}
+

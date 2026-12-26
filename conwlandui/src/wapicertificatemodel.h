@@ -13,15 +13,34 @@ class QSslCertificate;
 
 namespace ConnUi {
 
+class WapiCertificateModel;
+
+class WapiCertificateModelPrivate    // sizeof 0x18
+{
+
+public:
+    explicit WapiCertificateModelPrivate(WapiCertificateModel *);
+    virtual ~WapiCertificateModelPrivate();
+
+public:
+    void filterCertificates();    // ?
+    void constructId(const QSslCertificate &) const;    // ?
+    bool isIssuerForCertificate(const QSslCertificate &, const QSslCertificate &) const;
+
+private:
+    // members: see notes
+};
+
 class WapiCertificateModel : public QAbstractTableModel    // sizeof 0xc
 {
     Q_OBJECT
     Q_PROPERTY(Filter filter READ filter WRITE setFilter)
-    // moc: enum Column { Name = 0, Id = 1 }
-    // moc: enum Filter { AllCertificates = 0, RootCertificates = 1, UserCertificates = 2 }
+    Q_ENUMS(Column)
+    Q_ENUMS(Filter)
 
 public:
-    enum Filter { Filter_0 };    // values unknown
+    enum Column { Name = 0, Id = 1 };
+    enum Filter { AllCertificates = 0, RootCertificates = 1, UserCertificates = 2 };
 
 public:
     explicit WapiCertificateModel(QObject *);
@@ -34,22 +53,6 @@ public:
     void setUserCertificateFilter(const QByteArray &);
     void setFilter(WapiCertificateModel::Filter);
     Filter filter() const;
-
-private:
-    // members: see notes
-};
-
-class WapiCertificateModelPrivate    // sizeof 0x18
-{
-
-public:
-    explicit WapiCertificateModelPrivate(WapiCertificateModel *);
-    virtual ~WapiCertificateModelPrivate();
-
-public:
-    void filterCertificates();    // ?
-    void constructId(const QSslCertificate &) const;    // ?
-    void isIssuerForCertificate(const QSslCertificate &, const QSslCertificate &) const;    // ?
 
 private:
     // members: see notes

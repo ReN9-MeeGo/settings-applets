@@ -1,0 +1,208 @@
+// ===== 4e038f28 ConnUi::BluetoothSpamChecker::rejectDevice(ConnUi::BluetoothDevice const&)
+
+/* ConnUi::BluetoothSpamChecker::rejectDevice(ConnUi::BluetoothDevice const&) */
+
+void __thiscall
+ConnUi::BluetoothSpamChecker::ConnUi__BluetoothSpamChecker__rejectDevice
+          (BluetoothSpamChecker *this,BluetoothDevice *param_1)
+
+{
+  
+  piVar2 = *(int **)(this + 8);
+  if ((BluetoothDevice *)*piVar2 != (BluetoothDevice *)0x0) {
+    iVar1 = BluetoothDevice::
+            ConnUi__BluetoothDevice__operator___ConnUi__BluetoothDevice_const___const
+                      ((BluetoothDevice *)*piVar2,param_1);
+    if (iVar1 != 0) {
+      piVar2[1] = piVar2[1] + 1;
+      return;
+    }
+    if ((int *)*piVar2 != (int *)0x0) {
+      (**(code **)(*(int *)*piVar2 + 0x10))();
+    }
+  }
+  this_00 = operator_new(0xc);
+  BluetoothDevice::ConnUi__BluetoothDevice__BluetoothDevice(this_00,param_1);
+  *piVar2 = (int)this_00;
+  piVar2[1] = 1;
+  return;
+}
+
+// ===== 4e038f9c ConnUi::BluetoothSpamChecker::isDeviceSpamming(ConnUi::BluetoothDevice const&) const
+
+/* ConnUi::BluetoothSpamChecker::isDeviceSpamming(ConnUi::BluetoothDevice const&) const */
+
+undefined4 __thiscall
+ConnUi::BluetoothSpamChecker::ConnUi__BluetoothSpamChecker__isDeviceSpamming
+          (BluetoothSpamChecker *this,BluetoothDevice *param_1)
+
+{
+  
+  puVar2 = *(undefined4 **)(this + 8);
+  if ((((BluetoothDevice *)*puVar2 == (BluetoothDevice *)0x0) ||
+      (iVar1 = BluetoothDevice::
+               ConnUi__BluetoothDevice__operator___ConnUi__BluetoothDevice_const___const
+                         ((BluetoothDevice *)*puVar2,param_1), iVar1 == 0)) || ((int)puVar2[1] < 3))
+  {
+    return 0;
+  }
+  puVar2[1] = 0;
+  return 1;
+}
+
+// ===== 4e038fe0 ConnUi::BluetoothSpamChecker::~BluetoothSpamChecker()
+
+/* ConnUi::BluetoothSpamChecker::~BluetoothSpamChecker() */
+
+BluetoothSpamChecker * __thiscall
+ConnUi::BluetoothSpamChecker::ConnUi__BluetoothSpamChecker__D_BluetoothSpamChecker
+          (BluetoothSpamChecker *this)
+
+{
+  
+  iVar1 = &bss_4e0582fc;
+  iVar3 = 0x1de40 + 0x4e038ff8;
+  iVar2 = &bss_4e0582fc;
+  piVar4 = *(int **)&bss_4e0582fc;
+  *(int *)this = *(int *)@vtable for ConnUi::BluetoothSpamChecker + 8;
+  if (piVar4 != (int *)0x0) {
+    iVar5 = *(int *)(iVar2 + 4) + -1;
+    *(int *)(iVar2 + 4) = iVar5;
+    if (iVar5 == 0) {
+      if ((int *)*piVar4 != (int *)0x0) {
+        (**(code **)(*(int *)*piVar4 + 0x10))();
+      }
+      operator_delete(piVar4);
+      *(iVar3 + iVar1) = 0;
+    }
+    *(this + 8) = 0;
+  }
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4e039078 ConnUi::BluetoothSpamChecker::BluetoothSpamChecker(QObject*)
+
+/* ConnUi::BluetoothSpamChecker::BluetoothSpamChecker(QObject*) */
+
+BluetoothSpamChecker * __thiscall
+ConnUi::BluetoothSpamChecker::ConnUi__BluetoothSpamChecker__BluetoothSpamChecker
+          (BluetoothSpamChecker *this,QObject *param_1)
+
+{
+  
+  iVar5 = &bss_4e0582fc;
+  iVar2 = 0x1dda8 + 0x4e039090;
+  QObject::QObject((QObject *)this,param_1);
+  iVar3 = *(int *)(iVar2 + iVar5);
+  iVar4 = iVar2 + iVar5;
+  *(int *)this = *(int *)@vtable for ConnUi::BluetoothSpamChecker + 8;
+  if (iVar3 == 0) {
+    puVar1 = operator_new(8);
+    *(undefined4 **)(iVar2 + iVar5) = puVar1;
+    puVar1[1] = 0;
+    *(undefined4 **)(this + 8) = puVar1;
+    *(iVar4 + 4) = 1;
+    *puVar1 = 0;
+  }
+  else {
+    iVar5 = *(int *)(iVar4 + 4);
+    *(int *)(this + 8) = iVar3;
+  }
+  return this;
+}
+
+// ===== 4e0390fc ConnUi::BluetoothSpamChecker::BluetoothSpamChecker(QObject*)
+
+/* ConnUi::BluetoothSpamChecker::BluetoothSpamChecker(QObject*) */
+
+BluetoothSpamChecker * __thiscall
+ConnUi::BluetoothSpamChecker::ConnUi__BluetoothSpamChecker__BluetoothSpamChecker
+          (BluetoothSpamChecker *this,QObject *param_1)
+
+{
+  
+  iVar5 = &bss_4e0582fc;
+  iVar2 = 0x1dd24 + 0x4e039114;
+  QObject::QObject((QObject *)this,param_1);
+  iVar3 = *(int *)(iVar2 + iVar5);
+  iVar4 = iVar2 + iVar5;
+  *(int *)this = *(int *)@vtable for ConnUi::BluetoothSpamChecker + 8;
+  if (iVar3 == 0) {
+    puVar1 = operator_new(8);
+    *(undefined4 **)(iVar2 + iVar5) = puVar1;
+    puVar1[1] = 0;
+    *(undefined4 **)(this + 8) = puVar1;
+    *(iVar4 + 4) = 1;
+    *puVar1 = 0;
+  }
+  else {
+    iVar5 = *(int *)(iVar4 + 4);
+    *(int *)(this + 8) = iVar3;
+  }
+  return this;
+}
+
+// ===== 4e039180 ConnUi::BluetoothSpamChecker::~BluetoothSpamChecker()
+
+/* ConnUi::BluetoothSpamChecker::~BluetoothSpamChecker() */
+
+BluetoothSpamChecker * __thiscall
+ConnUi::BluetoothSpamChecker::ConnUi__BluetoothSpamChecker__D_BluetoothSpamChecker
+          (BluetoothSpamChecker *this)
+
+{
+  
+  iVar1 = &bss_4e0582fc;
+  iVar3 = 0x1dca0 + 0x4e039198;
+  iVar2 = &bss_4e0582fc;
+  piVar4 = *(int **)&bss_4e0582fc;
+  *(int *)this = *(int *)@vtable for ConnUi::BluetoothSpamChecker + 8;
+  if (piVar4 != (int *)0x0) {
+    iVar5 = *(int *)(iVar2 + 4) + -1;
+    *(int *)(iVar2 + 4) = iVar5;
+    if (iVar5 == 0) {
+      if ((int *)*piVar4 != (int *)0x0) {
+        (**(code **)(*(int *)*piVar4 + 0x10))();
+      }
+      operator_delete(piVar4);
+      *(iVar3 + iVar1) = 0;
+    }
+    *(this + 8) = 0;
+  }
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4e039218 ConnUi::BluetoothSpamChecker::~BluetoothSpamChecker()
+
+/* ConnUi::BluetoothSpamChecker::~BluetoothSpamChecker() */
+
+BluetoothSpamChecker * __thiscall
+ConnUi::BluetoothSpamChecker::ConnUi__BluetoothSpamChecker__D_BluetoothSpamChecker
+          (BluetoothSpamChecker *this)
+
+{
+  
+  iVar1 = &bss_4e0582fc;
+  iVar3 = 0x1dc08 + 0x4e039230;
+  iVar2 = &bss_4e0582fc;
+  piVar4 = *(int **)&bss_4e0582fc;
+  *(int *)this = *(int *)@vtable for ConnUi::BluetoothSpamChecker + 8;
+  if (piVar4 != (int *)0x0) {
+    iVar5 = *(int *)(iVar2 + 4) + -1;
+    *(int *)(iVar2 + 4) = iVar5;
+    if (iVar5 == 0) {
+      if ((int *)*piVar4 != (int *)0x0) {
+        (**(code **)(*(int *)*piVar4 + 0x10))();
+      }
+      operator_delete(piVar4);
+      *(iVar3 + iVar1) = 0;
+    }
+    *(this + 8) = 0;
+  }
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+

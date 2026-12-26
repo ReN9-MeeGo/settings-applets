@@ -1,0 +1,95 @@
+// ===== 0001458c ConnUi::InternetEditorSheet::metaObject() const
+
+/* ConnUi::InternetEditorSheet::metaObject() const */
+
+int __thiscall
+ConnUi::InternetEditorSheet::ConnUi__InternetEditorSheet__metaObject(InternetEditorSheet *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(45212 + 0x145a4 + @ConnUi::InternetEditorSheet::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 000145cc ConnUi::InternetEditorSheet::connecting()
+
+/* ConnUi::InternetEditorSheet::connecting() */
+
+void __thiscall
+ConnUi::InternetEditorSheet::ConnUi__InternetEditorSheet__connecting(InternetEditorSheet *this)
+
+{
+  (*(code *)PTR_activate_0001f694)(this,*(45148 + 0x145e4 + @ConnUi::InternetEditorSheet::staticMetaObject),0,0);
+  return;
+}
+
+// ===== 00014600 ConnUi::InternetEditorSheet::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::InternetEditorSheet::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::InternetEditorSheet::ConnUi__InternetEditorSheet__qt_metacall
+          (InternetEditorSheet *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = ConnUi::SimpleSheet::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -7;
+      ConnUi__InternetEditorSheet__connecting(this);
+      break;
+    case 1:
+      iVar1 = iVar1 + -7;
+      ConnUi__InternetEditorSheet__forgetActivated(this);
+      break;
+    case 2:
+      iVar1 = iVar1 + -7;
+      ConnUi__InternetEditorSheet__advancedSettingsActivated(this);
+      break;
+    case 3:
+      ConnUi__InternetEditorSheet__connecting((InternetAccessPoint *)this);
+      iVar1 = iVar1 + -7;
+      break;
+    case 4:
+      ConnUi__InternetEditorSheet__connected((InternetAccessPoint *)this);
+      iVar1 = iVar1 + -7;
+      break;
+    case 5:
+      ConnUi__InternetEditorSheet__disconnecting((InternetAccessPoint *)this);
+      iVar1 = iVar1 + -7;
+      break;
+    case 6:
+      ConnUi__InternetEditorSheet__changeToManualDialogFinished(this,**(int **)(param_4 + 4));
+    default:
+      iVar1 = iVar1 + -7;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 000146d8 ConnUi::InternetEditorSheet::qt_metacast(char const*)
+
+/* ConnUi::InternetEditorSheet::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::InternetEditorSheet::ConnUi__InternetEditorSheet__qt_metacast
+          (InternetEditorSheet *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(44880 + 0x146f0 + "ConnUi::InternetEditorSheet"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_0001f740)(this,param_1);
+  return;
+}
+

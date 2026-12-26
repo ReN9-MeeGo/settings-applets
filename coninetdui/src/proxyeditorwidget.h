@@ -12,6 +12,19 @@ namespace ConnUi {
 
 class InternetAccessPoint;
 
+class ProxyEditorWidgetPrivate
+{
+
+public:
+    void checkProperties(QMap<QString, QVariant> &) const;    // ?
+    void addManualProxyWidgets(const QString &, const QString &, const QString &);    // ?
+    void createEditorWithFrame(const QString &, const QString &, const QString &, QVariant::Type);    // ?
+    void createSpacer() const;    // ?
+
+private:
+    // members: see notes
+};
+
 class ProxyEditorWidget : public SimpleFrame
 {
     Q_OBJECT
@@ -25,19 +38,6 @@ protected slots:
 
 public:
     void properties() const;    // ?
-
-private:
-    // members: see notes
-};
-
-class ProxyEditorWidgetPrivate
-{
-
-public:
-    void checkProperties(QMap<QString, QVariant> &) const;    // ?
-    void addManualProxyWidgets(const QString &, const QString &, const QString &);    // ?
-    void createEditorWithFrame(const QString &, const QString &, const QString &, QVariant::Type);    // ?
-    void createSpacer() const;    // ?
 
 private:
     // members: see notes

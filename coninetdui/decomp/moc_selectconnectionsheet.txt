@@ -1,0 +1,101 @@
+// ===== 4e0ba95c ConnUi::SelectConnectionSheet::metaObject() const
+
+/* ConnUi::SelectConnectionSheet::metaObject() const */
+
+int __thiscall
+ConnUi::SelectConnectionSheet::ConnUi__SelectConnectionSheet__metaObject
+          (SelectConnectionSheet *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x156fc + 0x4e0ba974 + @ConnUi::SelectConnectionSheet::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e0ba99c ConnUi::SelectConnectionSheet::internetAccessPointEditSelected()
+
+/* ConnUi::SelectConnectionSheet::internetAccessPointEditSelected() */
+
+void __thiscall
+ConnUi::SelectConnectionSheet::ConnUi__SelectConnectionSheet__internetAccessPointEditSelected
+          (SelectConnectionSheet *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x156bc + 0x4e0ba9b4 + @ConnUi::SelectConnectionSheet::staticMetaObject),1,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e0ba9d0 ConnUi::SelectConnectionSheet::internetAccessPointSelected()
+
+/* ConnUi::SelectConnectionSheet::internetAccessPointSelected() */
+
+void __thiscall
+ConnUi::SelectConnectionSheet::ConnUi__SelectConnectionSheet__internetAccessPointSelected
+          (SelectConnectionSheet *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x15688 + 0x4e0ba9e8 + @ConnUi::SelectConnectionSheet::staticMetaObject),0,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e0baa04 ConnUi::SelectConnectionSheet::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::SelectConnectionSheet::qt_metacall(QMetaObject::Call, int, void**) */
+
+int ConnUi::SelectConnectionSheet::ConnUi__SelectConnectionSheet__qt_metacall
+              (SelectConnectionSheet *param_1,int param_2)
+
+{
+  
+  iVar1 = ConnUi::SimpleSheet::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -4;
+      ConnUi__SelectConnectionSheet__internetAccessPointSelected(param_1);
+      break;
+    case 1:
+      iVar1 = iVar1 + -4;
+      ConnUi__SelectConnectionSheet__internetAccessPointEditSelected(param_1);
+      break;
+    case 2:
+      iVar1 = iVar1 + -4;
+      ConnUi__SelectConnectionSheet__showProgressIndicator(param_1);
+      break;
+    case 3:
+      ConnUi__SelectConnectionSheet__hideProgressIndicator(param_1);
+    default:
+      iVar1 = iVar1 + -4;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 4e0baa88 ConnUi::SelectConnectionSheet::qt_metacast(char const*)
+
+/* ConnUi::SelectConnectionSheet::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::SelectConnectionSheet::ConnUi__SelectConnectionSheet__qt_metacast
+          (SelectConnectionSheet *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x155d0 + 0x4e0baaa0 + "ConnUi::SelectConnectionSheet"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e0d0314)(this,param_1);
+  return;
+}
+

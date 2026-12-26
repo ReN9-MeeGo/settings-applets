@@ -10,6 +10,17 @@ namespace ConnUi {
 
 class InternetAccessPoint;
 
+class InternetAddressEditorWidgetPrivate
+{
+
+public:
+    void createPropertyEditorManager();    // ?
+    void createAddressEditor(const QString &, const QString &);    // ?
+
+private:
+    // members: see notes
+};
+
 class InternetAddressEditorWidget : public SimpleFrame
 {
     Q_OBJECT
@@ -23,19 +34,8 @@ protected slots:
     void refreshLayout();
 
 public:
-    void isValid() const;    // ?
+    bool isValid() const;
     void properties() const;    // ?
-
-private:
-    // members: see notes
-};
-
-class InternetAddressEditorWidgetPrivate
-{
-
-public:
-    void createPropertyEditorManager();    // ?
-    void createAddressEditor(const QString &, const QString &);    // ?
 
 private:
     // members: see notes

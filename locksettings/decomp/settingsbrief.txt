@@ -1,0 +1,243 @@
+// ===== 00008e90 SettingsBrief::widgetTypeID() const
+
+undefined4 SettingsBrief__widgetTypeID(void)
+
+{
+  return 0x65;
+}
+
+// ===== 00008ea8 FUN_00008ea8
+
+void FUN_00008ea8(void)
+
+{
+  
+  iVar2 = &bss_21c4c;
+  iVar6 = 0x18850 + 0x8ec0;
+  iVar4 = &bss_21c4c;
+  piVar5 = *(int **)(iVar4 + 0x18);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0x14);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0x10);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0xc);
+  piVar5 = *(int **)(iVar6 + iVar2 + 8);
+  piVar5 = *(int **)(iVar6 + iVar2 + 4);
+  piVar5 = *(int **)(iVar6 + iVar2);
+  if (iVar4 + -1 == 0) {
+    QString::free(*(Data **)(iVar6 + iVar2));
+    return;
+  }
+  return;
+}
+
+// ===== 00009010 FUN_00009010
+
+void FUN_00009010(void)
+
+{
+  
+  iVar2 = &bss_21c4c;
+  iVar6 = 0x186e8 + 0x9028;
+  iVar4 = &bss_21c4c;
+  piVar5 = *(int **)(iVar4 + 0x38);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0x34);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0x30);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0x2c);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0x28);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0x24);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0x20);
+  piVar5 = *(int **)(iVar6 + iVar2 + 0x1c);
+  if (iVar4 + -1 == 0) {
+    QString::free(*(Data **)(iVar6 + iVar2 + 0x1c));
+    return;
+  }
+  return;
+}
+
+// ===== 000091ac SettingsBrief::titleText() const
+
+char * SettingsBrief__titleText(char *param_1)
+
+{
+  qtTrId(param_1,0x1854c + 0x91c4 + "qtn_devicelock_devicelock");
+  return param_1;
+}
+
+// ===== 000091e0 SettingsBrief::~SettingsBrief()
+
+DcpBrief * SettingsBrief__D_SettingsBrief(DcpBrief *param_1)
+
+{
+  *(int *)param_1 = 0x1851c + &DcpAppletIf::typeinfo+8 + 0x91fc;
+  DcpBrief::~DcpBrief(param_1);
+  return param_1;
+}
+
+// ===== 00009218 FUN_00009218
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+DcpBrief * FUN_00009218(DcpBrief *param_1)
+
+{
+  *(undefined **)param_1 = &0xe28db00c + _UNK_00009248 + _UNK_0000924c;
+  DcpBrief::~DcpBrief(param_1);
+  return param_1;
+}
+
+// ===== 00009250 SettingsBrief::~SettingsBrief()
+
+DcpBrief * SettingsBrief__D_SettingsBrief(DcpBrief *param_1)
+
+{
+  *(int *)param_1 = 0x184ac + &DcpAppletIf::typeinfo+8 + 0x926c;
+  DcpBrief::~DcpBrief(param_1);
+  operator_delete(param_1);
+  return param_1;
+}
+
+// ===== 00009290 FUN_00009290
+
+QObject * FUN_00009290(QObject *param_1)
+
+{
+  
+  iVar1 = 0x18464;
+  QObject::QObject(param_1,(QObject *)0x0);
+  *(int *)param_1 = &DcpAppletIf::typeinfo+8 + 0x92b4;
+  return param_1;
+}
+
+// ===== 000092cc FUN_000092cc
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+QObject * FUN_000092cc(QObject *param_1)
+
+{
+  
+  iVar1 = _UNK_00009300;
+  QObject::QObject(param_1,(QObject *)0x0);
+  *(undefined **)param_1 = &0xe0855003 + iVar1 + _UNK_00009304;
+  return param_1;
+}
+
+// ===== 00009308 FUN_00009308
+
+void FUN_00009308(void)
+
+{
+  
+  iVar2 = &bss_21c4c;
+  iVar1 = "DcpBriefWidgetInvalid";
+  iVar7 = 0x183f0 + 0x9320;
+  uVar5 = QString::fromAscii_helper("DcpBriefWidgetInvalid",-1);
+  *(iVar7 + iVar2 + 0x1c) = uVar5;
+  uVar5 = QString::fromAscii_helper("Label",-1);
+  iVar3 = "Toggle";
+  *(iVar7 + iVar2 + 0x20) = uVar5;
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar3),-1);
+  iVar3 = "Image";
+  *(iVar7 + iVar2 + 0x24) = uVar5;
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar3),-1);
+  *(iVar7 + iVar2 + 0x28) = uVar5;
+  uVar5 = QString::fromAscii_helper("Button",-1);
+  iVar3 = "Special";
+  *(iVar7 + iVar2 + 0x2c) = uVar5;
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar3),-1);
+  iVar3 = "Slider";
+  *(iVar7 + iVar2 + 0x30) = uVar5;
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar3),-1);
+  *(iVar7 + iVar2 + 0x34) = uVar5;
+  uVar5 = QString::fromAscii_helper("ComboBox",-1);
+  iVar4 = 0xfffe7900;
+  iVar3 = @data_21c30;
+  *(iVar7 + iVar2 + 0x38) = uVar5;
+  __aeabi_atexit(0,iVar7 + iVar4,*(iVar7 + iVar3));
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar1),-1);
+  iVar1 = "DcpLabel";
+  *(iVar7 + iVar2) = uVar5;
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar1),-1);
+  iVar1 = "DcpLabel2";
+  *(iVar7 + iVar2 + 4) = uVar5;
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar1),-1);
+  iVar1 = "DcpLabelButton";
+  *(iVar7 + iVar2 + 8) = uVar5;
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar1),-1);
+  iVar1 = "DcpLabel2Button";
+  *(iVar7 + iVar2 + 0xc) = uVar5;
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar1),-1);
+  *(iVar7 + iVar2 + 0x10) = uVar5;
+  uVar5 = QString::fromAscii_helper("DcpLabel2Image",-1);
+  iVar1 = "DcpLabel2Toggle";
+  *(iVar7 + iVar2 + 0x14) = uVar5;
+  uVar5 = QString::fromAscii_helper((iVar7 + iVar1),-1);
+  iVar1 = 0xfffe7798;
+  uVar6 = *(iVar7 + iVar3);
+  *(iVar7 + iVar2 + 0x18) = uVar5;
+  __aeabi_atexit(0,iVar7 + iVar1,uVar6);
+  return;
+}
+
+// ===== 000095dc FUN_000095dc
+
+MContainer * FUN_000095dc(void)
+
+{
+  
+  this = operator_new(0x1c);
+  MContainer::MContainer(this,(QGraphicsItem *)0x0);
+  QGraphicsWidget::setContentsMargins(@dynamic_215b0,@dynamic_215b0,@dynamic_215b0,@dynamic_215b0);
+  MWidgetController::setStyleName((QString *)this);
+  MContainer::setHeaderVisible(SUB41(this,0));
+  return this;
+}
+
+// ===== 00009650 FUN_00009650
+
+MLabel * FUN_00009650(undefined4 param_1,int param_2,undefined4 param_3,undefined4 param_4,
+                     int param_5)
+
+{
+  
+  FUN_000095dc(param_1,param_3,0);
+  this = operator_new(0x1c);
+  MLabel::MLabel(this,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  pMVar3 = this + 0x10;
+  MWidgetController::setStyleName((QString *)this);
+  QGraphicsLayoutItem::setSizePolicy(pMVar3,7,5,1);
+  pQVar1 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar1,1,0);
+  QGraphicsLinearLayout::setSpacing(@dynamic_215b0);
+  QGraphicsLayout::setContentsMargins(@dynamic_215b0,@dynamic_215b0,@dynamic_215b0,@dynamic_215b0);
+  if (this == (MLabel *)0x0) {
+    QGraphicsLinearLayout::insertItem((int)pQVar1,(QGraphicsLayoutItem *)0xffffffff);
+    pMVar3 = (MLabel *)0x0;
+  }
+  else {
+    QGraphicsLinearLayout::insertItem((int)pQVar1,(QGraphicsLayoutItem *)0xffffffff);
+  }
+  QGraphicsLinearLayout::setAlignment(pQVar1,pMVar3);
+  if (param_5 != 0) {
+    QGraphicsLinearLayout::insertItem((int)pQVar1,(QGraphicsLayoutItem *)0xffffffff);
+    QGraphicsLinearLayout::setAlignment(pQVar1,param_5 + 0x10);
+  }
+  pQVar2 = (QGraphicsLayout *)MContainer::centralWidget();
+  QGraphicsWidget::setLayout(pQVar2);
+  QGraphicsLinearLayout::insertItem(param_2,(QGraphicsLayoutItem *)0xffffffff);
+  return this;
+}
+
+// ===== 000097c4 FUN_000097c4
+
+QString * FUN_000097c4(void)
+
+{
+  
+  pQVar1 = operator_new(0x1c);
+  MSeparator::MSeparator((MSeparator *)pQVar1,0,1);
+  if (pQVar1 != (QString *)0x0) {
+    MWidgetController::setStyleName(pQVar1);
+  }
+  return pQVar1;
+}
+

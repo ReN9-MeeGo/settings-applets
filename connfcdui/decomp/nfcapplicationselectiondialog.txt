@@ -1,0 +1,1001 @@
+// ===== 00030b54 ConnUi::NfcApplicationSelectionDialog::selectedApplication() const
+
+/* ConnUi::NfcApplicationSelectionDialog::selectedApplication() const */
+
+void ConnUi::NfcApplicationSelectionDialog::
+     ConnUi__NfcApplicationSelectionDialog__selectedApplication(void)
+
+{
+  
+  piVar2 = *(int **)(*(int *)(in_r1 + 0x1c) + 0xc);
+  *in_r0 = piVar2;
+  return;
+}
+
+// ===== 00030b88 ConnUi::NfcApplicationSelectionDialog::~NfcApplicationSelectionDialog()
+
+/* ConnUi::NfcApplicationSelectionDialog::~NfcApplicationSelectionDialog() */
+
+NfcApplicationSelectionDialog * __thiscall
+ConnUi::NfcApplicationSelectionDialog::
+ConnUi__NfcApplicationSelectionDialog__D_NfcApplicationSelectionDialog
+          (NfcApplicationSelectionDialog *this)
+
+{
+  
+  this_00 = *(QStandardItemModel **)(this + 0x1c);
+  iVar2 = *(int *)(0x112f8 + 0x30ba0 + @vtable for ConnUi::NfcApplicationSelectionDialog);
+  *(int *)(this + 0x10) = iVar2 + 0x1d8;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x13c;
+  if (this_00 != (QStandardItemModel *)0x0) {
+    piVar3 = *(int **)(this_00 + 0xc);
+    QStandardItemModel::~QStandardItemModel(this_00);
+    operator_delete(this_00);
+  }
+  MDialog::~MDialog((MDialog *)this);
+  return this;
+}
+
+// ===== 00030c1c non-virtual thunk to ConnUi::NfcApplicationSelectionDialog::~NfcApplicationSelectionDialog()
+
+/* non-virtual thunk to ConnUi::NfcApplicationSelectionDialog::~NfcApplicationSelectionDialog() */
+
+void __thiscall
+ConnUi::NfcApplicationSelectionDialog::
+non_virtual_thunk_to_ConnUi__NfcApplicationSelectionDialog__D_NfcApplicationSelectionDialog
+          (NfcApplicationSelectionDialog *this)
+
+{
+  ConnUi__NfcApplicationSelectionDialog__D_NfcApplicationSelectionDialog(this + -0x10);
+  return;
+}
+
+// ===== 00030c24 non-virtual thunk to ConnUi::NfcApplicationSelectionDialog::~NfcApplicationSelectionDialog()
+
+/* non-virtual thunk to ConnUi::NfcApplicationSelectionDialog::~NfcApplicationSelectionDialog() */
+
+void __thiscall
+ConnUi::NfcApplicationSelectionDialog::
+non_virtual_thunk_to_ConnUi__NfcApplicationSelectionDialog__D_NfcApplicationSelectionDialog
+          (NfcApplicationSelectionDialog *this)
+
+{
+  ConnUi__NfcApplicationSelectionDialog__D_NfcApplicationSelectionDialog(this + -8);
+  return;
+}
+
+// ===== 00030c2c ConnUi::NfcApplicationSelectionDialog::~NfcApplicationSelectionDialog()
+
+/* ConnUi::NfcApplicationSelectionDialog::~NfcApplicationSelectionDialog() */
+
+NfcApplicationSelectionDialog * __thiscall
+ConnUi::NfcApplicationSelectionDialog::
+ConnUi__NfcApplicationSelectionDialog__D_NfcApplicationSelectionDialog
+          (NfcApplicationSelectionDialog *this)
+
+{
+  
+  this_00 = *(QStandardItemModel **)(this + 0x1c);
+  iVar2 = *(int *)(0x11254 + 0x30c44 + @vtable for ConnUi::NfcApplicationSelectionDialog);
+  *(int *)(this + 0x10) = iVar2 + 0x1d8;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x13c;
+  if (this_00 != (QStandardItemModel *)0x0) {
+    piVar3 = *(int **)(this_00 + 0xc);
+    QStandardItemModel::~QStandardItemModel(this_00);
+    operator_delete(this_00);
+  }
+  MDialog::~MDialog((MDialog *)this);
+  return this;
+}
+
+// ===== 00030cc0 ConnUi::NfcApplicationSelectionDialog::NfcApplicationSelectionDialog(QStringList const&, int)
+
+/* ConnUi::NfcApplicationSelectionDialog::NfcApplicationSelectionDialog(QStringList const&, int) */
+
+NfcApplicationSelectionDialog * __thiscall
+ConnUi::NfcApplicationSelectionDialog::
+ConnUi__NfcApplicationSelectionDialog__NfcApplicationSelectionDialog
+          (NfcApplicationSelectionDialog *this,QStringList *param_1,int param_2)
+
+{
+  
+  iVar7 = 0x111b0 + 0x30ce8;
+  qtTrId(local_34,"qtn_nfc_tags_selapp_tit");
+  local_38 = 0x400;
+  MDialog::MDialog((MDialog *)this,local_34);
+  iVar4 = "icon-m-service-nfc";
+  iVar9 = *(int *)@vtable for ConnUi::NfcApplicationSelectionDialog;
+  *(int *)this = iVar9 + 8;
+  *(int *)(this + 8) = iVar9 + 0x13c;
+  *(int *)(this + 0x10) = iVar9 + 0x1d8;
+  this_00 = operator_new(0x10);
+  NfcApplicationSelectionDialogPrivate::
+  ConnUi__NfcApplicationSelectionDialogPrivate__NfcApplicationSelectionDialogPrivate
+            (this_00,param_1);
+  *(NfcApplicationSelectionDialogPrivate **)(this + 0x1c) = this_00;
+  local_3c = (Data *)QString::fromAscii_helper((iVar7 + iVar4),-1);
+  MDialog::setTitleBarIconId((QString *)this);
+  pQVar2 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar2,2,0);
+  QGraphicsLayout::setContentsMargins(@dynamic_41d58,@dynamic_41d58,@dynamic_41d58,@dynamic_41d58);
+  QGraphicsLinearLayout::setSpacing(@dynamic_41d58);
+  qtTrId(&local_40,"qtn_nfc_tags_handler_nfc");
+  this_01 = operator_new(0x1c);
+  MLabel::MLabel(this_01,(QString *)&local_40,(QGraphicsItem *)0x0);
+  local_44 = QString("CommonBodyTextInverted");
+  MWidgetController::setStyleName((QString *)this_01);
+  MLabel::setWordWrap(SUB41(this_01,0));
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  iVar9 = *(int *)(this + 0x1c);
+  this_02 = operator_new(0x1c);
+  MList::MList(this_02,(QGraphicsItem *)0x0);
+  *(MList **)(iVar9 + 8) = this_02;
+  MList::setItemModel((QAbstractItemModel *)this_02);
+  pMVar6 = *(MCellCreator **)(iVar9 + 8);
+  piVar3 = operator_new(0x14);
+  iVar4 = @vtable for MAbstractCellCreator<MListItem>;
+  piVar5 = *(int **)@QString::shared_null;
+  piVar3[4] = 0;
+  piVar3[1] = -0x40800000;
+  piVar3[2] = -0x40800000;
+  iVar4 = *(int *)(iVar7 + iVar4);
+  piVar3[3] = (int)piVar5;
+  *piVar3 = iVar4 + 8;
+  piVar3[4] = (int)piVar5;
+  this_03 = operator_new(0x1c);
+  MListItem::MListItem(this_03,(QGraphicsItem *)0x0);
+  uStack_48 = 0xbf800000;
+  local_4c = 0xbf800000;
+  uVar10 = QGraphicsLayoutItem::effectiveSizeHint(this_03 + 0x10,1);
+  *(undefined8 *)(piVar3 + 1) = uVar10;
+  if (this_03 != (MListItem *)0x0) {
+    (**(code **)(*(int *)this_03 + 0x10))(this_03);
+  }
+  *piVar3 = *(int *)@vtable for ConnUi::ApplicationItemCreator + 8;
+  MList::setCellCreator(pMVar6);
+  MList::setSelectionMode(*(iVar9 + 8),1);
+  local_5c = 0xffffffff;
+  local_58 = 0xffffffff;
+  local_54 = 0;
+  local_50 = 0;
+  iVar7 = QStandardItemModel::rowCount(*(QModelIndex **)(this + 0x1c));
+  local_54 = 0;
+  local_50 = 0;
+  if (param_2 < iVar7) {
+    pQVar8 = *(QModelIndex **)(iVar9 + 8);
+    local_68 = 0xffffffff;
+    local_6c = 0xffffffff;
+    local_64 = 0;
+    local_60 = 0;
+    QStandardItemModel::index((int)auStack_7c,*(int *)(this + 0x1c),(QModelIndex *)param_2);
+    MList::selectItem(pQVar8);
+    local_60 = 0;
+    local_74 = 0;
+    local_70 = 0;
+    local_64 = 0;
+  }
+  else {
+    pQVar8 = *(QModelIndex **)(iVar9 + 8);
+    local_88 = 0xffffffff;
+    local_8c = 0xffffffff;
+    local_84 = 0;
+    local_80 = 0;
+    QStandardItemModel::index((int)auStack_9c,*(int *)(this + 0x1c),(QModelIndex *)0x0);
+    MList::selectItem(pQVar8);
+    local_80 = 0;
+    local_94 = 0;
+    local_90 = 0;
+    local_84 = 0;
+  }
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  this_04 = operator_new(0x1c);
+  MWidget::MWidget(this_04,(QGraphicsItem *)0x0);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this_04);
+  MDialog::setCentralWidget((QGraphicsWidget *)this);
+  return this;
+}
+
+// ===== 00031120 non-virtual thunk to ConnUi::NfcApplicationSelectionDialog::~NfcApplicationSelectionDialog()
+
+/* non-virtual thunk to ConnUi::NfcApplicationSelectionDialog::~NfcApplicationSelectionDialog() */
+
+void __thiscall
+ConnUi::NfcApplicationSelectionDialog::
+non_virtual_thunk_to_ConnUi__NfcApplicationSelectionDialog__D_NfcApplicationSelectionDialog
+          (NfcApplicationSelectionDialog *this)
+
+{
+  ConnUi__NfcApplicationSelectionDialog__D_NfcApplicationSelectionDialog(this + -0x10);
+  return;
+}
+
+// ===== 00031128 non-virtual thunk to ConnUi::NfcApplicationSelectionDialog::~NfcApplicationSelectionDialog()
+
+/* non-virtual thunk to ConnUi::NfcApplicationSelectionDialog::~NfcApplicationSelectionDialog() */
+
+void __thiscall
+ConnUi::NfcApplicationSelectionDialog::
+non_virtual_thunk_to_ConnUi__NfcApplicationSelectionDialog__D_NfcApplicationSelectionDialog
+          (NfcApplicationSelectionDialog *this)
+
+{
+  ConnUi__NfcApplicationSelectionDialog__D_NfcApplicationSelectionDialog(this + -8);
+  return;
+}
+
+// ===== 00031130 ConnUi::NfcApplicationSelectionDialog::~NfcApplicationSelectionDialog()
+
+/* ConnUi::NfcApplicationSelectionDialog::~NfcApplicationSelectionDialog() */
+
+NfcApplicationSelectionDialog * __thiscall
+ConnUi::NfcApplicationSelectionDialog::
+ConnUi__NfcApplicationSelectionDialog__D_NfcApplicationSelectionDialog
+          (NfcApplicationSelectionDialog *this)
+
+{
+  
+  this_00 = *(QStandardItemModel **)(this + 0x1c);
+  iVar2 = *(int *)(0x10d50 + 0x31148 + @vtable for ConnUi::NfcApplicationSelectionDialog);
+  *(int *)(this + 0x10) = iVar2 + 0x1d8;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x13c;
+  if (this_00 != (QStandardItemModel *)0x0) {
+    piVar3 = *(int **)(this_00 + 0xc);
+    QStandardItemModel::~QStandardItemModel(this_00);
+    operator_delete(this_00);
+  }
+  MDialog::~MDialog((MDialog *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 000311cc ConnUi::NfcApplicationSelectionDialog::done(int)
+
+/* ConnUi::NfcApplicationSelectionDialog::done(int) */
+
+void ConnUi::NfcApplicationSelectionDialog::ConnUi__NfcApplicationSelectionDialog__done(int param_1)
+
+{
+  
+  iVar4 = *(int *)(param_1 + 0x1c);
+  MList::selectionModel();
+  QItemSelectionModel::selectedRows((int)local_2c);
+  pDVar2 = local_2c[0];
+  if (*(int *)local_2c[0] == 1) goto LAB_00031378;
+  iVar12 = *(int *)(local_2c[0] + 8);
+  pDVar5 = (Data *)QListData::detach((int)local_2c);
+  pDVar3 = local_2c[0];
+  iVar14 = *(int *)(local_2c[0] + 8);
+  pDVar10 = local_2c[0] + iVar14 * 4 + 0x14;
+  pDVar11 = local_2c[0] + *(int *)(local_2c[0] + 0xc) * 4 + 0x14;
+  if (pDVar10 != pDVar11) {
+    puVar6 = operator_new(0x10);
+    pDVar13 = pDVar2 + (iVar12 + 4) * 4 + 4;
+    puVar7 = *(undefined4 **)pDVar13;
+    iVar9 = 4;
+    uVar17 = puVar7[3];
+    uVar15 = *puVar7;
+    uVar8 = puVar7[1];
+    puVar6[2] = puVar7[2];
+    *(undefined4 **)pDVar10 = puVar6;
+    *puVar6 = uVar15;
+    puVar6[1] = uVar8;
+    puVar6[3] = uVar17;
+    if (pDVar11 != pDVar3 + iVar14 * 4 + 0x18) {
+      if ((int)(pDVar11 + (-4 - (int)pDVar10)) * 0x20000000 < 0) {
+        iVar9 = 8;
+        puVar6 = operator_new(0x10);
+        puVar7 = *(undefined4 **)(pDVar2 + (iVar12 + 4) * 4 + 8);
+        uVar17 = puVar7[3];
+        uVar8 = *puVar7;
+        uVar15 = puVar7[1];
+        puVar6[2] = puVar7[2];
+        *puVar6 = uVar8;
+        puVar6[1] = uVar15;
+        puVar6[3] = uVar17;
+        *(undefined4 **)(pDVar3 + iVar14 * 4 + 0x18) = puVar6;
+        if (pDVar11 == pDVar3 + iVar14 * 4 + 0x1c) goto LAB_00031358;
+      }
+      do {
+        iVar12 = iVar9 + 4;
+        puVar6 = operator_new(0x10);
+        puVar7 = *(undefined4 **)(pDVar13 + iVar9);
+        uVar8 = puVar7[3];
+        uVar17 = *puVar7;
+        uVar15 = puVar7[1];
+        puVar6[2] = puVar7[2];
+        *puVar6 = uVar17;
+        *(undefined4 **)(pDVar10 + iVar9) = puVar6;
+        iVar9 = iVar9 + 8;
+        puVar6[1] = uVar15;
+        puVar6[3] = uVar8;
+        puVar6 = operator_new(0x10);
+        puVar7 = *(undefined4 **)(pDVar13 + iVar12);
+        uVar17 = puVar7[2];
+        uVar8 = puVar7[3];
+        uVar15 = puVar7[1];
+        *puVar6 = *puVar7;
+        puVar6[1] = uVar15;
+        puVar6[2] = uVar17;
+        puVar6[3] = uVar8;
+        *(undefined4 **)(pDVar10 + iVar12) = puVar6;
+      } while (pDVar11 != pDVar10 + iVar9);
+    }
+  }
+LAB_00031358:
+  if (iVar12 + -1 == 0) {
+    QList<QModelIndex>::QList_QModelIndex___free((QList<QModelIndex> *)local_2c,pDVar5);
+  }
+LAB_00031378:
+  piVar16 = *(int **)(local_2c[0] + *(int *)(local_2c[0] + 8) * 4 + 0x14);
+  local_34 = piVar16[3];
+  local_40 = *piVar16;
+  local_3c = piVar16[1];
+  local_38 = piVar16[2];
+  if (local_2c[0] != (Data *)0x0) {
+    if (iVar12 + -1 == 0) {
+      QList<QModelIndex>::QList_QModelIndex___free((QList<QModelIndex> *)local_2c,local_2c[0]);
+    }
+  }
+  if (((-1 < local_40) && (-1 < local_3c)) && (local_34 != 0)) {
+    QStandardItemModel::data(aQStack_50,iVar4);
+    QVariant::toStringList();
+    QVariant::~QVariant((QVariant *)aQStack_50);
+    if (*(int *)local_30 != 1) {
+      QList<QString>::QList_QString___detach_helper((QList<QString> *)&local_30);
+    }
+    QString::operator=((QString *)(iVar4 + 0xc),
+                       (QString *)(local_30 + *(int *)(local_30 + 8) * 4 + 0x1c));
+    if (local_30 != (Data *)0x0) {
+      if (iVar4 + -1 == 0) {
+        QList<QString>::QList_QString___free((QList<QString> *)&local_30,local_30);
+      }
+    }
+  }
+  MDialog::done(param_1);
+  return;
+}
+
+// ===== 000314b8 ConnUi::NfcApplicationSelectionDialog::NfcApplicationSelectionDialog(QStringList const&, int)
+
+/* ConnUi::NfcApplicationSelectionDialog::NfcApplicationSelectionDialog(QStringList const&, int) */
+
+NfcApplicationSelectionDialog * __thiscall
+ConnUi::NfcApplicationSelectionDialog::
+ConnUi__NfcApplicationSelectionDialog__NfcApplicationSelectionDialog
+          (NfcApplicationSelectionDialog *this,QStringList *param_1,int param_2)
+
+{
+  
+  iVar7 = 0x109b8 + 0x314e0;
+  qtTrId(local_34,"qtn_nfc_tags_selapp_tit");
+  local_38 = 0x400;
+  MDialog::MDialog((MDialog *)this,local_34);
+  iVar4 = "icon-m-service-nfc";
+  iVar9 = *(int *)@vtable for ConnUi::NfcApplicationSelectionDialog;
+  *(int *)this = iVar9 + 8;
+  *(int *)(this + 8) = iVar9 + 0x13c;
+  *(int *)(this + 0x10) = iVar9 + 0x1d8;
+  this_00 = operator_new(0x10);
+  NfcApplicationSelectionDialogPrivate::
+  ConnUi__NfcApplicationSelectionDialogPrivate__NfcApplicationSelectionDialogPrivate
+            (this_00,param_1);
+  *(NfcApplicationSelectionDialogPrivate **)(this + 0x1c) = this_00;
+  local_3c = (Data *)QString::fromAscii_helper((iVar7 + iVar4),-1);
+  MDialog::setTitleBarIconId((QString *)this);
+  pQVar2 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar2,2,0);
+  QGraphicsLayout::setContentsMargins(@dynamic_41d58,@dynamic_41d58,@dynamic_41d58,@dynamic_41d58);
+  QGraphicsLinearLayout::setSpacing(@dynamic_41d58);
+  qtTrId(&local_40,"qtn_nfc_tags_handler_nfc");
+  this_01 = operator_new(0x1c);
+  MLabel::MLabel(this_01,(QString *)&local_40,(QGraphicsItem *)0x0);
+  local_44 = QString("CommonBodyTextInverted");
+  MWidgetController::setStyleName((QString *)this_01);
+  MLabel::setWordWrap(SUB41(this_01,0));
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  iVar9 = *(int *)(this + 0x1c);
+  this_02 = operator_new(0x1c);
+  MList::MList(this_02,(QGraphicsItem *)0x0);
+  *(MList **)(iVar9 + 8) = this_02;
+  MList::setItemModel((QAbstractItemModel *)this_02);
+  pMVar6 = *(MCellCreator **)(iVar9 + 8);
+  piVar3 = operator_new(0x14);
+  iVar4 = @vtable for MAbstractCellCreator<MListItem>;
+  piVar5 = *(int **)@QString::shared_null;
+  piVar3[4] = 0;
+  piVar3[1] = -0x40800000;
+  piVar3[2] = -0x40800000;
+  iVar4 = *(int *)(iVar7 + iVar4);
+  piVar3[3] = (int)piVar5;
+  *piVar3 = iVar4 + 8;
+  piVar3[4] = (int)piVar5;
+  this_03 = operator_new(0x1c);
+  MListItem::MListItem(this_03,(QGraphicsItem *)0x0);
+  uStack_48 = 0xbf800000;
+  local_4c = 0xbf800000;
+  uVar10 = QGraphicsLayoutItem::effectiveSizeHint(this_03 + 0x10,1);
+  *(undefined8 *)(piVar3 + 1) = uVar10;
+  if (this_03 != (MListItem *)0x0) {
+    (**(code **)(*(int *)this_03 + 0x10))(this_03);
+  }
+  *piVar3 = *(int *)@vtable for ConnUi::ApplicationItemCreator + 8;
+  MList::setCellCreator(pMVar6);
+  MList::setSelectionMode(*(iVar9 + 8),1);
+  local_5c = 0xffffffff;
+  local_58 = 0xffffffff;
+  local_54 = 0;
+  local_50 = 0;
+  iVar7 = QStandardItemModel::rowCount(*(QModelIndex **)(this + 0x1c));
+  local_54 = 0;
+  local_50 = 0;
+  if (param_2 < iVar7) {
+    pQVar8 = *(QModelIndex **)(iVar9 + 8);
+    local_68 = 0xffffffff;
+    local_6c = 0xffffffff;
+    local_64 = 0;
+    local_60 = 0;
+    QStandardItemModel::index((int)auStack_7c,*(int *)(this + 0x1c),(QModelIndex *)param_2);
+    MList::selectItem(pQVar8);
+    local_60 = 0;
+    local_74 = 0;
+    local_70 = 0;
+    local_64 = 0;
+  }
+  else {
+    pQVar8 = *(QModelIndex **)(iVar9 + 8);
+    local_88 = 0xffffffff;
+    local_8c = 0xffffffff;
+    local_84 = 0;
+    local_80 = 0;
+    QStandardItemModel::index((int)auStack_9c,*(int *)(this + 0x1c),(QModelIndex *)0x0);
+    MList::selectItem(pQVar8);
+    local_80 = 0;
+    local_94 = 0;
+    local_90 = 0;
+    local_84 = 0;
+  }
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  this_04 = operator_new(0x1c);
+  MWidget::MWidget(this_04,(QGraphicsItem *)0x0);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this_04);
+  MDialog::setCentralWidget((QGraphicsWidget *)this);
+  return this;
+}
+
+// ===== 00031918 MCellCreator::~MCellCreator()
+
+/* MCellCreator::~MCellCreator() */
+
+void __thiscall MCellCreator::MCellCreator__D_MCellCreator(MCellCreator *this)
+
+{
+  *(int *)this = *(int *)(0x10570 + 0x31928 + @vtable for MCellCreator) + 8;
+  return;
+}
+
+// ===== 0003194c MAbstractCellCreator<MListItem>::cellSize() const
+
+/* MAbstractCellCreator<MListItem>::cellSize() const */
+
+undefined8 __thiscall
+MAbstractCellCreator<MListItem>::MAbstractCellCreator_MListItem___cellSize
+          (MAbstractCellCreator<MListItem> *this)
+
+{
+  return *(undefined8 *)(this + 4);
+}
+
+// ===== 0003197c QList<QModelIndex>::free(QListData::Data*)
+
+/* QList<QModelIndex>::free(QListData::Data*) */
+
+void __thiscall QList<QModelIndex>::QList_QModelIndex___free(QList<QModelIndex> *this,Data *param_1)
+
+{
+  
+  pDVar4 = param_1 + *(int *)(param_1 + 8) * 4 + 0x14;
+  pDVar2 = param_1 + *(int *)(param_1 + 0xc) * 4 + 0x14;
+  if (pDVar4 != pDVar2) {
+    pvVar1 = *(void **)(pDVar2 + -4);
+    if (pvVar1 != (void *)0x0) {
+      *((int)pvVar1 + 8) = 0;
+      *((int)pvVar1 + 0xc) = 0;
+      operator_delete(pvVar1);
+    }
+    pDVar3 = pDVar2 + -4;
+    if (pDVar4 != pDVar3) {
+      if ((int)(pDVar2 + (-4 - (int)pDVar4)) * 0x20000000 < 0) {
+        pvVar1 = *(void **)(pDVar2 + -8);
+        if (pvVar1 != (void *)0x0) {
+          *((int)pvVar1 + 8) = 0;
+          *((int)pvVar1 + 0xc) = 0;
+          operator_delete(pvVar1);
+        }
+        pDVar3 = pDVar2 + -8;
+        if (pDVar4 == pDVar3) goto LAB_00031a54;
+      }
+      do {
+        pvVar1 = *(void **)(pDVar3 + -4);
+        if (pvVar1 != (void *)0x0) {
+          *((int)pvVar1 + 8) = 0;
+          *((int)pvVar1 + 0xc) = 0;
+          operator_delete(pvVar1);
+        }
+        pvVar1 = *(void **)(pDVar3 + -8);
+        if (pvVar1 != (void *)0x0) {
+          *((int)pvVar1 + 8) = 0;
+          *((int)pvVar1 + 0xc) = 0;
+          operator_delete(pvVar1);
+        }
+        pDVar3 = pDVar3 + -8;
+      } while (pDVar4 != pDVar3);
+    }
+  }
+LAB_00031a54:
+  if (*(int *)param_1 == 0) {
+    qFree(param_1);
+    return;
+  }
+  return;
+}
+
+// ===== 00031a6c MCellCreator::~MCellCreator()
+
+/* MCellCreator::~MCellCreator() */
+
+MCellCreator * __thiscall MCellCreator::MCellCreator__D_MCellCreator(MCellCreator *this)
+
+{
+  *(int *)this = *(int *)(0x10418 + 0x31a80 + @vtable for MCellCreator) + 8;
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00031aa4 QList<QString>::append(QString const&)
+
+/* QList<QString>::append(QString const&) */
+
+void __thiscall QList<QString>::QList_QString___append(QList<QString> *this,QString *param_1)
+
+{
+  
+  piVar6 = *(int **)this;
+  if (*piVar6 == 1) {
+    local_24 = *(int **)param_1;
+    puVar12 = QListData::append();
+    *puVar12 = local_24;
+  }
+  else {
+    local_28 = 0x7fffffff;
+    iVar10 = piVar6[2];
+    pDVar2 = (Data *)QListData::detach_grow((int *)this,(int)&local_28);
+    iVar7 = *(int *)this;
+    piVar6 = piVar6 + iVar10 + 5;
+    iVar10 = local_28 * 4;
+    iVar13 = *(int *)(iVar7 + 8) + 4;
+    iVar3 = iVar7 + iVar13 * 4;
+    piVar4 = (int *)(iVar3 + 4);
+    piVar11 = piVar4 + local_28;
+    if (piVar4 != piVar11) {
+      if (piVar4 != (int *)0x0) {
+        piVar15 = (int *)*piVar6;
+        *piVar4 = (int)piVar15;
+      }
+      piVar15 = (int *)(iVar3 + 8);
+      iVar10 = 4;
+      if (piVar11 != piVar15) {
+        if (-1 < ((int)piVar11 + (-4 - (int)piVar4)) * 0x20000000) goto LAB_00031b64;
+        while( true ) {
+          if (piVar15 != (int *)0x0) {
+            piVar8 = *(int **)((int)piVar6 + iVar10);
+            *(int **)((int)piVar4 + iVar10) = piVar8;
+          }
+          piVar15 = piVar15 + 1;
+          iVar10 = iVar10 + 4;
+          if (piVar11 == piVar15) break;
+LAB_00031b64:
+          if (piVar15 != (int *)0x0) {
+            piVar8 = *(int **)((int)piVar6 + iVar10);
+            *(int **)((int)piVar4 + iVar10) = piVar8;
+          }
+          piVar15 = piVar15 + 1;
+          iVar10 = iVar10 + 4;
+        }
+      }
+      iVar7 = *(int *)this;
+      iVar10 = local_28 << 2;
+      iVar13 = *(int *)(iVar7 + 8) + 4;
+    }
+    iVar3 = iVar7 + iVar13 * 4 + local_28 * 4;
+    puVar14 = (iVar3 + 8);
+    puVar12 = (iVar7 + *(int *)(iVar7 + 0xc) * 4 + 0x14);
+    if (puVar14 != puVar12) {
+      puVar9 = ((int)piVar6 + iVar10);
+      if (puVar14 != 0x0) {
+        piVar6 = (int *)*puVar9;
+        *puVar14 = piVar6;
+      }
+      puVar5 = (iVar3 + 0xc);
+      iVar10 = 4;
+      if (puVar12 != puVar5) {
+        if (-1 < ((int)puVar12 + (-4 - (int)puVar14)) * 0x20000000) goto LAB_00031c4c;
+        while( true ) {
+          if (puVar5 != 0x0) {
+            piVar6 = *(int **)((int)puVar9 + iVar10);
+            *(int **)((int)puVar14 + iVar10) = piVar6;
+          }
+          puVar5 = puVar5 + 1;
+          iVar10 = iVar10 + 4;
+          if (puVar12 == puVar5) break;
+LAB_00031c4c:
+          if (puVar5 != 0x0) {
+            piVar6 = *(int **)((int)puVar9 + iVar10);
+            *(int **)((int)puVar14 + iVar10) = piVar6;
+          }
+          puVar5 = puVar5 + 1;
+          iVar10 = iVar10 + 4;
+        }
+      }
+    }
+    if (iVar10 + -1 == 0) {
+      QList_QString___free(this,pDVar2);
+    }
+    iVar10 = *(int *)this + *(int *)(*(int *)this + 8) * 4 + 0x14;
+    if (iVar10 + local_28 * 4 != 0) {
+      piVar6 = *(int **)param_1;
+      *(int **)(iVar10 + local_28 * 4) = piVar6;
+    }
+  }
+  return;
+}
+
+// ===== 00031d44 ConnUi::NfcApplicationSelectionDialogPrivate::NfcApplicationSelectionDialogPrivate(QStringList const&)
+
+/* ConnUi::NfcApplicationSelectionDialogPrivate::NfcApplicationSelectionDialogPrivate(QStringList
+   const&) */
+
+NfcApplicationSelectionDialogPrivate * __thiscall
+ConnUi::NfcApplicationSelectionDialogPrivate::
+ConnUi__NfcApplicationSelectionDialogPrivate__NfcApplicationSelectionDialogPrivate
+          (NfcApplicationSelectionDialogPrivate *this,QStringList *param_1)
+
+{
+  
+  iVar12 = 0x10120;
+  QStandardItemModel::QStandardItemModel((QStandardItemModel *)this,0,1,(QObject *)0x0);
+  iVar12 = iVar12 + 0x31d78;
+  piVar8 = *(int **)@QString::shared_null;
+  *(int **)(this + 0xc) = piVar8;
+  local_70 = *(Data **)param_1;
+  if (((byte)local_70[0x10] & 1) == 0) {
+    QList<QString>::QList_QString___detach_helper((QList<QString> *)&local_70);
+  }
+  iVar3 = @QListData::shared_null;
+  iVar2 = "/usr/share/applications/%1.desktop";
+  local_6c = 0;
+  local_68 = (QChar *)(local_70 + *(int *)(local_70 + 8) * 4 + 0x14);
+  local_64 = local_70 + *(int *)(local_70 + 0xc) * 4 + 0x14;
+  if (local_68 != (QChar *)local_64) {
+    pcVar6 = "NfcApplicationSelectionDialog: No desktop file provided for '%s'";
+    do {
+      pQVar4 = local_68;
+      local_30 = (Data *)QString::fromAscii_helper((iVar12 + iVar2),-1);
+      local_2c = 0x20;
+      QString::arg((QString *)&local_34,(int)&local_30,pQVar4);
+      QFileInfo::QFileInfo(aQStack_38,(QString *)&local_34);
+      iVar10 = QFileInfo::exists();
+      QFileInfo::~QFileInfo(aQStack_38);
+      if (iVar10 == 0) {
+        QString::toLocal8Bit();
+        qWarning(pcVar6,local_3c[3]);
+LAB_00031e94:
+        *(int *)local_34 = iVar10;
+      }
+      else {
+        MDesktopEntry::MDesktopEntry(aMStack_60,(QString *)&local_34);
+        MDesktopEntry::name();
+        if (*(int *)(local_40 + 8) == 0) {
+          iVar10 = 1;
+          pDVar9 = local_40;
+        }
+        else {
+          MDesktopEntry::icon();
+          iVar10 = 1 - *(uint *)(local_44 + 8);
+          if (1 < *(uint *)(local_44 + 8)) {
+            iVar10 = 0;
+          }
+          if (iVar13 + -1 == 0) {
+            QString::free(local_44);
+            pDVar9 = local_40;
+          }
+          else {
+            pDVar9 = local_40;
+          }
+        }
+        if (iVar10 != 0) {
+          MDesktopEntry::~MDesktopEntry(aMStack_60);
+          goto LAB_00031e94;
+        }
+        local_48 = *(Data **)(iVar12 + iVar3);
+        MDesktopEntry::icon();
+        QList<QString>::QList_QString___append((QList<QString> *)&local_48,(QString *)&local_4c);
+        MDesktopEntry::name();
+        QList<QString>::QList_QString___append((QList<QString> *)&local_48,(QString *)&local_50);
+        QList<QString>::QList_QString___append((QList<QString> *)&local_48,(QString *)pQVar4);
+        this_00 = operator_new(8);
+        QStandardItem::QStandardItem(this_00);
+        pcVar11 = *(code **)(*(int *)this_00 + 0xc);
+        QVariant::QVariant(aQStack_80,(QStringList *)&local_48);
+        (*pcVar11)(this_00,aQStack_80,0);
+        QVariant::~QVariant(aQStack_80);
+        local_54 = *(int **)(iVar12 + iVar3);
+        if (*local_54 == 1) {
+          puVar5 = QListData::append();
+          *puVar5 = this_00;
+        }
+        else {
+          __src = local_54 + local_54[2] + 5;
+          local_58 = 0x7fffffff;
+          piVar8 = (int *)QListData::detach_grow((int *)&local_54,(int)&local_58);
+          iVar10 = local_54[2] + 4;
+          __n = local_58 * 4;
+          if ((__src != local_54 + local_54[2] + 5) && (3 < (int)__n)) {
+            memcpy(local_54 + local_54[2] + 5,__src,__n);
+            __n = local_58 << 2;
+            iVar10 = local_54[2] + 4;
+          }
+          __dest = local_54 + iVar10 + local_58 + 2;
+          if ((__dest != (int *)((int)__src + __n)) &&
+             (uVar7 = (int)local_54 + ((local_54[3] * 4 + 0x14) - (int)__dest), 3 < (int)uVar7)) {
+            memcpy(__dest,(int *)((int)__src + __n),uVar7 & 0xfffffffc);
+          }
+          if ((iVar10 + -1 == 0) && (*piVar8 == 0)) {
+            qFree(piVar8);
+          }
+          local_54[local_58 + local_54[2] + 5] = (int)this_00;
+        }
+        QStandardItemModel::appendRow((QList *)this);
+        if (local_54 != (int *)0x0) {
+          if ((iVar10 + -1 == 0) && (*local_54 == 0)) {
+            qFree(local_54);
+          }
+        }
+        if (local_48 != (Data *)0x0) {
+          if (iVar10 + -1 == 0) {
+            QList<QString>::QList_QString___free((QList<QString> *)&local_48,local_48);
+          }
+        }
+        MDesktopEntry::~MDesktopEntry(aMStack_60);
+        *(int *)local_34 = iVar10;
+      }
+      if (iVar10 == 0) {
+        QString::free(local_34);
+      }
+      local_68 = local_68 + 4;
+    } while ((local_6c == 0) && (local_68 != (QChar *)local_64));
+  }
+  if (local_70 != (Data *)0x0) {
+    if (iVar12 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_70,local_70);
+    }
+  }
+  return this;
+}
+
+// ===== 00032384 MAbstractCellCreator<MListItem>::createCell(QModelIndex const&, MWidgetRecycler&) const
+
+/* MAbstractCellCreator<MListItem>::createCell(QModelIndex const&, MWidgetRecycler&) const */
+
+MListItem * __thiscall
+MAbstractCellCreator<MListItem>::MAbstractCellCreator_MListItem___createCell
+          (MAbstractCellCreator<MListItem> *this,QModelIndex *param_1,MWidgetRecycler *param_2)
+
+{
+  
+  pDVar2 = (Data *)QString::fromAscii_helper
+                             (*(char **)(*(int *)(64240 + 0x323a8 + @MListItem::staticMetaObject) + 4),-1);
+  this_00 = (MListItem *)MWidgetRecycler::take((QString *)param_2);
+  if (this_00 == (MListItem *)0x0) {
+    this_00 = operator_new(0x1c);
+    MListItem::MListItem(this_00,(QGraphicsItem *)0x0);
+    if (*(int *)(*(int *)(this + 0xc) + 8) != 0) {
+      MWidgetController::setViewType((QString *)this_00);
+    }
+    if (*(int *)(*(int *)(this + 0x10) + 8) != 0) {
+      (**(code **)(*(int *)this_00 + 0xac))(this_00,this + 0x10);
+    }
+  }
+  (**(code **)(*(int *)this + 0xc))(this,param_1,this_00);
+  return this_00;
+}
+
+// ===== 00032484 MAbstractCellCreator<MListItem>::~MAbstractCellCreator()
+
+/* MAbstractCellCreator<MListItem>::~MAbstractCellCreator() */
+
+MAbstractCellCreator<MListItem> * __thiscall
+MAbstractCellCreator<MListItem>::MAbstractCellCreator_MListItem___D_MAbstractCellCreator
+          (MAbstractCellCreator<MListItem> *this)
+
+{
+  
+  iVar4 = 63996 + 0x3249c;
+  piVar3 = *(int **)(this + 0x10);
+  *(int *)this = *(int *)@vtable for MAbstractCellCreator<MListItem> + 8;
+  piVar3 = *(int **)(this + 0xc);
+  *(int *)this = *(int *)@vtable for MCellCreator + 8;
+  return this;
+}
+
+// ===== 0003251c ConnUi::ApplicationItemCreator::~ApplicationItemCreator()
+
+/* ConnUi::ApplicationItemCreator::~ApplicationItemCreator() */
+
+ApplicationItemCreator * __thiscall
+ConnUi::ApplicationItemCreator::ConnUi__ApplicationItemCreator__D_ApplicationItemCreator
+          (ApplicationItemCreator *this)
+
+{
+  
+  iVar4 = 63844 + 0x32534;
+  piVar3 = *(int **)(this + 0x10);
+  *(int *)this = *(int *)@vtable for MAbstractCellCreator<MListItem> + 8;
+  piVar3 = *(int **)(this + 0xc);
+  *(int *)this = *(int *)@vtable for MCellCreator + 8;
+  return this;
+}
+
+// ===== 000325b4 MAbstractCellCreator<MListItem>::~MAbstractCellCreator()
+
+/* MAbstractCellCreator<MListItem>::~MAbstractCellCreator() */
+
+MAbstractCellCreator<MListItem> * __thiscall
+MAbstractCellCreator<MListItem>::MAbstractCellCreator_MListItem___D_MAbstractCellCreator
+          (MAbstractCellCreator<MListItem> *this)
+
+{
+  
+  iVar4 = 63692 + 0x325cc;
+  piVar3 = *(int **)(this + 0x10);
+  *(int *)this = *(int *)@vtable for MAbstractCellCreator<MListItem> + 8;
+  piVar3 = *(int **)(this + 0xc);
+  *(int *)this = *(int *)@vtable for MCellCreator + 8;
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00032654 ConnUi::ApplicationItemCreator::updateCell(QModelIndex const&, MWidget*) const
+
+/* ConnUi::ApplicationItemCreator::updateCell(QModelIndex const&, MWidget*) const */
+
+void ConnUi::ApplicationItemCreator::ConnUi__ApplicationItemCreator__updateCell
+               (QModelIndex *param_1,MWidget *param_2)
+
+{
+  
+  iVar9 = 63528 + 0x32670;
+  pQVar3 = (QString *)QMetaObject::cast(*(QObject **)@MListItem::staticMetaObject);
+  piVar7 = *(int **)(param_2 + 0xc);
+  if (piVar7 == (int *)0x0) {
+    local_68 = 0x80000000;
+    local_70[0] = piVar7;
+    iVar4 = QVariant::userType();
+    iVar8 = @QListData::shared_null;
+  }
+  else {
+    (**(code **)(*piVar7 + 0x44))(local_70,piVar7,param_2,0);
+    iVar4 = QVariant::userType();
+    iVar8 = @QListData::shared_null;
+  }
+  @QListData::shared_null = iVar8;
+  if (iVar4 == 0xb) {
+    puVar6 = QVariant::constData();
+    local_2c[0] = (Data *)*puVar6;
+    if (((byte)local_2c[0][0x10] & 1) == 0) {
+      QList<QString>::QList_QString___detach_helper((QList<QString> *)local_2c);
+    }
+  }
+  else {
+    local_50 = *(Data **)(iVar9 + iVar8);
+    iVar4 = (**(code **)(**(int **)@QVariant::handler + 0x18))
+                      (local_70,0xb,(QList<QString> *)&local_50,0);
+    if (iVar4 == 0) {
+      if (local_50 != (Data *)0x0) {
+        if (iVar4 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)&local_50,local_50);
+        }
+      }
+      local_2c[0] = *(Data **)(iVar9 + iVar8);
+    }
+    else {
+      local_2c[0] = local_50;
+      if (((byte)local_50[0x10] & 1) == 0) {
+        QList<QString>::QList_QString___detach_helper((QList<QString> *)local_2c);
+      }
+      if (local_50 != (Data *)0x0) {
+        if (iVar8 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)&local_50,local_50);
+        }
+      }
+    }
+  }
+  local_30 = QString("CommonPanelInverted");
+  MWidgetController::setStyleName(pQVar3);
+  pQVar5 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar5,1,0);
+  QGraphicsLayout::setContentsMargins(@dynamic_41d58,@dynamic_41d58,@dynamic_41d58,@dynamic_41d58);
+  QGraphicsLinearLayout::setSpacing(@dynamic_41d58);
+  if (*(int *)local_2c[0] != 1) {
+    QList<QString>::QList_QString___detach_helper((QList<QString> *)local_2c);
+  }
+  local_34 = *(Data **)(local_2c[0] + *(int *)(local_2c[0] + 8) * 4 + 0x14);
+  this = operator_new(0x1c);
+  MImageWidget::MImageWidget(this,(QGraphicsItem *)0x0);
+  QFileInfo::QFileInfo(aQStack_38,(QString *)&local_34);
+  iVar8 = QFileInfo::isRelative();
+  QFileInfo::~QFileInfo(aQStack_38);
+  if (iVar8 == 0) {
+    local_3c = iVar8;
+    QPixmap::QPixmap(aQStack_5c,(QString *)&local_34,0,&local_3c);
+    MImageWidget::setPixmap((QPixmap *)this);
+    QPixmap::~QPixmap(aQStack_5c);
+  }
+  else {
+    MImageWidget::setImage((QString *)this);
+  }
+  local_40 = QString("CommonMainIcon");
+  MWidgetController::setStyleName((QString *)this);
+  if (this != (MImageWidget *)0x0) {
+    this = this + 0x10;
+  }
+  QGraphicsLinearLayout::insertItem((int)pQVar5,(QGraphicsLayoutItem *)0xffffffff);
+  local_44 = 0x84;
+  QGraphicsLinearLayout::setAlignment(pQVar5,this);
+  if (*(int *)local_2c[0] != 1) {
+    QList<QString>::QList_QString___detach_helper((QList<QString> *)local_2c);
+  }
+  pDVar2 = local_2c[0];
+  iVar8 = *(int *)(local_2c[0] + 8);
+  this_00 = operator_new(0x1c);
+  MLabel::MLabel(this_00,(QString *)(pDVar2 + iVar8 * 4 + 0x18),(QGraphicsItem *)0x0);
+  local_48 = QString("CommonSingleTitleInverted");
+  MWidgetController::setStyleName((QString *)this_00);
+  if (this_00 != (MLabel *)0x0) {
+    this_00 = this_00 + 0x10;
+  }
+  QGraphicsLinearLayout::insertItem((int)pQVar5,(QGraphicsLayoutItem *)0xffffffff);
+  local_4c = 0x81;
+  QGraphicsLinearLayout::setAlignment(pQVar5,this_00);
+  QGraphicsLinearLayout::insertStretch((int)pQVar5,-1);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)pQVar3);
+  if (local_2c[0] != (Data *)0x0) {
+    if (iVar9 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)local_2c,local_2c[0]);
+    }
+  }
+  QVariant::~QVariant((QVariant *)local_70);
+  return;
+}
+
+// ===== 00032b60 ConnUi::ApplicationItemCreator::~ApplicationItemCreator()
+
+/* ConnUi::ApplicationItemCreator::~ApplicationItemCreator() */
+
+ApplicationItemCreator * __thiscall
+ConnUi::ApplicationItemCreator::ConnUi__ApplicationItemCreator__D_ApplicationItemCreator
+          (ApplicationItemCreator *this)
+
+{
+  
+  iVar4 = 62240 + 0x32b78;
+  piVar3 = *(int **)(this + 0x10);
+  *(int *)this = *(int *)@vtable for MAbstractCellCreator<MListItem> + 8;
+  piVar3 = *(int **)(this + 0xc);
+  *(int *)this = *(int *)@vtable for MCellCreator + 8;
+  operator_delete(this);
+  return this;
+}
+

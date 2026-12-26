@@ -1,0 +1,44 @@
+// ===== 000149e4 SettingsApplet::metaObject() const
+
+int SettingsApplet__metaObject(int param_1)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(param_1 + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = 52500 + 0x149fc + &SettingsApplet::staticMetaObject;
+  }
+  return iVar1;
+}
+
+// ===== 00014a24 SettingsApplet::qt_metacall(QMetaObject::Call, int, void**)
+
+void SettingsApplet__qt_metacall(void)
+
+{
+  QObject::qt_metacall();
+  return;
+}
+
+// ===== 00014a38 SettingsApplet::qt_metacast(char const*)
+
+char * SettingsApplet__qt_metacast(char *param_1,char *param_2)
+
+{
+  
+  iVar3 = 52408 + 0x14a58;
+  if (param_2 == 0x0) {
+    return 0x0;
+  }
+  iVar1 = strcmp(param_2,"SettingsApplet");
+  if (iVar1 == 0) {
+    return param_1;
+  }
+  iVar1 = strcmp(param_2,"DcpAppletIf");
+  if ((iVar1 == 0) || (iVar3 = strcmp(param_2,"com.nokia.m.core.DcpAppletIf/1.0"), iVar3 == 0)) {
+    return param_1 + 8;
+  }
+  pcVar2 = QObject::qt_metacast(param_1);
+  return pcVar2;
+}
+

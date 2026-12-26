@@ -1,0 +1,86 @@
+// ===== 4e0bd584 ConnUi::ConnectionWatcherPrivate::metaObject() const
+
+/* ConnUi::ConnectionWatcherPrivate::metaObject() const */
+
+int __thiscall
+ConnUi::ConnectionWatcherPrivate::ConnUi__ConnectionWatcherPrivate__metaObject
+          (ConnectionWatcherPrivate *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x12ad4 + 0x4e0bd59c + @ConnUi::ConnectionWatcherPrivate::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e0bd5c4 ConnUi::ConnectionWatcherPrivate::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::ConnectionWatcherPrivate::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::ConnectionWatcherPrivate::ConnUi__ConnectionWatcherPrivate__qt_metacall
+          (ConnectionWatcherPrivate *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -5;
+      ConnUi__ConnectionWatcherPrivate__sendStateRequest(this);
+      break;
+    case 1:
+      iVar1 = iVar1 + -5;
+      ConnUi__ConnectionWatcherPrivate__serviceOwnerChanged
+                (this,*(QString **)(param_4 + 4),*(QString **)(param_4 + 8),
+                 *(QString **)(param_4 + 0xc));
+      break;
+    case 2:
+      iVar1 = iVar1 + -5;
+      ConnUi__ConnectionWatcherPrivate__signalReceived
+                (this,*(QString **)(param_4 + 4),*(QString **)(param_4 + 8),
+                 *(QList **)(param_4 + 0xc));
+      break;
+    case 3:
+      iVar1 = iVar1 + -5;
+      ConnUi__ConnectionWatcherPrivate__callReply
+                (this,*(QString **)(param_4 + 4),*(QList **)(param_4 + 8),
+                 *(QString **)(param_4 + 0xc));
+      break;
+    case 4:
+      ConnUi__ConnectionWatcherPrivate__stateSignal
+                (this,*(QString **)(param_4 + 4),**(uint **)(param_4 + 8),
+                 *(QString **)(param_4 + 0xc),*(QString **)(param_4 + 0x10),
+                 **(uint **)(param_4 + 0x14),*(QByteArray **)(param_4 + 0x18),
+                 *(QString **)(param_4 + 0x1c),**(uint **)(param_4 + 0x20));
+    default:
+      iVar1 = iVar1 + -5;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 4e0bd6cc ConnUi::ConnectionWatcherPrivate::qt_metacast(char const*)
+
+/* ConnUi::ConnectionWatcherPrivate::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::ConnectionWatcherPrivate::ConnUi__ConnectionWatcherPrivate__qt_metacast
+          (ConnectionWatcherPrivate *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x1298c + 0x4e0bd6e4 + "ConnUi::ConnectionWatcherPrivate"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e0d0b1c)(this,param_1);
+  return;
+}
+

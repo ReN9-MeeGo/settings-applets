@@ -1,0 +1,286 @@
+// ===== 4e1b6254 ConnUi::HeaderPanel::text() const
+
+/* ConnUi::HeaderPanel::text() const */
+
+HeaderPanel * __thiscall ConnUi::HeaderPanel::ConnUi__HeaderPanel__text(HeaderPanel *this)
+
+{
+  MLabel::text();
+  return this;
+}
+
+// ===== 4e1b6274 ConnUi::HeaderPanel::setText(QString const&)
+
+/* ConnUi::HeaderPanel::setText(QString const&) */
+
+void ConnUi::HeaderPanel::ConnUi__HeaderPanel__setText(QString *param_1)
+
+{
+  MLabel::setText((QString *)**(undefined4 **)(param_1 + 0x1c));
+  return;
+}
+
+// ===== 4e1b6290 non-virtual thunk to ConnUi::HeaderPanel::~HeaderPanel()
+
+/* non-virtual thunk to ConnUi::HeaderPanel::~HeaderPanel() */
+
+void __thiscall
+ConnUi::HeaderPanel::non_virtual_thunk_to_ConnUi__HeaderPanel__D_HeaderPanel(HeaderPanel *this)
+
+{
+  ConnUi__HeaderPanel__D_HeaderPanel(this + -0x10);
+  return;
+}
+
+// ===== 4e1b6298 non-virtual thunk to ConnUi::HeaderPanel::~HeaderPanel()
+
+/* non-virtual thunk to ConnUi::HeaderPanel::~HeaderPanel() */
+
+void __thiscall
+ConnUi::HeaderPanel::non_virtual_thunk_to_ConnUi__HeaderPanel__D_HeaderPanel(HeaderPanel *this)
+
+{
+  ConnUi__HeaderPanel__D_HeaderPanel(this + -8);
+  return;
+}
+
+// ===== 4e1b62a0 ConnUi::HeaderPanel::~HeaderPanel()
+
+/* ConnUi::HeaderPanel::~HeaderPanel() */
+
+HeaderPanel * __thiscall ConnUi::HeaderPanel::ConnUi__HeaderPanel__D_HeaderPanel(HeaderPanel *this)
+
+{
+  
+  iVar1 = *(int *)(0x1a54c + 0x4e1b62bc + @vtable for ConnUi::HeaderPanel);
+  *(int *)(this + 0x10) = iVar1 + 0x1bc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x120;
+  operator_delete(*(void **)(this + 0x1c));
+  MWidgetController::~MWidgetController((MWidgetController *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4e1b62fc non-virtual thunk to ConnUi::HeaderPanel::~HeaderPanel()
+
+/* non-virtual thunk to ConnUi::HeaderPanel::~HeaderPanel() */
+
+void __thiscall
+ConnUi::HeaderPanel::non_virtual_thunk_to_ConnUi__HeaderPanel__D_HeaderPanel(HeaderPanel *this)
+
+{
+  ConnUi__HeaderPanel__D_HeaderPanel(this + -0x10);
+  return;
+}
+
+// ===== 4e1b6304 non-virtual thunk to ConnUi::HeaderPanel::~HeaderPanel()
+
+/* non-virtual thunk to ConnUi::HeaderPanel::~HeaderPanel() */
+
+void __thiscall
+ConnUi::HeaderPanel::non_virtual_thunk_to_ConnUi__HeaderPanel__D_HeaderPanel(HeaderPanel *this)
+
+{
+  ConnUi__HeaderPanel__D_HeaderPanel(this + -8);
+  return;
+}
+
+// ===== 4e1b630c ConnUi::HeaderPanel::~HeaderPanel()
+
+/* ConnUi::HeaderPanel::~HeaderPanel() */
+
+HeaderPanel * __thiscall ConnUi::HeaderPanel::ConnUi__HeaderPanel__D_HeaderPanel(HeaderPanel *this)
+
+{
+  
+  iVar1 = *(int *)(0x1a4e0 + 0x4e1b6328 + @vtable for ConnUi::HeaderPanel);
+  *(int *)(this + 0x10) = iVar1 + 0x1bc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x120;
+  operator_delete(*(void **)(this + 0x1c));
+  MWidgetController::~MWidgetController((MWidgetController *)this);
+  return this;
+}
+
+// ===== 4e1b6360 ConnUi::HeaderPanel::~HeaderPanel()
+
+/* ConnUi::HeaderPanel::~HeaderPanel() */
+
+HeaderPanel * __thiscall ConnUi::HeaderPanel::ConnUi__HeaderPanel__D_HeaderPanel(HeaderPanel *this)
+
+{
+  
+  iVar1 = *(int *)(0x1a48c + 0x4e1b637c + @vtable for ConnUi::HeaderPanel);
+  *(int *)(this + 0x10) = iVar1 + 0x1bc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x120;
+  operator_delete(*(void **)(this + 0x1c));
+  MWidgetController::~MWidgetController((MWidgetController *)this);
+  return this;
+}
+
+// ===== 4e1b63b4 FUN_4e1b63b4
+
+undefined4 * FUN_4e1b63b4(undefined4 *param_1,int param_2)
+
+{
+  
+  param_1[2] = param_2;
+  pQVar2 = operator_new(8);
+  if (param_2 == 0) {
+    param_2 = 0;
+  }
+  else {
+    param_2 = param_2 + 0x10;
+  }
+  iVar5 = 0x1a414 + 0x4e1b63f4;
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar2,2,param_2);
+  QGraphicsLayout::setContentsMargins(@dynamic_4e1d06c8,@dynamic_4e1d06c8,@dynamic_4e1d06c8,@dynamic_4e1d06c8);
+  QGraphicsLinearLayout::setSpacing(@dynamic_4e1d06c8);
+  local_24[0] = QString("");
+  this = operator_new(0x1c);
+  MLabel::MLabel(this,(QString *)local_24,(QGraphicsItem *)0x0);
+  *param_1 = this;
+  MLabel::setTextElide(SUB41(*param_1,0));
+  pQVar6 = (QString *)*param_1;
+  pDVar3 = QString("CommonHeader");
+  MWidgetController::setStyleName(pQVar6);
+  pQVar6 = operator_new(0x1c);
+  MSeparator::MSeparator((MSeparator *)pQVar6,0,1);
+  iVar4 = "CommonHeaderDivider";
+  param_1[1] = pQVar6;
+  pDVar3 = (Data *)QString::fromAscii_helper((iVar5 + iVar4),-1);
+  MWidgetController::setStyleName(pQVar6);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  return param_1;
+}
+
+// ===== 4e1b6580 ConnUi::HeaderPanel::HeaderPanel(QString const&, QGraphicsItem*)
+
+/* ConnUi::HeaderPanel::HeaderPanel(QString const&, QGraphicsItem*) */
+
+HeaderPanel * __thiscall
+ConnUi::HeaderPanel::ConnUi__HeaderPanel__HeaderPanel
+          (HeaderPanel *this,QString *param_1,QGraphicsItem *param_2)
+
+{
+  
+  iVar3 = 0x1a268 + 0x4e1b65a0;
+  MWidgetController::MWidgetController((MWidgetController *)this,param_2);
+  iVar3 = *(int *)@vtable for ConnUi::HeaderPanel;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x120;
+  *(int *)(this + 0x10) = iVar3 + 0x1bc;
+  puVar1 = operator_new(0xc);
+  FUN_4e1b63b4(puVar1,this);
+  pQVar2 = (QString *)*puVar1;
+  *(undefined4 **)(this + 0x1c) = puVar1;
+  MLabel::setText(pQVar2);
+  return this;
+}
+
+// ===== 4e1b65f4 ConnUi::HeaderPanel::HeaderPanel(QString const&, QGraphicsItem*)
+
+/* ConnUi::HeaderPanel::HeaderPanel(QString const&, QGraphicsItem*) */
+
+HeaderPanel * __thiscall
+ConnUi::HeaderPanel::ConnUi__HeaderPanel__HeaderPanel
+          (HeaderPanel *this,QString *param_1,QGraphicsItem *param_2)
+
+{
+  
+  iVar3 = 0x1a1f4 + 0x4e1b6614;
+  MWidgetController::MWidgetController((MWidgetController *)this,param_2);
+  iVar3 = *(int *)@vtable for ConnUi::HeaderPanel;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x120;
+  *(int *)(this + 0x10) = iVar3 + 0x1bc;
+  puVar1 = operator_new(0xc);
+  FUN_4e1b63b4(puVar1,this);
+  pQVar2 = (QString *)*puVar1;
+  *(undefined4 **)(this + 0x1c) = puVar1;
+  MLabel::setText(pQVar2);
+  return this;
+}
+
+// ===== 4e1b6668 ConnUi::HeaderPanel::HeaderPanel(QGraphicsItem*)
+
+/* ConnUi::HeaderPanel::HeaderPanel(QGraphicsItem*) */
+
+HeaderPanel * __thiscall
+ConnUi::HeaderPanel::ConnUi__HeaderPanel__HeaderPanel(HeaderPanel *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar2 = 0x1a188 + 0x4e1b6680;
+  MWidgetController::MWidgetController((MWidgetController *)this,param_1);
+  iVar2 = *(int *)@vtable for ConnUi::HeaderPanel;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 0x10) = iVar2 + 0x1bc;
+  *(int *)(this + 8) = iVar2 + 0x120;
+  pvVar1 = operator_new(0xc);
+  FUN_4e1b63b4(pvVar1,this);
+  *(void **)(this + 0x1c) = pvVar1;
+  return this;
+}
+
+// ===== 4e1b66c8 ConnUi::HeaderPanel::HeaderPanel(QGraphicsItem*)
+
+/* ConnUi::HeaderPanel::HeaderPanel(QGraphicsItem*) */
+
+HeaderPanel * __thiscall
+ConnUi::HeaderPanel::ConnUi__HeaderPanel__HeaderPanel(HeaderPanel *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar2 = 0x1a128 + 0x4e1b66e0;
+  MWidgetController::MWidgetController((MWidgetController *)this,param_1);
+  iVar2 = *(int *)@vtable for ConnUi::HeaderPanel;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 0x10) = iVar2 + 0x1bc;
+  *(int *)(this + 8) = iVar2 + 0x120;
+  pvVar1 = operator_new(0xc);
+  FUN_4e1b63b4(pvVar1,this);
+  *(void **)(this + 0x1c) = pvVar1;
+  return this;
+}
+
+// ===== 4e1b6728 FUN_4e1b6728
+
+undefined4 * FUN_4e1b6728(undefined4 *param_1,int param_2)
+
+{
+  
+  param_1[2] = param_2;
+  pQVar2 = operator_new(8);
+  if (param_2 == 0) {
+    param_2 = 0;
+  }
+  else {
+    param_2 = param_2 + 0x10;
+  }
+  iVar5 = 0x1a0a0 + 0x4e1b6768;
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar2,2,param_2);
+  QGraphicsLayout::setContentsMargins(@dynamic_4e1d06c8,@dynamic_4e1d06c8,@dynamic_4e1d06c8,@dynamic_4e1d06c8);
+  QGraphicsLinearLayout::setSpacing(@dynamic_4e1d06c8);
+  local_24[0] = QString("");
+  this = operator_new(0x1c);
+  MLabel::MLabel(this,(QString *)local_24,(QGraphicsItem *)0x0);
+  *param_1 = this;
+  MLabel::setTextElide(SUB41(*param_1,0));
+  pQVar6 = (QString *)*param_1;
+  pDVar3 = QString("CommonHeader");
+  MWidgetController::setStyleName(pQVar6);
+  pQVar6 = operator_new(0x1c);
+  MSeparator::MSeparator((MSeparator *)pQVar6,0,1);
+  iVar4 = "CommonHeaderDivider";
+  param_1[1] = pQVar6;
+  pDVar3 = (Data *)QString::fromAscii_helper((iVar5 + iVar4),-1);
+  MWidgetController::setStyleName(pQVar6);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  QGraphicsLinearLayout::insertItem((int)pQVar2,(QGraphicsLayoutItem *)0xffffffff);
+  return param_1;
+}
+

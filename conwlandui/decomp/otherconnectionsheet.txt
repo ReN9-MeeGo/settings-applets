@@ -1,0 +1,356 @@
+// ===== 00042770 ConnUi::OtherConnectionSheetPrivate::metaObject() const
+
+/* ConnUi::OtherConnectionSheetPrivate::metaObject() const */
+
+int __thiscall
+ConnUi::OtherConnectionSheetPrivate::ConnUi__OtherConnectionSheetPrivate__metaObject
+          (OtherConnectionSheetPrivate *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x21318 + 0x42788 + @ConnUi::OtherConnectionSheetPrivate::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 000427b0 ConnUi::OtherConnectionSheet::ssid()
+
+/* ConnUi::OtherConnectionSheet::ssid() */
+
+OtherConnectionSheet * __thiscall
+ConnUi::OtherConnectionSheet::ConnUi__OtherConnectionSheet__ssid(OtherConnectionSheet *this)
+
+{
+  MTextEdit::text();
+  return this;
+}
+
+// ===== 000427d0 ConnUi::OtherConnectionSheetPrivate::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::OtherConnectionSheetPrivate::qt_metacall(QMetaObject::Call, int, void**) */
+
+int ConnUi::OtherConnectionSheetPrivate::ConnUi__OtherConnectionSheetPrivate__qt_metacall
+              (int param_1,int param_2)
+
+{
+  
+  iVar2 = QObject::qt_metacall();
+  if ((-1 < iVar2) && (param_2 == 0)) {
+    if (iVar2 == 0) {
+      uVar4 = *(param_1 + 8);
+      MTextEdit::text();
+      ConnUi::SimpleSheet::setAcceptEnabled(SUB41(uVar4,0));
+    }
+    iVar2 = iVar2 + -1;
+  }
+  return iVar2;
+}
+
+// ===== 00042864 ConnUi::OtherConnectionSheetPrivate::qt_metacast(char const*)
+
+/* ConnUi::OtherConnectionSheetPrivate::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::OtherConnectionSheetPrivate::ConnUi__OtherConnectionSheetPrivate__qt_metacast
+          (OtherConnectionSheetPrivate *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x21224 + 0x4287c + "ConnUi::OtherConnectionSheetPrivate"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00064178)(this,param_1);
+  return;
+}
+
+// ===== 000428b0 ConnUi::OtherConnectionSheet::done(bool)
+
+/* ConnUi::OtherConnectionSheet::done(bool) */
+
+void __thiscall
+ConnUi::OtherConnectionSheet::ConnUi__OtherConnectionSheet__done
+          (OtherConnectionSheet *this,bool param_1)
+
+{
+  
+  if ((param_1) && (iVar1 = SSIDTextEdit::ConnUi__SSIDTextEdit__validateKey(), iVar1 == 0)) {
+    QGraphicsItem::setFocus(*(int *)(*(int *)(this + 0x24) + 0xc) + 8,7);
+    return;
+  }
+  ConnUi::SimpleSheet::done(SUB41(this,0));
+  return;
+}
+
+// ===== 00042900 non-virtual thunk to ConnUi::OtherConnectionSheet::~OtherConnectionSheet()
+
+/* non-virtual thunk to ConnUi::OtherConnectionSheet::~OtherConnectionSheet() */
+
+void __thiscall
+ConnUi::OtherConnectionSheet::
+non_virtual_thunk_to_ConnUi__OtherConnectionSheet__D_OtherConnectionSheet
+          (OtherConnectionSheet *this)
+
+{
+  ConnUi__OtherConnectionSheet__D_OtherConnectionSheet(this + -0x10);
+  return;
+}
+
+// ===== 00042908 non-virtual thunk to ConnUi::OtherConnectionSheet::~OtherConnectionSheet()
+
+/* non-virtual thunk to ConnUi::OtherConnectionSheet::~OtherConnectionSheet() */
+
+void __thiscall
+ConnUi::OtherConnectionSheet::
+non_virtual_thunk_to_ConnUi__OtherConnectionSheet__D_OtherConnectionSheet
+          (OtherConnectionSheet *this)
+
+{
+  ConnUi__OtherConnectionSheet__D_OtherConnectionSheet(this + -8);
+  return;
+}
+
+// ===== 00042910 ConnUi::OtherConnectionSheet::~OtherConnectionSheet()
+
+/* ConnUi::OtherConnectionSheet::~OtherConnectionSheet() */
+
+OtherConnectionSheet * __thiscall
+ConnUi::OtherConnectionSheet::ConnUi__OtherConnectionSheet__D_OtherConnectionSheet
+          (OtherConnectionSheet *this)
+
+{
+  
+  iVar1 = *(int *)(0x21178 + 0x42928 + @vtable for ConnUi::OtherConnectionSheet);
+  *(int *)(this + 0x10) = iVar1 + 0x1e0;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x144;
+  EasyWlanSheet::ConnUi__EasyWlanSheet__D_EasyWlanSheet((EasyWlanSheet *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00042960 non-virtual thunk to ConnUi::OtherConnectionSheet::~OtherConnectionSheet()
+
+/* non-virtual thunk to ConnUi::OtherConnectionSheet::~OtherConnectionSheet() */
+
+void __thiscall
+ConnUi::OtherConnectionSheet::
+non_virtual_thunk_to_ConnUi__OtherConnectionSheet__D_OtherConnectionSheet
+          (OtherConnectionSheet *this)
+
+{
+  ConnUi__OtherConnectionSheet__D_OtherConnectionSheet(this + -0x10);
+  return;
+}
+
+// ===== 00042968 non-virtual thunk to ConnUi::OtherConnectionSheet::~OtherConnectionSheet()
+
+/* non-virtual thunk to ConnUi::OtherConnectionSheet::~OtherConnectionSheet() */
+
+void __thiscall
+ConnUi::OtherConnectionSheet::
+non_virtual_thunk_to_ConnUi__OtherConnectionSheet__D_OtherConnectionSheet
+          (OtherConnectionSheet *this)
+
+{
+  ConnUi__OtherConnectionSheet__D_OtherConnectionSheet(this + -8);
+  return;
+}
+
+// ===== 00042970 ConnUi::OtherConnectionSheet::~OtherConnectionSheet()
+
+/* ConnUi::OtherConnectionSheet::~OtherConnectionSheet() */
+
+OtherConnectionSheet * __thiscall
+ConnUi::OtherConnectionSheet::ConnUi__OtherConnectionSheet__D_OtherConnectionSheet
+          (OtherConnectionSheet *this)
+
+{
+  
+  iVar1 = *(int *)(0x21118 + 0x42988 + @vtable for ConnUi::OtherConnectionSheet);
+  *(int *)(this + 0x10) = iVar1 + 0x1e0;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x144;
+  EasyWlanSheet::ConnUi__EasyWlanSheet__D_EasyWlanSheet((EasyWlanSheet *)this);
+  return this;
+}
+
+// ===== 000429b8 ConnUi::OtherConnectionSheet::~OtherConnectionSheet()
+
+/* ConnUi::OtherConnectionSheet::~OtherConnectionSheet() */
+
+OtherConnectionSheet * __thiscall
+ConnUi::OtherConnectionSheet::ConnUi__OtherConnectionSheet__D_OtherConnectionSheet
+          (OtherConnectionSheet *this)
+
+{
+  
+  iVar1 = *(int *)(0x210d0 + 0x429d0 + @vtable for ConnUi::OtherConnectionSheet);
+  *(int *)(this + 0x10) = iVar1 + 0x1e0;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x144;
+  EasyWlanSheet::ConnUi__EasyWlanSheet__D_EasyWlanSheet((EasyWlanSheet *)this);
+  return this;
+}
+
+// ===== 00042a00 ConnUi::OtherConnectionSheet::configurationWidgets()
+
+/* ConnUi::OtherConnectionSheet::configurationWidgets() */
+
+void ConnUi::OtherConnectionSheet::ConnUi__OtherConnectionSheet__configurationWidgets(void)
+
+{
+  
+  iVar7 = 0x21084 + 0x42a1c;
+  piVar2 = *(int **)@QListData::shared_null;
+  *in_r0 = (int)piVar2;
+  qtTrId(local_24,"qtn_conn_ssid");
+  this = operator_new(0x20);
+  ConnUi::SimpleFrame::SimpleFrame(this,(QString *)local_24,(MWidget *)0x0);
+  this_00 = operator_new(0x1c);
+  SSIDTextEdit::ConnUi__SSIDTextEdit__SSIDTextEdit(this_00,(MWidget *)this);
+  iVar5 = "CommonSingleInputFieldLabeled";
+  *(SSIDTextEdit **)(*(int *)(in_r1 + 0x24) + 0xc) = this_00;
+  local_28 = (Data *)QString::fromAscii_helper((iVar7 + iVar5),-1);
+  MWidgetController::setStyleName((QString *)this_00);
+  ConnUi::SimpleFrame::setContent((MWidget *)this);
+  connect(*(*(int *)(in_r1 + 0x24) + 0xc),"2textChanged()",
+                   *(int *)(in_r1 + 0x24),"1ssidChanged()",0);
+  connect(*(*(int *)(in_r1 + 0x24) + 0xc),"2returnPressed()");
+  piVar2 = (int *)*in_r0;
+  if (*piVar2 == 1) {
+    puVar4 = QListData::append();
+    *puVar4 = this;
+  }
+  else {
+    local_2c = 0x7fffffff;
+    iVar5 = piVar2[2];
+    piVar3 = (int *)QListData::detach_grow(in_r0,(int)&local_2c);
+    iVar7 = *in_r0;
+    piVar2 = piVar2 + iVar5 + 5;
+    __n = local_2c * 4;
+    iVar5 = *(int *)(iVar7 + 8) + 4;
+    __dest = (int *)(iVar7 + iVar5 * 4 + 4);
+    if ((piVar2 != __dest) && (3 < (int)__n)) {
+      memcpy(__dest,piVar2,__n);
+      iVar7 = *in_r0;
+      __n = local_2c << 2;
+      iVar5 = *(int *)(iVar7 + 8) + 4;
+    }
+    __dest_00 = (void *)(iVar7 + iVar5 * 4 + local_2c * 4 + 8);
+    if ((__dest_00 != (void *)((int)piVar2 + __n)) &&
+       (uVar6 = (iVar7 + *(int *)(iVar7 + 0xc) * 4 + 0x14) - (int)__dest_00, 3 < (int)uVar6)) {
+      memcpy(__dest_00,(void *)((int)piVar2 + __n),uVar6 & 0xfffffffc);
+    }
+    if ((iVar7 + -1 == 0) && (*piVar3 == 0)) {
+      qFree(piVar3);
+    }
+    *(SimpleFrame **)(*in_r0 + local_2c * 4 + *(int *)(*in_r0 + 8) * 4 + 0x14) = this;
+  }
+  return;
+}
+
+// ===== 00042c9c ConnUi::OtherConnectionSheet::OtherConnectionSheet()
+
+/* ConnUi::OtherConnectionSheet::OtherConnectionSheet() */
+
+OtherConnectionSheet * __thiscall
+ConnUi::OtherConnectionSheet::ConnUi__OtherConnectionSheet__OtherConnectionSheet
+          (OtherConnectionSheet *this)
+
+{
+  
+  iVar5 = 0x20de8 + 0x42cb8;
+  local_1c = QString("");
+  EasyWlanSheet::ConnUi__EasyWlanSheet__EasyWlanSheet((EasyWlanSheet *)this,(QString *)&local_1c);
+  iVar4 = *(int *)@vtable for ConnUi::OtherConnectionSheet;
+  *(int *)(this + 0x10) = iVar4 + 0x1e0;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 8) = iVar4 + 0x144;
+  this_00 = operator_new(0x10);
+  QObject::QObject(this_00,(QObject *)this);
+  iVar2 = "qtn_conn_sic_other_title";
+  iVar4 = @vtable for ConnUi::OtherConnectionSheetPrivate;
+  *(QObject **)(this + 0x24) = this_00;
+  iVar4 = *(int *)(iVar5 + iVar4);
+  *(OtherConnectionSheet **)(this_00 + 8) = this;
+  *(int *)this_00 = iVar4 + 8;
+  qtTrId(&local_20,iVar5 + iVar2);
+  ConnUi::SimpleSheet::setTitle((QString *)this);
+  pDVar3 = QString("Inverted");
+  MWidgetController::setStyleName((QString *)this);
+  EasyWlanSheet::ConnUi__EasyWlanSheet__createContent((EasyWlanSheet *)this);
+  ConnUi::SimpleSheet::setAcceptEnabled(SUB41(this,0));
+  return this;
+}
+
+// ===== 00042e14 ConnUi::OtherConnectionSheet::OtherConnectionSheet()
+
+/* ConnUi::OtherConnectionSheet::OtherConnectionSheet() */
+
+OtherConnectionSheet * __thiscall
+ConnUi::OtherConnectionSheet::ConnUi__OtherConnectionSheet__OtherConnectionSheet
+          (OtherConnectionSheet *this)
+
+{
+  
+  iVar5 = 0x20c70 + 0x42e30;
+  local_1c = QString("");
+  EasyWlanSheet::ConnUi__EasyWlanSheet__EasyWlanSheet((EasyWlanSheet *)this,(QString *)&local_1c);
+  iVar4 = *(int *)@vtable for ConnUi::OtherConnectionSheet;
+  *(int *)(this + 0x10) = iVar4 + 0x1e0;
+  *(int *)this = iVar4 + 8;
+  *(int *)(this + 8) = iVar4 + 0x144;
+  this_00 = operator_new(0x10);
+  QObject::QObject(this_00,(QObject *)this);
+  iVar2 = "qtn_conn_sic_other_title";
+  iVar4 = @vtable for ConnUi::OtherConnectionSheetPrivate;
+  *(QObject **)(this + 0x24) = this_00;
+  iVar4 = *(int *)(iVar5 + iVar4);
+  *(OtherConnectionSheet **)(this_00 + 8) = this;
+  *(int *)this_00 = iVar4 + 8;
+  qtTrId(&local_20,iVar5 + iVar2);
+  ConnUi::SimpleSheet::setTitle((QString *)this);
+  pDVar3 = QString("Inverted");
+  MWidgetController::setStyleName((QString *)this);
+  EasyWlanSheet::ConnUi__EasyWlanSheet__createContent((EasyWlanSheet *)this);
+  ConnUi::SimpleSheet::setAcceptEnabled(SUB41(this,0));
+  return this;
+}
+
+// ===== 00042f8c ConnUi::OtherConnectionSheetPrivate::~OtherConnectionSheetPrivate()
+
+/* ConnUi::OtherConnectionSheetPrivate::~OtherConnectionSheetPrivate() */
+
+OtherConnectionSheetPrivate * __thiscall
+ConnUi::OtherConnectionSheetPrivate::
+ConnUi__OtherConnectionSheetPrivate__D_OtherConnectionSheetPrivate
+          (OtherConnectionSheetPrivate *this)
+
+{
+  *(int *)this = *(int *)(0x20b00 + 0x42fa0 + @vtable for ConnUi::OtherConnectionSheetPrivate) + 8;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 00042fc4 ConnUi::OtherConnectionSheetPrivate::~OtherConnectionSheetPrivate()
+
+/* ConnUi::OtherConnectionSheetPrivate::~OtherConnectionSheetPrivate() */
+
+OtherConnectionSheetPrivate * __thiscall
+ConnUi::OtherConnectionSheetPrivate::
+ConnUi__OtherConnectionSheetPrivate__D_OtherConnectionSheetPrivate
+          (OtherConnectionSheetPrivate *this)
+
+{
+  *(int *)this = *(int *)(0x20ac8 + 0x42fd8 + @vtable for ConnUi::OtherConnectionSheetPrivate) + 8;
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+

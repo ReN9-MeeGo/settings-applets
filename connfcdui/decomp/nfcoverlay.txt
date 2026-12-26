@@ -1,0 +1,687 @@
+// ===== 00027af8 ConnUi::IndicationItem::visibilityFactor() const
+
+/* ConnUi::IndicationItem::visibilityFactor() const */
+
+undefined4 __thiscall
+ConnUi::IndicationItem::ConnUi__IndicationItem__visibilityFactor(IndicationItem *this)
+
+{
+  return *(this + 0x18);
+}
+
+// ===== 00027b10 ConnUi::NfcOverlay::hideIndication()
+
+/* ConnUi::NfcOverlay::hideIndication() */
+
+void __thiscall ConnUi::NfcOverlay::ConnUi__NfcOverlay__hideIndication(NfcOverlay *this)
+
+{
+  
+  iVar3 = 0x1a364 + 0x27b34;
+  QTimer::stop();
+  if (*(*(int *)(this + 0x18) + 0x10) != '\0') {
+    if (*(int *)(*(int *)(this + 0x18) + 0x14) != 0) {
+      QVariantAnimation::endValue();
+      fVar5 = (float)QVariant::toFloat((bool *)aQStack_38);
+      QVariant::~QVariant(aQStack_38);
+      if (fVar5 <= 0.0) {
+        return;
+      }
+      if (*(int **)(*(int *)(this + 0x18) + 0x14) != (int *)0x0) {
+        (**(code **)(**(int **)(*(int *)(this + 0x18) + 0x14) + 0x10))();
+      }
+    }
+    QByteArray::QByteArray((QByteArray *)&local_24,"visibilityFactor");
+    this_00 = operator_new(8);
+    QPropertyAnimation::QPropertyAnimation
+              (this_00,*(QObject **)(*(int *)(this + 0x18) + 0xc),(QByteArray *)&local_24,
+               (QObject *)0x0);
+    *(QPropertyAnimation **)(*(int *)(this + 0x18) + 0x14) = this_00;
+    QVariantAnimation::setDuration(*(int *)(*(int *)(this + 0x18) + 0x14));
+    pQVar4 = *(QVariant **)(*(int *)(this + 0x18) + 0x14);
+    QVariant::QVariant(aQStack_48,0x9999999a);
+    QVariantAnimation::setEndValue(pQVar4);
+    QVariant::~QVariant(aQStack_48);
+    QAbstractAnimation::start(*(*(int *)(this + 0x18) + 0x14),0);
+    connect(*(*(int *)(this + 0x18) + 0x14),"2finished()",
+                     *(int *)(this + 0x18),"1hide()",0);
+  }
+  return;
+}
+
+// ===== 00027ca0 non-virtual thunk to ConnUi::NfcOverlay::~NfcOverlay()
+
+/* non-virtual thunk to ConnUi::NfcOverlay::~NfcOverlay() */
+
+void __thiscall
+ConnUi::NfcOverlay::non_virtual_thunk_to_ConnUi__NfcOverlay__D_NfcOverlay(NfcOverlay *this)
+
+{
+  ConnUi__NfcOverlay__D_NfcOverlay(this + -8);
+  return;
+}
+
+// ===== 00027ca8 ConnUi::NfcOverlay::~NfcOverlay()
+
+/* ConnUi::NfcOverlay::~NfcOverlay() */
+
+NfcOverlay * __thiscall ConnUi::NfcOverlay::ConnUi__NfcOverlay__D_NfcOverlay(NfcOverlay *this)
+
+{
+  
+  iVar1 = *(int *)(0x1a1d8 + 0x27cc0 + @vtable for ConnUi::NfcOverlay);
+  *(int *)(this + 8) = iVar1 + 0x108;
+  *(int *)this = iVar1 + 8;
+  MWindow::~MWindow((MWindow *)this);
+  return this;
+}
+
+// ===== 00027ce8 ConnUi::NfcOverlay::~NfcOverlay()
+
+/* ConnUi::NfcOverlay::~NfcOverlay() */
+
+NfcOverlay * __thiscall ConnUi::NfcOverlay::ConnUi__NfcOverlay__D_NfcOverlay(NfcOverlay *this)
+
+{
+  
+  iVar1 = *(int *)(0x1a198 + 0x27d00 + @vtable for ConnUi::NfcOverlay);
+  *(int *)(this + 8) = iVar1 + 0x108;
+  *(int *)this = iVar1 + 8;
+  MWindow::~MWindow((MWindow *)this);
+  return this;
+}
+
+// ===== 00027d28 non-virtual thunk to ConnUi::NfcOverlay::~NfcOverlay()
+
+/* non-virtual thunk to ConnUi::NfcOverlay::~NfcOverlay() */
+
+void __thiscall
+ConnUi::NfcOverlay::non_virtual_thunk_to_ConnUi__NfcOverlay__D_NfcOverlay(NfcOverlay *this)
+
+{
+  ConnUi__NfcOverlay__D_NfcOverlay(this + -8);
+  return;
+}
+
+// ===== 00027d30 ConnUi::NfcOverlay::~NfcOverlay()
+
+/* ConnUi::NfcOverlay::~NfcOverlay() */
+
+NfcOverlay * __thiscall ConnUi::NfcOverlay::ConnUi__NfcOverlay__D_NfcOverlay(NfcOverlay *this)
+
+{
+  
+  iVar1 = *(int *)(0x1a150 + 0x27d48 + @vtable for ConnUi::NfcOverlay);
+  *(int *)(this + 8) = iVar1 + 0x108;
+  *(int *)this = iVar1 + 8;
+  MWindow::~MWindow((MWindow *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00027d78 ConnUi::NfcOverlayPrivate::hide()
+
+/* ConnUi::NfcOverlayPrivate::hide() */
+
+void __thiscall ConnUi::NfcOverlayPrivate::ConnUi__NfcOverlayPrivate__hide(NfcOverlayPrivate *this)
+
+{
+  if (*(int *)(this + 0xc) != 0) {
+    QGraphicsItem::setVisible((bool)((char)*(int *)(this + 0xc) + '\b'));
+  }
+  (**(code **)(**(int **)(this + 8) + 0x34))();
+  this[0x10] = (NfcOverlayPrivate)0x0;
+  if (*(int *)(this + 0x14) == 0) {
+    return;
+  }
+  QObject::deleteLater();
+  *(this + 0x14) = 0;
+  return;
+}
+
+// ===== 00027dd0 ConnUi::NfcOverlayPrivate::clearWindowMask()
+
+/* ConnUi::NfcOverlayPrivate::clearWindowMask() */
+
+void __thiscall
+ConnUi::NfcOverlayPrivate::ConnUi__NfcOverlayPrivate__clearWindowMask(NfcOverlayPrivate *this)
+
+{
+  if (this[0x10] == (NfcOverlayPrivate)0x0) {
+    return;
+  }
+  (*(code *)PTR_clearMask_00041f88)(*(this + 8));
+  return;
+}
+
+// ===== 00027e00 ConnUi::NfcOverlayPrivate::NfcOverlayPrivate(ConnUi::NfcOverlay*)
+
+/* ConnUi::NfcOverlayPrivate::NfcOverlayPrivate(ConnUi::NfcOverlay*) */
+
+NfcOverlayPrivate * __thiscall
+ConnUi::NfcOverlayPrivate::ConnUi__NfcOverlayPrivate__NfcOverlayPrivate
+          (NfcOverlayPrivate *this,NfcOverlay *param_1)
+
+{
+  
+  iVar2 = 0x1a070;
+  QObject::QObject((QObject *)this,(QObject *)param_1);
+  iVar1 = @vtable for ConnUi::NfcOverlayPrivate;
+  iVar2 = iVar2 + 0x27e28;
+  *(NfcOverlay **)(this + 8) = param_1;
+  *(this + 0xc) = 0;
+  iVar1 = *(int *)(iVar2 + iVar1);
+  this[0x10] = (NfcOverlayPrivate)0x0;
+  *(this + 0x14) = 0;
+  *(int *)this = iVar1 + 8;
+  this_00 = operator_new(0x18);
+  QTimer::QTimer(this_00,(QObject *)this);
+  *(QTimer **)(this + 0x18) = this_00;
+  this_00[0x14] = (QTimer)((byte)this_00[0x14] | 1);
+  QTimer::setInterval((int)this_00);
+  connect(*(this + 0x18),"2timeout()",param_1,"1hideIndication()",0)
+  ;
+  return this;
+}
+
+// ===== 00027eb0 ConnUi::NfcOverlay::NfcOverlay()
+
+/* ConnUi::NfcOverlay::NfcOverlay() */
+
+NfcOverlay * __thiscall ConnUi::NfcOverlay::ConnUi__NfcOverlay__NfcOverlay(NfcOverlay *this)
+
+{
+  
+  this_00 = operator_new(0xc);
+  iVar2 = 0x19fb4 + 0x27ee4;
+  MSceneManager::MSceneManager(this_00,(MScene *)0x0,(QObject *)0x0);
+  MWindow::MWindow((MWindow *)this,this_00,(QWidget *)0x0);
+  iVar3 = *(int *)@vtable for ConnUi::NfcOverlay;
+  *(int *)(this + 8) = iVar3 + 0x108;
+  *(int *)this = iVar3 + 8;
+  this_01 = operator_new(0x1c);
+  NfcOverlayPrivate::ConnUi__NfcOverlayPrivate__NfcOverlayPrivate(this_01,this);
+  *(NfcOverlayPrivate **)(this + 0x18) = this_01;
+  MWindow::setTranslucentBackground(SUB41(this,0));
+  QWidget::setAttribute(this,0x84,1);
+  QWidget::setAttribute(this,0x72,1);
+  QVariant::QVariant(aQStack_30,1);
+  QObject::setProperty(this,(QVariant *)"followsCurrentApplicationWindowOrientation");
+  QVariant::~QVariant(aQStack_30);
+  uVar1 = MWindow::sceneManager();
+  connect(uVar1,"2orientationAboutToChange(M::Orientation)",*(this + 0x18),"1clearWindowMask()",0);
+  uVar1 = MWindow::sceneManager();
+  connect(uVar1,"2orientationChangeFinished(M::Orientation)",*(this + 0x18),"1updateWindowMask()",0);
+  return this;
+}
+
+// ===== 00027fec ConnUi::NfcOverlay::NfcOverlay()
+
+/* ConnUi::NfcOverlay::NfcOverlay() */
+
+NfcOverlay * __thiscall ConnUi::NfcOverlay::ConnUi__NfcOverlay__NfcOverlay(NfcOverlay *this)
+
+{
+  
+  this_00 = operator_new(0xc);
+  iVar2 = 0x19e78 + 0x28020;
+  MSceneManager::MSceneManager(this_00,(MScene *)0x0,(QObject *)0x0);
+  MWindow::MWindow((MWindow *)this,this_00,(QWidget *)0x0);
+  iVar3 = *(int *)@vtable for ConnUi::NfcOverlay;
+  *(int *)(this + 8) = iVar3 + 0x108;
+  *(int *)this = iVar3 + 8;
+  this_01 = operator_new(0x1c);
+  NfcOverlayPrivate::ConnUi__NfcOverlayPrivate__NfcOverlayPrivate(this_01,this);
+  *(NfcOverlayPrivate **)(this + 0x18) = this_01;
+  MWindow::setTranslucentBackground(SUB41(this,0));
+  QWidget::setAttribute(this,0x84,1);
+  QWidget::setAttribute(this,0x72,1);
+  QVariant::QVariant(aQStack_30,1);
+  QObject::setProperty(this,(QVariant *)"followsCurrentApplicationWindowOrientation");
+  QVariant::~QVariant(aQStack_30);
+  uVar1 = MWindow::sceneManager();
+  connect(uVar1,"2orientationAboutToChange(M::Orientation)",*(this + 0x18),"1clearWindowMask()",0);
+  uVar1 = MWindow::sceneManager();
+  connect(uVar1,"2orientationChangeFinished(M::Orientation)",*(this + 0x18),"1updateWindowMask()",0);
+  return this;
+}
+
+// ===== 00028128 ConnUi::NfcOverlayPrivate::NfcOverlayPrivate(ConnUi::NfcOverlay*)
+
+/* ConnUi::NfcOverlayPrivate::NfcOverlayPrivate(ConnUi::NfcOverlay*) */
+
+NfcOverlayPrivate * __thiscall
+ConnUi::NfcOverlayPrivate::ConnUi__NfcOverlayPrivate__NfcOverlayPrivate
+          (NfcOverlayPrivate *this,NfcOverlay *param_1)
+
+{
+  
+  iVar2 = 0x19d48;
+  QObject::QObject((QObject *)this,(QObject *)param_1);
+  iVar1 = @vtable for ConnUi::NfcOverlayPrivate;
+  iVar2 = iVar2 + 0x28150;
+  *(NfcOverlay **)(this + 8) = param_1;
+  *(this + 0xc) = 0;
+  iVar1 = *(int *)(iVar2 + iVar1);
+  this[0x10] = (NfcOverlayPrivate)0x0;
+  *(this + 0x14) = 0;
+  *(int *)this = iVar1 + 8;
+  this_00 = operator_new(0x18);
+  QTimer::QTimer(this_00,(QObject *)this);
+  *(QTimer **)(this + 0x18) = this_00;
+  this_00[0x14] = (QTimer)((byte)this_00[0x14] | 1);
+  QTimer::setInterval((int)this_00);
+  connect(*(this + 0x18),"2timeout()",param_1,"1hideIndication()",0)
+  ;
+  return this;
+}
+
+// ===== 000281d8 ConnUi::IndicationItem::setVisibilityFactor(float)
+
+/* ConnUi::IndicationItem::setVisibilityFactor(float) */
+
+void __thiscall
+ConnUi::IndicationItem::ConnUi__IndicationItem__setVisibilityFactor
+          (IndicationItem *this,float param_1)
+
+{
+  
+  *(float *)(this + 0x18) = param_1;
+  iVar3 = QGraphicsItem::scene();
+  iVar8 = 0x19c90 + 0x28208;
+  if (iVar3 != 0) {
+    QGraphicsItem::scene();
+    QGraphicsScene::views();
+    iVar9 = local_2c[3];
+    iVar3 = local_2c[2];
+    if (local_2c != (int *)0x0) {
+      if ((iVar6 + -1 == 0) && (*local_2c == 0)) {
+        qFree(local_2c);
+      }
+    }
+    if (0 < iVar9 - iVar3) {
+      QGraphicsItem::scene();
+      QGraphicsScene::views();
+      piVar2 = local_30;
+      if (*local_30 != 1) {
+        iVar3 = local_30[2];
+        piVar4 = (int *)QListData::detach((int)&local_30);
+        __dest = local_30 + local_30[2] + 5;
+        if ((piVar2 + iVar3 + 5 != __dest) &&
+           (uVar7 = (int)local_30 + ((local_30[3] * 4 + 0x14) - (int)__dest), 3 < (int)uVar7)) {
+          memcpy(__dest,piVar2 + iVar3 + 5,uVar7 & 0xfffffffc);
+        }
+        if ((iVar3 + -1 == 0) && (*piVar4 == 0)) {
+          qFree(piVar4);
+        }
+      }
+      iVar3 = QMetaObject::cast(*(QObject **)@MWindow::staticMetaObject);
+      if (local_30 != (int *)0x0) {
+        if ((iVar9 + -1 == 0) && (*local_30 == 0)) {
+          qFree(local_30);
+        }
+      }
+      if ((iVar3 == 0) || (iVar3 = MWindow::sceneManager(), iVar3 == 0)) {
+        qWarning("IndicationItem: Unble to resolve sceneManager()");
+        return;
+      }
+      MWindow::sceneManager();
+      MSceneManager::visibleSceneSize();
+      fStack_38 = (float)VectorSignedToFloat(uStack_40,(byte)(in_fpscr >> 0x16) & 3);
+      fStack_34 = (float)VectorSignedToFloat(uStack_3c,(byte)(in_fpscr >> 0x16) & 3);
+      QGraphicsPixmapItem::pixmap();
+      uVar5 = QPixmap::height();
+      fVar10 = (float)VectorSignedToFloat(uVar5,(byte)(in_fpscr >> 0x16) & 3);
+      QPixmap::~QPixmap(aQStack_54);
+      iVar3 = *(int *)(this + 0x1c);
+      fStack_44 = @dynamic_41d58;
+      fStack_48 = @dynamic_41d58;
+      if (iVar3 == 0xb4) {
+        fStack_48 = fStack_38;
+        fStack_44 = (fVar10 + fStack_34) - fVar10 * *(float *)(this + 0x18);
+      }
+      else if (iVar3 == 0x10e) {
+        QSizeF::transpose();
+        fStack_48 = fVar10 * *(float *)(this + 0x18) - fVar10;
+        fStack_44 = fStack_34;
+      }
+      else if (iVar3 == 0x5a) {
+        QSizeF::transpose();
+        fStack_48 = (fVar10 + fStack_38) - fVar10 * *(float *)(this + 0x18);
+      }
+      else {
+        fStack_44 = fVar10 * *(float *)(this + 0x18) - fVar10;
+      }
+      QGraphicsItem::setPos((QPointF *)(this + 8));
+      return;
+    }
+  }
+  qWarning("IndicationItem: setting orientation when not yet in view!");
+  return;
+}
+
+// ===== 000284dc ConnUi::IndicationItem::setOrientationAngle(M::OrientationAngle)
+
+/* ConnUi::IndicationItem::setOrientationAngle(M::OrientationAngle) */
+
+void __thiscall
+ConnUi::IndicationItem::ConnUi__IndicationItem__setOrientationAngle
+          (IndicationItem *this,int param_2)
+
+{
+  
+  *(int *)(this + 0x1c) = param_2;
+  if (param_2 == 0xb4) {
+    QGraphicsPixmapItem::setPixmap((QPixmap *)(this + 8));
+    QGraphicsItem::setRotation(0x43340000/*180f*/);
+  }
+  else if (param_2 == 0x10e) {
+    QGraphicsPixmapItem::setPixmap((QPixmap *)(this + 8));
+    QGraphicsItem::setRotation(0x43870000/*270f*/);
+  }
+  else if (param_2 == 0x5a) {
+    QGraphicsPixmapItem::setPixmap((QPixmap *)(this + 8));
+    QGraphicsItem::setRotation(0x42b40000/*90f*/);
+  }
+  else {
+    QGraphicsPixmapItem::setPixmap((QPixmap *)(this + 8));
+    QGraphicsItem::setRotation(@dynamic_41d58);
+  }
+  fVar1 = (float)ConnUi__IndicationItem__visibilityFactor(this);
+  ConnUi__IndicationItem__setVisibilityFactor(this,fVar1);
+  return;
+}
+
+// ===== 000285a4 ConnUi::NfcOverlayPrivate::updateWindowMask()
+
+/* ConnUi::NfcOverlayPrivate::updateWindowMask() */
+
+void __thiscall
+ConnUi::NfcOverlayPrivate::ConnUi__NfcOverlayPrivate__updateWindowMask(NfcOverlayPrivate *this)
+
+{
+  
+  if (this[0x10] != (NfcOverlayPrivate)0x0) {
+    pIVar3 = *(IndicationItem **)(this + 0xc);
+    if (pIVar3 != (IndicationItem *)0x0) {
+      MWindow::sceneManager();
+      uVar1 = MSceneManager::orientationAngle();
+      IndicationItem::ConnUi__IndicationItem__setOrientationAngle(pIVar3,uVar1);
+    }
+    MWindow::sceneManager();
+    MSceneManager::visibleSceneSize();
+    if (*(int *)(this + 0xc) != 0) {
+      QGraphicsPixmapItem::pixmap();
+      local_20 = QPixmap::height();
+      QPixmap::~QPixmap(aQStack_30);
+    }
+    MWindow::sceneManager();
+    iVar2 = MSceneManager::orientationAngle();
+    if (iVar2 == 0xb4) {
+      pQVar4 = *(QRegion **)(this + 8);
+      local_40 = 0;
+      local_3c = ((*(int *)(*(int *)(pQVar4 + 0x10) + 0x1c) + 1) -
+                 *(int *)(*(int *)(pQVar4 + 0x10) + 0x14)) - local_20;
+    }
+    else if (iVar2 == 0x10e) {
+      QSize::transpose();
+      local_40 = 0;
+      pQVar4 = *(QRegion **)(this + 8);
+      local_3c = 0;
+    }
+    else if (iVar2 == 0x5a) {
+      QSize::transpose();
+      pQVar4 = *(QRegion **)(this + 8);
+      local_3c = 0;
+      local_40 = ((*(int *)(*(int *)(pQVar4 + 0x10) + 0x18) + 1) - local_24) -
+                 *(int *)(*(int *)(pQVar4 + 0x10) + 0x10);
+    }
+    else {
+      pQVar4 = *(QRegion **)(this + 8);
+      local_40 = 0;
+      local_3c = 0;
+    }
+    local_34 = local_3c + local_20 + -1;
+    local_38 = local_40 + local_24 + -1;
+    QRegion::QRegion(aQStack_1c,&local_40,0);
+    QWidget::setMask(pQVar4);
+    QRegion::~QRegion(aQStack_1c);
+  }
+  return;
+}
+
+// ===== 00028738 ConnUi::NfcOverlayPrivate::show()
+
+/* ConnUi::NfcOverlayPrivate::show() */
+
+void __thiscall ConnUi::NfcOverlayPrivate::ConnUi__NfcOverlayPrivate__show(NfcOverlayPrivate *this)
+
+{
+  
+  iVar2 = 0x19744 + 0x28754;
+  if (*(int *)(this + 0xc) != 0) {
+    QTimer::start();
+    QGraphicsItem::setVisible((bool)((char)*(this + 0xc) + '\b'));
+    ConnUi__NfcOverlayPrivate__updateWindowMask(this);
+    if (*(int **)(this + 0x14) != (int *)0x0) {
+      (**(code **)(**(int **)(this + 0x14) + 0x10))();
+    }
+    QByteArray::QByteArray((QByteArray *)&local_1c,"visibilityFactor");
+    this_00 = operator_new(8);
+    QPropertyAnimation::QPropertyAnimation
+              (this_00,*(QObject **)(this + 0xc),(QByteArray *)&local_1c,(QObject *)0x0);
+    *(QPropertyAnimation **)(this + 0x14) = this_00;
+    QVariantAnimation::setDuration(*(int *)(this + 0x14));
+    pQVar3 = *(QVariant **)(this + 0x14);
+    QVariant::QVariant(aQStack_30,0.0);
+    QVariantAnimation::setStartValue(pQVar3);
+    QVariant::~QVariant(aQStack_30);
+    pQVar3 = *(QVariant **)(this + 0x14);
+    QVariant::QVariant(aQStack_40,1.0);
+    QVariantAnimation::setEndValue(pQVar3);
+    QVariant::~QVariant(aQStack_40);
+    QAbstractAnimation::start(*(this + 0x14),0);
+  }
+  return;
+}
+
+// ===== 0002886c ConnUi::NfcOverlay::showIndication()
+
+/* ConnUi::NfcOverlay::showIndication() */
+
+void __thiscall ConnUi::NfcOverlay::ConnUi__NfcOverlay__showIndication(NfcOverlay *this)
+
+{
+  
+  iVar1 = *(int *)this;
+  *(undefined1 *)(*(int *)(this + 0x18) + 0x10) = 1;
+  (**(code **)(iVar1 + 0x34))(this,1);
+  QWidget::raise();
+  NfcOverlayPrivate::ConnUi__NfcOverlayPrivate__show(*(NfcOverlayPrivate **)(this + 0x18));
+  return;
+}
+
+// ===== 000288a8 non-virtual thunk to ConnUi::IndicationItem::~IndicationItem()
+
+/* non-virtual thunk to ConnUi::IndicationItem::~IndicationItem() */
+
+void __thiscall
+ConnUi::IndicationItem::non_virtual_thunk_to_ConnUi__IndicationItem__D_IndicationItem
+          (IndicationItem *this)
+
+{
+  ConnUi__IndicationItem__D_IndicationItem(this + -8);
+  return;
+}
+
+// ===== 000288b0 ConnUi::IndicationItem::~IndicationItem()
+
+/* ConnUi::IndicationItem::~IndicationItem() */
+
+IndicationItem * __thiscall
+ConnUi::IndicationItem::ConnUi__IndicationItem__D_IndicationItem(IndicationItem *this)
+
+{
+  
+  iVar1 = *(int *)(0x195c8 + 0x288d0 + @vtable for ConnUi::IndicationItem);
+  *(int *)(this + 8) = iVar1 + 0x40;
+  *(int *)this = iVar1 + 8;
+  MTheme::releasePixmap(*(QPixmap **)(this + 0x10));
+  *(this + 0x10) = 0;
+  MTheme::releasePixmap(*(QPixmap **)(this + 0x14));
+  *(this + 0x14) = 0;
+  QGraphicsPixmapItem::~QGraphicsPixmapItem((QGraphicsPixmapItem *)(this + 8));
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00028920 non-virtual thunk to ConnUi::IndicationItem::~IndicationItem()
+
+/* non-virtual thunk to ConnUi::IndicationItem::~IndicationItem() */
+
+void __thiscall
+ConnUi::IndicationItem::non_virtual_thunk_to_ConnUi__IndicationItem__D_IndicationItem
+          (IndicationItem *this)
+
+{
+  ConnUi__IndicationItem__D_IndicationItem(this + -8);
+  return;
+}
+
+// ===== 00028928 ConnUi::IndicationItem::~IndicationItem()
+
+/* ConnUi::IndicationItem::~IndicationItem() */
+
+IndicationItem * __thiscall
+ConnUi::IndicationItem::ConnUi__IndicationItem__D_IndicationItem(IndicationItem *this)
+
+{
+  
+  iVar1 = *(int *)(0x19550 + 0x28948 + @vtable for ConnUi::IndicationItem);
+  *(int *)(this + 8) = iVar1 + 0x40;
+  *(int *)this = iVar1 + 8;
+  MTheme::releasePixmap(*(QPixmap **)(this + 0x10));
+  *(this + 0x10) = 0;
+  MTheme::releasePixmap(*(QPixmap **)(this + 0x14));
+  *(this + 0x14) = 0;
+  QGraphicsPixmapItem::~QGraphicsPixmapItem((QGraphicsPixmapItem *)(this + 8));
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 00028990 ConnUi::IndicationItem::~IndicationItem()
+
+/* ConnUi::IndicationItem::~IndicationItem() */
+
+IndicationItem * __thiscall
+ConnUi::IndicationItem::ConnUi__IndicationItem__D_IndicationItem(IndicationItem *this)
+
+{
+  
+  iVar1 = *(int *)(0x194e8 + 0x289b0 + @vtable for ConnUi::IndicationItem);
+  *(int *)(this + 8) = iVar1 + 0x40;
+  *(int *)this = iVar1 + 8;
+  MTheme::releasePixmap(*(QPixmap **)(this + 0x10));
+  *(this + 0x10) = 0;
+  MTheme::releasePixmap(*(QPixmap **)(this + 0x14));
+  *(this + 0x14) = 0;
+  QGraphicsPixmapItem::~QGraphicsPixmapItem((QGraphicsPixmapItem *)(this + 8));
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 000289f8 ConnUi::IndicationItem::IndicationItem(QGraphicsItem*)
+
+/* ConnUi::IndicationItem::IndicationItem(QGraphicsItem*) */
+
+IndicationItem * __thiscall
+ConnUi::IndicationItem::ConnUi__IndicationItem__IndicationItem
+          (IndicationItem *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar4 = 0x19468;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar4 = iVar4 + 0x28a30;
+  QGraphicsPixmapItem::QGraphicsPixmapItem
+            ((QGraphicsPixmapItem *)(this + 8),param_1,(QGraphicsScene *)0x0);
+  iVar3 = @vtable for ConnUi::IndicationItem;
+  *(this + 0x18) = @dynamic_41d58;
+  iVar3 = *(int *)(iVar4 + iVar3);
+  *(int *)(this + 8) = iVar3 + 0x40;
+  *(int *)this = iVar3 + 8;
+  MTheme::instance();
+  local_1c = QString("meegotouch-nfc-banner-landscape");
+  local_24 = 0;
+  local_28 = 0;
+  uVar2 = MTheme::pixmap((QString *)&local_1c,(QSize *)&local_28);
+  *(this + 0x10) = uVar2;
+  local_20 = QString("meegotouch-nfc-banner-portrait");
+  local_2c = 0;
+  local_30 = 0;
+  uVar2 = MTheme::pixmap((QString *)&local_20,(QSize *)&local_30);
+  *(this + 0x14) = uVar2;
+  QGraphicsPixmapItem::setShapeMode((QGraphicsPixmapItem *)(this + 8),1);
+  return this;
+}
+
+// ===== 00028b38 ConnUi::NfcOverlay::enterDisplayEvent()
+
+/* ConnUi::NfcOverlay::enterDisplayEvent() */
+
+void __thiscall ConnUi::NfcOverlay::ConnUi__NfcOverlay__enterDisplayEvent(NfcOverlay *this)
+
+{
+  
+  if (*(int *)(*(int *)(this + 0x18) + 0xc) != 0) {
+    return;
+  }
+  this_00 = operator_new(0x20);
+  IndicationItem::ConnUi__IndicationItem__IndicationItem(this_00,(QGraphicsItem *)0x0);
+  *(IndicationItem **)(*(int *)(this + 0x18) + 0xc) = this_00;
+  QGraphicsItem::setVisible((bool)((char)this_00 + '\b'));
+  pQVar1 = (QGraphicsItem *)MWindow::scene();
+  QGraphicsScene::addItem(pQVar1);
+  if ((*(NfcOverlayPrivate **)(this + 0x18))[0x10] == (NfcOverlayPrivate)0x0) {
+    return;
+  }
+  NfcOverlayPrivate::ConnUi__NfcOverlayPrivate__show(*(NfcOverlayPrivate **)(this + 0x18));
+  return;
+}
+
+// ===== 00028bb0 ConnUi::IndicationItem::IndicationItem(QGraphicsItem*)
+
+/* ConnUi::IndicationItem::IndicationItem(QGraphicsItem*) */
+
+IndicationItem * __thiscall
+ConnUi::IndicationItem::ConnUi__IndicationItem__IndicationItem
+          (IndicationItem *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar4 = 0x192b0;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar4 = iVar4 + 0x28be8;
+  QGraphicsPixmapItem::QGraphicsPixmapItem
+            ((QGraphicsPixmapItem *)(this + 8),param_1,(QGraphicsScene *)0x0);
+  iVar3 = @vtable for ConnUi::IndicationItem;
+  *(this + 0x18) = @dynamic_41d58;
+  iVar3 = *(int *)(iVar4 + iVar3);
+  *(int *)(this + 8) = iVar3 + 0x40;
+  *(int *)this = iVar3 + 8;
+  MTheme::instance();
+  local_1c = QString("meegotouch-nfc-banner-landscape");
+  local_24 = 0;
+  local_28 = 0;
+  uVar2 = MTheme::pixmap((QString *)&local_1c,(QSize *)&local_28);
+  *(this + 0x10) = uVar2;
+  local_20 = QString("meegotouch-nfc-banner-portrait");
+  local_2c = 0;
+  local_30 = 0;
+  uVar2 = MTheme::pixmap((QString *)&local_20,(QSize *)&local_30);
+  *(this + 0x14) = uVar2;
+  QGraphicsPixmapItem::setShapeMode((QGraphicsPixmapItem *)(this + 8),1);
+  return this;
+}
+

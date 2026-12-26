@@ -1,0 +1,85 @@
+// ===== 00014430 ConnUi::InternetKnownNetworksWidget::metaObject() const
+
+/* ConnUi::InternetKnownNetworksWidget::metaObject() const */
+
+int __thiscall
+ConnUi::InternetKnownNetworksWidget::ConnUi__InternetKnownNetworksWidget__metaObject
+          (InternetKnownNetworksWidget *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(45560 + 0x14448 + @ConnUi::InternetKnownNetworksWidget::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00014470 ConnUi::InternetKnownNetworksWidget::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::InternetKnownNetworksWidget::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::InternetKnownNetworksWidget::ConnUi__InternetKnownNetworksWidget__qt_metacall
+          (InternetKnownNetworksWidget *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = DcpWidget::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -7;
+      ConnUi__InternetKnownNetworksWidget__internetAccessPointSelected(this);
+      break;
+    case 1:
+      iVar1 = iVar1 + -7;
+      ConnUi__InternetKnownNetworksWidget__internetAccessPointConnectSelected(this);
+      break;
+    case 2:
+      iVar1 = iVar1 + -7;
+      ConnUi__InternetKnownNetworksWidget__internetAccessPointDisconnectSelected(this);
+      break;
+    case 3:
+      ConnUi__InternetKnownNetworksWidget__connectionError((QString *)this);
+      iVar1 = iVar1 + -7;
+      break;
+    case 4:
+      iVar1 = iVar1 + -7;
+      ConnUi__InternetKnownNetworksWidget__editorStartedConnecting(this);
+      break;
+    case 5:
+      iVar1 = iVar1 + -7;
+      ConnUi__InternetKnownNetworksWidget__modelUpdated(this);
+      break;
+    case 6:
+      ConnUi__InternetKnownNetworksWidget__changeToManualDialogFinished
+                (this,**(int **)(param_4 + 4));
+    default:
+      iVar1 = iVar1 + -7;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 00014540 ConnUi::InternetKnownNetworksWidget::qt_metacast(char const*)
+
+/* ConnUi::InternetKnownNetworksWidget::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::InternetKnownNetworksWidget::ConnUi__InternetKnownNetworksWidget__qt_metacast
+          (InternetKnownNetworksWidget *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(45288 + 0x14558 + "ConnUi::InternetKnownNetworksWidget"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_0001f788)(this,param_1);
+  return;
+}
+

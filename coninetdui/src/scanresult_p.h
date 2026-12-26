@@ -19,19 +19,19 @@ public:
     virtual ~ScanResultPrivate();
 
 public:
-    void operator==(const ScanResultPrivate &) const;    // ?
+    bool operator==(const ScanResultPrivate &) const;
     void networkIdMatches(const QByteArray &) const;    // ?
     void setConfiguration(QList<QVariant> const &, const QString &);
     void updateFromSignalArguments(QList<QVariant> const &);    // ?
     void updateFromScanResult(const ScanResultPrivate &);    // ?
     void updateAutoConnectFromSettings();    // ?
-    void operator<(const ScanResultPrivate &) const;    // ?
-    void isCellular() const;    // ?
+    bool operator<(const ScanResultPrivate &) const;
+    bool isCellular() const;
     void configuration() const;    // ?
     void name() const;    // ?
-    void isAutoConnect() const;    // ?
-    void isFound() const;    // ?
-    void isSaved() const;    // ?
+    bool isAutoConnect() const;
+    bool isFound() const;
+    bool isSaved() const;
     void expire();    // ?
     void setUnknown(bool);
     void setFound(bool);

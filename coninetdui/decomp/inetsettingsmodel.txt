@@ -1,0 +1,913 @@
+// ===== 4e09c680 ConnUi::InetSettingsModel::internetEnabled() const
+
+/* ConnUi::InetSettingsModel::internetEnabled() const */
+
+void ConnUi::InetSettingsModel::ConnUi__InetSettingsModel__internetEnabled(void)
+
+{
+  ConnUi::RadioState::enabled();
+  return;
+}
+
+// ===== 4e09c69c ConnUi::InetSettingsModel::setInternetEnabled(bool)
+
+/* ConnUi::InetSettingsModel::setInternetEnabled(bool) */
+
+void __thiscall
+ConnUi::InetSettingsModel::ConnUi__InetSettingsModel__setInternetEnabled
+          (InetSettingsModel *this,bool param_1)
+
+{
+  
+  uVar1 = ConnUi__InetSettingsModel__internetEnabled();
+  if (uVar1 == param_1) {
+    return;
+  }
+  (*(code *)PTR_setEnabled_4e0d0538)(*(int *)(this + 8) + 0x14,(uint)param_1);
+  return;
+}
+
+// ===== 4e09c6cc ConnUi::InetSettingsModelPrivate::~InetSettingsModelPrivate()
+
+/* ConnUi::InetSettingsModelPrivate::~InetSettingsModelPrivate() */
+
+InetSettingsModelPrivate * __thiscall
+ConnUi::InetSettingsModelPrivate::ConnUi__InetSettingsModelPrivate__D_InetSettingsModelPrivate
+          (InetSettingsModelPrivate *this)
+
+{
+  *(int *)this = *(int *)(0x33988 + 0x4e09c6e8 + @vtable for ConnUi::InetSettingsModelPrivate) + 8;
+  if (*(int **)(this + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 8) + 0x10))();
+  }
+  if (*(int **)(this + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0xc) + 0x10))();
+  }
+  ConnUi::RadioState::~RadioState((RadioState *)(this + 0x14));
+  QList<ConnUi::InetSettingsModel*>::QList_ConnUi__InetSettingsModel____D_QList
+            ((QList<ConnUi::InetSettingsModel*> *)(this + 0x10));
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4e09c750 ConnUi::InetSettingsModelPrivate::~InetSettingsModelPrivate()
+
+/* ConnUi::InetSettingsModelPrivate::~InetSettingsModelPrivate() */
+
+InetSettingsModelPrivate * __thiscall
+ConnUi::InetSettingsModelPrivate::ConnUi__InetSettingsModelPrivate__D_InetSettingsModelPrivate
+          (InetSettingsModelPrivate *this)
+
+{
+  *(int *)this = *(int *)(0x33904 + 0x4e09c76c + @vtable for ConnUi::InetSettingsModelPrivate) + 8;
+  if (*(int **)(this + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 8) + 0x10))();
+  }
+  if (*(int **)(this + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0xc) + 0x10))();
+  }
+  ConnUi::RadioState::~RadioState((RadioState *)(this + 0x14));
+  QList<ConnUi::InetSettingsModel*>::QList_ConnUi__InetSettingsModel____D_QList
+            ((QList<ConnUi::InetSettingsModel*> *)(this + 0x10));
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4e09c7cc ConnUi::InetSettingsModelPrivate::~InetSettingsModelPrivate()
+
+/* ConnUi::InetSettingsModelPrivate::~InetSettingsModelPrivate() */
+
+InetSettingsModelPrivate * __thiscall
+ConnUi::InetSettingsModelPrivate::ConnUi__InetSettingsModelPrivate__D_InetSettingsModelPrivate
+          (InetSettingsModelPrivate *this)
+
+{
+  *(int *)this = *(int *)(0x33888 + 0x4e09c7e8 + @vtable for ConnUi::InetSettingsModelPrivate) + 8;
+  if (*(int **)(this + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 8) + 0x10))();
+  }
+  if (*(int **)(this + 0xc) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0xc) + 0x10))();
+  }
+  ConnUi::RadioState::~RadioState((RadioState *)(this + 0x14));
+  QList<ConnUi::InetSettingsModel*>::QList_ConnUi__InetSettingsModel____D_QList
+            ((QList<ConnUi::InetSettingsModel*> *)(this + 0x10));
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4e09c848 ConnUi::InetSettingsModelPrivate::InetSettingsModelPrivate()
+
+/* ConnUi::InetSettingsModelPrivate::InetSettingsModelPrivate() */
+
+InetSettingsModelPrivate * __thiscall
+ConnUi::InetSettingsModelPrivate::ConnUi__InetSettingsModelPrivate__InetSettingsModelPrivate
+          (InetSettingsModelPrivate *this)
+
+{
+  
+  iVar3 = 0x337fc;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar5 = @vtable for ConnUi::InetSettingsModelPrivate;
+  iVar6 = @QListData::shared_null;
+  iVar3 = iVar3 + 0x4e09c874;
+  *(this + 8) = 0;
+  piVar4 = *(int **)(iVar3 + iVar6);
+  iVar6 = *(int *)(iVar3 + iVar5);
+  *(this + 0xc) = 0;
+  *(int **)(this + 0x10) = piVar4;
+  *(int *)this = iVar6 + 8;
+  local_2c[0] = 4;
+  ConnUi::RadioState::RadioState((RadioState *)(this + 0x14),local_2c,0);
+  pCVar2 = operator_new(0xc);
+  iVar6 = "2valueChanged(QString)";
+  iVar5 = "1valueChanged(QString)";
+  ConnUi::ConnectivitySettings::ConnectivitySettings(pCVar2,2);
+  *(ConnectivitySettings **)(this + 8) = pCVar2;
+  connect(pCVar2,iVar6,this,iVar5,0);
+  pCVar2 = operator_new(0xc);
+  ConnUi::ConnectivitySettings::ConnectivitySettings(pCVar2,3);
+  *(ConnectivitySettings **)(this + 0xc) = pCVar2;
+  connect(pCVar2,iVar6,this,iVar5,0);
+  connect((RadioState *)(this + 0x14),"2enabledChanged(bool)",this,"1internetEnabledChanged(bool)",0);
+  return this;
+}
+
+// ===== 4e09c978 ConnUi::InetSettingsModelPrivate::InetSettingsModelPrivate()
+
+/* ConnUi::InetSettingsModelPrivate::InetSettingsModelPrivate() */
+
+InetSettingsModelPrivate * __thiscall
+ConnUi::InetSettingsModelPrivate::ConnUi__InetSettingsModelPrivate__InetSettingsModelPrivate
+          (InetSettingsModelPrivate *this)
+
+{
+  
+  iVar3 = 0x336cc;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar5 = @vtable for ConnUi::InetSettingsModelPrivate;
+  iVar6 = @QListData::shared_null;
+  iVar3 = iVar3 + 0x4e09c9a4;
+  *(this + 8) = 0;
+  piVar4 = *(int **)(iVar3 + iVar6);
+  iVar6 = *(int *)(iVar3 + iVar5);
+  *(this + 0xc) = 0;
+  *(int **)(this + 0x10) = piVar4;
+  *(int *)this = iVar6 + 8;
+  local_2c[0] = 4;
+  ConnUi::RadioState::RadioState((RadioState *)(this + 0x14),local_2c,0);
+  pCVar2 = operator_new(0xc);
+  iVar6 = "2valueChanged(QString)";
+  iVar5 = "1valueChanged(QString)";
+  ConnUi::ConnectivitySettings::ConnectivitySettings(pCVar2,2);
+  *(ConnectivitySettings **)(this + 8) = pCVar2;
+  connect(pCVar2,iVar6,this,iVar5,0);
+  pCVar2 = operator_new(0xc);
+  ConnUi::ConnectivitySettings::ConnectivitySettings(pCVar2,3);
+  *(ConnectivitySettings **)(this + 0xc) = pCVar2;
+  connect(pCVar2,iVar6,this,iVar5,0);
+  connect((RadioState *)(this + 0x14),"2enabledChanged(bool)",this,"1internetEnabledChanged(bool)",0);
+  return this;
+}
+
+// ===== 4e09caa8 ConnUi::InetSettingsModel::allowBackgroundConnections() const
+
+/* ConnUi::InetSettingsModel::allowBackgroundConnections() const */
+
+byte ConnUi::InetSettingsModel::ConnUi__InetSettingsModel__allowBackgroundConnections(void)
+
+{
+  
+  local_14 = (Data *)QString::fromAscii_helper
+                               ((0x335ac + 0x4e09cac4 + "restricted_mode"),-1);
+  ConnUi::ConnectivitySettings::get(aQStack_28);
+  bVar2 = QVariant::toBool();
+  QVariant::~QVariant((QVariant *)aQStack_28);
+  return bVar2 ^ 1;
+}
+
+// ===== 4e09cb40 ConnUi::InetSettingsModel::wlanTxPower() const
+
+/* ConnUi::InetSettingsModel::wlanTxPower() const */
+
+bool ConnUi::InetSettingsModel::ConnUi__InetSettingsModel__wlanTxPower(void)
+
+{
+  
+  local_14 = (Data *)QString::fromAscii_helper
+                               ((0x33514 + 0x4e09cb5c + "wlan_tx_power"),-1);
+  ConnUi::ConnectivitySettings::get(aQStack_28);
+  iVar2 = QVariant::toInt((bool *)aQStack_28);
+  QVariant::~QVariant((QVariant *)aQStack_28);
+  return iVar2 == 4;
+}
+
+// ===== 4e09cbe0 ConnUi::InetSettingsModel::keepMeConnected() const
+
+/* ConnUi::InetSettingsModel::keepMeConnected() const */
+
+bool ConnUi::InetSettingsModel::ConnUi__InetSettingsModel__keepMeConnected(void)
+
+{
+  
+  local_20 = (Data *)QString::fromAscii_helper
+                               ((0x33474 + 0x4e09cbfc + "auto_connect"),-1);
+  ConnUi::ConnectivitySettings::get(aQStack_30);
+  QVariant::toStringList();
+  QVariant::~QVariant((QVariant *)aQStack_30);
+  iVar3 = *(int *)(local_1c[0] + 0xc);
+  iVar2 = *(int *)(local_1c[0] + 8);
+  if (local_1c[0] != (Data *)0x0) {
+    if (iVar4 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)local_1c,local_1c[0]);
+    }
+  }
+  return iVar3 != iVar2;
+}
+
+// ===== 4e09ccb8 ConnUi::InetSettingsModel::setKeepMeConnected(bool)
+
+/* ConnUi::InetSettingsModel::setKeepMeConnected(bool) */
+
+void __thiscall
+ConnUi::InetSettingsModel::ConnUi__InetSettingsModel__setKeepMeConnected
+          (InetSettingsModel *this,bool param_1)
+
+{
+  
+  uVar2 = ConnUi__InetSettingsModel__keepMeConnected();
+  iVar11 = 0x33394 + 0x4e09ccdc;
+  if (uVar2 != param_1) {
+    local_2c[0] = *(Data **)@QListData::shared_null;
+    if (param_1 != 0) {
+      pDVar5 = QString("*");
+      pDVar13 = local_2c[0];
+      if (*(int *)local_2c[0] == 1) {
+        local_38 = pDVar5;
+        puVar7 = QListData::append();
+        *puVar7 = local_38;
+      }
+      else {
+        iVar14 = *(int *)(local_2c[0] + 8);
+        local_34 = 0x7fffffff;
+        pDVar6 = (Data *)QListData::detach_grow((int *)local_2c,(int)&local_34);
+        pDVar13 = pDVar13 + iVar14 * 4 + 0x14;
+        iVar14 = local_34 * 4;
+        iVar3 = *(int *)(local_2c[0] + 8) + 4;
+        pDVar8 = local_2c[0] + iVar3 * 4 + 4;
+        pDVar15 = pDVar8 + iVar14;
+        if (pDVar8 != pDVar15) {
+          if (pDVar8 != (Data *)0x0) {
+            piVar10 = *(int **)pDVar13;
+            *(int **)pDVar8 = piVar10;
+          }
+          pDVar9 = local_2c[0] + iVar3 * 4 + 8;
+          iVar14 = 4;
+          if (pDVar15 != pDVar9) {
+            if (-1 < (int)(pDVar15 + (-4 - (int)pDVar8)) * 0x20000000) goto LAB_4e09cea8;
+            while( true ) {
+              if (pDVar9 != (Data *)0x0) {
+                piVar10 = *(int **)(pDVar13 + iVar14);
+                *(int **)(pDVar8 + iVar14) = piVar10;
+              }
+              pDVar9 = pDVar9 + 4;
+              iVar14 = iVar14 + 4;
+              if (pDVar15 == pDVar9) break;
+LAB_4e09cea8:
+              if (pDVar9 != (Data *)0x0) {
+                piVar10 = *(int **)(pDVar13 + iVar14);
+                *(int **)(pDVar8 + iVar14) = piVar10;
+              }
+              pDVar9 = pDVar9 + 4;
+              iVar14 = iVar14 + 4;
+            }
+          }
+          iVar14 = local_34 << 2;
+          iVar3 = *(int *)(local_2c[0] + 8) + 4;
+        }
+        iVar3 = local_34 * 4 + iVar3 * 4;
+        pDVar8 = local_2c[0] + iVar3 + 8;
+        pDVar15 = local_2c[0] + *(int *)(local_2c[0] + 0xc) * 4 + 0x14;
+        if (pDVar8 != pDVar15) {
+          pDVar13 = pDVar13 + iVar14;
+          if (pDVar8 != (Data *)0x0) {
+            piVar10 = *(int **)pDVar13;
+            *(int **)pDVar8 = piVar10;
+          }
+          pDVar9 = local_2c[0] + iVar3 + 0xc;
+          iVar14 = 4;
+          if (pDVar15 != pDVar9) {
+            if (-1 < (int)(pDVar15 + (-4 - (int)pDVar8)) * 0x20000000) goto LAB_4e09cf90;
+            while( true ) {
+              if (pDVar9 != (Data *)0x0) {
+                piVar10 = *(int **)(pDVar13 + iVar14);
+                *(int **)(pDVar8 + iVar14) = piVar10;
+              }
+              pDVar9 = pDVar9 + 4;
+              iVar14 = iVar14 + 4;
+              if (pDVar15 == pDVar9) break;
+LAB_4e09cf90:
+              if (pDVar9 != (Data *)0x0) {
+                piVar10 = *(int **)(pDVar13 + iVar14);
+                *(int **)(pDVar8 + iVar14) = piVar10;
+              }
+              pDVar9 = pDVar9 + 4;
+              iVar14 = iVar14 + 4;
+            }
+          }
+        }
+        if (iVar14 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)local_2c,pDVar6);
+        }
+        iVar14 = *(int *)(local_2c[0] + 8) * 4 + 0x14;
+        if (local_2c[0] + local_34 * 4 + iVar14 != (Data *)0x0) {
+          *(Data **)(local_2c[0] + local_34 * 4 + iVar14) = pDVar5;
+        }
+      }
+    }
+    iVar14 = "auto_connect";
+    uVar12 = *(*(int *)(this + 8) + 8);
+    local_30 = QString("auto_connect");
+    QVariant::QVariant(aQStack_48,(QStringList *)local_2c);
+    iVar3 = ConnUi::ConnectivitySettings::set(uVar12,&local_30,aQStack_48);
+    QVariant::~QVariant(aQStack_48);
+    if (iVar3 != 0) {
+      qWarning("Couldn't set %s, error=%i",iVar11 + iVar14,iVar3);
+    }
+    if (local_2c[0] != (Data *)0x0) {
+      if (iVar11 + -1 == 0) {
+        QList<QString>::QList_QString___free((QList<QString> *)local_2c,local_2c[0]);
+      }
+    }
+  }
+  return;
+}
+
+// ===== 4e09d0bc ConnUi::InetSettingsModel::setWlanTxPower(int)
+
+/* ConnUi::InetSettingsModel::setWlanTxPower(int) */
+
+void __thiscall
+ConnUi::InetSettingsModel::ConnUi__InetSettingsModel__setWlanTxPower
+          (InetSettingsModel *this,int param_1)
+
+{
+  
+  if (param_1 == 1) {
+    iVar5 = 4;
+  }
+  else {
+    iVar5 = 8;
+  }
+  iVar3 = ConnUi__InetSettingsModel__wlanTxPower();
+  iVar2 = "wlan_tx_power";
+  iVar4 = 0x32f84 + 0x4e09d0ec;
+  if (param_1 != iVar3) {
+    uVar6 = *(*(int *)(this + 8) + 0xc);
+    local_24[0] = QString("wlan_tx_power");
+    QVariant::QVariant(aQStack_38,iVar5);
+    iVar5 = ConnUi::ConnectivitySettings::set(uVar6,local_24,aQStack_38);
+    QVariant::~QVariant(aQStack_38);
+    if (iVar5 != 0) {
+      qWarning("Couldn't set %s, error=%i",iVar4 + iVar2,iVar5);
+    }
+  }
+  return;
+}
+
+// ===== 4e09d1a0 ConnUi::InetSettingsModel::setWlanTxPower(ConnUi::InetSettingsModel::TxPower)
+
+/* ConnUi::InetSettingsModel::setWlanTxPower(ConnUi::InetSettingsModel::TxPower) */
+
+void __thiscall
+ConnUi::InetSettingsModel::ConnUi__InetSettingsModel__setWlanTxPower
+          (InetSettingsModel *this,int param_2)
+
+{
+  ConnUi__InetSettingsModel__setWlanTxPower(this,param_2);
+  return;
+}
+
+// ===== 4e09d1b4 ConnUi::InetSettingsModel::allowBackgroundConnectionsRoaming() const
+
+/* ConnUi::InetSettingsModel::allowBackgroundConnectionsRoaming() const */
+
+byte ConnUi::InetSettingsModel::ConnUi__InetSettingsModel__allowBackgroundConnectionsRoaming(void)
+
+{
+  
+  iVar4 = 0x32e9c;
+  iVar3 = ConnUi__InetSettingsModel__allowBackgroundConnections();
+  bVar2 = 0;
+  if (iVar3 != 0) {
+    local_1c = (Data *)QString::fromAscii_helper((iVar4 + 0x4e09d1d4 + "restricted_mode_roaming"),-1);
+    ConnUi::ConnectivitySettings::get(aQStack_30);
+    bVar2 = QVariant::toBool();
+    bVar2 = bVar2 ^ 1;
+    QVariant::~QVariant((QVariant *)aQStack_30);
+  }
+  return bVar2;
+}
+
+// ===== 4e09d260 ConnUi::InetSettingsModel::setAllowBackgroundConnectionsRoaming(bool)
+
+/* ConnUi::InetSettingsModel::setAllowBackgroundConnectionsRoaming(bool) */
+
+void __thiscall
+ConnUi::InetSettingsModel::ConnUi__InetSettingsModel__setAllowBackgroundConnectionsRoaming
+          (InetSettingsModel *this,bool param_1)
+
+{
+  
+  uVar3 = ConnUi__InetSettingsModel__allowBackgroundConnectionsRoaming();
+  iVar2 = "restricted_mode_roaming";
+  iVar6 = 0x32dec + 0x4e09d284;
+  if (uVar3 != param_1) {
+    uVar7 = *(*(int *)(this + 8) + 8);
+    local_24[0] = QString("restricted_mode_roaming");
+    QVariant::QVariant(aQStack_38,!param_1);
+    iVar4 = ConnUi::ConnectivitySettings::set(uVar7,local_24,aQStack_38);
+    QVariant::~QVariant(aQStack_38);
+    if (iVar4 != 0) {
+      qWarning("Couldn't set %s, error=%i",iVar6 + iVar2,iVar4);
+    }
+  }
+  return;
+}
+
+// ===== 4e09d338 ConnUi::InetSettingsModel::~InetSettingsModel()
+
+/* ConnUi::InetSettingsModel::~InetSettingsModel() */
+
+InetSettingsModel * __thiscall
+ConnUi::InetSettingsModel::ConnUi__InetSettingsModel__D_InetSettingsModel(InetSettingsModel *this)
+
+{
+  
+  iVar1 = @ConnUi::InetSettingsModelPrivate::refCount;
+  iVar4 = 0x32d1c + 0x4e09d354;
+  *(int *)this = *(int *)@vtable for ConnUi::InetSettingsModel + 8;
+  local_1c = this;
+  QList<ConnUi::InetSettingsModel*>::QList_ConnUi__InetSettingsModel____removeAll
+            ((QList<ConnUi::InetSettingsModel*> *)(*(int *)(this + 8) + 0x10),&local_1c);
+  piVar2 = *(int **)(iVar4 + iVar1);
+  iVar3 = *piVar2 + -1;
+  *piVar2 = iVar3;
+  if (iVar3 < 1) {
+    piVar5 = *(int **)@ConnUi::InetSettingsModelPrivate::globalInstance;
+    piVar2 = (int *)*piVar5;
+    if (piVar2 != (int *)0x0) {
+      (**(code **)(*piVar2 + 0x10))();
+      *piVar5 = 0;
+    }
+    **(undefined4 **)(iVar4 + iVar1) = 0;
+  }
+  *(this + 8) = 0;
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4e09d3fc ConnUi::InetSettingsModel::~InetSettingsModel()
+
+/* ConnUi::InetSettingsModel::~InetSettingsModel() */
+
+InetSettingsModel * __thiscall
+ConnUi::InetSettingsModel::ConnUi__InetSettingsModel__D_InetSettingsModel(InetSettingsModel *this)
+
+{
+  
+  iVar1 = @ConnUi::InetSettingsModelPrivate::refCount;
+  iVar4 = 0x32c58 + 0x4e09d418;
+  *(int *)this = *(int *)@vtable for ConnUi::InetSettingsModel + 8;
+  local_1c = this;
+  QList<ConnUi::InetSettingsModel*>::QList_ConnUi__InetSettingsModel____removeAll
+            ((QList<ConnUi::InetSettingsModel*> *)(*(int *)(this + 8) + 0x10),&local_1c);
+  piVar2 = *(int **)(iVar4 + iVar1);
+  iVar3 = *piVar2 + -1;
+  *piVar2 = iVar3;
+  if (iVar3 < 1) {
+    piVar5 = *(int **)@ConnUi::InetSettingsModelPrivate::globalInstance;
+    piVar2 = (int *)*piVar5;
+    if (piVar2 != (int *)0x0) {
+      (**(code **)(*piVar2 + 0x10))();
+      *piVar5 = 0;
+    }
+    **(undefined4 **)(iVar4 + iVar1) = 0;
+  }
+  *(this + 8) = 0;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4e09d4b8 ConnUi::InetSettingsModel::~InetSettingsModel()
+
+/* ConnUi::InetSettingsModel::~InetSettingsModel() */
+
+InetSettingsModel * __thiscall
+ConnUi::InetSettingsModel::ConnUi__InetSettingsModel__D_InetSettingsModel(InetSettingsModel *this)
+
+{
+  
+  iVar1 = @ConnUi::InetSettingsModelPrivate::refCount;
+  iVar4 = 0x32b9c + 0x4e09d4d4;
+  *(int *)this = *(int *)@vtable for ConnUi::InetSettingsModel + 8;
+  local_1c = this;
+  QList<ConnUi::InetSettingsModel*>::QList_ConnUi__InetSettingsModel____removeAll
+            ((QList<ConnUi::InetSettingsModel*> *)(*(int *)(this + 8) + 0x10),&local_1c);
+  piVar2 = *(int **)(iVar4 + iVar1);
+  iVar3 = *piVar2 + -1;
+  *piVar2 = iVar3;
+  if (iVar3 < 1) {
+    piVar5 = *(int **)@ConnUi::InetSettingsModelPrivate::globalInstance;
+    piVar2 = (int *)*piVar5;
+    if (piVar2 != (int *)0x0) {
+      (**(code **)(*piVar2 + 0x10))();
+      *piVar5 = 0;
+    }
+    **(undefined4 **)(iVar4 + iVar1) = 0;
+  }
+  *(this + 8) = 0;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4e09d574 ConnUi::InetSettingsModelPrivate::internetEnabledChanged(bool)
+
+/* ConnUi::InetSettingsModelPrivate::internetEnabledChanged(bool) */
+
+void __thiscall
+ConnUi::InetSettingsModelPrivate::ConnUi__InetSettingsModelPrivate__internetEnabledChanged
+          (InetSettingsModelPrivate *this,bool param_1)
+
+{
+  
+  local_20 = *(int **)(this + 0x10);
+  if ((*(byte *)(local_20 + 4) & 1) == 0) {
+    QList<ConnUi::InetSettingsModel*>::QList_ConnUi__InetSettingsModel____detach_helper
+              ((QList<ConnUi::InetSettingsModel*> *)&local_20);
+  }
+  local_1c = 0;
+  local_18 = local_20 + local_20[2] + 5;
+  local_14 = local_20 + local_20[3] + 5;
+  if (local_18 != local_14) {
+    do {
+      InetSettingsModel::ConnUi__InetSettingsModel__internetEnabledChanged
+                ((InetSettingsModel *)*local_18,param_1);
+      local_18 = local_18 + 1;
+      if (local_1c != 0) break;
+    } while (local_18 != local_14);
+  }
+  QList<ConnUi::InetSettingsModel*>::QList_ConnUi__InetSettingsModel____D_QList
+            ((QList<ConnUi::InetSettingsModel*> *)&local_20);
+  return;
+}
+
+// ===== 4e09d638 ConnUi::InetSettingsModel::InetSettingsModel(QObject*)
+
+/* ConnUi::InetSettingsModel::InetSettingsModel(QObject*) */
+
+InetSettingsModel * __thiscall
+ConnUi::InetSettingsModel::ConnUi__InetSettingsModel__InetSettingsModel
+          (InetSettingsModel *this,QObject *param_1)
+
+{
+  
+  iVar1 = 0x32a14;
+  QObject::QObject((QObject *)this,param_1);
+  iVar1 = iVar1 + 0x4e09d65c;
+  puVar2 = *(undefined4 **)@ConnUi::InetSettingsModelPrivate::globalInstance;
+  this_00 = (InetSettingsModelPrivate *)*puVar2;
+  *(int *)this = *(int *)@vtable for ConnUi::InetSettingsModel + 8;
+  *(InetSettingsModelPrivate **)(this + 8) = this_00;
+  if (this_00 == (InetSettingsModelPrivate *)0x0) {
+    **(undefined4 **)@ConnUi::InetSettingsModelPrivate::refCount = 1;
+    this_00 = operator_new(0x20);
+    InetSettingsModelPrivate::ConnUi__InetSettingsModelPrivate__InetSettingsModelPrivate(this_00);
+    *puVar2 = this_00;
+    *(InetSettingsModelPrivate **)(this + 8) = this_00;
+  }
+  else {
+  }
+  local_1c = this;
+  QList<ConnUi::InetSettingsModel*>::QList_ConnUi__InetSettingsModel____append
+            ((QList<ConnUi::InetSettingsModel*> *)(this_00 + 0x10),&local_1c);
+  return this;
+}
+
+// ===== 4e09d6e8 ConnUi::InetSettingsModel::InetSettingsModel(QObject*)
+
+/* ConnUi::InetSettingsModel::InetSettingsModel(QObject*) */
+
+InetSettingsModel * __thiscall
+ConnUi::InetSettingsModel::ConnUi__InetSettingsModel__InetSettingsModel
+          (InetSettingsModel *this,QObject *param_1)
+
+{
+  
+  iVar1 = 0x32964;
+  QObject::QObject((QObject *)this,param_1);
+  iVar1 = iVar1 + 0x4e09d70c;
+  puVar2 = *(undefined4 **)@ConnUi::InetSettingsModelPrivate::globalInstance;
+  this_00 = (InetSettingsModelPrivate *)*puVar2;
+  *(int *)this = *(int *)@vtable for ConnUi::InetSettingsModel + 8;
+  *(InetSettingsModelPrivate **)(this + 8) = this_00;
+  if (this_00 == (InetSettingsModelPrivate *)0x0) {
+    **(undefined4 **)@ConnUi::InetSettingsModelPrivate::refCount = 1;
+    this_00 = operator_new(0x20);
+    InetSettingsModelPrivate::ConnUi__InetSettingsModelPrivate__InetSettingsModelPrivate(this_00);
+    *puVar2 = this_00;
+    *(InetSettingsModelPrivate **)(this + 8) = this_00;
+  }
+  else {
+  }
+  local_1c = this;
+  QList<ConnUi::InetSettingsModel*>::QList_ConnUi__InetSettingsModel____append
+            ((QList<ConnUi::InetSettingsModel*> *)(this_00 + 0x10),&local_1c);
+  return this;
+}
+
+// ===== 4e09d798 ConnUi::InetSettingsModelPrivate::valueChanged(QString const&)
+
+/* ConnUi::InetSettingsModelPrivate::valueChanged(QString const&) */
+
+void __thiscall
+ConnUi::InetSettingsModelPrivate::ConnUi__InetSettingsModelPrivate__valueChanged
+          (InetSettingsModelPrivate *this,QString *param_1)
+
+{
+  QList<ConnUi::InetSettingsModel*> *this_00;
+  
+  QObject::sender();
+  iVar3 = 0x328b0 + 0x4e09d7c0;
+  iVar2 = QMetaObject::cast(*(QObject **)@ConnUi::ConnectivitySettings::staticMetaObject);
+  if (*(int *)(this + 8) != iVar2) {
+    return;
+  }
+  if (**(int **)@QString::codecForCStrings == 0) {
+    local_1c = "auto_connect";
+    iVar2 = QString::operator==(param_1,(QLatin1String *)&local_1c);
+  }
+  else {
+    QString::fromAscii(&local_20,"auto_connect");
+    iVar2 = QString::operator==(param_1,(QString *)&local_20);
+  }
+  if (iVar2 == 0) {
+    iVar2 = QString::QString__operator___char_const___const(param_1,"restricted_mode");
+    if (iVar2 != 0) {
+      local_40 = *(int **)(this + 0x10);
+      if ((*(byte *)(local_40 + 4) & 1) == 0) {
+        QList<ConnUi::InetSettingsModel*>::QList_ConnUi__InetSettingsModel____detach_helper
+                  ((QList<ConnUi::InetSettingsModel*> *)&local_40);
+      }
+      local_3c = 0;
+      local_38 = local_40 + local_40[2] + 5;
+      local_34 = local_40 + local_40[3] + 5;
+      if (local_38 != local_34) {
+        do {
+          pIVar4 = (InetSettingsModel *)*local_38;
+          bVar1 = (bool)InetSettingsModel::ConnUi__InetSettingsModel__allowBackgroundConnections();
+          InetSettingsModel::ConnUi__InetSettingsModel__allowBackgroundConnectionsChanged
+                    (pIVar4,bVar1);
+          bVar1 = (bool)InetSettingsModel::
+                        ConnUi__InetSettingsModel__allowBackgroundConnectionsRoaming();
+          InetSettingsModel::ConnUi__InetSettingsModel__allowBackgroundConnectionsRoamingChanged
+                    (pIVar4,bVar1);
+          local_38 = local_38 + 1;
+          if (local_3c != 0) break;
+        } while (local_38 != local_34);
+      }
+      QList<ConnUi::InetSettingsModel*>::QList_ConnUi__InetSettingsModel____D_QList
+                ((QList<ConnUi::InetSettingsModel*> *)&local_40);
+      return;
+    }
+    iVar2 = QString::QString__operator___char_const___const(param_1,"restricted_mode_roaming");
+    if (iVar2 == 0) {
+      return;
+    }
+    local_50 = *(int **)(this + 0x10);
+    this_00 = (QList<ConnUi::InetSettingsModel*> *)&local_50;
+    if ((*(byte *)(local_50 + 4) & 1) == 0) {
+      QList<ConnUi::InetSettingsModel*>::QList_ConnUi__InetSettingsModel____detach_helper(this_00);
+    }
+    local_4c = 0;
+    local_48 = local_50 + local_50[2] + 5;
+    local_44 = local_50 + local_50[3] + 5;
+    if (local_48 != local_44) {
+      do {
+        pIVar4 = (InetSettingsModel *)*local_48;
+        bVar1 = (bool)InetSettingsModel::
+                      ConnUi__InetSettingsModel__allowBackgroundConnectionsRoaming();
+        InetSettingsModel::ConnUi__InetSettingsModel__allowBackgroundConnectionsRoamingChanged
+                  (pIVar4,bVar1);
+        local_48 = local_48 + 1;
+        if (local_4c != 0) break;
+      } while (local_48 != local_44);
+    }
+  }
+  else {
+    local_30 = *(int **)(this + 0x10);
+    this_00 = (QList<ConnUi::InetSettingsModel*> *)&local_30;
+    if ((*(byte *)(local_30 + 4) & 1) == 0) {
+      QList<ConnUi::InetSettingsModel*>::QList_ConnUi__InetSettingsModel____detach_helper(this_00);
+    }
+    local_2c = 0;
+    local_28 = local_30 + local_30[2] + 5;
+    local_24 = local_30 + local_30[3] + 5;
+    if (local_28 != local_24) {
+      do {
+        pIVar4 = (InetSettingsModel *)*local_28;
+        bVar1 = (bool)InetSettingsModel::ConnUi__InetSettingsModel__keepMeConnected();
+        InetSettingsModel::ConnUi__InetSettingsModel__keepMeConnectedChanged(pIVar4,bVar1);
+        local_28 = local_28 + 1;
+        if (local_2c != 0) {
+          QList<ConnUi::InetSettingsModel*>::QList_ConnUi__InetSettingsModel____D_QList(this_00);
+          return;
+        }
+      } while (local_28 != local_24);
+    }
+  }
+  QList<ConnUi::InetSettingsModel*>::QList_ConnUi__InetSettingsModel____D_QList(this_00);
+  return;
+}
+
+// ===== 4e09dafc ConnUi::InetSettingsModel::setAllowBackgroundConnections(bool)
+
+/* ConnUi::InetSettingsModel::setAllowBackgroundConnections(bool) */
+
+void __thiscall
+ConnUi::InetSettingsModel::ConnUi__InetSettingsModel__setAllowBackgroundConnections
+          (InetSettingsModel *this,bool param_1)
+
+{
+  
+  uVar2 = ConnUi__InetSettingsModel__allowBackgroundConnections();
+  iVar5 = "restricted_mode";
+  iVar6 = 0x32550 + 0x4e09db20;
+  if (uVar2 != param_1) {
+    uVar7 = *(*(int *)(this + 8) + 8);
+    local_24 = QString("restricted_mode");
+    QVariant::QVariant(aQStack_38,!param_1);
+    iVar3 = ConnUi::ConnectivitySettings::set(uVar7,&local_24,aQStack_38);
+    QVariant::~QVariant(aQStack_38);
+    if (iVar3 != 0) {
+      qWarning("Couldn't set %s, error=%i",iVar6 + iVar5,iVar3);
+    }
+    this_00 = *(InetSettingsModelPrivate **)(this + 8);
+    local_28 = QString("restricted_mode_roaming");
+    InetSettingsModelPrivate::ConnUi__InetSettingsModelPrivate__valueChanged
+              (this_00,(QString *)&local_28);
+  }
+  return;
+}
+
+// ===== 4e09dc24 QList<ConnUi::InetSettingsModel*>::~QList()
+
+/* QList<ConnUi::InetSettingsModel*>::~QList() */
+
+QList<ConnUi::InetSettingsModel*> * __thiscall
+QList<ConnUi::InetSettingsModel*>::QList_ConnUi__InetSettingsModel____D_QList
+          (QList<ConnUi::InetSettingsModel*> *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  if (piVar3 != (int *)0x0) {
+    if ((iVar2 + -1 == 0) && (**(int **)this == 0)) {
+      qFree(*(int **)this);
+      return this;
+    }
+  }
+  return this;
+}
+
+// ===== 4e09dc7c QString::operator==(char const*) const
+
+/* QString::TEMPNAMEPLACEHOLDERVALUE(char const*) const */
+
+undefined4 __thiscall QString::QString__operator___char_const___const(QString *this,char *param_1)
+
+{
+  
+  if (**(int **)(0x323d8 + 0x4e09dc98 + @QString::codecForCStrings) == 0) {
+    local_14 = param_1;
+    uVar2 = QString::operator==(this,(QLatin1String *)&local_14);
+  }
+  else {
+    QString::fromAscii(&local_18,(int)param_1);
+    uVar2 = QString::operator==(this,(QString *)&local_18);
+  }
+  return uVar2;
+}
+
+// ===== 4e09dd20 QList<ConnUi::InetSettingsModel*>::detach_helper()
+
+/* QList<ConnUi::InetSettingsModel*>::detach_helper() */
+
+void __thiscall
+QList<ConnUi::InetSettingsModel*>::QList_ConnUi__InetSettingsModel____detach_helper
+          (QList<ConnUi::InetSettingsModel*> *this)
+
+{
+  
+  iVar5 = *(int *)this;
+  iVar3 = *(int *)(iVar5 + 8);
+  piVar2 = (int *)QListData::detach((int)this);
+  iVar6 = *(int *)this;
+  __src = (void *)(iVar5 + iVar3 * 4 + 0x14);
+  __dest = (void *)(iVar6 + *(int *)(iVar6 + 8) * 4 + 0x14);
+  if ((__src != __dest) &&
+     (uVar4 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14) - (int)__dest, 3 < (int)uVar4)) {
+    memcpy(__dest,__src,uVar4 & 0xfffffffc);
+  }
+  if (iVar3 + -1 != 0) {
+    return;
+  }
+  if (*piVar2 == 0) {
+    qFree(piVar2);
+    return;
+  }
+  return;
+}
+
+// ===== 4e09ddb4 QList<ConnUi::InetSettingsModel*>::removeAll(ConnUi::InetSettingsModel* const&)
+
+/* QList<ConnUi::InetSettingsModel*>::removeAll(ConnUi::InetSettingsModel* const&) */
+
+int __thiscall
+QList<ConnUi::InetSettingsModel*>::QList_ConnUi__InetSettingsModel____removeAll
+          (QList<ConnUi::InetSettingsModel*> *this,InetSettingsModel **param_1)
+
+{
+  
+  if ((**(int **)this != 1) &&
+     (*(int **)this != *(int **)(0x32298 + 0x4e09ddd8 + @QListData::shared_null))) {
+    QList_ConnUi__InetSettingsModel____detach_helper(this);
+  }
+  iVar3 = *(int *)this;
+  iVar4 = 0;
+  pIVar5 = *param_1;
+  iVar6 = 0;
+  iVar2 = *(int *)(iVar3 + 8);
+  iVar1 = *(int *)(iVar3 + 0xc) - iVar2;
+  while (iVar4 < iVar1) {
+    if (pIVar5 == *(InetSettingsModel **)(iVar3 + (iVar2 + iVar4) * 4 + 0x14)) {
+      QListData::remove((int)this);
+      iVar3 = *(int *)this;
+      iVar6 = iVar6 + 1;
+      iVar2 = *(int *)(iVar3 + 8);
+      iVar1 = *(int *)(iVar3 + 0xc) - iVar2;
+    }
+    else {
+      iVar4 = iVar4 + 1;
+    }
+  }
+  return iVar6;
+}
+
+// ===== 4e09de64 QList<ConnUi::InetSettingsModel*>::append(ConnUi::InetSettingsModel* const&)
+
+/* QList<ConnUi::InetSettingsModel*>::append(ConnUi::InetSettingsModel* const&) */
+
+void __thiscall
+QList<ConnUi::InetSettingsModel*>::QList_ConnUi__InetSettingsModel____append
+          (QList<ConnUi::InetSettingsModel*> *this,InetSettingsModel **param_1)
+
+{
+  
+  piVar5 = *(int **)this;
+  if (*piVar5 == 1) {
+    pIVar8 = *param_1;
+    puVar3 = QListData::append();
+    *puVar3 = pIVar8;
+  }
+  else {
+    local_24[0] = 0x7fffffff;
+    iVar7 = piVar5[2];
+    piVar2 = (int *)QListData::detach_grow((int *)this,(int)local_24);
+    iVar6 = *(int *)this;
+    piVar5 = piVar5 + iVar7 + 5;
+    __n = local_24[0] * 4;
+    iVar7 = *(int *)(iVar6 + 8) + 4;
+    __dest = (int *)(iVar6 + iVar7 * 4 + 4);
+    if ((piVar5 != __dest) && (3 < (int)__n)) {
+      memcpy(__dest,piVar5,__n);
+      iVar6 = *(int *)this;
+      __n = local_24[0] << 2;
+      iVar7 = *(int *)(iVar6 + 8) + 4;
+    }
+    __dest_00 = (void *)(iVar6 + iVar7 * 4 + local_24[0] * 4 + 8);
+    if ((__dest_00 != (void *)((int)piVar5 + __n)) &&
+       (uVar4 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14) - (int)__dest_00, 3 < (int)uVar4)) {
+      memcpy(__dest_00,(void *)((int)piVar5 + __n),uVar4 & 0xfffffffc);
+    }
+    if ((iVar6 + -1 == 0) && (*piVar2 == 0)) {
+      qFree(piVar2);
+    }
+    *(InetSettingsModel **)(*(int *)this + *(int *)(*(int *)this + 8) * 4 + 0x14 + local_24[0] * 4)
+         = *param_1;
+  }
+  return;
+}
+

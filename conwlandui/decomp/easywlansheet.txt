@@ -1,0 +1,328 @@
+// ===== 00021048 ConnUi::EasyWlanSheet::configurationWidgets()
+
+/* ConnUi::EasyWlanSheet::configurationWidgets() */
+
+void __thiscall
+ConnUi::EasyWlanSheet::ConnUi__EasyWlanSheet__configurationWidgets(EasyWlanSheet *this)
+
+{
+  
+  piVar2 = *(int **)(0x42a48 + 0x21058 + @QListData::shared_null);
+  *(int **)this = piVar2;
+  return;
+}
+
+// ===== 0002108c ConnUi::EasyWlanSheet::ssid() const
+
+/* ConnUi::EasyWlanSheet::ssid() const */
+
+void ConnUi::EasyWlanSheet::ConnUi__EasyWlanSheet__ssid(void)
+
+{
+  
+  piVar2 = (int *)**(undefined4 **)(in_r1 + 0x20);
+  *in_r0 = piVar2;
+  return;
+}
+
+// ===== 000210c0 ConnUi::EasyWlanSheet::addItem(QGraphicsWidget*)
+
+/* ConnUi::EasyWlanSheet::addItem(QGraphicsWidget*) */
+
+void __thiscall
+ConnUi::EasyWlanSheet::ConnUi__EasyWlanSheet__addItem(EasyWlanSheet *this,QGraphicsWidget *param_1)
+
+{
+  
+  piVar1 = *(int **)(*(int *)(this + 0x20) + 8);
+  if (piVar1 == (int *)0x0) {
+    (**(code **)(*(int *)this + 300))();
+    piVar1 = *(int **)(*(int *)(this + 0x20) + 8);
+  }
+  if (param_1 != (QGraphicsWidget *)0x0) {
+    param_1 = param_1 + 0x10;
+  }
+  (**(code **)(*piVar1 + 0x34))(piVar1,param_1);
+  return;
+}
+
+// ===== 00021120 ConnUi::EasyWlanSheet::deleteItem(QGraphicsWidget*)
+
+/* ConnUi::EasyWlanSheet::deleteItem(QGraphicsWidget*) */
+
+void __thiscall
+ConnUi::EasyWlanSheet::ConnUi__EasyWlanSheet__deleteItem
+          (EasyWlanSheet *this,QGraphicsWidget *param_1)
+
+{
+  
+  piVar1 = *(int **)(*(int *)(this + 0x20) + 4);
+  if (piVar1 == (int *)0x0) {
+    return;
+  }
+  if (param_1 != (QGraphicsWidget *)0x0) {
+    param_1 = param_1 + 0x10;
+  }
+  (**(code **)(*piVar1 + 0x34))(piVar1,param_1);
+  return;
+}
+
+// ===== 00021150 ConnUi::EasyWlanSheet::createContent()
+
+/* ConnUi::EasyWlanSheet::createContent() */
+
+void __thiscall ConnUi::EasyWlanSheet::ConnUi__EasyWlanSheet__createContent(EasyWlanSheet *this)
+
+{
+  
+  this_00 = operator_new(0x1c);
+  MWidget::MWidget(this_00,(QGraphicsItem *)0x0);
+  this_01 = operator_new(0xc);
+  if (this_00 == (MWidget *)0x0) {
+    pQVar6 = (QGraphicsLayoutItem *)0x0;
+  }
+  else {
+    pQVar6 = (QGraphicsLayoutItem *)(this_00 + 0x10);
+  }
+  MLayout::MLayout(this_01,pQVar6);
+  *(MLayout **)(*(int *)(this + 0x20) + 4) = this_01;
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this_00);
+  pMVar3 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar3,*(*(int *)(this + 0x20) + 4),2);
+  fVar2 = @dynamic_63968;
+  *(MLinearLayoutPolicy **)(*(int *)(this + 0x20) + 8) = pMVar3;
+  MAbstractLayoutPolicy::setContentsMargins(fVar2,fVar2,fVar2,fVar2);
+  (**(code **)(**(int **)(*(int *)(this + 0x20) + 8) + 0x1c))@dynamic_63968;
+  (**(code **)(*(int *)this + 0x130))&local_1c,this;
+  local_2c = local_1c;
+  if ((*(byte *)(local_1c + 4) & 1) == 0) {
+    __src = local_1c + local_1c[2] + 5;
+    piVar5 = (int *)QListData::detach((int)&local_2c);
+    __dest = local_2c + local_2c[2] + 5;
+    if ((__src != __dest) &&
+       (uVar7 = (int)local_2c + ((local_2c[3] * 4 + 0x14) - (int)__dest), 3 < (int)uVar7)) {
+      memcpy(__dest,__src,uVar7 & 0xfffffffc);
+    }
+    if ((iVar4 + -1 == 0) && (*piVar5 == 0)) {
+      qFree(piVar5);
+    }
+  }
+  local_28 = 0;
+  local_24 = local_2c + local_2c[2] + 5;
+  local_20 = local_2c + local_2c[3] + 5;
+  if (local_24 != local_20) {
+    do {
+      iVar4 = *local_24 + 0x10;
+      if (*local_24 == 0) {
+        iVar4 = 0;
+      }
+      (**(code **)(**(int **)(*(int *)(this + 0x20) + 8) + 0x34))
+                (*(int **)(*(int *)(this + 0x20) + 8),iVar4);
+      local_24 = local_24 + 1;
+    } while ((local_28 == 0) && (local_24 != local_20));
+  }
+  if (local_2c != (int *)0x0) {
+    if ((iVar4 + -1 == 0) && (*local_2c == 0)) {
+      qFree(local_2c);
+    }
+  }
+  this_02 = operator_new(0x20);
+  ConnUi::DialogHelperWidget::DialogHelperWidget(this_02,this_00,(QGraphicsItem *)0x0);
+  ConnUi::SimpleSheet::setContent((QGraphicsWidget *)this);
+  if (local_1c != (int *)0x0) {
+    if ((iVar4 + -1 == 0) && (*local_1c == 0)) {
+      qFree(local_1c);
+    }
+  }
+  return;
+}
+
+// ===== 000213f8 non-virtual thunk to ConnUi::EasyWlanSheet::~EasyWlanSheet()
+
+/* non-virtual thunk to ConnUi::EasyWlanSheet::~EasyWlanSheet() */
+
+void __thiscall
+ConnUi::EasyWlanSheet::non_virtual_thunk_to_ConnUi__EasyWlanSheet__D_EasyWlanSheet
+          (EasyWlanSheet *this)
+
+{
+  ConnUi__EasyWlanSheet__D_EasyWlanSheet(this + -0x10);
+  return;
+}
+
+// ===== 00021400 non-virtual thunk to ConnUi::EasyWlanSheet::~EasyWlanSheet()
+
+/* non-virtual thunk to ConnUi::EasyWlanSheet::~EasyWlanSheet() */
+
+void __thiscall
+ConnUi::EasyWlanSheet::non_virtual_thunk_to_ConnUi__EasyWlanSheet__D_EasyWlanSheet
+          (EasyWlanSheet *this)
+
+{
+  ConnUi__EasyWlanSheet__D_EasyWlanSheet(this + -8);
+  return;
+}
+
+// ===== 00021408 ConnUi::EasyWlanSheet::~EasyWlanSheet()
+
+/* ConnUi::EasyWlanSheet::~EasyWlanSheet() */
+
+EasyWlanSheet * __thiscall
+ConnUi::EasyWlanSheet::ConnUi__EasyWlanSheet__D_EasyWlanSheet(EasyWlanSheet *this)
+
+{
+  
+  puVar4 = *(undefined4 **)(this + 0x20);
+  iVar2 = *(int *)(0x42680 + 0x21420 + @vtable for ConnUi::EasyWlanSheet);
+  *(int *)(this + 0x10) = iVar2 + 0x1e0;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x144;
+  if (puVar4 != 0x0) {
+    piVar3 = (int *)*puVar4;
+    operator_delete(puVar4);
+  }
+  ConnUi::SimpleSheet::~SimpleSheet((SimpleSheet *)this);
+  return this;
+}
+
+// ===== 00021494 ConnUi::EasyWlanSheet::EasyWlanSheet(QString const&)
+
+/* ConnUi::EasyWlanSheet::EasyWlanSheet(QString const&) */
+
+EasyWlanSheet * __thiscall
+ConnUi::EasyWlanSheet::ConnUi__EasyWlanSheet__EasyWlanSheet(EasyWlanSheet *this,QString *param_1)
+
+{
+  
+  iVar4 = 0x425e4;
+  ConnUi::SimpleSheet::SimpleSheet((SimpleSheet *)this);
+  iVar4 = iVar4 + 0x214bc;
+  iVar5 = *(int *)@vtable for ConnUi::EasyWlanSheet;
+  *(int *)(this + 0x10) = iVar5 + 0x1e0;
+  *(int *)this = iVar5 + 8;
+  *(int *)(this + 8) = iVar5 + 0x144;
+  puVar2 = operator_new(0xc);
+  piVar6 = *(int **)@QString::shared_null;
+  *puVar2 = piVar6;
+  iVar5 = "qtn_conn_sic_title";
+  *(undefined4 **)(this + 0x20) = puVar2;
+  qtTrId(&local_1c,iVar4 + iVar5);
+  ConnUi::SimpleSheet::setTitle((QString *)this);
+  QString::operator=(*(QString **)(this + 0x20),param_1);
+  iVar5 = "qtn_conn_connect";
+  iVar3 = *(int *)(this + 0x20);
+  *(iVar3 + 8) = 0;
+  *(iVar3 + 4) = 0;
+  qtTrId(&local_20,iVar4 + iVar5);
+  ConnUi::SimpleSheet::setAcceptLabel((QString *)this);
+  qtTrId(&local_24,"qtn_comm_cancel");
+  ConnUi::SimpleSheet::setRejectLabel((QString *)this);
+  return this;
+}
+
+// ===== 00021624 ConnUi::EasyWlanSheet::EasyWlanSheet(QString const&)
+
+/* ConnUi::EasyWlanSheet::EasyWlanSheet(QString const&) */
+
+EasyWlanSheet * __thiscall
+ConnUi::EasyWlanSheet::ConnUi__EasyWlanSheet__EasyWlanSheet(EasyWlanSheet *this,QString *param_1)
+
+{
+  
+  iVar4 = 0x42454;
+  ConnUi::SimpleSheet::SimpleSheet((SimpleSheet *)this);
+  iVar4 = iVar4 + 0x2164c;
+  iVar5 = *(int *)@vtable for ConnUi::EasyWlanSheet;
+  *(int *)(this + 0x10) = iVar5 + 0x1e0;
+  *(int *)this = iVar5 + 8;
+  *(int *)(this + 8) = iVar5 + 0x144;
+  puVar2 = operator_new(0xc);
+  piVar6 = *(int **)@QString::shared_null;
+  *puVar2 = piVar6;
+  iVar5 = "qtn_conn_sic_title";
+  *(undefined4 **)(this + 0x20) = puVar2;
+  qtTrId(&local_1c,iVar4 + iVar5);
+  ConnUi::SimpleSheet::setTitle((QString *)this);
+  QString::operator=(*(QString **)(this + 0x20),param_1);
+  iVar5 = "qtn_conn_connect";
+  iVar3 = *(int *)(this + 0x20);
+  *(iVar3 + 8) = 0;
+  *(iVar3 + 4) = 0;
+  qtTrId(&local_20,iVar4 + iVar5);
+  ConnUi::SimpleSheet::setAcceptLabel((QString *)this);
+  qtTrId(&local_24,"qtn_comm_cancel");
+  ConnUi::SimpleSheet::setRejectLabel((QString *)this);
+  return this;
+}
+
+// ===== 000217b4 ConnUi::EasyWlanSheet::~EasyWlanSheet()
+
+/* ConnUi::EasyWlanSheet::~EasyWlanSheet() */
+
+EasyWlanSheet * __thiscall
+ConnUi::EasyWlanSheet::ConnUi__EasyWlanSheet__D_EasyWlanSheet(EasyWlanSheet *this)
+
+{
+  
+  puVar4 = *(undefined4 **)(this + 0x20);
+  iVar2 = *(int *)(0x422d4 + 0x217cc + @vtable for ConnUi::EasyWlanSheet);
+  *(int *)(this + 0x10) = iVar2 + 0x1e0;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x144;
+  if (puVar4 != 0x0) {
+    piVar3 = (int *)*puVar4;
+    operator_delete(puVar4);
+  }
+  ConnUi::SimpleSheet::~SimpleSheet((SimpleSheet *)this);
+  return this;
+}
+
+// ===== 00021840 non-virtual thunk to ConnUi::EasyWlanSheet::~EasyWlanSheet()
+
+/* non-virtual thunk to ConnUi::EasyWlanSheet::~EasyWlanSheet() */
+
+void __thiscall
+ConnUi::EasyWlanSheet::non_virtual_thunk_to_ConnUi__EasyWlanSheet__D_EasyWlanSheet
+          (EasyWlanSheet *this)
+
+{
+  ConnUi__EasyWlanSheet__D_EasyWlanSheet(this + -0x10);
+  return;
+}
+
+// ===== 00021848 non-virtual thunk to ConnUi::EasyWlanSheet::~EasyWlanSheet()
+
+/* non-virtual thunk to ConnUi::EasyWlanSheet::~EasyWlanSheet() */
+
+void __thiscall
+ConnUi::EasyWlanSheet::non_virtual_thunk_to_ConnUi__EasyWlanSheet__D_EasyWlanSheet
+          (EasyWlanSheet *this)
+
+{
+  ConnUi__EasyWlanSheet__D_EasyWlanSheet(this + -8);
+  return;
+}
+
+// ===== 00021850 ConnUi::EasyWlanSheet::~EasyWlanSheet()
+
+/* ConnUi::EasyWlanSheet::~EasyWlanSheet() */
+
+EasyWlanSheet * __thiscall
+ConnUi::EasyWlanSheet::ConnUi__EasyWlanSheet__D_EasyWlanSheet(EasyWlanSheet *this)
+
+{
+  
+  puVar4 = *(undefined4 **)(this + 0x20);
+  iVar2 = *(int *)(0x42238 + 0x21868 + @vtable for ConnUi::EasyWlanSheet);
+  *(int *)(this + 0x10) = iVar2 + 0x1e0;
+  *(int *)this = iVar2 + 8;
+  *(int *)(this + 8) = iVar2 + 0x144;
+  if (puVar4 != 0x0) {
+    piVar3 = (int *)*puVar4;
+    operator_delete(puVar4);
+  }
+  ConnUi::SimpleSheet::~SimpleSheet((SimpleSheet *)this);
+  operator_delete(this);
+  return this;
+}
+

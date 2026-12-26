@@ -1,0 +1,48 @@
+// ===== 00051284 ConnUi::WpaPskSheet::metaObject() const
+
+/* ConnUi::WpaPskSheet::metaObject() const */
+
+int __thiscall ConnUi::WpaPskSheet::ConnUi__WpaPskSheet__metaObject(WpaPskSheet *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x12804 + 0x5129c + @ConnUi::WpaPskSheet::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 000512c4 ConnUi::WpaPskSheet::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::WpaPskSheet::qt_metacall(QMetaObject::Call, int, void**) */
+
+void ConnUi::WpaPskSheet::ConnUi__WpaPskSheet__qt_metacall(void)
+
+{
+  EasyWlanSheet::ConnUi__EasyWlanSheet__qt_metacall();
+  return;
+}
+
+// ===== 000512d8 ConnUi::WpaPskSheet::qt_metacast(char const*)
+
+/* ConnUi::WpaPskSheet::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::WpaPskSheet::ConnUi__WpaPskSheet__qt_metacast(WpaPskSheet *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x127b0 + 0x512f0 + "ConnUi::WpaPskSheet"));
+  if (iVar1 == 0) {
+    return;
+  }
+                    /* WARNING: Could not recover jumptable at 0x0001fb78. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*(code *)PTR_ConnUi__EasyWlanSheet__qt_metacast_00064218)(this,param_1);
+  return;
+}
+

@@ -1,0 +1,184 @@
+// ===== 00043450 ConnUi::SSIDValidator::validate(QString&, int&) const
+
+/* ConnUi::SSIDValidator::validate(QString&, int&) const */
+
+undefined4 ConnUi::SSIDValidator::ConnUi__SSIDValidator__validate(QString *param_1,int *param_2)
+
+{
+  
+  iVar1 = &bss_648a4;
+  iVar4 = 0x20634 + 0x4346c;
+  iVar6 = &bss_648a4;
+  ppQVar5 = *(QObject ***)(param_1 + 8);
+  if (((*(uint *)&bss_648a4 & 1) == 0) &&
+     (iVar2 = __cxa_guard_acquire(iVar6), iVar2 != 0)) {
+    local_2c[0] = QString::fromAscii_helper("[^\\x0000-\\x007F]",-1);
+    QRegExp::QRegExp((QRegExp *)(iVar6 + 4),(QString *)local_2c,1,0);
+    __cxa_guard_release(iVar6);
+    __aeabi_atexit((QRegExp *)(iVar6 + 4),*(@QRegExp::~QRegExp()),
+                   *@data_647b0);
+    QString::QString__D_QString((QString *)local_2c);
+  }
+  iVar1 = QString::indexOf((QRegExp *)param_2,iVar4 + iVar1 + 4);
+  if (iVar1 == -1) {
+    if (*(int *)(*param_2 + 8) < 0x21) {
+      return 2;
+    }
+    if (*ppQVar5 == (QObject *)0x0) {
+      this = aQStack_34;
+      qtTrId(this,"qtn_conn_error_max_char");
+      pQVar3 = (QObject *)ConnUi::SimpleInformationBanner::show(this,3000);
+      if (*ppQVar5 != pQVar3) {
+        QMetaObject::changeGuard(ppQVar5,pQVar3);
+      }
+LAB_00043510:
+      QString::QString__D_QString(this);
+      return 0;
+    }
+  }
+  else if (ppQVar5[1] == (QObject *)0x0) {
+    this = aQStack_30;
+    qtTrId(this,"qtn_conn_error_only_ascii");
+    pQVar3 = (QObject *)ConnUi::SimpleInformationBanner::show(this,3000);
+    if (ppQVar5[1] != pQVar3) {
+      QMetaObject::changeGuard(ppQVar5 + 1,pQVar3);
+    }
+    goto LAB_00043510;
+  }
+  return 0;
+}
+
+// ===== 000435ec ConnUi::SSIDValidator::~SSIDValidator()
+
+/* ConnUi::SSIDValidator::~SSIDValidator() */
+
+SSIDValidator * __thiscall
+ConnUi::SSIDValidator::ConnUi__SSIDValidator__D_SSIDValidator(SSIDValidator *this)
+
+{
+  
+  ppQVar1 = *(QObject ***)(this + 8);
+  *(int *)this = *(int *)(0x204a0 + 0x43600 + @vtable for ConnUi::SSIDValidator) + 8;
+  if (ppQVar1 != (QObject **)0x0) {
+    QMetaObject::removeGuard(ppQVar1 + 1);
+    QMetaObject::removeGuard(ppQVar1);
+    operator_delete(ppQVar1);
+  }
+  QValidator::~QValidator((QValidator *)this);
+  return this;
+}
+
+// ===== 0004364c ConnUi::SSIDValidator::SSIDValidator(QObject*)
+
+/* ConnUi::SSIDValidator::SSIDValidator(QObject*) */
+
+SSIDValidator * __thiscall
+ConnUi::SSIDValidator::ConnUi__SSIDValidator__SSIDValidator(SSIDValidator *this,QObject *param_1)
+
+{
+  
+  iVar1 = 0x20434;
+  QValidator::QValidator((QValidator *)this,param_1);
+  *(int *)this = *(int *)(iVar1 + 0x4366c + @vtable for ConnUi::SSIDValidator) + 8;
+  puVar2 = operator_new(8);
+  *(undefined4 **)(this + 8) = puVar2;
+  puVar2[1] = 0;
+  *puVar2 = 0;
+  return this;
+}
+
+// ===== 000436a0 ConnUi::SSIDValidator::SSIDValidator(QObject*)
+
+/* ConnUi::SSIDValidator::SSIDValidator(QObject*) */
+
+SSIDValidator * __thiscall
+ConnUi::SSIDValidator::ConnUi__SSIDValidator__SSIDValidator(SSIDValidator *this,QObject *param_1)
+
+{
+  
+  iVar1 = 0x203e0;
+  QValidator::QValidator((QValidator *)this,param_1);
+  *(int *)this = *(int *)(iVar1 + 0x436c0 + @vtable for ConnUi::SSIDValidator) + 8;
+  puVar2 = operator_new(8);
+  *(undefined4 **)(this + 8) = puVar2;
+  puVar2[1] = 0;
+  *puVar2 = 0;
+  return this;
+}
+
+// ===== 000436f4 FUN_000436f4
+
+void FUN_000436f4(void)
+
+{
+  
+  iVar5 = @QString::~QString();
+  iVar2 = 0x20394 + 0x4370c;
+  uVar1 = QString::fromAscii_helper("FullEventBanner",-1);
+  uVar4 = *(iVar2 + iVar5);
+  iVar5 = &bss_648a4;
+  uVar3 = *@data_647b0;
+  *(iVar5 + 8) = uVar1;
+  __aeabi_atexit((iVar5 + 8),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("ShortEventBanner",-1);
+  *(iVar5 + 0xc) = uVar1;
+  __aeabi_atexit((iVar5 + 0xc),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("PrivateEventBanner",-1);
+  *(iVar5 + 0x10) = uVar1;
+  __aeabi_atexit((iVar5 + 0x10),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("InformationBanner",-1);
+  *(iVar5 + 0x14) = uVar1;
+  __aeabi_atexit((iVar5 + 0x14),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("LockScreenEventBanner",-1);
+  *(iVar5 + 0x18) = uVar1;
+  __aeabi_atexit((iVar5 + 0x18),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("SystemBanner",-1);
+  *(iVar5 + 0x1c) = uVar1;
+  __aeabi_atexit((iVar5 + 0x1c),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("GenericBanner",-1);
+  *(iVar5 + 0x20) = uVar1;
+  __aeabi_atexit((iVar5 + 0x20),uVar4,uVar3);
+  return;
+}
+
+// ===== 00043860 ConnUi::SSIDValidator::~SSIDValidator()
+
+/* ConnUi::SSIDValidator::~SSIDValidator() */
+
+SSIDValidator * __thiscall
+ConnUi::SSIDValidator::ConnUi__SSIDValidator__D_SSIDValidator(SSIDValidator *this)
+
+{
+  
+  ppQVar1 = *(QObject ***)(this + 8);
+  *(int *)this = *(int *)(0x2022c + 0x43874 + @vtable for ConnUi::SSIDValidator) + 8;
+  if (ppQVar1 != (QObject **)0x0) {
+    QMetaObject::removeGuard(ppQVar1 + 1);
+    QMetaObject::removeGuard(ppQVar1);
+    operator_delete(ppQVar1);
+  }
+  QValidator::~QValidator((QValidator *)this);
+  return this;
+}
+
+// ===== 000438c0 ConnUi::SSIDValidator::~SSIDValidator()
+
+/* ConnUi::SSIDValidator::~SSIDValidator() */
+
+SSIDValidator * __thiscall
+ConnUi::SSIDValidator::ConnUi__SSIDValidator__D_SSIDValidator(SSIDValidator *this)
+
+{
+  
+  ppQVar1 = *(QObject ***)(this + 8);
+  *(int *)this = *(int *)(0x201cc + 0x438d4 + @vtable for ConnUi::SSIDValidator) + 8;
+  if (ppQVar1 != (QObject **)0x0) {
+    QMetaObject::removeGuard(ppQVar1 + 1);
+    QMetaObject::removeGuard(ppQVar1);
+    operator_delete(ppQVar1);
+  }
+  QValidator::~QValidator((QValidator *)this);
+  operator_delete(this);
+  return this;
+}
+

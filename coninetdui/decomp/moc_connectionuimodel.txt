@@ -1,0 +1,72 @@
+// ===== 4e0bc98c ConnUi::ConnectionUiModel::metaObject() const
+
+/* ConnUi::ConnectionUiModel::metaObject() const */
+
+int __thiscall
+ConnUi::ConnectionUiModel::ConnUi__ConnectionUiModel__metaObject(ConnectionUiModel *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x136cc + 0x4e0bc9a4 + @ConnUi::ConnectionUiModel::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e0bc9cc ConnUi::ConnectionUiModel::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::ConnectionUiModel::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::ConnectionUiModel::ConnUi__ConnectionUiModel__qt_metacall
+          (ConnectionUiModel *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QAbstractProxyModel::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 1) {
+      iVar1 = -2;
+      ConnUi__ConnectionUiModel__sourceRowsInserted
+                (this,*(QModelIndex **)(param_4 + 4),**(int **)(param_4 + 8),
+                 **(int **)(param_4 + 0xc));
+    }
+    else if (iVar1 == 2) {
+      iVar1 = -1;
+      ConnUi__ConnectionUiModel__sourceRowsRemoved
+                (this,*(QModelIndex **)(param_4 + 4),**(int **)(param_4 + 8),
+                 **(int **)(param_4 + 0xc));
+    }
+    else {
+      if (iVar1 == 0) {
+        ConnUi__ConnectionUiModel__sourceDataChanged
+                  (this,*(QModelIndex **)(param_4 + 4),*(QModelIndex **)(param_4 + 8));
+      }
+      iVar1 = iVar1 + -3;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 4e0bca6c ConnUi::ConnectionUiModel::qt_metacast(char const*)
+
+/* ConnUi::ConnectionUiModel::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::ConnectionUiModel::ConnUi__ConnectionUiModel__qt_metacast
+          (ConnectionUiModel *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x135ec + 0x4e0bca84 + "ConnUi::ConnectionUiModel"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e0d0668)(this,param_1);
+  return;
+}
+

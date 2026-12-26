@@ -1,0 +1,63 @@
+// ===== 00050e10 ConnUi::EasyWlanSheet::metaObject() const
+
+/* ConnUi::EasyWlanSheet::metaObject() const */
+
+int __thiscall ConnUi::EasyWlanSheet::ConnUi__EasyWlanSheet__metaObject(EasyWlanSheet *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x12c78 + 0x50e28 + @ConnUi::EasyWlanSheet::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00050e50 ConnUi::EasyWlanSheet::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::EasyWlanSheet::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::EasyWlanSheet::ConnUi__EasyWlanSheet__qt_metacall
+          (undefined4 param_1,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar2 = ConnUi::SimpleSheet::qt_metacall();
+  if (-1 < iVar2) {
+    if (param_2 == 1) {
+      this = (QString *)*param_4;
+      if (iVar2 == 0) {
+        ConnUi__EasyWlanSheet__ssid();
+        QString::operator=(this,(QString *)&local_1c);
+      }
+    }
+    else if ((((param_2 != 2) && (param_2 != 3)) && (param_2 != 4)) &&
+            (((param_2 != 5 && (param_2 != 6)) && ((param_2 != 7 && (param_2 != 8)))))) {
+      return iVar2;
+    }
+    iVar2 = iVar2 + -1;
+  }
+  return iVar2;
+}
+
+// ===== 00050f18 ConnUi::EasyWlanSheet::qt_metacast(char const*)
+
+/* ConnUi::EasyWlanSheet::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::EasyWlanSheet::ConnUi__EasyWlanSheet__qt_metacast(EasyWlanSheet *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x12b70 + 0x50f30 + "ConnUi::EasyWlanSheet"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00063dbc)(this,param_1);
+  return;
+}
+

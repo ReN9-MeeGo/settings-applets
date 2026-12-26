@@ -21,7 +21,7 @@ public:
 
 public:
     void initWidget();    // ?
-    void hasSettings() const;    // ?
+    bool hasSettings() const;
 
 private:
     // members: see notes

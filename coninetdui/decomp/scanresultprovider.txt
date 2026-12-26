@@ -1,0 +1,173 @@
+// ===== 4e0adfec ConnUi::ScanResultProvider::start()
+
+/* ConnUi::ScanResultProvider::start() */
+
+void __thiscall
+ConnUi::ScanResultProvider::ConnUi__ScanResultProvider__start(ScanResultProvider *this)
+
+{
+  
+  pcVar1 = *(char **)(this + 8);
+  if (pcVar1[1] != '\0') {
+    return;
+  }
+  pcVar1[1] = '\x01';
+  if (*pcVar1 == '\0') {
+    (**(code **)(*(int *)this + 0x30))();
+    return;
+  }
+  return;
+}
+
+// ===== 4e0ae028 ConnUi::ScanResultProvider::stop()
+
+/* ConnUi::ScanResultProvider::stop() */
+
+void __thiscall
+ConnUi::ScanResultProvider::ConnUi__ScanResultProvider__stop(ScanResultProvider *this)
+
+{
+  
+  pcVar1 = *(char **)(this + 8);
+  if (pcVar1[1] == '\0') {
+    return;
+  }
+  if (*pcVar1 == '\0') {
+    (**(code **)(*(int *)this + 0x34))();
+    puVar2 = *(undefined1 **)(this + 8);
+    *puVar2 = 0;
+    puVar2[1] = 0;
+    return;
+  }
+  *pcVar1 = '\0';
+  pcVar1[1] = '\0';
+  return;
+}
+
+// ===== 4e0ae080 ConnUi::ScanResultProvider::pause()
+
+/* ConnUi::ScanResultProvider::pause() */
+
+void __thiscall
+ConnUi::ScanResultProvider::ConnUi__ScanResultProvider__pause(ScanResultProvider *this)
+
+{
+  if (**(char **)(this + 8) != '\0') {
+    return;
+  }
+  if ((*(char **)(this + 8))[1] == '\0') {
+    return;
+  }
+  (**(code **)(*(int *)this + 0x34))();
+  **(undefined1 **)(this + 8) = 1;
+  return;
+}
+
+// ===== 4e0ae0c4 ConnUi::ScanResultProvider::resume()
+
+/* ConnUi::ScanResultProvider::resume() */
+
+void __thiscall
+ConnUi::ScanResultProvider::ConnUi__ScanResultProvider__resume(ScanResultProvider *this)
+
+{
+  
+  pcVar2 = *(char **)(this + 8);
+  if (*pcVar2 == '\0') {
+    return;
+  }
+  if (pcVar2[1] == '\0') {
+    return;
+  }
+  iVar1 = *(int *)this;
+  *pcVar2 = '\0';
+  (**(code **)(iVar1 + 0x30))();
+  return;
+}
+
+// ===== 4e0ae100 ConnUi::ScanResultProvider::~ScanResultProvider()
+
+/* ConnUi::ScanResultProvider::~ScanResultProvider() */
+
+ScanResultProvider * __thiscall
+ConnUi::ScanResultProvider::ConnUi__ScanResultProvider__D_ScanResultProvider
+          (ScanResultProvider *this)
+
+{
+  *(int *)this = *(int *)(0x21f54 + 0x4e0ae11c + @vtable for ConnUi::ScanResultProvider) + 8;
+  operator_delete(*(void **)(this + 8));
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4e0ae14c ConnUi::ScanResultProvider::~ScanResultProvider()
+
+/* ConnUi::ScanResultProvider::~ScanResultProvider() */
+
+ScanResultProvider * __thiscall
+ConnUi::ScanResultProvider::ConnUi__ScanResultProvider__D_ScanResultProvider
+          (ScanResultProvider *this)
+
+{
+  *(int *)this = *(int *)(0x21f08 + 0x4e0ae168 + @vtable for ConnUi::ScanResultProvider) + 8;
+  operator_delete(*(void **)(this + 8));
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4e0ae190 ConnUi::ScanResultProvider::~ScanResultProvider()
+
+/* ConnUi::ScanResultProvider::~ScanResultProvider() */
+
+ScanResultProvider * __thiscall
+ConnUi::ScanResultProvider::ConnUi__ScanResultProvider__D_ScanResultProvider
+          (ScanResultProvider *this)
+
+{
+  *(int *)this = *(int *)(0x21ec4 + 0x4e0ae1ac + @vtable for ConnUi::ScanResultProvider) + 8;
+  operator_delete(*(void **)(this + 8));
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4e0ae1d4 ConnUi::ScanResultProvider::ScanResultProvider(QObject*)
+
+/* ConnUi::ScanResultProvider::ScanResultProvider(QObject*) */
+
+ScanResultProvider * __thiscall
+ConnUi::ScanResultProvider::ConnUi__ScanResultProvider__ScanResultProvider
+          (ScanResultProvider *this,QObject *param_1)
+
+{
+  
+  iVar1 = 0x21e7c;
+  QObject::QObject((QObject *)this,param_1);
+  *(int *)this = *(int *)(iVar1 + 0x4e0ae1f4 + @vtable for ConnUi::ScanResultProvider) + 8;
+  puVar2 = operator_new(2);
+  *(undefined1 **)(this + 8) = puVar2;
+  puVar2[1] = 0;
+  *puVar2 = 0;
+  return this;
+}
+
+// ===== 4e0ae228 ConnUi::ScanResultProvider::ScanResultProvider(QObject*)
+
+/* ConnUi::ScanResultProvider::ScanResultProvider(QObject*) */
+
+ScanResultProvider * __thiscall
+ConnUi::ScanResultProvider::ConnUi__ScanResultProvider__ScanResultProvider
+          (ScanResultProvider *this,QObject *param_1)
+
+{
+  
+  iVar1 = 0x21e28;
+  QObject::QObject((QObject *)this,param_1);
+  *(int *)this = *(int *)(iVar1 + 0x4e0ae248 + @vtable for ConnUi::ScanResultProvider) + 8;
+  puVar2 = operator_new(2);
+  *(undefined1 **)(this + 8) = puVar2;
+  puVar2[1] = 0;
+  *puVar2 = 0;
+  return this;
+}
+

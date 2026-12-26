@@ -1,0 +1,1154 @@
+// ===== 00023834 ConnUi::NfcAgent::path() const
+
+/* ConnUi::NfcAgent::path() const */
+
+void ConnUi::NfcAgent::ConnUi__NfcAgent__path(void)
+
+{
+  
+  piVar2 = *(int **)(*(int *)(in_r1 + 8) + 0x10);
+  *in_r0 = piVar2;
+  return;
+}
+
+// ===== 00023868 ConnUi::NfcAgent::~NfcAgent()
+
+/* ConnUi::NfcAgent::~NfcAgent() */
+
+NfcAgent * __thiscall ConnUi::NfcAgent::ConnUi__NfcAgent__D_NfcAgent(NfcAgent *this)
+
+{
+  *(int *)this = *(int *)(0x1e614 + 0x23884 + @vtable for ConnUi::NfcAgent) + 8;
+  if (*(int **)(this + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 8) + 0x10))();
+  }
+  *(this + 8) = 0;
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 000238cc ConnUi::NfcAgent::~NfcAgent()
+
+/* ConnUi::NfcAgent::~NfcAgent() */
+
+NfcAgent * __thiscall ConnUi::NfcAgent::ConnUi__NfcAgent__D_NfcAgent(NfcAgent *this)
+
+{
+  *(int *)this = *(int *)(0x1e5b0 + 0x238e8 + @vtable for ConnUi::NfcAgent) + 8;
+  if (*(int **)(this + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 8) + 0x10))();
+  }
+  *(this + 8) = 0;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 00023928 ConnUi::NfcAgent::~NfcAgent()
+
+/* ConnUi::NfcAgent::~NfcAgent() */
+
+NfcAgent * __thiscall ConnUi::NfcAgent::ConnUi__NfcAgent__D_NfcAgent(NfcAgent *this)
+
+{
+  *(int *)this = *(int *)(0x1e554 + 0x23944 + @vtable for ConnUi::NfcAgent) + 8;
+  if (*(int **)(this + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 8) + 0x10))();
+  }
+  *(this + 8) = 0;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 00023984 ConnUi::NfcAgent::NfcAgent(QObject*)
+
+/* ConnUi::NfcAgent::NfcAgent(QObject*) */
+
+NfcAgent * __thiscall ConnUi::NfcAgent::ConnUi__NfcAgent__NfcAgent(NfcAgent *this,QObject *param_1)
+
+{
+  
+  iVar3 = 0x1e4f0;
+  QObject::QObject((QObject *)this,param_1);
+  iVar3 = iVar3 + 0x239a8;
+  *(int *)this = *(int *)@vtable for ConnUi::NfcAgent + 8;
+  this_00 = operator_new(0x14);
+  QDBusAbstractAdaptor::QDBusAbstractAdaptor(this_00,(QObject *)this);
+  iVar2 = @vtable for ConnUi::NfcAgentPrivate;
+  iVar5 = @QListData::shared_null;
+  *(NfcAgent **)(this_00 + 8) = this;
+  piVar4 = *(int **)(iVar3 + iVar5);
+  iVar5 = *(int *)(iVar3 + iVar2);
+  *(int **)(this_00 + 0xc) = piVar4;
+  *(int *)this_00 = iVar5 + 8;
+  piVar4 = *(int **)@QString::shared_null;
+  *(int **)(this_00 + 0x10) = piVar4;
+  iVar5 = @ConnUi::NfcAgentPrivate::NfcAgentPrivate(ConnUi::NfcAgent*)::adapterNbr;
+  local_34 = QString("/com/nokia/nfcUIAgent/%1");
+  local_24 = 0x20;
+  iVar2 = **(int **)(iVar3 + iVar5);
+  QString::arg(CONCAT44(&local_34,(QString *)&local_38),iVar2,iVar2 >> 0x1f,(QChar *)0x0);
+  QString::operator=((QString *)(this_00 + 0x10),(QString *)&local_38);
+  piVar4 = *(int **)(iVar3 + iVar5);
+  *(QDBusAbstractAdaptor **)(this + 8) = this_00;
+  int_qDBusRegisterMetaType_ConnUi__NdefMessageHandler_((NdefMessageHandler *)0x0);
+  int_qDBusRegisterMetaType_QList_ConnUi__NdefMessageHandler___((QList *)0x0);
+  QDBusConnection::systemBus();
+  ConnUi__NfcAgent__path();
+  local_30 = 1;
+  QDBusConnection::registerObject(aQStack_28,&local_2c,this);
+  QDBusConnection::~QDBusConnection(aQStack_28);
+  return this;
+}
+
+// ===== 00023b80 operator>>(QDBusArgument const&, ConnUi::NdefMessageHandler&)
+
+/* TEMPNAMEPLACEHOLDERVALUE(QDBusArgument const&, ConnUi::NdefMessageHandler&) */
+
+QDBusArgument *
+operator___QDBusArgument_const___ConnUi__NdefMessageHandler__
+          (QDBusArgument *param_1,NdefMessageHandler *param_2)
+
+{
+  
+  local_38 = *(Data **)(0x1e2f8 + 0x23ba0 + @QString::shared_null);
+  *(int *)local_38 = *(int *)local_38 + 1;
+  *(int *)local_38 = *(int *)local_38 + 1;
+  local_34 = local_38;
+  local_30 = local_38;
+  local_2c[0] = local_38;
+  QDBusArgument::beginStructure();
+  QDBusArgument::operator>>(param_1,(QString *)local_2c);
+  QDBusArgument::operator>>(param_1,(QString *)&local_30);
+  QDBusArgument::operator>>(param_1,(QDBusObjectPath *)&local_34);
+  QDBusArgument::operator>>(param_1,(QString *)&local_38);
+  QDBusArgument::endStructure();
+  ConnUi::NdefMessageHandler::ConnUi__NdefMessageHandler__NdefMessageHandler
+            (aNStack_40,(QString *)&local_38,(QString *)local_2c,(QString *)&local_30,
+             (QDBusObjectPath *)&local_34);
+  ConnUi::NdefMessageHandler::
+  ConnUi__NdefMessageHandler__operator__ConnUi__NdefMessageHandler_const__(param_2,aNStack_40);
+  ConnUi::NdefMessageHandler::ConnUi__NdefMessageHandler__D_NdefMessageHandler(aNStack_40);
+  return param_1;
+}
+
+// ===== 00023d34 operator<<(QDBusArgument&, ConnUi::NdefMessageHandler const&)
+
+/* TEMPNAMEPLACEHOLDERVALUE(QDBusArgument&, ConnUi::NdefMessageHandler const&) */
+
+QDBusArgument *
+operator___QDBusArgument___ConnUi__NdefMessageHandler_const__
+          (QDBusArgument *param_1,NdefMessageHandler *param_2)
+
+{
+  
+  QDBusArgument::beginStructure();
+  ConnUi::NdefMessageHandler::ConnUi__NdefMessageHandler__busType();
+  QDBusArgument::operator<<(param_1,(QString *)local_1c);
+  ConnUi::NdefMessageHandler::ConnUi__NdefMessageHandler__service();
+  QDBusArgument::operator<<(param_1,(QString *)&local_20);
+  ConnUi::NdefMessageHandler::ConnUi__NdefMessageHandler__path();
+  QDBusArgument::operator<<(param_1,(QDBusObjectPath *)&local_24);
+  ConnUi::NdefMessageHandler::ConnUi__NdefMessageHandler__applicationId();
+  QDBusArgument::operator<<(param_1,(QString *)&local_28);
+  QDBusArgument::endStructure();
+  return param_1;
+}
+
+// ===== 00023e70 ConnUi::NfcAgentPrivate::addPendingRequest(ConnUi::NfcAgentPrivate::RequestType, QVariant const&, QDBusMessage const&)
+
+/* ConnUi::NfcAgentPrivate::addPendingRequest(ConnUi::NfcAgentPrivate::RequestType, QVariant const&,
+   QDBusMessage const&) */
+
+void __thiscall
+ConnUi::NfcAgentPrivate::ConnUi__NfcAgentPrivate__addPendingRequest
+          (NfcAgentPrivate *this,undefined4 param_2,QVariant *param_3,QDBusMessage *param_4)
+
+{
+  
+  QDBusMessage::setDelayedReply(SUB41(param_4,0));
+  pRVar1 = operator_new(0x20);
+  *pRVar1 = param_2;
+  QVariant::QVariant((QVariant *)(pRVar1 + 8),param_3);
+  QDBusMessage::QDBusMessage((QDBusMessage *)(pRVar1 + 0x18),param_4);
+  local_24[0] = pRVar1;
+  QList<ConnUi::NfcAgentPrivate::Request*>::QList_ConnUi__NfcAgentPrivate__Request____append
+            ((QList<ConnUi::NfcAgentPrivate::Request*> *)(this + 0xc),local_24);
+  return;
+}
+
+// ===== 00023ed4 ConnUi::NfcAgentPrivate::replyRequest(ConnUi::NfcAgentPrivate::RequestType, QVariant const&, QVariant const&, QString const&)
+
+/* ConnUi::NfcAgentPrivate::replyRequest(ConnUi::NfcAgentPrivate::RequestType, QVariant const&,
+   QVariant const&, QString const&) */
+
+void __thiscall
+ConnUi::NfcAgentPrivate::ConnUi__NfcAgentPrivate__replyRequest
+          (NfcAgentPrivate *this,int param_2,undefined4 param_3,QVariant *param_4,
+          undefined4 *param_5)
+
+{
+  
+  iVar10 = 0x1dfa8 + 0x23ef0;
+  local_50 = *(int **)(this + 0xc);
+  if ((*(byte *)(local_50 + 4) & 1) == 0) {
+    QList<ConnUi::NfcAgentPrivate::Request*>::
+    QList_ConnUi__NfcAgentPrivate__Request____detach_helper
+              ((QList<ConnUi::NfcAgentPrivate::Request*> *)&local_50);
+  }
+  piVar7 = (int *)0x0;
+  local_4c = 0;
+  local_48 = local_50 + local_50[2] + 5;
+  local_44 = local_50 + local_50[3] + 5;
+  if (local_48 != local_44) {
+    piVar12 = (int *)*local_48;
+    piVar8 = piVar7;
+    if (param_2 == 5) goto LAB_0002412c;
+LAB_00023f64:
+    local_4c = 0;
+    piVar8 = piVar7;
+    if (*piVar12 == param_2) goto LAB_0002412c;
+    do {
+      piVar7 = piVar8;
+      local_4c = local_4c + -1;
+      do {
+        local_4c = local_4c + 1;
+        local_48 = local_48 + 1;
+        if ((local_4c != 0) || (local_48 == local_44)) goto LAB_00023f94;
+        piVar12 = (int *)*local_48;
+        piVar8 = piVar7;
+        if (param_2 != 5) goto LAB_00023f64;
+LAB_0002412c:
+        piVar7 = piVar12;
+        local_4c = 0;
+        iVar3 = QVariant::cmp((QVariant *)(piVar7 + 2));
+      } while (iVar3 != 0);
+    } while( true );
+  }
+LAB_00023f94:
+  if (local_50 != (int *)0x0) {
+    if ((iVar3 + -1 == 0) && (*local_50 == 0)) {
+      qFree(local_50);
+    }
+  }
+  if (piVar7 == (int *)0x0) {
+    qWarning("No request for agent request type %d",param_2);
+    return;
+  }
+  if ((**(int **)(this + 0xc) != 1) && (*(int **)(this + 0xc) != *(int **)@QListData::shared_null))
+  {
+    QList<ConnUi::NfcAgentPrivate::Request*>::
+    QList_ConnUi__NfcAgentPrivate__Request____detach_helper
+              ((QList<ConnUi::NfcAgentPrivate::Request*> *)(this + 0xc));
+  }
+  iVar4 = *(int *)(this + 0xc);
+  iVar9 = 0;
+  iVar2 = *(int *)(iVar4 + 8);
+  iVar3 = *(int *)(iVar4 + 0xc) - iVar2;
+  while (iVar9 < iVar3) {
+    if (*(int **)(iVar4 + (iVar2 + iVar9) * 4 + 0x14) == piVar7) {
+      QListData::remove((int)(this + 0xc));
+      iVar4 = *(int *)(this + 0xc);
+      iVar2 = *(int *)(iVar4 + 8);
+      iVar3 = *(int *)(iVar4 + 0xc) - iVar2;
+    }
+    else {
+      iVar9 = iVar9 + 1;
+    }
+  }
+  pDVar5 = (Data *)*param_5;
+  if (*(int *)(pDVar5 + 8) != 0) {
+    local_2c[0] = pDVar5;
+    local_30 = QString("");
+    QDBusMessage::createErrorReply(aQStack_38,piVar7 + 6,local_2c,&local_30);
+    this_00 = aQStack_34;
+    goto LAB_000240d0;
+  }
+  local_3c = *(int **)@QListData::shared_null;
+  QDBusMessage::createReply(aQStack_38);
+  piVar8 = local_3c;
+  if (local_3c != (int *)0x0) {
+    if (iVar10 + -1 == 0) {
+      piVar13 = local_3c + local_3c[2] + 5;
+      piVar12 = local_3c + local_3c[3] + 5;
+      if (piVar13 != piVar12) {
+        pQVar6 = (QVariant *)piVar12[-1];
+        if (pQVar6 != (QVariant *)0x0) {
+          QVariant::~QVariant(pQVar6);
+          operator_delete(pQVar6);
+        }
+        piVar11 = piVar12 + -1;
+        if (piVar13 != piVar11) {
+          if (((int)piVar12 + (-4 - (int)piVar13)) * 0x20000000 < 0) {
+            pQVar6 = (QVariant *)piVar12[-2];
+            if (pQVar6 != (QVariant *)0x0) {
+              QVariant::~QVariant(pQVar6);
+              operator_delete(pQVar6);
+            }
+            piVar11 = piVar12 + -2;
+            if (piVar13 == piVar11) goto LAB_000242a4;
+          }
+          do {
+            pQVar6 = (QVariant *)piVar11[-1];
+            if (pQVar6 != (QVariant *)0x0) {
+              QVariant::~QVariant(pQVar6);
+              operator_delete(pQVar6);
+            }
+            pQVar6 = (QVariant *)piVar11[-2];
+            if (pQVar6 != (QVariant *)0x0) {
+              QVariant::~QVariant(pQVar6);
+              operator_delete(pQVar6);
+            }
+            piVar11 = piVar11 + -2;
+          } while (piVar13 != piVar11);
+        }
+      }
+LAB_000242a4:
+      if (*piVar8 == 0) {
+        qFree(piVar8);
+      }
+    }
+  }
+  if ((*(uint *)(param_4 + 8) & 0x3fffffff) == 0) {
+    this_00 = aQStack_40;
+  }
+  else {
+    QDBusMessage::operator<<((QDBusMessage *)aQStack_38,param_4);
+    this_00 = aQStack_40;
+  }
+LAB_000240d0:
+  QDBusConnection::systemBus();
+  QDBusConnection::send(this_00);
+  QDBusConnection::~QDBusConnection((QDBusConnection *)this_00);
+  QDBusMessage::~QDBusMessage((QDBusMessage *)aQStack_38);
+  QDBusMessage::~QDBusMessage((QDBusMessage *)(piVar7 + 6));
+  QVariant::~QVariant((QVariant *)(piVar7 + 2));
+  operator_delete(piVar7);
+  return;
+}
+
+// ===== 00024348 ConnUi::NfcAgentPrivate::cancelPendingRequests()
+
+/* ConnUi::NfcAgentPrivate::cancelPendingRequests() */
+
+void __thiscall
+ConnUi::NfcAgentPrivate::ConnUi__NfcAgentPrivate__cancelPendingRequests(NfcAgentPrivate *this)
+
+{
+  
+  iVar2 = *(int *)(this + 0xc);
+  if (*(int *)(iVar2 + 0xc) != *(int *)(iVar2 + 8)) {
+    pcVar4 = (0x1db34 + 0x24364 + "com.nokia.nfc.UIAgent.Canceled");
+    do {
+      if (**(int **)(this + 0xc) != 1) {
+        QList<ConnUi::NfcAgentPrivate::Request*>::
+        QList_ConnUi__NfcAgentPrivate__Request____detach_helper
+                  ((QList<ConnUi::NfcAgentPrivate::Request*> *)(this + 0xc));
+        iVar2 = *(int *)(this + 0xc);
+      }
+      puVar3 = *(undefined4 **)(iVar2 + *(int *)(iVar2 + 8) * 4 + 0x14);
+      uVar5 = *puVar3;
+      local_40[0] = 0;
+      local_38 = 0x80000000;
+      local_2c[0] = (Data *)QString::fromAscii_helper(pcVar4,-1);
+      ConnUi__NfcAgentPrivate__replyRequest(this,uVar5,puVar3 + 2,(QVariant *)local_40,local_2c);
+      QVariant::~QVariant((QVariant *)local_40);
+      iVar2 = *(int *)(this + 0xc);
+    } while (*(int *)(iVar2 + 0xc) != *(int *)(iVar2 + 8));
+  }
+  return;
+}
+
+// ===== 00024450 ConnUi::NfcAgent::rejectSharing(QVariant const&)
+
+/* ConnUi::NfcAgent::rejectSharing(QVariant const&) */
+
+void __thiscall ConnUi::NfcAgent::ConnUi__NfcAgent__rejectSharing(NfcAgent *this,QVariant *param_1)
+
+{
+  
+  pNVar3 = *(NfcAgentPrivate **)(this + 8);
+  local_28 = 0x80000000;
+  local_30[0] = 0;
+  local_1c[0] = (Data *)QString::fromAscii_helper
+                                  ((0x1da28 + 0x24470 + "com.nokia.nfc.UIAgent.Rejected"),-1);
+  NfcAgentPrivate::ConnUi__NfcAgentPrivate__replyRequest
+            (pNVar3,4,param_1,(QVariant *)local_30,local_1c);
+  QVariant::~QVariant((QVariant *)local_30);
+  return;
+}
+
+// ===== 00024500 ConnUi::NfcAgent::acceptSharing(QVariant const&)
+
+/* ConnUi::NfcAgent::acceptSharing(QVariant const&) */
+
+void __thiscall ConnUi::NfcAgent::ConnUi__NfcAgent__acceptSharing(NfcAgent *this,QVariant *param_1)
+
+{
+  
+  pNVar3 = *(NfcAgentPrivate **)(this + 8);
+  local_28 = 0x80000000;
+  local_30[0] = 0;
+  local_1c[0] = (Data *)QString::fromAscii_helper
+                                  ((0x1d978 + 0x24520 + ""),-1);
+  NfcAgentPrivate::ConnUi__NfcAgentPrivate__replyRequest
+            (pNVar3,4,param_1,(QVariant *)local_30,local_1c);
+  QVariant::~QVariant((QVariant *)local_30);
+  return;
+}
+
+// ===== 000245b0 ConnUi::NfcAgent::replyError(QDBusObjectPath const&, QString const&)
+
+/* ConnUi::NfcAgent::replyError(QDBusObjectPath const&, QString const&) */
+
+void __thiscall
+ConnUi::NfcAgent::ConnUi__NfcAgent__replyError
+          (NfcAgent *this,QDBusObjectPath *param_1,QString *param_2)
+
+{
+  
+  local_1c = *(Data **)param_1;
+  pNVar3 = *(NfcAgentPrivate **)(this + 8);
+  QVariant::QVariant(aQStack_40,(QString *)&local_1c);
+  local_28 = 0x80000000;
+  local_30[0] = 0;
+  NfcAgentPrivate::ConnUi__NfcAgentPrivate__replyRequest
+            (pNVar3,5,aQStack_40,(QVariant *)local_30,param_2);
+  QVariant::~QVariant((QVariant *)local_30);
+  QVariant::~QVariant(aQStack_40);
+  return;
+}
+
+// ===== 0002466c ConnUi::NfcAgent::rejectDevice(QDBusObjectPath const&)
+
+/* ConnUi::NfcAgent::rejectDevice(QDBusObjectPath const&) */
+
+void __thiscall
+ConnUi::NfcAgent::ConnUi__NfcAgent__rejectDevice(NfcAgent *this,QDBusObjectPath *param_1)
+
+{
+  
+  local_14 = (Data *)QString::fromAscii_helper((0x1d80c + 0x2468c + "com.nokia.nfc.UIAgent.Rejected"),-1);
+  ConnUi__NfcAgent__replyError(this,param_1,(QString *)&local_14);
+  return;
+}
+
+// ===== 000246e4 ConnUi::NfcAgent::dataDeliveryGranted(QDBusObjectPath const&)
+
+/* ConnUi::NfcAgent::dataDeliveryGranted(QDBusObjectPath const&) */
+
+void __thiscall
+ConnUi::NfcAgent::ConnUi__NfcAgent__dataDeliveryGranted(NfcAgent *this,QDBusObjectPath *param_1)
+
+{
+  
+  iVar3 = 0x1d79c + 0x246fc;
+  local_1c = *(Data **)param_1;
+  pNVar2 = *(NfcAgentPrivate **)(this + 8);
+  QVariant::QVariant(aQStack_30,(QString *)&local_1c);
+  local_38 = 0x80000000;
+  local_40[0] = 0;
+  local_20 = QString("");
+  NfcAgentPrivate::ConnUi__NfcAgentPrivate__replyRequest
+            (pNVar2,3,aQStack_30,(QVariant *)local_40,&local_20);
+  QVariant::~QVariant((QVariant *)local_40);
+  QVariant::~QVariant(aQStack_30);
+  return;
+}
+
+// ===== 000247ec ConnUi::NfcAgent::btDisconnectionRequestGranted(QDBusObjectPath const&)
+
+/* ConnUi::NfcAgent::btDisconnectionRequestGranted(QDBusObjectPath const&) */
+
+void __thiscall
+ConnUi::NfcAgent::ConnUi__NfcAgent__btDisconnectionRequestGranted
+          (NfcAgent *this,QDBusObjectPath *param_1)
+
+{
+  
+  iVar3 = 0x1d694 + 0x24804;
+  local_1c = *(Data **)param_1;
+  pNVar2 = *(NfcAgentPrivate **)(this + 8);
+  QVariant::QVariant(aQStack_30,(QString *)&local_1c);
+  local_38 = 0x80000000;
+  local_40[0] = 0;
+  local_20 = QString("");
+  NfcAgentPrivate::ConnUi__NfcAgentPrivate__replyRequest
+            (pNVar2,2,aQStack_30,(QVariant *)local_40,&local_20);
+  QVariant::~QVariant((QVariant *)local_40);
+  QVariant::~QVariant(aQStack_30);
+  return;
+}
+
+// ===== 000248f4 ConnUi::NfcAgent::btConnectionRequestGranted(QDBusObjectPath const&)
+
+/* ConnUi::NfcAgent::btConnectionRequestGranted(QDBusObjectPath const&) */
+
+void __thiscall
+ConnUi::NfcAgent::ConnUi__NfcAgent__btConnectionRequestGranted
+          (NfcAgent *this,QDBusObjectPath *param_1)
+
+{
+  
+  iVar3 = 0x1d58c + 0x2490c;
+  local_1c = *(Data **)param_1;
+  pNVar2 = *(NfcAgentPrivate **)(this + 8);
+  QVariant::QVariant(aQStack_30,(QString *)&local_1c);
+  local_38 = 0x80000000;
+  local_40[0] = 0;
+  local_20 = QString("");
+  NfcAgentPrivate::ConnUi__NfcAgentPrivate__replyRequest
+            (pNVar2,1,aQStack_30,(QVariant *)local_40,&local_20);
+  QVariant::~QVariant((QVariant *)local_40);
+  QVariant::~QVariant(aQStack_30);
+  return;
+}
+
+// ===== 000249fc ConnUi::NfcAgent::btPairingRequestGranted(QDBusObjectPath const&)
+
+/* ConnUi::NfcAgent::btPairingRequestGranted(QDBusObjectPath const&) */
+
+void __thiscall
+ConnUi::NfcAgent::ConnUi__NfcAgent__btPairingRequestGranted(NfcAgent *this,QDBusObjectPath *param_1)
+
+{
+  
+  iVar3 = 0x1d484 + 0x24a14;
+  local_24[0] = *(Data **)param_1;
+  pNVar2 = *(NfcAgentPrivate **)(this + 8);
+  QVariant::QVariant(aQStack_38,(QString *)local_24);
+  local_48[0] = 0;
+  local_40 = 0x80000000;
+  local_28 = QString("");
+  NfcAgentPrivate::ConnUi__NfcAgentPrivate__replyRequest
+            (pNVar2,0,aQStack_38,(QVariant *)local_48,&local_28);
+  QVariant::~QVariant((QVariant *)local_48);
+  QVariant::~QVariant(aQStack_38);
+  return;
+}
+
+// ===== 00024b04 ConnUi::NfcAgent::NfcAgent(QObject*)
+
+/* ConnUi::NfcAgent::NfcAgent(QObject*) */
+
+NfcAgent * __thiscall ConnUi::NfcAgent::ConnUi__NfcAgent__NfcAgent(NfcAgent *this,QObject *param_1)
+
+{
+  
+  iVar3 = 0x1d370;
+  QObject::QObject((QObject *)this,param_1);
+  iVar3 = iVar3 + 0x24b28;
+  *(int *)this = *(int *)@vtable for ConnUi::NfcAgent + 8;
+  this_00 = operator_new(0x14);
+  QDBusAbstractAdaptor::QDBusAbstractAdaptor(this_00,(QObject *)this);
+  iVar2 = @vtable for ConnUi::NfcAgentPrivate;
+  iVar5 = @QListData::shared_null;
+  *(NfcAgent **)(this_00 + 8) = this;
+  piVar4 = *(int **)(iVar3 + iVar5);
+  iVar5 = *(int *)(iVar3 + iVar2);
+  *(int **)(this_00 + 0xc) = piVar4;
+  *(int *)this_00 = iVar5 + 8;
+  piVar4 = *(int **)@QString::shared_null;
+  *(int **)(this_00 + 0x10) = piVar4;
+  iVar5 = @ConnUi::NfcAgentPrivate::NfcAgentPrivate(ConnUi::NfcAgent*)::adapterNbr;
+  local_34 = QString("/com/nokia/nfcUIAgent/%1");
+  local_24 = 0x20;
+  iVar2 = **(int **)(iVar3 + iVar5);
+  QString::arg(CONCAT44(&local_34,(QString *)&local_38),iVar2,iVar2 >> 0x1f,(QChar *)0x0);
+  QString::operator=((QString *)(this_00 + 0x10),(QString *)&local_38);
+  piVar4 = *(int **)(iVar3 + iVar5);
+  *(QDBusAbstractAdaptor **)(this + 8) = this_00;
+  int_qDBusRegisterMetaType_ConnUi__NdefMessageHandler_((NdefMessageHandler *)0x0);
+  int_qDBusRegisterMetaType_QList_ConnUi__NdefMessageHandler___((QList *)0x0);
+  QDBusConnection::systemBus();
+  ConnUi__NfcAgent__path();
+  local_30 = 1;
+  QDBusConnection::registerObject(aQStack_28,&local_2c,this);
+  QDBusConnection::~QDBusConnection(aQStack_28);
+  return this;
+}
+
+// ===== 00024d00 void qMetaTypeDeleteHelper<ConnUi::NdefMessageHandler>(ConnUi::NdefMessageHandler*)
+
+/* void qMetaTypeDeleteHelper<ConnUi::NdefMessageHandler>(ConnUi::NdefMessageHandler*) */
+
+void void_qMetaTypeDeleteHelper_ConnUi__NdefMessageHandler_(NdefMessageHandler *param_1)
+
+{
+  if (param_1 == (NdefMessageHandler *)0x0) {
+    return;
+  }
+  (**(code **)(*(int *)param_1 + 4))();
+  return;
+}
+
+// ===== 00024d20 QList<ConnUi::NdefMessageHandler>::free(QListData::Data*)
+
+/* QList<ConnUi::NdefMessageHandler>::free(QListData::Data*) */
+
+void __thiscall
+QList<ConnUi::NdefMessageHandler>::QList_ConnUi__NdefMessageHandler___free
+          (QList<ConnUi::NdefMessageHandler> *this,Data *param_1)
+
+{
+  
+  pDVar4 = param_1 + *(int *)(param_1 + 8) * 4 + 0x14;
+  pDVar2 = param_1 + *(int *)(param_1 + 0xc) * 4 + 0x14;
+  if (pDVar4 != pDVar2) {
+    if (*(int **)(pDVar2 + -4) != (int *)0x0) {
+      (**(code **)(**(int **)(pDVar2 + -4) + 4))();
+    }
+    pDVar3 = pDVar2 + -4;
+    if (pDVar4 != pDVar3) {
+      if ((int)(pDVar2 + (-4 - (int)pDVar4)) * 0x20000000 < 0) {
+        if (*(int **)(pDVar2 + -8) != (int *)0x0) {
+          (**(code **)(**(int **)(pDVar2 + -8) + 4))();
+        }
+        pDVar3 = pDVar2 + -8;
+        if (pDVar4 == pDVar3) goto LAB_00024dec;
+      }
+      do {
+        piVar1 = *(int **)(pDVar3 + -4);
+        if (piVar1 != (int *)0x0) {
+          (**(code **)(*piVar1 + 4))(piVar1);
+        }
+        piVar1 = *(int **)(pDVar3 + -8);
+        if (piVar1 != (int *)0x0) {
+          (**(code **)(*piVar1 + 4))(piVar1);
+        }
+        pDVar3 = pDVar3 + -8;
+      } while (pDVar4 != pDVar3);
+    }
+  }
+LAB_00024dec:
+  if (*(int *)param_1 == 0) {
+    qFree(param_1);
+    return;
+  }
+  return;
+}
+
+// ===== 00024e04 void qMetaTypeDeleteHelper<QList<ConnUi::NdefMessageHandler> >(QList<ConnUi::NdefMessageHandler>*)
+
+/* void qMetaTypeDeleteHelper<QList<ConnUi::NdefMessageHandler>
+   >(QList<ConnUi::NdefMessageHandler>*) */
+
+void void_qMetaTypeDeleteHelper_QList_ConnUi__NdefMessageHandler___(QList *param_1)
+
+{
+  
+  if (param_1 == (QList *)0x0) {
+    return;
+  }
+  piVar3 = *(int **)param_1;
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList<ConnUi::NdefMessageHandler>::QList_ConnUi__NdefMessageHandler___free
+                ((QList<ConnUi::NdefMessageHandler> *)param_1,*(Data **)param_1);
+    }
+  }
+  operator_delete(param_1);
+  return;
+}
+
+// ===== 00024e50 QMetaTypeId<ConnUi::NdefMessageHandler>::qt_metatype_id()
+
+/* QMetaTypeId<ConnUi::NdefMessageHandler>::qt_metatype_id() */
+
+undefined4
+QMetaTypeId<ConnUi::NdefMessageHandler>::QMetaTypeId_ConnUi__NdefMessageHandler___qt_metatype_id
+          (void)
+
+{
+  
+  iVar1 = @QMetaTypeId<ConnUi::NdefMessageHandler>::qt_metatype_id()::metatype_id;
+  iVar3 = 0x1d030 + 0x24e68;
+  piVar4 = *(int **)(@QMetaTypeId<ConnUi::NdefMessageHandler>::qt_metatype_id()::metatype_id);
+  if (*piVar4 == 0) {
+    iVar2 = QMetaType::registerType
+                      ("NdefMessageHandler",
+                       *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<ConnUi::NdefMessageHandler>(ConnUi::NdefMessageHandler*)),
+                       *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<ConnUi::NdefMessageHandler>(ConnUi::NdefMessageHandler const*)));
+    *piVar4 = iVar2;
+  }
+  return **(undefined4 **)(iVar3 + iVar1);
+}
+
+// ===== 00024eb4 QMetaTypeId<QList<ConnUi::NdefMessageHandler> >::qt_metatype_id()
+
+/* QMetaTypeId<QList<ConnUi::NdefMessageHandler> >::qt_metatype_id() */
+
+undefined4
+QMetaTypeId<QList<ConnUi::NdefMessageHandler>>::
+QMetaTypeId_QList_ConnUi__NdefMessageHandler_____qt_metatype_id(void)
+
+{
+  
+  iVar1 = @QMetaTypeId<QList<ConnUi::NdefMessageHandler> >::qt_metatype_id()::metatype_id;
+  iVar3 = 0x1cfcc + 0x24ecc;
+  piVar4 = *(int **)(@QMetaTypeId<QList<ConnUi::NdefMessageHandler> >::qt_metatype_id()::metatype_id);
+  if (*piVar4 == 0) {
+    iVar2 = QMetaType::registerType
+                      ("NdefMessageHandlerList",
+                       *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QList<ConnUi::NdefMessageHandler> >(QList<ConnUi::NdefMessageHandler>*)),
+                       *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QList<ConnUi::NdefMessageHandler> >(QList<ConnUi::NdefMessageHandler> const*)));
+    *piVar4 = iVar2;
+  }
+  return **(undefined4 **)(iVar3 + iVar1);
+}
+
+// ===== 00024f18 void* qMetaTypeConstructHelper<ConnUi::NdefMessageHandler>(ConnUi::NdefMessageHandler const*)
+
+/* void* qMetaTypeConstructHelper<ConnUi::NdefMessageHandler>(ConnUi::NdefMessageHandler const*) */
+
+void * void__qMetaTypeConstructHelper_ConnUi__NdefMessageHandler_(NdefMessageHandler *param_1)
+
+{
+  
+  if (param_1 == (NdefMessageHandler *)0x0) {
+    pNVar1 = operator_new(8);
+    ConnUi::NdefMessageHandler::ConnUi__NdefMessageHandler__NdefMessageHandler(pNVar1);
+    return pNVar1;
+  }
+  pNVar1 = operator_new(8);
+  ConnUi::NdefMessageHandler::ConnUi__NdefMessageHandler__NdefMessageHandler(pNVar1,param_1);
+  return pNVar1;
+}
+
+// ===== 00024f58 int qDBusRegisterMetaType<QList<ConnUi::NdefMessageHandler> >(QList<ConnUi::NdefMessageHandler>*)
+
+/* int qDBusRegisterMetaType<QList<ConnUi::NdefMessageHandler> >(QList<ConnUi::NdefMessageHandler>*)
+    */
+
+int int_qDBusRegisterMetaType_QList_ConnUi__NdefMessageHandler___(QList *param_1)
+
+{
+  
+  iVar3 = @QMetaTypeId<QList<ConnUi::NdefMessageHandler> >::qt_metatype_id()::metatype_id;
+  iVar2 = 0x1cf28 + 0x24f70;
+  piVar4 = *(int **)(@QMetaTypeId<QList<ConnUi::NdefMessageHandler> >::qt_metatype_id()::metatype_id);
+  if (*piVar4 == 0) {
+    iVar1 = QMetaType::registerType
+                      ("NdefMessageHandlerList",
+                       *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<QList<ConnUi::NdefMessageHandler> >(QList<ConnUi::NdefMessageHandler>*)),
+                       *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<QList<ConnUi::NdefMessageHandler> >(QList<ConnUi::NdefMessageHandler> const*)));
+    *piVar4 = iVar1;
+  }
+  iVar3 = **(int **)(iVar2 + iVar3);
+  QDBusMetaType::registerMarshallOperators
+            (iVar3,*(_func_void_QDBusArgument_ptr_void_ptr **)(@void qDBusMarshallHelper<QList<ConnUi::NdefMessageHandler> >(QDBusArgument&, QList<ConnUi::NdefMessageHandler> const*)),
+             *(_func_void_QDBusArgument_ptr_void_ptr **)(@void qDBusDemarshallHelper<QList<ConnUi::NdefMessageHandler> >(QDBusArgument const&, QList<ConnUi::NdefMessageHandler>*)));
+  return iVar3;
+}
+
+// ===== 00024fe0 int qDBusRegisterMetaType<ConnUi::NdefMessageHandler>(ConnUi::NdefMessageHandler*)
+
+/* int qDBusRegisterMetaType<ConnUi::NdefMessageHandler>(ConnUi::NdefMessageHandler*) */
+
+int int_qDBusRegisterMetaType_ConnUi__NdefMessageHandler_(NdefMessageHandler *param_1)
+
+{
+  
+  iVar3 = @QMetaTypeId<ConnUi::NdefMessageHandler>::qt_metatype_id()::metatype_id;
+  iVar2 = 0x1cea0 + 0x24ff8;
+  piVar4 = *(int **)(@QMetaTypeId<ConnUi::NdefMessageHandler>::qt_metatype_id()::metatype_id);
+  if (*piVar4 == 0) {
+    iVar1 = QMetaType::registerType
+                      ("NdefMessageHandler",
+                       *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<ConnUi::NdefMessageHandler>(ConnUi::NdefMessageHandler*)),
+                       *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<ConnUi::NdefMessageHandler>(ConnUi::NdefMessageHandler const*)));
+    *piVar4 = iVar1;
+  }
+  iVar3 = **(int **)(iVar2 + iVar3);
+  QDBusMetaType::registerMarshallOperators
+            (iVar3,*(_func_void_QDBusArgument_ptr_void_ptr **)(@void qDBusMarshallHelper<ConnUi::NdefMessageHandler>(QDBusArgument&, ConnUi::NdefMessageHandler const*)),
+             *(_func_void_QDBusArgument_ptr_void_ptr **)(@void qDBusDemarshallHelper<ConnUi::NdefMessageHandler>(QDBusArgument const&, ConnUi::NdefMessageHandler*)));
+  return iVar3;
+}
+
+// ===== 00025068 QList<ConnUi::NfcAgentPrivate::Request*>::detach_helper()
+
+/* QList<ConnUi::NfcAgentPrivate::Request*>::detach_helper() */
+
+void __thiscall
+QList<ConnUi::NfcAgentPrivate::Request*>::QList_ConnUi__NfcAgentPrivate__Request____detach_helper
+          (QList<ConnUi::NfcAgentPrivate::Request*> *this)
+
+{
+  
+  iVar5 = *(int *)this;
+  iVar3 = *(int *)(iVar5 + 8);
+  piVar2 = (int *)QListData::detach((int)this);
+  iVar6 = *(int *)this;
+  __src = (void *)(iVar5 + iVar3 * 4 + 0x14);
+  __dest = (void *)(iVar6 + *(int *)(iVar6 + 8) * 4 + 0x14);
+  if ((__src != __dest) &&
+     (uVar4 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14) - (int)__dest, 3 < (int)uVar4)) {
+    memcpy(__dest,__src,uVar4 & 0xfffffffc);
+  }
+  if (iVar3 + -1 != 0) {
+    return;
+  }
+  if (*piVar2 == 0) {
+    qFree(piVar2);
+    return;
+  }
+  return;
+}
+
+// ===== 000250fc QList<ConnUi::NdefMessageHandler>::detach_helper()
+
+/* QList<ConnUi::NdefMessageHandler>::detach_helper() */
+
+void __thiscall
+QList<ConnUi::NdefMessageHandler>::QList_ConnUi__NdefMessageHandler___detach_helper
+          (QList<ConnUi::NdefMessageHandler> *this)
+
+{
+  
+  iVar5 = *(int *)this;
+  iVar8 = *(int *)(iVar5 + 8);
+  pDVar2 = (Data *)QListData::detach((int)this);
+  iVar4 = *(int *)this;
+  iVar6 = iVar4 + *(int *)(iVar4 + 8) * 4;
+  puVar7 = (iVar6 + 0x14);
+  puVar10 = (iVar4 + *(int *)(iVar4 + 0xc) * 4 + 0x14);
+  if (puVar7 != puVar10) {
+    pNVar3 = operator_new(8);
+    iVar5 = iVar5 + (iVar8 + 4) * 4;
+    iVar4 = 4;
+    puVar9 = (iVar5 + 4);
+    ConnUi::NdefMessageHandler::ConnUi__NdefMessageHandler__NdefMessageHandler
+              (pNVar3,(NdefMessageHandler *)*puVar9);
+    *puVar7 = pNVar3;
+    if (puVar10 != (iVar6 + 0x18)) {
+      if (((int)puVar10 + (-4 - (int)puVar7)) * 0x20000000 < 0) {
+        iVar4 = 8;
+        pNVar3 = operator_new(8);
+        ConnUi::NdefMessageHandler::ConnUi__NdefMessageHandler__NdefMessageHandler
+                  (pNVar3,*(NdefMessageHandler **)(iVar5 + 8));
+        *(NdefMessageHandler **)(iVar6 + 0x18) = pNVar3;
+        if (puVar10 == (iVar6 + 0x1c)) goto LAB_000251f4;
+      }
+      do {
+        iVar5 = iVar4 + 4;
+        pNVar3 = operator_new(8);
+        ConnUi::NdefMessageHandler::ConnUi__NdefMessageHandler__NdefMessageHandler
+                  (pNVar3,*(NdefMessageHandler **)((int)puVar9 + iVar4));
+        *(NdefMessageHandler **)((int)puVar7 + iVar4) = pNVar3;
+        pNVar3 = operator_new(8);
+        iVar4 = iVar4 + 8;
+        ConnUi::NdefMessageHandler::ConnUi__NdefMessageHandler__NdefMessageHandler
+                  (pNVar3,*(NdefMessageHandler **)((int)puVar9 + iVar5));
+        *(NdefMessageHandler **)((int)puVar7 + iVar5) = pNVar3;
+      } while (puVar10 != (iVar4 + (int)puVar7));
+    }
+  }
+LAB_000251f4:
+  if (iVar4 + -1 == 0) {
+    QList_ConnUi__NdefMessageHandler___free(this,pDVar2);
+    return;
+  }
+  return;
+}
+
+// ===== 0002522c void* qMetaTypeConstructHelper<QList<ConnUi::NdefMessageHandler> >(QList<ConnUi::NdefMessageHandler> const*)
+
+/* void* qMetaTypeConstructHelper<QList<ConnUi::NdefMessageHandler>
+   >(QList<ConnUi::NdefMessageHandler> const*) */
+
+void * void__qMetaTypeConstructHelper_QList_ConnUi__NdefMessageHandler___(QList *param_1)
+
+{
+  QList<ConnUi::NdefMessageHandler> *this;
+  
+  iVar3 = 0x1cc50 + 0x25248;
+  if (param_1 == (QList *)0x0) {
+    puVar2 = operator_new(4);
+    piVar4 = *(int **)@QListData::shared_null;
+    *puVar2 = piVar4;
+    return puVar2;
+  }
+  this = operator_new(4);
+  piVar4 = *(int **)param_1;
+  *(int **)this = piVar4;
+  if ((*(byte *)(*(int *)this + 0x10) & 1) == 0) {
+    QList<ConnUi::NdefMessageHandler>::QList_ConnUi__NdefMessageHandler___detach_helper(this);
+  }
+  return this;
+}
+
+// ===== 000252c0 void qDBusDemarshallHelper<ConnUi::NdefMessageHandler>(QDBusArgument const&, ConnUi::NdefMessageHandler*)
+
+/* void qDBusDemarshallHelper<ConnUi::NdefMessageHandler>(QDBusArgument const&,
+   ConnUi::NdefMessageHandler*) */
+
+void void_qDBusDemarshallHelper_ConnUi__NdefMessageHandler_
+               (QDBusArgument *param_1,NdefMessageHandler *param_2)
+
+{
+  operator___QDBusArgument_const___ConnUi__NdefMessageHandler__(param_1,param_2);
+  return;
+}
+
+// ===== 000252d4 void qDBusMarshallHelper<ConnUi::NdefMessageHandler>(QDBusArgument&, ConnUi::NdefMessageHandler const*)
+
+/* void qDBusMarshallHelper<ConnUi::NdefMessageHandler>(QDBusArgument&, ConnUi::NdefMessageHandler
+   const*) */
+
+void void_qDBusMarshallHelper_ConnUi__NdefMessageHandler_
+               (QDBusArgument *param_1,NdefMessageHandler *param_2)
+
+{
+  operator___QDBusArgument___ConnUi__NdefMessageHandler_const__(param_1,param_2);
+  return;
+}
+
+// ===== 000252e8 void qDBusMarshallHelper<QList<ConnUi::NdefMessageHandler> >(QDBusArgument&, QList<ConnUi::NdefMessageHandler> const*)
+
+/* void qDBusMarshallHelper<QList<ConnUi::NdefMessageHandler> >(QDBusArgument&,
+   QList<ConnUi::NdefMessageHandler> const*) */
+
+void void_qDBusMarshallHelper_QList_ConnUi__NdefMessageHandler___
+               (QDBusArgument *param_1,QList *param_2)
+
+{
+  
+  iVar1 = 0x1cb98 + 0x25300;
+  piVar6 = *(int **)(@QMetaTypeId<ConnUi::NdefMessageHandler>::qt_metatype_id()::metatype_id);
+  if (*piVar6 == 0) {
+    iVar1 = QMetaType::registerType
+                      ("NdefMessageHandler",
+                       *(_func_void_void_ptr **)(@void qMetaTypeDeleteHelper<ConnUi::NdefMessageHandler>(ConnUi::NdefMessageHandler*)),
+                       *(_func_void_ptr_void_ptr **)(@void* qMetaTypeConstructHelper<ConnUi::NdefMessageHandler>(ConnUi::NdefMessageHandler const*)));
+    *piVar6 = iVar1;
+  }
+  QDBusArgument::beginArray((int)param_1);
+  iVar1 = *(int *)param_2;
+  iVar4 = iVar1 + *(int *)(iVar1 + 8) * 4;
+  puVar5 = (iVar4 + 0x14);
+  puVar7 = (iVar1 + *(int *)(iVar1 + 0xc) * 4 + 0x14);
+  if (puVar5 != puVar7) {
+    puVar2 = (iVar4 + 0x18);
+    operator___QDBusArgument___ConnUi__NdefMessageHandler_const__
+              (param_1,(NdefMessageHandler *)*puVar5);
+    if (puVar7 != puVar2) {
+      puVar3 = puVar2;
+      if (((int)puVar7 + (-4 - (int)puVar5)) * 0x20000000 < 0) {
+        puVar3 = (iVar4 + 0x1c);
+        operator___QDBusArgument___ConnUi__NdefMessageHandler_const__
+                  (param_1,(NdefMessageHandler *)*puVar2);
+        if (puVar7 == puVar3) goto LAB_0001b3bc;
+      }
+      do {
+        operator___QDBusArgument___ConnUi__NdefMessageHandler_const__
+                  (param_1,(NdefMessageHandler *)*puVar3);
+        puVar5 = puVar3 + 1;
+        puVar3 = puVar3 + 2;
+        operator___QDBusArgument___ConnUi__NdefMessageHandler_const__
+                  (param_1,(NdefMessageHandler *)*puVar5);
+      } while (puVar7 != puVar3);
+    }
+  }
+LAB_0001b3bc:
+  (*(code *)PTR_endArray_00042814)(param_1);
+  return;
+}
+
+// ===== 000253f0 QList<ConnUi::NdefMessageHandler>::append(ConnUi::NdefMessageHandler const&)
+
+/* QList<ConnUi::NdefMessageHandler>::append(ConnUi::NdefMessageHandler const&) */
+
+void __thiscall
+QList<ConnUi::NdefMessageHandler>::QList_ConnUi__NdefMessageHandler___append
+          (QList<ConnUi::NdefMessageHandler> *this,NdefMessageHandler *param_1)
+
+{
+  
+  piVar5 = *(int **)this;
+  if (*piVar5 == 1) {
+    puVar12 = QListData::append();
+    pNVar3 = operator_new(8);
+    ConnUi::NdefMessageHandler::ConnUi__NdefMessageHandler__NdefMessageHandler(pNVar3,param_1);
+    *puVar12 = pNVar3;
+    return;
+  }
+  local_2c[0] = 0x7fffffff;
+  iVar9 = piVar5[2];
+  pDVar2 = (Data *)QListData::detach_grow((int *)this,(int)local_2c);
+  piVar7 = piVar5 + iVar9 + 5;
+  iVar10 = local_2c[0] * 4;
+  iVar6 = *(int *)this;
+  iVar4 = *(int *)(iVar6 + 8) + 4;
+  iVar11 = iVar6 + iVar4 * 4;
+  puVar12 = (iVar11 + 4);
+  puVar13 = puVar12 + local_2c[0];
+  if (puVar12 != puVar13) {
+    pNVar3 = operator_new(8);
+    iVar10 = 4;
+    ConnUi::NdefMessageHandler::ConnUi__NdefMessageHandler__NdefMessageHandler
+              (pNVar3,(NdefMessageHandler *)*piVar7);
+    *puVar12 = pNVar3;
+    if (puVar13 != (iVar11 + 8)) {
+      if (((int)puVar13 + (-4 - (int)puVar12)) * 0x20000000 < 0) {
+        iVar10 = 8;
+        pNVar3 = operator_new(8);
+        ConnUi::NdefMessageHandler::ConnUi__NdefMessageHandler__NdefMessageHandler
+                  (pNVar3,(NdefMessageHandler *)piVar5[iVar9 + 6]);
+        *(NdefMessageHandler **)(iVar11 + 8) = pNVar3;
+        if (puVar13 == (iVar11 + 0xc)) goto LAB_00025508;
+      }
+      do {
+        iVar4 = iVar10 + 4;
+        pNVar3 = operator_new(8);
+        ConnUi::NdefMessageHandler::ConnUi__NdefMessageHandler__NdefMessageHandler
+                  (pNVar3,*(NdefMessageHandler **)((int)piVar7 + iVar10));
+        *(NdefMessageHandler **)((int)puVar12 + iVar10) = pNVar3;
+        pNVar3 = operator_new(8);
+        iVar10 = iVar10 + 8;
+        ConnUi::NdefMessageHandler::ConnUi__NdefMessageHandler__NdefMessageHandler
+                  (pNVar3,*(NdefMessageHandler **)((int)piVar7 + iVar4));
+        *(NdefMessageHandler **)((int)puVar12 + iVar4) = pNVar3;
+      } while (puVar13 != (iVar10 + (int)puVar12));
+    }
+LAB_00025508:
+    iVar6 = *(int *)this;
+    iVar10 = local_2c[0] << 2;
+    iVar4 = *(int *)(iVar6 + 8) + 4;
+  }
+  iVar4 = iVar6 + iVar4 * 4 + local_2c[0] * 4;
+  puVar12 = (iVar4 + 8);
+  puVar13 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14);
+  if (puVar12 != puVar13) {
+    puVar8 = ((int)piVar7 + iVar10);
+    pNVar3 = operator_new(8);
+    ConnUi::NdefMessageHandler::ConnUi__NdefMessageHandler__NdefMessageHandler
+              (pNVar3,(NdefMessageHandler *)*puVar8);
+    *puVar12 = pNVar3;
+    iVar10 = 4;
+    if (puVar13 != (iVar4 + 0xc)) {
+      if (((int)puVar13 + (-4 - (int)puVar12)) * 0x20000000 < 0) {
+        iVar10 = 8;
+        pNVar3 = operator_new(8);
+        ConnUi::NdefMessageHandler::ConnUi__NdefMessageHandler__NdefMessageHandler
+                  (pNVar3,(NdefMessageHandler *)puVar8[1]);
+        *(NdefMessageHandler **)(iVar4 + 0xc) = pNVar3;
+        if (puVar13 == (iVar4 + 0x10)) goto LAB_000255ec;
+      }
+      do {
+        iVar4 = iVar10 + 4;
+        pNVar3 = operator_new(8);
+        ConnUi::NdefMessageHandler::ConnUi__NdefMessageHandler__NdefMessageHandler
+                  (pNVar3,*(NdefMessageHandler **)((int)puVar8 + iVar10));
+        *(NdefMessageHandler **)((int)puVar12 + iVar10) = pNVar3;
+        pNVar3 = operator_new(8);
+        iVar10 = iVar10 + 8;
+        ConnUi::NdefMessageHandler::ConnUi__NdefMessageHandler__NdefMessageHandler
+                  (pNVar3,*(NdefMessageHandler **)((int)puVar8 + iVar4));
+        *(NdefMessageHandler **)((int)puVar12 + iVar4) = pNVar3;
+      } while (puVar13 != (iVar10 + (int)puVar12));
+    }
+  }
+LAB_000255ec:
+  if (iVar10 + -1 == 0) {
+    QList_ConnUi__NdefMessageHandler___free(this,pDVar2);
+  }
+  iVar10 = local_2c[0];
+  iVar4 = *(int *)this;
+  iVar6 = *(int *)(iVar4 + 8);
+  pNVar3 = operator_new(8);
+  ConnUi::NdefMessageHandler::ConnUi__NdefMessageHandler__NdefMessageHandler(pNVar3,param_1);
+  *(NdefMessageHandler **)(iVar4 + iVar6 * 4 + 0x14 + iVar10 * 4) = pNVar3;
+  return;
+}
+
+// ===== 00025670 void qDBusDemarshallHelper<QList<ConnUi::NdefMessageHandler> >(QDBusArgument const&, QList<ConnUi::NdefMessageHandler>*)
+
+/* void qDBusDemarshallHelper<QList<ConnUi::NdefMessageHandler> >(QDBusArgument const&,
+   QList<ConnUi::NdefMessageHandler>*) */
+
+void void_qDBusDemarshallHelper_QList_ConnUi__NdefMessageHandler___
+               (QDBusArgument *param_1,QList *param_2)
+
+{
+  
+  iVar2 = 0x1c800;
+  QDBusArgument::beginArray();
+  pDVar3 = *(Data **)(iVar2 + 0x25698 + @QListData::shared_null);
+  pDVar4 = *(Data **)param_2;
+  local_1c[0] = pDVar3;
+  if (*(Data **)param_2 != pDVar3) {
+    piVar5 = *(int **)param_2;
+    if (iVar2 + -1 == 0) {
+      QList<ConnUi::NdefMessageHandler>::QList_ConnUi__NdefMessageHandler___free
+                ((QList<ConnUi::NdefMessageHandler> *)param_2,*(Data **)param_2);
+    }
+    *(Data **)param_2 = pDVar3;
+    if (((byte)pDVar3[0x10] & 1) == 0) {
+      QList<ConnUi::NdefMessageHandler>::QList_ConnUi__NdefMessageHandler___detach_helper
+                ((QList<ConnUi::NdefMessageHandler> *)param_2);
+    }
+    pDVar4 = local_1c[0];
+  }
+  if (pDVar4 != (Data *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList<ConnUi::NdefMessageHandler>::QList_ConnUi__NdefMessageHandler___free
+                ((QList<ConnUi::NdefMessageHandler> *)local_1c,local_1c[0]);
+    }
+  }
+  while (iVar2 = QDBusArgument::atEnd(), iVar2 == 0) {
+    ConnUi::NdefMessageHandler::ConnUi__NdefMessageHandler__NdefMessageHandler(aNStack_24);
+    operator___QDBusArgument_const___ConnUi__NdefMessageHandler__(param_1,aNStack_24);
+    QList<ConnUi::NdefMessageHandler>::QList_ConnUi__NdefMessageHandler___append
+              ((QList<ConnUi::NdefMessageHandler> *)param_2,aNStack_24);
+    ConnUi::NdefMessageHandler::ConnUi__NdefMessageHandler__D_NdefMessageHandler(aNStack_24);
+  }
+  QDBusArgument::endArray();
+  return;
+}
+
+// ===== 000257b0 QList<ConnUi::NfcAgentPrivate::Request*>::append(ConnUi::NfcAgentPrivate::Request* const&)
+
+/* QList<ConnUi::NfcAgentPrivate::Request*>::append(ConnUi::NfcAgentPrivate::Request* const&) */
+
+void __thiscall
+QList<ConnUi::NfcAgentPrivate::Request*>::QList_ConnUi__NfcAgentPrivate__Request____append
+          (QList<ConnUi::NfcAgentPrivate::Request*> *this,Request **param_1)
+
+{
+  
+  piVar5 = *(int **)this;
+  if (*piVar5 == 1) {
+    pRVar8 = *param_1;
+    puVar3 = QListData::append();
+    *puVar3 = pRVar8;
+  }
+  else {
+    local_24[0] = 0x7fffffff;
+    iVar7 = piVar5[2];
+    piVar2 = (int *)QListData::detach_grow((int *)this,(int)local_24);
+    iVar6 = *(int *)this;
+    piVar5 = piVar5 + iVar7 + 5;
+    __n = local_24[0] * 4;
+    iVar7 = *(int *)(iVar6 + 8) + 4;
+    __dest = (int *)(iVar6 + iVar7 * 4 + 4);
+    if ((piVar5 != __dest) && (3 < (int)__n)) {
+      memcpy(__dest,piVar5,__n);
+      iVar6 = *(int *)this;
+      __n = local_24[0] << 2;
+      iVar7 = *(int *)(iVar6 + 8) + 4;
+    }
+    __dest_00 = (void *)(iVar6 + iVar7 * 4 + local_24[0] * 4 + 8);
+    if ((__dest_00 != (void *)((int)piVar5 + __n)) &&
+       (uVar4 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14) - (int)__dest_00, 3 < (int)uVar4)) {
+      memcpy(__dest_00,(void *)((int)piVar5 + __n),uVar4 & 0xfffffffc);
+    }
+    if ((iVar6 + -1 == 0) && (*piVar2 == 0)) {
+      qFree(piVar2);
+    }
+    *(Request **)(*(int *)this + *(int *)(*(int *)this + 8) * 4 + 0x14 + local_24[0] * 4) = *param_1
+    ;
+  }
+  return;
+}
+

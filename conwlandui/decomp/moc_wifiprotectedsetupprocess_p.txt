@@ -1,0 +1,164 @@
+// ===== 00052970 ConnUi::WifiProtectedSetupProcessPrivate::metaObject() const
+
+/* ConnUi::WifiProtectedSetupProcessPrivate::metaObject() const */
+
+int __thiscall
+ConnUi::WifiProtectedSetupProcessPrivate::ConnUi__WifiProtectedSetupProcessPrivate__metaObject
+          (WifiProtectedSetupProcessPrivate *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x11118 + 0x52988 + @ConnUi::WifiProtectedSetupProcessPrivate::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 000529b0 ConnUi::WifiProtectedSetupProcessPrivate::wpsTimeoutSignal()
+
+/* ConnUi::WifiProtectedSetupProcessPrivate::wpsTimeoutSignal() */
+
+void __thiscall
+ConnUi::WifiProtectedSetupProcessPrivate::ConnUi__WifiProtectedSetupProcessPrivate__wpsTimeoutSignal
+          (WifiProtectedSetupProcessPrivate *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x110d8 + 0x529c8 + @ConnUi::WifiProtectedSetupProcessPrivate::staticMetaObject),3,(void **)0x0
+            );
+  return;
+}
+
+// ===== 000529e4 ConnUi::WifiProtectedSetupProcessPrivate::connectionSelected()
+
+/* ConnUi::WifiProtectedSetupProcessPrivate::connectionSelected() */
+
+void __thiscall
+ConnUi::WifiProtectedSetupProcessPrivate::
+ConnUi__WifiProtectedSetupProcessPrivate__connectionSelected(WifiProtectedSetupProcessPrivate *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x110a4 + 0x529fc + @ConnUi::WifiProtectedSetupProcessPrivate::staticMetaObject),2,(void **)0x0
+            );
+  return;
+}
+
+// ===== 00052a18 ConnUi::WifiProtectedSetupProcessPrivate::error()
+
+/* ConnUi::WifiProtectedSetupProcessPrivate::error() */
+
+void __thiscall
+ConnUi::WifiProtectedSetupProcessPrivate::ConnUi__WifiProtectedSetupProcessPrivate__error
+          (WifiProtectedSetupProcessPrivate *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x11070 + 0x52a30 + @ConnUi::WifiProtectedSetupProcessPrivate::staticMetaObject),1,(void **)0x0
+            );
+  return;
+}
+
+// ===== 00052a4c ConnUi::WifiProtectedSetupProcessPrivate::configured()
+
+/* ConnUi::WifiProtectedSetupProcessPrivate::configured() */
+
+void __thiscall
+ConnUi::WifiProtectedSetupProcessPrivate::ConnUi__WifiProtectedSetupProcessPrivate__configured
+          (WifiProtectedSetupProcessPrivate *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1103c + 0x52a64 + @ConnUi::WifiProtectedSetupProcessPrivate::staticMetaObject),0,(void **)0x0
+            );
+  return;
+}
+
+// ===== 00052a80 ConnUi::WifiProtectedSetupProcessPrivate::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::WifiProtectedSetupProcessPrivate::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::WifiProtectedSetupProcessPrivate::ConnUi__WifiProtectedSetupProcessPrivate__qt_metacall
+          (WifiProtectedSetupProcessPrivate *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -0xc;
+      ConnUi__WifiProtectedSetupProcessPrivate__configured(this);
+      break;
+    case 1:
+      iVar1 = iVar1 + -0xc;
+      ConnUi__WifiProtectedSetupProcessPrivate__error(this);
+      break;
+    case 2:
+      iVar1 = iVar1 + -0xc;
+      ConnUi__WifiProtectedSetupProcessPrivate__connectionSelected(this);
+      break;
+    case 3:
+      iVar1 = iVar1 + -0xc;
+      ConnUi__WifiProtectedSetupProcessPrivate__wpsTimeoutSignal(this);
+      break;
+    case 4:
+      iVar1 = iVar1 + -0xc;
+      ConnUi__WifiProtectedSetupProcessPrivate__start(this);
+      break;
+    case 5:
+      ConnUi__WifiProtectedSetupProcessPrivate__eapSuccess(this,*(QStringList **)(param_4 + 4));
+      iVar1 = iVar1 + -0xc;
+      break;
+    case 6:
+      iVar1 = iVar1 + -0xc;
+      ConnUi__WifiProtectedSetupProcessPrivate__scanCompleted(this);
+      break;
+    case 7:
+      iVar1 = iVar1 + -0xc;
+      ConnUi__WifiProtectedSetupProcessPrivate__connectionFinished(this);
+      break;
+    case 8:
+      iVar1 = iVar1 + -0xc;
+      ConnUi__WifiProtectedSetupProcessPrivate__errorHappened(this);
+      break;
+    case 9:
+      iVar1 = iVar1 + -0xc;
+      ConnUi__WifiProtectedSetupProcessPrivate__cleanup(this);
+      break;
+    case 10:
+      iVar1 = iVar1 + -0xc;
+      ConnUi__WifiProtectedSetupProcessPrivate__updateSeconds(this);
+      break;
+    case 0xb:
+      ConnUi__WifiProtectedSetupProcessPrivate__wpsTimeout(this);
+    default:
+      iVar1 = iVar1 + -0xc;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 00052bac ConnUi::WifiProtectedSetupProcessPrivate::qt_metacast(char const*)
+
+/* ConnUi::WifiProtectedSetupProcessPrivate::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::WifiProtectedSetupProcessPrivate::ConnUi__WifiProtectedSetupProcessPrivate__qt_metacast
+          (WifiProtectedSetupProcessPrivate *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x10edc + 0x52bc4 + "ConnUi::WifiProtectedSetupProcessPrivate"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00064178)(this,param_1);
+  return;
+}
+

@@ -1,0 +1,153 @@
+// ===== 4e0ba224 ConnUi::ConnectionModel::metaObject() const
+
+/* ConnUi::ConnectionModel::metaObject() const */
+
+int __thiscall ConnUi::ConnectionModel::ConnUi__ConnectionModel__metaObject(ConnectionModel *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x15e34 + 0x4e0ba23c + @ConnUi::ConnectionModel::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e0ba264 ConnUi::ConnectionModel::connectionsModeChanged()
+
+/* ConnUi::ConnectionModel::connectionsModeChanged() */
+
+void __thiscall
+ConnUi::ConnectionModel::ConnUi__ConnectionModel__connectionsModeChanged(ConnectionModel *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x15df4 + 0x4e0ba27c + @ConnUi::ConnectionModel::staticMetaObject),3,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e0ba298 ConnUi::ConnectionModel::scanError()
+
+/* ConnUi::ConnectionModel::scanError() */
+
+void __thiscall ConnUi::ConnectionModel::ConnUi__ConnectionModel__scanError(ConnectionModel *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x15dc0 + 0x4e0ba2b0 + @ConnUi::ConnectionModel::staticMetaObject),2,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e0ba2cc ConnUi::ConnectionModel::scanStopped()
+
+/* ConnUi::ConnectionModel::scanStopped() */
+
+void __thiscall ConnUi::ConnectionModel::ConnUi__ConnectionModel__scanStopped(ConnectionModel *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x15d8c + 0x4e0ba2e4 + @ConnUi::ConnectionModel::staticMetaObject),1,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e0ba300 ConnUi::ConnectionModel::scanStarted()
+
+/* ConnUi::ConnectionModel::scanStarted() */
+
+void __thiscall ConnUi::ConnectionModel::ConnUi__ConnectionModel__scanStarted(ConnectionModel *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x15d58 + 0x4e0ba318 + @ConnUi::ConnectionModel::staticMetaObject),0,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e0ba334 ConnUi::ConnectionModel::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::ConnectionModel::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::ConnectionModel::ConnUi__ConnectionModel__qt_metacall
+          (ConnectionModel *this,int param_2,undefined4 param_3,undefined4 *param_4)
+
+{
+  
+  iVar2 = QAbstractTableModel::qt_metacall();
+  if (iVar2 < 0) {
+    return iVar2;
+  }
+  if (param_2 == 0) {
+    switch(iVar2) {
+    case 0:
+      ConnUi__ConnectionModel__scanStarted(this);
+      break;
+    case 1:
+      ConnUi__ConnectionModel__scanStopped(this);
+      break;
+    case 2:
+      ConnUi__ConnectionModel__scanError(this);
+      break;
+    case 3:
+      ConnUi__ConnectionModel__connectionsModeChanged(this);
+      break;
+    case 4:
+      ConnUi__ConnectionModel__startScan(this);
+      break;
+    case 5:
+      ConnUi__ConnectionModel__stopScan(this);
+      break;
+    case 6:
+      ConnUi__ConnectionModel__setAllConnectionsMode(this);
+      break;
+    case 7:
+      ConnUi__ConnectionModel__setFoundConnectionsMode(this);
+      break;
+    case 8:
+      ConnUi__ConnectionModel__setSavedConnectionsMode(this);
+      break;
+    case 9:
+      ConnUi__ConnectionModel__clear(this);
+      break;
+    case 10:
+      ConnUi__ConnectionModel__removeRow(this,*(int *)param_4[1]);
+    }
+    return iVar2 + -0xb;
+  }
+  if (param_2 == 1) {
+    puVar3 = (undefined1 *)*param_4;
+    if (iVar2 == 0) {
+      uVar1 = ConnUi__ConnectionModel__isScanning(this);
+      *puVar3 = uVar1;
+    }
+  }
+  else if ((((param_2 != 2) && (param_2 != 3)) && (param_2 != 4)) &&
+          (((param_2 != 5 && (param_2 != 6)) && ((param_2 != 7 && (param_2 != 8)))))) {
+    return iVar2;
+  }
+  return iVar2 + -1;
+}
+
+// ===== 4e0ba4bc ConnUi::ConnectionModel::qt_metacast(char const*)
+
+/* ConnUi::ConnectionModel::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::ConnectionModel::ConnUi__ConnectionModel__qt_metacast(ConnectionModel *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x15b9c + 0x4e0ba4d4 + "ConnUi::ConnectionModel"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e0d0e00)(this,param_1);
+  return;
+}
+

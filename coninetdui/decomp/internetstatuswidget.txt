@@ -1,0 +1,845 @@
+// ===== 4e0ac690 ConnUi::InternetStatusWidgetPrivate::updateStatusReporter()
+
+/* ConnUi::InternetStatusWidgetPrivate::updateStatusReporter() */
+
+void __thiscall
+ConnUi::InternetStatusWidgetPrivate::ConnUi__InternetStatusWidgetPrivate__updateStatusReporter
+          (InternetStatusWidgetPrivate *this)
+
+{
+  
+  iVar2 = InternetAccessPoint::ConnUi__InternetAccessPoint__isValid
+                    ((InternetAccessPoint *)(this + 0x2c));
+  iVar3 = 0x239bc + 0x4e0ac6b4;
+  if ((iVar2 == 0) || (this[0x3c] == (InternetStatusWidgetPrivate)0x0)) {
+    if (*(int *)(this + 0x24) == 0) {
+      return;
+    }
+    InternetStatisticsReporter::ConnUi__InternetStatisticsReporter__stop();
+    return;
+  }
+  iVar2 = *(int *)(this + 0x24);
+  if (iVar2 == 0) {
+    this_00 = operator_new(0xc);
+    InternetStatisticsReporter::ConnUi__InternetStatisticsReporter__InternetStatisticsReporter
+              (this_00,(QObject *)this);
+    iVar1 = "2statistics(uint, int, uint, uint)";
+    iVar2 = "1statistics(uint, int, uint, uint)";
+    *(InternetStatisticsReporter **)(this + 0x24) = this_00;
+    connect(this_00,iVar3 + iVar1,this,iVar3 + iVar2,0);
+    iVar2 = *(int *)(this + 0x24);
+  }
+  InternetStatisticsReporter::ConnUi__InternetStatisticsReporter__start(iVar2);
+  return;
+}
+
+// ===== 4e0ac750 ConnUi::InternetStatusWidget::exitDisplayEvent()
+
+/* ConnUi::InternetStatusWidget::exitDisplayEvent() */
+
+void __thiscall
+ConnUi::InternetStatusWidget::ConnUi__InternetStatusWidget__exitDisplayEvent
+          (InternetStatusWidget *this)
+
+{
+  
+  this_00 = *(InternetStatusWidgetPrivate **)(this + 0x1c);
+  this_00[0x3c] = (InternetStatusWidgetPrivate)0x0;
+  InternetStatusWidgetPrivate::ConnUi__InternetStatusWidgetPrivate__updateStatusReporter(this_00);
+  return;
+}
+
+// ===== 4e0ac770 ConnUi::InternetStatusWidgetPrivate::~InternetStatusWidgetPrivate()
+
+/* ConnUi::InternetStatusWidgetPrivate::~InternetStatusWidgetPrivate() */
+
+InternetStatusWidgetPrivate * __thiscall
+ConnUi::InternetStatusWidgetPrivate::
+ConnUi__InternetStatusWidgetPrivate__D_InternetStatusWidgetPrivate
+          (InternetStatusWidgetPrivate *this)
+
+{
+  *(int *)this = *(int *)(0x238e4 + 0x4e0ac78c + @vtable for ConnUi::InternetStatusWidgetPrivate) + 8;
+  if (*(int **)(this + 0x28) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x28) + 0x10))();
+  }
+  if (*(int **)(this + 0x1c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x1c) + 0x10))();
+  }
+  InternetAccessPoint::ConnUi__InternetAccessPoint__D_InternetAccessPoint
+            ((InternetAccessPoint *)(this + 0x2c));
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4e0ac7e4 ConnUi::InternetStatusWidgetPrivate::~InternetStatusWidgetPrivate()
+
+/* ConnUi::InternetStatusWidgetPrivate::~InternetStatusWidgetPrivate() */
+
+InternetStatusWidgetPrivate * __thiscall
+ConnUi::InternetStatusWidgetPrivate::
+ConnUi__InternetStatusWidgetPrivate__D_InternetStatusWidgetPrivate
+          (InternetStatusWidgetPrivate *this)
+
+{
+  *(int *)this = *(int *)(0x23870 + 0x4e0ac800 + @vtable for ConnUi::InternetStatusWidgetPrivate) + 8;
+  if (*(int **)(this + 0x28) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x28) + 0x10))();
+  }
+  if (*(int **)(this + 0x1c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x1c) + 0x10))();
+  }
+  InternetAccessPoint::ConnUi__InternetAccessPoint__D_InternetAccessPoint
+            ((InternetAccessPoint *)(this + 0x2c));
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 4e0ac858 ConnUi::InternetStatusWidgetPrivate::~InternetStatusWidgetPrivate()
+
+/* ConnUi::InternetStatusWidgetPrivate::~InternetStatusWidgetPrivate() */
+
+InternetStatusWidgetPrivate * __thiscall
+ConnUi::InternetStatusWidgetPrivate::
+ConnUi__InternetStatusWidgetPrivate__D_InternetStatusWidgetPrivate
+          (InternetStatusWidgetPrivate *this)
+
+{
+  *(int *)this = *(int *)(0x237fc + 0x4e0ac874 + @vtable for ConnUi::InternetStatusWidgetPrivate) + 8;
+  if (*(int **)(this + 0x28) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x28) + 0x10))();
+  }
+  if (*(int **)(this + 0x1c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x1c) + 0x10))();
+  }
+  InternetAccessPoint::ConnUi__InternetAccessPoint__D_InternetAccessPoint
+            ((InternetAccessPoint *)(this + 0x2c));
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4e0ac8d4 ConnUi::InternetStatusWidgetPrivate::InternetStatusWidgetPrivate(QObject*)
+
+/* ConnUi::InternetStatusWidgetPrivate::InternetStatusWidgetPrivate(QObject*) */
+
+InternetStatusWidgetPrivate * __thiscall
+ConnUi::InternetStatusWidgetPrivate::
+ConnUi__InternetStatusWidgetPrivate__InternetStatusWidgetPrivate
+          (InternetStatusWidgetPrivate *this,QObject *param_1)
+
+{
+  
+  iVar2 = 0x2377c;
+  QObject::QObject((QObject *)this,param_1);
+  iVar1 = @vtable for ConnUi::InternetStatusWidgetPrivate;
+  *(this + 8) = 0;
+  iVar2 = *(int *)(iVar2 + 0x4e0ac8f4 + iVar1);
+  *(this + 0xc) = 0;
+  *(this + 0x10) = 0;
+  *(int *)this = iVar2 + 8;
+  *(this + 0x18) = 0;
+  *(this + 0x1c) = 0;
+  *(this + 0x24) = 0;
+  this_00 = operator_new(0xc);
+  InetSettingsModel::ConnUi__InetSettingsModel__InetSettingsModel(this_00,(QObject *)0x0);
+  *(InetSettingsModel **)(this + 0x28) = this_00;
+  InternetAccessPoint::ConnUi__InternetAccessPoint__InternetAccessPoint
+            ((InternetAccessPoint *)(this + 0x2c));
+  this[0x50] = (InternetStatusWidgetPrivate)0x0;
+  this[0x3c] = (InternetStatusWidgetPrivate)0x0;
+  this[0x3d] = (InternetStatusWidgetPrivate)0x0;
+  *(this + 0x38) = 0xffffffff;
+  *(this + 0x40) = 0;
+  *(this + 0x48) = 0;
+  *(this + 0x4c) = 0;
+  return this;
+}
+
+// ===== 4e0ac968 ConnUi::InternetStatusWidgetPrivate::InternetStatusWidgetPrivate(QObject*)
+
+/* ConnUi::InternetStatusWidgetPrivate::InternetStatusWidgetPrivate(QObject*) */
+
+InternetStatusWidgetPrivate * __thiscall
+ConnUi::InternetStatusWidgetPrivate::
+ConnUi__InternetStatusWidgetPrivate__InternetStatusWidgetPrivate
+          (InternetStatusWidgetPrivate *this,QObject *param_1)
+
+{
+  
+  iVar2 = 0x236e8;
+  QObject::QObject((QObject *)this,param_1);
+  iVar1 = @vtable for ConnUi::InternetStatusWidgetPrivate;
+  *(this + 8) = 0;
+  iVar2 = *(int *)(iVar2 + 0x4e0ac988 + iVar1);
+  *(this + 0xc) = 0;
+  *(this + 0x10) = 0;
+  *(int *)this = iVar2 + 8;
+  *(this + 0x18) = 0;
+  *(this + 0x1c) = 0;
+  *(this + 0x24) = 0;
+  this_00 = operator_new(0xc);
+  InetSettingsModel::ConnUi__InetSettingsModel__InetSettingsModel(this_00,(QObject *)0x0);
+  *(InetSettingsModel **)(this + 0x28) = this_00;
+  InternetAccessPoint::ConnUi__InternetAccessPoint__InternetAccessPoint
+            ((InternetAccessPoint *)(this + 0x2c));
+  this[0x50] = (InternetStatusWidgetPrivate)0x0;
+  this[0x3c] = (InternetStatusWidgetPrivate)0x0;
+  this[0x3d] = (InternetStatusWidgetPrivate)0x0;
+  *(this + 0x38) = 0xffffffff;
+  *(this + 0x40) = 0;
+  *(this + 0x48) = 0;
+  *(this + 0x4c) = 0;
+  return this;
+}
+
+// ===== 4e0ac9fc non-virtual thunk to ConnUi::InternetStatusWidget::~InternetStatusWidget()
+
+/* non-virtual thunk to ConnUi::InternetStatusWidget::~InternetStatusWidget() */
+
+void __thiscall
+ConnUi::InternetStatusWidget::
+non_virtual_thunk_to_ConnUi__InternetStatusWidget__D_InternetStatusWidget
+          (InternetStatusWidget *this)
+
+{
+  ConnUi__InternetStatusWidget__D_InternetStatusWidget(this + -0x10);
+  return;
+}
+
+// ===== 4e0aca04 non-virtual thunk to ConnUi::InternetStatusWidget::~InternetStatusWidget()
+
+/* non-virtual thunk to ConnUi::InternetStatusWidget::~InternetStatusWidget() */
+
+void __thiscall
+ConnUi::InternetStatusWidget::
+non_virtual_thunk_to_ConnUi__InternetStatusWidget__D_InternetStatusWidget
+          (InternetStatusWidget *this)
+
+{
+  ConnUi__InternetStatusWidget__D_InternetStatusWidget(this + -8);
+  return;
+}
+
+// ===== 4e0aca0c ConnUi::InternetStatusWidget::~InternetStatusWidget()
+
+/* ConnUi::InternetStatusWidget::~InternetStatusWidget() */
+
+InternetStatusWidget * __thiscall
+ConnUi::InternetStatusWidget::ConnUi__InternetStatusWidget__D_InternetStatusWidget
+          (InternetStatusWidget *this)
+
+{
+  
+  iVar1 = *(int *)(0x2364c + 0x4e0aca24 + @vtable for ConnUi::InternetStatusWidget);
+  *(int *)(this + 0x10) = iVar1 + 0x1bc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x120;
+  MListItem::~MListItem((MListItem *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 4e0aca5c non-virtual thunk to ConnUi::InternetStatusWidget::~InternetStatusWidget()
+
+/* non-virtual thunk to ConnUi::InternetStatusWidget::~InternetStatusWidget() */
+
+void __thiscall
+ConnUi::InternetStatusWidget::
+non_virtual_thunk_to_ConnUi__InternetStatusWidget__D_InternetStatusWidget
+          (InternetStatusWidget *this)
+
+{
+  ConnUi__InternetStatusWidget__D_InternetStatusWidget(this + -0x10);
+  return;
+}
+
+// ===== 4e0aca64 non-virtual thunk to ConnUi::InternetStatusWidget::~InternetStatusWidget()
+
+/* non-virtual thunk to ConnUi::InternetStatusWidget::~InternetStatusWidget() */
+
+void __thiscall
+ConnUi::InternetStatusWidget::
+non_virtual_thunk_to_ConnUi__InternetStatusWidget__D_InternetStatusWidget
+          (InternetStatusWidget *this)
+
+{
+  ConnUi__InternetStatusWidget__D_InternetStatusWidget(this + -8);
+  return;
+}
+
+// ===== 4e0aca6c ConnUi::InternetStatusWidget::~InternetStatusWidget()
+
+/* ConnUi::InternetStatusWidget::~InternetStatusWidget() */
+
+InternetStatusWidget * __thiscall
+ConnUi::InternetStatusWidget::ConnUi__InternetStatusWidget__D_InternetStatusWidget
+          (InternetStatusWidget *this)
+
+{
+  
+  iVar1 = *(int *)(0x235ec + 0x4e0aca84 + @vtable for ConnUi::InternetStatusWidget);
+  *(int *)(this + 0x10) = iVar1 + 0x1bc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x120;
+  MListItem::~MListItem((MListItem *)this);
+  return this;
+}
+
+// ===== 4e0acab4 ConnUi::InternetStatusWidget::~InternetStatusWidget()
+
+/* ConnUi::InternetStatusWidget::~InternetStatusWidget() */
+
+InternetStatusWidget * __thiscall
+ConnUi::InternetStatusWidget::ConnUi__InternetStatusWidget__D_InternetStatusWidget
+          (InternetStatusWidget *this)
+
+{
+  
+  iVar1 = *(int *)(0x235a4 + 0x4e0acacc + @vtable for ConnUi::InternetStatusWidget);
+  *(int *)(this + 0x10) = iVar1 + 0x1bc;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x120;
+  MListItem::~MListItem((MListItem *)this);
+  return this;
+}
+
+// ===== 4e0acafc ConnUi::InternetStatusWidget::InternetStatusWidget(QGraphicsItem*)
+
+/* ConnUi::InternetStatusWidget::InternetStatusWidget(QGraphicsItem*) */
+
+InternetStatusWidget * __thiscall
+ConnUi::InternetStatusWidget::ConnUi__InternetStatusWidget__InternetStatusWidget
+          (InternetStatusWidget *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar8 = @vtable for ConnUi::InternetStatusWidget;
+  iVar9 = 0x2355c + 0x4e0acb14;
+  MListItem::MListItem((MListItem *)this,param_1);
+  iVar8 = *(int *)(iVar9 + iVar8);
+  *(int *)(this + 8) = iVar8 + 0x120;
+  *(int *)(this + 0x10) = iVar8 + 0x1bc;
+  *(int *)this = iVar8 + 8;
+  this_00 = operator_new(0x54);
+  InternetStatusWidgetPrivate::ConnUi__InternetStatusWidgetPrivate__InternetStatusWidgetPrivate
+            (this_00,(QObject *)this);
+  iVar8 = "CommonPanel";
+  *(InternetStatusWidgetPrivate **)(this + 0x1c) = this_00;
+  pDVar4 = (Data *)QString::fromAscii_helper((iVar9 + iVar8),-1);
+  MWidgetController::setStyleName((QString *)this);
+  pMVar5 = operator_new(0x1c);
+  MLabel::MLabel(pMVar5,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  iVar8 = "CommonTitleInverted";
+  *(MLabel **)(this_00 + 8) = pMVar5;
+  pDVar4 = (Data *)QString::fromAscii_helper((iVar9 + iVar8),-1);
+  MWidgetController::setStyleName((QString *)pMVar5);
+  MLabel::setTextElide(SUB41(*(this_00 + 8),0));
+  pMVar5 = operator_new(0x1c);
+  MLabel::MLabel(pMVar5,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  *(MLabel **)(this_00 + 0xc) = pMVar5;
+  MLabel::setTextElide(SUB41(pMVar5,0));
+  pQVar10 = *(QString **)(this_00 + 0xc);
+  pDVar4 = QString("CommonSubTitleInverted");
+  MWidgetController::setStyleName(pQVar10);
+  MLabel::setAlignment(*(this_00 + 0xc));
+  this_01 = operator_new(0xc);
+  MLayout::MLayout(this_01,(QGraphicsLayoutItem *)0x0);
+  pMVar6 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar6,this_01,2);
+  iVar8 = *(int *)(this_00 + 8);
+  *(MLinearLayoutPolicy **)(this_00 + 0x48) = pMVar6;
+  if (iVar8 != 0) {
+    iVar8 = iVar8 + 0x10;
+  }
+  MLinearLayoutPolicy::addItem(pMVar6,iVar8);
+  pMVar6 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar6,this_01,2);
+  iVar7 = *(int *)pMVar6;
+  iVar8 = *(int *)(this_00 + 8);
+  *(MLinearLayoutPolicy **)(this_00 + 0x4c) = pMVar6;
+  if (iVar8 != 0) {
+    iVar8 = iVar8 + 0x10;
+  }
+  (**(code **)(iVar7 + 0x34))(pMVar6,iVar8);
+  iVar8 = *(int *)(this_00 + 0xc);
+  if (iVar8 != 0) {
+    iVar8 = iVar8 + 0x10;
+  }
+  (**(code **)(**(int **)(this_00 + 0x4c) + 0x34))(*(int **)(this_00 + 0x4c),iVar8);
+  MLinearLayoutPolicy::insertStretch(*(int *)(this_00 + 0x4c),-1);
+  this_02 = operator_new(0x1c);
+  MImageWidget::MImageWidget(this_02,(QGraphicsItem *)0x0);
+  iVar8 = "CommonMainIcon";
+  *(MImageWidget **)(this_00 + 0x10) = this_02;
+  pDVar4 = (Data *)QString::fromAscii_helper((iVar9 + iVar8),-1);
+  MWidgetController::setStyleName((QString *)this_02);
+  this_03 = operator_new(0x1c);
+  MProgressIndicator::MProgressIndicator
+            (this_03,(QGraphicsItem *)(this + 8),*(QString **)@MProgressIndicator::spinnerType);
+  iVar8 = "CommonListItemSpinnerInverted";
+  *(MProgressIndicator **)(this_00 + 0x14) = this_03;
+  pDVar4 = (Data *)QString::fromAscii_helper((iVar9 + iVar8),-1);
+  MWidgetController::setStyleName((QString *)this_03);
+  this_04 = operator_new(0xc);
+  MLayout::MLayout(this_04,(QGraphicsLayoutItem *)0x0);
+  (**(code **)(*(int *)this_04 + 0x38))@dynamic_4e0cff48,@dynamic_4e0cff48,@dynamic_4e0cff48,@dynamic_4e0cff48,this_04
+  ;
+  pMVar6 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar6,this_04,1);
+  fVar3 = 0x42000000/*32f*/;
+  fVar2 = @dynamic_4e0cff48;
+  *(MLinearLayoutPolicy **)(this_00 + 0x44) = pMVar6;
+  MAbstractLayoutPolicy::setContentsMargins(fVar3,fVar2,fVar2,fVar2);
+  iVar8 = *(int *)(this_00 + 0x14);
+  if (iVar8 != 0) {
+    iVar8 = iVar8 + 0x10;
+  }
+  MLinearLayoutPolicy::addItem(*(this_00 + 0x44),iVar8);
+  MLinearLayoutPolicy::addItem(*(this_00 + 0x44),this_01);
+  MLinearLayoutPolicy::insertStretch(*(int *)(this_00 + 0x44),-1);
+  pMVar6 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar6,this_04,1);
+  iVar7 = *(int *)(this_00 + 0x10);
+  iVar8 = *(int *)pMVar6;
+  *(MLinearLayoutPolicy **)(this_00 + 0x40) = pMVar6;
+  if (iVar7 != 0) {
+    iVar7 = iVar7 + 0x10;
+  }
+  (**(code **)(iVar8 + 0x34))(pMVar6,iVar7);
+  MLinearLayoutPolicy::addItem(*(this_00 + 0x40),this_01);
+  MLinearLayoutPolicy::insertStretch(*(int *)(this_00 + 0x40),-1);
+  iVar8 = "2connecting(InternetAccessPoint)";
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  this_05 = operator_new(0xc);
+  ConnectionWatcher::ConnUi__ConnectionWatcher__ConnectionWatcher(this_05,(QObject *)this);
+  iVar7 = "1connecting(InternetAccessPoint)";
+  *(ConnectionWatcher **)(this_00 + 0x18) = this_05;
+  connect(this_05,iVar9 + iVar8,this_00,iVar9 + iVar7,0);
+  iVar8 = "1disconnected(InternetAccessPoint)";
+  connect(*(this_00 + 0x18),"2connected(InternetAccessPoint)",this_00,"1connected(InternetAccessPoint)"
+                   ,0);
+  connect(*(this_00 + 0x18),"2disconnected(InternetAccessPoint)",this_00,iVar9 + iVar8,0);
+  this_06 = operator_new(0xc);
+  iVar7 = "2status(bool)";
+  ConnUi::OfflineMode::OfflineMode(this_06,(QObject *)this);
+  iVar8 = "1updateNameLabel()";
+  *(OfflineMode **)(this_00 + 0x20) = this_06;
+  connect(this_06,iVar7,this_00,iVar9 + iVar8,0);
+  connect(*(this_00 + 0x20),iVar7,this_00,"1updateIcon()",0);
+  QTimer::singleShot(2000,(QObject *)this_00,"1connectionStatusTimeout()");
+  return this;
+}
+
+// ===== 4e0ad06c ConnUi::InternetStatusWidget::InternetStatusWidget(QGraphicsItem*)
+
+/* ConnUi::InternetStatusWidget::InternetStatusWidget(QGraphicsItem*) */
+
+InternetStatusWidget * __thiscall
+ConnUi::InternetStatusWidget::ConnUi__InternetStatusWidget__InternetStatusWidget
+          (InternetStatusWidget *this,QGraphicsItem *param_1)
+
+{
+  
+  iVar8 = @vtable for ConnUi::InternetStatusWidget;
+  iVar9 = 0x22fec + 0x4e0ad084;
+  MListItem::MListItem((MListItem *)this,param_1);
+  iVar8 = *(int *)(iVar9 + iVar8);
+  *(int *)(this + 8) = iVar8 + 0x120;
+  *(int *)(this + 0x10) = iVar8 + 0x1bc;
+  *(int *)this = iVar8 + 8;
+  this_00 = operator_new(0x54);
+  InternetStatusWidgetPrivate::ConnUi__InternetStatusWidgetPrivate__InternetStatusWidgetPrivate
+            (this_00,(QObject *)this);
+  iVar8 = "CommonPanel";
+  *(InternetStatusWidgetPrivate **)(this + 0x1c) = this_00;
+  pDVar4 = (Data *)QString::fromAscii_helper((iVar9 + iVar8),-1);
+  MWidgetController::setStyleName((QString *)this);
+  pMVar5 = operator_new(0x1c);
+  MLabel::MLabel(pMVar5,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  iVar8 = "CommonTitleInverted";
+  *(MLabel **)(this_00 + 8) = pMVar5;
+  pDVar4 = (Data *)QString::fromAscii_helper((iVar9 + iVar8),-1);
+  MWidgetController::setStyleName((QString *)pMVar5);
+  MLabel::setTextElide(SUB41(*(this_00 + 8),0));
+  pMVar5 = operator_new(0x1c);
+  MLabel::MLabel(pMVar5,(QGraphicsItem *)0x0,(MLabelModel *)0x0);
+  *(MLabel **)(this_00 + 0xc) = pMVar5;
+  MLabel::setTextElide(SUB41(pMVar5,0));
+  pQVar10 = *(QString **)(this_00 + 0xc);
+  pDVar4 = QString("CommonSubTitleInverted");
+  MWidgetController::setStyleName(pQVar10);
+  MLabel::setAlignment(*(this_00 + 0xc));
+  this_01 = operator_new(0xc);
+  MLayout::MLayout(this_01,(QGraphicsLayoutItem *)0x0);
+  pMVar6 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar6,this_01,2);
+  iVar8 = *(int *)(this_00 + 8);
+  *(MLinearLayoutPolicy **)(this_00 + 0x48) = pMVar6;
+  if (iVar8 != 0) {
+    iVar8 = iVar8 + 0x10;
+  }
+  MLinearLayoutPolicy::addItem(pMVar6,iVar8);
+  pMVar6 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar6,this_01,2);
+  iVar7 = *(int *)pMVar6;
+  iVar8 = *(int *)(this_00 + 8);
+  *(MLinearLayoutPolicy **)(this_00 + 0x4c) = pMVar6;
+  if (iVar8 != 0) {
+    iVar8 = iVar8 + 0x10;
+  }
+  (**(code **)(iVar7 + 0x34))(pMVar6,iVar8);
+  iVar8 = *(int *)(this_00 + 0xc);
+  if (iVar8 != 0) {
+    iVar8 = iVar8 + 0x10;
+  }
+  (**(code **)(**(int **)(this_00 + 0x4c) + 0x34))(*(int **)(this_00 + 0x4c),iVar8);
+  MLinearLayoutPolicy::insertStretch(*(int *)(this_00 + 0x4c),-1);
+  this_02 = operator_new(0x1c);
+  MImageWidget::MImageWidget(this_02,(QGraphicsItem *)0x0);
+  iVar8 = "CommonMainIcon";
+  *(MImageWidget **)(this_00 + 0x10) = this_02;
+  pDVar4 = (Data *)QString::fromAscii_helper((iVar9 + iVar8),-1);
+  MWidgetController::setStyleName((QString *)this_02);
+  this_03 = operator_new(0x1c);
+  MProgressIndicator::MProgressIndicator
+            (this_03,(QGraphicsItem *)(this + 8),*(QString **)@MProgressIndicator::spinnerType);
+  iVar8 = "CommonListItemSpinnerInverted";
+  *(MProgressIndicator **)(this_00 + 0x14) = this_03;
+  pDVar4 = (Data *)QString::fromAscii_helper((iVar9 + iVar8),-1);
+  MWidgetController::setStyleName((QString *)this_03);
+  this_04 = operator_new(0xc);
+  MLayout::MLayout(this_04,(QGraphicsLayoutItem *)0x0);
+  (**(code **)(*(int *)this_04 + 0x38))@dynamic_4e0cff48,@dynamic_4e0cff48,@dynamic_4e0cff48,@dynamic_4e0cff48,this_04
+  ;
+  pMVar6 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar6,this_04,1);
+  fVar3 = 0x42000000/*32f*/;
+  fVar2 = @dynamic_4e0cff48;
+  *(MLinearLayoutPolicy **)(this_00 + 0x44) = pMVar6;
+  MAbstractLayoutPolicy::setContentsMargins(fVar3,fVar2,fVar2,fVar2);
+  iVar8 = *(int *)(this_00 + 0x14);
+  if (iVar8 != 0) {
+    iVar8 = iVar8 + 0x10;
+  }
+  MLinearLayoutPolicy::addItem(*(this_00 + 0x44),iVar8);
+  MLinearLayoutPolicy::addItem(*(this_00 + 0x44),this_01);
+  MLinearLayoutPolicy::insertStretch(*(int *)(this_00 + 0x44),-1);
+  pMVar6 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar6,this_04,1);
+  iVar7 = *(int *)(this_00 + 0x10);
+  iVar8 = *(int *)pMVar6;
+  *(MLinearLayoutPolicy **)(this_00 + 0x40) = pMVar6;
+  if (iVar7 != 0) {
+    iVar7 = iVar7 + 0x10;
+  }
+  (**(code **)(iVar8 + 0x34))(pMVar6,iVar7);
+  MLinearLayoutPolicy::addItem(*(this_00 + 0x40),this_01);
+  MLinearLayoutPolicy::insertStretch(*(int *)(this_00 + 0x40),-1);
+  iVar8 = "2connecting(InternetAccessPoint)";
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this);
+  this_05 = operator_new(0xc);
+  ConnectionWatcher::ConnUi__ConnectionWatcher__ConnectionWatcher(this_05,(QObject *)this);
+  iVar7 = "1connecting(InternetAccessPoint)";
+  *(ConnectionWatcher **)(this_00 + 0x18) = this_05;
+  connect(this_05,iVar9 + iVar8,this_00,iVar9 + iVar7,0);
+  iVar8 = "1disconnected(InternetAccessPoint)";
+  connect(*(this_00 + 0x18),"2connected(InternetAccessPoint)",this_00,"1connected(InternetAccessPoint)"
+                   ,0);
+  connect(*(this_00 + 0x18),"2disconnected(InternetAccessPoint)",this_00,iVar9 + iVar8,0);
+  this_06 = operator_new(0xc);
+  iVar7 = "2status(bool)";
+  ConnUi::OfflineMode::OfflineMode(this_06,(QObject *)this);
+  iVar8 = "1updateNameLabel()";
+  *(OfflineMode **)(this_00 + 0x20) = this_06;
+  connect(this_06,iVar7,this_00,iVar9 + iVar8,0);
+  connect(*(this_00 + 0x20),iVar7,this_00,"1updateIcon()",0);
+  QTimer::singleShot(2000,(QObject *)this_00,"1connectionStatusTimeout()");
+  return this;
+}
+
+// ===== 4e0ad5dc ConnUi::InternetStatusWidgetPrivate::updateNameLabel()
+
+/* ConnUi::InternetStatusWidgetPrivate::updateNameLabel() */
+
+void __thiscall
+ConnUi::InternetStatusWidgetPrivate::ConnUi__InternetStatusWidgetPrivate__updateNameLabel
+          (InternetStatusWidgetPrivate *this)
+
+{
+  
+  iVar4 = 0x22a74 + 0x4e0ad5fc;
+  local_28 = *(Data **)@QString::shared_null;
+  *(int *)local_28 = *(int *)local_28 + 1;
+  local_24[0] = local_28;
+  iVar2 = ConnUi::OfflineMode::currentStatus();
+  if (iVar2 == 0) {
+    qtTrId(&local_2c,"qtn_conn_smp_flight_mode");
+    QString::operator=((QString *)&local_28,(QString *)&local_2c);
+  }
+  else if (this[0x3d] != (InternetStatusWidgetPrivate)0x0) {
+    qtTrId(&local_30,"qtn_conn_connecting");
+    QString::operator=((QString *)&local_28,(QString *)&local_30);
+  }
+  iVar2 = InternetAccessPoint::ConnUi__InternetAccessPoint__isValid
+                    ((InternetAccessPoint *)(this + 0x2c));
+  if (iVar2 == 0) {
+    if (this[0x50] != (InternetStatusWidgetPrivate)0x0) {
+      qtTrId(&local_3c,"qtn_conn_smp_no_connection");
+      QString::operator=((QString *)local_24,(QString *)&local_3c);
+    }
+  }
+  else {
+    InternetAccessPoint::ConnUi__InternetAccessPoint__name((InternetAccessPoint *)&local_34);
+    QString::operator=((QString *)local_24,(QString *)&local_34);
+    if (iVar2 + -1 == 0) {
+      QString::free(local_34);
+      iVar2 = *(int *)(local_28 + 8);
+    }
+    else {
+      iVar2 = *(int *)(local_28 + 8);
+    }
+    if (iVar2 == 0) {
+      qtTrId(&local_38,"qtn_conn_smp_connected");
+      QString::operator=((QString *)&local_28,(QString *)&local_38);
+    }
+  }
+  MLabel::setText(*(QString **)(this + 8));
+  if (*(int *)(local_28 + 8) == 0) {
+    MAbstractLayoutPolicy::activate();
+    pQVar5 = *(QString **)(this + 8);
+    pDVar3 = QString("CommonSingleTitleInverted");
+    MWidgetController::setStyleName(pQVar5);
+  }
+  else {
+    MLabel::setText(*(QString **)(this + 0xc));
+    MAbstractLayoutPolicy::activate();
+    pQVar5 = *(QString **)(this + 8);
+    pDVar3 = QString("CommonTitleInverted");
+    MWidgetController::setStyleName(pQVar5);
+  }
+  if ((this[0x3d] == (InternetStatusWidgetPrivate)0x0) &&
+     (this[0x50] != (InternetStatusWidgetPrivate)0x0)) {
+    MAbstractLayoutPolicy::activate();
+    MProgressIndicator::reset();
+  }
+  else {
+    MAbstractLayoutPolicy::activate();
+    MProgressIndicator::setUnknownDuration(SUB41(*(this + 0x14),0));
+  }
+  return;
+}
+
+// ===== 4e0ad9ac ConnUi::InternetStatusWidgetPrivate::valueChanged(QString const&)
+
+/* ConnUi::InternetStatusWidgetPrivate::valueChanged(QString const&) */
+
+void ConnUi::InternetStatusWidgetPrivate::ConnUi__InternetStatusWidgetPrivate__valueChanged
+               (QString *param_1)
+
+{
+  ConnUi__InternetStatusWidgetPrivate__updateNameLabel((InternetStatusWidgetPrivate *)param_1);
+  return;
+}
+
+// ===== 4e0ad9c0 ConnUi::InternetStatusWidgetPrivate::connecting(ConnUi::InternetAccessPoint const&)
+
+/* ConnUi::InternetStatusWidgetPrivate::connecting(ConnUi::InternetAccessPoint const&) */
+
+void __thiscall
+ConnUi::InternetStatusWidgetPrivate::ConnUi__InternetStatusWidgetPrivate__connecting
+          (InternetStatusWidgetPrivate *this,InternetAccessPoint *param_1)
+
+{
+  
+  iVar1 = InternetAccessPoint::ConnUi__InternetAccessPoint__isValid(param_1);
+  if (iVar1 == 0) {
+    qWarning((0x2268c + 0x4e0ad9e4 + "InternetStatusWidgetPrivate: connecting IAP is not valid"));
+    return;
+  }
+  InternetAccessPoint::ConnUi__InternetAccessPoint__operator__ConnUi__InternetAccessPoint_const__
+            ((InternetAccessPoint *)(this + 0x2c),param_1);
+  this[0x3d] = (InternetStatusWidgetPrivate)0x1;
+  ConnUi__InternetStatusWidgetPrivate__updateNameLabel(this);
+  return;
+}
+
+// ===== 4e0ada20 ConnUi::InternetStatusWidget::enterDisplayEvent()
+
+/* ConnUi::InternetStatusWidget::enterDisplayEvent() */
+
+void __thiscall
+ConnUi::InternetStatusWidget::ConnUi__InternetStatusWidget__enterDisplayEvent
+          (InternetStatusWidget *this)
+
+{
+  
+  this_00 = *(InternetStatusWidgetPrivate **)(this + 0x1c);
+  this_00[0x3c] = (InternetStatusWidgetPrivate)0x1;
+  InternetStatusWidgetPrivate::ConnUi__InternetStatusWidgetPrivate__updateStatusReporter(this_00);
+  InternetStatusWidgetPrivate::ConnUi__InternetStatusWidgetPrivate__updateNameLabel(this_00);
+  return;
+}
+
+// ===== 4e0ada48 ConnUi::InternetStatusWidgetPrivate::updateIcon()
+
+/* ConnUi::InternetStatusWidgetPrivate::updateIcon() */
+
+void __thiscall
+ConnUi::InternetStatusWidgetPrivate::ConnUi__InternetStatusWidgetPrivate__updateIcon
+          (InternetStatusWidgetPrivate *this)
+
+{
+  
+  iVar3 = 0x2260c + 0x4e0ada64;
+  local_24 = QString("icon-m-status-menu-no-internet-connection");
+  iVar2 = ConnUi::OfflineMode::currentStatus();
+  if (iVar2 == 0) {
+    QString::fromAscii(&local_30,"icon-m-status-menu-flight-mode");
+    QString::operator=((QString *)&local_24,(QString *)&local_30);
+  }
+  else {
+    iVar2 = InternetAccessPoint::ConnUi__InternetAccessPoint__isValid
+                      ((InternetAccessPoint *)(this + 0x2c));
+    if (iVar2 != 0) {
+      InternetAccessPointFactory::ConnUi__InternetAccessPointFactory__InternetAccessPointFactory
+                (aIStack_3c,(QObject *)0x0);
+      InternetAccessPoint::ConnUi__InternetAccessPoint__data((InternetAccessPoint *)(this + 0x2c));
+      InternetAccessPointFactory::ConnUi__InternetAccessPointFactory__dataImageName
+                ((QList *)&local_28,(int)aIStack_3c);
+      QString::operator=((QString *)&local_24,(QString *)&local_28);
+      InternetAccessPointFactory::ConnUi__InternetAccessPointFactory__D_InternetAccessPointFactory
+                (aIStack_3c);
+    }
+  }
+  local_2c = QString("/");
+  iVar2 = QString::startsWith((QString *)&local_24,&local_2c,1);
+  if (iVar2 == 0) {
+    MImageWidget::setImage(*(QString **)(this + 0x10));
+  }
+  else {
+    QImage::QImage(aQStack_48,(QString *)&local_24,0x0);
+    MImageWidget::setImage(*(QImage **)(this + 0x10));
+    QImage::~QImage(aQStack_48);
+  }
+  return;
+}
+
+// ===== 4e0adc34 ConnUi::InternetStatusWidgetPrivate::statistics(unsigned int, int, unsigned int, unsigned int)
+
+/* ConnUi::InternetStatusWidgetPrivate::statistics(unsigned int, int, unsigned int, unsigned int) */
+
+void ConnUi::InternetStatusWidgetPrivate::ConnUi__InternetStatusWidgetPrivate__statistics
+               (uint param_1,int param_2,uint param_3,uint param_4)
+
+{
+  
+  iVar1 = InternetAccessPoint::ConnUi__InternetAccessPoint__isValid
+                    ((InternetAccessPoint *)(param_1 + 0x2c));
+  if (iVar1 == 0) {
+    return;
+  }
+  if (*(uint *)(param_1 + 0x38) == param_3) {
+    return;
+  }
+  *(uint *)(param_1 + 0x38) = param_3;
+  ConnUi__InternetStatusWidgetPrivate__updateIcon((InternetStatusWidgetPrivate *)param_1);
+  return;
+}
+
+// ===== 4e0adc70 ConnUi::InternetStatusWidgetPrivate::connectionStatusTimeout()
+
+/* ConnUi::InternetStatusWidgetPrivate::connectionStatusTimeout() */
+
+void __thiscall
+ConnUi::InternetStatusWidgetPrivate::ConnUi__InternetStatusWidgetPrivate__connectionStatusTimeout
+          (InternetStatusWidgetPrivate *this)
+
+{
+  this[0x50] = (InternetStatusWidgetPrivate)0x1;
+  ConnUi__InternetStatusWidgetPrivate__updateNameLabel(this);
+  ConnUi__InternetStatusWidgetPrivate__updateIcon(this);
+  return;
+}
+
+// ===== 4e0adc94 ConnUi::InternetStatusWidgetPrivate::clearWidgets()
+
+/* ConnUi::InternetStatusWidgetPrivate::clearWidgets() */
+
+void __thiscall
+ConnUi::InternetStatusWidgetPrivate::ConnUi__InternetStatusWidgetPrivate__clearWidgets
+          (InternetStatusWidgetPrivate *this)
+
+{
+  
+  *(this + 0x38) = 0xffffffff;
+  InternetAccessPoint::ConnUi__InternetAccessPoint__InternetAccessPoint(aIStack_1c);
+  InternetAccessPoint::ConnUi__InternetAccessPoint__operator__ConnUi__InternetAccessPoint_const__
+            ((InternetAccessPoint *)(this + 0x2c),aIStack_1c);
+  InternetAccessPoint::ConnUi__InternetAccessPoint__D_InternetAccessPoint(aIStack_1c);
+  ConnUi__InternetStatusWidgetPrivate__updateNameLabel(this);
+  ConnUi__InternetStatusWidgetPrivate__updateIcon(this);
+  ConnUi__InternetStatusWidgetPrivate__updateStatusReporter(this);
+  return;
+}
+
+// ===== 4e0adcec ConnUi::InternetStatusWidgetPrivate::disconnected(ConnUi::InternetAccessPoint const&)
+
+/* ConnUi::InternetStatusWidgetPrivate::disconnected(ConnUi::InternetAccessPoint const&) */
+
+void __thiscall
+ConnUi::InternetStatusWidgetPrivate::ConnUi__InternetStatusWidgetPrivate__disconnected
+          (InternetStatusWidgetPrivate *this,InternetAccessPoint *param_1)
+
+{
+  
+  iVar1 = InternetAccessPoint::ConnUi__InternetAccessPoint__isValid(param_1);
+  if ((iVar1 != 0) &&
+     (iVar1 = InternetAccessPoint::
+              ConnUi__InternetAccessPoint__operator___ConnUi__InternetAccessPoint_const___const
+                        (param_1,(InternetAccessPoint *)(this + 0x2c)), iVar1 == 0)) {
+    return;
+  }
+  if (*(int **)(this + 0x1c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x1c) + 0x10))();
+  }
+  this[0x3d] = (InternetStatusWidgetPrivate)0x0;
+  *(this + 0x1c) = 0;
+  ConnUi__InternetStatusWidgetPrivate__clearWidgets(this);
+  return;
+}
+
+// ===== 4e0add54 ConnUi::InternetStatusWidgetPrivate::connected(ConnUi::InternetAccessPoint const&)
+
+/* ConnUi::InternetStatusWidgetPrivate::connected(ConnUi::InternetAccessPoint const&) */
+
+void __thiscall
+ConnUi::InternetStatusWidgetPrivate::ConnUi__InternetStatusWidgetPrivate__connected
+          (InternetStatusWidgetPrivate *this,InternetAccessPoint *param_1)
+
+{
+  
+  iVar2 = InternetAccessPoint::ConnUi__InternetAccessPoint__isValid(param_1);
+  iVar4 = 0x222f4 + 0x4e0add7c;
+  if (iVar2 == 0) {
+    qWarning("InternetStatusWidgetPrivate: connected IAP is not valid");
+  }
+  else {
+    InternetAccessPoint::ConnUi__InternetAccessPoint__operator__ConnUi__InternetAccessPoint_const__
+              ((InternetAccessPoint *)(this + 0x2c),param_1);
+    this[0x3d] = (InternetStatusWidgetPrivate)0x0;
+    ConnUi__InternetStatusWidgetPrivate__updateNameLabel(this);
+    ConnUi__InternetStatusWidgetPrivate__updateIcon(this);
+    ConnUi__InternetStatusWidgetPrivate__updateStatusReporter(this);
+    if (*(int **)(this + 0x1c) != (int *)0x0) {
+      (**(code **)(**(int **)(this + 0x1c) + 0x10))();
+    }
+    InternetAccessPoint::ConnUi__InternetAccessPoint__id((InternetAccessPoint *)&local_1c);
+    pCVar3 = operator_new(0xc);
+    ConnUi::ConnectivitySettings::ConnectivitySettings(pCVar3,3,(InternetAccessPoint *)&local_1c);
+    *(ConnectivitySettings **)(this + 0x1c) = pCVar3;
+    connect(*(this + 0x1c),"2valueChanged(QString)",this,"1valueChanged(QString)",0);
+  }
+  return;
+}
+

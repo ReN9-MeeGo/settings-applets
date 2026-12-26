@@ -1,0 +1,91 @@
+// ===== 0003a814 ConnUi::NfcFileReceiveSheet::metaObject() const
+
+/* ConnUi::NfcFileReceiveSheet::metaObject() const */
+
+int __thiscall
+ConnUi::NfcFileReceiveSheet::ConnUi__NfcFileReceiveSheet__metaObject(NfcFileReceiveSheet *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(30316 + 0x3a82c + @ConnUi::NfcFileReceiveSheet::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0003a854 ConnUi::NfcFileReceiveSheet::transferCanceled()
+
+/* ConnUi::NfcFileReceiveSheet::transferCanceled() */
+
+void __thiscall
+ConnUi::NfcFileReceiveSheet::ConnUi__NfcFileReceiveSheet__transferCanceled
+          (NfcFileReceiveSheet *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(30252 + 0x3a86c + @ConnUi::NfcFileReceiveSheet::staticMetaObject),0,(void **)0x0
+            );
+  return;
+}
+
+// ===== 0003a888 ConnUi::NfcFileReceiveSheet::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::NfcFileReceiveSheet::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::NfcFileReceiveSheet::ConnUi__NfcFileReceiveSheet__qt_metacall
+          (NfcFileReceiveSheet *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = ConnUi::SimpleSheet::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -5;
+      ConnUi__NfcFileReceiveSheet__transferCanceled(this);
+      break;
+    case 1:
+      iVar1 = iVar1 + -5;
+      ConnUi__NfcFileReceiveSheet__setProgress
+                ((QString *)this,**(ulonglong **)(param_4 + 8),**(ulonglong **)(param_4 + 0xc));
+      break;
+    case 2:
+      ConnUi__NfcFileReceiveSheet__setRemoteDeviceName(this,*(QString **)(param_4 + 4));
+      iVar1 = iVar1 + -5;
+      break;
+    case 3:
+      ConnUi__NfcFileReceiveSheet__setThumbnailImage((QString *)this);
+      iVar1 = iVar1 + -5;
+      break;
+    case 4:
+      ConnUi__NfcFileReceiveSheet__setFileName((QString *)this);
+    default:
+      iVar1 = iVar1 + -5;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 0003a954 ConnUi::NfcFileReceiveSheet::qt_metacast(char const*)
+
+/* ConnUi::NfcFileReceiveSheet::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::NfcFileReceiveSheet::ConnUi__NfcFileReceiveSheet__qt_metacast
+          (NfcFileReceiveSheet *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(29996 + 0x3a96c + "ConnUi::NfcFileReceiveSheet"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_000420e8)(this,param_1);
+  return;
+}
+

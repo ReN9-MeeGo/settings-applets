@@ -8,7 +8,6 @@
 
 class CertificateItem;
 class QGraphicsWidget;
-class QModelIndexList;
 
 class CertificateInstallDialog : public DcpStylableWidget    // sizeof 0x28
 {

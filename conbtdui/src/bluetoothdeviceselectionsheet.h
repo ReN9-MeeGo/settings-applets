@@ -16,7 +16,7 @@ class BluetoothDevice;
 class BluetoothDeviceSelectionSheet : public SimpleSheet    // sizeof 0x24
 {
     Q_OBJECT
-    Q_PROPERTY(bool pending READ pending WRITE setPending)
+    Q_PROPERTY(bool pending READ isPending WRITE setPending)
 
 public:
     BluetoothDeviceSelectionSheet(BluetoothAdapter *, QMap<QString, QVariant>);
@@ -33,9 +33,9 @@ public slots:
     void setPending(bool pending);
 
 public:
-    void isPending() const;    // ?
+    bool isPending() const;
     void setScanFinished(bool);
-    void isInSwitcher() const;    // ?
+    bool isInSwitcher() const;
 
 private:
     // members: see notes

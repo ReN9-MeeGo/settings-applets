@@ -1,0 +1,1514 @@
+// ===== 0002beb0 ConnUi::WapiCertificateModel::rowCount(QModelIndex const&) const
+
+/* ConnUi::WapiCertificateModel::rowCount(QModelIndex const&) const */
+
+int __thiscall
+ConnUi::WapiCertificateModel::ConnUi__WapiCertificateModel__rowCount
+          (WapiCertificateModel *this,QModelIndex *param_1)
+
+{
+  
+  if (((*(int *)param_1 < 0) || (*(int *)(param_1 + 4) < 0)) || (*(int *)(param_1 + 0xc) == 0)) {
+    iVar1 = (*(int *)(*(int *)(*(int *)(this + 8) + 0x10) + 0xc) + 1) -
+            *(int *)(*(int *)(*(int *)(this + 8) + 0x10) + 8);
+  }
+  else {
+    iVar1 = 0;
+  }
+  return iVar1;
+}
+
+// ===== 0002bf04 ConnUi::WapiCertificateModel::columnCount(QModelIndex const&) const
+
+/* ConnUi::WapiCertificateModel::columnCount(QModelIndex const&) const */
+
+undefined4 __thiscall
+ConnUi::WapiCertificateModel::ConnUi__WapiCertificateModel__columnCount
+          (WapiCertificateModel *this,QModelIndex *param_1)
+
+{
+  
+  if (((*(int *)param_1 < 0) || (*(int *)(param_1 + 4) < 0)) || (*(int *)(param_1 + 0xc) == 0)) {
+    uVar1 = 2;
+  }
+  else {
+    uVar1 = 0;
+  }
+  return uVar1;
+}
+
+// ===== 0002bf48 ConnUi::WapiCertificateModel::filter() const
+
+/* ConnUi::WapiCertificateModel::filter() const */
+
+undefined4 __thiscall
+ConnUi::WapiCertificateModel::ConnUi__WapiCertificateModel__filter(WapiCertificateModel *this)
+
+{
+  return *(*(int *)(this + 8) + 8);
+}
+
+// ===== 0002bf64 FUN_0002bf64
+
+void FUN_0002bf64(void)
+
+{
+  
+  iVar5 = 0x37b24 + 0x2bf7c;
+  uVar1 = QString::fromAscii_helper("/home/user/MyDocs/wapi",-1);
+  puVar4 = *(undefined4 **)@ConnUi::WapiCertificateModelPrivate::certificateDirectoryName;
+  uVar2 = *(@QString::~QString());
+  uVar3 = *@data_647b0;
+  *puVar4 = uVar1;
+  __aeabi_atexit(puVar4,uVar2,uVar3);
+  return;
+}
+
+// ===== 0002bfc0 ConnUi::WapiCertificateModelPrivate::~WapiCertificateModelPrivate()
+
+/* ConnUi::WapiCertificateModelPrivate::~WapiCertificateModelPrivate() */
+
+WapiCertificateModelPrivate * __thiscall
+ConnUi::WapiCertificateModelPrivate::
+ConnUi__WapiCertificateModelPrivate__D_WapiCertificateModelPrivate
+          (WapiCertificateModelPrivate *this)
+
+{
+  
+  this_00 = *(QSslCertificate **)(this + 0x14);
+  *(int *)this = *(int *)(0x37acc + 0x2bfd4 + @vtable for ConnUi::WapiCertificateModelPrivate) + 8;
+  if (this_00 != (QSslCertificate *)0x0) {
+    QSslCertificate::~QSslCertificate(this_00);
+    operator_delete(this_00);
+    *(this + 0x14) = 0;
+  }
+  QList<QSslCertificate>::QList_QSslCertificate___D_QList((QList<QSslCertificate> *)(this + 0x10));
+  QList<QSslCertificate>::QList_QSslCertificate___D_QList((QList<QSslCertificate> *)(this + 0xc));
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0002c030 ConnUi::WapiCertificateModelPrivate::~WapiCertificateModelPrivate()
+
+/* ConnUi::WapiCertificateModelPrivate::~WapiCertificateModelPrivate() */
+
+WapiCertificateModelPrivate * __thiscall
+ConnUi::WapiCertificateModelPrivate::
+ConnUi__WapiCertificateModelPrivate__D_WapiCertificateModelPrivate
+          (WapiCertificateModelPrivate *this)
+
+{
+  
+  this_00 = *(QSslCertificate **)(this + 0x14);
+  *(int *)this = *(int *)(0x37a5c + 0x2c044 + @vtable for ConnUi::WapiCertificateModelPrivate) + 8;
+  if (this_00 != (QSslCertificate *)0x0) {
+    QSslCertificate::~QSslCertificate(this_00);
+    operator_delete(this_00);
+    *(this + 0x14) = 0;
+  }
+  QList<QSslCertificate>::QList_QSslCertificate___D_QList((QList<QSslCertificate> *)(this + 0x10));
+  QList<QSslCertificate>::QList_QSslCertificate___D_QList((QList<QSslCertificate> *)(this + 0xc));
+  return this;
+}
+
+// ===== 0002c098 ConnUi::WapiCertificateModelPrivate::~WapiCertificateModelPrivate()
+
+/* ConnUi::WapiCertificateModelPrivate::~WapiCertificateModelPrivate() */
+
+WapiCertificateModelPrivate * __thiscall
+ConnUi::WapiCertificateModelPrivate::
+ConnUi__WapiCertificateModelPrivate__D_WapiCertificateModelPrivate
+          (WapiCertificateModelPrivate *this)
+
+{
+  
+  this_00 = *(QSslCertificate **)(this + 0x14);
+  *(int *)this = *(int *)(0x379f4 + 0x2c0ac + @vtable for ConnUi::WapiCertificateModelPrivate) + 8;
+  if (this_00 != (QSslCertificate *)0x0) {
+    QSslCertificate::~QSslCertificate(this_00);
+    operator_delete(this_00);
+    *(this + 0x14) = 0;
+  }
+  QList<QSslCertificate>::QList_QSslCertificate___D_QList((QList<QSslCertificate> *)(this + 0x10));
+  QList<QSslCertificate>::QList_QSslCertificate___D_QList((QList<QSslCertificate> *)(this + 0xc));
+  return this;
+}
+
+// ===== 0002c100 ConnUi::WapiCertificateModel::~WapiCertificateModel()
+
+/* ConnUi::WapiCertificateModel::~WapiCertificateModel() */
+
+WapiCertificateModel * __thiscall
+ConnUi::WapiCertificateModel::ConnUi__WapiCertificateModel__D_WapiCertificateModel
+          (WapiCertificateModel *this)
+
+{
+  *(int *)this = *(int *)(0x37984 + 0x2c11c + @vtable for ConnUi::WapiCertificateModel) + 8;
+  if (*(int **)(this + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 8) + 4))();
+  }
+  *(this + 8) = 0;
+  QAbstractTableModel::~QAbstractTableModel((QAbstractTableModel *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0002c164 ConnUi::WapiCertificateModel::~WapiCertificateModel()
+
+/* ConnUi::WapiCertificateModel::~WapiCertificateModel() */
+
+WapiCertificateModel * __thiscall
+ConnUi::WapiCertificateModel::ConnUi__WapiCertificateModel__D_WapiCertificateModel
+          (WapiCertificateModel *this)
+
+{
+  *(int *)this = *(int *)(0x37920 + 0x2c180 + @vtable for ConnUi::WapiCertificateModel) + 8;
+  if (*(int **)(this + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 8) + 4))();
+  }
+  *(this + 8) = 0;
+  QAbstractTableModel::~QAbstractTableModel((QAbstractTableModel *)this);
+  return this;
+}
+
+// ===== 0002c1c0 ConnUi::WapiCertificateModel::~WapiCertificateModel()
+
+/* ConnUi::WapiCertificateModel::~WapiCertificateModel() */
+
+WapiCertificateModel * __thiscall
+ConnUi::WapiCertificateModel::ConnUi__WapiCertificateModel__D_WapiCertificateModel
+          (WapiCertificateModel *this)
+
+{
+  *(int *)this = *(int *)(0x378c4 + 0x2c1dc + @vtable for ConnUi::WapiCertificateModel) + 8;
+  if (*(int **)(this + 8) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 8) + 4))();
+  }
+  *(this + 8) = 0;
+  QAbstractTableModel::~QAbstractTableModel((QAbstractTableModel *)this);
+  return this;
+}
+
+// ===== 0002c21c ConnUi::WapiCertificateModelPrivate::isIssuerForCertificate(QSslCertificate const&, QSslCertificate const&) const
+
+/* ConnUi::WapiCertificateModelPrivate::isIssuerForCertificate(QSslCertificate const&,
+   QSslCertificate const&) const */
+
+undefined4 __thiscall
+ConnUi::WapiCertificateModelPrivate::ConnUi__WapiCertificateModelPrivate__isIssuerForCertificate
+          (WapiCertificateModelPrivate *this,QSslCertificate *param_1,QSslCertificate *param_2)
+
+{
+  
+  local_2c[0] = *(Data **)(0x37864 + 0x2c23c + @QListData::shared_null);
+  local_30 = 0;
+  QList<QSslCertificate::SubjectInfo>::QList_QSslCertificate__SubjectInfo___append
+            ((QList<QSslCertificate::SubjectInfo> *)local_2c,(SubjectInfo *)&local_30);
+  local_34 = 1;
+  iVar10 = 4;
+  QList<QSslCertificate::SubjectInfo>::QList_QSslCertificate__SubjectInfo___append
+            ((QList<QSslCertificate::SubjectInfo> *)local_2c,(SubjectInfo *)&local_34);
+  local_38 = 2;
+  QList<QSslCertificate::SubjectInfo>::QList_QSslCertificate__SubjectInfo___append
+            ((QList<QSslCertificate::SubjectInfo> *)local_2c,(SubjectInfo *)&local_38);
+  local_3c = 3;
+  QList<QSslCertificate::SubjectInfo>::QList_QSslCertificate__SubjectInfo___append
+            ((QList<QSslCertificate::SubjectInfo> *)local_2c,(SubjectInfo *)&local_3c);
+  local_40 = 4;
+  QList<QSslCertificate::SubjectInfo>::QList_QSslCertificate__SubjectInfo___append
+            ((QList<QSslCertificate::SubjectInfo> *)local_2c,(SubjectInfo *)&local_40);
+  local_44 = 5;
+  QList<QSslCertificate::SubjectInfo>::QList_QSslCertificate__SubjectInfo___append
+            ((QList<QSslCertificate::SubjectInfo> *)local_2c,(SubjectInfo *)&local_44);
+  pDVar3 = local_2c[0];
+  local_5c = local_2c[0];
+  if (((byte)local_2c[0][0x10] & 1) == 0) {
+    iVar8 = *(int *)(local_2c[0] + 8);
+    pDVar9 = local_2c[0] + iVar8 * 4 + 0x14;
+    pDVar4 = (Data *)QListData::detach((int)&local_5c);
+    pDVar2 = local_5c;
+    iVar12 = *(int *)(local_5c + 8);
+    pDVar11 = local_5c + iVar12 * 4 + 0x14;
+    pDVar6 = local_5c + *(int *)(local_5c + 0xc) * 4 + 0x14;
+    if (pDVar11 != pDVar6) {
+      puVar5 = operator_new(4);
+      uVar7 = **(undefined4 **)pDVar9;
+      *(undefined4 **)pDVar11 = puVar5;
+      *puVar5 = uVar7;
+      if (pDVar6 != pDVar2 + iVar12 * 4 + 0x18) {
+        if ((int)(pDVar6 + (-4 - (int)pDVar11)) * 0x20000000 < 0) {
+          puVar5 = operator_new(4);
+          iVar10 = 8;
+          uVar7 = **(undefined4 **)(pDVar3 + iVar8 * 4 + 0x18);
+          *(undefined4 **)(pDVar2 + iVar12 * 4 + 0x18) = puVar5;
+          *puVar5 = uVar7;
+          if (pDVar6 == pDVar2 + iVar12 * 4 + 0x1c) goto LAB_0002c5b4;
+        }
+        do {
+          iVar12 = iVar10 + 4;
+          puVar5 = operator_new(4);
+          uVar7 = **(undefined4 **)(pDVar9 + iVar10);
+          *(undefined4 **)(pDVar11 + iVar10) = puVar5;
+          iVar10 = iVar10 + 8;
+          *puVar5 = uVar7;
+          puVar5 = operator_new(4);
+          uVar7 = **(undefined4 **)(pDVar9 + iVar12);
+          *(undefined4 **)(pDVar11 + iVar12) = puVar5;
+          *puVar5 = uVar7;
+        } while (pDVar6 != pDVar11 + iVar10);
+      }
+    }
+LAB_0002c5b4:
+    if (iVar10 + -1 == 0) {
+      QList<QSslCertificate::SubjectInfo>::QList_QSslCertificate__SubjectInfo___free
+                ((QList<QSslCertificate::SubjectInfo> *)&local_5c,pDVar4);
+    }
+  }
+  local_58 = 0;
+  local_54 = local_5c + *(int *)(local_5c + 8) * 4 + 0x14;
+  local_50 = local_5c + *(int *)(local_5c + 0xc) * 4 + 0x14;
+  if (local_54 != local_50) {
+    do {
+      uVar7 = **(undefined4 **)local_54;
+      QSslCertificate::subjectInfo((QString *)&local_48,param_1,uVar7);
+      QSslCertificate::issuerInfo((QString *)&local_4c,param_2,uVar7);
+      iVar10 = QString::operator==((QString *)&local_48,(QString *)&local_4c);
+      if (iVar10 == 0) {
+        if (local_5c != (Data *)0x0) goto LAB_0002c47c;
+        goto LAB_0002c5e0;
+      }
+      local_54 = local_54 + 4;
+    } while ((local_58 == 0) && (local_54 != local_50));
+  }
+  if (local_5c != (Data *)0x0) {
+    if (iVar10 + -1 == 0) {
+      QList<QSslCertificate::SubjectInfo>::QList_QSslCertificate__SubjectInfo___free
+                ((QList<QSslCertificate::SubjectInfo> *)&local_5c,local_5c);
+    }
+  }
+  uVar7 = 1;
+LAB_0002c420:
+  if (local_2c[0] != (Data *)0x0) {
+    if (iVar10 + -1 == 0) {
+      QList<QSslCertificate::SubjectInfo>::QList_QSslCertificate__SubjectInfo___free
+                ((QList<QSslCertificate::SubjectInfo> *)local_2c,local_2c[0]);
+    }
+  }
+  return uVar7;
+LAB_0002c47c:
+  if (iVar10 + -1 == 0) {
+    QList<QSslCertificate::SubjectInfo>::QList_QSslCertificate__SubjectInfo___free
+              ((QList<QSslCertificate::SubjectInfo> *)&local_5c,local_5c);
+    uVar7 = 0;
+  }
+  else {
+LAB_0002c5e0:
+    uVar7 = 0;
+  }
+  goto LAB_0002c420;
+}
+
+// ===== 0002c5f0 ConnUi::WapiCertificateModelPrivate::constructId(QSslCertificate const&) const
+
+/* ConnUi::WapiCertificateModelPrivate::constructId(QSslCertificate const&) const */
+
+QSslCertificate *
+ConnUi::WapiCertificateModelPrivate::ConnUi__WapiCertificateModelPrivate__constructId
+          (QSslCertificate *param_1)
+
+{
+  
+  a = (X509 *)QSslCertificate::handle();
+  iVar6 = 0x37484 + 0x2c61c;
+  a_00 = X509_get_subject_name(a);
+  a_01 = X509_get_issuer_name(a);
+  local_2c[0] = (uchar *)0x0;
+  local_30 = (uchar *)0x0;
+  iVar3 = i2d_X509_NAME(a_00,local_2c);
+  if (iVar3 < 0) {
+    iVar3 = "WapiCertificateModel: Can't decode subject name for certificate";
+  }
+  else {
+    iVar3 = i2d_X509_NAME(a_01,&local_30);
+    if (-1 < iVar3) {
+      local_34 = *(int **)@QByteArray::shared_null;
+      QByteArray::append(&local_34,(int)local_2c[0]);
+      QByteArray::append(&local_34,(int)local_30);
+      QSslCertificate::serialNumber();
+      iVar3 = QByteArray::toLong((bool *)&local_38,0);
+      uVar4 = 0;
+      if (iVar6 + -1 == 0) {
+        qFree(local_38);
+        uVar4 = extraout_r1;
+      }
+      QString::number(CONCAT44(uVar4,&local_40),iVar3);
+      QString::toAscii();
+      QByteArray::fromHex((QByteArray *)&local_3c);
+      cVar2 = (char)(QByteArray *)&local_34;
+      QByteArray::append(cVar2);
+      QByteArray::append(cVar2);
+      QByteArray::append((QByteArray *)&local_34);
+      free(local_2c[0]);
+      free(local_30);
+      *(int **)param_1 = local_34;
+      *local_3c = iVar3 + -1;
+      if (iVar3 + -1 == 0) {
+        qFree(local_34);
+        return param_1;
+      }
+      return param_1;
+    }
+    iVar3 = "WapiCertificateModel: Can't decode issuer name for certificate";
+  }
+  qWarning((iVar6 + iVar3));
+  piVar5 = *(int **)@QByteArray::shared_null;
+  *(int **)param_1 = piVar5;
+  return param_1;
+}
+
+// ===== 0002c888 FUN_0002c888
+
+int FUN_0002c888(QList<QSslCertificate> *param_1,int param_2)
+
+{
+  
+  local_2c[0] = 0x7fffffff;
+  iVar6 = *(int *)param_1 + *(int *)(*(int *)param_1 + 8) * 4;
+  pDVar2 = (Data *)QListData::detach_grow((int *)param_1,(int)local_2c);
+  iVar5 = *(int *)param_1;
+  puVar7 = (iVar6 + 0x14);
+  iVar11 = local_2c[0] * 4;
+  iVar3 = *(int *)(iVar5 + 8) + 4;
+  iVar8 = iVar5 + iVar3 * 4;
+  puVar9 = (iVar8 + 4);
+  puVar10 = puVar9 + local_2c[0];
+  if (puVar9 != puVar10) {
+    iVar11 = 4;
+    pQVar4 = operator_new(4);
+    QSslCertificate::QSslCertificate(pQVar4,(QSslCertificate *)*puVar7);
+    *puVar9 = pQVar4;
+    if (puVar10 != (iVar8 + 8)) {
+      if (((int)puVar10 + (-4 - (int)puVar9) & 7U) >> 2 != 0) {
+        iVar11 = 8;
+        pQVar4 = operator_new(4);
+        QSslCertificate::QSslCertificate(pQVar4,*(QSslCertificate **)(iVar6 + 0x18));
+        *(QSslCertificate **)(iVar8 + 8) = pQVar4;
+        if (puVar10 == (iVar8 + 0xc)) goto LAB_0002c9c0;
+      }
+      do {
+        iVar3 = iVar11 + 4;
+        pQVar4 = operator_new(4);
+        QSslCertificate::QSslCertificate(pQVar4,*(QSslCertificate **)((int)puVar7 + iVar11));
+        *(QSslCertificate **)((int)puVar9 + iVar11) = pQVar4;
+        iVar11 = iVar11 + 8;
+        pQVar4 = operator_new(4);
+        QSslCertificate::QSslCertificate(pQVar4,*(QSslCertificate **)((int)puVar7 + iVar3));
+        *(QSslCertificate **)((int)puVar9 + iVar3) = pQVar4;
+      } while (puVar10 != (iVar11 + (int)puVar9));
+    }
+LAB_0002c9c0:
+    iVar5 = *(int *)param_1;
+    iVar11 = local_2c[0] << 2;
+    iVar3 = *(int *)(iVar5 + 8) + 4;
+  }
+  puVar9 = (iVar5 + iVar3 * 4 + 4 + (local_2c[0] + param_2) * 4);
+  puVar10 = (iVar5 + *(int *)(iVar5 + 0xc) * 4 + 0x14);
+  if (puVar9 != puVar10) {
+    puVar7 = ((int)puVar7 + iVar11);
+    pQVar4 = operator_new(4);
+    QSslCertificate::QSslCertificate(pQVar4,(QSslCertificate *)*puVar7);
+    *puVar9 = pQVar4;
+    iVar11 = 4;
+    if (puVar10 != puVar9 + 1) {
+      if (((int)puVar10 + (-4 - (int)puVar9)) * 0x20000000 < 0) {
+        iVar11 = 8;
+        pQVar4 = operator_new(4);
+        QSslCertificate::QSslCertificate(pQVar4,(QSslCertificate *)puVar7[1]);
+        puVar9[1] = pQVar4;
+        if (puVar10 == puVar9 + 2) goto LAB_0002caac;
+      }
+      do {
+        iVar3 = iVar11 + 4;
+        pQVar4 = operator_new(4);
+        QSslCertificate::QSslCertificate(pQVar4,*(QSslCertificate **)((int)puVar7 + iVar11));
+        *(QSslCertificate **)((int)puVar9 + iVar11) = pQVar4;
+        iVar11 = iVar11 + 8;
+        pQVar4 = operator_new(4);
+        QSslCertificate::QSslCertificate(pQVar4,*(QSslCertificate **)((int)puVar7 + iVar3));
+        *(QSslCertificate **)((int)puVar9 + iVar3) = pQVar4;
+      } while (puVar10 != (iVar11 + (int)puVar9));
+    }
+  }
+LAB_0002caac:
+  if (iVar11 + -1 == 0) {
+    QList<QSslCertificate>::QList_QSslCertificate___free(param_1,pDVar2);
+  }
+  return *(int *)param_1 + *(int *)(*(int *)param_1 + 8) * 4 + 0x14 + local_2c[0] * 4;
+}
+
+// ===== 0002caf4 ConnUi::WapiCertificateModel::data(QModelIndex const&, int) const
+
+/* ConnUi::WapiCertificateModel::data(QModelIndex const&, int) const */
+
+QModelIndex *
+ConnUi::WapiCertificateModel::ConnUi__WapiCertificateModel__data(QModelIndex *param_1,int param_2)
+
+{
+  
+  iVar3 = 0x36f90 + 0x2cb10;
+  iVar4 = *(int *)(param_2 + 8);
+  if (in_r3 == 0) {
+    if ((int *)in_r2[3] == (int *)0x0) {
+      local_3c = -1;
+      local_40 = -1;
+    }
+    else {
+      (**(code **)(*(int *)in_r2[3] + 0x34))&local_40;
+      if (((-1 < local_40) && (-1 < local_3c)) && (local_34 != 0)) goto LAB_0002cb1c;
+    }
+    iVar4 = *(int *)(iVar4 + 0x10);
+    iVar2 = *in_r2;
+    local_38 = 0;
+    local_34 = 0;
+    if (iVar2 <= *(int *)(iVar4 + 0xc) - *(int *)(iVar4 + 8)) {
+      if (iVar2 != 0) {
+        QSslCertificate::QSslCertificate
+                  (aQStack_28,
+                   *(QSslCertificate **)(iVar4 + (*(int *)(iVar4 + 8) + iVar2) * 4 + 0x10));
+        if (in_r2[1] == 0) {
+          QSslCertificate::subjectInfo(aQStack_2c,aQStack_28,1);
+          QVariant::QVariant((QVariant *)param_1,aQStack_2c);
+          QString::QString__D_QString(aQStack_2c);
+        }
+        else if (in_r2[1] == 1) {
+          WapiCertificateModelPrivate::ConnUi__WapiCertificateModelPrivate__constructId
+                    ((QSslCertificate *)&local_30);
+          QVariant::QVariant((QVariant *)param_1,(QByteArray *)&local_30);
+        }
+        else {
+          *param_1 = 0;
+          *(uint *)(param_1 + 8) = *(uint *)(param_1 + 8) & 0xc0000000;
+          param_1[0xb] = (QModelIndex)0x80;
+        }
+        QSslCertificate::~QSslCertificate(aQStack_28);
+        return param_1;
+      }
+      if (in_r2[1] != 0) {
+        *param_1 = 0;
+        *(uint *)(param_1 + 8) = *(uint *)(param_1 + 8) & 0xc0000000;
+        param_1[0xb] = (QModelIndex)0x80;
+        return param_1;
+      }
+      qtTrId(local_24,"qtn_conn_none");
+      QVariant::QVariant((QVariant *)param_1,(QString *)local_24);
+      if (iVar3 + -1 == 0) {
+        QString::free(local_24[0]);
+        return param_1;
+      }
+      return param_1;
+    }
+  }
+LAB_0002cb1c:
+  *param_1 = 0;
+  *(uint *)(param_1 + 8) = *(uint *)(param_1 + 8) & 0xc0000000;
+  param_1[0xb] = (QModelIndex)0x80;
+  return param_1;
+}
+
+// ===== 0002cd28 ConnUi::WapiCertificateModelPrivate::filterCertificates()
+
+/* ConnUi::WapiCertificateModelPrivate::filterCertificates() */
+
+void __thiscall
+ConnUi::WapiCertificateModelPrivate::ConnUi__WapiCertificateModelPrivate__filterCertificates
+          (WapiCertificateModelPrivate *this)
+
+{
+  
+  iVar4 = @QListData::shared_null;
+  iVar6 = 0x36d5c + 0x2cd44;
+  if (*(int *)(*(int *)(this + 0x10) + 0xc) != *(int *)(*(int *)(this + 0x10) + 8)) {
+    local_3c = 0xffffffff;
+    local_40 = 0xffffffff;
+    local_38 = 0;
+    local_34 = 0;
+    QAbstractItemModel::beginRemoveRows(*(QModelIndex **)(this + 4),(int)&local_40,0);
+    piVar3 = *(int **)(iVar6 + iVar4);
+    local_34 = 0;
+    local_38 = 0;
+    local_30 = piVar3;
+    if (*(int **)(this + 0x10) != piVar3) {
+      piVar5 = *(int **)(this + 0x10);
+      if (iVar4 + -1 == 0) {
+        QList<QSslCertificate>::QList_QSslCertificate___free
+                  ((QList<QSslCertificate> *)(this + 0x10),*(Data **)(this + 0x10));
+        *(int **)(this + 0x10) = piVar3;
+        bVar1 = *(byte *)(piVar3 + 4);
+      }
+      else {
+        *(int **)(this + 0x10) = piVar3;
+        bVar1 = *(byte *)(piVar3 + 4);
+      }
+      if ((bVar1 & 1) == 0) {
+        QList<QSslCertificate>::QList_QSslCertificate___detach_helper
+                  ((QList<QSslCertificate> *)(this + 0x10));
+      }
+    }
+    QList<QSslCertificate>::QList_QSslCertificate___D_QList((QList<QSslCertificate> *)&local_30);
+    QAbstractItemModel::endRemoveRows();
+  }
+  local_50 = *(int **)(this + 0xc);
+  if ((*(byte *)(local_50 + 4) & 1) == 0) {
+    QList<QSslCertificate>::QList_QSslCertificate___detach_helper
+              ((QList<QSslCertificate> *)&local_50);
+  }
+  local_4c = 0;
+  local_48 = local_50 + local_50[2] + 5;
+  local_44 = local_50 + local_50[3] + 5;
+  if (local_48 == local_44) {
+LAB_0002d008:
+    QList<QSslCertificate>::QList_QSslCertificate___D_QList((QList<QSslCertificate> *)&local_50);
+    return;
+  }
+  pQVar7 = (QSslCertificate *)(this + 0x10);
+  QSslCertificate::QSslCertificate(aQStack_2c,(QSslCertificate *)*local_48);
+  iVar4 = *(int *)(this + 8);
+  if (iVar4 != 1) goto LAB_0002cfb8;
+  do {
+    iVar4 = ConnUi__WapiCertificateModelPrivate__isIssuerForCertificate(this,aQStack_2c,aQStack_2c);
+    if (iVar4 != 0) {
+      pQVar8 = *(QModelIndex **)(this + 4);
+      local_60 = 0xffffffff;
+      local_5c = 0xffffffff;
+      local_58 = 0;
+      local_54 = 0;
+      local_70 = 0xffffffff;
+      local_6c = 0xffffffff;
+      local_68 = 0;
+      local_64 = 0;
+      iVar4 = (**(code **)(*(int *)pQVar8 + 0x38))(pQVar8,&local_70);
+      local_80 = 0xffffffff;
+      local_7c = 0xffffffff;
+      local_78 = 0;
+      local_74 = 0;
+      (**(code **)(**(int **)(this + 4) + 0x38))(*(int **)(this + 4),&local_80);
+      QAbstractItemModel::beginInsertRows(pQVar8,(int)&local_60,iVar4);
+      local_78 = 0;
+      local_74 = 0;
+      local_68 = 0;
+      local_64 = 0;
+      local_58 = 0;
+      local_54 = 0;
+      QList<QSslCertificate>::QList_QSslCertificate___append(pQVar7);
+      QAbstractItemModel::endInsertRows();
+    }
+    while( true ) {
+      local_4c = local_4c + -1;
+      QSslCertificate::~QSslCertificate(aQStack_2c);
+      local_4c = local_4c + 1;
+      local_48 = local_48 + 1;
+      if ((local_4c != 0) || (local_48 == local_44)) goto LAB_0002d008;
+      QSslCertificate::QSslCertificate(aQStack_2c,(QSslCertificate *)*local_48);
+      iVar4 = *(int *)(this + 8);
+      if (iVar4 == 1) break;
+LAB_0002cfb8:
+      if (iVar4 == 2) {
+        if ((((*(int *)(this + 0x14) != 0) &&
+             (iVar4 = ConnUi__WapiCertificateModelPrivate__isIssuerForCertificate
+                                (this,aQStack_2c,aQStack_2c), iVar4 == 0)) &&
+            (iVar4 = QSslCertificate::operator==(aQStack_2c,*(QSslCertificate **)(this + 0x14)),
+            iVar4 == 0)) &&
+           (iVar6 = ConnUi__WapiCertificateModelPrivate__isIssuerForCertificate
+                              (this,*(QSslCertificate **)(this + 0x14),aQStack_2c), iVar6 != 0)) {
+          pQVar8 = *(QModelIndex **)(this + 4);
+          local_90 = 0xffffffff;
+          local_8c = 0xffffffff;
+          local_a0 = 0xffffffff;
+          local_9c = 0xffffffff;
+          local_98 = iVar4;
+          local_94 = iVar4;
+          local_88 = iVar4;
+          local_84 = iVar4;
+          iVar6 = (**(code **)(*(int *)pQVar8 + 0x38))(pQVar8,&local_a0);
+          local_b0 = 0xffffffff;
+          local_ac = 0xffffffff;
+          local_a8 = iVar4;
+          local_a4 = iVar4;
+          (**(code **)(**(int **)(this + 4) + 0x38))(*(int **)(this + 4),&local_b0);
+          QAbstractItemModel::beginInsertRows(pQVar8,(int)&local_90,iVar6);
+          local_a8 = iVar4;
+          local_a4 = iVar4;
+          local_98 = iVar4;
+          local_94 = iVar4;
+          local_88 = iVar4;
+          local_84 = iVar4;
+          QList<QSslCertificate>::QList_QSslCertificate___append(pQVar7);
+          QAbstractItemModel::endInsertRows();
+        }
+      }
+      else if (iVar4 == 0) {
+        QList<QSslCertificate>::QList_QSslCertificate___append(pQVar7);
+      }
+    }
+  } while( true );
+}
+
+// ===== 0002d15c ConnUi::WapiCertificateModel::setFilter(ConnUi::WapiCertificateModel::Filter)
+
+/* ConnUi::WapiCertificateModel::setFilter(ConnUi::WapiCertificateModel::Filter) */
+
+void __thiscall
+ConnUi::WapiCertificateModel::ConnUi__WapiCertificateModel__setFilter
+          (WapiCertificateModel *this,undefined4 param_2)
+
+{
+  
+  this_00 = *(WapiCertificateModelPrivate **)(this + 8);
+  *(this_00 + 8) = param_2;
+  WapiCertificateModelPrivate::ConnUi__WapiCertificateModelPrivate__filterCertificates(this_00);
+  return;
+}
+
+// ===== 0002d178 ConnUi::WapiCertificateModelPrivate::WapiCertificateModelPrivate(ConnUi::WapiCertificateModel*)
+
+/* ConnUi::WapiCertificateModelPrivate::WapiCertificateModelPrivate(ConnUi::WapiCertificateModel*)
+    */
+
+WapiCertificateModelPrivate * __thiscall
+ConnUi::WapiCertificateModelPrivate::
+ConnUi__WapiCertificateModelPrivate__WapiCertificateModelPrivate
+          (WapiCertificateModelPrivate *this,WapiCertificateModel *param_1)
+
+{
+  QList<QFileInfo> *local_7c;
+  
+  iVar6 = 0x36908;
+  *(WapiCertificateModel **)(this + 4) = param_1;
+  iVar6 = iVar6 + 0x2d198;
+  piVar8 = *(int **)@QListData::shared_null;
+  iVar13 = *(int *)@vtable for ConnUi::WapiCertificateModelPrivate;
+  *(this + 8) = 0;
+  *(int **)(this + 0xc) = piVar8;
+  *(int *)this = iVar13 + 8;
+  *(int **)(this + 0x10) = piVar8;
+  pQVar5 = *(QString **)@ConnUi::WapiCertificateModelPrivate::certificateDirectoryName;
+  *(this + 0x14) = 0;
+  QDir::QDir(aQStack_2c,pQVar5);
+  local_34 = 0xffffffff;
+  local_30 = 0xffffffff;
+  QDir::entryInfoList((QList<QFileInfo> *)&local_38,aQStack_2c,&local_30,&local_34);
+  local_5c = local_38;
+  if ((*(byte *)(local_38 + 4) & 1) == 0) {
+    iVar13 = local_38[2];
+    pDVar4 = (Data *)QListData::detach((int)&local_5c);
+    piVar8 = local_5c;
+    iVar6 = local_5c[2];
+    pQVar11 = (QFileInfo *)(local_5c + local_5c[3] + 5);
+    this_01 = (QFileInfo *)(local_5c + iVar6 + 5);
+    if (this_01 != pQVar11) {
+      pQVar10 = (QFileInfo *)(local_38 + iVar13 + 5);
+      if (((int)pQVar11 - (int)this_01 & 4U) == 0) {
+        if (this_01 != (QFileInfo *)0x0) {
+          QFileInfo::QFileInfo(this_01,pQVar10);
+        }
+        this_01 = (QFileInfo *)(piVar8 + iVar6 + 6);
+        pQVar10 = (QFileInfo *)(local_38 + iVar13 + 6);
+      }
+      while( true ) {
+        this_02 = this_01 + 4;
+        if (this_01 != (QFileInfo *)0x0) {
+          QFileInfo::QFileInfo(this_01,pQVar10);
+        }
+        if (pQVar11 == this_02) break;
+        if (this_02 != (QFileInfo *)0x0) {
+          QFileInfo::QFileInfo(this_02,pQVar10 + 4);
+        }
+        this_01 = this_01 + 8;
+        pQVar10 = pQVar10 + 8;
+      }
+    }
+    if (iVar6 + -1 == 0) {
+      QList<QFileInfo>::QList_QFileInfo___free((QList<QFileInfo> *)&local_5c,pDVar4);
+    }
+  }
+  local_7c = (QList<QFileInfo> *)&local_5c;
+  local_58 = 0;
+  local_54 = local_5c + local_5c[2] + 5;
+  local_50 = local_5c + local_5c[3] + 5;
+  QList<QFileInfo>::QList_QFileInfo___D_QList((QList<QFileInfo> *)&local_38);
+  if ((local_58 == 0) && (local_54 != local_50)) {
+    this_00 = (QListData *)(this + 0xc);
+    do {
+      QFileInfo::absoluteFilePath();
+      QFile::QFile(aQStack_4c,(QString *)&local_3c);
+      local_40 = 1;
+      QFile::open(aQStack_4c,&local_40);
+      QSslCertificate::fromDevice((QList<QSslCertificate> *)&local_44,aQStack_4c,0);
+      piVar8 = local_44;
+      if (local_44[3] != local_44[2]) {
+        piVar7 = *(int **)(this + 0xc);
+        if (piVar7[3] == piVar7[2]) {
+          if (piVar7 != local_44) {
+            piVar7 = *(int **)(this + 0xc);
+            if (iVar6 + -1 == 0) {
+              QList<QSslCertificate>::QList_QSslCertificate___free
+                        ((QList<QSslCertificate> *)this_00,*(Data **)(this + 0xc));
+            }
+            *(int **)(this + 0xc) = piVar8;
+            if ((*(byte *)(piVar8 + 4) & 1) == 0) {
+              QList<QSslCertificate>::QList_QSslCertificate___detach_helper
+                        ((QList<QSslCertificate> *)this_00);
+            }
+          }
+        }
+        else {
+          if (*piVar7 == 1) {
+            puVar2 = QListData::append2(this_00);
+          }
+          else {
+            puVar2 = FUN_0002c888(this_00,local_44[3] - local_44[2]);
+          }
+          piVar8 = local_44;
+          iVar6 = local_44[2];
+          puVar12 = 
+                    (*(int *)(this + 0xc) + *(int *)(*(int *)(this + 0xc) + 0xc) * 4 + 0x14);
+          if (puVar12 != puVar2) {
+            pQVar3 = operator_new(4);
+            iVar9 = 4;
+            iVar13 = (iVar6 + 4) * 4 + 4;
+            QSslCertificate::QSslCertificate(pQVar3,(QSslCertificate *)piVar8[iVar6 + 5]);
+            *puVar2 = pQVar3;
+            if (puVar12 != puVar2 + 1) {
+              if (((int)puVar12 + (-4 - (int)puVar2)) * 0x20000000 < 0) {
+                pQVar3 = operator_new(4);
+                QSslCertificate::QSslCertificate(pQVar3,(QSslCertificate *)piVar8[iVar6 + 6]);
+                puVar2[1] = pQVar3;
+                iVar9 = 8;
+                if (puVar12 == puVar2 + 2) goto LAB_0002d45c;
+              }
+              do {
+                iVar6 = iVar9 + 4;
+                pQVar3 = operator_new(4);
+                QSslCertificate::QSslCertificate
+                          (pQVar3,*(QSslCertificate **)((int)piVar8 + iVar9 + iVar13));
+                *(QSslCertificate **)((int)puVar2 + iVar9) = pQVar3;
+                iVar9 = iVar9 + 8;
+                pQVar3 = operator_new(4);
+                QSslCertificate::QSslCertificate
+                          (pQVar3,*(QSslCertificate **)((int)piVar8 + iVar6 + iVar13));
+                *(QSslCertificate **)((int)puVar2 + iVar6) = pQVar3;
+              } while (puVar12 != (iVar9 + (int)puVar2));
+            }
+          }
+        }
+      }
+LAB_0002d45c:
+      QList<QSslCertificate>::QList_QSslCertificate___D_QList((QList<QSslCertificate> *)&local_44);
+      QFile::close();
+      QFile::~QFile(aQStack_4c);
+      local_54 = local_54 + 1;
+    } while ((local_58 == 0) && (local_54 != local_50));
+  }
+  QList<QFileInfo>::QList_QFileInfo___D_QList(local_7c);
+  ConnUi__WapiCertificateModelPrivate__filterCertificates(this);
+  QDir::~QDir(aQStack_2c);
+  return this;
+}
+
+// ===== 0002d634 ConnUi::WapiCertificateModel::setUserCertificateFilter(QByteArray const&)
+
+/* ConnUi::WapiCertificateModel::setUserCertificateFilter(QByteArray const&) */
+
+void __thiscall
+ConnUi::WapiCertificateModel::ConnUi__WapiCertificateModel__setUserCertificateFilter
+          (WapiCertificateModel *this,QByteArray *param_1)
+
+{
+  
+  this_01 = *(WapiCertificateModelPrivate **)(this + 8);
+  pQVar4 = *(QSslCertificate **)(this_01 + 0x14);
+  if (pQVar4 != (QSslCertificate *)0x0) {
+    QSslCertificate::~QSslCertificate(pQVar4);
+    operator_delete(pQVar4);
+    *(this_01 + 0x14) = 0;
+  }
+  local_3c = *(int **)(this_01 + 0xc);
+  if ((*(byte *)(local_3c + 4) & 1) == 0) {
+    QList<QSslCertificate>::QList_QSslCertificate___detach_helper
+              ((QList<QSslCertificate> *)&local_3c);
+  }
+  local_38 = 0;
+  local_34 = local_3c + local_3c[2] + 5;
+  local_30 = local_3c + local_3c[3] + 5;
+  if (local_34 != local_30) {
+    do {
+      local_38 = 0;
+      pQVar4 = (QSslCertificate *)*local_34;
+      iVar5 = 0;
+      WapiCertificateModelPrivate::ConnUi__WapiCertificateModelPrivate__constructId
+                ((QSslCertificate *)local_2c);
+      piVar2 = local_2c[0];
+      if (local_2c[0][2] == *(size_t *)(*(int *)param_1 + 8)) {
+        uVar3 = memcmp((void *)local_2c[0][3],*(void **)(*(int *)param_1 + 0xc),local_2c[0][2]);
+        iVar5 = 1 - uVar3;
+        if (1 < uVar3) {
+          iVar5 = 0;
+        }
+      }
+      if (iVar5 == 0) {
+        local_38 = local_38 + -1;
+      }
+      else {
+        this_00 = operator_new(4);
+        QSslCertificate::QSslCertificate(this_00,pQVar4);
+        *(QSslCertificate **)(this_01 + 0x14) = this_00;
+      }
+      local_38 = local_38 + 1;
+      local_34 = local_34 + 1;
+    } while ((local_38 == 0) && (local_34 != local_30));
+  }
+  QList<QSslCertificate>::QList_QSslCertificate___D_QList((QList<QSslCertificate> *)&local_3c);
+  WapiCertificateModelPrivate::ConnUi__WapiCertificateModelPrivate__filterCertificates(this_01);
+  return;
+}
+
+// ===== 0002d7bc ConnUi::WapiCertificateModelPrivate::WapiCertificateModelPrivate(ConnUi::WapiCertificateModel*)
+
+/* ConnUi::WapiCertificateModelPrivate::WapiCertificateModelPrivate(ConnUi::WapiCertificateModel*)
+    */
+
+WapiCertificateModelPrivate * __thiscall
+ConnUi::WapiCertificateModelPrivate::
+ConnUi__WapiCertificateModelPrivate__WapiCertificateModelPrivate
+          (WapiCertificateModelPrivate *this,WapiCertificateModel *param_1)
+
+{
+  QList<QFileInfo> *local_7c;
+  
+  iVar6 = 0x362c4;
+  *(WapiCertificateModel **)(this + 4) = param_1;
+  iVar6 = iVar6 + 0x2d7dc;
+  piVar8 = *(int **)@QListData::shared_null;
+  iVar13 = *(int *)@vtable for ConnUi::WapiCertificateModelPrivate;
+  *(this + 8) = 0;
+  *(int **)(this + 0xc) = piVar8;
+  *(int *)this = iVar13 + 8;
+  *(int **)(this + 0x10) = piVar8;
+  pQVar5 = *(QString **)@ConnUi::WapiCertificateModelPrivate::certificateDirectoryName;
+  *(this + 0x14) = 0;
+  QDir::QDir(aQStack_2c,pQVar5);
+  local_34 = 0xffffffff;
+  local_30 = 0xffffffff;
+  QDir::entryInfoList((QList<QFileInfo> *)&local_38,aQStack_2c,&local_30,&local_34);
+  local_5c = local_38;
+  if ((*(byte *)(local_38 + 4) & 1) == 0) {
+    iVar13 = local_38[2];
+    pDVar4 = (Data *)QListData::detach((int)&local_5c);
+    piVar8 = local_5c;
+    iVar6 = local_5c[2];
+    pQVar11 = (QFileInfo *)(local_5c + local_5c[3] + 5);
+    this_01 = (QFileInfo *)(local_5c + iVar6 + 5);
+    if (this_01 != pQVar11) {
+      pQVar10 = (QFileInfo *)(local_38 + iVar13 + 5);
+      if (((int)pQVar11 - (int)this_01 & 4U) == 0) {
+        if (this_01 != (QFileInfo *)0x0) {
+          QFileInfo::QFileInfo(this_01,pQVar10);
+        }
+        this_01 = (QFileInfo *)(piVar8 + iVar6 + 6);
+        pQVar10 = (QFileInfo *)(local_38 + iVar13 + 6);
+      }
+      while( true ) {
+        this_02 = this_01 + 4;
+        if (this_01 != (QFileInfo *)0x0) {
+          QFileInfo::QFileInfo(this_01,pQVar10);
+        }
+        if (pQVar11 == this_02) break;
+        if (this_02 != (QFileInfo *)0x0) {
+          QFileInfo::QFileInfo(this_02,pQVar10 + 4);
+        }
+        this_01 = this_01 + 8;
+        pQVar10 = pQVar10 + 8;
+      }
+    }
+    if (iVar6 + -1 == 0) {
+      QList<QFileInfo>::QList_QFileInfo___free((QList<QFileInfo> *)&local_5c,pDVar4);
+    }
+  }
+  local_7c = (QList<QFileInfo> *)&local_5c;
+  local_58 = 0;
+  local_54 = local_5c + local_5c[2] + 5;
+  local_50 = local_5c + local_5c[3] + 5;
+  QList<QFileInfo>::QList_QFileInfo___D_QList((QList<QFileInfo> *)&local_38);
+  if ((local_58 == 0) && (local_54 != local_50)) {
+    this_00 = (QListData *)(this + 0xc);
+    do {
+      QFileInfo::absoluteFilePath();
+      QFile::QFile(aQStack_4c,(QString *)&local_3c);
+      local_40 = 1;
+      QFile::open(aQStack_4c,&local_40);
+      QSslCertificate::fromDevice((QList<QSslCertificate> *)&local_44,aQStack_4c,0);
+      piVar8 = local_44;
+      if (local_44[3] != local_44[2]) {
+        piVar7 = *(int **)(this + 0xc);
+        if (piVar7[3] == piVar7[2]) {
+          if (piVar7 != local_44) {
+            piVar7 = *(int **)(this + 0xc);
+            if (iVar6 + -1 == 0) {
+              QList<QSslCertificate>::QList_QSslCertificate___free
+                        ((QList<QSslCertificate> *)this_00,*(Data **)(this + 0xc));
+            }
+            *(int **)(this + 0xc) = piVar8;
+            if ((*(byte *)(piVar8 + 4) & 1) == 0) {
+              QList<QSslCertificate>::QList_QSslCertificate___detach_helper
+                        ((QList<QSslCertificate> *)this_00);
+            }
+          }
+        }
+        else {
+          if (*piVar7 == 1) {
+            puVar2 = QListData::append2(this_00);
+          }
+          else {
+            puVar2 = FUN_0002c888(this_00,local_44[3] - local_44[2]);
+          }
+          piVar8 = local_44;
+          iVar6 = local_44[2];
+          puVar12 = 
+                    (*(int *)(this + 0xc) + *(int *)(*(int *)(this + 0xc) + 0xc) * 4 + 0x14);
+          if (puVar12 != puVar2) {
+            pQVar3 = operator_new(4);
+            iVar9 = 4;
+            iVar13 = (iVar6 + 4) * 4 + 4;
+            QSslCertificate::QSslCertificate(pQVar3,(QSslCertificate *)piVar8[iVar6 + 5]);
+            *puVar2 = pQVar3;
+            if (puVar12 != puVar2 + 1) {
+              if (((int)puVar12 + (-4 - (int)puVar2)) * 0x20000000 < 0) {
+                pQVar3 = operator_new(4);
+                QSslCertificate::QSslCertificate(pQVar3,(QSslCertificate *)piVar8[iVar6 + 6]);
+                puVar2[1] = pQVar3;
+                iVar9 = 8;
+                if (puVar12 == puVar2 + 2) goto LAB_0002daa0;
+              }
+              do {
+                iVar6 = iVar9 + 4;
+                pQVar3 = operator_new(4);
+                QSslCertificate::QSslCertificate
+                          (pQVar3,*(QSslCertificate **)((int)piVar8 + iVar9 + iVar13));
+                *(QSslCertificate **)((int)puVar2 + iVar9) = pQVar3;
+                iVar9 = iVar9 + 8;
+                pQVar3 = operator_new(4);
+                QSslCertificate::QSslCertificate
+                          (pQVar3,*(QSslCertificate **)((int)piVar8 + iVar6 + iVar13));
+                *(QSslCertificate **)((int)puVar2 + iVar6) = pQVar3;
+              } while (puVar12 != (iVar9 + (int)puVar2));
+            }
+          }
+        }
+      }
+LAB_0002daa0:
+      QList<QSslCertificate>::QList_QSslCertificate___D_QList((QList<QSslCertificate> *)&local_44);
+      QFile::close();
+      QFile::~QFile(aQStack_4c);
+      local_54 = local_54 + 1;
+    } while ((local_58 == 0) && (local_54 != local_50));
+  }
+  QList<QFileInfo>::QList_QFileInfo___D_QList(local_7c);
+  ConnUi__WapiCertificateModelPrivate__filterCertificates(this);
+  QDir::~QDir(aQStack_2c);
+  return this;
+}
+
+// ===== 0002dc78 ConnUi::WapiCertificateModel::WapiCertificateModel(QObject*)
+
+/* ConnUi::WapiCertificateModel::WapiCertificateModel(QObject*) */
+
+WapiCertificateModel * __thiscall
+ConnUi::WapiCertificateModel::ConnUi__WapiCertificateModel__WapiCertificateModel
+          (WapiCertificateModel *this,QObject *param_1)
+
+{
+  
+  iVar1 = 0x35e08;
+  QAbstractTableModel::QAbstractTableModel((QAbstractTableModel *)this,param_1);
+  *(int *)this = *(int *)(iVar1 + 0x2dc98 + @vtable for ConnUi::WapiCertificateModel) + 8;
+  this_00 = operator_new(0x18);
+  WapiCertificateModelPrivate::ConnUi__WapiCertificateModelPrivate__WapiCertificateModelPrivate
+            (this_00,this);
+  *(WapiCertificateModelPrivate **)(this + 8) = this_00;
+  return this;
+}
+
+// ===== 0002dcc8 ConnUi::WapiCertificateModel::WapiCertificateModel(QObject*)
+
+/* ConnUi::WapiCertificateModel::WapiCertificateModel(QObject*) */
+
+WapiCertificateModel * __thiscall
+ConnUi::WapiCertificateModel::ConnUi__WapiCertificateModel__WapiCertificateModel
+          (WapiCertificateModel *this,QObject *param_1)
+
+{
+  
+  iVar1 = 0x35db8;
+  QAbstractTableModel::QAbstractTableModel((QAbstractTableModel *)this,param_1);
+  *(int *)this = *(int *)(iVar1 + 0x2dce8 + @vtable for ConnUi::WapiCertificateModel) + 8;
+  this_00 = operator_new(0x18);
+  WapiCertificateModelPrivate::ConnUi__WapiCertificateModelPrivate__WapiCertificateModelPrivate
+            (this_00,this);
+  *(WapiCertificateModelPrivate **)(this + 8) = this_00;
+  return this;
+}
+
+// ===== 0002dd18 QList<QSslCertificate::SubjectInfo>::free(QListData::Data*)
+
+/* QList<QSslCertificate::SubjectInfo>::free(QListData::Data*) */
+
+void __thiscall
+QList<QSslCertificate::SubjectInfo>::QList_QSslCertificate__SubjectInfo___free
+          (QList<QSslCertificate::SubjectInfo> *this,Data *param_1)
+
+{
+  
+  pDVar2 = param_1 + *(int *)(param_1 + 8) * 4 + 0x14;
+  pDVar3 = param_1 + *(int *)(param_1 + 0xc) * 4 + 0x14;
+  if (pDVar2 != pDVar3) {
+    pDVar1 = pDVar3 + -4;
+    operator_delete(*(void **)pDVar1);
+    if (pDVar2 != pDVar1) {
+      if ((int)(pDVar3 + (-4 - (int)pDVar2)) * 0x20000000 < 0) goto LAB_0002dd70;
+      do {
+        pDVar1 = pDVar1 + -4;
+        operator_delete(*(void **)pDVar1);
+LAB_0002dd70:
+        pDVar1 = pDVar1 + -4;
+        operator_delete(*(void **)pDVar1);
+      } while (pDVar2 != pDVar1);
+    }
+  }
+  if (*(int *)param_1 == 0) {
+    qFree(param_1);
+    return;
+  }
+  return;
+}
+
+// ===== 0002dd98 QList<QSslCertificate::SubjectInfo>::append(QSslCertificate::SubjectInfo const&)
+
+/* QList<QSslCertificate::SubjectInfo>::append(QSslCertificate::SubjectInfo const&) */
+
+void __thiscall
+QList<QSslCertificate::SubjectInfo>::QList_QSslCertificate__SubjectInfo___append
+          (QList<QSslCertificate::SubjectInfo> *this,SubjectInfo *param_1)
+
+{
+  
+  piVar5 = *(int **)this;
+  if (*piVar5 == 1) {
+    puVar12 = QListData::append();
+    puVar13 = operator_new(4);
+    uVar7 = *param_1;
+    *puVar12 = puVar13;
+    *puVar13 = uVar7;
+    return;
+  }
+  local_2c[0] = 0x7fffffff;
+  iVar14 = piVar5[2];
+  pDVar2 = (Data *)QListData::detach_grow((int *)this,(int)local_2c);
+  iVar6 = *(int *)this;
+  piVar8 = piVar5 + iVar14 + 5;
+  iVar4 = *(int *)(iVar6 + 8) + 4;
+  iVar11 = iVar6 + iVar4 * 4;
+  puVar12 = (iVar11 + 4);
+  iVar10 = local_2c[0] * 4;
+  puVar13 = puVar12 + local_2c[0];
+  if (puVar12 != puVar13) {
+    iVar10 = 4;
+    puVar3 = operator_new(4);
+    uVar7 = **piVar8;
+    *puVar12 = puVar3;
+    *puVar3 = uVar7;
+    if (puVar13 != (iVar11 + 8)) {
+      if (((int)puVar13 + (-4 - (int)puVar12)) * 0x20000000 < 0) {
+        iVar10 = 8;
+        puVar3 = operator_new(4);
+        uVar7 = *piVar5[iVar14 + 6];
+        *(undefined4 **)(iVar11 + 8) = puVar3;
+        *puVar3 = uVar7;
+        if (puVar13 == (iVar11 + 0xc)) goto LAB_0002dec4;
+      }
+      do {
+        iVar4 = iVar10 + 4;
+        puVar3 = operator_new(4);
+        uVar7 = **(undefined4 **)((int)piVar8 + iVar10);
+        *(undefined4 **)((int)puVar12 + iVar10) = puVar3;
+        iVar10 = iVar10 + 8;
+        *puVar3 = uVar7;
+        puVar3 = operator_new(4);
+        uVar7 = **(undefined4 **)((int)piVar8 + iVar4);
+        *(undefined4 **)((int)puVar12 + iVar4) = puVar3;
+        *puVar3 = uVar7;
+      } while (puVar13 != (iVar10 + (int)puVar12));
+    }
+LAB_0002dec4:
+    iVar6 = *(int *)this;
+    iVar10 = local_2c[0] << 2;
+    iVar4 = *(int *)(iVar6 + 8) + 4;
+  }
+  iVar4 = iVar6 + iVar4 * 4 + local_2c[0] * 4;
+  puVar13 = (iVar4 + 8);
+  puVar12 = (iVar6 + *(int *)(iVar6 + 0xc) * 4 + 0x14);
+  if (puVar13 != puVar12) {
+    puVar9 = ((int)piVar8 + iVar10);
+    puVar3 = operator_new(4);
+    iVar10 = 4;
+    uVar7 = **puVar9;
+    *puVar13 = puVar3;
+    *puVar3 = uVar7;
+    if (puVar12 != (iVar4 + 0xc)) {
+      if (((int)puVar12 + (-4 - (int)puVar13)) * 0x20000000 < 0) {
+        iVar10 = 8;
+        puVar3 = operator_new(4);
+        uVar7 = *puVar9[1];
+        *(undefined4 **)(iVar4 + 0xc) = puVar3;
+        *puVar3 = uVar7;
+        if (puVar12 == (iVar4 + 0x10)) goto LAB_0002dfb8;
+      }
+      do {
+        iVar4 = iVar10 + 4;
+        puVar3 = operator_new(4);
+        uVar7 = **(undefined4 **)((int)puVar9 + iVar10);
+        *(undefined4 **)((int)puVar13 + iVar10) = puVar3;
+        iVar10 = iVar10 + 8;
+        *puVar3 = uVar7;
+        puVar3 = operator_new(4);
+        uVar7 = **(undefined4 **)((int)puVar9 + iVar4);
+        *(undefined4 **)((int)puVar13 + iVar4) = puVar3;
+        *puVar3 = uVar7;
+      } while (puVar12 != (iVar10 + (int)puVar13));
+    }
+  }
+LAB_0002dfb8:
+  if (iVar10 + -1 == 0) {
+    QList_QSslCertificate__SubjectInfo___free(this,pDVar2);
+  }
+  iVar10 = local_2c[0];
+  iVar6 = *(int *)this;
+  iVar4 = *(int *)(iVar6 + 8);
+  puVar12 = operator_new(4);
+  uVar7 = *param_1;
+  *(undefined4 **)(iVar4 * 4 + iVar6 + 0x14 + iVar10 * 4) = puVar12;
+  *puVar12 = uVar7;
+  return;
+}
+
+// ===== 0002e034 QList<QSslCertificate>::free(QListData::Data*)
+
+/* QList<QSslCertificate>::free(QListData::Data*) */
+
+void __thiscall
+QList<QSslCertificate>::QList_QSslCertificate___free(QList<QSslCertificate> *this,Data *param_1)
+
+{
+  
+  pDVar4 = param_1 + *(int *)(param_1 + 8) * 4 + 0x14;
+  pDVar1 = param_1 + *(int *)(param_1 + 0xc) * 4 + 0x14;
+  if (pDVar4 != pDVar1) {
+    pQVar3 = *(QSslCertificate **)(pDVar1 + -4);
+    if (pQVar3 != (QSslCertificate *)0x0) {
+      QSslCertificate::~QSslCertificate(pQVar3);
+      operator_delete(pQVar3);
+    }
+    pDVar2 = pDVar1 + -4;
+    if (pDVar4 != pDVar2) {
+      if ((int)(pDVar1 + (-4 - (int)pDVar4)) * 0x20000000 < 0) {
+        pQVar3 = *(QSslCertificate **)(pDVar1 + -8);
+        if (pQVar3 != (QSslCertificate *)0x0) {
+          QSslCertificate::~QSslCertificate(pQVar3);
+          operator_delete(pQVar3);
+        }
+        pDVar2 = pDVar1 + -8;
+        if (pDVar4 == pDVar2) goto LAB_0002e108;
+      }
+      do {
+        pQVar3 = *(QSslCertificate **)(pDVar2 + -4);
+        if (pQVar3 != (QSslCertificate *)0x0) {
+          QSslCertificate::~QSslCertificate(pQVar3);
+          operator_delete(pQVar3);
+        }
+        pQVar3 = *(QSslCertificate **)(pDVar2 + -8);
+        if (pQVar3 != (QSslCertificate *)0x0) {
+          QSslCertificate::~QSslCertificate(pQVar3);
+          operator_delete(pQVar3);
+        }
+        pDVar2 = pDVar2 + -8;
+      } while (pDVar4 != pDVar2);
+    }
+  }
+LAB_0002e108:
+  if (*(int *)param_1 == 0) {
+    qFree(param_1);
+    return;
+  }
+  return;
+}
+
+// ===== 0002e120 QList<QSslCertificate>::~QList()
+
+/* QList<QSslCertificate>::~QList() */
+
+QList<QSslCertificate> * __thiscall
+QList<QSslCertificate>::QList_QSslCertificate___D_QList(QList<QSslCertificate> *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList_QSslCertificate___free(this,*(Data **)this);
+    }
+  }
+  return this;
+}
+
+// ===== 0002e164 QList<QFileInfo>::free(QListData::Data*)
+
+/* QList<QFileInfo>::free(QListData::Data*) */
+
+QList<QFileInfo> * __thiscall
+QList<QFileInfo>::QList_QFileInfo___free(QList<QFileInfo> *this,Data *param_1)
+
+{
+  QList<QFileInfo> *pQVar1;
+  
+  pDVar2 = param_1 + *(int *)(param_1 + 8) * 4 + 0x14;
+  pDVar3 = param_1 + *(int *)(param_1 + 0xc) * 4 + 0x14;
+  if (pDVar2 != pDVar3) {
+    this_01 = (QFileInfo *)(pDVar3 + -4);
+    this = (QList<QFileInfo> *)QFileInfo::~QFileInfo(this_01);
+    if (pDVar2 != (Data *)this_01) {
+      if ((int)(pDVar3 + (-4 - (int)pDVar2)) * 0x20000000 < 0) {
+        this_01 = (QFileInfo *)(pDVar3 + -8);
+        this = (QList<QFileInfo> *)QFileInfo::~QFileInfo(this_01);
+        if (pDVar2 == (Data *)this_01) goto LAB_0002e1e4;
+      }
+      do {
+        this_00 = this_01 + -4;
+        this_01 = this_01 + -8;
+        QFileInfo::~QFileInfo(this_00);
+        this = (QList<QFileInfo> *)QFileInfo::~QFileInfo(this_01);
+      } while (pDVar2 != (Data *)this_01);
+    }
+  }
+LAB_0002e1e4:
+  if (*(int *)param_1 == 0) {
+    pQVar1 = (QList<QFileInfo> *)qFree(param_1);
+    return pQVar1;
+  }
+  return this;
+}
+
+// ===== 0002e1fc QList<QFileInfo>::~QList()
+
+/* QList<QFileInfo>::~QList() */
+
+QList<QFileInfo> * __thiscall QList<QFileInfo>::QList_QFileInfo___D_QList(QList<QFileInfo> *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList_QFileInfo___free(this,*(Data **)this);
+    }
+  }
+  return this;
+}
+
+// ===== 0002e240 QList<QSslCertificate>::append(QSslCertificate const&)
+
+/* QList<QSslCertificate>::append(QSslCertificate const&) */
+
+void QList<QSslCertificate>::QList_QSslCertificate___append(QSslCertificate *param_1)
+
+{
+  
+  if (**(int **)param_1 == 1) {
+    puVar1 = QListData::append();
+  }
+  else {
+    puVar1 = FUN_0002c888(param_1,1);
+  }
+  this = operator_new(4);
+  QSslCertificate::QSslCertificate(this,in_r1);
+  *puVar1 = this;
+  return;
+}
+
+// ===== 0002e28c QList<QSslCertificate>::detach_helper()
+
+/* QList<QSslCertificate>::detach_helper() */
+
+void __thiscall
+QList<QSslCertificate>::QList_QSslCertificate___detach_helper(QList<QSslCertificate> *this)
+
+{
+  
+  iVar5 = *(int *)this;
+  iVar8 = *(int *)(iVar5 + 8);
+  pDVar2 = (Data *)QListData::detach((int)this);
+  iVar4 = *(int *)this;
+  iVar6 = iVar4 + *(int *)(iVar4 + 8) * 4;
+  puVar7 = (iVar6 + 0x14);
+  puVar10 = (iVar4 + *(int *)(iVar4 + 0xc) * 4 + 0x14);
+  if (puVar7 != puVar10) {
+    iVar5 = (iVar8 + 4) * 4 + iVar5;
+    pQVar3 = operator_new(4);
+    iVar4 = 4;
+    puVar9 = (iVar5 + 4);
+    QSslCertificate::QSslCertificate(pQVar3,(QSslCertificate *)*puVar9);
+    *puVar7 = pQVar3;
+    if (puVar10 != (iVar6 + 0x18)) {
+      if (((int)puVar10 + (-4 - (int)puVar7)) * 0x20000000 < 0) {
+        iVar4 = 8;
+        pQVar3 = operator_new(4);
+        QSslCertificate::QSslCertificate(pQVar3,*(QSslCertificate **)(iVar5 + 8));
+        *(QSslCertificate **)(iVar6 + 0x18) = pQVar3;
+        if (puVar10 == (iVar6 + 0x1c)) goto LAB_0002e384;
+      }
+      do {
+        iVar5 = iVar4 + 4;
+        pQVar3 = operator_new(4);
+        QSslCertificate::QSslCertificate(pQVar3,*(QSslCertificate **)((int)puVar9 + iVar4));
+        *(QSslCertificate **)((int)puVar7 + iVar4) = pQVar3;
+        iVar4 = iVar4 + 8;
+        pQVar3 = operator_new(4);
+        QSslCertificate::QSslCertificate(pQVar3,*(QSslCertificate **)((int)puVar9 + iVar5));
+        *(QSslCertificate **)((int)puVar7 + iVar5) = pQVar3;
+      } while (puVar10 != (iVar4 + (int)puVar7));
+    }
+  }
+LAB_0002e384:
+  if (iVar4 + -1 == 0) {
+    QList_QSslCertificate___free(this,pDVar2);
+    return;
+  }
+  return;
+}
+
+// ===== 0002e3bc FUN_0002e3bc
+
+int FUN_0002e3bc(int *param_1)
+
+{
+  
+  local_2c[0] = 0x7fffffff;
+  iVar6 = *param_1 + *(int *)(*param_1 + 8) * 4;
+  piVar2 = (int *)QListData::detach_grow(param_1,(int)local_2c);
+  puVar7 = (iVar6 + 0x14);
+  iVar5 = *param_1;
+  iVar4 = *(int *)(iVar5 + 8) + 4;
+  iVar11 = iVar5 + iVar4 * 4;
+  puVar12 = (iVar11 + 4);
+  iVar10 = local_2c[0] * 4;
+  puVar14 = puVar12 + local_2c[0];
+  if (puVar12 != puVar14) {
+    pQVar3 = operator_new(0x10);
+    iVar10 = 4;
+    QVariant::QVariant(pQVar3,(QVariant *)*puVar7);
+    *puVar12 = pQVar3;
+    if (puVar14 != (iVar11 + 8)) {
+      if (((int)puVar14 + (-4 - (int)puVar12)) * 0x20000000 < 0) {
+        iVar10 = 8;
+        pQVar3 = operator_new(0x10);
+        QVariant::QVariant(pQVar3,*(QVariant **)(iVar6 + 0x18));
+        *(QVariant **)(iVar11 + 8) = pQVar3;
+        if (puVar14 == (iVar11 + 0xc)) goto LAB_0002e4c8;
+      }
+      do {
+        iVar4 = iVar10 + 4;
+        pQVar3 = operator_new(0x10);
+        QVariant::QVariant(pQVar3,*(QVariant **)((int)puVar7 + iVar10));
+        *(QVariant **)((int)puVar12 + iVar10) = pQVar3;
+        pQVar3 = operator_new(0x10);
+        iVar10 = iVar10 + 8;
+        QVariant::QVariant(pQVar3,*(QVariant **)((int)puVar7 + iVar4));
+        *(QVariant **)((int)puVar12 + iVar4) = pQVar3;
+      } while (puVar14 != (iVar10 + (int)puVar12));
+    }
+LAB_0002e4c8:
+    iVar5 = *param_1;
+    iVar10 = local_2c[0] << 2;
+    iVar4 = *(int *)(iVar5 + 8) + 4;
+  }
+  iVar4 = iVar5 + iVar4 * 4 + local_2c[0] * 4;
+  puVar12 = (iVar4 + 8);
+  puVar14 = (iVar5 + *(int *)(iVar5 + 0xc) * 4 + 0x14);
+  if (puVar12 != puVar14) {
+    puVar7 = ((int)puVar7 + iVar10);
+    pQVar3 = operator_new(0x10);
+    QVariant::QVariant(pQVar3,(QVariant *)*puVar7);
+    *puVar12 = pQVar3;
+    iVar10 = 4;
+    if (puVar14 != (iVar4 + 0xc)) {
+      if (((int)puVar14 + (-4 - (int)puVar12)) * 0x20000000 < 0) {
+        iVar10 = 8;
+        pQVar3 = operator_new(0x10);
+        QVariant::QVariant(pQVar3,(QVariant *)puVar7[1]);
+        *(QVariant **)(iVar4 + 0xc) = pQVar3;
+        if (puVar14 == (iVar4 + 0x10)) goto LAB_0002e5ac;
+      }
+      do {
+        iVar4 = iVar10 + 4;
+        pQVar3 = operator_new(0x10);
+        QVariant::QVariant(pQVar3,*(QVariant **)((int)puVar7 + iVar10));
+        *(QVariant **)((int)puVar12 + iVar10) = pQVar3;
+        pQVar3 = operator_new(0x10);
+        iVar10 = iVar10 + 8;
+        QVariant::QVariant(pQVar3,*(QVariant **)((int)puVar7 + iVar4));
+        *(QVariant **)((int)puVar12 + iVar4) = pQVar3;
+      } while (puVar14 != (iVar10 + (int)puVar12));
+    }
+  }
+LAB_0002e5ac:
+  if (iVar10 + -1 != 0) goto LAB_0002e69c;
+  piVar13 = piVar2 + piVar2[2] + 5;
+  piVar8 = piVar2 + piVar2[3] + 5;
+  if (piVar13 != piVar8) {
+    pQVar3 = (QVariant *)piVar8[-1];
+    if (pQVar3 != (QVariant *)0x0) {
+      QVariant::~QVariant(pQVar3);
+      operator_delete(pQVar3);
+    }
+    piVar9 = piVar8 + -1;
+    if (piVar13 != piVar9) {
+      if (((int)piVar8 + (-4 - (int)piVar13)) * 0x20000000 < 0) {
+        pQVar3 = (QVariant *)piVar8[-2];
+        if (pQVar3 != (QVariant *)0x0) {
+          QVariant::~QVariant(pQVar3);
+          operator_delete(pQVar3);
+        }
+        piVar9 = piVar8 + -2;
+        if (piVar13 == piVar9) goto LAB_0002e690;
+      }
+      do {
+        pQVar3 = (QVariant *)piVar9[-1];
+        if (pQVar3 != (QVariant *)0x0) {
+          QVariant::~QVariant(pQVar3);
+          operator_delete(pQVar3);
+        }
+        pQVar3 = (QVariant *)piVar9[-2];
+        if (pQVar3 != (QVariant *)0x0) {
+          QVariant::~QVariant(pQVar3);
+          operator_delete(pQVar3);
+        }
+        piVar9 = piVar9 + -2;
+      } while (piVar13 != piVar9);
+    }
+  }
+LAB_0002e690:
+  if (*piVar2 == 0) {
+    qFree(piVar2);
+  }
+LAB_0002e69c:
+  return *param_1 + *(int *)(*param_1 + 8) * 4 + 0x14 + local_2c[0] * 4;
+}
+

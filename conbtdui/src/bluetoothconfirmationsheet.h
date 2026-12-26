@@ -18,7 +18,7 @@ public:
     virtual void createContent();    // ?
 
 public:
-    void isTrusted() const;    // ?
+    bool isTrusted() const;
 
 private:
     // members: see notes

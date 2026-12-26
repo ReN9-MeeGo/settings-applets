@@ -1,0 +1,128 @@
+// ===== 00024a8c LocationSettingsApplet::metaObject() const
+
+/* LocationSettingsApplet::metaObject() const */
+
+int __thiscall
+LocationSettingsApplet::LocationSettingsApplet__metaObject(LocationSettingsApplet *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(63148 + 0x24aa4 + @LocationSettingsApplet::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00024acc LocationSettingsApplet::qt_metacall(QMetaObject::Call, int, void**)
+
+/* LocationSettingsApplet::qt_metacall(QMetaObject::Call, int, void**) */
+
+int LocationSettingsApplet::LocationSettingsApplet__qt_metacall
+              (LocationSettingsApplet *param_1,int param_2)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      LocationSettingsApplet__activate(param_1);
+    }
+    iVar1 = iVar1 + -1;
+  }
+  return iVar1;
+}
+
+// ===== 00024b0c LocationSettingsApplet::qt_metacast(char const*)
+
+/* LocationSettingsApplet::qt_metacast(char const*) */
+
+LocationSettingsApplet * __thiscall
+LocationSettingsApplet::LocationSettingsApplet__qt_metacast
+          (LocationSettingsApplet *this,char *param_1)
+
+{
+  
+  iVar3 = 63012 + 0x24b2c;
+  if (param_1 == 0x0) {
+    return (LocationSettingsApplet *)0x0;
+  }
+  iVar2 = strcmp(param_1,"LocationSettingsApplet");
+  if (iVar2 == 0) {
+    return this;
+  }
+  iVar2 = strcmp(param_1,"DcpAppletIf");
+  if ((iVar2 == 0) || (iVar3 = strcmp(param_1,"com.nokia.m.core.DcpAppletIf/1.0"), iVar3 == 0)) {
+    return this + 8;
+  }
+  pLVar1 = (LocationSettingsApplet *)(*(code *)PTR_qt_metacast_00034510)(this,param_1);
+  return pLVar1;
+}
+
+// ===== 00024b9c non-virtual thunk to LocationSettingsApplet::~LocationSettingsApplet()
+
+/* non-virtual thunk to LocationSettingsApplet::~LocationSettingsApplet() */
+
+void __thiscall
+LocationSettingsApplet::non_virtual_thunk_to_LocationSettingsApplet__D_LocationSettingsApplet
+          (LocationSettingsApplet *this)
+
+{
+  LocationSettingsApplet__D_LocationSettingsApplet(this + -8);
+  return;
+}
+
+// ===== 00024ba4 LocationSettingsApplet::~LocationSettingsApplet()
+
+/* LocationSettingsApplet::~LocationSettingsApplet() */
+
+LocationSettingsApplet * __thiscall
+LocationSettingsApplet::LocationSettingsApplet__D_LocationSettingsApplet
+          (LocationSettingsApplet *this)
+
+{
+  
+  iVar2 = 62868 + 0x24bbc;
+  iVar1 = *(int *)@vtable for LocationSettingsApplet;
+  *(int *)(this + 8) = iVar1 + 0x58;
+  *(int *)this = iVar1 + 8;
+  QMetaObject::removeGuard((QObject **)(this + 0xc));
+  *(int *)(this + 8) = *(int *)@vtable for DcpAppletIf + 8;
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00024c30 non-virtual thunk to LocationSettingsApplet::~LocationSettingsApplet()
+
+/* non-virtual thunk to LocationSettingsApplet::~LocationSettingsApplet() */
+
+void __thiscall
+LocationSettingsApplet::non_virtual_thunk_to_LocationSettingsApplet__D_LocationSettingsApplet
+          (LocationSettingsApplet *this)
+
+{
+  LocationSettingsApplet__D_LocationSettingsApplet(this + -8);
+  return;
+}
+
+// ===== 00024c38 LocationSettingsApplet::~LocationSettingsApplet()
+
+/* LocationSettingsApplet::~LocationSettingsApplet() */
+
+LocationSettingsApplet * __thiscall
+LocationSettingsApplet::LocationSettingsApplet__D_LocationSettingsApplet
+          (LocationSettingsApplet *this)
+
+{
+  
+  iVar2 = 62720 + 0x24c50;
+  iVar1 = *(int *)@vtable for LocationSettingsApplet;
+  *(int *)(this + 8) = iVar1 + 0x58;
+  *(int *)this = iVar1 + 8;
+  QMetaObject::removeGuard((QObject **)(this + 0xc));
+  *(int *)(this + 8) = *(int *)@vtable for DcpAppletIf + 8;
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+

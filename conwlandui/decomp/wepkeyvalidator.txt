@@ -1,0 +1,186 @@
+// ===== 00022de0 ConnUi::WepKeyValidator::validate(QString&, int&) const
+
+/* ConnUi::WepKeyValidator::validate(QString&, int&) const */
+
+undefined4 ConnUi::WepKeyValidator::ConnUi__WepKeyValidator__validate(QString *param_1,int *param_2)
+
+{
+  
+  iVar1 = &bss_647dc;
+  iVar4 = 0x40ca4 + 0x22dfc;
+  iVar6 = &bss_647dc;
+  ppQVar5 = *(QObject ***)(param_1 + 8);
+  if (((*(uint *)&bss_647dc & 1) == 0) &&
+     (iVar2 = __cxa_guard_acquire(iVar6), iVar2 != 0)) {
+    local_2c[0] = QString::fromAscii_helper("[^\\x0000-\\x007F]",-1);
+    QRegExp::QRegExp((QRegExp *)(iVar6 + 4),(QString *)local_2c,1,0);
+    __cxa_guard_release(iVar6);
+    __aeabi_atexit((QRegExp *)(iVar6 + 4),*(@QRegExp::~QRegExp()),
+                   *@data_647b0);
+    QString::QString__D_QString((QString *)local_2c);
+  }
+  if (*(int *)(*param_2 + 8) < 0x1b) {
+    iVar1 = QString::indexOf((QRegExp *)param_2,iVar4 + iVar1 + 4);
+    if (iVar1 == -1) {
+      return 2;
+    }
+    if (ppQVar5[1] == (QObject *)0x0) {
+      this = aQStack_34;
+      qtTrId(this,"qtn_conn_error_only_ascii");
+      pQVar3 = (QObject *)ConnUi::SimpleInformationBanner::show(this,3000);
+      if (ppQVar5[1] != pQVar3) {
+        QMetaObject::changeGuard(ppQVar5 + 1,pQVar3);
+      }
+      goto LAB_00022ea0;
+    }
+  }
+  else if (*ppQVar5 == (QObject *)0x0) {
+    this = aQStack_30;
+    qtTrId(this,"qtn_conn_error_max_char");
+    pQVar3 = (QObject *)ConnUi::SimpleInformationBanner::show(this,3000);
+    if (*ppQVar5 != pQVar3) {
+      QMetaObject::changeGuard(ppQVar5,pQVar3);
+    }
+LAB_00022ea0:
+    QString::QString__D_QString(this);
+    return 0;
+  }
+  return 0;
+}
+
+// ===== 00022f7c ConnUi::WepKeyValidator::~WepKeyValidator()
+
+/* ConnUi::WepKeyValidator::~WepKeyValidator() */
+
+WepKeyValidator * __thiscall
+ConnUi::WepKeyValidator::ConnUi__WepKeyValidator__D_WepKeyValidator(WepKeyValidator *this)
+
+{
+  
+  ppQVar1 = *(QObject ***)(this + 8);
+  *(int *)this = *(int *)(0x40b10 + 0x22f90 + @vtable for ConnUi::WepKeyValidator) + 8;
+  if (ppQVar1 != (QObject **)0x0) {
+    QMetaObject::removeGuard(ppQVar1 + 1);
+    QMetaObject::removeGuard(ppQVar1);
+    operator_delete(ppQVar1);
+  }
+  QValidator::~QValidator((QValidator *)this);
+  return this;
+}
+
+// ===== 00022fdc ConnUi::WepKeyValidator::WepKeyValidator(QObject*)
+
+/* ConnUi::WepKeyValidator::WepKeyValidator(QObject*) */
+
+WepKeyValidator * __thiscall
+ConnUi::WepKeyValidator::ConnUi__WepKeyValidator__WepKeyValidator
+          (WepKeyValidator *this,QObject *param_1)
+
+{
+  
+  iVar1 = 0x40aa4;
+  QValidator::QValidator((QValidator *)this,param_1);
+  *(int *)this = *(int *)(iVar1 + 0x22ffc + @vtable for ConnUi::WepKeyValidator) + 8;
+  puVar2 = operator_new(8);
+  *(undefined4 **)(this + 8) = puVar2;
+  puVar2[1] = 0;
+  *puVar2 = 0;
+  return this;
+}
+
+// ===== 00023030 ConnUi::WepKeyValidator::WepKeyValidator(QObject*)
+
+/* ConnUi::WepKeyValidator::WepKeyValidator(QObject*) */
+
+WepKeyValidator * __thiscall
+ConnUi::WepKeyValidator::ConnUi__WepKeyValidator__WepKeyValidator
+          (WepKeyValidator *this,QObject *param_1)
+
+{
+  
+  iVar1 = 0x40a50;
+  QValidator::QValidator((QValidator *)this,param_1);
+  *(int *)this = *(int *)(iVar1 + 0x23050 + @vtable for ConnUi::WepKeyValidator) + 8;
+  puVar2 = operator_new(8);
+  *(undefined4 **)(this + 8) = puVar2;
+  puVar2[1] = 0;
+  *puVar2 = 0;
+  return this;
+}
+
+// ===== 00023084 FUN_00023084
+
+void FUN_00023084(void)
+
+{
+  
+  iVar5 = @QString::~QString();
+  iVar2 = 0x40a04 + 0x2309c;
+  uVar1 = QString::fromAscii_helper("FullEventBanner",-1);
+  uVar4 = *(iVar2 + iVar5);
+  iVar5 = &bss_647dc;
+  uVar3 = *@data_647b0;
+  *(iVar5 + 8) = uVar1;
+  __aeabi_atexit((iVar5 + 8),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("ShortEventBanner",-1);
+  *(iVar5 + 0xc) = uVar1;
+  __aeabi_atexit((iVar5 + 0xc),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("PrivateEventBanner",-1);
+  *(iVar5 + 0x10) = uVar1;
+  __aeabi_atexit((iVar5 + 0x10),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("InformationBanner",-1);
+  *(iVar5 + 0x14) = uVar1;
+  __aeabi_atexit((iVar5 + 0x14),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("LockScreenEventBanner",-1);
+  *(iVar5 + 0x18) = uVar1;
+  __aeabi_atexit((iVar5 + 0x18),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("SystemBanner",-1);
+  *(iVar5 + 0x1c) = uVar1;
+  __aeabi_atexit((iVar5 + 0x1c),uVar4,uVar3);
+  uVar1 = QString::fromAscii_helper("GenericBanner",-1);
+  *(iVar5 + 0x20) = uVar1;
+  __aeabi_atexit((iVar5 + 0x20),uVar4,uVar3);
+  return;
+}
+
+// ===== 000231f0 ConnUi::WepKeyValidator::~WepKeyValidator()
+
+/* ConnUi::WepKeyValidator::~WepKeyValidator() */
+
+WepKeyValidator * __thiscall
+ConnUi::WepKeyValidator::ConnUi__WepKeyValidator__D_WepKeyValidator(WepKeyValidator *this)
+
+{
+  
+  ppQVar1 = *(QObject ***)(this + 8);
+  *(int *)this = *(int *)(0x4089c + 0x23204 + @vtable for ConnUi::WepKeyValidator) + 8;
+  if (ppQVar1 != (QObject **)0x0) {
+    QMetaObject::removeGuard(ppQVar1 + 1);
+    QMetaObject::removeGuard(ppQVar1);
+    operator_delete(ppQVar1);
+  }
+  QValidator::~QValidator((QValidator *)this);
+  return this;
+}
+
+// ===== 00023250 ConnUi::WepKeyValidator::~WepKeyValidator()
+
+/* ConnUi::WepKeyValidator::~WepKeyValidator() */
+
+WepKeyValidator * __thiscall
+ConnUi::WepKeyValidator::ConnUi__WepKeyValidator__D_WepKeyValidator(WepKeyValidator *this)
+
+{
+  
+  ppQVar1 = *(QObject ***)(this + 8);
+  *(int *)this = *(int *)(0x4083c + 0x23264 + @vtable for ConnUi::WepKeyValidator) + 8;
+  if (ppQVar1 != (QObject **)0x0) {
+    QMetaObject::removeGuard(ppQVar1 + 1);
+    QMetaObject::removeGuard(ppQVar1);
+    operator_delete(ppQVar1);
+  }
+  QValidator::~QValidator((QValidator *)this);
+  operator_delete(this);
+  return this;
+}
+

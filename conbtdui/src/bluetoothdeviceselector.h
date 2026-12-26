@@ -31,7 +31,7 @@ public slots:
 public:
     void startSelection(QList<QVariant> &);    // ?
     void isPending();    // ?
-    void isSelectionSheetInSwitcher() const;    // ?
+    bool isSelectionSheetInSwitcher() const;
 
 private:
     // members: see notes

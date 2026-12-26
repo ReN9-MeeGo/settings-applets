@@ -29,7 +29,7 @@ public:
     void ensureExistingPath(const QString &);    // ?
     void handlePendingFile();    // ?
     void updateNfcTransferStatus(bool);    // ?
-    void isEverythingDone() const;    // ?
+    bool isEverythingDone() const;
     void filesTransferred() const;    // ?
 
 private:

@@ -10,6 +10,8 @@ namespace ConnUi {
 
 class BluetoothDevice;
 
+class BluetoothAgentPrivate;
+
 class BluetoothAgent : public QObject    // sizeof 0xc
 {
     Q_OBJECT
@@ -42,7 +44,8 @@ public:
     QString path() const;
 
 private:
-    // members: see notes
+    friend class BluetoothAgentPrivate;
+    BluetoothAgentPrivate *d_ptr;    // 0x8
 };
 
 }

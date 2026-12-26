@@ -1,0 +1,2092 @@
+// ===== 0002e6cc FUN_0002e6cc
+
+void FUN_0002e6cc(void)
+
+{
+  
+  iVar1 = @ConnUi::WlanWpaEap::TypeTls;
+  iVar4 = 0x353bc + 0x2e6e4;
+  uVar2 = QString::fromAscii_helper("TLS",-1);
+  puVar3 = *(undefined4 **)(iVar4 + iVar1);
+  uVar6 = *(@QString::~QString());
+  uVar5 = *@data_647b0;
+  *puVar3 = uVar2;
+  __aeabi_atexit(puVar3,uVar6,uVar5);
+  uVar2 = QString::fromAscii_helper("TTLS",-1);
+  puVar3 = *(undefined4 **)@ConnUi::WlanWpaEap::TypeTtls;
+  *puVar3 = uVar2;
+  __aeabi_atexit(puVar3,uVar6,uVar5);
+  uVar2 = QString::fromAscii_helper("PEAP",-1);
+  puVar3 = *(undefined4 **)@ConnUi::WlanWpaEap::TypePeap;
+  *puVar3 = uVar2;
+  __aeabi_atexit(puVar3,uVar6,uVar5);
+  uVar2 = QString::fromAscii_helper("EAP_GTC",-1);
+  puVar3 = *(undefined4 **)@ConnUi::WlanWpaEap::MethodEapGtc;
+  *puVar3 = uVar2;
+  __aeabi_atexit(puVar3,uVar6,uVar5);
+  uVar2 = QString::fromAscii_helper("EAP_MSCHAPV2",-1);
+  puVar3 = *(undefined4 **)@ConnUi::WlanWpaEap::MethodEapMsChapV2;
+  *puVar3 = uVar2;
+  __aeabi_atexit(puVar3,uVar6,uVar5);
+  uVar2 = QString::fromAscii_helper("MSCHAPV2",-1);
+  puVar3 = *(undefined4 **)@ConnUi::WlanWpaEap::MethodMsChapV2;
+  *puVar3 = uVar2;
+  __aeabi_atexit(puVar3,uVar6,uVar5);
+  return;
+}
+
+// ===== 0002e834 ConnUi::WlanWpaEap::types() const
+
+/* ConnUi::WlanWpaEap::types() const */
+
+void ConnUi::WlanWpaEap::ConnUi__WlanWpaEap__types(void)
+
+{
+  QList<QString> *in_r0;
+  
+  piVar4 = *(int **)(*(int *)(in_r1 + 4) + 4);
+  *(int **)in_r0 = piVar4;
+  iVar5 = *(int *)in_r0;
+  if ((*(byte *)(iVar5 + 0x10) & 1) == 0) {
+    iVar7 = *(int *)(iVar5 + 8);
+    pDVar2 = (Data *)QListData::detach((int)in_r0);
+    iVar11 = *(int *)in_r0;
+    iVar8 = iVar11 + *(int *)(iVar11 + 8) * 4;
+    puVar9 = (iVar8 + 0x14);
+    puVar10 = (iVar11 + *(int *)(iVar11 + 0xc) * 4 + 0x14);
+    if (puVar9 != puVar10) {
+      puVar6 = (iVar5 + iVar7 * 4 + 0x14);
+      if (puVar9 != 0x0) {
+        piVar4 = (int *)*puVar6;
+        *puVar9 = piVar4;
+      }
+      puVar3 = (iVar8 + 0x18);
+      iVar5 = 4;
+      if (puVar10 != puVar3) {
+        if (-1 < ((int)puVar10 + (-4 - (int)puVar9)) * 0x20000000) goto LAB_0002e900;
+        while( true ) {
+          if (puVar3 != 0x0) {
+            piVar4 = *(int **)((int)puVar6 + iVar5);
+            *(int **)((int)puVar9 + iVar5) = piVar4;
+          }
+          puVar3 = puVar3 + 1;
+          iVar5 = iVar5 + 4;
+          if (puVar10 == puVar3) break;
+LAB_0002e900:
+          if (puVar3 != 0x0) {
+            piVar4 = *(int **)((int)puVar6 + iVar5);
+            *(int **)((int)puVar9 + iVar5) = piVar4;
+          }
+          puVar3 = puVar3 + 1;
+          iVar5 = iVar5 + 4;
+        }
+      }
+    }
+    if (iVar5 + -1 == 0) {
+      QList<QString>::QList_QString___free(in_r0,pDVar2);
+      return;
+    }
+  }
+  return;
+}
+
+// ===== 0002e98c ConnUi::WlanWpaEap::~WlanWpaEap()
+
+/* ConnUi::WlanWpaEap::~WlanWpaEap() */
+
+WlanWpaEap * __thiscall ConnUi::WlanWpaEap::ConnUi__WlanWpaEap__D_WlanWpaEap(WlanWpaEap *this)
+
+{
+  
+  piVar4 = *(int **)(this + 4);
+  *(int *)this = *(int *)(0x350fc + 0x2e9a4 + @vtable for ConnUi::WlanWpaEap) + 8;
+  if (piVar4 != (int *)0x0) {
+    piVar3 = (int *)piVar4[1];
+    if (piVar3 != (int *)0x0) {
+      if (iVar2 + -1 == 0) {
+        QList<QString>::QList_QString___free((QList<QString> *)(piVar4 + 1),(Data *)piVar4[1]);
+      }
+    }
+    piVar3 = (int *)(*piVar4 + 8);
+    operator_delete(piVar4);
+  }
+  return this;
+}
+
+// ===== 0002ea44 ConnUi::WlanWpaEap::~WlanWpaEap()
+
+/* ConnUi::WlanWpaEap::~WlanWpaEap() */
+
+WlanWpaEap * __thiscall ConnUi::WlanWpaEap::ConnUi__WlanWpaEap__D_WlanWpaEap(WlanWpaEap *this)
+
+{
+  
+  piVar4 = *(int **)(this + 4);
+  *(int *)this = *(int *)(0x35044 + 0x2ea5c + @vtable for ConnUi::WlanWpaEap) + 8;
+  if (piVar4 != (int *)0x0) {
+    piVar3 = (int *)piVar4[1];
+    if (piVar3 != (int *)0x0) {
+      if (iVar2 + -1 == 0) {
+        QList<QString>::QList_QString___free((QList<QString> *)(piVar4 + 1),(Data *)piVar4[1]);
+      }
+    }
+    piVar3 = (int *)(*piVar4 + 8);
+    operator_delete(piVar4);
+  }
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0002eb04 ConnUi::WlanWpaEap::~WlanWpaEap()
+
+/* ConnUi::WlanWpaEap::~WlanWpaEap() */
+
+WlanWpaEap * __thiscall ConnUi::WlanWpaEap::ConnUi__WlanWpaEap__D_WlanWpaEap(WlanWpaEap *this)
+
+{
+  
+  piVar4 = *(int **)(this + 4);
+  *(int *)this = *(int *)(0x34f84 + 0x2eb1c + @vtable for ConnUi::WlanWpaEap) + 8;
+  if (piVar4 != (int *)0x0) {
+    piVar3 = (int *)piVar4[1];
+    if (piVar3 != (int *)0x0) {
+      if (iVar2 + -1 == 0) {
+        QList<QString>::QList_QString___free((QList<QString> *)(piVar4 + 1),(Data *)piVar4[1]);
+      }
+    }
+    piVar3 = (int *)(*piVar4 + 8);
+    operator_delete(piVar4);
+  }
+  return this;
+}
+
+// ===== 0002ebbc ConnUi::WlanWpaEap::methodValue(QString) const
+
+/* ConnUi::WlanWpaEap::methodValue(QString) const */
+
+undefined4 *
+ConnUi::WlanWpaEap::ConnUi__WlanWpaEap__methodValue
+          (undefined4 *param_1,undefined4 param_2,QChar *param_3)
+
+{
+  
+  iVar3 = 0x34ecc + 0x2ebd4;
+  local_40 = QString("%1%2%3%4");
+  local_44 = QString("/system/osso/connectivity/ui/wpaeap/");
+  local_2c = 0x20;
+  QString::arg((QString *)&local_48,(int)&local_40,(QChar *)&local_44);
+  local_4c = QString("method/");
+  local_30 = 0x20;
+  QString::arg((QString *)&local_50,(int)&local_48,(QChar *)&local_4c);
+  local_34 = 0x20;
+  QString::arg((QString *)&local_54,(int)&local_50,param_3);
+  local_58 = QString("/value");
+  local_38 = 0x20;
+  QString::arg((QString *)&local_3c,(int)&local_54,(QChar *)&local_58);
+  MGConfItem::MGConfItem(aMStack_64,(QString *)&local_3c,(QObject *)0x0);
+  MGConfItem::value();
+  QVariant::~QVariant(aQStack_78);
+  if ((local_70 & 0x3fffffff) == 0) {
+    *param_1 = 0;
+    uVar2 = param_1[2] & 0xc0000000 | local_70 & 0x3fffffff;
+    param_1[2] = uVar2;
+    *(byte *)((int)param_1 + 0xb) =
+         ~((byte)~(byte)(((uVar2 >> 0x18 & 0xffffffbf | (local_70 & 1) << 6) << 0x19) >> 0x18) >> 1)
+    ;
+  }
+  else {
+    MGConfItem::value();
+  }
+  MGConfItem::~MGConfItem(aMStack_64);
+  return param_1;
+}
+
+// ===== 0002eea0 ConnUi::WlanWpaEap::methodValues(QStringList) const
+
+/* ConnUi::WlanWpaEap::methodValues(QStringList) const */
+
+undefined4 *
+ConnUi::WlanWpaEap::ConnUi__WlanWpaEap__methodValues
+          (undefined4 *param_1,undefined4 param_2,undefined4 *param_3)
+
+{
+  
+  piVar8 = *(int **)(0x34bdc + 0x2eec4 + @QListData::shared_null);
+  *param_1 = piVar8;
+  local_3c = (Data *)*param_3;
+  if (((byte)local_3c[0x10] & 1) == 0) {
+    pDVar6 = local_3c + *(int *)(local_3c + 8) * 4 + 0x14;
+    pDVar3 = (Data *)QListData::detach((int)&local_3c);
+    pDVar7 = local_3c + *(int *)(local_3c + 0xc) * 4 + 0x14;
+    iVar9 = *(int *)(local_3c + 8);
+    pDVar10 = local_3c + iVar9 * 4 + 0x14;
+    if (pDVar10 != pDVar7) {
+      if (pDVar10 != (Data *)0x0) {
+        piVar8 = *(int **)pDVar6;
+        *(int **)pDVar10 = piVar8;
+      }
+      pDVar4 = local_3c + iVar9 * 4 + 0x18;
+      iVar9 = 4;
+      if (pDVar7 != pDVar4) {
+        if (-1 < (int)(pDVar7 + (-4 - (int)pDVar10)) * 0x20000000) goto LAB_0002f12c;
+        while( true ) {
+          if (pDVar4 != (Data *)0x0) {
+            piVar8 = *(int **)(pDVar6 + iVar9);
+            *(int **)(pDVar10 + iVar9) = piVar8;
+          }
+          pDVar4 = pDVar4 + 4;
+          iVar9 = iVar9 + 4;
+          if (pDVar7 == pDVar4) break;
+LAB_0002f12c:
+          if (pDVar4 != (Data *)0x0) {
+            piVar8 = *(int **)(pDVar6 + iVar9);
+            *(int **)(pDVar10 + iVar9) = piVar8;
+          }
+          pDVar4 = pDVar4 + 4;
+          iVar9 = iVar9 + 4;
+        }
+      }
+    }
+    if (iVar9 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_3c,pDVar3);
+    }
+  }
+  local_38 = 0;
+  local_34 = local_3c + *(int *)(local_3c + 8) * 4 + 0x14;
+  local_30 = local_3c + *(int *)(local_3c + 0xc) * 4 + 0x14;
+  if (local_34 != local_30) {
+    do {
+      local_38 = 0;
+      pDVar5 = *(Data **)local_34;
+      *(int *)pDVar5 = *(int *)pDVar5 + 1;
+      local_2c[0] = pDVar5;
+      ConnUi__WlanWpaEap__methodValue(aQStack_50,param_2,local_2c);
+      if (*(int *)*param_1 == 1) {
+        puVar2 = QListData::append();
+      }
+      else {
+        puVar2 = FUN_0002e3bc(param_1);
+      }
+      this = operator_new(0x10);
+      QVariant::QVariant(this,aQStack_50);
+      *puVar2 = this;
+      QVariant::~QVariant(aQStack_50);
+      local_38 = local_38 + -1;
+      local_38 = local_38 + 1;
+      local_34 = local_34 + 4;
+    } while ((local_38 == 0) && (local_34 != local_30));
+  }
+  if (local_3c != (Data *)0x0) {
+    if (iVar9 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_3c,local_3c);
+    }
+  }
+  return param_1;
+}
+
+// ===== 0002f1b8 ConnUi::WlanWpaEap::methodName(QString) const
+
+/* ConnUi::WlanWpaEap::methodName(QString) const */
+
+char * ConnUi::WlanWpaEap::ConnUi__WlanWpaEap__methodName
+                 (char *param_1,undefined4 param_2,QChar *param_3)
+
+{
+  
+  iVar4 = 0x348d0 + 0x2f1d0;
+  local_40 = QString("%1%2%3%4");
+  local_44 = QString("/system/osso/connectivity/ui/wpaeap/");
+  local_2c = 0x20;
+  QString::arg((QString *)&local_48,(int)&local_40,(QChar *)&local_44);
+  local_4c = QString("method/");
+  local_30 = 0x20;
+  QString::arg((QString *)&local_50,(int)&local_48,(QChar *)&local_4c);
+  local_34 = 0x20;
+  QString::arg((QString *)&local_54,(int)&local_50,param_3);
+  local_58 = QString("/logical_name");
+  local_38 = 0x20;
+  QString::arg((QString *)&local_3c,(int)&local_54,(QChar *)&local_58);
+  MGConfItem::MGConfItem(aMStack_6c,(QString *)&local_3c,(QObject *)0x0);
+  MGConfItem::value();
+  QVariant::~QVariant(aQStack_80);
+  if ((local_78 & 0x3fffffff) == 0) {
+    uVar2 = QString::fromAscii_helper("",-1);
+    *param_1 = uVar2;
+  }
+  else {
+    MGConfItem::value();
+    QVariant::toString();
+    QString::toAscii();
+    qtTrId(param_1,local_60[3]);
+    QVariant::~QVariant(aQStack_90);
+  }
+  MGConfItem::~MGConfItem(aMStack_6c);
+  return param_1;
+}
+
+// ===== 0002f524 ConnUi::WlanWpaEap::methodNames(QStringList) const
+
+/* ConnUi::WlanWpaEap::methodNames(QStringList) const */
+
+QList<QString> *
+ConnUi::WlanWpaEap::ConnUi__WlanWpaEap__methodNames
+          (QList<QString> *param_1,undefined4 param_2,undefined4 *param_3)
+
+{
+  
+  piVar16 = *(int **)(0x34558 + 0x2f548 + @QListData::shared_null);
+  *(int **)param_1 = piVar16;
+  local_48 = (Data *)*param_3;
+  if (((byte)local_48[0x10] & 1) == 0) {
+    pDVar8 = local_48 + *(int *)(local_48 + 8) * 4 + 0x14;
+    pDVar2 = (Data *)QListData::detach((int)&local_48);
+    iVar12 = *(int *)(local_48 + 8);
+    pDVar18 = local_48 + iVar12 * 4 + 0x14;
+    pDVar11 = local_48 + *(int *)(local_48 + 0xc) * 4 + 0x14;
+    if (pDVar18 != pDVar11) {
+      if (pDVar18 != (Data *)0x0) {
+        piVar16 = *(int **)pDVar8;
+        *(int **)pDVar18 = piVar16;
+      }
+      pDVar5 = local_48 + iVar12 * 4 + 0x18;
+      iVar12 = 4;
+      if (pDVar11 != pDVar5) {
+        if (-1 < (int)(pDVar11 + (-4 - (int)pDVar18)) * 0x20000000) goto LAB_0002fa3c;
+        while( true ) {
+          if (pDVar5 != (Data *)0x0) {
+            piVar16 = *(int **)(pDVar8 + iVar12);
+            *(int **)(pDVar18 + iVar12) = piVar16;
+          }
+          pDVar5 = pDVar5 + 4;
+          iVar12 = iVar12 + 4;
+          if (pDVar11 == pDVar5) break;
+LAB_0002fa3c:
+          if (pDVar5 != (Data *)0x0) {
+            piVar16 = *(int **)(pDVar8 + iVar12);
+            *(int **)(pDVar18 + iVar12) = piVar16;
+          }
+          pDVar5 = pDVar5 + 4;
+          iVar12 = iVar12 + 4;
+        }
+      }
+    }
+    if (iVar12 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_48,pDVar2);
+    }
+  }
+  local_44 = 0;
+  local_40 = local_48 + *(int *)(local_48 + 8) * 4 + 0x14;
+  local_3c = local_48 + *(int *)(local_48 + 0xc) * 4 + 0x14;
+  if (local_40 != local_3c) {
+    do {
+      local_44 = 0;
+      pDVar7 = *(Data **)local_40;
+      *(int *)pDVar7 = *(int *)pDVar7 + 1;
+      local_2c[0] = pDVar7;
+      ConnUi__WlanWpaEap__methodName(&local_30,param_2,local_2c);
+      piVar16 = *(int **)param_1;
+      if (*piVar16 == 1) {
+        local_38 = local_30;
+        puVar4 = QListData::append();
+        *puVar4 = local_38;
+      }
+      else {
+        iVar9 = piVar16[2];
+        local_34 = 0x7fffffff;
+        pDVar2 = (Data *)QListData::detach_grow((int *)param_1,(int)&local_34);
+        iVar3 = *(int *)param_1;
+        iVar15 = (iVar9 + 4) * 4 + 4;
+        iVar12 = local_34 * 4;
+        iVar13 = *(int *)(iVar3 + 8) + 4;
+        iVar14 = iVar3 + iVar13 * 4;
+        iVar6 = iVar14 + 4;
+        iVar17 = iVar6 + iVar12;
+        if (iVar6 != iVar17) {
+          if (iVar6 != 0) {
+            piVar10 = (int *)piVar16[iVar9 + 5];
+            *(int **)(iVar14 + 4) = piVar10;
+          }
+          iVar14 = iVar14 + 8;
+          iVar12 = 4;
+          if (iVar17 != iVar14) {
+            if (-1 < ((iVar17 - iVar6) + -4) * 0x20000000) goto LAB_0002f6d4;
+            while( true ) {
+              if (iVar14 != 0) {
+                piVar10 = *(int **)((int)piVar16 + iVar12 + iVar15);
+                *(int **)(iVar6 + iVar12) = piVar10;
+              }
+              iVar14 = iVar14 + 4;
+              iVar12 = iVar12 + 4;
+              if (iVar17 == iVar14) break;
+LAB_0002f6d4:
+              if (iVar14 != 0) {
+                piVar10 = *(int **)((int)piVar16 + iVar12 + iVar15);
+                *(int **)(iVar6 + iVar12) = piVar10;
+              }
+              iVar14 = iVar14 + 4;
+              iVar12 = iVar12 + 4;
+            }
+          }
+          iVar3 = *(int *)param_1;
+          iVar12 = local_34 << 2;
+          iVar13 = *(int *)(iVar3 + 8) + 4;
+        }
+        iVar14 = iVar3 + iVar13 * 4 + 4;
+        puVar4 = ((int)piVar16 + iVar12 + iVar15);
+        iVar15 = iVar14 + (local_34 + 1) * 4;
+        iVar12 = iVar3 + *(int *)(iVar3 + 0xc) * 4 + 0x14;
+        if (iVar15 != iVar12) {
+          if (iVar15 != 0) {
+            piVar16 = (int *)*puVar4;
+            *(int **)(iVar14 + (local_34 + 1) * 4) = piVar16;
+          }
+          iVar14 = iVar15 + 4;
+          iVar3 = 4;
+          if (iVar12 != iVar14) {
+            if (-1 < ((iVar12 - iVar15) + -4) * 0x20000000) goto LAB_0002f7c0;
+            while( true ) {
+              if (iVar14 != 0) {
+                piVar16 = *(int **)((int)puVar4 + iVar3);
+                *(int **)(iVar15 + iVar3) = piVar16;
+              }
+              iVar14 = iVar14 + 4;
+              iVar3 = iVar3 + 4;
+              if (iVar12 == iVar14) break;
+LAB_0002f7c0:
+              if (iVar14 != 0) {
+                piVar16 = *(int **)((int)puVar4 + iVar3);
+                *(int **)(iVar15 + iVar3) = piVar16;
+              }
+              iVar14 = iVar14 + 4;
+              iVar3 = iVar3 + 4;
+            }
+          }
+        }
+        if (iVar12 + -1 == 0) {
+          QList<QString>::QList_QString___free(param_1,pDVar2);
+        }
+        iVar12 = *(int *)param_1 + *(int *)(*(int *)param_1 + 8) * 4 + 0x14;
+        if (iVar12 + local_34 * 4 != 0) {
+          *(Data **)(iVar12 + local_34 * 4) = local_30;
+        }
+      }
+      local_44 = local_44 + -1;
+      local_44 = local_44 + 1;
+      local_40 = local_40 + 4;
+    } while ((local_44 == 0) && (local_40 != local_3c));
+  }
+  if (local_48 != (Data *)0x0) {
+    if (iVar12 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_48,local_48);
+    }
+  }
+  return param_1;
+}
+
+// ===== 0002fac8 ConnUi::WlanWpaEap::methods(QString) const
+
+/* ConnUi::WlanWpaEap::methods(QString) const */
+
+undefined4 *
+ConnUi::WlanWpaEap::ConnUi__WlanWpaEap__methods(undefined4 *param_1,int param_2,QString *param_3)
+
+{
+  QHash<QString,QString> *this;
+  
+  this = *(QHash<QString,QString> **)(param_2 + 4);
+  iVar7 = 0x33fb4 + 0x2faec;
+  if (*(int *)(*(_func_void_Node_ptr_void_ptr **)this + 8) != 1) {
+    uVar2 = QHashData::detach_helper2
+                      (*(_func_void_Node_ptr_void_ptr **)this,
+                       *(_func_void_Node_ptr **)(@QHash<QString, QString>::duplicateNode(QHashData::Node*, void*)),
+                       *(int *)(@QHash<QString, QString>::deleteNode2(QHashData::Node*)),0x10);
+    piVar9 = (int *)(*(int *)this + 8);
+    *this = uVar2;
+  }
+  piVar9 = (int *)QHash<QString,QString>::QHash_QString__QString___findNode(this,param_3,&local_48);
+  iVar3 = *piVar9;
+  if (iVar3 == *(int *)this) {
+    if (*(int *)(iVar3 + 0x18) <= *(int *)(iVar3 + 0xc)) {
+      QHashData::rehash(iVar3);
+      piVar9 = (int *)QHash<QString,QString>::QHash_QString__QString___findNode
+                                (this,param_3,&local_48);
+    }
+    iVar3 = @QString::shared_null;
+    piVar8 = *(int **)@QString::shared_null;
+    piVar4 = (int *)QHashData::allocateNode(*(int *)this);
+    if (piVar4 != (int *)0x0) {
+      piVar6 = *(int **)param_3;
+      piVar4[2] = (int)piVar6;
+      piVar4[3] = (int)piVar8;
+    }
+    piVar4[1] = local_48;
+    piVar8 = piVar4 + 3;
+    pDVar5 = *(Data **)(iVar7 + iVar3);
+    *piVar4 = *piVar9;
+    *piVar9 = (int)piVar4;
+    *(int *)pDVar5 = iVar3 + -1;
+  }
+  else {
+    piVar8 = (int *)(iVar3 + 0xc);
+  }
+  local_34 = (Data *)*piVar8;
+  local_3c = QString("%1%2");
+  local_2c = 0x20;
+  QString::arg((QString *)&local_40,(int)&local_3c,(QChar *)&local_34);
+  local_44 = QString("/methods");
+  local_30 = 0x20;
+  QString::arg((QString *)&local_38,(int)&local_40,(QChar *)&local_44);
+  MGConfItem::MGConfItem(aMStack_54,(QString *)&local_38,(QObject *)0x0);
+  MGConfItem::value();
+  QVariant::~QVariant(aQStack_68);
+  if ((local_60 & 0x3fffffff) == 0) {
+    piVar9 = *(int **)@QListData::shared_null;
+    *param_1 = piVar9;
+  }
+  else {
+    MGConfItem::value();
+    QVariant::toStringList();
+    QVariant::~QVariant(aQStack_78);
+  }
+  MGConfItem::~MGConfItem(aMStack_54);
+  return param_1;
+}
+
+// ===== 0002fe84 ConnUi::WlanWpaEap::valueToMethod(int) const
+
+/* ConnUi::WlanWpaEap::valueToMethod(int) const */
+
+int ConnUi::WlanWpaEap::ConnUi__WlanWpaEap__valueToMethod(int param_1)
+
+{
+  
+  iVar12 = 0x33bf8 + 0x2fea8;
+  ConnUi__WlanWpaEap__types();
+  local_48 = local_2c[0];
+  if (((byte)local_2c[0][0x10] & 1) == 0) {
+    pDVar3 = local_2c[0] + *(int *)(local_2c[0] + 8) * 4 + 0x14;
+    pDVar5 = (Data *)QListData::detach((int)&local_48);
+    iVar6 = *(int *)(local_48 + 8);
+    pDVar4 = local_48 + iVar6 * 4 + 0x14;
+    pDVar14 = local_48 + *(int *)(local_48 + 0xc) * 4 + 0x14;
+    if (pDVar4 != pDVar14) {
+      if (pDVar4 != (Data *)0x0) {
+        piVar8 = *(int **)pDVar3;
+        *(int **)pDVar4 = piVar8;
+      }
+      pDVar9 = local_48 + iVar6 * 4 + 0x18;
+      iVar6 = 4;
+      if (pDVar14 != pDVar9) {
+        if (-1 < (int)(pDVar14 + (-4 - (int)pDVar4)) * 0x20000000) goto LAB_00030510;
+        while( true ) {
+          if (pDVar9 != (Data *)0x0) {
+            piVar8 = *(int **)(pDVar3 + iVar6);
+            *(int **)(pDVar4 + iVar6) = piVar8;
+          }
+          pDVar9 = pDVar9 + 4;
+          iVar6 = iVar6 + 4;
+          if (pDVar14 == pDVar9) break;
+LAB_00030510:
+          if (pDVar9 != (Data *)0x0) {
+            piVar8 = *(int **)(pDVar3 + iVar6);
+            *(int **)(pDVar4 + iVar6) = piVar8;
+          }
+          pDVar9 = pDVar9 + 4;
+          iVar6 = iVar6 + 4;
+        }
+      }
+    }
+    if (iVar6 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_48,pDVar5);
+    }
+  }
+  local_44 = 0;
+  local_40 = local_48 + *(int *)(local_48 + 8) * 4 + 0x14;
+  local_3c = local_48 + *(int *)(local_48 + 0xc) * 4 + 0x14;
+  if (local_40 != local_3c) {
+    do {
+      pDVar11 = *(Data **)local_40;
+      *(int *)pDVar11 = *(int *)pDVar11 + 1;
+      local_34 = pDVar11;
+      ConnUi__WlanWpaEap__methods((QList<QString> *)&local_30);
+      pDVar5 = local_30;
+      local_58 = local_30;
+      if (((byte)local_30[0x10] & 1) == 0) {
+        iVar13 = *(int *)(local_30 + 8);
+        pDVar3 = (Data *)QListData::detach((int)&local_58);
+        iVar6 = (iVar13 + 4) * 4 + 4;
+        pDVar14 = local_58 + *(int *)(local_58 + 0xc) * 4 + 0x14;
+        iVar7 = *(int *)(local_58 + 8) + 4;
+        pDVar4 = local_58 + iVar7 * 4 + 4;
+        if (pDVar4 != pDVar14) {
+          if (pDVar4 != (Data *)0x0) {
+            piVar8 = *(int **)(pDVar5 + (iVar13 + 4) * 4 + 4);
+            *(int **)(local_58 + iVar7 * 4 + 4) = piVar8;
+          }
+          pDVar9 = local_58 + iVar7 * 4 + 8;
+          iVar7 = 4;
+          if (pDVar14 != pDVar9) {
+            if (-1 < (int)(pDVar14 + (-4 - (int)pDVar4)) * 0x20000000) goto LAB_0003039c;
+            while( true ) {
+              if (pDVar9 != (Data *)0x0) {
+                piVar8 = *(int **)(pDVar5 + iVar7 + iVar6);
+                *(int **)(pDVar4 + iVar7) = piVar8;
+              }
+              pDVar9 = pDVar9 + 4;
+              iVar7 = iVar7 + 4;
+              if (pDVar14 == pDVar9) break;
+LAB_0003039c:
+              if (pDVar9 != (Data *)0x0) {
+                piVar8 = *(int **)(pDVar5 + iVar7 + iVar6);
+                *(int **)(pDVar4 + iVar7) = piVar8;
+              }
+              pDVar9 = pDVar9 + 4;
+              iVar7 = iVar7 + 4;
+            }
+          }
+        }
+        if (iVar6 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)&local_58,pDVar3);
+        }
+      }
+      local_54 = 0;
+      local_50 = local_58 + *(int *)(local_58 + 8) * 4 + 0x14;
+      local_4c = local_58 + *(int *)(local_58 + 0xc) * 4 + 0x14;
+      if (local_50 != local_4c) {
+        do {
+          pDVar10 = *(Data **)local_50;
+          *(int *)pDVar10 = *(int *)pDVar10 + 1;
+          local_38 = pDVar10;
+          ConnUi__WlanWpaEap__methodValue(aQStack_68);
+          iVar6 = QVariant::toInt((bool *)aQStack_68);
+          QVariant::~QVariant(aQStack_68);
+          if (iVar6 == in_r2) {
+            *(Data **)param_1 = pDVar10;
+            *(int *)pDVar10 = iVar12 + -1;
+            if (local_58 != (Data *)0x0) {
+              if (iVar12 + -1 == 0) {
+                QList<QString>::QList_QString___free((QList<QString> *)&local_58,local_58);
+              }
+            }
+            if (local_30 != (Data *)0x0) {
+              if (iVar12 + -1 == 0) {
+                QList<QString>::QList_QString___free((QList<QString> *)&local_30,local_30);
+              }
+            }
+            if (local_48 != (Data *)0x0) {
+              if (iVar12 + -1 == 0) {
+                QList<QString>::QList_QString___free((QList<QString> *)&local_48,local_48);
+              }
+            }
+            goto LAB_000301d8;
+          }
+          local_54 = local_54 + -1;
+          local_54 = local_54 + 1;
+          local_50 = local_50 + 4;
+        } while ((local_54 == 0) && (local_50 != local_4c));
+      }
+      if (local_58 != (Data *)0x0) {
+        if (iVar6 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)&local_58,local_58);
+        }
+      }
+      if (local_30 != (Data *)0x0) {
+        if (iVar6 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)&local_30,local_30);
+        }
+      }
+      local_44 = local_44 + -1;
+      local_44 = local_44 + 1;
+      local_40 = local_40 + 4;
+    } while ((local_44 == 0) && (local_40 != local_3c));
+  }
+  if (local_48 != (Data *)0x0) {
+    if (iVar6 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_48,local_48);
+    }
+  }
+  uVar2 = QString::fromAscii_helper("",-1);
+  *param_1 = uVar2;
+LAB_000301d8:
+  if (local_2c[0] != (Data *)0x0) {
+    if (iVar12 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)local_2c,local_2c[0]);
+    }
+  }
+  return param_1;
+}
+
+// ===== 0003059c ConnUi::WlanWpaEap::WlanWpaEap()
+
+/* ConnUi::WlanWpaEap::WlanWpaEap() */
+
+WlanWpaEap * __thiscall ConnUi::WlanWpaEap::ConnUi__WlanWpaEap__WlanWpaEap(WlanWpaEap *this)
+
+{
+  
+  iVar4 = 0x334ec + 0x305b4;
+  *(int *)this = *(int *)@vtable for ConnUi::WlanWpaEap + 8;
+  this_00 = operator_new(8);
+  iVar3 = *(int *)@QHashData::shared_null;
+  *(this_00 + 4) = 0;
+  piVar2 = (int *)(iVar3 + 8);
+  *(int *)this_00 = iVar3;
+  piVar2 = *(int **)@QListData::shared_null;
+  *(int **)(this_00 + 4) = piVar2;
+  *(WlanWpaEapPrivate **)(this + 4) = this_00;
+  WlanWpaEapPrivate::ConnUi__WlanWpaEapPrivate__readTypes(this_00);
+  return this;
+}
+
+// ===== 00030634 ConnUi::WlanWpaEap::WlanWpaEap()
+
+/* ConnUi::WlanWpaEap::WlanWpaEap() */
+
+WlanWpaEap * __thiscall ConnUi::WlanWpaEap::ConnUi__WlanWpaEap__WlanWpaEap(WlanWpaEap *this)
+
+{
+  
+  iVar4 = 0x33454 + 0x3064c;
+  *(int *)this = *(int *)@vtable for ConnUi::WlanWpaEap + 8;
+  this_00 = operator_new(8);
+  iVar3 = *(int *)@QHashData::shared_null;
+  *(this_00 + 4) = 0;
+  piVar2 = (int *)(iVar3 + 8);
+  *(int *)this_00 = iVar3;
+  piVar2 = *(int **)@QListData::shared_null;
+  *(int **)(this_00 + 4) = piVar2;
+  *(WlanWpaEapPrivate **)(this + 4) = this_00;
+  WlanWpaEapPrivate::ConnUi__WlanWpaEapPrivate__readTypes(this_00);
+  return this;
+}
+
+// ===== 000306cc ConnUi::WlanWpaEap::typeValue(QString) const
+
+/* ConnUi::WlanWpaEap::typeValue(QString) const */
+
+undefined4 *
+ConnUi::WlanWpaEap::ConnUi__WlanWpaEap__typeValue(undefined4 *param_1,int param_2,QString *param_3)
+
+{
+  QHash<QString,QString> *this;
+  
+  this = *(QHash<QString,QString> **)(param_2 + 4);
+  iVar8 = 0x333b0 + 0x306f0;
+  if (*(int *)(*(_func_void_Node_ptr_void_ptr **)this + 8) != 1) {
+    uVar2 = QHashData::detach_helper2
+                      (*(_func_void_Node_ptr_void_ptr **)this,
+                       *(_func_void_Node_ptr **)(@QHash<QString, QString>::duplicateNode(QHashData::Node*, void*)),
+                       *(int *)(@QHash<QString, QString>::deleteNode2(QHashData::Node*)),0x10);
+    piVar10 = (int *)(*(int *)this + 8);
+    *this = uVar2;
+  }
+  piVar10 = (int *)QHash<QString,QString>::QHash_QString__QString___findNode(this,param_3,&local_48)
+  ;
+  iVar3 = *piVar10;
+  if (iVar3 == *(int *)this) {
+    if (*(int *)(iVar3 + 0x18) <= *(int *)(iVar3 + 0xc)) {
+      QHashData::rehash(iVar3);
+      piVar10 = (int *)QHash<QString,QString>::QHash_QString__QString___findNode
+                                 (this,param_3,&local_48);
+    }
+    iVar3 = @QString::shared_null;
+    piVar9 = *(int **)@QString::shared_null;
+    piVar5 = (int *)QHashData::allocateNode(*(int *)this);
+    if (piVar5 != (int *)0x0) {
+      piVar7 = *(int **)param_3;
+      piVar5[2] = (int)piVar7;
+      piVar5[3] = (int)piVar9;
+    }
+    piVar5[1] = local_48;
+    piVar9 = piVar5 + 3;
+    pDVar6 = *(Data **)(iVar8 + iVar3);
+    *piVar5 = *piVar10;
+    *piVar10 = (int)piVar5;
+    *(int *)pDVar6 = iVar3 + -1;
+  }
+  else {
+    piVar9 = (int *)(iVar3 + 0xc);
+  }
+  local_34 = (Data *)*piVar9;
+  local_3c = QString("%1%2");
+  local_2c = 0x20;
+  QString::arg((QString *)&local_40,(int)&local_3c,(QChar *)&local_34);
+  local_44 = QString("/value");
+  local_30 = 0x20;
+  QString::arg((QString *)&local_38,(int)&local_40,(QChar *)&local_44);
+  MGConfItem::MGConfItem(aMStack_54,(QString *)&local_38,(QObject *)0x0);
+  MGConfItem::value();
+  QVariant::~QVariant(aQStack_68);
+  if ((local_60 & 0x3fffffff) == 0) {
+    *param_1 = 0;
+    uVar4 = param_1[2] & 0xc0000000 | local_60 & 0x3fffffff;
+    param_1[2] = uVar4;
+    *(byte *)((int)param_1 + 0xb) =
+         ~((byte)~(byte)(((uVar4 >> 0x18 & 0xffffffbf | (local_60 & 1) << 6) << 0x19) >> 0x18) >> 1)
+    ;
+  }
+  else {
+    MGConfItem::value();
+  }
+  MGConfItem::~MGConfItem(aMStack_54);
+  return param_1;
+}
+
+// ===== 00030a70 ConnUi::WlanWpaEap::valueToType(int) const
+
+/* ConnUi::WlanWpaEap::valueToType(int) const */
+
+int ConnUi::WlanWpaEap::ConnUi__WlanWpaEap__valueToType(int param_1)
+
+{
+  
+  iVar9 = 0x3300c + 0x30a94;
+  ConnUi__WlanWpaEap__types();
+  local_40 = local_2c[0];
+  if (((byte)local_2c[0][0x10] & 1) == 0) {
+    pDVar8 = local_2c[0] + *(int *)(local_2c[0] + 8) * 4 + 0x14;
+    pDVar3 = (Data *)QListData::detach((int)&local_40);
+    iVar11 = *(int *)(local_40 + 8);
+    pDVar10 = local_40 + iVar11 * 4 + 0x14;
+    pDVar12 = local_40 + *(int *)(local_40 + 0xc) * 4 + 0x14;
+    if (pDVar10 != pDVar12) {
+      if (pDVar10 != (Data *)0x0) {
+        piVar6 = *(int **)pDVar8;
+        *(int **)pDVar10 = piVar6;
+      }
+      pDVar5 = local_40 + iVar11 * 4 + 0x18;
+      iVar11 = 4;
+      if (pDVar12 != pDVar5) {
+        if (-1 < (int)(pDVar12 + (-4 - (int)pDVar10)) * 0x20000000) goto LAB_00030d94;
+        while( true ) {
+          if (pDVar5 != (Data *)0x0) {
+            piVar6 = *(int **)(pDVar8 + iVar11);
+            *(int **)(pDVar10 + iVar11) = piVar6;
+          }
+          pDVar5 = pDVar5 + 4;
+          iVar11 = iVar11 + 4;
+          if (pDVar12 == pDVar5) break;
+LAB_00030d94:
+          if (pDVar5 != (Data *)0x0) {
+            piVar6 = *(int **)(pDVar8 + iVar11);
+            *(int **)(pDVar10 + iVar11) = piVar6;
+          }
+          pDVar5 = pDVar5 + 4;
+          iVar11 = iVar11 + 4;
+        }
+      }
+    }
+    if (iVar11 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_40,pDVar3);
+    }
+  }
+  local_3c = 0;
+  local_38 = local_40 + *(int *)(local_40 + 8) * 4 + 0x14;
+  local_34 = local_40 + *(int *)(local_40 + 0xc) * 4 + 0x14;
+  if (local_38 != local_34) {
+    do {
+      pDVar7 = *(Data **)local_38;
+      *(int *)pDVar7 = *(int *)pDVar7 + 1;
+      local_30 = pDVar7;
+      ConnUi__WlanWpaEap__typeValue(aQStack_50);
+      iVar11 = QVariant::toInt((bool *)aQStack_50);
+      QVariant::~QVariant(aQStack_50);
+      if (iVar11 == in_r2) {
+        *(Data **)param_1 = pDVar7;
+        *(int *)pDVar7 = iVar9 + -1;
+        if (local_40 != (Data *)0x0) {
+          if (iVar9 + -1 == 0) {
+            QList<QString>::QList_QString___free((QList<QString> *)&local_40,local_40);
+          }
+        }
+        goto LAB_00030c34;
+      }
+      local_3c = local_3c + -1;
+      local_3c = local_3c + 1;
+      local_38 = local_38 + 4;
+    } while ((local_3c == 0) && (local_38 != local_34));
+  }
+  if (local_40 != (Data *)0x0) {
+    if (iVar11 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_40,local_40);
+    }
+  }
+  uVar2 = QString::fromAscii_helper("",-1);
+  *param_1 = uVar2;
+LAB_00030c34:
+  if (local_2c[0] != (Data *)0x0) {
+    if (iVar9 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)local_2c,local_2c[0]);
+    }
+  }
+  return param_1;
+}
+
+// ===== 00030e20 ConnUi::WlanWpaEap::cleanProperties(QMap<QString, QVariant>&)
+
+/* ConnUi::WlanWpaEap::cleanProperties(QMap<QString, QVariant>&) */
+
+void __thiscall
+ConnUi::WlanWpaEap::ConnUi__WlanWpaEap__cleanProperties(WlanWpaEap *this,QMap *param_1)
+
+{
+  
+  iVar6 = "EAP_default_type";
+  iVar9 = 0x32c50 + 0x30e50;
+  local_30 = QString("EAP_default_type");
+  if (*(int *)(*(int *)param_1 + 0x34) != 1) {
+    QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+              ((QMap<QString,QVariant> *)param_1);
+  }
+  ppNVar7 = *(Node ***)param_1;
+  pNVar12 = ppNVar7[0xe];
+  if ((int)pNVar12 < 0) {
+    ppNVar8 = ppNVar7;
+LAB_00030e94:
+    local_d8 = auStack_d0;
+    local_90[0] = 0;
+    local_88 = 0x80000000;
+    iVar2 = QMapData::node_create(ppNVar8,(int)local_d8,0x1c);
+    if (iVar2 != 0x1c) {
+      *(Data **)(iVar2 + -0x1c) = local_30;
+    }
+    pQVar10 = (QVariant *)(iVar2 + -0x14);
+    if (pQVar10 != (QVariant *)0x0) {
+      QVariant::QVariant(pQVar10,(QVariant *)local_90);
+    }
+    QVariant::~QVariant((QVariant *)local_90);
+  }
+  else {
+    iVar2 = (int)pNVar12 << 2;
+    ppNVar11 = ppNVar7;
+    iVar4 = iVar2;
+    do {
+      ppNVar8 = *(Node ***)((int)ppNVar11 + iVar4 + 4);
+      ppNVar13 = ppNVar11;
+      if (ppNVar8 != ppNVar7) {
+        do {
+          ppNVar11 = ppNVar8;
+          iVar3 = QString::operator<((QString *)(ppNVar11 + -7),(QString *)&local_30);
+          if (iVar3 == 0) {
+            ppNVar7 = *(Node ***)param_1;
+            ppNVar8 = ppNVar11;
+            ppNVar11 = ppNVar13;
+            break;
+          }
+          ppNVar7 = *(Node ***)param_1;
+          ppNVar8 = *(Node ***)((int)ppNVar11 + iVar4 + 4);
+          ppNVar13 = ppNVar11;
+        } while (ppNVar8 != ppNVar7);
+      }
+      pNVar12 = pNVar12 + -1;
+      *(Node ***)((int)auStack_d0 + iVar2) = ppNVar11;
+      iVar4 = (int)pNVar12 * 4;
+      iVar2 = iVar2 + -4;
+    } while (-1 < (int)pNVar12);
+    if (ppNVar7 == ppNVar8) {
+      ppNVar8 = ppNVar7;
+      goto LAB_00030e94;
+    }
+    iVar2 = QString::operator<((QString *)&local_30,(QString *)(ppNVar8 + -7));
+    if (iVar2 != 0) {
+      ppNVar8 = *(Node ***)param_1;
+      goto LAB_00030e94;
+    }
+    if (*(Node ***)param_1 == ppNVar8) goto LAB_00030e94;
+    pQVar10 = (QVariant *)(ppNVar8 + -5);
+  }
+  local_d8 = auStack_d0;
+  QVariant::toInt((bool *)pQVar10);
+  ConnUi__WlanWpaEap__valueToType((int)local_2c);
+  iVar4 = QString::operator==((QString *)local_2c,*(QString **)@ConnUi::WlanWpaEap::TypeTls);
+  iVar2 = "PEAP_tunneled_eap_type";
+  if (iVar4 != 0) {
+    local_34 = QString("PEAP_tunneled_eap_type");
+    QMap<QString,QVariant>::QMap_QString__QVariant___remove
+              ((QMap<QString,QVariant> *)param_1,(QString *)&local_34);
+    local_38 = QString("EAP_GTC_identity");
+    QMap<QString,QVariant>::QMap_QString__QVariant___remove
+              ((QMap<QString,QVariant> *)param_1,(QString *)&local_38);
+    local_3c = QString("EAP_GTC_passcode");
+    QMap<QString,QVariant>::QMap_QString__QVariant___remove
+              ((QMap<QString,QVariant> *)param_1,(QString *)&local_3c);
+    local_40 = QString("EAP_MSCHAPV2_username");
+    QMap<QString,QVariant>::QMap_QString__QVariant___remove
+              ((QMap<QString,QVariant> *)param_1,(QString *)&local_40);
+    local_44 = QString("EAP_MSCHAPV2_password");
+    QMap<QString,QVariant>::QMap_QString__QVariant___remove
+              ((QMap<QString,QVariant> *)param_1,(QString *)&local_44);
+    local_48 = QString("EAP_MSCHAPV2_password_prompt");
+    QMap<QString,QVariant>::QMap_QString__QVariant___remove
+              ((QMap<QString,QVariant> *)param_1,(QString *)&local_48);
+    goto LAB_000312a8;
+  }
+  local_50 = QString("PEAP_tunneled_eap_type");
+  if (*(int *)(*(int *)param_1 + 0x34) != 1) {
+    QMap<QString,QVariant>::QMap_QString__QVariant___detach_helper
+              ((QMap<QString,QVariant> *)param_1);
+  }
+  ppNVar8 = *(Node ***)param_1;
+  pNVar12 = ppNVar8[0xe];
+  ppNVar7 = ppNVar8;
+  if (-1 < (int)pNVar12) {
+    iVar4 = (int)pNVar12 << 2;
+    ppNVar11 = ppNVar8;
+    iVar3 = iVar4;
+LAB_000312ec:
+    ppNVar13 = ppNVar11;
+    ppNVar11 = *(Node ***)((int)ppNVar13 + iVar3 + 4);
+    ppNVar7 = ppNVar8;
+    if (ppNVar8 != ppNVar11) goto code_r0x00031304;
+    goto LAB_00031320;
+  }
+LAB_00031064:
+  local_a0[0] = 0;
+  local_98 = 0x80000000;
+  iVar4 = QMapData::node_create(ppNVar7,(int)local_d8,0x1c);
+  if (iVar4 != 0x1c) {
+    *(Data **)(iVar4 + -0x1c) = local_50;
+  }
+  pQVar10 = (QVariant *)(iVar4 + -0x14);
+  if (pQVar10 != (QVariant *)0x0) {
+    QVariant::QVariant(pQVar10,(QVariant *)local_a0);
+  }
+  QVariant::~QVariant((QVariant *)local_a0);
+  goto LAB_00031374;
+code_r0x00031304:
+  iVar5 = QString::operator<((QString *)(ppNVar11 + -7),(QString *)&local_50);
+  ppNVar8 = *(Node ***)param_1;
+  ppNVar7 = ppNVar11;
+  if (iVar5 != 0) goto LAB_000312ec;
+LAB_00031320:
+  pNVar12 = pNVar12 + -1;
+  iVar3 = (int)pNVar12 * 4;
+  *(Node ***)((int)local_d8 + iVar4) = ppNVar13;
+  iVar4 = iVar4 + -4;
+  if (-1 < (int)pNVar12) {
+    ppNVar11 = ppNVar13;
+    goto LAB_000312ec;
+  }
+  if (ppNVar8 == ppNVar7) {
+    ppNVar7 = ppNVar8;
+    goto LAB_00031064;
+  }
+  iVar4 = QString::operator<((QString *)&local_50,(QString *)(ppNVar7 + -7));
+  if (iVar4 != 0) {
+    ppNVar7 = *(Node ***)param_1;
+    goto LAB_00031064;
+  }
+  if (*(Node ***)param_1 == ppNVar7) goto LAB_00031064;
+  pQVar10 = (QVariant *)(ppNVar7 + -5);
+LAB_00031374:
+  QVariant::toInt((bool *)pQVar10);
+  ConnUi__WlanWpaEap__valueToMethod((int)&local_4c);
+  iVar4 = QString::operator==((QString *)&local_4c,*(QString **)@ConnUi::WlanWpaEap::MethodEapGtc);
+  if (iVar4 == 0) {
+    if (*(int *)(local_4c + 8) == 0) {
+      local_5c = QString("EAP_GTC_identity");
+      QMap<QString,QVariant>::QMap_QString__QVariant___remove
+                ((QMap<QString,QVariant> *)param_1,(QString *)&local_5c);
+      local_60 = QString("EAP_GTC_passcode");
+      QMap<QString,QVariant>::QMap_QString__QVariant___remove
+                ((QMap<QString,QVariant> *)param_1,(QString *)&local_60);
+      local_64 = QString("EAP_MSCHAPV2_username");
+      QMap<QString,QVariant>::QMap_QString__QVariant___remove
+                ((QMap<QString,QVariant> *)param_1,(QString *)&local_64);
+      local_68 = QString("EAP_MSCHAPV2_password");
+      QMap<QString,QVariant>::QMap_QString__QVariant___remove
+                ((QMap<QString,QVariant> *)param_1,(QString *)&local_68);
+      local_6c = QString("EAP_MSCHAPV2_password_prompt");
+      QMap<QString,QVariant>::QMap_QString__QVariant___remove
+                ((QMap<QString,QVariant> *)param_1,(QString *)&local_6c);
+      local_70 = (Data *)QString::fromAscii_helper((iVar9 + iVar6),-1);
+      QMap<QString,QVariant>::QMap_QString__QVariant___remove
+                ((QMap<QString,QVariant> *)param_1,(QString *)&local_70);
+      local_74 = (Data *)QString::fromAscii_helper((iVar9 + iVar2),-1);
+      QMap<QString,QVariant>::QMap_QString__QVariant___remove
+                ((QMap<QString,QVariant> *)param_1,(QString *)&local_74);
+    }
+    else {
+      local_78 = QString("EAP_GTC_identity");
+      QMap<QString,QVariant>::QMap_QString__QVariant___remove
+                ((QMap<QString,QVariant> *)param_1,(QString *)&local_78);
+      local_7c = QString("EAP_GTC_passcode");
+      QMap<QString,QVariant>::QMap_QString__QVariant___remove
+                ((QMap<QString,QVariant> *)param_1,(QString *)&local_7c);
+    }
+  }
+  else {
+    local_54 = QString("EAP_MSCHAPV2_username");
+    QMap<QString,QVariant>::QMap_QString__QVariant___remove
+              ((QMap<QString,QVariant> *)param_1,(QString *)&local_54);
+    local_58 = QString("EAP_MSCHAPV2_password");
+    QMap<QString,QVariant>::QMap_QString__QVariant___remove
+              ((QMap<QString,QVariant> *)param_1,(QString *)&local_58);
+  }
+LAB_000312a8:
+  return;
+}
+
+// ===== 000317b8 ConnUi::WlanWpaEap::typeValues(QStringList) const
+
+/* ConnUi::WlanWpaEap::typeValues(QStringList) const */
+
+undefined4 *
+ConnUi::WlanWpaEap::ConnUi__WlanWpaEap__typeValues
+          (undefined4 *param_1,undefined4 param_2,undefined4 *param_3)
+
+{
+  
+  piVar8 = *(int **)(0x322c4 + 0x317dc + @QListData::shared_null);
+  *param_1 = piVar8;
+  local_3c = (Data *)*param_3;
+  if (((byte)local_3c[0x10] & 1) == 0) {
+    pDVar6 = local_3c + *(int *)(local_3c + 8) * 4 + 0x14;
+    pDVar3 = (Data *)QListData::detach((int)&local_3c);
+    pDVar7 = local_3c + *(int *)(local_3c + 0xc) * 4 + 0x14;
+    iVar9 = *(int *)(local_3c + 8);
+    pDVar10 = local_3c + iVar9 * 4 + 0x14;
+    if (pDVar10 != pDVar7) {
+      if (pDVar10 != (Data *)0x0) {
+        piVar8 = *(int **)pDVar6;
+        *(int **)pDVar10 = piVar8;
+      }
+      pDVar4 = local_3c + iVar9 * 4 + 0x18;
+      iVar9 = 4;
+      if (pDVar7 != pDVar4) {
+        if (-1 < (int)(pDVar7 + (-4 - (int)pDVar10)) * 0x20000000) goto LAB_00031a44;
+        while( true ) {
+          if (pDVar4 != (Data *)0x0) {
+            piVar8 = *(int **)(pDVar6 + iVar9);
+            *(int **)(pDVar10 + iVar9) = piVar8;
+          }
+          pDVar4 = pDVar4 + 4;
+          iVar9 = iVar9 + 4;
+          if (pDVar7 == pDVar4) break;
+LAB_00031a44:
+          if (pDVar4 != (Data *)0x0) {
+            piVar8 = *(int **)(pDVar6 + iVar9);
+            *(int **)(pDVar10 + iVar9) = piVar8;
+          }
+          pDVar4 = pDVar4 + 4;
+          iVar9 = iVar9 + 4;
+        }
+      }
+    }
+    if (iVar9 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_3c,pDVar3);
+    }
+  }
+  local_38 = 0;
+  local_34 = local_3c + *(int *)(local_3c + 8) * 4 + 0x14;
+  local_30 = local_3c + *(int *)(local_3c + 0xc) * 4 + 0x14;
+  if (local_34 != local_30) {
+    do {
+      local_38 = 0;
+      pDVar5 = *(Data **)local_34;
+      *(int *)pDVar5 = *(int *)pDVar5 + 1;
+      local_2c[0] = pDVar5;
+      ConnUi__WlanWpaEap__typeValue(aQStack_50,param_2,local_2c);
+      if (*(int *)*param_1 == 1) {
+        puVar2 = QListData::append();
+      }
+      else {
+        puVar2 = FUN_0002e3bc(param_1);
+      }
+      this = operator_new(0x10);
+      QVariant::QVariant(this,aQStack_50);
+      *puVar2 = this;
+      QVariant::~QVariant(aQStack_50);
+      local_38 = local_38 + -1;
+      local_38 = local_38 + 1;
+      local_34 = local_34 + 4;
+    } while ((local_38 == 0) && (local_34 != local_30));
+  }
+  if (local_3c != (Data *)0x0) {
+    if (iVar9 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_3c,local_3c);
+    }
+  }
+  return param_1;
+}
+
+// ===== 00031ad0 ConnUi::WlanWpaEap::typeName(QString) const
+
+/* ConnUi::WlanWpaEap::typeName(QString) const */
+
+char * ConnUi::WlanWpaEap::ConnUi__WlanWpaEap__typeName(char *param_1,int param_2,QString *param_3)
+
+{
+  QHash<QString,QString> *this;
+  
+  this = *(QHash<QString,QString> **)(param_2 + 4);
+  iVar7 = 0x31fac + 0x31af4;
+  if (*(int *)(*(_func_void_Node_ptr_void_ptr **)this + 8) != 1) {
+    uVar2 = QHashData::detach_helper2
+                      (*(_func_void_Node_ptr_void_ptr **)this,
+                       *(_func_void_Node_ptr **)(@QHash<QString, QString>::duplicateNode(QHashData::Node*, void*)),
+                       *(int *)(@QHash<QString, QString>::deleteNode2(QHashData::Node*)),0x10);
+    piVar9 = (int *)(*(int *)this + 8);
+    *this = uVar2;
+  }
+  piVar9 = (int *)QHash<QString,QString>::QHash_QString__QString___findNode(this,param_3,&local_50);
+  iVar3 = *piVar9;
+  if (iVar3 == *(int *)this) {
+    if (*(int *)(iVar3 + 0x18) <= *(int *)(iVar3 + 0xc)) {
+      QHashData::rehash(iVar3);
+      piVar9 = (int *)QHash<QString,QString>::QHash_QString__QString___findNode
+                                (this,param_3,&local_50);
+    }
+    iVar3 = @QString::shared_null;
+    piVar8 = *(int **)@QString::shared_null;
+    piVar4 = (int *)QHashData::allocateNode(*(int *)this);
+    if (piVar4 != (int *)0x0) {
+      piVar6 = *(int **)param_3;
+      piVar4[2] = (int)piVar6;
+      piVar4[3] = (int)piVar8;
+    }
+    piVar4[1] = local_50;
+    piVar8 = piVar4 + 3;
+    pDVar5 = *(Data **)(iVar7 + iVar3);
+    *piVar4 = *piVar9;
+    *piVar9 = (int)piVar4;
+    *(int *)pDVar5 = iVar3 + -1;
+  }
+  else {
+    piVar8 = (int *)(iVar3 + 0xc);
+  }
+  local_34 = (Data *)*piVar8;
+  local_3c = QString("%1%2");
+  local_2c = 0x20;
+  QString::arg((QString *)&local_40,(int)&local_3c,(QChar *)&local_34);
+  local_44 = QString("/logical_name");
+  local_30 = 0x20;
+  QString::arg((QString *)&local_38,(int)&local_40,(QChar *)&local_44);
+  MGConfItem::MGConfItem(aMStack_5c,(QString *)&local_38,(QObject *)0x0);
+  MGConfItem::value();
+  QVariant::~QVariant(aQStack_70);
+  if ((local_68 & 0x3fffffff) == 0) {
+    uVar2 = QString::fromAscii_helper("",-1);
+    *param_1 = uVar2;
+  }
+  else {
+    MGConfItem::value();
+    QVariant::toString();
+    QString::toAscii();
+    qtTrId(param_1,local_4c[3]);
+    QVariant::~QVariant(aQStack_80);
+  }
+  MGConfItem::~MGConfItem(aMStack_5c);
+  return param_1;
+}
+
+// ===== 00031efc ConnUi::WlanWpaEap::typeNames(QStringList) const
+
+/* ConnUi::WlanWpaEap::typeNames(QStringList) const */
+
+QList<QString> *
+ConnUi::WlanWpaEap::ConnUi__WlanWpaEap__typeNames
+          (QList<QString> *param_1,undefined4 param_2,undefined4 *param_3)
+
+{
+  
+  piVar16 = *(int **)(0x31b80 + 0x31f20 + @QListData::shared_null);
+  *(int **)param_1 = piVar16;
+  local_48 = (Data *)*param_3;
+  if (((byte)local_48[0x10] & 1) == 0) {
+    pDVar8 = local_48 + *(int *)(local_48 + 8) * 4 + 0x14;
+    pDVar2 = (Data *)QListData::detach((int)&local_48);
+    iVar12 = *(int *)(local_48 + 8);
+    pDVar18 = local_48 + iVar12 * 4 + 0x14;
+    pDVar11 = local_48 + *(int *)(local_48 + 0xc) * 4 + 0x14;
+    if (pDVar18 != pDVar11) {
+      if (pDVar18 != (Data *)0x0) {
+        piVar16 = *(int **)pDVar8;
+        *(int **)pDVar18 = piVar16;
+      }
+      pDVar5 = local_48 + iVar12 * 4 + 0x18;
+      iVar12 = 4;
+      if (pDVar11 != pDVar5) {
+        if (-1 < (int)(pDVar11 + (-4 - (int)pDVar18)) * 0x20000000) goto LAB_00032414;
+        while( true ) {
+          if (pDVar5 != (Data *)0x0) {
+            piVar16 = *(int **)(pDVar8 + iVar12);
+            *(int **)(pDVar18 + iVar12) = piVar16;
+          }
+          pDVar5 = pDVar5 + 4;
+          iVar12 = iVar12 + 4;
+          if (pDVar11 == pDVar5) break;
+LAB_00032414:
+          if (pDVar5 != (Data *)0x0) {
+            piVar16 = *(int **)(pDVar8 + iVar12);
+            *(int **)(pDVar18 + iVar12) = piVar16;
+          }
+          pDVar5 = pDVar5 + 4;
+          iVar12 = iVar12 + 4;
+        }
+      }
+    }
+    if (iVar12 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_48,pDVar2);
+    }
+  }
+  local_44 = 0;
+  local_40 = local_48 + *(int *)(local_48 + 8) * 4 + 0x14;
+  local_3c = local_48 + *(int *)(local_48 + 0xc) * 4 + 0x14;
+  if (local_40 != local_3c) {
+    do {
+      local_44 = 0;
+      pDVar7 = *(Data **)local_40;
+      *(int *)pDVar7 = *(int *)pDVar7 + 1;
+      local_2c[0] = pDVar7;
+      ConnUi__WlanWpaEap__typeName(&local_30,param_2,local_2c);
+      piVar16 = *(int **)param_1;
+      if (*piVar16 == 1) {
+        local_38 = local_30;
+        puVar4 = QListData::append();
+        *puVar4 = local_38;
+      }
+      else {
+        iVar9 = piVar16[2];
+        local_34 = 0x7fffffff;
+        pDVar2 = (Data *)QListData::detach_grow((int *)param_1,(int)&local_34);
+        iVar3 = *(int *)param_1;
+        iVar15 = (iVar9 + 4) * 4 + 4;
+        iVar12 = local_34 * 4;
+        iVar13 = *(int *)(iVar3 + 8) + 4;
+        iVar14 = iVar3 + iVar13 * 4;
+        iVar6 = iVar14 + 4;
+        iVar17 = iVar6 + iVar12;
+        if (iVar6 != iVar17) {
+          if (iVar6 != 0) {
+            piVar10 = (int *)piVar16[iVar9 + 5];
+            *(int **)(iVar14 + 4) = piVar10;
+          }
+          iVar14 = iVar14 + 8;
+          iVar12 = 4;
+          if (iVar17 != iVar14) {
+            if (-1 < ((iVar17 - iVar6) + -4) * 0x20000000) goto LAB_000320ac;
+            while( true ) {
+              if (iVar14 != 0) {
+                piVar10 = *(int **)((int)piVar16 + iVar12 + iVar15);
+                *(int **)(iVar6 + iVar12) = piVar10;
+              }
+              iVar14 = iVar14 + 4;
+              iVar12 = iVar12 + 4;
+              if (iVar17 == iVar14) break;
+LAB_000320ac:
+              if (iVar14 != 0) {
+                piVar10 = *(int **)((int)piVar16 + iVar12 + iVar15);
+                *(int **)(iVar6 + iVar12) = piVar10;
+              }
+              iVar14 = iVar14 + 4;
+              iVar12 = iVar12 + 4;
+            }
+          }
+          iVar3 = *(int *)param_1;
+          iVar12 = local_34 << 2;
+          iVar13 = *(int *)(iVar3 + 8) + 4;
+        }
+        iVar14 = iVar3 + iVar13 * 4 + 4;
+        puVar4 = ((int)piVar16 + iVar12 + iVar15);
+        iVar15 = iVar14 + (local_34 + 1) * 4;
+        iVar12 = iVar3 + *(int *)(iVar3 + 0xc) * 4 + 0x14;
+        if (iVar15 != iVar12) {
+          if (iVar15 != 0) {
+            piVar16 = (int *)*puVar4;
+            *(int **)(iVar14 + (local_34 + 1) * 4) = piVar16;
+          }
+          iVar14 = iVar15 + 4;
+          iVar3 = 4;
+          if (iVar12 != iVar14) {
+            if (-1 < ((iVar12 - iVar15) + -4) * 0x20000000) goto LAB_00032198;
+            while( true ) {
+              if (iVar14 != 0) {
+                piVar16 = *(int **)((int)puVar4 + iVar3);
+                *(int **)(iVar15 + iVar3) = piVar16;
+              }
+              iVar14 = iVar14 + 4;
+              iVar3 = iVar3 + 4;
+              if (iVar12 == iVar14) break;
+LAB_00032198:
+              if (iVar14 != 0) {
+                piVar16 = *(int **)((int)puVar4 + iVar3);
+                *(int **)(iVar15 + iVar3) = piVar16;
+              }
+              iVar14 = iVar14 + 4;
+              iVar3 = iVar3 + 4;
+            }
+          }
+        }
+        if (iVar12 + -1 == 0) {
+          QList<QString>::QList_QString___free(param_1,pDVar2);
+        }
+        iVar12 = *(int *)param_1 + *(int *)(*(int *)param_1 + 8) * 4 + 0x14;
+        if (iVar12 + local_34 * 4 != 0) {
+          *(Data **)(iVar12 + local_34 * 4) = local_30;
+        }
+      }
+      local_44 = local_44 + -1;
+      local_44 = local_44 + 1;
+      local_40 = local_40 + 4;
+    } while ((local_44 == 0) && (local_40 != local_3c));
+  }
+  if (local_48 != (Data *)0x0) {
+    if (iVar12 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_48,local_48);
+    }
+  }
+  return param_1;
+}
+
+// ===== 000324a0 ConnUi::WlanWpaEap::isAutoConnectable(QMap<QString, QVariant> const&)
+
+/* ConnUi::WlanWpaEap::isAutoConnectable(QMap<QString, QVariant> const&) */
+
+undefined4 __thiscall
+ConnUi::WlanWpaEap::ConnUi__WlanWpaEap__isAutoConnectable(WlanWpaEap *this,QMap *param_1)
+
+{
+  
+  iVar2 = @ConnUi::WLANProperties::Security;
+  iVar6 = 0x315e4 + 0x324bc;
+  iVar3 = *(int *)param_1;
+  if ((*(int *)(iVar3 + 0x3c) != 0) && (iVar10 = *(int *)(iVar3 + 0x38), -1 < iVar10)) {
+    iVar11 = iVar10 << 2;
+    iVar8 = iVar3;
+    do {
+      iVar7 = *(int *)(iVar11 + iVar8 + 4);
+      iVar9 = iVar8;
+      if (iVar7 != iVar3) {
+        do {
+          iVar8 = iVar7;
+          iVar3 = QString::operator<((QString *)(iVar8 + -0x1c),*(QString **)(iVar6 + iVar2));
+          if (iVar3 == 0) {
+            iVar3 = *(int *)param_1;
+            iVar7 = iVar8;
+            iVar8 = iVar9;
+            break;
+          }
+          iVar3 = *(int *)param_1;
+          iVar7 = *(int *)(iVar11 + iVar8 + 4);
+          iVar9 = iVar8;
+        } while (iVar7 != iVar3);
+      }
+      iVar10 = iVar10 + -1;
+      iVar11 = iVar10 * 4;
+      if (iVar10 < 0) goto code_r0x00032530;
+      iVar3 = *(int *)param_1;
+    } while( true );
+  }
+LAB_00032570:
+  local_48 = 0x80000000;
+  local_50[0] = 0;
+LAB_00032594:
+  QVariant::toString();
+  QVariant::~QVariant((QVariant *)local_50);
+  iVar2 = QString::operator==((QString *)local_2c,*(QString **)@ConnUi::WLANProperties::SecurityValueNone);
+  if (((iVar2 == 0) &&
+      (iVar2 = QString::operator==((QString *)local_2c,*(QString **)@ConnUi::WLANProperties::SecurityValueWep),
+      iVar2 == 0)) &&
+     ((iVar2 = QString::operator==((QString *)local_2c,*(QString **)@ConnUi::WLANProperties::SecurityValueWpaPsk),
+      iVar2 == 0 &&
+      ((iVar2 = QString::operator==((QString *)local_2c,*(QString **)@ConnUi::WLANProperties::SecurityValueWapiPsk),
+       iVar2 == 0 && (*(int *)(local_2c[0] + 8) != 0)))))) {
+    iVar2 = QString::operator==((QString *)local_2c,*(QString **)@ConnUi::WLANProperties::SecurityValueWpaEap);
+    if (iVar2 == 0) {
+      uVar5 = 0;
+      pDVar4 = local_2c[0];
+      goto LAB_000325cc;
+    }
+    local_30 = QString("PEAP_tunneled_eap_type");
+    iVar2 = *(int *)param_1;
+    if ((*(int *)(iVar2 + 0x3c) != 0) && (iVar3 = *(int *)(iVar2 + 0x38), -1 < iVar3)) {
+      iVar10 = iVar3 << 2;
+      iVar11 = iVar2;
+      do {
+        iVar8 = *(int *)(iVar10 + iVar11 + 4);
+        iVar7 = iVar11;
+        if (iVar8 != iVar2) {
+          do {
+            iVar11 = iVar8;
+            iVar2 = QString::operator<((QString *)(iVar11 + -0x1c),(QString *)&local_30);
+            if (iVar2 == 0) {
+              iVar2 = *(int *)param_1;
+              iVar8 = iVar11;
+              iVar11 = iVar7;
+              break;
+            }
+            iVar2 = *(int *)param_1;
+            iVar8 = *(int *)(iVar10 + iVar11 + 4);
+            iVar7 = iVar11;
+          } while (iVar8 != iVar2);
+        }
+        iVar3 = iVar3 + -1;
+        iVar10 = iVar3 * 4;
+        if (iVar3 < 0) goto code_r0x00032710;
+        iVar2 = *(int *)param_1;
+      } while( true );
+    }
+LAB_000328d0:
+    local_58 = 0x80000000;
+    local_60[0] = 0;
+LAB_00032748:
+    iVar2 = QVariant::toInt((bool *)local_60);
+    QVariant::~QVariant((QVariant *)local_60);
+    if (iVar2 == 0) {
+      local_9c = 1;
+    }
+    else {
+      local_34 = QString::fromAscii_helper("EAP_MSCHAPV2_password_prompt",-1);
+      QMap<QString,QVariant>::QMap_QString__QVariant___operator___QString_const___const(aQStack_70);
+      local_9c = QVariant::toBool();
+      QVariant::~QVariant((QVariant *)aQStack_70);
+      QString::QString__D_QString((QString *)&local_34);
+    }
+    iVar3 = "EAP_TLS_PEAP_client_certificate_file";
+    local_38 = QString("EAP_TLS_PEAP_client_certificate_file");
+    iVar10 = *(int *)param_1;
+    if ((*(int *)(iVar10 + 0x3c) != 0) && (iVar11 = *(int *)(iVar10 + 0x38), -1 < iVar11)) {
+      iVar8 = iVar11 << 2;
+      iVar7 = iVar10;
+      do {
+        iVar9 = *(int *)(iVar8 + iVar7 + 4);
+        iVar12 = iVar7;
+        if (iVar9 != iVar10) {
+          do {
+            iVar7 = iVar9;
+            iVar10 = QString::operator<((QString *)(iVar7 + -0x1c),(QString *)&local_38);
+            if (iVar10 == 0) {
+              iVar10 = *(int *)param_1;
+              iVar9 = iVar7;
+              iVar7 = iVar12;
+              break;
+            }
+            iVar10 = *(int *)param_1;
+            iVar9 = *(int *)(iVar8 + iVar7 + 4);
+            iVar12 = iVar7;
+          } while (iVar9 != iVar10);
+        }
+        iVar11 = iVar11 + -1;
+        iVar8 = iVar11 * 4;
+        if (iVar11 < 0) goto code_r0x00032830;
+        iVar10 = *(int *)param_1;
+      } while( true );
+    }
+LAB_000328f8:
+    local_78 = 0x80000000;
+    local_80[0] = 0;
+LAB_00032868:
+    if ((local_78 & 0x3fffffff) == 0) {
+      bVar13 = false;
+    }
+    else {
+      local_3c = QString::fromAscii_helper((iVar6 + iVar3),-1);
+      QMap<QString,QVariant>::QMap_QString__QVariant___operator___QString_const___const(aQStack_90);
+      QVariant::toString();
+      iVar3 = *(int *)(local_40 + 8);
+      QString::QString__D_QString((QString *)&local_40);
+      QVariant::~QVariant((QVariant *)aQStack_90);
+      bVar13 = iVar3 != 0;
+      QString::QString__D_QString((QString *)&local_3c);
+    }
+    QVariant::~QVariant((QVariant *)local_80);
+    pDVar4 = local_2c[0];
+    if (iVar2 == 0) {
+      uVar5 = 0;
+      goto LAB_000325cc;
+    }
+    if (local_9c != 0) {
+      uVar5 = 0;
+      goto LAB_000325cc;
+    }
+    if (bVar13) {
+      uVar5 = 0;
+      goto LAB_000325cc;
+    }
+  }
+  uVar5 = 1;
+  pDVar4 = local_2c[0];
+LAB_000325cc:
+  return uVar5;
+code_r0x00032530:
+  if (((iVar3 == iVar7) ||
+      (iVar2 = QString::operator<(*(QString **)@ConnUi::WLANProperties::Security,(QString *)(iVar7 + -0x1c)),
+      iVar2 != 0)) || (*(int *)param_1 == iVar7)) goto LAB_00032570;
+  QVariant::QVariant((QVariant *)local_50,(QVariant *)(iVar7 + -0x14));
+  goto LAB_00032594;
+code_r0x00032710:
+  if (((iVar8 == iVar2) ||
+      (iVar2 = QString::operator<((QString *)&local_30,(QString *)(iVar8 + -0x1c)), iVar2 != 0)) ||
+     (*(int *)param_1 == iVar8)) goto LAB_000328d0;
+  QVariant::QVariant((QVariant *)local_60,(QVariant *)(iVar8 + -0x14));
+  goto LAB_00032748;
+code_r0x00032830:
+  if (((iVar10 == iVar9) ||
+      (iVar10 = QString::operator<((QString *)&local_38,(QString *)(iVar9 + -0x1c)), iVar10 != 0))
+     || (*(int *)param_1 == iVar9)) goto LAB_000328f8;
+  QVariant::QVariant((QVariant *)local_80,(QVariant *)(iVar9 + -0x14));
+  goto LAB_00032868;
+}
+
+// ===== 00032a28 QHash<QString, QString>::duplicateNode(QHashData::Node*, void*)
+
+/* QHash<QString, QString>::duplicateNode(QHashData::Node*, void*) */
+
+void QHash<QString,QString>::QHash_QString__QString___duplicateNode(Node *param_1,void *param_2)
+
+{
+  
+  if (param_2 != (void *)0x0) {
+    piVar2 = *(int **)(param_1 + 8);
+    *(int **)((int)param_2 + 8) = piVar2;
+    piVar2 = *(int **)(param_1 + 0xc);
+    *(int **)((int)param_2 + 0xc) = piVar2;
+  }
+  return;
+}
+
+// ===== 00032a7c QMap<QString, QVariant>::operator[](QString const&) const
+
+/* QMap<QString, QVariant>::operator[](QString const&) const */
+
+QString * QMap<QString,QVariant>::QMap_QString__QVariant___operator___QString_const___const
+                    (QString *param_1)
+
+{
+  
+  iVar3 = *in_r1;
+  if (*(int *)(iVar3 + 0x3c) != 0) {
+    iVar2 = *(int *)(iVar3 + 0x38);
+    if (iVar2 < 0) {
+      iVar1 = iVar3;
+    }
+    else {
+      iVar6 = iVar2 << 2;
+      iVar5 = iVar3;
+      do {
+        iVar1 = *(int *)(iVar6 + iVar5 + 4);
+        iVar4 = iVar5;
+        if (iVar1 != iVar3) {
+          do {
+            iVar5 = iVar1;
+            iVar3 = QString::operator<((QString *)(iVar5 + -0x1c),in_r2);
+            if (iVar3 == 0) {
+              iVar3 = *in_r1;
+              iVar1 = iVar5;
+              iVar5 = iVar4;
+              break;
+            }
+            iVar3 = *in_r1;
+            iVar1 = *(int *)(iVar6 + iVar5 + 4);
+            iVar4 = iVar5;
+          } while (iVar1 != iVar3);
+        }
+        iVar2 = iVar2 + -1;
+        iVar6 = iVar2 * 4;
+      } while (-1 < iVar2);
+    }
+    if (((iVar3 != iVar1) &&
+        (iVar3 = QString::operator<(in_r2,(QString *)(iVar1 + -0x1c)), iVar3 == 0)) &&
+       (*in_r1 != iVar1)) {
+      QVariant::QVariant((QVariant *)param_1,(QVariant *)(iVar1 + -0x14));
+      return param_1;
+    }
+  }
+  *param_1 = 0;
+  *(uint *)(param_1 + 8) = *(uint *)(param_1 + 8) & 0xc0000000;
+  param_1[0xb] = (QString)0x80;
+  return param_1;
+}
+
+// ===== 00032b74 QHash<QString, QString>::findNode(QString const&, unsigned int*) const
+
+/* QHash<QString, QString>::findNode(QString const&, unsigned int*) const */
+
+QHash<QString,QString> * __thiscall
+QHash<QString,QString>::QHash_QString__QString___findNode
+          (QHash<QString,QString> *this,QString *param_1,uint *param_2)
+
+{
+  QHash<QString,QString> *pQVar3;
+  
+  uVar1 = qHash(param_1);
+  iVar4 = *(int *)this;
+  pQVar3 = this;
+  if (*(int *)(iVar4 + 0x18) != 0) {
+    __aeabi_uidivmod();
+    pQVar3 = (QHash<QString,QString> *)(*(int *)(iVar4 + 4) + extraout_r1 * 4);
+    iVar2 = *(int *)(*(int *)(iVar4 + 4) + extraout_r1 * 4);
+    if (iVar2 != iVar4) {
+      do {
+        if ((uVar1 == *(uint *)(iVar2 + 4)) &&
+           (iVar4 = QString::operator==(param_1,(QString *)(iVar2 + 8)), iVar4 != 0)) {
+          if (param_2 != (uint *)0x0) {
+            *param_2 = uVar1;
+          }
+          return pQVar3;
+        }
+        pQVar3 = *(QHash<QString,QString> **)pQVar3;
+        iVar2 = *(int *)pQVar3;
+      } while (iVar2 != *(int *)this);
+    }
+  }
+  if (param_2 != (uint *)0x0) {
+    *param_2 = uVar1;
+  }
+  return pQVar3;
+}
+
+// ===== 00032c14 QMap<QString, QVariant>::remove(QString const&)
+
+/* QMap<QString, QVariant>::remove(QString const&) */
+
+int __thiscall
+QMap<QString,QVariant>::QMap_QString__QVariant___remove
+          (QMap<QString,QVariant> *this,QString *param_1)
+
+{
+  
+  if (*(int *)(*(int *)this + 0x34) != 1) {
+    QMap_QString__QVariant___detach_helper(this);
+  }
+  iVar4 = *(int *)this;
+  iVar7 = *(int *)(iVar4 + 0x38);
+  iVar3 = *(int *)(iVar4 + 0x3c);
+  if (-1 < iVar7) {
+    iVar9 = iVar4;
+    piVar5 = aiStack_58 + iVar7;
+    do {
+      iVar6 = *(int *)(iVar7 * 4 + iVar9 + 4);
+      iVar8 = iVar9;
+      if (iVar6 != iVar4) {
+        do {
+          iVar9 = iVar6;
+          iVar4 = QString::operator<((QString *)(iVar9 + -0x1c),param_1);
+          if (iVar4 == 0) {
+            iVar4 = *(int *)this;
+            iVar6 = iVar9;
+            iVar9 = iVar8;
+            break;
+          }
+          iVar4 = *(int *)this;
+          iVar6 = *(int *)(iVar7 * 4 + iVar9 + 4);
+          iVar8 = iVar9;
+        } while (iVar6 != iVar4);
+      }
+      iVar7 = iVar7 + -1;
+      *piVar5 = iVar9;
+      piVar5 = piVar5 + -1;
+    } while (-1 < iVar7);
+    if (iVar4 != iVar6) {
+      this_01 = (QString *)(iVar6 + -0x1c);
+      iVar4 = QString::operator<(param_1,this_01);
+      if (iVar4 == 0) {
+        do {
+          iVar6 = *(int *)(iVar6 + 4);
+          if (*(int *)this == iVar6) {
+            iVar4 = 0;
+          }
+          else {
+            uVar2 = QString::operator<(this_01,(QString *)(iVar6 + -0x1c));
+            iVar4 = 1 - uVar2;
+            if (1 < uVar2) {
+              iVar4 = 0;
+            }
+          }
+          piVar5 = *(int **)this_01;
+          this_00 = (QVariant *)(this_01 + 8);
+          this_01 = (QString *)(iVar6 + -0x1c);
+          QVariant::~QVariant(this_00);
+          QMapData::node_delete
+                    (*(Node ***)this,(int)aiStack_58,(Node *)&Elf32_Ehdr_00000000.e_phoff);
+        } while (iVar4 != 0);
+      }
+    }
+  }
+  return iVar3 - *(int *)(*(int *)this + 0x3c);
+}
+
+// ===== 00032d74 QHash<QString, QString>::deleteNode2(QHashData::Node*)
+
+/* QHash<QString, QString>::deleteNode2(QHashData::Node*) */
+
+void QHash<QString,QString>::QHash_QString__QString___deleteNode2(Node *param_1)
+
+{
+  
+  piVar3 = *(int **)(param_1 + 0xc);
+  piVar3 = *(int **)(param_1 + 8);
+  if (iVar2 + -1 == 0) {
+    QString::free(*(Data **)(param_1 + 8));
+    return;
+  }
+  return;
+}
+
+// ===== 00032dd4 ConnUi::WlanWpaEapPrivate::readTypes()
+
+/* ConnUi::WlanWpaEapPrivate::readTypes() */
+
+void __thiscall
+ConnUi::WlanWpaEapPrivate::ConnUi__WlanWpaEapPrivate__readTypes(WlanWpaEapPrivate *this)
+
+{
+  QList<QString> *local_bc;
+  
+  iVar17 = 0x30cb0 + 0x32df0;
+  local_30 = QString("/system/osso/connectivity/ui/wpaeap/type");
+  MGConfItem::MGConfItem(aMStack_68,(QString *)&local_30,(QObject *)0x0);
+  MGConfItem::listDirs();
+  local_34 = local_38;
+  if (((byte)local_38[0x10] & 1) == 0) {
+    pDVar16 = local_38 + *(int *)(local_38 + 8) * 4 + 0x14;
+    pDVar7 = (Data *)QListData::detach((int)&local_34);
+    iVar11 = *(int *)(local_34 + 8);
+    pDVar28 = local_34 + iVar11 * 4 + 0x14;
+    pDVar27 = local_34 + *(int *)(local_34 + 0xc) * 4 + 0x14;
+    if (pDVar28 != pDVar27) {
+      if (pDVar28 != (Data *)0x0) {
+        piVar12 = *(int **)pDVar16;
+        *(int **)pDVar28 = piVar12;
+      }
+      pDVar14 = local_34 + iVar11 * 4 + 0x18;
+      iVar11 = 4;
+      if (pDVar27 != pDVar14) {
+        if (-1 < (int)(pDVar27 + (-4 - (int)pDVar28)) * 0x20000000) goto LAB_00033818;
+        while( true ) {
+          if (pDVar14 != (Data *)0x0) {
+            piVar12 = *(int **)(pDVar16 + iVar11);
+            *(int **)(pDVar28 + iVar11) = piVar12;
+          }
+          pDVar14 = pDVar14 + 4;
+          iVar11 = iVar11 + 4;
+          if (pDVar27 == pDVar14) break;
+LAB_00033818:
+          if (pDVar14 != (Data *)0x0) {
+            piVar12 = *(int **)(pDVar16 + iVar11);
+            *(int **)(pDVar28 + iVar11) = piVar12;
+          }
+          pDVar14 = pDVar14 + 4;
+          iVar11 = iVar11 + 4;
+        }
+      }
+    }
+    if (iVar11 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_34,pDVar7);
+    }
+  }
+  local_bc = (QList<QString> *)&local_34;
+  if (local_38 != (Data *)0x0) {
+    if (iVar11 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_38,local_38);
+    }
+  }
+  QtPrivate::QStringList_sort(local_bc);
+  local_78 = local_34;
+  if (((byte)local_34[0x10] & 1) == 0) {
+    pDVar16 = local_34 + *(int *)(local_34 + 8) * 4 + 0x14;
+    pDVar7 = (Data *)QListData::detach((int)&local_78);
+    iVar11 = *(int *)(local_78 + 8);
+    pDVar27 = local_78 + iVar11 * 4 + 0x14;
+    pDVar28 = local_78 + *(int *)(local_78 + 0xc) * 4 + 0x14;
+    if (pDVar27 != pDVar28) {
+      if (pDVar27 != (Data *)0x0) {
+        piVar12 = *(int **)pDVar16;
+        *(int **)pDVar27 = piVar12;
+      }
+      pDVar14 = local_78 + iVar11 * 4 + 0x18;
+      iVar11 = 4;
+      if (pDVar28 != pDVar14) {
+        if (-1 < (int)(pDVar28 + (-4 - (int)pDVar27)) * 0x20000000) goto LAB_000336fc;
+        while( true ) {
+          if (pDVar14 != (Data *)0x0) {
+            piVar12 = *(int **)(pDVar16 + iVar11);
+            *(int **)(pDVar27 + iVar11) = piVar12;
+          }
+          pDVar14 = pDVar14 + 4;
+          iVar11 = iVar11 + 4;
+          if (pDVar28 == pDVar14) break;
+LAB_000336fc:
+          if (pDVar14 != (Data *)0x0) {
+            piVar12 = *(int **)(pDVar16 + iVar11);
+            *(int **)(pDVar27 + iVar11) = piVar12;
+          }
+          pDVar14 = pDVar14 + 4;
+          iVar11 = iVar11 + 4;
+        }
+      }
+    }
+    if (iVar11 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_78,pDVar7);
+    }
+  }
+  iVar4 = @QString::shared_null;
+  iVar3 = @QHash<QString, QString>::deleteNode2(QHashData::Node*);
+  iVar2 = @QHash<QString, QString>::duplicateNode(QHashData::Node*, void*);
+  iVar11 = "_";
+  local_74 = 0;
+  local_70 = local_78 + *(int *)(local_78 + 8) * 4 + 0x14;
+  local_6c = local_78 + *(int *)(local_78 + 0xc) * 4 + 0x14;
+  if (local_70 != local_6c) {
+    pcVar25 = "/";
+    do {
+      local_74 = 0;
+      local_3c = *(Data **)local_70;
+      local_44 = (Data *)QString::fromAscii_helper(pcVar25,-1);
+      QString::lastIndexOf((QString *)&local_3c,&local_44,0xffffffff,1);
+      QString::right((int)&local_40);
+      local_48 = (Data *)QString::fromAscii_helper((iVar17 + iVar11),-1);
+      iVar18 = QString::indexOf((QString *)&local_40,&local_48,0,1);
+      local_2c[0] = iVar18 != -1;
+      puVar19 = (undefined1 *)(uint)(byte)local_2c[0];
+      if (iVar18 != -1) {
+        puVar19 = local_2c;
+      }
+      if (puVar19 != (undefined1 *)0x0) {
+        local_4c = (Data *)QString::fromAscii_helper((iVar17 + iVar11),-1);
+        local_50 = 0;
+        QString::section((QString *)&local_54,(QString *)&local_40,&local_4c,0xffffffff,0xffffffff,
+                         &local_50);
+        QString::operator=((QString *)&local_40,(QString *)&local_54);
+      }
+      if (*(int *)(*(_func_void_Node_ptr_void_ptr **)this + 8) != 1) {
+        uVar6 = QHashData::detach_helper2
+                          (*(_func_void_Node_ptr_void_ptr **)this,
+                           *(_func_void_Node_ptr **)(iVar17 + iVar2),*(int *)(iVar17 + iVar3),0x10);
+        piVar12 = (int *)(*(int *)this + 8);
+        *this = uVar6;
+      }
+      piVar12 = (int *)QHash<QString,QString>::QHash_QString__QString___findNode
+                                 ((QHash<QString,QString> *)this,(QString *)&local_40,&local_58);
+      iVar18 = *piVar12;
+      if (iVar18 == *(int *)this) {
+        if (*(int *)(iVar18 + 0x18) <= *(int *)(iVar18 + 0xc)) {
+          QHashData::rehash(iVar18);
+          piVar12 = (int *)QHash<QString,QString>::QHash_QString__QString___findNode
+                                     ((QHash<QString,QString> *)this,(QString *)&local_40,&local_58)
+          ;
+        }
+        uVar5 = local_58;
+        piVar24 = *(int **)(iVar17 + iVar4);
+        piVar8 = (int *)QHashData::allocateNode(*(int *)this);
+        if (piVar8 != (int *)0x0) {
+          piVar8[2] = (int)local_40;
+          piVar8[3] = (int)piVar24;
+        }
+        piVar8[1] = uVar5;
+        this_00 = (QString *)(piVar8 + 3);
+        *piVar8 = *piVar12;
+        *piVar12 = (int)piVar8;
+        pDVar9 = *(Data **)(iVar17 + iVar4);
+        *(int *)pDVar9 = iVar18 + -1;
+      }
+      else {
+        this_00 = (QString *)(iVar18 + 0xc);
+      }
+      QString::operator=(this_00,(QString *)&local_3c);
+      piVar12 = *(int **)(this + 4);
+      if (*piVar12 == 1) {
+        local_5c = local_40;
+        piVar12 = (int *)QListData::append();
+        *piVar12 = (int)local_5c;
+      }
+      else {
+        local_58 = 0x7fffffff;
+        iVar20 = piVar12[2];
+        pDVar7 = (Data *)QListData::detach_grow((int *)(this + 4),(int)&local_58);
+        iVar10 = *(int *)(this + 4);
+        iVar21 = (iVar20 + 4) * 4 + 4;
+        iVar18 = local_58 * 4;
+        iVar23 = *(int *)(iVar10 + 8) + 4;
+        iVar22 = iVar10 + iVar23 * 4;
+        iVar15 = iVar22 + 4;
+        iVar26 = iVar15 + iVar18;
+        if (iVar15 != iVar26) {
+          if (iVar15 != 0) {
+            piVar24 = (int *)piVar12[iVar20 + 5];
+            *(int **)(iVar22 + 4) = piVar24;
+          }
+          iVar22 = iVar22 + 8;
+          iVar18 = 4;
+          if (iVar26 != iVar22) {
+            if (-1 < ((iVar26 - iVar15) + -4) * 0x20000000) goto LAB_0003326c;
+            while( true ) {
+              if (iVar22 != 0) {
+                piVar24 = *(int **)((int)piVar12 + iVar18 + iVar21);
+                *(int **)(iVar15 + iVar18) = piVar24;
+              }
+              iVar22 = iVar22 + 4;
+              iVar18 = iVar18 + 4;
+              if (iVar26 == iVar22) break;
+LAB_0003326c:
+              if (iVar22 != 0) {
+                piVar24 = *(int **)((int)piVar12 + iVar18 + iVar21);
+                *(int **)(iVar15 + iVar18) = piVar24;
+              }
+              iVar22 = iVar22 + 4;
+              iVar18 = iVar18 + 4;
+            }
+          }
+          iVar10 = *(int *)(this + 4);
+          iVar18 = local_58 << 2;
+          iVar23 = *(int *)(iVar10 + 8) + 4;
+        }
+        iVar22 = iVar10 + iVar23 * 4 + 4;
+        puVar13 = ((int)piVar12 + iVar18 + iVar21);
+        iVar21 = iVar22 + (local_58 + 1) * 4;
+        iVar18 = iVar10 + *(int *)(iVar10 + 0xc) * 4 + 0x14;
+        if (iVar21 != iVar18) {
+          if (iVar21 != 0) {
+            piVar12 = (int *)*puVar13;
+            *(int **)(iVar22 + (local_58 + 1) * 4) = piVar12;
+          }
+          iVar22 = iVar21 + 4;
+          iVar10 = 4;
+          if (iVar18 != iVar22) {
+            if (-1 < ((iVar18 - iVar21) + -4) * 0x20000000) goto LAB_00033358;
+            while( true ) {
+              if (iVar22 != 0) {
+                piVar12 = *(int **)((int)puVar13 + iVar10);
+                *(int **)(iVar21 + iVar10) = piVar12;
+              }
+              iVar22 = iVar22 + 4;
+              iVar10 = iVar10 + 4;
+              if (iVar18 == iVar22) break;
+LAB_00033358:
+              if (iVar22 != 0) {
+                piVar12 = *(int **)((int)puVar13 + iVar10);
+                *(int **)(iVar21 + iVar10) = piVar12;
+              }
+              iVar22 = iVar22 + 4;
+              iVar10 = iVar10 + 4;
+            }
+          }
+        }
+        if (iVar18 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)(this + 4),pDVar7);
+        }
+        iVar18 = *(int *)(this + 4) + *(int *)(*(int *)(this + 4) + 8) * 4 + 0x14;
+        if (iVar18 + local_58 * 4 != 0) {
+          *(Data **)(iVar18 + local_58 * 4) = local_40;
+        }
+      }
+      local_74 = local_74 + -1;
+      local_74 = local_74 + 1;
+      local_70 = local_70 + 4;
+    } while ((local_74 == 0) && (local_70 != local_6c));
+  }
+  if (local_78 != (Data *)0x0) {
+    if (iVar17 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)&local_78,local_78);
+    }
+  }
+  if (local_34 != (Data *)0x0) {
+    if (iVar17 + -1 == 0) {
+      QList<QString>::QList_QString___free(local_bc,local_34);
+    }
+  }
+  MGConfItem::~MGConfItem(aMStack_68);
+  return;
+}
+

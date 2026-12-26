@@ -1,0 +1,141 @@
+// ===== 00048af4 ConnUi::ValueKeyMapperIf::~ValueKeyMapperIf()
+
+/* ConnUi::ValueKeyMapperIf::~ValueKeyMapperIf() */
+
+void __thiscall
+ConnUi::ValueKeyMapperIf::ConnUi__ValueKeyMapperIf__D_ValueKeyMapperIf(ValueKeyMapperIf *this)
+
+{
+  *(int *)this = *(int *)(0x1af9c + 0x48b04 + @vtable for ConnUi::ValueKeyMapperIf) + 8;
+  return;
+}
+
+// ===== 00048b28 ConnUi::ValueKeyMapperIf::~ValueKeyMapperIf()
+
+/* ConnUi::ValueKeyMapperIf::~ValueKeyMapperIf() */
+
+ValueKeyMapperIf * __thiscall
+ConnUi::ValueKeyMapperIf::ConnUi__ValueKeyMapperIf__D_ValueKeyMapperIf(ValueKeyMapperIf *this)
+
+{
+  *(int *)this = *(int *)(0x1af64 + 0x48b3c + @vtable for ConnUi::ValueKeyMapperIf) + 8;
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00048b60 QList<QString>::append(QString const&)
+
+/* QList<QString>::append(QString const&) */
+
+void __thiscall QList<QString>::QList_QString___append(QList<QString> *this,QString *param_1)
+
+{
+  
+  piVar7 = *(int **)this;
+  if (*piVar7 == 1) {
+    local_24 = *(int **)param_1;
+    puVar5 = QListData::append();
+    *puVar5 = local_24;
+  }
+  else {
+    local_28 = 0x7fffffff;
+    iVar10 = piVar7[2];
+    piVar2 = (int *)QListData::detach_grow((int *)this,(int)&local_28);
+    iVar8 = *(int *)this;
+    piVar7 = piVar7 + iVar10 + 5;
+    iVar10 = local_28 * 4;
+    iVar11 = *(int *)(iVar8 + 8) + 4;
+    iVar3 = iVar8 + iVar11 * 4;
+    piVar4 = (int *)(iVar3 + 4);
+    piVar14 = piVar4 + local_28;
+    if (piVar4 != piVar14) {
+      if (piVar4 != (int *)0x0) {
+        piVar12 = (int *)*piVar7;
+        *piVar4 = (int)piVar12;
+      }
+      piVar12 = (int *)(iVar3 + 8);
+      iVar10 = 4;
+      if (piVar14 != piVar12) {
+        if (-1 < ((int)piVar14 + (-4 - (int)piVar4)) * 0x20000000) goto LAB_00048c24;
+        while( true ) {
+          if (piVar12 != (int *)0x0) {
+            piVar15 = *(int **)((int)piVar7 + iVar10);
+            *(int **)((int)piVar4 + iVar10) = piVar15;
+          }
+          piVar12 = piVar12 + 1;
+          iVar10 = iVar10 + 4;
+          if (piVar14 == piVar12) break;
+LAB_00048c24:
+          if (piVar12 != (int *)0x0) {
+            piVar15 = *(int **)((int)piVar7 + iVar10);
+            *(int **)((int)piVar4 + iVar10) = piVar15;
+          }
+          piVar12 = piVar12 + 1;
+          iVar10 = iVar10 + 4;
+        }
+      }
+      iVar8 = *(int *)this;
+      iVar10 = local_28 << 2;
+      iVar11 = *(int *)(iVar8 + 8) + 4;
+    }
+    iVar3 = iVar8 + iVar11 * 4 + local_28 * 4;
+    puVar5 = (iVar3 + 8);
+    puVar13 = (iVar8 + *(int *)(iVar8 + 0xc) * 4 + 0x14);
+    if (puVar5 != puVar13) {
+      puVar9 = ((int)piVar7 + iVar10);
+      if (puVar5 != 0x0) {
+        piVar7 = (int *)*puVar9;
+        *puVar5 = piVar7;
+      }
+      puVar6 = (iVar3 + 0xc);
+      iVar10 = 4;
+      if (puVar13 != puVar6) {
+        if (-1 < ((int)puVar13 + (-4 - (int)puVar5)) * 0x20000000) goto LAB_00048d0c;
+        while( true ) {
+          if (puVar6 != 0x0) {
+            piVar7 = *(int **)((int)puVar9 + iVar10);
+            *(int **)((int)puVar5 + iVar10) = piVar7;
+          }
+          puVar6 = puVar6 + 1;
+          iVar10 = iVar10 + 4;
+          if (puVar13 == puVar6) break;
+LAB_00048d0c:
+          if (puVar6 != 0x0) {
+            piVar7 = *(int **)((int)puVar9 + iVar10);
+            *(int **)((int)puVar5 + iVar10) = piVar7;
+          }
+          puVar6 = puVar6 + 1;
+          iVar10 = iVar10 + 4;
+        }
+      }
+    }
+    if (iVar10 + -1 == 0) {
+      piVar4 = piVar2 + piVar2[2] + 5;
+      piVar7 = piVar2 + piVar2[3] + 5;
+      if (piVar4 != piVar7) {
+        piVar14 = (int *)piVar7[-1];
+        piVar14 = piVar7 + -1;
+        if (piVar4 != piVar14) {
+          if (-1 < ((int)piVar7 + (-4 - (int)piVar4)) * 0x20000000) goto LAB_00048e14;
+          piVar14 = (int *)piVar7[-2];
+          piVar14 = piVar7;
+          while (piVar14 = piVar14 + -2, piVar4 != piVar14) {
+LAB_00048e14:
+            piVar7 = (int *)piVar14[-1];
+            piVar7 = (int *)piVar14[-2];
+          }
+        }
+      }
+      if (*piVar2 == 0) {
+        qFree(piVar2);
+      }
+    }
+    iVar10 = *(int *)this + *(int *)(*(int *)this + 8) * 4 + 0x14;
+    if (iVar10 + local_28 * 4 != 0) {
+      piVar7 = *(int **)param_1;
+      *(int **)(iVar10 + local_28 * 4) = piVar7;
+    }
+  }
+  return;
+}
+

@@ -7,7 +7,7 @@
 #include <MList>
 #include <QModelIndex>
 #include <QString>
-#include "bluetoothdevicecontentitem.h"
+#include "bluetoothdevicelist_p.h"
 
 class MListItem;
 class MWidget;
@@ -19,6 +19,23 @@ namespace ConnUi {
 class BluetoothDevice;
 class BluetoothDeviceListPrivate;
 class BluetoothDeviceModel;
+
+class BluetoothDeviceListCellCreator : public MAbstractCellCreator<BluetoothDeviceContentItem>    // sizeof 0x1c
+{
+
+public:
+    BluetoothDeviceListCellCreator(QItemSelectionModel *, BluetoothDeviceListPrivate *);
+    virtual ~BluetoothDeviceListCellCreator();
+    virtual MWidget *createCell(const QModelIndex &, MWidgetRecycler &) const;
+    virtual void updateCell(const QModelIndex &, MWidget *) const;    // ?
+
+public:
+    void createContentItem(MWidgetRecycler &, const QString &) const;    // ?
+    void updateContentItemMode(const QModelIndex &, MListItem *) const;    // ?
+
+private:
+    // members: see notes
+};
 
 class BluetoothDeviceList : public MList    // sizeof 0x20
 {
@@ -41,23 +58,6 @@ public:
     void selectedBluetoothDevice() const;    // ?
     void setImmediateSelectionEnabled(bool);
     bool immediateSelectionEnabled() const;
-
-private:
-    // members: see notes
-};
-
-class BluetoothDeviceListCellCreator : public MAbstractCellCreator<BluetoothDeviceContentItem>    // sizeof 0x1c
-{
-
-public:
-    BluetoothDeviceListCellCreator(QItemSelectionModel *, BluetoothDeviceListPrivate *);
-    virtual ~BluetoothDeviceListCellCreator();
-    virtual MWidget *createCell(const QModelIndex &, MWidgetRecycler &) const;
-    virtual void updateCell(const QModelIndex &, MWidget *) const;    // ?
-
-public:
-    void createContentItem(MWidgetRecycler &, const QString &) const;    // ?
-    void updateContentItemMode(const QModelIndex &, MListItem *) const;    // ?
 
 private:
     // members: see notes

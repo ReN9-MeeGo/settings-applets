@@ -1,0 +1,453 @@
+// ===== 00049c68 ConnUi::EapGtcResponseSheet::connectionName() const
+
+/* ConnUi::EapGtcResponseSheet::connectionName() const */
+
+void ConnUi::EapGtcResponseSheet::ConnUi__EapGtcResponseSheet__connectionName(void)
+
+{
+  
+  piVar2 = *(int **)(*(int *)(in_r1 + 0x20) + 0x14);
+  *in_r0 = piVar2;
+  return;
+}
+
+// ===== 00049c9c ConnUi::EapGtcResponseSheetPrivate::metaObject() const
+
+/* ConnUi::EapGtcResponseSheetPrivate::metaObject() const */
+
+int __thiscall
+ConnUi::EapGtcResponseSheetPrivate::ConnUi__EapGtcResponseSheetPrivate__metaObject
+          (EapGtcResponseSheetPrivate *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x19dec + 0x49cb4 + @ConnUi::EapGtcResponseSheetPrivate::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 00049cdc ConnUi::EapGtcResponseSheetPrivate::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::EapGtcResponseSheetPrivate::qt_metacall(QMetaObject::Call, int, void**) */
+
+void ConnUi::EapGtcResponseSheetPrivate::ConnUi__EapGtcResponseSheetPrivate__qt_metacall(void)
+
+{
+  QObject::qt_metacall();
+  return;
+}
+
+// ===== 00049cf0 ConnUi::EapGtcResponseSheetPrivate::qt_metacast(char const*)
+
+/* ConnUi::EapGtcResponseSheetPrivate::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::EapGtcResponseSheetPrivate::ConnUi__EapGtcResponseSheetPrivate__qt_metacast
+          (EapGtcResponseSheetPrivate *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x19d98 + 0x49d08 + "ConnUi::EapGtcResponseSheetPrivate"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00064178)(this,param_1);
+  return;
+}
+
+// ===== 00049d3c ConnUi::EapGtcResponseSheetPrivate::EapGtcResponseSheetPrivate(ConnUi::EapGtcResponseSheet*)
+
+/* ConnUi::EapGtcResponseSheetPrivate::EapGtcResponseSheetPrivate(ConnUi::EapGtcResponseSheet*) */
+
+EapGtcResponseSheetPrivate * __thiscall
+ConnUi::EapGtcResponseSheetPrivate::ConnUi__EapGtcResponseSheetPrivate__EapGtcResponseSheetPrivate
+          (EapGtcResponseSheetPrivate *this,EapGtcResponseSheet *param_1)
+
+{
+  
+  iVar4 = 0x19d40;
+  QObject::QObject((QObject *)this,(QObject *)param_1);
+  iVar3 = @vtable for ConnUi::EapGtcResponseSheetPrivate;
+  iVar2 = @QString::shared_null;
+  *(this + 8) = 0;
+  piVar5 = *(int **)(iVar4 + 0x49d60 + iVar2);
+  iVar4 = *(int *)(iVar4 + 0x49d60 + iVar3);
+  *(int **)(this + 0x10) = piVar5;
+  *(int *)this = iVar4 + 8;
+  *(int **)(this + 0x14) = piVar5;
+  *(EapGtcResponseSheet **)(this + 0x18) = param_1;
+  return this;
+}
+
+// ===== 00049dc0 ConnUi::EapGtcResponseSheetPrivate::EapGtcResponseSheetPrivate(ConnUi::EapGtcResponseSheet*)
+
+/* ConnUi::EapGtcResponseSheetPrivate::EapGtcResponseSheetPrivate(ConnUi::EapGtcResponseSheet*) */
+
+EapGtcResponseSheetPrivate * __thiscall
+ConnUi::EapGtcResponseSheetPrivate::ConnUi__EapGtcResponseSheetPrivate__EapGtcResponseSheetPrivate
+          (EapGtcResponseSheetPrivate *this,EapGtcResponseSheet *param_1)
+
+{
+  
+  iVar4 = 0x19cbc;
+  QObject::QObject((QObject *)this,(QObject *)param_1);
+  iVar3 = @vtable for ConnUi::EapGtcResponseSheetPrivate;
+  iVar2 = @QString::shared_null;
+  *(this + 8) = 0;
+  piVar5 = *(int **)(iVar4 + 0x49de4 + iVar2);
+  iVar4 = *(int *)(iVar4 + 0x49de4 + iVar3);
+  *(int **)(this + 0x10) = piVar5;
+  *(int *)this = iVar4 + 8;
+  *(int **)(this + 0x14) = piVar5;
+  *(EapGtcResponseSheet **)(this + 0x18) = param_1;
+  return this;
+}
+
+// ===== 00049e44 ConnUi::EapGtcResponseSheet::setConnectionName(QString const&)
+
+/* ConnUi::EapGtcResponseSheet::setConnectionName(QString const&) */
+
+void __thiscall
+ConnUi::EapGtcResponseSheet::ConnUi__EapGtcResponseSheet__setConnectionName
+          (EapGtcResponseSheet *this,QString *param_1)
+
+{
+  
+  iVar1 = *(int *)(this + 0x20);
+  QString::operator=((QString *)(iVar1 + 0x14),param_1);
+  ConnUi::ConnectionListItem::setLabel(*(QString **)(iVar1 + 0xc));
+  return;
+}
+
+// ===== 00049e6c ConnUi::EapGtcResponseSheet::response() const
+
+/* ConnUi::EapGtcResponseSheet::response() const */
+
+EapGtcResponseSheet * __thiscall
+ConnUi::EapGtcResponseSheet::ConnUi__EapGtcResponseSheet__response(EapGtcResponseSheet *this)
+
+{
+  MTextEdit::text();
+  return this;
+}
+
+// ===== 00049e8c non-virtual thunk to ConnUi::EapGtcResponseSheet::~EapGtcResponseSheet()
+
+/* non-virtual thunk to ConnUi::EapGtcResponseSheet::~EapGtcResponseSheet() */
+
+void __thiscall
+ConnUi::EapGtcResponseSheet::non_virtual_thunk_to_ConnUi__EapGtcResponseSheet__D_EapGtcResponseSheet
+          (EapGtcResponseSheet *this)
+
+{
+  ConnUi__EapGtcResponseSheet__D_EapGtcResponseSheet(this + -0x10);
+  return;
+}
+
+// ===== 00049e94 non-virtual thunk to ConnUi::EapGtcResponseSheet::~EapGtcResponseSheet()
+
+/* non-virtual thunk to ConnUi::EapGtcResponseSheet::~EapGtcResponseSheet() */
+
+void __thiscall
+ConnUi::EapGtcResponseSheet::non_virtual_thunk_to_ConnUi__EapGtcResponseSheet__D_EapGtcResponseSheet
+          (EapGtcResponseSheet *this)
+
+{
+  ConnUi__EapGtcResponseSheet__D_EapGtcResponseSheet(this + -8);
+  return;
+}
+
+// ===== 00049e9c ConnUi::EapGtcResponseSheet::~EapGtcResponseSheet()
+
+/* ConnUi::EapGtcResponseSheet::~EapGtcResponseSheet() */
+
+EapGtcResponseSheet * __thiscall
+ConnUi::EapGtcResponseSheet::ConnUi__EapGtcResponseSheet__D_EapGtcResponseSheet
+          (EapGtcResponseSheet *this)
+
+{
+  
+  iVar1 = *(int *)(0x19bec + 0x49eb4 + @vtable for ConnUi::EapGtcResponseSheet);
+  *(int *)(this + 0x10) = iVar1 + 0x1d8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x13c;
+  ConnUi::SimpleSheet::~SimpleSheet((SimpleSheet *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 00049eec non-virtual thunk to ConnUi::EapGtcResponseSheet::~EapGtcResponseSheet()
+
+/* non-virtual thunk to ConnUi::EapGtcResponseSheet::~EapGtcResponseSheet() */
+
+void __thiscall
+ConnUi::EapGtcResponseSheet::non_virtual_thunk_to_ConnUi__EapGtcResponseSheet__D_EapGtcResponseSheet
+          (EapGtcResponseSheet *this)
+
+{
+  ConnUi__EapGtcResponseSheet__D_EapGtcResponseSheet(this + -0x10);
+  return;
+}
+
+// ===== 00049ef4 non-virtual thunk to ConnUi::EapGtcResponseSheet::~EapGtcResponseSheet()
+
+/* non-virtual thunk to ConnUi::EapGtcResponseSheet::~EapGtcResponseSheet() */
+
+void __thiscall
+ConnUi::EapGtcResponseSheet::non_virtual_thunk_to_ConnUi__EapGtcResponseSheet__D_EapGtcResponseSheet
+          (EapGtcResponseSheet *this)
+
+{
+  ConnUi__EapGtcResponseSheet__D_EapGtcResponseSheet(this + -8);
+  return;
+}
+
+// ===== 00049efc ConnUi::EapGtcResponseSheet::~EapGtcResponseSheet()
+
+/* ConnUi::EapGtcResponseSheet::~EapGtcResponseSheet() */
+
+EapGtcResponseSheet * __thiscall
+ConnUi::EapGtcResponseSheet::ConnUi__EapGtcResponseSheet__D_EapGtcResponseSheet
+          (EapGtcResponseSheet *this)
+
+{
+  
+  iVar1 = *(int *)(0x19b8c + 0x49f14 + @vtable for ConnUi::EapGtcResponseSheet);
+  *(int *)(this + 0x10) = iVar1 + 0x1d8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x13c;
+  ConnUi::SimpleSheet::~SimpleSheet((SimpleSheet *)this);
+  return this;
+}
+
+// ===== 00049f44 ConnUi::EapGtcResponseSheet::~EapGtcResponseSheet()
+
+/* ConnUi::EapGtcResponseSheet::~EapGtcResponseSheet() */
+
+EapGtcResponseSheet * __thiscall
+ConnUi::EapGtcResponseSheet::ConnUi__EapGtcResponseSheet__D_EapGtcResponseSheet
+          (EapGtcResponseSheet *this)
+
+{
+  
+  iVar1 = *(int *)(0x19b44 + 0x49f5c + @vtable for ConnUi::EapGtcResponseSheet);
+  *(int *)(this + 0x10) = iVar1 + 0x1d8;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x13c;
+  ConnUi::SimpleSheet::~SimpleSheet((SimpleSheet *)this);
+  return this;
+}
+
+// ===== 00049f8c ConnUi::EapGtcResponseSheetPrivate::createContent()
+
+/* ConnUi::EapGtcResponseSheetPrivate::createContent() */
+
+void __thiscall
+ConnUi::EapGtcResponseSheetPrivate::ConnUi__EapGtcResponseSheetPrivate__createContent
+          (EapGtcResponseSheetPrivate *this)
+
+{
+  
+  pQVar13 = *(QGraphicsWidget **)(this + 0x18);
+  iVar9 = 0x19aec + 0x49fb4;
+  this_00 = operator_new(0x1c);
+  MWidget::MWidget(this_00,(QGraphicsItem *)0x0);
+  this_01 = operator_new(0xc);
+  MLayout::MLayout(this_01,(QGraphicsLayoutItem *)0x0);
+  (**(code **)(*(int *)this_01 + 0x38))@dynamic_63968,@dynamic_63968,@dynamic_63968,@dynamic_63968,this_01
+  ;
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this_00);
+  pMVar2 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar2,this_01,2);
+  (**(code **)(*(int *)pMVar2 + 0x1c))@dynamic_63968,pMVar2;
+  local_2c[0] = QString("ImageCellSecurity");
+  this_02 = operator_new(0x20);
+  ConnUi::ConnectionListItem::ConnectionListItem(this_02,(QString *)local_2c,(QGraphicsItem *)0x0);
+  *(ConnectionListItem **)(this + 0xc) = this_02;
+  pQVar10 = *(QString **)(this + 0xc);
+  local_30 = QString("icon-m-common-wlan");
+  ConnUi::ConnectionListItem::setTypeImageName(pQVar10);
+  ConnUi::ConnectionListItem::setLabel(*(QString **)(this + 0xc));
+  pQVar10 = *(QString **)(this + 0xc);
+  local_34 = QString("icon-s-wlan-wpa");
+  ConnUi::ConnectionListItem::setSecurityImageName(pQVar10);
+  local_38 = 0;
+  QGraphicsItem::setAcceptedMouseButtons(*(int *)(this + 0xc) + 8);
+  iVar8 = *(int *)(this + 0xc);
+  if (iVar8 != 0) {
+    iVar8 = iVar8 + 0x10;
+  }
+  (**(code **)(*(int *)pMVar2 + 0x34))(pMVar2,iVar8);
+  pMVar3 = operator_new(0x1c);
+  MWidget::MWidget(pMVar3,(QGraphicsItem *)0x0);
+  pQVar4 = operator_new(8);
+  QGraphicsLinearLayout::QGraphicsLinearLayout(pQVar4,2,0);
+  QGraphicsLayout::setContentsMargins(@dynamic_63968,@dynamic_63968,@dynamic_63968,@dynamic_63968);
+  QGraphicsLinearLayout::setSpacing(@dynamic_63968);
+  QGraphicsWidget::setLayout((QGraphicsLayout *)pMVar3);
+  qtTrId(&local_3c,"qtn_conn_response_title");
+  pDVar5 = operator_new(0x20);
+  ConnUi::DividerHeader::DividerHeader(pDVar5,&local_3c,0);
+  QGraphicsLinearLayout::insertItem((int)pQVar4,(QGraphicsLayoutItem *)0xffffffff);
+  this_03 = operator_new(0x1c);
+  MLabel::MLabel(this_03,(QString *)(this + 0x10),(QGraphicsItem *)0x0);
+  local_40 = QString("CommonBodyText");
+  MWidgetController::setStyleName((QString *)this_03);
+  MLabel::setWordWrap(SUB41(this_03,0));
+  QGraphicsLinearLayout::insertItem((int)pQVar4,(QGraphicsLayoutItem *)0xffffffff);
+  if (pMVar3 == (MWidget *)0x0) {
+    pMVar3 = (MWidget *)0x0;
+  }
+  else {
+    pMVar3 = pMVar3 + 0x10;
+  }
+  (**(code **)(*(int *)pMVar2 + 0x34))(pMVar2,pMVar3);
+  pMVar6 = operator_new(0x1c);
+  MWidgetController::MWidgetController(pMVar6,(QGraphicsItem *)0x0);
+  local_44 = QString("CommonLargeSpacer");
+  MWidgetController::setStyleName((QString *)pMVar6);
+  if (pMVar6 == (MWidgetController *)0x0) {
+    pMVar6 = (MWidgetController *)0x0;
+  }
+  else {
+    pMVar6 = pMVar6 + 0x10;
+  }
+  (**(code **)(*(int *)pMVar2 + 0x34))(pMVar2,pMVar6);
+  local_48 = *(Data **)@QString::shared_null;
+  pMVar7 = operator_new(0x1c);
+  MTextEdit::MTextEdit(pMVar7,0,&local_48,0);
+  *(MTextEdit **)(this + 8) = pMVar7;
+  pQVar10 = *(QString **)(this + 8);
+  local_4c = QString("CommonSingleInputFieldLabeled");
+  MWidgetController::setStyleName(pQVar10);
+  piVar11 = *(int **)(this + 8);
+  pcVar12 = *(code **)(*piVar11 + 0xac);
+  local_50 = QString("ResponseEdit");
+  (*pcVar12)(piVar11);
+  MTextEdit::setInputMethodCorrectionEnabled(SUB41(*(this + 8),0));
+  MTextEdit::setInputMethodPredictionEnabled(SUB41(*(this + 8),0));
+  MTextEdit::setInputMethodAutoCapitalizationEnabled(SUB41(*(this + 8),0));
+  pQVar10 = *(QString **)(this + 8);
+  qtTrId(&local_54,"qtn_conn_response");
+  MTextEdit::setPrompt(pQVar10);
+  iVar9 = *(int *)(this + 8);
+  if (iVar9 != 0) {
+    iVar9 = iVar9 + 0x10;
+  }
+  (**(code **)(*(int *)pMVar2 + 0x34))(pMVar2,iVar9);
+  this_04 = operator_new(0x20);
+  ConnUi::DialogHelperWidget::DialogHelperWidget(this_04,this_00,(QGraphicsItem *)0x0);
+  ConnUi::SimpleSheet::setContent(pQVar13);
+  return;
+}
+
+// ===== 0004a540 ConnUi::EapGtcResponseSheet::EapGtcResponseSheet(QString const&)
+
+/* ConnUi::EapGtcResponseSheet::EapGtcResponseSheet(QString const&) */
+
+EapGtcResponseSheet * __thiscall
+ConnUi::EapGtcResponseSheet::ConnUi__EapGtcResponseSheet__EapGtcResponseSheet
+          (EapGtcResponseSheet *this,QString *param_1)
+
+{
+  
+  iVar2 = 0x19538;
+  ConnUi::SimpleSheet::SimpleSheet((SimpleSheet *)this);
+  iVar2 = iVar2 + 0x4a568;
+  iVar3 = *(int *)@vtable for ConnUi::EapGtcResponseSheet;
+  *(int *)(this + 0x10) = iVar3 + 0x1d8;
+  *(int *)(this + 8) = iVar3 + 0x13c;
+  *(int *)this = iVar3 + 8;
+  this_00 = operator_new(0x1c);
+  EapGtcResponseSheetPrivate::ConnUi__EapGtcResponseSheetPrivate__EapGtcResponseSheetPrivate
+            (this_00,this);
+  iVar3 = "Inverted";
+  *(EapGtcResponseSheetPrivate **)(this + 0x20) = this_00;
+  local_24 = (Data *)QString::fromAscii_helper((iVar2 + iVar3),-1);
+  MWidgetController::setStyleName((QString *)this);
+  qtTrId(&local_28,"qtn_conn_connect");
+  ConnUi::SimpleSheet::setAcceptLabel((QString *)this);
+  qtTrId(&local_2c,"qtn_comm_cancel");
+  ConnUi::SimpleSheet::setRejectLabel((QString *)this);
+  qtTrId(&local_30,"qtn_conn_sic_title");
+  ConnUi::SimpleSheet::setTitle((QString *)this);
+  QString::operator=((QString *)(this_00 + 0x10),param_1);
+  EapGtcResponseSheetPrivate::ConnUi__EapGtcResponseSheetPrivate__createContent(this_00);
+  return this;
+}
+
+// ===== 0004a6fc ConnUi::EapGtcResponseSheet::EapGtcResponseSheet(QString const&)
+
+/* ConnUi::EapGtcResponseSheet::EapGtcResponseSheet(QString const&) */
+
+EapGtcResponseSheet * __thiscall
+ConnUi::EapGtcResponseSheet::ConnUi__EapGtcResponseSheet__EapGtcResponseSheet
+          (EapGtcResponseSheet *this,QString *param_1)
+
+{
+  
+  iVar2 = 0x1937c;
+  ConnUi::SimpleSheet::SimpleSheet((SimpleSheet *)this);
+  iVar2 = iVar2 + 0x4a724;
+  iVar3 = *(int *)@vtable for ConnUi::EapGtcResponseSheet;
+  *(int *)(this + 0x10) = iVar3 + 0x1d8;
+  *(int *)(this + 8) = iVar3 + 0x13c;
+  *(int *)this = iVar3 + 8;
+  this_00 = operator_new(0x1c);
+  EapGtcResponseSheetPrivate::ConnUi__EapGtcResponseSheetPrivate__EapGtcResponseSheetPrivate
+            (this_00,this);
+  iVar3 = "Inverted";
+  *(EapGtcResponseSheetPrivate **)(this + 0x20) = this_00;
+  local_24 = (Data *)QString::fromAscii_helper((iVar2 + iVar3),-1);
+  MWidgetController::setStyleName((QString *)this);
+  qtTrId(&local_28,"qtn_conn_connect");
+  ConnUi::SimpleSheet::setAcceptLabel((QString *)this);
+  qtTrId(&local_2c,"qtn_comm_cancel");
+  ConnUi::SimpleSheet::setRejectLabel((QString *)this);
+  qtTrId(&local_30,"qtn_conn_sic_title");
+  ConnUi::SimpleSheet::setTitle((QString *)this);
+  QString::operator=((QString *)(this_00 + 0x10),param_1);
+  EapGtcResponseSheetPrivate::ConnUi__EapGtcResponseSheetPrivate__createContent(this_00);
+  return this;
+}
+
+// ===== 0004a8b8 ConnUi::EapGtcResponseSheetPrivate::~EapGtcResponseSheetPrivate()
+
+/* ConnUi::EapGtcResponseSheetPrivate::~EapGtcResponseSheetPrivate() */
+
+EapGtcResponseSheetPrivate * __thiscall
+ConnUi::EapGtcResponseSheetPrivate::ConnUi__EapGtcResponseSheetPrivate__D_EapGtcResponseSheetPrivate
+          (EapGtcResponseSheetPrivate *this)
+
+{
+  
+  piVar3 = *(int **)(this + 0x14);
+  *(int *)this = *(int *)(0x191d0 + 0x4a8d0 + @vtable for ConnUi::EapGtcResponseSheetPrivate) + 8;
+  piVar3 = *(int **)(this + 0x10);
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0004a94c ConnUi::EapGtcResponseSheetPrivate::~EapGtcResponseSheetPrivate()
+
+/* ConnUi::EapGtcResponseSheetPrivate::~EapGtcResponseSheetPrivate() */
+
+EapGtcResponseSheetPrivate * __thiscall
+ConnUi::EapGtcResponseSheetPrivate::ConnUi__EapGtcResponseSheetPrivate__D_EapGtcResponseSheetPrivate
+          (EapGtcResponseSheetPrivate *this)
+
+{
+  
+  piVar3 = *(int **)(this + 0x14);
+  *(int *)this = *(int *)(0x1913c + 0x4a964 + @vtable for ConnUi::EapGtcResponseSheetPrivate) + 8;
+  piVar3 = *(int **)(this + 0x10);
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+

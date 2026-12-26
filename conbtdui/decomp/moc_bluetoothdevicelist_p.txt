@@ -1,0 +1,159 @@
+// ===== 4e03ff2c ConnUi::BluetoothDeviceContentItem::metaObject() const
+
+/* ConnUi::BluetoothDeviceContentItem::metaObject() const */
+
+int __thiscall
+ConnUi::BluetoothDeviceContentItem::ConnUi__BluetoothDeviceContentItem__metaObject
+          (BluetoothDeviceContentItem *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x16ef4 + 0x4e03ff44 + @ConnUi::BluetoothDeviceContentItem::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e03ff6c ConnUi::BluetoothDeviceListPrivate::metaObject() const
+
+/* ConnUi::BluetoothDeviceListPrivate::metaObject() const */
+
+int __thiscall
+ConnUi::BluetoothDeviceListPrivate::ConnUi__BluetoothDeviceListPrivate__metaObject
+          (BluetoothDeviceListPrivate *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x16eb4 + 0x4e03ff84 + @ConnUi::BluetoothDeviceListPrivate::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e03ffac ConnUi::BluetoothDeviceListPrivate::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::BluetoothDeviceListPrivate::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::BluetoothDeviceListPrivate::ConnUi__BluetoothDeviceListPrivate__qt_metacall
+          (BluetoothDeviceListPrivate *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      ConnUi__BluetoothDeviceListPrivate__deviceSelected(this,*(QModelIndex **)(param_4 + 4));
+      iVar1 = iVar1 + -0xd;
+      break;
+    case 1:
+      iVar1 = iVar1 + -0xd;
+      ConnUi__BluetoothDeviceListPrivate__deviceLongTapped
+                ((QModelIndex *)this,*(QPointF **)(param_4 + 4));
+      break;
+    case 2:
+      iVar1 = iVar1 + -0xd;
+      ConnUi__BluetoothDeviceListPrivate__setTrustedActionTriggered(this,**(int **)(param_4 + 4));
+      break;
+    case 3:
+      iVar1 = iVar1 + -0xd;
+      ConnUi__BluetoothDeviceListPrivate__setUntrustedActionTriggered(this,**(int **)(param_4 + 4));
+      break;
+    case 4:
+      iVar1 = iVar1 + -0xd;
+      ConnUi__BluetoothDeviceListPrivate__connectActionTriggered(this,**(int **)(param_4 + 4));
+      break;
+    case 5:
+      iVar1 = iVar1 + -0xd;
+      ConnUi__BluetoothDeviceListPrivate__disconnectActionTriggered(this,**(int **)(param_4 + 4));
+      break;
+    case 6:
+      iVar1 = iVar1 + -0xd;
+      ConnUi__BluetoothDeviceListPrivate__removePairingActionsTriggered
+                (this,**(int **)(param_4 + 4));
+      break;
+    case 7:
+      iVar1 = iVar1 + -0xd;
+      ConnUi__BluetoothDeviceListPrivate__blockActionTriggered(this,**(int **)(param_4 + 4));
+      break;
+    case 8:
+      iVar1 = iVar1 + -0xd;
+      ConnUi__BluetoothDeviceListPrivate__deviceConnectionFinished(this);
+      break;
+    case 9:
+      ConnUi__BluetoothDeviceListPrivate__connectionFailed((QString *)this);
+      iVar1 = iVar1 + -0xd;
+      break;
+    case 10:
+      ConnUi__BluetoothDeviceListPrivate__blockDevice(this,*(BluetoothDevice **)(param_4 + 4));
+      iVar1 = iVar1 + -0xd;
+      break;
+    case 0xb:
+      iVar1 = iVar1 + -0xd;
+      ConnUi__BluetoothDeviceListPrivate__blockDisconnectedDevice(this);
+      break;
+    case 0xc:
+      ConnUi__BluetoothDeviceListPrivate__longTapTimeout(this);
+    default:
+      iVar1 = iVar1 + -0xd;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 4e040128 ConnUi::BluetoothDeviceListPrivate::qt_metacast(char const*)
+
+/* ConnUi::BluetoothDeviceListPrivate::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::BluetoothDeviceListPrivate::ConnUi__BluetoothDeviceListPrivate__qt_metacast
+          (BluetoothDeviceListPrivate *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x16cf8 + 0x4e040140 + "ConnUi::BluetoothDeviceListPrivate"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e057aa8)(this,param_1);
+  return;
+}
+
+// ===== 4e040174 ConnUi::BluetoothDeviceContentItem::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::BluetoothDeviceContentItem::qt_metacall(QMetaObject::Call, int, void**) */
+
+void ConnUi::BluetoothDeviceContentItem::ConnUi__BluetoothDeviceContentItem__qt_metacall(void)
+
+{
+  (*(code *)PTR_qt_metacall_4e056fe8)();
+  return;
+}
+
+// ===== 4e040188 ConnUi::BluetoothDeviceContentItem::qt_metacast(char const*)
+
+/* ConnUi::BluetoothDeviceContentItem::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::BluetoothDeviceContentItem::ConnUi__BluetoothDeviceContentItem__qt_metacast
+          (BluetoothDeviceContentItem *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x16c98 + "ConnUi::BluetoothDeviceListPrivate" + 0x4e040370));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e057b58)(this,param_1);
+  return;
+}
+

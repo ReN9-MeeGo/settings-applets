@@ -1,49 +1,99 @@
 #ifndef NFCAGENT_P_H
 #define NFCAGENT_P_H
 
-// Draft from tools/genheaders.py with changes by hand. "?" marks a return type that is not known yet.
-
 #include <QByteArray>
 #include <QDBusAbstractAdaptor>
+#include <QDBusMessage>
+#include <QDBusObjectPath>
 #include <QDBusVariant>
+#include <QList>
 #include <QString>
 #include <QStringList>
 #include <QVariant>
 
-class QDBusMessage;
-class QDBusObjectPath;
+#include "ndefmessagehandler.h"
+#include "nfcagent.h"
 
 namespace ConnUi {
 
+// The agent object that the NFC daemon calls. The slots have the names of the D-Bus methods.
 class NfcAgentPrivate : public QDBusAbstractAdaptor
 {
     Q_OBJECT
+    Q_CLASSINFO("D-Bus Interface", "com.nokia.nfc.UIAgent")
 
 public:
-    enum Request { Request_0 };    // values unknown
-    enum RequestType { RequestType_0 };    // values unknown
+    // the names of the values are guesses
+    enum RequestType { PairingRequest, ConnectionRequest, DisconnectionRequest, DataDeliveryRequest, SharingRequest };
+    struct Request;
 
-public:
-    virtual ~NfcAgentPrivate() {}
+    virtual ~NfcAgentPrivate() { cancelPendingRequests(); }
 
-public slots:
-    void Release();
-    void RequestBTPairing(QDBusObjectPath target, QString addr, QString name, uint cod, QString pin, QDBusMessage dbusMessage);
-    void RequestBTConnection(QDBusObjectPath target, QString addr, QString name, uint cod, QDBusMessage dbusMessage);
-    void RequestBTDisconnection(QDBusObjectPath target, QString addr, QString name, uint cod, QDBusMessage dbusMessage);
-    void RequestNDEFDataDelivery(NdefMessageHandlerList handlers, QDBusObjectPath target, QByteArray data, QDBusMessage dbusMessage);
-    void RequestSharingPermission(QString carrier, QDBusVariant info, QStringList resources, QDBusMessage dbusMessage);
-    void RequestSharingSelection(QString carrier, QDBusVariant info, QDBusMessage dbusMessage);
-    void NotifyTouch(QDBusObjectPath target, QString status);
-
-public:
-    void addPendingRequest(NfcAgentPrivate::RequestType, const QDBusObjectPath &, const QDBusMessage &);    // ?
+    void addPendingRequest(NfcAgentPrivate::RequestType type, const QVariant &key, const QDBusMessage &message);
+    void addPendingRequest(NfcAgentPrivate::RequestType type, const QDBusObjectPath &target, const QDBusMessage &message)
+    {
+        addPendingRequest(type, QVariant(target.path()), message);
+    }
     void cancelPendingRequests();    // ?
     void replyRequest(NfcAgentPrivate::RequestType, const QVariant &, const QVariant &, const QString &);    // ?
-    void addPendingRequest(NfcAgentPrivate::RequestType, const QVariant &, const QDBusMessage &);    // ?
+
+public slots:
+    void Release() { agent->release(); }
+
+    void RequestBTPairing(QDBusObjectPath target, QString addr, QString name, uint cod, QString pin, const QDBusMessage &dbusMessage)
+    {
+        addPendingRequest(PairingRequest, target, dbusMessage);
+        agent->btPairingRequested(target, addr, name, cod, pin);
+    }
+
+    void RequestBTConnection(QDBusObjectPath target, QString addr, QString name, uint cod, const QDBusMessage &dbusMessage)
+    {
+        addPendingRequest(ConnectionRequest, target, dbusMessage);
+        agent->btConnectionRequested(target, addr, name, cod);
+    }
+
+    void RequestBTDisconnection(QDBusObjectPath target, QString addr, QString name, uint cod, const QDBusMessage &dbusMessage)
+    {
+        addPendingRequest(DisconnectionRequest, target, dbusMessage);
+        agent->btDisconnectionRequested(target, addr, name, cod);
+    }
+
+    void RequestNDEFDataDelivery(NdefMessageHandlerList handlers, QDBusObjectPath target, QByteArray data, const QDBusMessage &dbusMessage)
+    {
+        addPendingRequest(DataDeliveryRequest, target, dbusMessage);
+        agent->dataDeliveryRequested(handlers, target, data);
+    }
+
+    void RequestSharingPermission(QString carrier, QDBusVariant info, QStringList resources, const QDBusMessage &dbusMessage)
+    {
+        addPendingRequest(SharingRequest, info.variant(), dbusMessage);
+        agent->sharingPermissionRequested(carrier, info.variant(), resources);
+    }
+
+    void RequestSharingSelection(QString carrier, QDBusVariant info, const QDBusMessage &dbusMessage)
+    {
+        addPendingRequest(SharingRequest, info.variant(), dbusMessage);
+        agent->sharingSelectionRequested(carrier, info.variant());
+    }
+
+    void NotifyTouch(QDBusObjectPath target, QString status)
+    {
+        int touchStatus = NfcAgent::Ok;
+        if (status != "ok") {
+            qWarning("NfcAgent: failed touch status '%s' detected", status.toUtf8().constData());
+            touchStatus = NfcAgent::UnknownError;
+        }
+        if (status == "unsupported-tag-type")
+            touchStatus = NfcAgent::UnsupportedTagTypeError;
+        else if (status == "malformed-content")
+            touchStatus = NfcAgent::MalformedContentError;
+        agent->notifyTouch(target, touchStatus);
+    }
 
 private:
-    // members: see notes
+    NfcAgent *agent;              // 0x8
+    QList<Request *> requests;    // 0xc
+    QString path;                 // 0x10
 };
 
 }

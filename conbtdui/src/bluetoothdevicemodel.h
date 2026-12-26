@@ -31,7 +31,7 @@ public:
 public:
     void setFilter(QMap<QString, QVariant>);
     void setPairingDevice(const BluetoothDevice *);
-    void isDeletingPairingDevice() const;    // ?
+    bool isDeletingPairingDevice() const;
     void adapter();    // ?
     void pairingDevice() const;    // ?
     void deviceFromList(int);    // ?

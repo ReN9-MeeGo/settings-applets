@@ -15,6 +15,7 @@ namespace ConnUi {
 class BluetoothObexAgentPrivate : public QDBusAbstractAdaptor    // sizeof 0x38
 {
     Q_OBJECT
+    Q_CLASSINFO("D-Bus Interface", "org.openobex.Agent")
 
 public:
     BluetoothObexAgentPrivate(BluetoothObexAgent::Type, BluetoothObexAgent *);

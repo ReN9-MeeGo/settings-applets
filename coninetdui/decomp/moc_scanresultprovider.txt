@@ -1,0 +1,191 @@
+// ===== 4e0bcdac ConnUi::ScanResultProvider::metaObject() const
+
+/* ConnUi::ScanResultProvider::metaObject() const */
+
+int __thiscall
+ConnUi::ScanResultProvider::ConnUi__ScanResultProvider__metaObject(ScanResultProvider *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x132ac + 0x4e0bcdc4 + @ConnUi::ScanResultProvider::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e0bcdec ConnUi::ScanResultProvider::error()
+
+/* ConnUi::ScanResultProvider::error() */
+
+void __thiscall
+ConnUi::ScanResultProvider::ConnUi__ScanResultProvider__error(ScanResultProvider *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1326c + 0x4e0bce04 + @ConnUi::ScanResultProvider::staticMetaObject),5,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e0bce20 ConnUi::ScanResultProvider::resultExpired(QString const&)
+
+/* ConnUi::ScanResultProvider::resultExpired(QString const&) */
+
+void __thiscall
+ConnUi::ScanResultProvider::ConnUi__ScanResultProvider__resultExpired
+          (ScanResultProvider *this,QString *param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x13230 + 0x4e0bce40 + @ConnUi::ScanResultProvider::staticMetaObject),4,&local_10
+            );
+  return;
+}
+
+// ===== 4e0bce64 ConnUi::ScanResultProvider::resultExpired(ConnUi::ScanResult const&)
+
+/* ConnUi::ScanResultProvider::resultExpired(ConnUi::ScanResult const&) */
+
+void __thiscall
+ConnUi::ScanResultProvider::ConnUi__ScanResultProvider__resultExpired
+          (ScanResultProvider *this,ScanResult *param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x131ec + 0x4e0bce84 + @ConnUi::ScanResultProvider::staticMetaObject),3,&local_10
+            );
+  return;
+}
+
+// ===== 4e0bcea8 ConnUi::ScanResultProvider::resultUpdated(ConnUi::ScanResult const&)
+
+/* ConnUi::ScanResultProvider::resultUpdated(ConnUi::ScanResult const&) */
+
+void __thiscall
+ConnUi::ScanResultProvider::ConnUi__ScanResultProvider__resultUpdated
+          (ScanResultProvider *this,ScanResult *param_1)
+
+{
+  
+  local_10 = (void *)0x0;
+  local_c = param_1;
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x131a8 + 0x4e0bcec8 + @ConnUi::ScanResultProvider::staticMetaObject),2,&local_10
+            );
+  return;
+}
+
+// ===== 4e0bceec ConnUi::ScanResultProvider::completed()
+
+/* ConnUi::ScanResultProvider::completed() */
+
+void __thiscall
+ConnUi::ScanResultProvider::ConnUi__ScanResultProvider__completed(ScanResultProvider *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x1316c + 0x4e0bcf04 + @ConnUi::ScanResultProvider::staticMetaObject),1,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e0bcf20 ConnUi::ScanResultProvider::started()
+
+/* ConnUi::ScanResultProvider::started() */
+
+void __thiscall
+ConnUi::ScanResultProvider::ConnUi__ScanResultProvider__started(ScanResultProvider *this)
+
+{
+  QMetaObject::activate
+            ((QObject *)this,*(QMetaObject **)(0x13138 + 0x4e0bcf38 + @ConnUi::ScanResultProvider::staticMetaObject),0,
+             (void **)0x0);
+  return;
+}
+
+// ===== 4e0bcf54 ConnUi::ScanResultProvider::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::ScanResultProvider::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::ScanResultProvider::ConnUi__ScanResultProvider__qt_metacall
+          (ScanResultProvider *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    switch(iVar1) {
+    case 0:
+      iVar1 = iVar1 + -10;
+      ConnUi__ScanResultProvider__started(this);
+      break;
+    case 1:
+      iVar1 = iVar1 + -10;
+      ConnUi__ScanResultProvider__completed(this);
+      break;
+    case 2:
+      ConnUi__ScanResultProvider__resultUpdated(this,*(ScanResult **)(param_4 + 4));
+      iVar1 = iVar1 + -10;
+      break;
+    case 3:
+      ConnUi__ScanResultProvider__resultExpired(this,*(ScanResult **)(param_4 + 4));
+      iVar1 = iVar1 + -10;
+      break;
+    case 4:
+      ConnUi__ScanResultProvider__resultExpired(this,*(QString **)(param_4 + 4));
+      iVar1 = iVar1 + -10;
+      break;
+    case 5:
+      iVar1 = iVar1 + -10;
+      ConnUi__ScanResultProvider__error(this);
+      break;
+    case 6:
+      iVar1 = iVar1 + -10;
+      ConnUi__ScanResultProvider__start(this);
+      break;
+    case 7:
+      iVar1 = iVar1 + -10;
+      ConnUi__ScanResultProvider__stop(this);
+      break;
+    case 8:
+      iVar1 = iVar1 + -10;
+      ConnUi__ScanResultProvider__pause(this);
+      break;
+    case 9:
+      ConnUi__ScanResultProvider__resume(this);
+    default:
+      iVar1 = iVar1 + -10;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 4e0bd060 ConnUi::ScanResultProvider::qt_metacast(char const*)
+
+/* ConnUi::ScanResultProvider::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::ScanResultProvider::ConnUi__ScanResultProvider__qt_metacast
+          (ScanResultProvider *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x12ff8 + 0x4e0bd078 + "ConnUi::ScanResultProvider"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_4e0d0b1c)(this,param_1);
+  return;
+}
+

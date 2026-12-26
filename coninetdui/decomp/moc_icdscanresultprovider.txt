@@ -1,0 +1,74 @@
+// ===== 4e0bd0ac ConnUi::IcdScanResultProvider::metaObject() const
+
+/* ConnUi::IcdScanResultProvider::metaObject() const */
+
+int __thiscall
+ConnUi::IcdScanResultProvider::ConnUi__IcdScanResultProvider__metaObject
+          (IcdScanResultProvider *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x12fac + 0x4e0bd0c4 + @ConnUi::IcdScanResultProvider::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 4e0bd0ec ConnUi::IcdScanResultProvider::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::IcdScanResultProvider::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::IcdScanResultProvider::ConnUi__IcdScanResultProvider__qt_metacall
+          (IcdScanResultProvider *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = ScanResultProvider::ConnUi__ScanResultProvider__qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 1) {
+      iVar1 = -2;
+      ConnUi__IcdScanResultProvider__callReply
+                (this,*(QString **)(param_4 + 4),*(QList **)(param_4 + 8),
+                 *(QString **)(param_4 + 0xc));
+    }
+    else if (iVar1 == 2) {
+      iVar1 = -1;
+      ConnUi__IcdScanResultProvider__scanTimeout(this);
+    }
+    else {
+      if (iVar1 == 0) {
+        ConnUi__IcdScanResultProvider__signalReceived
+                  (this,*(QString **)(param_4 + 4),*(QString **)(param_4 + 8),
+                   *(QList **)(param_4 + 0xc));
+      }
+      iVar1 = iVar1 + -3;
+    }
+  }
+  return iVar1;
+}
+
+// ===== 4e0bd170 ConnUi::IcdScanResultProvider::qt_metacast(char const*)
+
+/* ConnUi::IcdScanResultProvider::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::IcdScanResultProvider::ConnUi__IcdScanResultProvider__qt_metacast
+          (IcdScanResultProvider *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x12ee8 + 0x4e0bd188 + "ConnUi::IcdScanResultProvider"));
+  if (iVar1 == 0) {
+    return;
+  }
+                    /* WARNING: Could not recover jumptable at 0x4e084e9c. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*(code *)PTR_ConnUi__ScanResultProvider__qt_metacast_4e0d06b4)(this,param_1);
+  return;
+}
+

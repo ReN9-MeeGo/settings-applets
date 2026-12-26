@@ -1,0 +1,1881 @@
+// ===== 0002bc50 ConnUi::NfcTagReadPermissionDialog::selectedApplication() const
+
+/* ConnUi::NfcTagReadPermissionDialog::selectedApplication() const */
+
+void ConnUi::NfcTagReadPermissionDialog::ConnUi__NfcTagReadPermissionDialog__selectedApplication
+               (void)
+
+{
+  
+  piVar2 = *(int **)(*(int *)(in_r1 + 0x1c) + 0x1c);
+  *in_r0 = piVar2;
+  return;
+}
+
+// ===== 0002bc84 ConnUi::NfcTagReadPermissionDialog::isDirectActionSelected() const
+
+/* ConnUi::NfcTagReadPermissionDialog::isDirectActionSelected() const */
+
+undefined1 __thiscall
+ConnUi::NfcTagReadPermissionDialog::ConnUi__NfcTagReadPermissionDialog__isDirectActionSelected
+          (NfcTagReadPermissionDialog *this)
+
+{
+  return *(undefined1 *)(*(int *)(this + 0x1c) + 0x21);
+}
+
+// ===== 0002bca0 ConnUi::NfcTagReadPermissionDialogPrivate::metaObject() const
+
+/* ConnUi::NfcTagReadPermissionDialogPrivate::metaObject() const */
+
+int __thiscall
+ConnUi::NfcTagReadPermissionDialogPrivate::ConnUi__NfcTagReadPermissionDialogPrivate__metaObject
+          (NfcTagReadPermissionDialogPrivate *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(0x161e0 + 0x2bcb8 + @ConnUi::NfcTagReadPermissionDialogPrivate::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0002bce0 ConnUi::NfcTagReadPermissionDialogPrivate::qt_metacast(char const*)
+
+/* ConnUi::NfcTagReadPermissionDialogPrivate::qt_metacast(char const*) */
+
+void __thiscall
+ConnUi::NfcTagReadPermissionDialogPrivate::ConnUi__NfcTagReadPermissionDialogPrivate__qt_metacast
+          (NfcTagReadPermissionDialogPrivate *this,char *param_1)
+
+{
+  
+  if (param_1 == 0x0) {
+    return;
+  }
+  iVar1 = strcmp(param_1,(0x161a0 + 0x2bcf8 + "ConnUi::NfcTagReadPermissionDialogPrivate"));
+  if (iVar1 == 0) {
+    return;
+  }
+  (*(code *)PTR_qt_metacast_00042750)(this,param_1);
+  return;
+}
+
+// ===== 0002bd2c ConnUi::NfcTagReadPermissionDialog::applicationSelected()
+
+/* ConnUi::NfcTagReadPermissionDialog::applicationSelected() */
+
+void __thiscall
+ConnUi::NfcTagReadPermissionDialog::ConnUi__NfcTagReadPermissionDialog__applicationSelected
+          (NfcTagReadPermissionDialog *this)
+
+{
+  MDialog::done((int)this);
+  return;
+}
+
+// ===== 0002bd44 ConnUi::NfcTagReadPermissionDialog::done(int)
+
+/* ConnUi::NfcTagReadPermissionDialog::done(int) */
+
+void ConnUi::NfcTagReadPermissionDialog::ConnUi__NfcTagReadPermissionDialog__done(int param_1)
+
+{
+  
+  iVar1 = 0x1612c;
+  iVar5 = *(int *)(param_1 + 0x1c);
+  iVar2 = MDialog::clickedButton();
+  if (iVar2 != 0) {
+    piVar3 = (int *)MButtonModel::role();
+    if (*piVar3 == -1) {
+      iVar2 = *(int *)(iVar5 + 0x18);
+      pQVar6 = (QString *)(iVar5 + 0x1c);
+      if (*(int *)(iVar2 + 0xc) - *(int *)(iVar2 + 8) < 1) {
+LAB_0002beac:
+        iVar2 = -1;
+      }
+      else {
+        iVar4 = iVar2 + *(int *)(iVar2 + 8) * 4;
+        this_00 = (QString *)(iVar4 + 0x10);
+        pQVar7 = (QString *)(iVar2 + *(int *)(iVar2 + 0xc) * 4 + 0x14);
+        if (((int)pQVar7 - (int)this_00 & 4U) != 0) goto LAB_0002be04;
+        this_00 = (QString *)(iVar4 + 0x14);
+        iVar2 = QString::operator==(this_00,pQVar6);
+        while (this_01 = this_00, iVar2 == 0) {
+LAB_0002be04:
+          this_01 = this_00 + 4;
+          if (pQVar7 == this_01) goto LAB_0002beac;
+          iVar2 = QString::operator==(this_01,pQVar6);
+          if (iVar2 != 0) break;
+          this_00 = this_00 + 8;
+          iVar2 = QString::operator==(this_00,pQVar6);
+        }
+        iVar2 = (int)this_01 -
+                (*(int *)(iVar5 + 0x18) + *(int *)(*(int *)(iVar5 + 0x18) + 8) * 4 + 0x14) >> 2;
+      }
+      this = operator_new(0x20);
+      NfcApplicationSelectionDialog::
+      ConnUi__NfcApplicationSelectionDialog__NfcApplicationSelectionDialog
+                (this,(QStringList *)(iVar5 + 0x18),iVar2);
+      connect(this,iVar1 + 0x2bd6c + "2finished(int)",iVar5,iVar1 + 0x2bd6c + "1applicationSelectionFinished(int)",0);
+      (**(code **)(*(int *)this + 0x114))(this,1);
+      return;
+    }
+    piVar3 = (int *)MButtonModel::role();
+    if (*piVar3 == 8) {
+      *(undefined1 *)(iVar5 + 0x21) = 0;
+    }
+  }
+  MDialog::done(param_1);
+  return;
+}
+
+// ===== 0002bec0 non-virtual thunk to ConnUi::NfcTagReadPermissionDialog::~NfcTagReadPermissionDialog()
+
+/* non-virtual thunk to ConnUi::NfcTagReadPermissionDialog::~NfcTagReadPermissionDialog() */
+
+void __thiscall
+ConnUi::NfcTagReadPermissionDialog::
+non_virtual_thunk_to_ConnUi__NfcTagReadPermissionDialog__D_NfcTagReadPermissionDialog
+          (NfcTagReadPermissionDialog *this)
+
+{
+  ConnUi__NfcTagReadPermissionDialog__D_NfcTagReadPermissionDialog(this + -0x10);
+  return;
+}
+
+// ===== 0002bec8 non-virtual thunk to ConnUi::NfcTagReadPermissionDialog::~NfcTagReadPermissionDialog()
+
+/* non-virtual thunk to ConnUi::NfcTagReadPermissionDialog::~NfcTagReadPermissionDialog() */
+
+void __thiscall
+ConnUi::NfcTagReadPermissionDialog::
+non_virtual_thunk_to_ConnUi__NfcTagReadPermissionDialog__D_NfcTagReadPermissionDialog
+          (NfcTagReadPermissionDialog *this)
+
+{
+  ConnUi__NfcTagReadPermissionDialog__D_NfcTagReadPermissionDialog(this + -8);
+  return;
+}
+
+// ===== 0002bed0 ConnUi::NfcTagReadPermissionDialog::~NfcTagReadPermissionDialog()
+
+/* ConnUi::NfcTagReadPermissionDialog::~NfcTagReadPermissionDialog() */
+
+NfcTagReadPermissionDialog * __thiscall
+ConnUi::NfcTagReadPermissionDialog::ConnUi__NfcTagReadPermissionDialog__D_NfcTagReadPermissionDialog
+          (NfcTagReadPermissionDialog *this)
+
+{
+  
+  iVar1 = *(int *)(0x15fac + 0x2beec + @vtable for ConnUi::NfcTagReadPermissionDialog);
+  *(int *)(this + 0x10) = iVar1 + 0x1ec;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x150;
+  if (*(int **)(this + 0x1c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x1c) + 0x10))();
+  }
+  MMessageBox::~MMessageBox((MMessageBox *)this);
+  return this;
+}
+
+// ===== 0002bf34 ConnUi::NfcTagReadPermissionDialog::~NfcTagReadPermissionDialog()
+
+/* ConnUi::NfcTagReadPermissionDialog::~NfcTagReadPermissionDialog() */
+
+NfcTagReadPermissionDialog * __thiscall
+ConnUi::NfcTagReadPermissionDialog::ConnUi__NfcTagReadPermissionDialog__D_NfcTagReadPermissionDialog
+          (NfcTagReadPermissionDialog *this)
+
+{
+  
+  iVar1 = *(int *)(0x15f48 + 0x2bf50 + @vtable for ConnUi::NfcTagReadPermissionDialog);
+  *(int *)(this + 0x10) = iVar1 + 0x1ec;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x150;
+  if (*(int **)(this + 0x1c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x1c) + 0x10))();
+  }
+  MMessageBox::~MMessageBox((MMessageBox *)this);
+  return this;
+}
+
+// ===== 0002bf98 non-virtual thunk to ConnUi::NfcTagReadPermissionDialog::~NfcTagReadPermissionDialog()
+
+/* non-virtual thunk to ConnUi::NfcTagReadPermissionDialog::~NfcTagReadPermissionDialog() */
+
+void __thiscall
+ConnUi::NfcTagReadPermissionDialog::
+non_virtual_thunk_to_ConnUi__NfcTagReadPermissionDialog__D_NfcTagReadPermissionDialog
+          (NfcTagReadPermissionDialog *this)
+
+{
+  ConnUi__NfcTagReadPermissionDialog__D_NfcTagReadPermissionDialog(this + -0x10);
+  return;
+}
+
+// ===== 0002bfa0 non-virtual thunk to ConnUi::NfcTagReadPermissionDialog::~NfcTagReadPermissionDialog()
+
+/* non-virtual thunk to ConnUi::NfcTagReadPermissionDialog::~NfcTagReadPermissionDialog() */
+
+void __thiscall
+ConnUi::NfcTagReadPermissionDialog::
+non_virtual_thunk_to_ConnUi__NfcTagReadPermissionDialog__D_NfcTagReadPermissionDialog
+          (NfcTagReadPermissionDialog *this)
+
+{
+  ConnUi__NfcTagReadPermissionDialog__D_NfcTagReadPermissionDialog(this + -8);
+  return;
+}
+
+// ===== 0002bfa8 ConnUi::NfcTagReadPermissionDialog::~NfcTagReadPermissionDialog()
+
+/* ConnUi::NfcTagReadPermissionDialog::~NfcTagReadPermissionDialog() */
+
+NfcTagReadPermissionDialog * __thiscall
+ConnUi::NfcTagReadPermissionDialog::ConnUi__NfcTagReadPermissionDialog__D_NfcTagReadPermissionDialog
+          (NfcTagReadPermissionDialog *this)
+
+{
+  
+  iVar1 = *(int *)(0x15ed4 + 0x2bfc4 + @vtable for ConnUi::NfcTagReadPermissionDialog);
+  *(int *)(this + 0x10) = iVar1 + 0x1ec;
+  *(int *)this = iVar1 + 8;
+  *(int *)(this + 8) = iVar1 + 0x150;
+  if (*(int **)(this + 0x1c) != (int *)0x0) {
+    (**(code **)(**(int **)(this + 0x1c) + 0x10))();
+  }
+  MMessageBox::~MMessageBox((MMessageBox *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0002c014 ConnUi::NfcTagReadPermissionDialogPrivate::addLeftToRightMark(QString&)
+
+/* ConnUi::NfcTagReadPermissionDialogPrivate::addLeftToRightMark(QString&) */
+
+void __thiscall
+ConnUi::NfcTagReadPermissionDialogPrivate::
+ConnUi__NfcTagReadPermissionDialogPrivate__addLeftToRightMark
+          (NfcTagReadPermissionDialogPrivate *this,QString *param_1)
+
+{
+  QString::insert(param_1,0,0x202a);
+  QString::append(param_1,0x202c);
+  return;
+}
+
+// ===== 0002c040 ConnUi::NfcTagReadPermissionDialogPrivate::NfcTagReadPermissionDialogPrivate(ConnUi::NfcTagReadPermissionDialog*)
+
+/* ConnUi::NfcTagReadPermissionDialogPrivate::NfcTagReadPermissionDialogPrivate(ConnUi::NfcTagReadPermissionDialog*)
+    */
+
+NfcTagReadPermissionDialogPrivate * __thiscall
+ConnUi::NfcTagReadPermissionDialogPrivate::
+ConnUi__NfcTagReadPermissionDialogPrivate__NfcTagReadPermissionDialogPrivate
+          (NfcTagReadPermissionDialogPrivate *this,NfcTagReadPermissionDialog *param_1)
+
+{
+  
+  iVar4 = 0x15e30;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar2 = @vtable for ConnUi::NfcTagReadPermissionDialogPrivate;
+  iVar3 = @QListData::shared_null;
+  iVar4 = iVar4 + 0x2c068;
+  *(NfcTagReadPermissionDialog **)(this + 8) = param_1;
+  piVar5 = *(int **)(iVar4 + iVar3);
+  iVar3 = *(int *)(iVar4 + iVar2);
+  *(int **)(this + 0xc) = piVar5;
+  *(int *)this = iVar3 + 8;
+  *(int **)(this + 0x18) = piVar5;
+  *(this + 0x10) = 0;
+  *(this + 0x14) = 0;
+  piVar5 = *(int **)@QString::shared_null;
+  *(int **)(this + 0x1c) = piVar5;
+  this[0x21] = (NfcTagReadPermissionDialogPrivate)0x0;
+  this[0x20] = (NfcTagReadPermissionDialogPrivate)0x0;
+  return this;
+}
+
+// ===== 0002c0f8 ConnUi::NfcTagReadPermissionDialogPrivate::NfcTagReadPermissionDialogPrivate(ConnUi::NfcTagReadPermissionDialog*)
+
+/* ConnUi::NfcTagReadPermissionDialogPrivate::NfcTagReadPermissionDialogPrivate(ConnUi::NfcTagReadPermissionDialog*)
+    */
+
+NfcTagReadPermissionDialogPrivate * __thiscall
+ConnUi::NfcTagReadPermissionDialogPrivate::
+ConnUi__NfcTagReadPermissionDialogPrivate__NfcTagReadPermissionDialogPrivate
+          (NfcTagReadPermissionDialogPrivate *this,NfcTagReadPermissionDialog *param_1)
+
+{
+  
+  iVar4 = 0x15d78;
+  QObject::QObject((QObject *)this,(QObject *)0x0);
+  iVar2 = @vtable for ConnUi::NfcTagReadPermissionDialogPrivate;
+  iVar3 = @QListData::shared_null;
+  iVar4 = iVar4 + 0x2c120;
+  *(NfcTagReadPermissionDialog **)(this + 8) = param_1;
+  piVar5 = *(int **)(iVar4 + iVar3);
+  iVar3 = *(int *)(iVar4 + iVar2);
+  *(int **)(this + 0xc) = piVar5;
+  *(int *)this = iVar3 + 8;
+  *(int **)(this + 0x18) = piVar5;
+  *(this + 0x10) = 0;
+  *(this + 0x14) = 0;
+  piVar5 = *(int **)@QString::shared_null;
+  *(int **)(this + 0x1c) = piVar5;
+  this[0x21] = (NfcTagReadPermissionDialogPrivate)0x0;
+  this[0x20] = (NfcTagReadPermissionDialogPrivate)0x0;
+  return this;
+}
+
+// ===== 0002c1b0 ConnUi::NfcTagReadPermissionDialogPrivate::~NfcTagReadPermissionDialogPrivate()
+
+/* ConnUi::NfcTagReadPermissionDialogPrivate::~NfcTagReadPermissionDialogPrivate() */
+
+NfcTagReadPermissionDialogPrivate * __thiscall
+ConnUi::NfcTagReadPermissionDialogPrivate::
+ConnUi__NfcTagReadPermissionDialogPrivate__D_NfcTagReadPermissionDialogPrivate
+          (NfcTagReadPermissionDialogPrivate *this)
+
+{
+  
+  piVar3 = *(int **)(this + 0x1c);
+  *(int *)this = *(int *)(0x15cd0 + 0x2c1c8 + @vtable for ConnUi::NfcTagReadPermissionDialogPrivate) + 8;
+  piVar3 = *(int **)(this + 0x18);
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)(this + 0x18),*(Data **)(this + 0x18));
+    }
+  }
+  piVar3 = *(int **)(this + 0xc);
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)(this + 0xc),*(Data **)(this + 0xc));
+    }
+  }
+  QObject::~QObject((QObject *)this);
+  operator_delete(this);
+  return this;
+}
+
+// ===== 0002c288 ConnUi::NfcTagReadPermissionDialogPrivate::~NfcTagReadPermissionDialogPrivate()
+
+/* ConnUi::NfcTagReadPermissionDialogPrivate::~NfcTagReadPermissionDialogPrivate() */
+
+NfcTagReadPermissionDialogPrivate * __thiscall
+ConnUi::NfcTagReadPermissionDialogPrivate::
+ConnUi__NfcTagReadPermissionDialogPrivate__D_NfcTagReadPermissionDialogPrivate
+          (NfcTagReadPermissionDialogPrivate *this)
+
+{
+  
+  piVar3 = *(int **)(this + 0x1c);
+  *(int *)this = *(int *)(0x15bf8 + 0x2c2a0 + @vtable for ConnUi::NfcTagReadPermissionDialogPrivate) + 8;
+  piVar3 = *(int **)(this + 0x18);
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)(this + 0x18),*(Data **)(this + 0x18));
+    }
+  }
+  piVar3 = *(int **)(this + 0xc);
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)(this + 0xc),*(Data **)(this + 0xc));
+    }
+  }
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 0002c358 ConnUi::NfcTagReadPermissionDialogPrivate::~NfcTagReadPermissionDialogPrivate()
+
+/* ConnUi::NfcTagReadPermissionDialogPrivate::~NfcTagReadPermissionDialogPrivate() */
+
+NfcTagReadPermissionDialogPrivate * __thiscall
+ConnUi::NfcTagReadPermissionDialogPrivate::
+ConnUi__NfcTagReadPermissionDialogPrivate__D_NfcTagReadPermissionDialogPrivate
+          (NfcTagReadPermissionDialogPrivate *this)
+
+{
+  
+  piVar3 = *(int **)(this + 0x1c);
+  *(int *)this = *(int *)(0x15b28 + 0x2c370 + @vtable for ConnUi::NfcTagReadPermissionDialogPrivate) + 8;
+  piVar3 = *(int **)(this + 0x18);
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)(this + 0x18),*(Data **)(this + 0x18));
+    }
+  }
+  piVar3 = *(int **)(this + 0xc);
+  if (piVar3 != (int *)0x0) {
+    if (iVar2 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)(this + 0xc),*(Data **)(this + 0xc));
+    }
+  }
+  QObject::~QObject((QObject *)this);
+  return this;
+}
+
+// ===== 0002c428 ConnUi::NfcTagReadPermissionDialogPrivate::applicationSelectionFinished(int)
+
+/* ConnUi::NfcTagReadPermissionDialogPrivate::applicationSelectionFinished(int) */
+
+void __thiscall
+ConnUi::NfcTagReadPermissionDialogPrivate::
+ConnUi__NfcTagReadPermissionDialogPrivate__applicationSelectionFinished
+          (NfcTagReadPermissionDialogPrivate *this,int param_1)
+
+{
+  
+  iVar3 = 0x15a44;
+  this_00 = *(NfcTagReadPermissionDialog **)(this + 8);
+  QObject::sender();
+  iVar2 = QMetaObject::cast(*(QObject **)(iVar3 + 0x2c454 + @ConnUi::NfcApplicationSelectionDialog::staticMetaObject));
+  if (iVar2 == 0) {
+    qWarning((iVar3 + 0x2c454 + "NfcTagReadPermissionDialog: Unable cast to NfcApplicationSelectionDialog"));
+  }
+  else if (param_1 == 0x400) {
+    NfcApplicationSelectionDialog::ConnUi__NfcApplicationSelectionDialog__selectedApplication();
+    if (*(int *)(local_1c + 8) != 0) {
+      QString::operator=((QString *)(this + 0x1c),(QString *)&local_1c);
+    }
+    NfcTagReadPermissionDialog::ConnUi__NfcTagReadPermissionDialog__applicationSelected(this_00);
+  }
+  return;
+}
+
+// ===== 0002c4f0 ConnUi::NfcTagReadPermissionDialogPrivate::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::NfcTagReadPermissionDialogPrivate::qt_metacall(QMetaObject::Call, int, void**) */
+
+int __thiscall
+ConnUi::NfcTagReadPermissionDialogPrivate::ConnUi__NfcTagReadPermissionDialogPrivate__qt_metacall
+          (NfcTagReadPermissionDialogPrivate *this,int param_2,undefined4 param_3,int param_4)
+
+{
+  
+  iVar1 = QObject::qt_metacall();
+  if ((-1 < iVar1) && (param_2 == 0)) {
+    if (iVar1 == 0) {
+      ConnUi__NfcTagReadPermissionDialogPrivate__applicationSelectionFinished
+                (this,**(int **)(param_4 + 4));
+    }
+    iVar1 = iVar1 + -1;
+  }
+  return iVar1;
+}
+
+// ===== 0002c53c ConnUi::NfcTagReadPermissionDialogPrivate::createContent(QString const&, QString const&, QString const&)
+
+/* ConnUi::NfcTagReadPermissionDialogPrivate::createContent(QString const&, QString const&, QString
+   const&) */
+
+void __thiscall
+ConnUi::NfcTagReadPermissionDialogPrivate::ConnUi__NfcTagReadPermissionDialogPrivate__createContent
+          (NfcTagReadPermissionDialogPrivate *this,QString *param_1,QString *param_2,
+          QString *param_3)
+
+{
+  
+  iVar9 = 0x15920;
+  pQVar7 = *(QGraphicsWidget **)(this + 8);
+  this_00 = operator_new(0x1c);
+  iVar9 = iVar9 + 0x2c578;
+  MWidget::MWidget(this_00,(QGraphicsItem *)0x0);
+  this_01 = operator_new(0xc);
+  MLayout::MLayout(this_01,(QGraphicsLayoutItem *)0x0);
+  pMVar2 = operator_new(8);
+  MLinearLayoutPolicy::MLinearLayoutPolicy(pMVar2,this_01,2);
+  pQVar8 = *(QString **)(this + 0x10);
+  if (pQVar8 != (QString *)0x0) {
+    pDVar3 = QString("CommonQueryIcon");
+    MWidgetController::setStyleName(pQVar8);
+    iVar4 = *(int *)(this + 0x10);
+    if (iVar4 != 0) {
+      iVar4 = iVar4 + 0x10;
+    }
+    MLinearLayoutPolicy::addItem(pMVar2,iVar4);
+  }
+  pMVar5 = operator_new(0x1c);
+  MLabel::MLabel(pMVar5,param_1,(QGraphicsItem *)0x0);
+  pDVar3 = QString("CommonQueryTitle");
+  MWidgetController::setStyleName((QString *)pMVar5);
+  MLabel::setAlignment(pMVar5);
+  if (pMVar5 == (MLabel *)0x0) {
+    pMVar5 = (MLabel *)0x0;
+  }
+  else {
+    pMVar5 = pMVar5 + 0x10;
+  }
+  (**(code **)(*(int *)pMVar2 + 0x34))(pMVar2,pMVar5);
+  QString::trimmed();
+  iVar4 = *(int *)(local_3c + 8);
+  if (iVar4 != 0) {
+    iVar4 = 1;
+  }
+  if (iVar4 != 0) {
+    pMVar5 = operator_new(0x1c);
+    MLabel::MLabel(pMVar5,param_2,(QGraphicsItem *)0x0);
+    MLabel::setWordWrap(SUB41(pMVar5,0));
+    MLabel::setWrapMode(pMVar5,4);
+    MLabel::setAlignment(pMVar5);
+    pDVar3 = QString("CommonQueryText");
+    MWidgetController::setStyleName((QString *)pMVar5);
+    pMVar6 = (MLabel *)0x0;
+    if (iVar10 + -1 == 0) {
+      QString::free(pDVar3);
+      pMVar6 = extraout_r1_01;
+    }
+    if (pMVar5 == (MLabel *)0x0) {
+      pMVar6 = (MLabel *)0x0;
+    }
+    if (pMVar5 != (MLabel *)0x0) {
+      pMVar6 = pMVar5 + 0x10;
+    }
+    (**(code **)(*(int *)pMVar2 + 0x34))(pMVar2,pMVar6);
+  }
+  if (*(int *)(*(int *)param_3 + 8) != 0) {
+    pMVar5 = operator_new(0x1c);
+    MLabel::MLabel(pMVar5,param_3,(QGraphicsItem *)0x0);
+    MLabel::setWordWrap(SUB41(pMVar5,0));
+    MLabel::setWrapMode(pMVar5,4);
+    MLabel::setAlignment(pMVar5);
+    if (iVar4 == 0) {
+      pDVar3 = QString("CommonQueryText");
+      MWidgetController::setStyleName((QString *)pMVar5);
+      pMVar6 = (MLabel *)0x0;
+      if (iVar9 + -1 == 0) {
+        QString::free(pDVar3);
+        pMVar6 = extraout_r1;
+      }
+    }
+    else {
+      pDVar3 = QString("CommonSubTitleInverted");
+      MWidgetController::setStyleName((QString *)pMVar5);
+      pMVar6 = (MLabel *)0x0;
+      if (iVar9 + -1 == 0) {
+        QString::free(pDVar3);
+        pMVar6 = extraout_r1_00;
+      }
+    }
+    if (pMVar5 == (MLabel *)0x0) {
+      pMVar6 = (MLabel *)0x0;
+    }
+    if (pMVar5 != (MLabel *)0x0) {
+      pMVar6 = pMVar5 + 0x10;
+    }
+    (**(code **)(*(int *)pMVar2 + 0x34))(pMVar2,pMVar6);
+  }
+  if (*(int *)(this + 0x14) != 0) {
+    (**(code **)(*(int *)pMVar2 + 0x34))(pMVar2,*(int *)(this + 0x14) + 0x10);
+  }
+  QGraphicsWidget::setLayout((QGraphicsLayout *)this_00);
+  MDialog::setCentralWidget(pQVar7);
+  return;
+}
+
+// ===== 0002c918 ConnUi::NfcTagReadPermissionDialog::createContent(QString const&)
+
+/* ConnUi::NfcTagReadPermissionDialog::createContent(QString const&) */
+
+void __thiscall
+ConnUi::NfcTagReadPermissionDialog::ConnUi__NfcTagReadPermissionDialog__createContent
+          (NfcTagReadPermissionDialog *this,QString *param_1)
+
+{
+  
+  this_01 = *(NfcTagReadPermissionDialogPrivate **)(this + 0x1c);
+  iVar5 = 0x15554 + 0x2c944;
+  pQVar3 = (QString *)MDialog::button(this,0x4000);
+  qtTrId(local_2c,"qtn_nfc_tags_view");
+  MButtonModel::setText(pQVar3);
+  pQVar3 = (QString *)MDialog::button(this,0x10000);
+  qtTrId(&local_30,"qtn_nfc_tags_discard");
+  MButtonModel::setText(pQVar3);
+  qtTrId(&local_34,"qtn_nfc_tags_text_tit");
+  local_3c = *(Data **)@QString::shared_null;
+  *(int *)local_3c = *(int *)local_3c + 1;
+  pDVar6 = *(Data **)param_1;
+  puVar7 = *(ushort **)(pDVar6 + 0xc);
+  puVar9 = puVar7 + *(int *)(pDVar6 + 8);
+  local_38 = local_3c;
+  if (puVar7 != puVar9) {
+    uVar1 = *puVar7;
+    if ((uVar1 == 0xd || 0x1f < uVar1) || (uVar1 == 10)) {
+      QString::append(&local_3c);
+    }
+    puVar8 = puVar7 + 1;
+    if (puVar8 != puVar9) {
+      if (((int)puVar9 + (-2 - (int)puVar7)) * 0x40000000 < 0) {
+        uVar1 = *puVar8;
+        if ((uVar1 != 0xd && uVar1 < 0x20) && (uVar1 != 10)) goto joined_r0x0002caec;
+        QString::append(&local_3c);
+        goto joined_r0x0002caec;
+      }
+      do {
+        while( true ) {
+          uVar1 = *puVar8;
+          if ((uVar1 == 0xd || 0x1f < uVar1) || (uVar1 == 10)) {
+            QString::append(&local_3c);
+          }
+          uVar1 = puVar8[1];
+          if ((uVar1 != 0xd && uVar1 < 0x20) && (uVar1 != 10)) break;
+          QString::append(&local_3c);
+          puVar7 = puVar8;
+joined_r0x0002caec:
+          puVar8 = puVar7 + 2;
+          if (puVar8 == puVar9) goto LAB_0002cb68;
+        }
+        puVar8 = puVar8 + 2;
+      } while (puVar8 != puVar9);
+    }
+  }
+LAB_0002cb68:
+  local_40 = QString("icon-m-content-note-inverse");
+  this_00 = operator_new(0x1c);
+  MImageWidget::MImageWidget(this_00,(QString *)&local_40,(QGraphicsItem *)0x0);
+  *(MImageWidget **)(this_01 + 0x10) = this_00;
+  NfcTagReadPermissionDialogPrivate::ConnUi__NfcTagReadPermissionDialogPrivate__createContent
+            (this_01,(QString *)&local_34,(QString *)&local_38,(QString *)&local_3c);
+  return;
+}
+
+// ===== 0002ccc0 ConnUi::NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(QString const&)
+
+/* ConnUi::NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(QString const&) */
+
+NfcTagReadPermissionDialog * __thiscall
+ConnUi::NfcTagReadPermissionDialog::ConnUi__NfcTagReadPermissionDialog__NfcTagReadPermissionDialog
+          (NfcTagReadPermissionDialog *this,QString *param_1)
+
+{
+  
+  iVar3 = 0x151bc + 0x2ccdc;
+  local_1c[0] = QString("");
+  local_20 = &WORD_00014000;
+  MMessageBox::MMessageBox((MMessageBox *)this,local_1c,&local_20);
+  iVar3 = *(int *)@vtable for ConnUi::NfcTagReadPermissionDialog;
+  *(int *)(this + 0x10) = iVar3 + 0x1ec;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x150;
+  this_00 = operator_new(0x24);
+  NfcTagReadPermissionDialogPrivate::
+  ConnUi__NfcTagReadPermissionDialogPrivate__NfcTagReadPermissionDialogPrivate(this_00,this);
+  *(NfcTagReadPermissionDialogPrivate **)(this + 0x1c) = this_00;
+  ConnUi__NfcTagReadPermissionDialog__createContent(this,param_1);
+  return this;
+}
+
+// ===== 0002cd8c ConnUi::NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(QString const&)
+
+/* ConnUi::NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(QString const&) */
+
+NfcTagReadPermissionDialog * __thiscall
+ConnUi::NfcTagReadPermissionDialog::ConnUi__NfcTagReadPermissionDialog__NfcTagReadPermissionDialog
+          (NfcTagReadPermissionDialog *this,QString *param_1)
+
+{
+  
+  iVar3 = 0x150f0 + 0x2cda8;
+  local_1c[0] = QString("");
+  local_20 = &WORD_00014000;
+  MMessageBox::MMessageBox((MMessageBox *)this,local_1c,&local_20);
+  iVar3 = *(int *)@vtable for ConnUi::NfcTagReadPermissionDialog;
+  *(int *)(this + 0x10) = iVar3 + 0x1ec;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x150;
+  this_00 = operator_new(0x24);
+  NfcTagReadPermissionDialogPrivate::
+  ConnUi__NfcTagReadPermissionDialogPrivate__NfcTagReadPermissionDialogPrivate(this_00,this);
+  *(NfcTagReadPermissionDialogPrivate **)(this + 0x1c) = this_00;
+  ConnUi__NfcTagReadPermissionDialog__createContent(this,param_1);
+  return this;
+}
+
+// ===== 0002ce58 ConnUi::NfcTagReadPermissionDialogPrivate::getApplicationInfo(QString const&, QString&, QString&) const
+
+/* ConnUi::NfcTagReadPermissionDialogPrivate::getApplicationInfo(QString const&, QString&, QString&)
+   const */
+
+undefined4 __thiscall
+ConnUi::NfcTagReadPermissionDialogPrivate::
+ConnUi__NfcTagReadPermissionDialogPrivate__getApplicationInfo
+          (NfcTagReadPermissionDialogPrivate *this,QString *param_1,QString *param_2,
+          QString *param_3)
+
+{
+  
+  iVar4 = 0x15028 + 0x2ce70;
+  local_38 = QString("/usr/share/applications/%1.desktop");
+  local_2c = 0x20;
+  QString::arg((QString *)&local_34,(int)&local_38,(QChar *)param_1);
+  QFileInfo::QFileInfo(aQStack_3c,(QString *)&local_34);
+  iVar2 = QFileInfo::exists();
+  QFileInfo::~QFileInfo(aQStack_3c);
+  if (iVar2 == 0) {
+    QString::toUtf8();
+    qWarning("NfcTagReadPermissionDialog: No desktop file provided for application %s",local_40[3]);
+    uVar5 = 0;
+    if (iVar4 + -1 == 0) {
+      qFree(local_40);
+      uVar5 = 0;
+    }
+    goto LAB_0002cf4c;
+  }
+  MDesktopEntry::MDesktopEntry(aMStack_5c,(QString *)&local_34);
+  MDesktopEntry::name();
+  if (*(int *)(local_44 + 8) == 0) {
+    iVar4 = 1;
+    pDVar3 = local_44;
+  }
+  else {
+    MDesktopEntry::icon();
+    iVar4 = 1 - *(uint *)(local_48 + 8);
+    if (1 < *(uint *)(local_48 + 8)) {
+      iVar4 = 0;
+    }
+    if (iVar2 + -1 == 0) {
+      QString::free(local_48);
+      pDVar3 = local_44;
+    }
+    else {
+      pDVar3 = local_44;
+    }
+  }
+  if (iVar2 + -1 == 0) {
+    QString::free(local_44);
+    if (iVar4 == 0) goto LAB_0002cff4;
+    uVar5 = 0;
+  }
+  else if (iVar4 == 0) {
+LAB_0002cff4:
+    MDesktopEntry::name();
+    local_30[0] = 0x9c;
+    QString::split((QList<QString> *)&local_50,&local_4c,local_30,iVar4,1);
+    if (*(int *)local_50 != 1) {
+      QList<QString>::QList_QString___detach_helper((QList<QString> *)&local_50);
+    }
+    QString::operator=(param_2,(QString *)(local_50 + *(int *)(local_50 + 8) * 4 + 0x14));
+    if (local_50 != (Data *)0x0) {
+      if (iVar4 + -1 == 0) {
+        QList<QString>::QList_QString___free((QList<QString> *)&local_50,local_50);
+      }
+    }
+    MDesktopEntry::icon();
+    QString::operator=(param_3,(QString *)&local_54);
+    if (iVar4 + -1 == 0) {
+      uVar5 = 1;
+      QString::free(local_54);
+    }
+    else {
+      uVar5 = 1;
+    }
+  }
+  else {
+    uVar5 = 0;
+  }
+  MDesktopEntry::~MDesktopEntry(aMStack_5c);
+LAB_0002cf4c:
+  return uVar5;
+}
+
+// ===== 0002d170 ConnUi::NfcTagReadPermissionDialog::createContent(QStringList const&)
+
+/* ConnUi::NfcTagReadPermissionDialog::createContent(QStringList const&) */
+
+void __thiscall
+ConnUi::NfcTagReadPermissionDialog::ConnUi__NfcTagReadPermissionDialog__createContent
+          (NfcTagReadPermissionDialog *this,QStringList *param_1)
+
+{
+  QList<QString> *this_02;
+  
+  iVar7 = 0x14cf4;
+  this_01 = *(NfcTagReadPermissionDialogPrivate **)(this + 0x1c);
+  pQVar3 = (QString *)MDialog::button(this,0x4000);
+  iVar7 = iVar7 + 0x2d1a4;
+  qtTrId(&local_30,"qtn_nfc_tags_view");
+  MButtonModel::setText(pQVar3);
+  pQVar3 = (QString *)MDialog::button(this,0x10000);
+  qtTrId(&local_34,"qtn_nfc_tags_discard");
+  MButtonModel::setText(pQVar3);
+  iVar5 = @QString::shared_null;
+  local_38 = *(Data **)@QString::shared_null;
+  this_02 = (QList<QString> *)(this_01 + 0x18);
+  local_3c = QString("icon-m-content-nfc-inverse");
+  piVar8 = *(int **)param_1;
+  if (*(int **)(this_01 + 0x18) != piVar8) {
+    piVar4 = *(int **)(this_01 + 0x18);
+    if (iVar6 + -1 == 0) {
+      QList<QString>::QList_QString___free(this_02,*(Data **)(this_01 + 0x18));
+    }
+    *(int **)(this_01 + 0x18) = piVar8;
+    if ((*(byte *)(piVar8 + 4) & 1) == 0) {
+      QList<QString>::QList_QString___detach_helper(this_02);
+    }
+  }
+  pQVar3 = (QString *)(this_01 + 0x1c);
+  if ((*(int *)(*(int *)(this_01 + 0x1c) + 8) == 0) ||
+     (cVar2 = QtPrivate::QStringList_contains(this_02,pQVar3,1), cVar2 == '\0')) {
+    if (**(int **)(this_01 + 0x18) != 1) {
+      QList<QString>::QList_QString___detach_helper(this_02);
+    }
+    QString::operator=(pQVar3,(QString *)
+                              (*(int *)(this_01 + 0x18) + *(int *)(*(int *)(this_01 + 0x18) + 8) * 4
+                              + 0x14));
+  }
+  if ((1 < *(int *)(*(int *)(this_01 + 0x18) + 0xc) - *(int *)(*(int *)(this_01 + 0x18) + 8)) &&
+     (this_01[0x20] == (NfcTagReadPermissionDialogPrivate)0x0)) {
+    qtTrId(&local_40,"qtn_nfc_tags_change_app_open");
+    MDialog::addButton((QString *)this);
+    this_01[0x20] = (NfcTagReadPermissionDialogPrivate)0x1;
+  }
+  iVar6 = NfcTagReadPermissionDialogPrivate::
+          ConnUi__NfcTagReadPermissionDialogPrivate__getApplicationInfo
+                    (this_01,pQVar3,(QString *)&local_38,(QString *)&local_3c);
+  if (iVar6 != 0) {
+    qtTrId(&local_44,"qtn_nfc_tags_app_txt");
+    local_2c = 0x20;
+    QString::arg((QString *)&local_48,(int)&local_44,(QChar *)&local_38);
+    QString::operator=((QString *)&local_38,(QString *)&local_48);
+    pQVar3 = (QString *)MDialog::button(this,0x4000);
+    qtTrId(&local_4c,"qtn_nfc_tags_open");
+    MButtonModel::setText(pQVar3);
+  }
+  this_00 = operator_new(0x1c);
+  MImageWidget::MImageWidget(this_00,(QGraphicsItem *)0x0);
+  *(MImageWidget **)(this_01 + 0x10) = this_00;
+  QFileInfo::QFileInfo(aQStack_50,(QString *)&local_3c);
+  iVar6 = QFileInfo::isRelative();
+  QFileInfo::~QFileInfo(aQStack_50);
+  if (iVar6 == 0) {
+    local_54 = iVar6;
+    QPixmap::QPixmap(aQStack_68,(QString *)&local_3c,0,&local_54);
+    MImageWidget::setPixmap(*(QPixmap **)(this_01 + 0x10));
+    QPixmap::~QPixmap(aQStack_68);
+  }
+  else {
+    MImageWidget::setImage(*(QString **)(this_01 + 0x10));
+  }
+  qtTrId(&local_58,"qtn_nfc_tags_gen_tit");
+  local_5c = *(Data **)(iVar7 + iVar5);
+  NfcTagReadPermissionDialogPrivate::ConnUi__NfcTagReadPermissionDialogPrivate__createContent
+            (this_01,(QString *)&local_58,(QString *)&local_38,(QString *)&local_5c);
+  return;
+}
+
+// ===== 0002d68c ConnUi::NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(QStringList const&, QString const&)
+
+/* ConnUi::NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(QStringList const&, QString
+   const&) */
+
+NfcTagReadPermissionDialog * __thiscall
+ConnUi::NfcTagReadPermissionDialog::ConnUi__NfcTagReadPermissionDialog__NfcTagReadPermissionDialog
+          (NfcTagReadPermissionDialog *this,QStringList *param_1,QString *param_2)
+
+{
+  
+  iVar3 = 0x147f0 + 0x2d6a8;
+  local_1c = QString("");
+  local_20 = &WORD_00014000;
+  MMessageBox::MMessageBox((MMessageBox *)this,&local_1c,&local_20);
+  iVar3 = *(int *)@vtable for ConnUi::NfcTagReadPermissionDialog;
+  *(int *)(this + 0x10) = iVar3 + 0x1ec;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x150;
+  this_00 = operator_new(0x24);
+  NfcTagReadPermissionDialogPrivate::
+  ConnUi__NfcTagReadPermissionDialogPrivate__NfcTagReadPermissionDialogPrivate(this_00,this);
+  *(NfcTagReadPermissionDialogPrivate **)(this + 0x1c) = this_00;
+  QString::operator=((QString *)(this_00 + 0x1c),param_2);
+  ConnUi__NfcTagReadPermissionDialog__createContent(this,param_1);
+  return this;
+}
+
+// ===== 0002d768 ConnUi::NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(QStringList const&, QString const&)
+
+/* ConnUi::NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(QStringList const&, QString
+   const&) */
+
+NfcTagReadPermissionDialog * __thiscall
+ConnUi::NfcTagReadPermissionDialog::ConnUi__NfcTagReadPermissionDialog__NfcTagReadPermissionDialog
+          (NfcTagReadPermissionDialog *this,QStringList *param_1,QString *param_2)
+
+{
+  
+  iVar3 = 0x14714 + 0x2d784;
+  local_1c = QString("");
+  local_20 = &WORD_00014000;
+  MMessageBox::MMessageBox((MMessageBox *)this,&local_1c,&local_20);
+  iVar3 = *(int *)@vtable for ConnUi::NfcTagReadPermissionDialog;
+  *(int *)(this + 0x10) = iVar3 + 0x1ec;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 8) = iVar3 + 0x150;
+  this_00 = operator_new(0x24);
+  NfcTagReadPermissionDialogPrivate::
+  ConnUi__NfcTagReadPermissionDialogPrivate__NfcTagReadPermissionDialogPrivate(this_00,this);
+  *(NfcTagReadPermissionDialogPrivate **)(this + 0x1c) = this_00;
+  QString::operator=((QString *)(this_00 + 0x1c),param_2);
+  ConnUi__NfcTagReadPermissionDialog__createContent(this,param_1);
+  return this;
+}
+
+// ===== 0002d844 ConnUi::NfcTagReadPermissionDialog::createContent(URINDEFRecord const*, QString const&)
+
+/* ConnUi::NfcTagReadPermissionDialog::createContent(URINDEFRecord const*, QString const&) */
+
+void __thiscall
+ConnUi::NfcTagReadPermissionDialog::ConnUi__NfcTagReadPermissionDialog__createContent
+          (NfcTagReadPermissionDialog *this,URINDEFRecord *param_1,QString *param_2)
+
+{
+  
+  iVar9 = "qtn_nfc_tags_view";
+  this_00 = *(NfcTagReadPermissionDialogPrivate **)(this + 0x1c);
+  pQVar2 = (QString *)MDialog::button(this,0x4000);
+  iVar8 = 0x14610 + 0x2d888;
+  qtTrId(&local_34,iVar8 + iVar9);
+  MButtonModel::setText(pQVar2);
+  pQVar2 = (QString *)MDialog::button(this,0x10000);
+  qtTrId(&local_38,"qtn_nfc_tags_discard");
+  MButtonModel::setText(pQVar2);
+  local_3c = *(Data **)param_2;
+  iVar6 = @QString::shared_null;
+  local_48 = *(Data **)@QString::shared_null;
+  *(int *)local_48 = *(int *)local_48 + 1;
+  local_44 = local_48;
+  local_40 = local_48;
+  if (param_1 != (URINDEFRecord *)0x0) {
+    piVar3 = (int *)URINDEFRecord::getURI();
+    QString::fromUtf8(&local_4c,*(int *)(*piVar3 + 0xc));
+    QString::operator=((QString *)&local_48,(QString *)&local_4c);
+    local_50 = QString(":");
+    iVar11 = QString::indexOf((QString *)&local_48,&local_50,0,1);
+    local_2c[0] = iVar11 != -1;
+    puVar12 = (undefined1 *)(uint)(byte)local_2c[0];
+    if (puVar12 != (undefined1 *)0x0) {
+      puVar12 = local_2c;
+    }
+    if (puVar12 == (undefined1 *)0x0) {
+      QString::fromAscii(aQStack_54,"http://");
+      QString::append(aQStack_54);
+      QString::operator=((QString *)&local_48,aQStack_54);
+      QString::QString__D_QString(aQStack_54);
+    }
+  }
+  local_58 = QString("http");
+  iVar11 = QString::startsWith((QString *)&local_48,&local_58,1);
+  iVar13 = "tel:";
+  if (iVar11 == 0) {
+    local_64 = QString("tel:");
+    iVar11 = QString::startsWith((QString *)&local_48,&local_64,1);
+    if (iVar11 == 0) {
+      local_68 = QString("callto:");
+      iVar11 = QString::startsWith((QString *)&local_48,&local_68,1);
+    }
+    else {
+      iVar11 = 1;
+    }
+    if (iVar11 == 0) {
+      local_88 = QString("sms:");
+      iVar11 = QString::startsWith((QString *)&local_48,&local_88,1);
+      iVar13 = @QListData::shared_null;
+      if (iVar11 == 0) {
+        ContentAction::Action::defaultActionForScheme((QString *)aAStack_d4);
+        iVar9 = ContentAction::Action::isValid();
+        pDVar7 = *(Data **)(iVar8 + iVar13);
+        if (iVar9 == 0) {
+          pcVar10 = *(code **)(*(int *)this + 0x13c);
+          local_cc = *(int **)(iVar8 + iVar6);
+          local_c8 = pDVar7;
+          uVar5 = QStringList::QStringList__operator___QString_const__
+                            ((QStringList *)&local_c8,(QString *)&local_cc);
+          (*pcVar10)(this,uVar5);
+          QString::QString__D_QString((QString *)&local_cc);
+          if (local_c8 != (Data *)0x0) {
+            if (iVar9 + -1 == 0) {
+              QList<QString>::QList_QString___free((QList<QString> *)&local_c8,local_c8);
+            }
+          }
+        }
+        else {
+          pcVar10 = *(code **)(*(int *)this + 0x13c);
+          local_c0 = pDVar7;
+          ContentAction::Action::name();
+          uVar5 = QStringList::QStringList__operator___QString_const__
+                            ((QStringList *)&local_c0,aQStack_c4);
+          (*pcVar10)(this,uVar5);
+          QString::QString__D_QString(aQStack_c4);
+          if (local_c0 != (Data *)0x0) {
+            if (iVar9 + -1 == 0) {
+              QList<QString>::QList_QString___free((QList<QString> *)&local_c0,local_c0);
+            }
+          }
+        }
+        ContentAction::Action::~Action(aAStack_d4);
+        *(int *)local_48 = iVar9;
+        goto joined_r0x0002e2e8;
+      }
+      qtTrId(&local_8c,"qtn_nfc_tags_sms_tit");
+      QString::operator=((QString *)&local_44,(QString *)&local_8c);
+      QString::toUtf8();
+      QUrl::fromPercentEncoding((QByteArray *)&local_98);
+      QUrl::QUrl(aQStack_90,(QString *)&local_98);
+      local_a0 = QString("body");
+      QUrl::queryItemValue((QString *)&local_9c);
+      QUrl::path();
+      NfcTagReadPermissionDialogPrivate::
+      ConnUi__NfcTagReadPermissionDialogPrivate__addLeftToRightMark(this_00,(QString *)&local_a4);
+      qtTrId(&local_a8,"qtn_nfc_tags_sms_receiver");
+      local_30 = 0x20;
+      QString::arg((QString *)&local_ac,(int)&local_a8,(QChar *)&local_a4);
+      QString::operator=((QString *)&local_40,(QString *)&local_ac);
+      if (*(int *)(local_9c + 8) != 0) {
+        QString::fromAscii(aQStack_b0,"\n");
+        QString::append(aQStack_b0);
+        QString::append((QString *)&local_40);
+        QString::QString__D_QString(aQStack_b0);
+      }
+      local_b4 = QString("icon-m-content-sms-inverse");
+      pMVar4 = operator_new(0x1c);
+      MImageWidget::MImageWidget(pMVar4,(QString *)&local_b4,(QGraphicsItem *)0x0);
+      *(MImageWidget **)(this_00 + 0x10) = pMVar4;
+      pQVar2 = (QString *)MDialog::button(this,0x4000);
+      qtTrId(&local_b8,"qtn_comm_send");
+      MButtonModel::setText(pQVar2);
+      qtTrId(&local_bc,iVar8 + iVar9);
+      MDialog::addButton(this,&local_bc,8);
+      this_00[0x21] = (NfcTagReadPermissionDialogPrivate)0x1;
+      QUrl::~QUrl(aQStack_90);
+    }
+    else {
+      qtTrId(&local_6c,"qtn_nfc_tags_contact_tit");
+      QString::operator=((QString *)&local_44,(QString *)&local_6c);
+      QString::operator=((QString *)&local_40,(QString *)&local_48);
+      local_70 = (Data *)QString::fromAscii_helper((iVar8 + iVar13),-1);
+      iVar6 = QString::startsWith((QString *)&local_48,&local_70,1);
+      if (iVar6 == 0) {
+        local_78 = QString::fromAscii_helper("callto:",-1);
+        pQVar2 = (QString *)&local_78;
+      }
+      else {
+        local_74 = QString::fromAscii_helper((iVar8 + iVar13),-1);
+        pQVar2 = (QString *)&local_74;
+      }
+      QString::remove((QString *)&local_40,pQVar2,1);
+      QString::QString__D_QString(pQVar2);
+      NfcTagReadPermissionDialogPrivate::
+      ConnUi__NfcTagReadPermissionDialogPrivate__addLeftToRightMark(this_00,(QString *)&local_40);
+      local_7c = QString("icon-m-content-avatar-placeholder-inverse");
+      pMVar4 = operator_new(0x1c);
+      MImageWidget::MImageWidget(pMVar4,(QString *)&local_7c,(QGraphicsItem *)0x0);
+      *(MImageWidget **)(this_00 + 0x10) = pMVar4;
+      pQVar2 = (QString *)MDialog::button(this,0x4000);
+      qtTrId(&local_80,"qtn_comm_call");
+      MButtonModel::setText(pQVar2);
+      qtTrId(&local_84,iVar8 + iVar9);
+      MDialog::addButton(this,&local_84,8);
+      this_00[0x21] = (NfcTagReadPermissionDialogPrivate)0x1;
+    }
+  }
+  else {
+    qtTrId(&local_5c,"qtn_nfc_tags_url_tit");
+    QString::operator=((QString *)&local_44,(QString *)&local_5c);
+    iVar9 = "icon-m-content-url-inverse";
+    QString::operator=((QString *)&local_40,(QString *)&local_48);
+    local_60 = (Data *)QString::fromAscii_helper((iVar8 + iVar9),-1);
+    pMVar4 = operator_new(0x1c);
+    MImageWidget::MImageWidget(pMVar4,(QString *)&local_60,(QGraphicsItem *)0x0);
+    *(MImageWidget **)(this_00 + 0x10) = pMVar4;
+  }
+  NfcTagReadPermissionDialogPrivate::ConnUi__NfcTagReadPermissionDialogPrivate__createContent
+            (this_00,(QString *)&local_44,(QString *)&local_3c,(QString *)&local_40);
+  *(int *)local_48 = iVar9;
+joined_r0x0002e2e8:
+  if (iVar9 == 0) {
+    QString::free(local_48);
+  }
+  return;
+}
+
+// ===== 0002e53c ConnUi::NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(URINDEFRecord const*, QString const&)
+
+/* ConnUi::NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(URINDEFRecord const*, QString
+   const&) */
+
+NfcTagReadPermissionDialog * __thiscall
+ConnUi::NfcTagReadPermissionDialog::ConnUi__NfcTagReadPermissionDialog__NfcTagReadPermissionDialog
+          (NfcTagReadPermissionDialog *this,URINDEFRecord *param_1,QString *param_2)
+
+{
+  
+  iVar3 = 0x13940 + 0x2e558;
+  local_1c = QString("");
+  local_20 = &WORD_00014000;
+  MMessageBox::MMessageBox((MMessageBox *)this,&local_1c,&local_20);
+  iVar3 = *(int *)@vtable for ConnUi::NfcTagReadPermissionDialog;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 0x10) = iVar3 + 0x1ec;
+  *(int *)(this + 8) = iVar3 + 0x150;
+  this_00 = operator_new(0x24);
+  NfcTagReadPermissionDialogPrivate::
+  ConnUi__NfcTagReadPermissionDialogPrivate__NfcTagReadPermissionDialogPrivate(this_00,this);
+  *(NfcTagReadPermissionDialogPrivate **)(this + 0x1c) = this_00;
+  ConnUi__NfcTagReadPermissionDialog__createContent(this,param_1,param_2);
+  return this;
+}
+
+// ===== 0002e610 ConnUi::NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(URINDEFRecord const*, QString const&)
+
+/* ConnUi::NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(URINDEFRecord const*, QString
+   const&) */
+
+NfcTagReadPermissionDialog * __thiscall
+ConnUi::NfcTagReadPermissionDialog::ConnUi__NfcTagReadPermissionDialog__NfcTagReadPermissionDialog
+          (NfcTagReadPermissionDialog *this,URINDEFRecord *param_1,QString *param_2)
+
+{
+  
+  iVar3 = 0x1386c + 0x2e62c;
+  local_1c = QString("");
+  local_20 = &WORD_00014000;
+  MMessageBox::MMessageBox((MMessageBox *)this,&local_1c,&local_20);
+  iVar3 = *(int *)@vtable for ConnUi::NfcTagReadPermissionDialog;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 0x10) = iVar3 + 0x1ec;
+  *(int *)(this + 8) = iVar3 + 0x150;
+  this_00 = operator_new(0x24);
+  NfcTagReadPermissionDialogPrivate::
+  ConnUi__NfcTagReadPermissionDialogPrivate__NfcTagReadPermissionDialogPrivate(this_00,this);
+  *(NfcTagReadPermissionDialogPrivate **)(this + 0x1c) = this_00;
+  ConnUi__NfcTagReadPermissionDialog__createContent(this,param_1,param_2);
+  return this;
+}
+
+// ===== 0002e6e4 ConnUi::NfcTagReadPermissionDialog::createContent(QString const&, QString const&)
+
+/* ConnUi::NfcTagReadPermissionDialog::createContent(QString const&, QString const&) */
+
+void ConnUi::NfcTagReadPermissionDialog::ConnUi__NfcTagReadPermissionDialog__createContent
+               (QString *param_1,QString *param_2)
+
+{
+  
+  this_01 = *(NfcTagReadPermissionDialogPrivate **)(param_1 + 0x1c);
+  pQVar2 = (QString *)MDialog::button(param_1,0x4000);
+  iVar10 = 0x13778 + 0x2e720;
+  qtTrId(local_2c,"qtn_nfc_tags_view");
+  MButtonModel::setText(pQVar2);
+  pQVar2 = (QString *)MDialog::button(param_1,0x10000);
+  qtTrId(&local_30,"qtn_nfc_tags_discard");
+  MButtonModel::setText(pQVar2);
+  local_34 = QString("ovistore:link");
+  iVar6 = QString::startsWith(param_2,&local_34,0);
+  if (iVar6 == 0) {
+    local_38 = QString("nokia.com:ovistore:link");
+    iVar6 = QString::startsWith(param_2,&local_38,0);
+  }
+  else {
+    iVar6 = 1;
+  }
+  iVar11 = "icon-m-content-ovi-store-inverse";
+  if (iVar6 == 0) {
+    ContentAction::Action::defaultActionForString(aQStack_68);
+    iVar6 = ContentAction::Action::isValid();
+    pDVar9 = *(Data **)@QListData::shared_null;
+    if (iVar6 == 0) {
+      pcVar12 = *(code **)(*(int *)param_1 + 0x13c);
+      iVar6 = @QString::shared_null;
+      pDVar8 = *(Data **)@QString::shared_null;
+      local_44 = pDVar9;
+      if (*(int *)pDVar9 == 1) {
+        local_60 = pDVar8;
+        puVar4 = QListData::append();
+        *puVar4 = local_60;
+      }
+      else {
+        iVar11 = *(int *)(pDVar9 + 8);
+        local_5c = 0x7fffffff;
+        pDVar3 = (Data *)QListData::detach_grow((int *)&local_44,(int)&local_5c);
+        pDVar9 = pDVar9 + iVar11 * 4 + 0x14;
+        iVar11 = local_5c * 4;
+        iVar15 = *(int *)(local_44 + 8) + 4;
+        pDVar5 = local_44 + iVar15 * 4 + 4;
+        pDVar14 = pDVar5 + iVar11;
+        if (pDVar5 != pDVar14) {
+          if (pDVar5 != (Data *)0x0) {
+            piVar13 = *(int **)pDVar9;
+            *(int **)pDVar5 = piVar13;
+          }
+          pDVar7 = local_44 + iVar15 * 4 + 8;
+          iVar11 = 4;
+          if (pDVar14 != pDVar7) {
+            if (-1 < (int)(pDVar14 + (-4 - (int)pDVar5)) * 0x20000000) goto LAB_0002eda8;
+            while( true ) {
+              if (pDVar7 != (Data *)0x0) {
+                piVar13 = *(int **)(pDVar9 + iVar11);
+                *(int **)(pDVar5 + iVar11) = piVar13;
+              }
+              pDVar7 = pDVar7 + 4;
+              iVar11 = iVar11 + 4;
+              if (pDVar14 == pDVar7) break;
+LAB_0002eda8:
+              if (pDVar7 != (Data *)0x0) {
+                piVar13 = *(int **)(pDVar9 + iVar11);
+                *(int **)(pDVar5 + iVar11) = piVar13;
+              }
+              pDVar7 = pDVar7 + 4;
+              iVar11 = iVar11 + 4;
+            }
+          }
+          iVar11 = local_5c << 2;
+          iVar15 = *(int *)(local_44 + 8) + 4;
+        }
+        iVar15 = local_5c * 4 + iVar15 * 4;
+        pDVar5 = local_44 + iVar15 + 8;
+        pDVar14 = local_44 + *(int *)(local_44 + 0xc) * 4 + 0x14;
+        if (pDVar5 != pDVar14) {
+          pDVar9 = pDVar9 + iVar11;
+          if (pDVar5 != (Data *)0x0) {
+            piVar13 = *(int **)pDVar9;
+            *(int **)pDVar5 = piVar13;
+          }
+          pDVar7 = local_44 + iVar15 + 0xc;
+          iVar11 = 4;
+          if (pDVar14 != pDVar7) {
+            if (-1 < (int)(pDVar14 + (-4 - (int)pDVar5)) * 0x20000000) goto LAB_0002ee90;
+            while( true ) {
+              if (pDVar7 != (Data *)0x0) {
+                piVar13 = *(int **)(pDVar9 + iVar11);
+                *(int **)(pDVar5 + iVar11) = piVar13;
+              }
+              pDVar7 = pDVar7 + 4;
+              iVar11 = iVar11 + 4;
+              if (pDVar14 == pDVar7) break;
+LAB_0002ee90:
+              if (pDVar7 != (Data *)0x0) {
+                piVar13 = *(int **)(pDVar9 + iVar11);
+                *(int **)(pDVar5 + iVar11) = piVar13;
+              }
+              pDVar7 = pDVar7 + 4;
+              iVar11 = iVar11 + 4;
+            }
+          }
+        }
+        if (iVar11 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)&local_44,pDVar3);
+        }
+        iVar11 = *(int *)(local_44 + 8) * 4 + 0x14;
+        if (local_44 + local_5c * 4 + iVar11 != (Data *)0x0) {
+          piVar13 = *(int **)(iVar10 + iVar6);
+          *(int **)(local_44 + local_5c * 4 + iVar11) = piVar13;
+        }
+      }
+      (*pcVar12)(param_1,(QList<QString> *)&local_44);
+      pDVar8 = *(Data **)(iVar10 + iVar6);
+      if (local_44 != (Data *)0x0) {
+        if (iVar10 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)&local_44,local_44);
+        }
+      }
+    }
+    else {
+      pcVar12 = *(code **)(*(int *)param_1 + 0x13c);
+      local_3c = pDVar9;
+      ContentAction::Action::name();
+      pDVar9 = local_3c;
+      if (*(int *)local_3c == 1) {
+        local_60 = local_40;
+        puVar4 = QListData::append();
+        *puVar4 = local_60;
+      }
+      else {
+        iVar10 = *(int *)(local_3c + 8);
+        local_5c = 0x7fffffff;
+        pDVar3 = (Data *)QListData::detach_grow((int *)&local_3c,(int)&local_5c);
+        pDVar9 = pDVar9 + iVar10 * 4 + 0x14;
+        iVar10 = local_5c * 4;
+        iVar6 = *(int *)(local_3c + 8) + 4;
+        pDVar5 = local_3c + iVar6 * 4 + 4;
+        pDVar14 = pDVar5 + iVar10;
+        if (pDVar5 != pDVar14) {
+          if (pDVar5 != (Data *)0x0) {
+            piVar13 = *(int **)pDVar9;
+            *(int **)pDVar5 = piVar13;
+          }
+          pDVar7 = local_3c + iVar6 * 4 + 8;
+          iVar10 = 4;
+          if (pDVar14 != pDVar7) {
+            if (-1 < (int)(pDVar14 + (-4 - (int)pDVar5)) * 0x20000000) goto LAB_0002e924;
+            while( true ) {
+              if (pDVar7 != (Data *)0x0) {
+                piVar13 = *(int **)(pDVar9 + iVar10);
+                *(int **)(pDVar5 + iVar10) = piVar13;
+              }
+              pDVar7 = pDVar7 + 4;
+              iVar10 = iVar10 + 4;
+              if (pDVar14 == pDVar7) break;
+LAB_0002e924:
+              if (pDVar7 != (Data *)0x0) {
+                piVar13 = *(int **)(pDVar9 + iVar10);
+                *(int **)(pDVar5 + iVar10) = piVar13;
+              }
+              pDVar7 = pDVar7 + 4;
+              iVar10 = iVar10 + 4;
+            }
+          }
+          iVar10 = local_5c << 2;
+          iVar6 = *(int *)(local_3c + 8) + 4;
+        }
+        iVar6 = local_5c * 4 + iVar6 * 4;
+        pDVar5 = local_3c + iVar6 + 8;
+        pDVar14 = local_3c + *(int *)(local_3c + 0xc) * 4 + 0x14;
+        if (pDVar5 != pDVar14) {
+          pDVar9 = pDVar9 + iVar10;
+          if (pDVar5 != (Data *)0x0) {
+            piVar13 = *(int **)pDVar9;
+            *(int **)pDVar5 = piVar13;
+          }
+          pDVar7 = local_3c + iVar6 + 0xc;
+          iVar10 = 4;
+          if (pDVar14 != pDVar7) {
+            if (-1 < (int)(pDVar14 + (-4 - (int)pDVar5)) * 0x20000000) goto LAB_0002ea0c;
+            while( true ) {
+              if (pDVar7 != (Data *)0x0) {
+                piVar13 = *(int **)(pDVar9 + iVar10);
+                *(int **)(pDVar5 + iVar10) = piVar13;
+              }
+              pDVar7 = pDVar7 + 4;
+              iVar10 = iVar10 + 4;
+              if (pDVar14 == pDVar7) break;
+LAB_0002ea0c:
+              if (pDVar7 != (Data *)0x0) {
+                piVar13 = *(int **)(pDVar9 + iVar10);
+                *(int **)(pDVar5 + iVar10) = piVar13;
+              }
+              pDVar7 = pDVar7 + 4;
+              iVar10 = iVar10 + 4;
+            }
+          }
+        }
+        if (iVar10 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)&local_3c,pDVar3);
+        }
+        iVar10 = *(int *)(local_3c + 8) * 4 + 0x14;
+        if (local_3c + local_5c * 4 + iVar10 != (Data *)0x0) {
+          *(Data **)(local_3c + local_5c * 4 + iVar10) = local_40;
+        }
+      }
+      (*pcVar12)(param_1,(QList<QString> *)&local_3c);
+      if (local_3c != (Data *)0x0) {
+        if (iVar10 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)&local_3c,local_3c);
+          ContentAction::Action::~Action((Action *)aQStack_68);
+          return;
+        }
+      }
+    }
+    ContentAction::Action::~Action((Action *)aQStack_68);
+  }
+  else {
+    qtTrId(&local_48,"qtn_nfc_tags_store_tit");
+    local_4c = (Data *)QString::fromAscii_helper((iVar10 + iVar11),-1);
+    this = operator_new(0x1c);
+    MImageWidget::MImageWidget(this,(QString *)&local_4c,(QGraphicsItem *)0x0);
+    *(MImageWidget **)(this_01 + 0x10) = this;
+    this_00 = operator_new(0x1c);
+    MWidgetController::MWidgetController(this_00,(QGraphicsItem *)0x0);
+    iVar6 = "CommonXLargeSpacer";
+    *(MWidgetController **)(this_01 + 0x14) = this_00;
+    local_50 = (Data *)QString::fromAscii_helper((iVar10 + iVar6),-1);
+    MWidgetController::setStyleName((QString *)this_00);
+    local_58 = *(Data **)@QString::shared_null;
+    *(int *)local_58 = *(int *)local_58 + 1;
+    local_54 = local_58;
+    NfcTagReadPermissionDialogPrivate::ConnUi__NfcTagReadPermissionDialogPrivate__createContent
+              (this_01,(QString *)&local_48,(QString *)&local_54,(QString *)&local_58);
+  }
+  return;
+}
+
+// ===== 0002f0f0 ConnUi::NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(QString const&, QString const&)
+
+/* ConnUi::NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(QString const&, QString const&) */
+
+NfcTagReadPermissionDialog * __thiscall
+ConnUi::NfcTagReadPermissionDialog::ConnUi__NfcTagReadPermissionDialog__NfcTagReadPermissionDialog
+          (NfcTagReadPermissionDialog *this,QString *param_1,QString *param_2)
+
+{
+  
+  iVar3 = 0x12d8c + 0x2f10c;
+  local_1c = QString("");
+  local_20 = &WORD_00014000;
+  MMessageBox::MMessageBox((MMessageBox *)this,&local_1c,&local_20);
+  iVar3 = *(int *)@vtable for ConnUi::NfcTagReadPermissionDialog;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 0x10) = iVar3 + 0x1ec;
+  *(int *)(this + 8) = iVar3 + 0x150;
+  this_00 = operator_new(0x24);
+  NfcTagReadPermissionDialogPrivate::
+  ConnUi__NfcTagReadPermissionDialogPrivate__NfcTagReadPermissionDialogPrivate(this_00,this);
+  *(NfcTagReadPermissionDialogPrivate **)(this + 0x1c) = this_00;
+  ConnUi__NfcTagReadPermissionDialog__createContent((QString *)this,param_1);
+  return this;
+}
+
+// ===== 0002f1c4 ConnUi::NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(QString const&, QString const&)
+
+/* ConnUi::NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(QString const&, QString const&) */
+
+NfcTagReadPermissionDialog * __thiscall
+ConnUi::NfcTagReadPermissionDialog::ConnUi__NfcTagReadPermissionDialog__NfcTagReadPermissionDialog
+          (NfcTagReadPermissionDialog *this,QString *param_1,QString *param_2)
+
+{
+  
+  iVar3 = 0x12cb8 + 0x2f1e0;
+  local_1c = QString("");
+  local_20 = &WORD_00014000;
+  MMessageBox::MMessageBox((MMessageBox *)this,&local_1c,&local_20);
+  iVar3 = *(int *)@vtable for ConnUi::NfcTagReadPermissionDialog;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 0x10) = iVar3 + 0x1ec;
+  *(int *)(this + 8) = iVar3 + 0x150;
+  this_00 = operator_new(0x24);
+  NfcTagReadPermissionDialogPrivate::
+  ConnUi__NfcTagReadPermissionDialogPrivate__NfcTagReadPermissionDialogPrivate(this_00,this);
+  *(NfcTagReadPermissionDialogPrivate **)(this + 0x1c) = this_00;
+  ConnUi__NfcTagReadPermissionDialog__createContent((QString *)this,param_1);
+  return this;
+}
+
+// ===== 0002f298 ConnUi::NfcTagReadPermissionDialog::createContent(QString const&, QFileInfo const&)
+
+/* ConnUi::NfcTagReadPermissionDialog::createContent(QString const&, QFileInfo const&) */
+
+void __thiscall
+ConnUi::NfcTagReadPermissionDialog::ConnUi__NfcTagReadPermissionDialog__createContent
+          (NfcTagReadPermissionDialog *this,QString *param_1,QFileInfo *param_2)
+
+{
+  QList<QString> *local_a0;
+  
+  iVar12 = 0x12bc4;
+  this_01 = *(NfcTagReadPermissionDialogPrivate **)(this + 0x1c);
+  pQVar2 = (QString *)MDialog::button(this,0x4000);
+  iVar12 = iVar12 + 0x2f2d4;
+  qtTrId(&local_34,"qtn_nfc_tags_view");
+  MButtonModel::setText(pQVar2);
+  pQVar2 = (QString *)MDialog::button(this,0x10000);
+  qtTrId(&local_38,"qtn_nfc_tags_discard");
+  MButtonModel::setText(pQVar2);
+  iVar7 = @QString::shared_null;
+  local_40 = *(Data **)@QString::shared_null;
+  *(int *)local_40 = *(int *)local_40 + 1;
+  local_3c = local_40;
+  local_44 = QString("text/x-vcard");
+  iVar3 = QString::startsWith(param_1,&local_44,0);
+  if (iVar3 == 0) {
+    local_48 = QString("text/directory");
+    iVar3 = QString::startsWith(param_1,&local_48,0);
+  }
+  else {
+    iVar3 = 1;
+  }
+  if (iVar3 == 0) {
+    QFileInfo::absoluteFilePath();
+    QUrl::fromLocalFile(aQStack_6c);
+    ContentAction::Action::defaultActionForFile(aAStack_90,aQStack_6c);
+    iVar3 = ContentAction::Action::isValid();
+    if (iVar3 == 0) {
+      ContentAction::Action::defaultActionForFile(aQStack_98);
+      ContentAction::Action::operator=(aAStack_90,(Action *)aQStack_98);
+      ContentAction::Action::~Action((Action *)aQStack_98);
+    }
+    iVar3 = ContentAction::Action::isValid();
+    pcVar8 = *(code **)(*(int *)this + 0x13c);
+    pDVar11 = *(Data **)@QListData::shared_null;
+    if (iVar3 == 0) {
+      pDVar10 = *(Data **)(iVar12 + iVar7);
+      local_7c = pDVar11;
+      if (*(int *)pDVar11 == 1) {
+        local_88 = pDVar10;
+        puVar5 = QListData::append();
+        *puVar5 = local_88;
+      }
+      else {
+        iVar3 = *(int *)(pDVar11 + 8);
+        local_84 = 0x7fffffff;
+        pDVar4 = (Data *)QListData::detach_grow((int *)&local_7c,(int)&local_84);
+        pDVar11 = pDVar11 + iVar3 * 4 + 0x14;
+        iVar3 = local_84 * 4;
+        iVar15 = *(int *)(local_7c + 8) + 4;
+        pDVar6 = local_7c + iVar15 * 4 + 4;
+        pDVar13 = pDVar6 + iVar3;
+        if (pDVar6 != pDVar13) {
+          if (pDVar6 != (Data *)0x0) {
+            piVar14 = *(int **)pDVar11;
+            *(int **)pDVar6 = piVar14;
+          }
+          pDVar9 = local_7c + iVar15 * 4 + 8;
+          iVar3 = 4;
+          if (pDVar13 != pDVar9) {
+            if (-1 < (int)(pDVar13 + (-4 - (int)pDVar6)) * 0x20000000) goto LAB_0002fc14;
+            while( true ) {
+              if (pDVar9 != (Data *)0x0) {
+                piVar14 = *(int **)(pDVar11 + iVar3);
+                *(int **)(pDVar6 + iVar3) = piVar14;
+              }
+              pDVar9 = pDVar9 + 4;
+              iVar3 = iVar3 + 4;
+              if (pDVar13 == pDVar9) break;
+LAB_0002fc14:
+              if (pDVar9 != (Data *)0x0) {
+                piVar14 = *(int **)(pDVar11 + iVar3);
+                *(int **)(pDVar6 + iVar3) = piVar14;
+              }
+              pDVar9 = pDVar9 + 4;
+              iVar3 = iVar3 + 4;
+            }
+          }
+          iVar3 = local_84 << 2;
+          iVar15 = *(int *)(local_7c + 8) + 4;
+        }
+        iVar15 = local_84 * 4 + iVar15 * 4;
+        pDVar6 = local_7c + iVar15 + 8;
+        pDVar13 = local_7c + *(int *)(local_7c + 0xc) * 4 + 0x14;
+        if (pDVar6 != pDVar13) {
+          pDVar11 = pDVar11 + iVar3;
+          if (pDVar6 != (Data *)0x0) {
+            piVar14 = *(int **)pDVar11;
+            *(int **)pDVar6 = piVar14;
+          }
+          pDVar9 = local_7c + iVar15 + 0xc;
+          iVar3 = 4;
+          if (pDVar13 != pDVar9) {
+            if (-1 < (int)(pDVar13 + (-4 - (int)pDVar6)) * 0x20000000) goto LAB_0002fcfc;
+            while( true ) {
+              if (pDVar9 != (Data *)0x0) {
+                piVar14 = *(int **)(pDVar11 + iVar3);
+                *(int **)(pDVar6 + iVar3) = piVar14;
+              }
+              pDVar9 = pDVar9 + 4;
+              iVar3 = iVar3 + 4;
+              if (pDVar13 == pDVar9) break;
+LAB_0002fcfc:
+              if (pDVar9 != (Data *)0x0) {
+                piVar14 = *(int **)(pDVar11 + iVar3);
+                *(int **)(pDVar6 + iVar3) = piVar14;
+              }
+              pDVar9 = pDVar9 + 4;
+              iVar3 = iVar3 + 4;
+            }
+          }
+        }
+        if (iVar3 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)&local_7c,pDVar4);
+        }
+        iVar3 = *(int *)(local_7c + 8) * 4 + 0x14;
+        if (local_7c + local_84 * 4 + iVar3 != (Data *)0x0) {
+          piVar14 = *(int **)(iVar12 + iVar7);
+          *(int **)(local_7c + local_84 * 4 + iVar3) = piVar14;
+        }
+      }
+      local_a0 = (QList<QString> *)&local_7c;
+      (*pcVar8)(this,local_a0);
+      pDVar10 = *(Data **)(iVar12 + iVar7);
+      if (local_7c != (Data *)0x0) {
+        if (iVar12 + -1 == 0) {
+          QList<QString>::QList_QString___free(local_a0,local_7c);
+        }
+      }
+    }
+    else {
+      local_74 = pDVar11;
+      ContentAction::Action::name();
+      pDVar11 = local_74;
+      if (*(int *)local_74 == 1) {
+        local_88 = local_78;
+        puVar5 = QListData::append();
+        *puVar5 = local_88;
+      }
+      else {
+        iVar12 = *(int *)(local_74 + 8);
+        local_84 = 0x7fffffff;
+        pDVar4 = (Data *)QListData::detach_grow((int *)&local_74,(int)&local_84);
+        pDVar11 = pDVar11 + iVar12 * 4 + 0x14;
+        iVar12 = local_84 * 4;
+        iVar7 = *(int *)(local_74 + 8) + 4;
+        pDVar6 = local_74 + iVar7 * 4 + 4;
+        pDVar13 = pDVar6 + iVar12;
+        if (pDVar6 != pDVar13) {
+          if (pDVar6 != (Data *)0x0) {
+            piVar14 = *(int **)pDVar11;
+            *(int **)pDVar6 = piVar14;
+          }
+          pDVar9 = local_74 + iVar7 * 4 + 8;
+          iVar12 = 4;
+          if (pDVar13 != pDVar9) {
+            if (-1 < (int)(pDVar13 + (-4 - (int)pDVar6)) * 0x20000000) goto LAB_0002f8b4;
+            while( true ) {
+              if (pDVar9 != (Data *)0x0) {
+                piVar14 = *(int **)(pDVar11 + iVar12);
+                *(int **)(pDVar6 + iVar12) = piVar14;
+              }
+              pDVar9 = pDVar9 + 4;
+              iVar12 = iVar12 + 4;
+              if (pDVar13 == pDVar9) break;
+LAB_0002f8b4:
+              if (pDVar9 != (Data *)0x0) {
+                piVar14 = *(int **)(pDVar11 + iVar12);
+                *(int **)(pDVar6 + iVar12) = piVar14;
+              }
+              pDVar9 = pDVar9 + 4;
+              iVar12 = iVar12 + 4;
+            }
+          }
+          iVar12 = local_84 << 2;
+          iVar7 = *(int *)(local_74 + 8) + 4;
+        }
+        iVar7 = local_84 * 4 + iVar7 * 4;
+        pDVar6 = local_74 + iVar7 + 8;
+        pDVar13 = local_74 + *(int *)(local_74 + 0xc) * 4 + 0x14;
+        if (pDVar6 != pDVar13) {
+          pDVar11 = pDVar11 + iVar12;
+          if (pDVar6 != (Data *)0x0) {
+            piVar14 = *(int **)pDVar11;
+            *(int **)pDVar6 = piVar14;
+          }
+          pDVar9 = local_74 + iVar7 + 0xc;
+          iVar12 = 4;
+          if (pDVar13 != pDVar9) {
+            if (-1 < (int)(pDVar13 + (-4 - (int)pDVar6)) * 0x20000000) goto LAB_0002f99c;
+            while( true ) {
+              if (pDVar9 != (Data *)0x0) {
+                piVar14 = *(int **)(pDVar11 + iVar12);
+                *(int **)(pDVar6 + iVar12) = piVar14;
+              }
+              pDVar9 = pDVar9 + 4;
+              iVar12 = iVar12 + 4;
+              if (pDVar13 == pDVar9) break;
+LAB_0002f99c:
+              if (pDVar9 != (Data *)0x0) {
+                piVar14 = *(int **)(pDVar11 + iVar12);
+                *(int **)(pDVar6 + iVar12) = piVar14;
+              }
+              pDVar9 = pDVar9 + 4;
+              iVar12 = iVar12 + 4;
+            }
+          }
+        }
+        if (iVar12 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)&local_74,pDVar4);
+        }
+        iVar12 = *(int *)(local_74 + 8) * 4 + 0x14;
+        if (local_74 + local_84 * 4 + iVar12 != (Data *)0x0) {
+          *(Data **)(local_74 + local_84 * 4 + iVar12) = local_78;
+        }
+      }
+      (*pcVar8)(this,(QList<QString> *)&local_74);
+      if (local_74 != (Data *)0x0) {
+        if (iVar12 + -1 == 0) {
+          QList<QString>::QList_QString___free((QList<QString> *)&local_74,local_74);
+        }
+      }
+    }
+    ContentAction::Action::~Action(aAStack_90);
+    QUrl::~QUrl((QUrl *)aQStack_6c);
+  }
+  else {
+    local_50 = *(Data **)(iVar12 + iVar7);
+    *(int *)local_50 = *(int *)local_50 + 1;
+    local_4c = local_50;
+    ConnUi::ContactExporter::resolveContactInfo(param_2,(QString *)&local_4c,(QString *)&local_50);
+    qtTrId(&local_54,"qtn_nfc_tags_contact_tit");
+    QString::operator=((QString *)&local_3c,(QString *)&local_54);
+    local_58 = QString("%1 %2");
+    local_2c = 0x20;
+    QString::arg((QString *)&local_5c,(int)&local_58,(QChar *)&local_4c);
+    local_30 = 0x20;
+    QString::arg((QString *)&local_60,(int)&local_5c,(QChar *)&local_50);
+    QString::trimmed();
+    QString::operator=((QString *)&local_40,(QString *)&local_64);
+    local_68 = QString("icon-m-content-avatar-placeholder-inverse");
+    this_00 = operator_new(0x1c);
+    MImageWidget::MImageWidget(this_00,(QString *)&local_68,(QGraphicsItem *)0x0);
+    *(MImageWidget **)(this_01 + 0x10) = this_00;
+    local_80 = *(Data **)(iVar12 + iVar7);
+    NfcTagReadPermissionDialogPrivate::ConnUi__NfcTagReadPermissionDialogPrivate__createContent
+              (this_01,(QString *)&local_3c,(QString *)&local_40,(QString *)&local_80);
+  }
+  return;
+}
+
+// ===== 0002ff04 ConnUi::NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(QString const&, QFileInfo const&)
+
+/* ConnUi::NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(QString const&, QFileInfo const&)
+    */
+
+NfcTagReadPermissionDialog * __thiscall
+ConnUi::NfcTagReadPermissionDialog::ConnUi__NfcTagReadPermissionDialog__NfcTagReadPermissionDialog
+          (NfcTagReadPermissionDialog *this,QString *param_1,QFileInfo *param_2)
+
+{
+  
+  iVar3 = 0x11f78 + 0x2ff20;
+  local_1c = QString("");
+  local_20 = &WORD_00014000;
+  MMessageBox::MMessageBox((MMessageBox *)this,&local_1c,&local_20);
+  iVar3 = *(int *)@vtable for ConnUi::NfcTagReadPermissionDialog;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 0x10) = iVar3 + 0x1ec;
+  *(int *)(this + 8) = iVar3 + 0x150;
+  this_00 = operator_new(0x24);
+  NfcTagReadPermissionDialogPrivate::
+  ConnUi__NfcTagReadPermissionDialogPrivate__NfcTagReadPermissionDialogPrivate(this_00,this);
+  *(NfcTagReadPermissionDialogPrivate **)(this + 0x1c) = this_00;
+  ConnUi__NfcTagReadPermissionDialog__createContent(this,param_1,param_2);
+  return this;
+}
+
+// ===== 0002ffd8 ConnUi::NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(QString const&, QFileInfo const&)
+
+/* ConnUi::NfcTagReadPermissionDialog::NfcTagReadPermissionDialog(QString const&, QFileInfo const&)
+    */
+
+NfcTagReadPermissionDialog * __thiscall
+ConnUi::NfcTagReadPermissionDialog::ConnUi__NfcTagReadPermissionDialog__NfcTagReadPermissionDialog
+          (NfcTagReadPermissionDialog *this,QString *param_1,QFileInfo *param_2)
+
+{
+  
+  iVar3 = 0x11ea4 + 0x2fff4;
+  local_1c = QString("");
+  local_20 = &WORD_00014000;
+  MMessageBox::MMessageBox((MMessageBox *)this,&local_1c,&local_20);
+  iVar3 = *(int *)@vtable for ConnUi::NfcTagReadPermissionDialog;
+  *(int *)this = iVar3 + 8;
+  *(int *)(this + 0x10) = iVar3 + 0x1ec;
+  *(int *)(this + 8) = iVar3 + 0x150;
+  this_00 = operator_new(0x24);
+  NfcTagReadPermissionDialogPrivate::
+  ConnUi__NfcTagReadPermissionDialogPrivate__NfcTagReadPermissionDialogPrivate(this_00,this);
+  *(NfcTagReadPermissionDialogPrivate **)(this + 0x1c) = this_00;
+  ConnUi__NfcTagReadPermissionDialog__createContent(this,param_1,param_2);
+  return this;
+}
+
+// ===== 000300ac QString::~QString()
+
+/* QString::~QString() */
+
+QString * __thiscall QString::QString__D_QString(QString *this)
+
+{
+  
+  piVar3 = *(int **)this;
+  return this;
+}
+
+// ===== 000300e8 QStringList::operator<<(QString const&)
+
+/* QStringList::TEMPNAMEPLACEHOLDERVALUE(QString const&) */
+
+QStringList * __thiscall
+QStringList::QStringList__operator___QString_const__(QStringList *this,QString *param_1)
+
+{
+  
+  piVar6 = *(int **)this;
+  if (*piVar6 == 1) {
+    piVar6 = *(int **)param_1;
+    puVar12 = QListData::append();
+    *puVar12 = piVar6;
+  }
+  else {
+    local_24 = 0x7fffffff;
+    iVar10 = piVar6[2];
+    pDVar2 = (Data *)QListData::detach_grow((int *)this,(int)&local_24);
+    iVar7 = *(int *)this;
+    piVar6 = piVar6 + iVar10 + 5;
+    iVar10 = local_24 * 4;
+    iVar13 = *(int *)(iVar7 + 8) + 4;
+    iVar3 = iVar7 + iVar13 * 4;
+    piVar4 = (int *)(iVar3 + 4);
+    piVar11 = piVar4 + local_24;
+    if (piVar4 != piVar11) {
+      if (piVar4 != (int *)0x0) {
+        piVar15 = (int *)*piVar6;
+        *piVar4 = (int)piVar15;
+      }
+      piVar15 = (int *)(iVar3 + 8);
+      iVar10 = 4;
+      if (piVar11 != piVar15) {
+        if (-1 < ((int)piVar11 + (-4 - (int)piVar4)) * 0x20000000) goto LAB_000301a8;
+        while( true ) {
+          if (piVar15 != (int *)0x0) {
+            piVar8 = *(int **)((int)piVar6 + iVar10);
+            *(int **)((int)piVar4 + iVar10) = piVar8;
+          }
+          piVar15 = piVar15 + 1;
+          iVar10 = iVar10 + 4;
+          if (piVar11 == piVar15) break;
+LAB_000301a8:
+          if (piVar15 != (int *)0x0) {
+            piVar8 = *(int **)((int)piVar6 + iVar10);
+            *(int **)((int)piVar4 + iVar10) = piVar8;
+          }
+          piVar15 = piVar15 + 1;
+          iVar10 = iVar10 + 4;
+        }
+      }
+      iVar7 = *(int *)this;
+      iVar10 = local_24 << 2;
+      iVar13 = *(int *)(iVar7 + 8) + 4;
+    }
+    iVar3 = iVar7 + iVar13 * 4 + local_24 * 4;
+    puVar14 = (iVar3 + 8);
+    puVar12 = (iVar7 + *(int *)(iVar7 + 0xc) * 4 + 0x14);
+    if (puVar14 != puVar12) {
+      puVar9 = ((int)piVar6 + iVar10);
+      if (puVar14 != 0x0) {
+        piVar6 = (int *)*puVar9;
+        *puVar14 = piVar6;
+      }
+      puVar5 = (iVar3 + 0xc);
+      iVar10 = 4;
+      if (puVar12 != puVar5) {
+        if (-1 < ((int)puVar12 + (-4 - (int)puVar14)) * 0x20000000) goto LAB_00030290;
+        while( true ) {
+          if (puVar5 != 0x0) {
+            piVar6 = *(int **)((int)puVar9 + iVar10);
+            *(int **)((int)puVar14 + iVar10) = piVar6;
+          }
+          puVar5 = puVar5 + 1;
+          iVar10 = iVar10 + 4;
+          if (puVar12 == puVar5) break;
+LAB_00030290:
+          if (puVar5 != 0x0) {
+            piVar6 = *(int **)((int)puVar9 + iVar10);
+            *(int **)((int)puVar14 + iVar10) = piVar6;
+          }
+          puVar5 = puVar5 + 1;
+          iVar10 = iVar10 + 4;
+        }
+      }
+    }
+    if (iVar10 + -1 == 0) {
+      QList<QString>::QList_QString___free((QList<QString> *)this,pDVar2);
+    }
+    iVar10 = *(int *)this + *(int *)(*(int *)this + 8) * 4 + 0x14;
+    if (iVar10 + local_24 * 4 != 0) {
+      piVar6 = *(int **)param_1;
+      *(int **)(iVar10 + local_24 * 4) = piVar6;
+    }
+  }
+  return this;
+}
+

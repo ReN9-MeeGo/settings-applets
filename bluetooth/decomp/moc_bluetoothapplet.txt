@@ -1,0 +1,51 @@
+// ===== 0000d75c ConnUi::BluetoothApplet::metaObject() const
+
+/* ConnUi::BluetoothApplet::metaObject() const */
+
+int __thiscall ConnUi::BluetoothApplet::ConnUi__BluetoothApplet__metaObject(BluetoothApplet *this)
+
+{
+  
+  iVar1 = *(int *)(*(int *)(this + 4) + 0x18);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(41772 + 0xd774 + @ConnUi::BluetoothApplet::staticMetaObject);
+  }
+  return iVar1;
+}
+
+// ===== 0000d79c ConnUi::BluetoothApplet::qt_metacall(QMetaObject::Call, int, void**)
+
+/* ConnUi::BluetoothApplet::qt_metacall(QMetaObject::Call, int, void**) */
+
+void ConnUi::BluetoothApplet::ConnUi__BluetoothApplet__qt_metacall(void)
+
+{
+  (*(code *)PTR_qt_metacall_00017b38)();
+  return;
+}
+
+// ===== 0000d7b0 ConnUi::BluetoothApplet::qt_metacast(char const*)
+
+/* ConnUi::BluetoothApplet::qt_metacast(char const*) */
+
+BluetoothApplet * __thiscall
+ConnUi::BluetoothApplet::ConnUi__BluetoothApplet__qt_metacast(BluetoothApplet *this,char *param_1)
+
+{
+  
+  iVar3 = 41680 + 0xd7d0;
+  if (param_1 == 0x0) {
+    return (BluetoothApplet *)0x0;
+  }
+  iVar2 = strcmp(param_1,"ConnUi::BluetoothApplet");
+  if (iVar2 == 0) {
+    return this;
+  }
+  iVar2 = strcmp(param_1,"DcpAppletIf");
+  if ((iVar2 == 0) || (iVar3 = strcmp(param_1,"com.nokia.m.core.DcpAppletIf/1.0"), iVar3 == 0)) {
+    return this + 8;
+  }
+  pBVar1 = (BluetoothApplet *)(*(code *)PTR_qt_metacast_00017dd8)(this,param_1);
+  return pBVar1;
+}
+
