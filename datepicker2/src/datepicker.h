@@ -17,6 +17,9 @@ class QModelIndex;
 class DatePickerHighlighter
 {
 public:
+#ifdef NON_MATCHING
+    virtual ~DatePickerHighlighter() {}
+#endif
     virtual bool isHighlighted(const QDate &date) = 0;
     virtual void visibleDatesChanged(const QDate &first, const QDate &last) = 0;
 };

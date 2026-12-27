@@ -44,8 +44,13 @@ void OtherAdvancedSettingsWidget::initWidget()
 
     if (d_ptr->manager->propertyValue("type").toString() == "WLAN_INFRA") {
         MButton *button = qobject_cast<MButton *>(d_ptr->manager->createEditor(WLANProperties::Hidden, QVariant::Bool));
+#ifndef NON_MATCHING
         button->setViewType(MButton::switchType);
+#endif
         if (button) {
+#ifdef NON_MATCHING
+            button->setViewType(MButton::switchType);
+#endif
             SimpleCheckBoxLabel *label = new SimpleCheckBoxLabel(button, qtTrId("qtn_conn_other"));
             policy->addItem(label);
             d_ptr->hasSettings = true;

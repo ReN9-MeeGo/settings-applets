@@ -49,7 +49,12 @@ void ForwardingContainer::widgetToggled(bool toggle)
 ForwardingContainer::ForwardingContainer(MWidget *parent) :
     MWidgetController(parent),
     m_policy(0),
+#ifndef NON_MATCHING
     m_sheet(0)
+#else
+    m_sheet(0),
+    m_currentItem(0)
+#endif
 {
     setStyleName("CommonContainerInverted");
     setObjectName("ForwardingContainer");

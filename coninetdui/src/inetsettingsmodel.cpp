@@ -27,7 +27,12 @@ void InetSettingsModel::setAllowBackgroundConnections(bool enabled)
 void InetSettingsModelPrivate::valueChanged(const QString &key)
 {
     ConnectivitySettings *settings = qobject_cast<ConnectivitySettings *>(sender());
+#ifndef NON_MATCHING
     if (settings != networkSettings) {
+#else
+    // no sender: called from setAllowBackgroundConnections()
+    if (settings && settings != networkSettings) {
+#endif
         return;
     }
     if (key == AUTO_CONNECT) {

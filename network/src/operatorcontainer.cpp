@@ -160,6 +160,9 @@ OperatorContainer::OperatorContainer(QGraphicsItem *parent) :
     m_registration(0),
     m_operatorList(0),
     m_showCurrent(false),
+#ifdef NON_MATCHING
+    m_searching(false),
+#endif
     m_selected(-1)
 {
     TRACE;

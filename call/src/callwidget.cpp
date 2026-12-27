@@ -88,8 +88,13 @@ void CallWidget::updateContainers(SimChecker::Status s)
     if (s == old)
         return;
     m_status = s;
+#ifndef NON_MATCHING
     // counts up while it removes, so every other item stays
     for (int i = 2; i < m_policy->count(); i++) {
+#else
+    // everything below the header and its divider
+    for (int i = m_policy->count() - 1; i >= 2; i--) {
+#endif
         QGraphicsLayoutItem *item = m_policy->itemAt(i);
         m_policy->removeItem(item);
         item->graphicsItem()->setVisible(false);

@@ -72,3 +72,9 @@ Rules: names that are not in the binary (moc, RTTI, exports, strings) are guesse
 notes. `//%` texts are not in the binary, so leave them out. No originals and no binaries in git.
 Change a file of `tools/`, `target.mk` or `common-cellular/` only for a real bug, and run
 `make check-all` after it.
+
+## NON_MATCHING
+
+Bug fixes and other changes that do not match Nokia's binary are behind
+`#ifdef NON_MATCHING`. It is off by default, and the matching build must stay
+without it. The arm64 packages turn it on.

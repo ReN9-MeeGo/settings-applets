@@ -158,7 +158,11 @@ QString DcpDisplayLangConfPrivate::getNewRegionId(const QString &language)
     while (!stream.atEnd()) {
         QString line = stream.readLine();
         QStringList fields = line.split("=", QString::SkipEmptyParts);
+#ifndef NON_MATCHING
         if (fields[0].contains("default_region_locale")) {
+#else
+        if (!fields.isEmpty() && fields[0].contains("default_region_locale")) {
+#endif
             fields.removeFirst();
             region = fields.join("=");
             break;

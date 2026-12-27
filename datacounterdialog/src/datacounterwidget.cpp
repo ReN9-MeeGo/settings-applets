@@ -51,6 +51,10 @@ void DataCounterWidget::resetDataAmounts()
 {
     TRACE;
     CounterContainer *container = qobject_cast<CounterContainer *>(sender());
+#ifdef NON_MATCHING
+    if (!container)
+        return;
+#endif
     if (container) {
         QString date = currentGenericDate();
         storage()->setValue(container->resetKey(), date);
@@ -147,6 +151,10 @@ void DataCounterWidget::warningSwitchToggled(bool state)
 {
     TRACE;
     CounterContainer *container = qobject_cast<CounterContainer *>(sender());
+#ifdef NON_MATCHING
+    if (!container)
+        return;
+#endif
     storage()->blockSignals(true);
     if (state) {
         DataCounterValue period(storage()->value(container->periodKey(), 0));
@@ -215,6 +223,10 @@ void DataCounterWidget::warningPeriodChanged(const QString &period)
 {
     TRACE << period;
     CounterContainer *container = qobject_cast<CounterContainer *>(sender());
+#ifdef NON_MATCHING
+    if (!container)
+        return;
+#endif
     DataCounterValue value(period, false);
     storage()->blockSignals(true);
     if (value != 0) {

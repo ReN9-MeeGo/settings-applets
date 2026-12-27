@@ -67,8 +67,12 @@ public slots:
     void changeToManualDialogFinished(int result)
     {
         SelectConnectionSheet *q = q_ptr;
+#ifndef NON_MATCHING
         // the dialog has only Yes and No
         if (result == M::OkButton && iap.isValid()) {
+#else
+        if (result == M::YesButton && iap.isValid()) {
+#endif
             iap.setProperty("autoconnect", false);
             q->reject();
             iap.disconnect();

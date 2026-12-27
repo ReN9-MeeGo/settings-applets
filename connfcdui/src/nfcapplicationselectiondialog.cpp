@@ -117,8 +117,14 @@ NfcApplicationSelectionDialog::NfcApplicationSelectionDialog(const QStringList &
 void NfcApplicationSelectionDialog::done(int result)
 {
     NfcApplicationSelectionDialogPrivate *d = d_ptr;
+#ifndef NON_MATCHING
     QModelIndex index = d->list->selectionModel()->selectedRows().first();
     if (index.isValid()) {
+#else
+    QModelIndexList rows = d->list->selectionModel()->selectedRows();
+    if (!rows.isEmpty()) {
+        QModelIndex index = rows.first();
+#endif
         QStringList data = d->model.data(index).toStringList();
         d->selectedApplication = data[2];
     }

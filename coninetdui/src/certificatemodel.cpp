@@ -32,6 +32,9 @@ void CertificateModelPrivate::loadCertificates()
     domain_handle domain;
     if (aegis_certman_open_domain(CERTIFICATE_DOMAIN, AEGIS_CERTMAN_DOMAIN_PRIVATE, &domain)) {
         qWarning("Error in opening certificate storage");
+#ifdef NON_MATCHING
+        return;
+#endif
     }
     CertificateModelPrivate *d = this;
     aegis_certman_iterate_certs(domain, addCertToList, &d);

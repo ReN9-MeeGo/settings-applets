@@ -59,12 +59,22 @@ DateTimePanel::DateTimePanel(const QDateTime &dateTime, MLocale::DateType dateTy
 }
 
 DateTimePanel::DateTimePanel() :
+#ifndef NON_MATCHING
     MWidgetController(new DateTimePanelModel, 0)
+#else
+    MWidgetController(new DateTimePanelModel, 0),
+    d_ptr(new DateTimePanelPrivate(this))
+#endif
 {
 }
 
 DateTimePanel::DateTimePanel(QGraphicsItem *parent) :
+#ifndef NON_MATCHING
     MWidgetController(new DateTimePanelModel, parent)
+#else
+    MWidgetController(new DateTimePanelModel, parent),
+    d_ptr(new DateTimePanelPrivate(this))
+#endif
 {
 }
 

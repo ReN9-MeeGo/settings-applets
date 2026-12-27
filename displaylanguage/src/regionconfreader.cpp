@@ -22,7 +22,12 @@ QStringList RegionConfReader::availableRegions()
     while (!stream.atEnd()) {
         QString line = stream.readLine();
         QStringList fields = line.split(" ", QString::SkipEmptyParts);
+#ifndef NON_MATCHING
         regions.append(fields[1]);
+#else
+        if (fields.size() > 1)
+            regions.append(fields[1]);
+#endif
     }
     return regions;
 }

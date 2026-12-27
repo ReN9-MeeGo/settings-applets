@@ -23,6 +23,7 @@ QStringList StorageAppletUtils::dataContainerList()
 void StorageAppletUtils::getStorageUsage(const QString &path, quint64 &total, quint64 &used)
 {
     struct statfs fs;
+#ifndef NON_MATCHING
     statfs(path.toLocal8Bit().constData(), &fs);
     if (fs.f_bsize % 1024 == 0) {
         total = fs.f_bsize * (quint64)fs.f_blocks;
@@ -30,4 +31,11 @@ void StorageAppletUtils::getStorageUsage(const QString &path, quint64 &total, qu
     } else {
         throw "please panic here";
     }
+#else
+    total = used = 0;
+    if (statfs(path.toLocal8Bit().constData(), &fs) != 0)
+        return;
+    total = fs.f_bsize * (quint64)fs.f_blocks;
+    used = total - (quint64)fs.f_bavail * fs.f_bsize;
+#endif
 }

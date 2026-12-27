@@ -96,8 +96,13 @@ NDEFGenerator::Record::Record(const QString &mimeType, const QByteArray &mimeDat
 bool NDEFGenerator::Record::operator==(const NDEFGenerator::Record &other) const
 {
     bool same = false;
+#ifndef NON_MATCHING
     if (uri() == other.uri()) {
         same = true;
+#else
+    if (!uri().isEmpty() || !other.uri().isEmpty()) {
+        same = uri() == other.uri();
+#endif
     } else if (mimeType() == other.mimeType() && mimeData() == other.mimeData()) {
         same = true;
     }

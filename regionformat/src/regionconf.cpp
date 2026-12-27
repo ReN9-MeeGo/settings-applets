@@ -107,7 +107,11 @@ void RegionConf::readRegionConfig(FuncBase &func)
     while (!stream.atEnd()) {
         QString line = stream.readLine();
         QStringList fields = line.split(" ", QString::SkipEmptyParts);
+#ifndef NON_MATCHING
         if (!func(fields[0], fields[1])) {
+#else
+        if (fields.size() > 1 && !func(fields[0], fields[1])) {
+#endif
             break;
         }
     }

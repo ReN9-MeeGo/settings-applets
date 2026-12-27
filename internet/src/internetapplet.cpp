@@ -141,7 +141,13 @@ void InternetApplet::launchEditor(const QString &iap)
         return;
     }
     editorSheet = connectionEditorWindow();
+#ifndef NON_MATCHING
     editorSheet->appear(MSceneWindow::DestroyWhenDone);
+#else
+    if (editorSheet) {
+        editorSheet->appear(MSceneWindow::DestroyWhenDone);
+    }
+#endif
 }
 
 InternetEditorSheet *InternetApplet::connectionEditorWindow()
@@ -158,6 +164,11 @@ InternetEditorSheet *InternetApplet::connectionEditorWindow()
         }
         InternetAccessPointFactory factory;
         editor = factory.editor(&editedAccessPoint);
+#ifdef NON_MATCHING
+        if (!editor) {
+            return 0;
+        }
+#endif
         editorSheet = new InternetEditorSheet(editedAccessPoint, editor);
         connect(editorSheet, SIGNAL(connecting()), this, SLOT(connectActivated()));
         selectedAccessPoint = InternetAccessPoint();
@@ -179,6 +190,11 @@ SimpleSheet *InternetApplet::newConnectionWindow()
         }
         InternetAccessPointFactory factory;
         editor = factory.editor(&editedAccessPoint);
+#ifdef NON_MATCHING
+        if (!editor) {
+            return 0;
+        }
+#endif
         newConnectionSheet = new NewConnectionSheet(editedAccessPoint, editor);
         selectedAccessPoint = InternetAccessPoint();
     }

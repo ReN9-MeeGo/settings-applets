@@ -134,7 +134,12 @@ void DevModeWidget::dbusDevmodeSignal(QString type, QString text)
         }
     } else if (type == "installed") {
         insertText("installed: ", text);
+#ifndef NON_MATCHING
         dynamic_cast<MousePressLabel *>(operation)->installComplete();
+#else
+        if (MousePressLabel *label = dynamic_cast<MousePressLabel *>(operation))
+            label->installComplete();
+#endif
     }
 
     disconnect(SIGNAL(operationAborted()));
@@ -319,6 +324,9 @@ void DevModeWidget::addSwitches()
 
     lineread_init(&G_lr, runFg(DevMode::command, "toolpkgs", 0));
     if (!nextPackage(&line, &package, &installed, &dependencies, &titleId)) {
+#ifdef NON_MATCHING
+        ::close(G_lr.fd);
+#endif
         wait(0);
         return;
     }
@@ -340,6 +348,9 @@ void DevModeWidget::addSwitches()
 
     retranslateSwitches();
     haxMinimumHeight();
+#ifdef NON_MATCHING
+    ::close(G_lr.fd);
+#endif
     wait(0);
 }
 

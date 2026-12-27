@@ -191,7 +191,11 @@ void InternetSettingsViewPrivate::internetEnabledToggled(bool toggled)
 
 void InternetSettingsViewPrivate::offlineQueryfinished(int result)
 {
+#ifndef NON_MATCHING
     if (result == M::CancelButton) {
+#else
+    if (result != M::YesButton) {
+#endif
         internetButton->setChecked(false);
     } else {
         model->setInternetEnabled(true);

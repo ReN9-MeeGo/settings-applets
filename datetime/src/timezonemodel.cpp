@@ -191,7 +191,13 @@ QString TimeZoneModel::subtitleStr(const QString &name, const MCity &city) const
 
 TimeZoneModel::TimeZoneModel(QObject *parent) :
     MAbstractItemModel(parent),
+#ifndef NON_MATCHING
     gmtCacher(new GmtCacher)
+#else
+    cityDb(0),
+    gmtCacher(new GmtCacher),
+    buckets(0)
+#endif
 {
     settings = Settings::instance();
     connect(settings, SIGNAL(localeChanged()), this, SLOT(retranslateList()));

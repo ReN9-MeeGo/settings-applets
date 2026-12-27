@@ -6,6 +6,9 @@
 #include <MBasicListItem>
 #include <MBasicSheetHeader>
 #include <MButton>
+#ifdef NON_MATCHING
+#include <MDeviceProfile>
+#endif
 #include <MGridLayoutPolicy>
 #include <MLabel>
 #include <MLayout>
@@ -33,6 +36,14 @@ M_LIBRARY
 uint qHash(const QDate &date);
 
 class MonthGridWidget;
+
+#ifdef NON_MATCHING
+// The day images are made for the 254 ppi of the N9.
+static QSize imageSize(const MScalableImage *image)
+{
+    return image->pixmap()->size() * (MDeviceProfile::instance()->pixelsPerInch().width() / 254.0);
+}
+#endif
 
 class DatePickerPrivate    // sizeof 0xd0
 {
@@ -264,17 +275,30 @@ private:
                 if (background)
                     background->draw(rect, painter);
                 if (specialDay) {
+#ifdef NON_MATCHING
+                    QRect imageRect(QPoint(0, 0), imageSize(dayImage));
+                    imageRect.moveCenter(rect.center());
+                    dayImage->draw(imageRect, painter);
+#else
                     int imageX = rect.center().x() - dayImage->pixmap()->size().width() / 2;
                     int imageY = rect.center().y() - dayImage->pixmap()->size().height() / 2;
                     dayImage->draw(imageX, imageY, dayImage->pixmap()->size().width(),
                                    dayImage->pixmap()->size().height(), painter);
+#endif
                 }
                 if (d->highlighter && d->highlighter->isHighlighted(date)) {
+#ifdef NON_MATCHING
+                    const QSize size = imageSize(highlightImage);
+                    highlightImage->draw(rect.center().x() - size.width() / 2,
+                                         rect.bottom() + 1 - size.height() + style->highlightImageYOffset(),
+                                         size.width(), size.height(), painter);
+#else
                     int imageX = rect.center().x() - highlightImage->pixmap()->size().width() / 2;
                     int imageY = rect.bottom() + 1 - highlightImage->pixmap()->size().height()
                                  + style->highlightImageYOffset();
                     highlightImage->draw(imageX, imageY, highlightImage->pixmap()->size().width(),
                                          highlightImage->pixmap()->size().height(), painter);
+#endif
                 }
                 painter->drawText(rect, text, textOption);
                 date = date.addDays(1);
@@ -522,8 +546,12 @@ QString DatePickerPrivate::weekDayName(int day)
         return *weekDayNames.object(day);
     QString name = locale.weekdayName(formatCalendar, day, MLocale::DateSymbolFormat, MLocale::DateSymbolAbbreviated);
     QString *cached = new QString(name);
+#ifndef NON_MATCHING
     if (!weekDayNames.insert(day, cached))
         delete cached;
+#else
+    weekDayNames.insert(day, cached);
+#endif
     return name;
 }
 
@@ -711,8 +739,12 @@ QString DatePickerPrivate::weekNumber(const QDate &date)
         return *weekNumbers.object(date);
     QString number = locale.formatDateTimeICU(QDateTime(date), "w");
     QString *cached = new QString(number);
+#ifndef NON_MATCHING
     if (!weekNumbers.insert(date, cached))
         delete cached;
+#else
+    weekNumbers.insert(date, cached);
+#endif
     return number;
 }
 
@@ -734,8 +766,12 @@ QString DatePickerPrivate::dayText(const QDate &date)
     formatCalendar.setDateTime(QDateTime(date));
     QString text = locale.formatDateTimeICU(formatCalendar, "d");
     QString *cached = new QString(text);
+#ifndef NON_MATCHING
     if (!dayTexts.insert(date, cached))
         delete cached;
+#else
+    dayTexts.insert(date, cached);
+#endif
     return text;
 }
 
@@ -799,7 +835,11 @@ QPoint DatePickerPrivate::centerPointForCell(const QPoint &cell) const
     int x = leftOffset() + cell.x() * cellWidth() + cellWidth() / 2;
     int y = dayNameCellHeight() + cell.y() * cellHeight() + cellHeight() / 2;
     MonthGridWidget *widget = dynamic_cast<MonthGridWidget*>(canvas->centerItem());
+#ifndef NON_MATCHING
     MonthGridDelegate *delegate = widget->m_delegate;
+#else
+    MonthGridDelegate *delegate = widget ? widget->m_delegate : 0;
+#endif
     if (delegate)
         return canvas->mapFromItem(delegate, QPointF(x, y)).toPoint();
     qWarning() << __PRETTY_FUNCTION__ << "delegate is NULL. Coordintes are returned without mapping";
@@ -840,7 +880,11 @@ void DatePicker::mouseReleased(QGraphicsSceneMouseEvent *event)
 QPoint DatePickerPrivate::pointToCell(const QPoint &point) const
 {
     MonthGridWidget *widget = dynamic_cast<MonthGridWidget*>(canvas->centerItem());
+#ifndef NON_MATCHING
     MonthGridDelegate *delegate = widget->m_delegate;
+#else
+    MonthGridDelegate *delegate = widget ? widget->m_delegate : 0;
+#endif
     int row = 0;
     int column = 0;
     if (delegate) {

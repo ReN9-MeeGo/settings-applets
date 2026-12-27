@@ -311,6 +311,10 @@ void DisplayWidget::scrollToSelected()
     QItemSelectionModel *selection = list->selectionModel();
     if (selection) {
         QModelIndexList indexes = selection->selection().indexes();
+#ifdef NON_MATCHING
+        if (indexes.isEmpty())
+            return;
+#endif
         QModelIndex index = translateModelIndex(indexes[0]);
         if (index.isValid()) {
             list->scrollTo(index, MList::PositionAtTopHint);

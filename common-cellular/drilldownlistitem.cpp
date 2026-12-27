@@ -16,7 +16,12 @@ QGraphicsLayout *DrillDownListItem::createLayout()
     layout->setContentsMargins(0, 0, 0, 0);
     layout->setSpacing(0);
 
+#ifdef NON_MATCHING
+    // The other style has no size, so the arrow would not follow the ppi.
+    imageWidget()->setStyleName("CommonDrillDownIcon");
+#else
     imageWidget()->setStyleName("CommonDrilldownIconInverted");
+#endif
     imageWidget()->setImage("icon-m-common-drilldown-arrow-inverse");
 
     if (itemStyle() == SingleTitle) {

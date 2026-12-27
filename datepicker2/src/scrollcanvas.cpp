@@ -337,7 +337,11 @@ int ScrollCanvasPrivate::centerIndex() const
         if (widgets.at(i)->x() <= center.x()) {
             if (center.x() <= widgets.at(i)->size().width() + widgets.at(i)->x())
                 return i;
+#ifndef NON_MATCHING
             if (center.x() < widgets.at(i + 1)->x())
+#else
+            if (i + 1 < widgets.count() && center.x() < widgets.at(i + 1)->x())
+#endif
                 return i;
         }
     }

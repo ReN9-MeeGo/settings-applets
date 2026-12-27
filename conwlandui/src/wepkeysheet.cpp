@@ -61,6 +61,7 @@ QList<MWidget *> WepKeySheet::configurationWidgets()
     QObject::connect(d_ptr->edit, SIGNAL(textChanged()), d_ptr, SLOT(wepKeyChanged()));
     frame->setContent(d_ptr->edit);
 
+#ifndef NON_MATCHING
     // Known keys: lines of "ssid key"
     QFile file("/usr/share/conn-dui-wlan/wlankeys.txt");
     if (file.open(QIODevice::ReadOnly | QIODevice::Text)) {
@@ -78,6 +79,7 @@ QList<MWidget *> WepKeySheet::configurationWidgets()
         file.close();
     }
 
+#endif
     widgets.append(item);
     widgets.append(frame);
     QObject::connect(d_ptr->edit, SIGNAL(returnPressed()), this, SLOT(accept()));

@@ -526,7 +526,11 @@ void SettingsWidget::requestChangeSetting(const QString &name, const QDBusVarian
 void SettingsWidget::setPasswordPromptFinished(int result)
 {
     m_promptVisible = false;
+#ifndef NON_MATCHING
     // the box has the buttons Yes and No, so this is never true
     if (result == M::OkButton)
+#else
+    if (result == M::YesButton)
+#endif
         requestChangeSetting(PasswordStr::NewPassword, QDBusVariant(QString()));
 }

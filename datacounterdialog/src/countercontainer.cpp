@@ -49,6 +49,12 @@ CounterContainer::CounterContainer(CounterContainer::Type type, int sentKey, int
     m_received(0),
     m_resetButton(0),
     m_subTitle(0),
+#ifdef NON_MATCHING
+    m_resetItem(0),
+    m_warningItem(0),
+    m_periodEdit(0),
+    m_periodLabel(0),
+#endif
     m_sentKey(sentKey),
     m_receivedKey(receivedKey),
     m_limitKey(limitKey),

@@ -67,7 +67,11 @@ void StorageData::updateUsageInfo()
 {
     if (d->isMounted()) {
         StorageAppletUtils::getStorageUsage(d->path, d->total, d->used);
+#ifndef NON_MATCHING
         d->progress->setValue(d->used / (d->total / 100));
+#else
+        d->progress->setValue(d->total ? d->used * 100 / d->total : 0);
+#endif
         d->sizeLabel->setText(Stringie::usage(d->used, d->total));
     } else {
         d->total = d->getTotalSpaceForUnmountedFs() * 1024;

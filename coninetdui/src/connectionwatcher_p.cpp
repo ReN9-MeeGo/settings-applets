@@ -16,6 +16,10 @@ void ConnectionWatcherPrivate::stateSignal(const QString &serviceType, uint serv
                                            const QString &error, uint state)
 {
     Q_UNUSED(error);
+#ifdef NON_MATCHING
+    if (!q_ptr)
+        return;
+#endif
 
     QList<QVariant> configuration;
     configuration << serviceType;

@@ -45,7 +45,11 @@ void SatellitePositioningContainer::onLocationSettingsButtonActivated(int index)
     } else {
         qDebug() << "SatellitePositioningContainer::onLocationSettingsButtonClicked QObject::sender not recognized" << "\n";
         qWarning() << "SatellitePositioningContainer::onLocationSettingsButtonClicked QObject::sender not recognized";
+#ifndef NON_MATCHING
         exit(1);
+#else
+        return;
+#endif
     }
 
     if (index == 0) {
@@ -110,11 +114,17 @@ SatellitePositioningContainer::~SatellitePositioningContainer()
 
 void SatellitePositioningContainer::init()
 {
+#ifndef NON_MATCHING
     // The braces are missing in the original too: the messages come always.
+#endif
     if (!m_systemBus.isConnected())
+#ifndef NON_MATCHING
         QDBusMessage();
     qDebug() << "Cannot connect to the D-Bus system bus.";
     qWarning() << "Cannot connect to the D-Bus system bus.";
+#else
+        qWarning() << "Cannot connect to the D-Bus system bus.";
+#endif
 
     qDebug() << "SatellitePositioningContainer::onPairNewDeviceButtonClicked systemBus.connect(...)" << "\n";
     m_systemBus.connect("com.nokia.bt_ui", "/com/nokia/bt_ui", "com.nokia.bt_ui", "search_result",

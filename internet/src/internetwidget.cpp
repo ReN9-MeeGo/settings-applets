@@ -119,7 +119,14 @@ void InternetWidget::openKnownNetworks()
 
 void InternetWidget::openCreateNewConnection()
 {
+#ifndef NON_MATCHING
     applet->newConnectionWindow()->appear(MSceneWindow::DestroyWhenDone);
+#else
+    SimpleSheet *sheet = applet->newConnectionWindow();
+    if (sheet) {
+        sheet->appear(MSceneWindow::DestroyWhenDone);
+    }
+#endif
 }
 
 void InternetWidget::changeToManualDialogFinished(int result)

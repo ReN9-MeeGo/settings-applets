@@ -17,7 +17,11 @@ void InternetStatisticsReporterPrivate::signalReceived(const QString &interface,
         qWarning("Statistics signal received when not running");
         return;
     }
+#ifndef NON_MATCHING
     if (args.size() != 1 && args.size() != 10) {
+#else
+    if (args.size() != 10) {
+#endif
         qWarning("Statistics signal from ICd2 contained wrong number of arguments: %d", args.size());
         return;
     }

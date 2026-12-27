@@ -88,10 +88,18 @@ void InternetEditorSheet::changeToManualDialogFinished(int result)
 
 void InternetEditorSheet::setEditor(InternetAccessPointEditorInterface *newEditor)
 {
+#ifndef NON_MATCHING
     if (newEditor) {
         setTitle(newEditor->editorTitle());
     }
+#endif
     editor = newEditor;
+#ifdef NON_MATCHING
+    if (!editor) {
+        return;
+    }
+    setTitle(editor->editorTitle());
+#endif
     connect(editor, SIGNAL(forgetActivated()), this, SLOT(forgetActivated()));
     connect(editor, SIGNAL(advancedSettingsActivated()), this, SLOT(advancedSettingsActivated()));
     connect(editor, SIGNAL(mandatoryValuesProvidedChanged(bool)), this, SLOT(setAcceptEnabled(bool)));

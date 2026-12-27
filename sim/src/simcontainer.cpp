@@ -23,8 +23,12 @@ void SimContainer::showErrorItem(const QString &text)
             m_errorItem->setObjectName("SimErrorItem");
         }
         m_errorItem->setText(text);
+#ifndef NON_MATCHING
         // sic: the activate item, which is never in the layout here
         if (itemIndex(m_activateItem) < 0)
+#else
+        if (itemIndex(m_errorItem) < 0)
+#endif
             m_layout->addItem(m_errorItem);
         QCoreApplication::processEvents(QEventLoop::ExcludeUserInputEvents | QEventLoop::ExcludeSocketNotifiers, 500);
         m_errorItem->setVisible(true);

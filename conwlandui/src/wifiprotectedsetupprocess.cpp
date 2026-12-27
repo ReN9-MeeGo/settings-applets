@@ -34,7 +34,11 @@ void WifiProtectedSetupProcess::setMethod(WifiProtectedSetupProcess::Method meth
         QByteArray pin(PinLength, '0');
         QFile random("/dev/urandom");
         if (random.open(QIODevice::ReadOnly)) {
+#ifndef NON_MATCHING
             pin = random.read(PinLength);
+#else
+            pin = random.read(PinLength).leftJustified(PinLength, '0');
+#endif
             for (int i = 0; i < pin.size(); ++i) {
                 const char &digit = '0' + pin[i] % 10;
                 pin[i] = digit;
