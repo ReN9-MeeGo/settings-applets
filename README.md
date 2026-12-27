@@ -22,6 +22,13 @@ There is no `clean` goal: `build/` holds only generated files.
 
 notes/packages.md splits the work that is left.
 
+## License
+
+Our work here is
+under the GNU LGPL 2.1, like the open MeeGo Touch projects. See `LICENSE.LGPL`.
+Files with their own license notice keep it. This gives no rights to
+Nokia's original closed programs.
+
 ## Layout
 
     <target>/config.mk     library name, package, flags, unit borders, shared directories
